@@ -18,4 +18,4 @@ T17.prepare dokončeno a nezávisle ověřeno koordinátorem: 2 syntetické test
 
 ## 3. Výsledky a rozhodnutí
 
-not run / pending. Zdrojové request/outcome zůstanou v trackeru, analytické malé výstupy v tomto reportu. Žádné tvrzení o unseen výhodě.
+completed / archive (technická baseline, žádná obchodní výhoda). [Request](../runs/20261107T122828140921Z-bffc725b80ee/request.json), [outcome](../runs/20261107T122828140921Z-bffc725b80ee/outcome.json), [zmrazený source](../runs/20261107T122828140921Z-bffc725b80ee/source/experiments/r1-20261107-121500z-t17/strategy.py). Celý train: 2 646 627 eventů. PnL=0, cash=0, inventory=0, penalty=0, fills=0, own_fill_events=0, traded_volume=0, sampled drawdown=0. Účetní kontrola supported; nejistota o obchodní výhodě se zde nehodnotí. Runtime 15.733 s, actual_end_us=last_market_event_us=7199997241. Kandidát r1-20261107-121500z-t17-C001; engine5ms/FIFO/fees0/public20, flat-cold-start-market-history-eof-drain-v1. Žádný validation/test. Další test: T18 vůči této baseline při shodném kontextu.

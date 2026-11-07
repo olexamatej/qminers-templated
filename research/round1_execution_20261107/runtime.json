@@ -40,8 +40,10 @@
     "luna": 40,
     "sol_including_coordinator": 5,
     "replays": 2,
-    "analyses": 2,
-    "validation": 12
+    "analyses": 4,
+    "validation": 12,
+    "analysis_event_streams": 2,
+    "analysis_grid_consumers": 2
   },
   "tasks": {
     "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A0315f75f-97a4-41ce-a228-3cff05b80fb6": {
@@ -126,7 +128,7 @@
     },
     "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A8c7a9e5d-a0c4-43fc-afc2-36157b8361e0": {
       "experiment": "D04",
-      "status": "running",
+      "status": "completed",
       "model": "gpt-6-luna",
       "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A8c7a9e5d-a0c4-43fc-afc2-36157b8361e0",
       "options": [
@@ -174,7 +176,7 @@
     },
     "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A50f29699-69b1-4219-a656-ec0872774a3f": {
       "experiment": "D07",
-      "status": "running",
+      "status": "completed",
       "model": "gpt-6-luna",
       "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A50f29699-69b1-4219-a656-ec0872774a3f",
       "options": [
@@ -206,7 +208,7 @@
     },
     "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A3a129224-6b03-420b-97e9-457debbaef49": {
       "experiment": "S12",
-      "status": "running",
+      "status": "completed",
       "model": "gpt-6-luna",
       "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A3a129224-6b03-420b-97e9-457debbaef49",
       "options": [
@@ -222,7 +224,7 @@
     },
     "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Ad2c6f40c-fc5b-48a1-9ef4-4610dd654b43": {
       "experiment": "S13",
-      "status": "running",
+      "status": "completed",
       "model": "gpt-6-luna",
       "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Ad2c6f40c-fc5b-48a1-9ef4-4610dd654b43",
       "options": [
@@ -238,7 +240,7 @@
     },
     "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A4a1e7872-2b3c-4c57-8979-58e1831a2dd3": {
       "experiment": "S14",
-      "status": "running",
+      "status": "completed",
       "model": "gpt-6-luna",
       "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A4a1e7872-2b3c-4c57-8979-58e1831a2dd3",
       "options": [
@@ -254,7 +256,7 @@
     },
     "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A689feca7-bbba-42f6-b171-429ac346ef2b": {
       "experiment": "S15",
-      "status": "running",
+      "status": "completed",
       "model": "gpt-6-luna",
       "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A689feca7-bbba-42f6-b171-429ac346ef2b",
       "options": [
@@ -270,7 +272,7 @@
     },
     "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A2f058efc-0383-4f69-b40b-df4cc31cb3e6": {
       "experiment": "S16",
-      "status": "running",
+      "status": "completed",
       "model": "gpt-6-luna",
       "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A2f058efc-0383-4f69-b40b-df4cc31cb3e6",
       "options": [
@@ -302,7 +304,7 @@
     },
     "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A84da9665-bf9b-4e6e-be2b-9d6962e230a9": {
       "experiment": "R30",
-      "status": "running",
+      "status": "completed",
       "model": "gpt-6-luna",
       "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A84da9665-bf9b-4e6e-be2b-9d6962e230a9",
       "options": [
@@ -321,6 +323,108 @@
       "status": "completed",
       "model": "gpt-6-luna",
       "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Af2637817-bcda-4a19-8101-31081ae1f51c",
+      "options": [
+        {
+          "id": "reasoningEffort",
+          "value": "xhigh"
+        },
+        {
+          "id": "serviceTier",
+          "value": "priority"
+        }
+      ]
+    },
+    "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Ad22de71a-e0f4-4452-9f1e-a9675fd0ea92": {
+      "experiment": "T18",
+      "status": "running",
+      "model": "gpt-6.1-sol",
+      "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Ad22de71a-e0f4-4452-9f1e-a9675fd0ea92",
+      "node": "T18.prepare",
+      "options": [
+        {
+          "id": "reasoningEffort",
+          "value": "high"
+        },
+        {
+          "id": "serviceTier",
+          "value": "default"
+        }
+      ]
+    },
+    "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A49fe1bc5-955a-4796-b8a5-f12082d7977a": {
+      "experiment": "T23",
+      "status": "running",
+      "model": "gpt-6.1-sol",
+      "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A49fe1bc5-955a-4796-b8a5-f12082d7977a",
+      "node": "T23.prepare",
+      "options": [
+        {
+          "id": "reasoningEffort",
+          "value": "high"
+        },
+        {
+          "id": "serviceTier",
+          "value": "default"
+        }
+      ]
+    },
+    "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A73fb6203-45b7-49fb-826b-1d9f943ae4a7": {
+      "experiment": "T24",
+      "status": "running",
+      "model": "gpt-6.1-sol",
+      "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A73fb6203-45b7-49fb-826b-1d9f943ae4a7",
+      "node": "T24.prepare",
+      "options": [
+        {
+          "id": "reasoningEffort",
+          "value": "high"
+        },
+        {
+          "id": "serviceTier",
+          "value": "default"
+        }
+      ]
+    },
+    "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A297d50ac-5801-4b06-ae49-da61309f4ce1": {
+      "experiment": "S11",
+      "status": "running",
+      "model": "gpt-6.1-sol",
+      "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A297d50ac-5801-4b06-ae49-da61309f4ce1",
+      "node": "S11.measure",
+      "options": [
+        {
+          "id": "reasoningEffort",
+          "value": "high"
+        },
+        {
+          "id": "serviceTier",
+          "value": "default"
+        }
+      ]
+    },
+    "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Aab34b549-0323-40ff-971e-f1622143ac17": {
+      "experiment": "D03",
+      "status": "running",
+      "model": "gpt-6-luna",
+      "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Aab34b549-0323-40ff-971e-f1622143ac17",
+      "node": "D03.measure",
+      "options": [
+        {
+          "id": "reasoningEffort",
+          "value": "xhigh"
+        },
+        {
+          "id": "serviceTier",
+          "value": "priority"
+        }
+      ]
+    },
+    "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A34edadc5-4659-4f71-99f9-1692e1ca771c": {
+      "experiment": "D06",
+      "status": "running",
+      "model": "gpt-6-luna",
+      "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A34edadc5-4659-4f71-99f9-1692e1ca771c",
+      "node": "D06.measure",
       "options": [
         {
           "id": "reasoningEffort",
@@ -393,10 +497,11 @@
       "verification": "Coordinator reran 10 focused tests: PASS"
     },
     "D03.measure": {
-      "state": "dispatching",
+      "state": "running",
       "reserved_slot": true,
       "model": "gpt-6-luna",
-      "resource_reserved": "analysis"
+      "resource_reserved": "analysis",
+      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Aab34b549-0323-40ff-971e-f1622143ac17"
     },
     "D03.evaluate": {
       "state": "planned"
@@ -405,10 +510,10 @@
       "state": "planned"
     },
     "D04.prepare": {
-      "state": "running",
-      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A8c7a9e5d-a0c4-43fc-afc2-36157b8361e0",
-      "model": "gpt-6-luna",
-      "reserved_slot": true
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-d04/handoff.json",
+      "verification": "Coordinator reran 4 synthetic tests PASS; physical D02 adapter pending"
     },
     "D04.measure": {
       "state": "planned"
@@ -427,7 +532,10 @@
       "verification": "Coordinator reran 10 focused tests: PASS; corrected public cutoff before measure"
     },
     "D05.measure": {
-      "state": "planned"
+      "state": "dispatching",
+      "model": "gpt-6-luna",
+      "reserved_slot": true,
+      "resource_reserved": "event_stream:2"
     },
     "D05.evaluate": {
       "state": "planned"
@@ -443,10 +551,11 @@
       "verification": "Coordinator reran 6 focused tests: PASS"
     },
     "D06.measure": {
-      "state": "dispatching",
+      "state": "running",
       "reserved_slot": true,
       "model": "gpt-6-luna",
-      "resource_reserved": "analysis"
+      "resource_reserved": "analysis",
+      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A34edadc5-4659-4f71-99f9-1692e1ca771c"
     },
     "D06.evaluate": {
       "state": "planned"
@@ -455,10 +564,10 @@
       "state": "planned"
     },
     "D07.prepare": {
-      "state": "running",
-      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A50f29699-69b1-4219-a656-ec0872774a3f",
-      "model": "gpt-6-luna",
-      "reserved_slot": true
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-d07/handoff.json",
+      "verification": "Coordinator reran 10 synthetic tests PASS; physical D02 adapter pending"
     },
     "D07.measure": {
       "state": "planned"
@@ -502,7 +611,10 @@
       "verification": "Coordinator reran 14 focused synthetic tests: PASS; no economic measurement"
     },
     "S09.measure": {
-      "state": "planned"
+      "state": "dispatching",
+      "model": "gpt-6-luna",
+      "reserved_slot": true,
+      "resource_reserved": "grid_consumer:2"
     },
     "S09.evaluate": {
       "state": "planned"
@@ -534,9 +646,10 @@
       "verification": "Coordinator reran 10 focused synthetic tests: PASS; no economic measurement"
     },
     "S11.measure": {
-      "state": "dispatching",
+      "state": "running",
       "reserved_slot": true,
-      "model": "gpt-6.1-sol"
+      "model": "gpt-6.1-sol",
+      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A297d50ac-5801-4b06-ae49-da61309f4ce1"
     },
     "S11.evaluate": {
       "state": "planned"
@@ -545,10 +658,10 @@
       "state": "planned"
     },
     "S12.prepare": {
-      "state": "running",
-      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A3a129224-6b03-420b-97e9-457debbaef49",
-      "model": "gpt-6-luna",
-      "reserved_slot": true
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-s12/handoff.json",
+      "verification": "Coordinator reran 9 synthetic tests PASS; physical D02 adapter pending"
     },
     "S12.measure": {
       "state": "planned"
@@ -560,10 +673,10 @@
       "state": "planned"
     },
     "S13.prepare": {
-      "state": "running",
-      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Ad2c6f40c-fc5b-48a1-9ef4-4610dd654b43",
-      "model": "gpt-6-luna",
-      "reserved_slot": true
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-s13/handoff.json",
+      "verification": "Coordinator reran 6 synthetic tests PASS; physical D02 adapter pending"
     },
     "S13.measure": {
       "state": "planned"
@@ -575,10 +688,10 @@
       "state": "planned"
     },
     "S14.prepare": {
-      "state": "running",
-      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A4a1e7872-2b3c-4c57-8979-58e1831a2dd3",
-      "model": "gpt-6-luna",
-      "reserved_slot": true
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-s14/handoff.json",
+      "verification": "Coordinator reran 6 synthetic tests PASS; physical D02 adapter pending"
     },
     "S14.measure": {
       "state": "planned"
@@ -590,10 +703,10 @@
       "state": "planned"
     },
     "S15.prepare": {
-      "state": "running",
-      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A689feca7-bbba-42f6-b171-429ac346ef2b",
-      "model": "gpt-6-luna",
-      "reserved_slot": true
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-s15/handoff.json",
+      "verification": "Coordinator reran 7 synthetic tests PASS; physical D02 adapter pending"
     },
     "S15.measure": {
       "state": "planned"
@@ -605,10 +718,10 @@
       "state": "planned"
     },
     "S16.prepare": {
-      "state": "running",
-      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A2f058efc-0383-4f69-b40b-df4cc31cb3e6",
-      "model": "gpt-6-luna",
-      "reserved_slot": true
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-s16/handoff.json",
+      "verification": "Coordinator reran 7 synthetic tests PASS; physical D02 adapter pending"
     },
     "S16.measure": {
       "state": "planned"
@@ -627,21 +740,31 @@
       "verification": "Coordinator reran actual engine fixtures: 2 tests PASS; template source hashes match"
     },
     "T17.measure": {
-      "state": "running",
-      "candidate": "r1-20261107-121500z-t17-C001",
-      "resource_reserved": "replay:1",
-      "coordinator_session": 92633
+      "state": "done",
+      "valid": true,
+      "run": "20261107T122828140921Z-bffc725b80ee",
+      "evidence": "experiments/runs/20261107T122828140921Z-bffc725b80ee/outcome.json",
+      "verification": "Coordinator actual request/outcome assertions: 8 zero account metrics, 2646627 events, expected hash/train/account"
     },
     "T17.evaluate": {
-      "state": "planned"
+      "state": "done",
+      "valid": true,
+      "run": "20261107T122828140921Z-bffc725b80ee",
+      "evidence": "experiments/runs/20261107T122828140921Z-bffc725b80ee/outcome.json",
+      "verification": "Coordinator actual request/outcome assertions: 8 zero account metrics, 2646627 events, expected hash/train/account"
     },
     "T17.integrate": {
-      "state": "planned"
+      "state": "integrated",
+      "valid": true,
+      "run": "20261107T122828140921Z-bffc725b80ee",
+      "evidence": "experiments/runs/20261107T122828140921Z-bffc725b80ee/outcome.json",
+      "verification": "Coordinator actual request/outcome assertions: 8 zero account metrics, 2646627 events, expected hash/train/account"
     },
     "T18.prepare": {
-      "state": "dispatching",
+      "state": "running",
       "reserved_slot": true,
-      "model": "gpt-6.1-sol"
+      "model": "gpt-6.1-sol",
+      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Ad22de71a-e0f4-4452-9f1e-a9675fd0ea92"
     },
     "T18.measure": {
       "state": "planned"
@@ -701,9 +824,10 @@
       "state": "planned"
     },
     "T23.prepare": {
-      "state": "dispatching",
+      "state": "running",
       "reserved_slot": true,
-      "model": "gpt-6.1-sol"
+      "model": "gpt-6.1-sol",
+      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A49fe1bc5-955a-4796-b8a5-f12082d7977a"
     },
     "T23.measure": {
       "state": "planned"
@@ -715,9 +839,10 @@
       "state": "planned"
     },
     "T24.prepare": {
-      "state": "dispatching",
+      "state": "running",
       "reserved_slot": true,
-      "model": "gpt-6.1-sol"
+      "model": "gpt-6.1-sol",
+      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A73fb6203-45b7-49fb-826b-1d9f943ae4a7"
     },
     "T24.measure": {
       "state": "planned"
@@ -793,10 +918,10 @@
       "state": "planned"
     },
     "R30.prepare": {
-      "state": "running",
-      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A84da9665-bf9b-4e6e-be2b-9d6962e230a9",
-      "model": "gpt-6-luna",
-      "reserved_slot": true
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-r30/handoff.json",
+      "verification": "Coordinator reran 7 synthetic tests PASS; physical D02 adapter pending"
     },
     "R30.measure": {
       "state": "planned"
@@ -885,5 +1010,7 @@
       "werkzeug": "3.1.9",
       "zipp": "4.1.2"
     }
-  }
+  },
+  "baseline_train_run": "20261107T122828140921Z-bffc725b80ee",
+  "resource_policy_note": "2026-11-07: allow two additional bounded 8.9MB grid consumers; retain max2 event-stream scans and max2 replay processes. Host reports 43.5GB available RAM and58GB free disk; ps namespace is not a host CPU audit. All compute threads1."
 }
