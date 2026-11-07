@@ -2,7 +2,7 @@
 
 Implemented by Dominik Huml / gpt-6.1-sol / low on 2026-11-07.
 Worktree: `/home/dev/.t3/worktrees/qminers-templated/t3-0e097303`.
-Branch: `t3/0e097303`, base `d54cacaa7d2bb728ee7b603835001f756a56c710`.
+Branch: `t3/toxicity-model-v2` (initially observed as `t3/0e097303`), base `d54cacaa7d2bb728ee7b603835001f756a56c710`.
 
 Hypothesis and mechanism come from the existing campaign D1 specification and
 its requested v2 extension: append touch imbalance, count/quantity disagreement,
