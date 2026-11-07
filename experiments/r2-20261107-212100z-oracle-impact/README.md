@@ -38,3 +38,5 @@ Not run. Preserve all failed/no-gain attempts. Promote only an actually higher r
 | UTC | Member / model / effort | Attempt | Result |
 | --- | --- | --- | --- |
 | 21:21 | LufyCZ / gpt-6.1-sol / high | Register full-tape impact refinement toward 1.3m | not run |
+
+2026-11-07 21:23 UTC: user raised target to **1.5m** during the first batch. Initial refinement passes 1.3m; best first-round candidate experiments/r2-20261107-212100z-oracle-impact/iteration-1/p2/result.json is selected as the second conditional reference before new measurement. Next batch retains weights 1, 1.5, 2, 3 on the same slots and full-tape execution rules.
