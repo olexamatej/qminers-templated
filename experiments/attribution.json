@@ -444,5 +444,14 @@
       "confidence": "evidence",
       "source": "Manual CV run request.json files; experiment_tools.attribution.resolve_attribution live-session output before registration"
     }
+  ],
+  "r2-20261107-210707z-zx5-hb8-fit": [
+    {
+      "member": "LufyCZ",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "xhigh",
+      "confidence": "evidence",
+      "source": "Zx5 report progress rows and actual session attribution; technical synthetic checks only, no economic run."
+    }
   ]
 }
