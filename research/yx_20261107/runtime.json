@@ -89,7 +89,7 @@
     "tranche3_main": 35,
     "unallocated_main_reserve": 244
   },
-  "checkpoint_utc": "2026-11-07T21:38:37.389389+00:00",
+  "checkpoint_utc": "2026-11-07T21:47:59.712342+00:00",
   "created_utc": "2026-11-07T20:48:23.639021+00:00",
   "dataset": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
   "experiment_ids": {
@@ -183,7 +183,8 @@
       "state": "planned"
     },
     "Yx10.prepare": {
-      "state": "planned"
+      "evidence": "research/yx_20261107/tranche3-queue.json",
+      "state": "done"
     },
     "Yx11.evaluate": {
       "state": "planned"
@@ -195,7 +196,8 @@
       "state": "planned"
     },
     "Yx11.prepare": {
-      "state": "planned"
+      "evidence": "research/yx_20261107/tranche3-queue.json",
+      "state": "done"
     },
     "Yx12.evaluate": {
       "state": "planned"
@@ -207,7 +209,8 @@
       "state": "planned"
     },
     "Yx12.prepare": {
-      "state": "planned"
+      "evidence": "research/yx_20261107/tranche3-queue.json",
+      "state": "done"
     },
     "Yx13.evaluate": {
       "evidence": "experiments/r2-20261107-204823z-yx13-edge-sizing/README.md",
@@ -426,7 +429,8 @@
       "state": "planned"
     },
     "Yx26.prepare": {
-      "state": "planned"
+      "evidence": "research/yx_20261107/tranche3-queue.json",
+      "state": "done"
     },
     "Yx27.evaluate": {
       "state": "planned"

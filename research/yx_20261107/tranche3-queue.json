@@ -1,0 +1,389 @@
+[
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx10-logistic-takes-T3-01.json",
+    "family": "Yx10",
+    "fit": "yx-model-v1",
+    "forecast": true,
+    "label": "Yx10-T3-01",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx10-logistic-takes-T3-02.json",
+    "family": "Yx10",
+    "fit": "yx-model-v1",
+    "forecast": true,
+    "label": "Yx10-T3-02",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx10-logistic-takes-T3-03.json",
+    "family": "Yx10",
+    "fit": "yx-model-v1",
+    "forecast": true,
+    "label": "Yx10-T3-03",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx10-logistic-takes-T3-04.json",
+    "family": "Yx10",
+    "fit": "yx-model-v1",
+    "forecast": true,
+    "label": "Yx10-T3-04",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx10-logistic-takes-T3-05.json",
+    "family": "Yx10",
+    "fit": "yx-model-v1",
+    "forecast": true,
+    "label": "Yx10-T3-05",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx10-logistic-takes-T3-06.json",
+    "family": "Yx10",
+    "fit": "yx-model-v1",
+    "forecast": true,
+    "label": "Yx10-T3-06",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx10-logistic-takes-T3-07.json",
+    "family": "Yx10",
+    "fit": "yx-model-v1",
+    "forecast": true,
+    "label": "Yx10-T3-07",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx10-logistic-takes-T3-08.json",
+    "family": "Yx10",
+    "fit": "yx-model-v1",
+    "forecast": true,
+    "label": "Yx10-T3-08",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx10-logistic-takes-T3-09.json",
+    "family": "Yx10",
+    "fit": "yx-model-v1",
+    "forecast": true,
+    "label": "Yx10-T3-09",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx10-logistic-takes-T3-10.json",
+    "family": "Yx10",
+    "fit": "yx-model-v1",
+    "forecast": true,
+    "label": "Yx10-T3-10",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx10-logistic-takes-T3-11.json",
+    "family": "Yx10",
+    "fit": "yx-model-v1",
+    "forecast": true,
+    "label": "Yx10-T3-11",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx10-logistic-takes-T3-12.json",
+    "family": "Yx10",
+    "fit": "yx-model-v1",
+    "forecast": true,
+    "label": "Yx10-T3-12",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx11-quantile-takes-T3-01.json",
+    "family": "Yx11",
+    "fit": "yx-model-v1",
+    "forecast": true,
+    "label": "Yx11-T3-01",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx11-quantile-takes-T3-02.json",
+    "family": "Yx11",
+    "fit": "yx-model-v1",
+    "forecast": true,
+    "label": "Yx11-T3-02",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx11-quantile-takes-T3-03.json",
+    "family": "Yx11",
+    "fit": "yx-model-v1",
+    "forecast": true,
+    "label": "Yx11-T3-03",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx11-quantile-takes-T3-04.json",
+    "family": "Yx11",
+    "fit": "yx-model-v1",
+    "forecast": true,
+    "label": "Yx11-T3-04",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx11-quantile-takes-T3-05.json",
+    "family": "Yx11",
+    "fit": "yx-model-v1",
+    "forecast": true,
+    "label": "Yx11-T3-05",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx11-quantile-takes-T3-06.json",
+    "family": "Yx11",
+    "fit": "yx-model-v1",
+    "forecast": true,
+    "label": "Yx11-T3-06",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx11-quantile-takes-T3-07.json",
+    "family": "Yx11",
+    "fit": "yx-model-v1",
+    "forecast": true,
+    "label": "Yx11-T3-07",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx11-quantile-takes-T3-08.json",
+    "family": "Yx11",
+    "fit": "yx-model-v1",
+    "forecast": true,
+    "label": "Yx11-T3-08",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx11-quantile-takes-T3-09.json",
+    "family": "Yx11",
+    "fit": "yx-model-v1",
+    "forecast": true,
+    "label": "Yx11-T3-09",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx12-distribution-table-T3-01.json",
+    "family": "Yx12",
+    "fit": "yx-model-v1",
+    "forecast": true,
+    "label": "Yx12-T3-01",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx12-distribution-table-T3-02.json",
+    "family": "Yx12",
+    "fit": "yx-model-v1",
+    "forecast": true,
+    "label": "Yx12-T3-02",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx12-distribution-table-T3-03.json",
+    "family": "Yx12",
+    "fit": "yx-model-v1",
+    "forecast": true,
+    "label": "Yx12-T3-03",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx12-distribution-table-T3-04.json",
+    "family": "Yx12",
+    "fit": "yx-model-v1",
+    "forecast": true,
+    "label": "Yx12-T3-04",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx12-distribution-table-T3-05.json",
+    "family": "Yx12",
+    "fit": "yx-model-v1",
+    "forecast": true,
+    "label": "Yx12-T3-05",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx12-distribution-table-T3-06.json",
+    "family": "Yx12",
+    "fit": "yx-model-v1",
+    "forecast": true,
+    "label": "Yx12-T3-06",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx12-distribution-table-T3-07.json",
+    "family": "Yx12",
+    "fit": "yx-model-v1",
+    "forecast": true,
+    "label": "Yx12-T3-07",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx12-distribution-table-T3-08.json",
+    "family": "Yx12",
+    "fit": "yx-model-v1",
+    "forecast": true,
+    "label": "Yx12-T3-08",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx26-robust-target-T3-01.json",
+    "family": "Yx26",
+    "fit": "yx-model-v1",
+    "forecast": true,
+    "label": "Yx26-T3-01",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx26-robust-target-T3-02.json",
+    "family": "Yx26",
+    "fit": "yx-model-v1",
+    "forecast": true,
+    "label": "Yx26-T3-02",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx26-robust-target-T3-03.json",
+    "family": "Yx26",
+    "fit": "yx-model-v1",
+    "forecast": true,
+    "label": "Yx26-T3-03",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx26-robust-target-T3-04.json",
+    "family": "Yx26",
+    "fit": "yx-model-v1",
+    "forecast": true,
+    "label": "Yx26-T3-04",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx26-robust-target-T3-05.json",
+    "family": "Yx26",
+    "fit": "yx-model-v1",
+    "forecast": true,
+    "label": "Yx26-T3-05",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx26-robust-target-T3-06.json",
+    "family": "Yx26",
+    "fit": "yx-model-v1",
+    "forecast": true,
+    "label": "Yx26-T3-06",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx2-measurement-contract-T3-hb5.json",
+    "family": "Yx2",
+    "fit": "fixed",
+    "forecast": false,
+    "label": "hb5",
+    "observe": true,
+    "stage": "controls"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx2-measurement-contract-T3-hb8.json",
+    "family": "Yx2",
+    "fit": "fixed",
+    "forecast": true,
+    "label": "hb8",
+    "observe": true,
+    "stage": "controls"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx2-measurement-contract-T3-hb5-r2ref.json",
+    "family": "Yx2",
+    "fit": "fixed",
+    "forecast": false,
+    "label": "hb5-r2ref",
+    "observe": true,
+    "stage": "controls"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx2-measurement-contract-T3-historical.json",
+    "family": "Yx2",
+    "fit": "yx-model-v1",
+    "forecast": true,
+    "label": "historical",
+    "observe": true,
+    "stage": "controls"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx2-measurement-contract-T3-ols.json",
+    "family": "Yx2",
+    "fit": "yx-model-v1",
+    "forecast": true,
+    "label": "ols",
+    "observe": true,
+    "stage": "controls"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx2-measurement-contract-T3-ridge-p1.json",
+    "family": "Yx2",
+    "fit": "yx-model-v1",
+    "forecast": true,
+    "label": "ridge-p1",
+    "observe": true,
+    "stage": "controls"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx2-measurement-contract-T3-ridge-1.json",
+    "family": "Yx2",
+    "fit": "yx-model-v1",
+    "forecast": true,
+    "label": "ridge-1",
+    "observe": true,
+    "stage": "controls"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx2-measurement-contract-T3-historical-off.json",
+    "family": "Yx2",
+    "fit": "yx-model-v1",
+    "forecast": false,
+    "label": "historical-off",
+    "observe": true,
+    "stage": "controls"
+  }
+]

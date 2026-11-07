@@ -11,7 +11,7 @@ Stav práce přebíráme z [evidence kampaně](../../research/yx_20261107/runtim
 
 | Fáze | Stav |
 | --- | --- |
-| Příprava | Čeká |
+| Příprava | [Hotovo](../../research/yx_20261107/tranche3-queue.json) |
 | Měření | Čeká |
 | Vyhodnocení | Čeká |
 | Začlenění | Čeká |
