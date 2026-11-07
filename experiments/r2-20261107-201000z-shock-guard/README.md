@@ -23,6 +23,7 @@ Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky t
 | Parent | [HB8 parameter retune / R2 reference](../r2-20261107-191000z-hb8-params/README.md); [volatility diagnosis](../r2-20261107-185500z-vol-regime-params/README.md); [ordinary volatility](../r2-20261107-193300z-noncrash-volatility/REPORT.md); after the 20:55 UTC pivot: `strategies/hybrid_mm_hb5_r2vol.py` ([r2vol extension](../r2-20261107-202500z-hb5-vol-extension/README.md)) |
 | Baseline | Pre-pivot: [hb5_r2ref.py](../r2-20261107-191000z-hb8-params/hb5_r2ref.py), walk-forward 32702.87 local / 27174 remote. Post-pivot (what this experiment is judged against): `hybrid_mm_hb5_r2vol.py` = **97133** remote, and **103573** with `EDGE2 = 1.0` |
 | Experimental code | `experiments/r2-20261107-201000z-shock-guard/strategy_r2vol.py` (frozen candidate) and `strategy.py` (pre-pivot overlay on hb5_r2ref), on the experiment branch |
+| Variants | [strategy_r2vol.py](strategy_r2vol.py) frozen (guard on, `EDGE2 1.0`) · [strategy_r2vol_sg_off.py](strategy_r2vol_sg_off.py) same code with `SG_TICKS = 0.0` and the parent constants, for stacking · [strategy.py](strategy.py) pre-pivot overlay on hb5_r2ref |
 | Decision | **promote-candidate**: remote walk-forward **111129** (5/5 positive, penalty 400), run `20261107T211939185257Z-36e091d1d224` ([raw runner response](remote/frozen_sg4_c2s.json)), +7556 over the 103573 reference |
 
 Incremental mechanism on the R2 reference maker. One of 16 parallel pi-subagent experiments launched 2026-11-07 20:10 UTC; each develops on its own branch and worktree.
@@ -101,6 +102,8 @@ Same mechanism on `hb5_r2ref.py` (`SHOCK_*` constants in [strategy.py](strategy.
 Same qualitative conclusions (both-sides > side-specific, flatten harmful, long cooldowns at low thresholds hurt), which is why the port to the new base started directly at the both-sides variant. Two early remote submissions of the pre-pivot file failed with `"Expecting value: line 1 column 1 (char 0)"` ([midway](remote/midway-t5c5000.json), [retry](remote/midway-t5c5000-retry.json)); per the pivot this is the fit adapter rejecting the edited `_features`, and it disappeared once the overlay stopped touching the forecast code (all 56 post-pivot remote jobs completed).
 
 ## Decision
+
+Budget: 111 distinct configurations (55 local pre-pivot + 56 remote post-pivot), all recorded in [sweep/](sweep/).
 
 **promote-candidate.** `strategy_r2vol.py` with `SG_TICKS 4.0`, `SG_COOL_US 2e6`, `SG_BOTH 1`, `EDGE2 1.0` is the frozen candidate: remote expanding walk-forward **111129** on Round 2 train, 5/5 positive folds, penalty 400, run `20261107T211939185257Z-36e091d1d224`. It satisfies the pre-registered bar (above the reference, ≥4/5 positive folds, penalty within +2000, broad plateau around the chosen constants). No validation or test data was opened and nothing was submitted to the arena from this experiment.
 
