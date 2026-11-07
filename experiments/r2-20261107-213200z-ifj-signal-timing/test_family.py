@@ -11,7 +11,7 @@ from simulator.models import BookOrderView, OrderBookSnapshot, OrderStatus, Orde
 from simulator.strategy import StrategyContext
 
 HERE = Path(__file__).resolve().parent
-BASE = HERE.parent / 'r2-20261107-205200z-insert-fair-jump-mm' / 'strategy.py'
+BASE = HERE.parents[1] / 'research/ifj_astra_20261107/runner-records/client-ifj-baseline/source/strategy.py'
 
 
 def load(path, name):

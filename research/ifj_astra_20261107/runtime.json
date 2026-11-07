@@ -46,10 +46,12 @@
       "evidence": "experiments/r2-20261107-213200z-ifj-signal-timing/IMPLEMENTATION.md"
     },
     "C.measure": {
-      "state": "planned"
+      "state": "done",
+      "evidence": "research/ifj_astra_20261107/RESULTS.md"
     },
     "C.evaluate": {
-      "state": "planned"
+      "state": "done",
+      "evidence": "experiments/r2-20261107-213200z-ifj-signal-timing/RESULTS.md"
     },
     "C.integrate": {
       "state": "planned"
@@ -62,5 +64,7 @@
   "baseline_disabled_controls": {
     "no_takes": 91934,
     "no_quotes": 105785
-  }
+  },
+  "completed_evaluations": 247,
+  "decision": "archive all three; no candidate satisfies preregistered promotion gates"
 }

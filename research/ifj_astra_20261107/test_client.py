@@ -16,7 +16,7 @@ class ClientTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        (self.root / 'experiments/runs').mkdir(parents=True)
+        (self.root / 'research/ifj_astra_20261107/runner-records').mkdir(parents=True)
         (self.root / 'base.py').write_text('class Policy:\n    A = 1\n')
         self.spec = dict(name='unit', base='base.py', experiment='unit', params={})
         self.response = {'run': 'remote-run', 'outcome': {'status': 'completed', 'backend': 'simulator._engine_native',
@@ -27,7 +27,7 @@ class ClientTests(unittest.TestCase):
         p = patch.object(client.subprocess, 'check_output', return_value='test-commit\n'); p.start(); self.addCleanup(p.stop)
 
     def receipt(self):
-        return json.loads((self.root / 'experiments/runs/client-ifj-unit/request.json').read_text())
+        return json.loads((self.root / 'research/ifj_astra_20261107/runner-records/client-ifj-unit/request.json').read_text())
 
     def test_only_one_named_constant_is_changed(self):
         self.assertEqual(client.generate('class P:\n    A = 1\n    B = 2\n', {'A': 3}), 'class P:\n    A = 3\n    B = 2\n')
@@ -43,7 +43,7 @@ class ClientTests(unittest.TestCase):
         self.assertEqual(self.receipt()['job'], 'abc')
         all_json = ''.join(p.read_text() for p in self.root.rglob('*.json'))
         self.assertNotIn('secret', all_json)
-        reported = json.loads((self.root / 'experiments/runs/client-ifj-unit/reported_metrics.json').read_text())
+        reported = json.loads((self.root / 'research/ifj_astra_20261107/runner-records/client-ifj-unit/reported_metrics.json').read_text())
         self.assertEqual(reported['wf']['aggregate_pnl'], 10)
         self.assertIsNone(reported['full_tape']['pnl'])
         with patch.object(client, 'call') as call:

@@ -53,7 +53,7 @@ def safe_error(error):
 
 def run_one(base, spec, health):
     name = spec['name']
-    directory = ROOT / 'experiments/runs' / ('client-ifj-' + name)
+    directory = ROOT / 'research/ifj_astra_20261107/runner-records' / ('client-ifj-' + name)
     if (directory / 'outcome.json').exists():
         return
     directory.mkdir(exist_ok=True)

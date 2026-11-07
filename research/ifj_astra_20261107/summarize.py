@@ -9,9 +9,9 @@ CAMPAIGN = Path(__file__).resolve().parent
 
 
 def collect():
-    base = json.loads((ROOT / 'experiments/runs/client-ifj-baseline/outcome.json').read_text())
+    base = json.loads((CAMPAIGN / 'runner-records/client-ifj-baseline/outcome.json').read_text())
     rows = []
-    for directory in sorted((ROOT / 'experiments/runs').glob('client-ifj-*')):
+    for directory in sorted((CAMPAIGN / 'runner-records').glob('client-ifj-*')):
         if not (directory / 'request.json').exists():
             continue
         request = json.loads((directory / 'request.json').read_text())
@@ -68,7 +68,7 @@ def main():
         lines.append(f'| {f["fold"]} | {f["validation"]} | {f["metrics"]["pnl"]:g} |')
     lines += ['', '## Ranked results', '', '| Candidate | WF PnL | Delta | Wins | Penalty | Max fold DD | Lots | Numeric gates | Full PnL |', '| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |']
     for r in ranked:
-        lines.append(f'| [{r["name"]}](../../experiments/runs/client-ifj-{r["name"]}/request.json) | {r["pnl"]:g} | {r["delta"]:+g} | {r["wins"]}/5 | {r["penalty"]:g} | {r["drawdown"]:g} | {r["volume"]} | {"pass; repeat required" if r["qualified"] else "fail"} | unavailable |')
+        lines.append(f'| [{r["name"]}](runner-records/client-ifj-{r["name"]}/request.json) | {r["pnl"]:g} | {r["delta"]:+g} | {r["wins"]}/5 | {r["penalty"]:g} | {r["drawdown"]:g} | {r["volume"]} | {"pass; repeat required" if r["qualified"] else "fail"} | unavailable |')
     lines += ['', 'Complete paired-fold deltas, ending inventories, q95 inventories, hashes, jobs and all errors/pending records are in [RESULTS.csv](RESULTS.csv). Raw fold responses remain in each linked run directory.', '']
     (CAMPAIGN / 'RESULTS.md').write_text('\n'.join(lines))
     print(json.dumps({'captured': len(rows), 'completed': len(completed), 'qualified': sum(r['qualified'] for r in rows), 'top': [{k:r[k] for k in ('name','pnl','delta','wins','penalty','drawdown','qualified')} for r in ranked[:8]]}, indent=2))

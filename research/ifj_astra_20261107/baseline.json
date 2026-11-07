@@ -1,21 +1,21 @@
 [
   {
     "name": "baseline",
-    "base": "experiments/r2-20261107-205200z-insert-fair-jump-mm/strategy.py",
+    "base": "research/ifj_astra_20261107/runner-records/client-ifj-baseline/source/strategy.py",
     "experiment": "r2-20261107-213200z-ifj-reachable-edge",
     "params": {},
     "hypothesis": "Exact submitted IFJ fresh baseline"
   },
   {
     "name": "baseline_repeat",
-    "base": "experiments/r2-20261107-205200z-insert-fair-jump-mm/strategy.py",
+    "base": "research/ifj_astra_20261107/runner-records/client-ifj-baseline/source/strategy.py",
     "experiment": "r2-20261107-213200z-ifj-reachable-edge",
     "params": {},
     "hypothesis": "Exact baseline source repeat"
   },
   {
     "name": "control_no_takes",
-    "base": "experiments/r2-20261107-205200z-insert-fair-jump-mm/strategy.py",
+    "base": "research/ifj_astra_20261107/runner-records/client-ifj-baseline/source/strategy.py",
     "experiment": "r2-20261107-213200z-ifj-reachable-edge",
     "params": {
       "TAKE_TH": 0.0
@@ -24,7 +24,7 @@
   },
   {
     "name": "control_no_quotes",
-    "base": "experiments/r2-20261107-205200z-insert-fair-jump-mm/strategy.py",
+    "base": "research/ifj_astra_20261107/runner-records/client-ifj-baseline/source/strategy.py",
     "experiment": "r2-20261107-213200z-ifj-reachable-edge",
     "params": {
       "QUOTE": 0
