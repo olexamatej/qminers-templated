@@ -130,6 +130,7 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [Pareto front take-replace G: zisk × riziko × agresivita](r1-20261107-164500z-take-replace-pareto/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Dominik Huml · claude-opus-5-5 · high | 1 |
 | [HB5 cross-validation](r1-20261107-165500z-hb5-cross-validation/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | olexamatej · gpt-6.1-sol · medium | 0 |
 | [Public-market basket: HB5, G and G-calm](r1-20261107-174700z-public-market-basket/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Crypto exchange-scale stress test](r1-20261107-crypto-native-scale/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [BTC and ETH transfer stress test](r1-20261107-crypto-transfer/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->
