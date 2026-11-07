@@ -16,6 +16,7 @@ Generováno z `strategies/active.json`; modely jsou reference, nikoli nové tvrz
 | [queue-mm](../strategies/queue_market_maker.py) | fallback | Maker bez HB forecastu. |
 | [hb8](../strategies/hybrid_mm_hb8.py) | candidate | Track Z (R + U), zachovaný R1 kandidát; R2 dosud neověřeno. Viz research/hb8_import_20261107/README.cs.md. |
 | [hb5-r2vol](../strategies/hybrid_mm_hb5_r2vol.py) | candidate | HB5-R2 + pull-all realized-volatility gate (10 s, 1.5 ticks/sqrt(s)), MAX_POS 100, HB25 refit on R2 train; R2 WF 97133 vs HB5-R2 27174. See experiments/r2-20261107-202500z-hb5-vol-extension/README.md. |
+| [r2-pnlmax](../strategies/hybrid_mm_r2_pnlmax.py) | candidate | Maximum of 47 R2 train expanding-WF settings: 107900 vs 97133; deliberately selected on development PnL. See experiments/r2-20261107-210000z-pnl-max/README.md. |
 <!-- active-models:end -->
 
 <!-- canonical-train-eval:pointer -->
@@ -240,7 +241,7 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [Yx9: hybrid-hurdle — nepotvrdené](r2-20261107-204823z-yx9-hybrid-hurdle/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
 | [forecast škála a expert gate, bez zmeny politiky](r2-20261107-205019z-zx4-forecast-scale/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Insert-price fair value maker-taker with jump protection](r2-20261107-205200z-insert-fair-jump-mm/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
-| [Round 2 PnL maximization](r2-20261107-210000z-pnl-max/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Round 2 PnL maximization](r2-20261107-210000z-pnl-max/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · high | 78 |
 | [provenance bridge](upload/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 1 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->
