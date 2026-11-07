@@ -183,6 +183,8 @@ class HybridTakeReplace(BaseStrategy):
     VT_OPPQ = None            # volatile-state minimum taken-touch market lots (None = OPPQ_LO)
     VT_MAX = None             # volatile-state take size cap (None = TAKE_MAX)
     VT_NOCAL = False          # volatile state: ignore the online take calibration
+    VT_SLIP = None            # volatile-state take limit this many ticks through the touch (None = TAKE_SLIP)
+    VT_PRED2 = False          # volatile state: take on the second forecast (COEF2/INTERCEPT2) instead of pred
 
     def __init__(self):
         super().__init__()
@@ -253,6 +255,7 @@ class HybridTakeReplace(BaseStrategy):
         self.mom_vol = 0
         self.n_regime = 0
         self.t_max = self.TAKE_MAX
+        self.t_slip = self.TAKE_SLIP
 
     # ----------------------------------------------------------------- features
     def _features(self, now, b1, a1, bq, aq, bq2, aq2, nb, na, trades):
@@ -570,7 +573,13 @@ class HybridTakeReplace(BaseStrategy):
         t_oppq = self.OPPQ_LO
         t_cal = self.cal_r
         self.t_max = self.TAKE_MAX
+        self.t_slip = self.TAKE_SLIP
+        t_pred = pred
         if gated:
+            if self.VT_SLIP is not None:
+                self.t_slip = self.VT_SLIP
+            if self.VT_PRED2 and self.COEF2 is not None:
+                t_pred = self.pred2
             if self.VT_TH is not None:
                 t_th = self.VT_TH
             if self.VT_COOL_US is not None:
@@ -588,11 +597,11 @@ class HybridTakeReplace(BaseStrategy):
                 and (not self.TAKE_S1 or spread == 1) and now - self.last_chg_us >= t_tsl \
                 and t_cal >= self.CAL_RMIN:
             th = t_th / t_cal
-            if pred > th + (self.TAKE_TH_INC if self.inv >= 0 else 0.0) and aq >= t_oppq \
+            if t_pred > th + (self.TAKE_TH_INC if self.inv >= 0 else 0.0) and aq >= t_oppq \
                     and (not self.TAKE_REDUCE_ONLY or -self.inv >= self.TAKE_MIN_INV > 0
                          or (self.TAKE_MIN_INV == 0 and self.inv < 0)):
                 self._take(1, a1, now)
-            elif pred < -th - (self.TAKE_TH_INC if self.inv <= 0 else 0.0) and bq >= t_oppq \
+            elif t_pred < -th - (self.TAKE_TH_INC if self.inv <= 0 else 0.0) and bq >= t_oppq \
                     and (not self.TAKE_REDUCE_ONLY or self.inv >= self.TAKE_MIN_INV > 0
                          or (self.TAKE_MIN_INV == 0 and self.inv > 0)):
                 self._take(-1, b1, now)
@@ -832,7 +841,7 @@ class HybridTakeReplace(BaseStrategy):
                     o[3] = 2
                     self.n_cancel += 1
             room = self.MAX_POS - sign * self.inv - expo
-            price = price + sign * self.TAKE_SLIP
+            price = price + sign * self.t_slip
         if self.TAKE_CANCEL and room < self.t_max:
             # Free the band held by passive quotes on this side; take next time.
             for oid, o in self.orders.items():
