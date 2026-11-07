@@ -1,24 +1,28 @@
-# Yx16 — persistence-cooldown — nepotvrdené
+# Yx16 — persistence-cooldown — development grid completed
 
 <!-- experiment-catalog:begin -->
 ## Aktuální stav a uložené běhy
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: LufyCZ · gpt-6-astra · xhigh.
 
 Stav práce přebíráme z [evidence kampaně](../../research/yx_20261107/runtime.json).
 
 | Fáze | Stav |
 | --- | --- |
-| Příprava | Čeká |
-| Měření | Čeká |
-| Vyhodnocení | Čeká |
+| Příprava | [Hotovo](../../research/yx_20261107/queue.json) |
+| Měření | [Hotovo](README.md) |
+| Vyhodnocení | [Hotovo](README.md) |
 | Začlenění | Čeká |
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T210112473216Z-a3d8d10a3413](../runs/20261107T210112473216Z-a3d8d10a3413/outcome.json) | r2-20261107-204823z-yx16-persistence-cooldown-low-100-high-200 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | -4090 | 43397 | 0 |
+| [20261107T210112473441Z-7984029bca26](../runs/20261107T210112473441Z-7984029bca26/outcome.json) | r2-20261107-204823z-yx16-persistence-cooldown-low-100-high-400 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | -4198 | 43397 | 0 |
+| [20261107T210116017421Z-4eba988d0270](../runs/20261107T210116017421Z-4eba988d0270/outcome.json) | r2-20261107-204823z-yx16-persistence-cooldown-low-200-high-400 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | -4548 | 43588 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -50,3 +54,25 @@ Not run at registration. Decision pending; no family-wide conclusion is implied 
 | UTC / attempt | Member / model / effort | Action | Outcome |
 | --- | --- | --- | --- |
 | 2026-11-07T20:48:23.639021+00:00 / registration | LufyCZ / gpt-6-astra / xhigh | Reserve user ID and freeze stated scope | not run |
+
+### Actual remote grid — 2026-11-07T21:03:54.619900+00:00
+
+3 / 3 new configurations completed on Barbora2 cn3. Parent: hb5-strict, run `20261107T205654440473Z-00eb8c0d2f65`. Every run is fixed with original pre-R2 weights, except the independently labelled HB25 control outside this grid. Compare accepts all reported parent/HB8/HB5 pairs; source/environment/data/settings/account/plan identities match.
+
+Family verdict: **inconclusive mechanism: some PnL gains, no configuration passes the full preregistered criterion**. 0 configurations satisfy the numeric rule; all are public development-selection evidence. Workflow: archive this completed grid; no active promotion or submission. Strict-capacity and ladder results establish only an isolated probe, and still require controlled transfer.
+
+| Config | PnL | Delta parent | Positive pairs | Worst fold | Penalty | Max sampled fold drawdown | Rule pass |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| [low-100-high-200](../runs/20261107T210112473216Z-a3d8d10a3413/outcome.json) | -4090.00 | +350.00 | 3/5 | -30145.00 | 0.00 | 43397.00 | False |
+| [low-100-high-400](../runs/20261107T210112473441Z-7984029bca26/outcome.json) | -4198.00 | +242.00 | 3/5 | -30253.00 | 0.00 | 43397.00 | False |
+| [low-200-high-400](../runs/20261107T210116017421Z-4eba988d0270/outcome.json) | -4548.00 | -108.00 | 0/5 | -30444.00 | 0.00 | 43588.00 | False |
+
+Full params/fold deltas/runtime/RSS/order-type counts/inventory durations and final expert stats: [surface](../../research/yx_20261107/surface.json). Guarded comparisons: [parent](../../research/yx_20261107/comparisons/Yx16-parent.json), [HB8](../../research/yx_20261107/comparisons/Yx16-hb8.json), [HB5](../../research/yx_20261107/comparisons/Yx16-hb5.json). For negative parent PnL, the reported relative gain uses abs(parent); an improved losing probe is not a profitable production strategy. Equality is not a positive paired win. Best-point PnL -4090.00 does not establish a robust parameter plateau; the entire surface is retained.
+
+No causal regime classifier, queue-at-fill, matured markout, callback latency distribution or new coefficient fit was measured here. Such unavailable diagnostics limit the economic explanation. All account/online state resets count; sampled drawdown is the maximum of individual fold curves (peak starts at zero), not a concatenated equity curve. Penalty duration is amount / 10000 per second. LIMIT/IOC counts refer to submission type, not passive/aggressive liquidity roles.
+
+Attribution for all attempts: LufyCZ / gpt-6-astra / xhigh. Exact source/data/environment and actual fit intervals are in every request/source/fold record. No errors/timeouts occurred in the 65-candidate queue; preflight errors remain in audit.json.
+
+### Mechanism interpretation and next boundary
+
+Persistence cooldown (100,200) ms gains only 350, with paired deltas +48,+191,0,+111,0; aggregate remains -4090. This is three positive pairs, so it fails the four-pair rule. Volume 430558 versus 430024; no penalty in either. (100,400) gains 242, whereas (200,400) loses 108. The small apparent continuation benefit lacks the specified cross-fold support; volatility-driven cooldown remains untested.

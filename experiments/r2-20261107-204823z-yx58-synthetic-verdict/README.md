@@ -50,3 +50,14 @@ Not run at registration. Decision pending; no family-wide conclusion is implied 
 | UTC / attempt | Member / model / effort | Action | Outcome |
 | --- | --- | --- | --- |
 | 2026-11-07T20:48:23.639021+00:00 / registration | LufyCZ / gpt-6-astra / xhigh | Reserve user ID and freeze stated scope | not run |
+
+### Partial synthetic verdict
+
+At this checkpoint the six required synthetic questions have these answers:
+
+1. Does existing augmentation improve real OOS? **Unknown**: no fold-local augmentation fit/real score was run.
+2. Which transformations should be developed? Mirror/translation pass their current mechanical contracts; duplication-only/reweighting controls and real chronological economics are still required before prioritising them. Volume/path/time changes remain unimplemented here.
+3. Can we create replay-compatible alternative tapes? Existing morphed tapes pass native lifecycle fixtures. They reuse historical paths; a new independent queue-reactive generator is not established.
+4. Does synthetic ranking predict real robustness? **Unknown**: no matched synthetic-versus-real ranking experiment.
+5. Training, testing, both or neither? Mechanical testing is supported by fixtures; economic robustness testing and training benefit remain unconfirmed. This is a limited current scope, not a final F verdict.
+6. What must be rejected and why? Treating snapshot rows as an order-ID event tape, concatenating unrelated live books, reusing old labels after time/path changes, and calling transformed R2 data an independent real market violate the checked representation/evaluation contracts. No unmeasured generator is rejected on fictitious PnL.

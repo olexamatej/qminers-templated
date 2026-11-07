@@ -1,0 +1,11 @@
+{
+  "based_on_runs": [],
+  "change_reason": null,
+  "claim": "Snapshot augmentation preserves fold-local information boundaries.",
+  "created_utc": "2026-11-07T20:53:07.223759+00:00",
+  "id": "r2-20261107-204823z-yx43-snapshot-integrity",
+  "parent": null,
+  "rationale": "Audit feature_names, label horizon, mirrored geometry and episode boundaries; add future-perturbation/label-interval fixture tests. No economic augmentation claim.",
+  "revision": 1,
+  "success_criterion": "Exact deterministic invariants and documented limits; no economic promotion."
+}

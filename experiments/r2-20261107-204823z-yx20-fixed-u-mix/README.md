@@ -1,24 +1,29 @@
-# Yx20 — fixed-u-mix — nepotvrdené
+# Yx20 — fixed-u-mix — development grid completed
 
 <!-- experiment-catalog:begin -->
 ## Aktuální stav a uložené běhy
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: LufyCZ · gpt-6-astra · xhigh.
 
 Stav práce přebíráme z [evidence kampaně](../../research/yx_20261107/runtime.json).
 
 | Fáze | Stav |
 | --- | --- |
-| Příprava | Čeká |
-| Měření | Čeká |
-| Vyhodnocení | Čeká |
+| Příprava | [Hotovo](../../research/yx_20261107/queue.json) |
+| Měření | [Hotovo](README.md) |
+| Vyhodnocení | [Hotovo](README.md) |
 | Začlenění | Čeká |
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T205825364807Z-df2d54108621](../runs/20261107T205825364807Z-df2d54108621/outcome.json) | r2-20261107-204823z-yx20-fixed-u-mix-mix-0p75 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 13156.9 | 40036 | 362.1 |
+| [20261107T205825368531Z-ca39a7a767e8](../runs/20261107T205825368531Z-ca39a7a767e8/outcome.json) | r2-20261107-204823z-yx20-fixed-u-mix-mix-0p25 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 10404.4 | 43316.7 | 686.61 |
+| [20261107T205825370779Z-3c2232e5c0e0](../runs/20261107T205825370779Z-3c2232e5c0e0/outcome.json) | r2-20261107-204823z-yx20-fixed-u-mix-mix-1 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 7420.28 | 39392 | 566.72 |
+| [20261107T205825397717Z-341e76555026](../runs/20261107T205825397717Z-341e76555026/outcome.json) | r2-20261107-204823z-yx20-fixed-u-mix-mix-0 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 10816.9 | 43728 | 445.13 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -50,3 +55,26 @@ Not run at registration. Decision pending; no family-wide conclusion is implied 
 | UTC / attempt | Member / model / effort | Action | Outcome |
 | --- | --- | --- | --- |
 | 2026-11-07T20:48:23.639021+00:00 / registration | LufyCZ / gpt-6-astra / xhigh | Reserve user ID and freeze stated scope | not run |
+
+### Actual remote grid — 2026-11-07T21:03:54.619900+00:00
+
+4 / 4 new configurations completed on Barbora2 cn3. Parent: hb8, run `20261107T205633856166Z-afaa45400868`. Every run is fixed with original pre-R2 weights, except the independently labelled HB25 control outside this grid. Compare accepts all reported parent/HB8/HB5 pairs; source/environment/data/settings/account/plan identities match.
+
+Family verdict: **supported in this development grid**. 1 configurations satisfy the numeric rule; all are public development-selection evidence. Workflow: archive this completed grid; no active promotion or submission. Strict-capacity and ladder results establish only an isolated probe, and still require controlled transfer.
+
+| Config | PnL | Delta parent | Positive pairs | Worst fold | Penalty | Max sampled fold drawdown | Rule pass |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| [mix-0](../runs/20261107T205825397717Z-341e76555026/outcome.json) | 10816.87 | +1492.64 | 3/5 | -28730.00 | 445.13 | 43728.00 | False |
+| [mix-0p25](../runs/20261107T205825368531Z-ca39a7a767e8/outcome.json) | 10404.39 | +1080.16 | 3/5 | -27681.71 | 686.61 | 43316.71 | False |
+| [mix-0p75](../runs/20261107T205825364807Z-df2d54108621/outcome.json) | 13156.90 | +3832.67 | 4/5 | -24355.10 | 362.10 | 40036.00 | True |
+| [mix-1](../runs/20261107T205825370779Z-3c2232e5c0e0/outcome.json) | 7420.28 | -1903.95 | 3/5 | -24740.00 | 566.72 | 39392.00 | False |
+
+Full params/fold deltas/runtime/RSS/order-type counts/inventory durations and final expert stats: [surface](../../research/yx_20261107/surface.json). Guarded comparisons: [parent](../../research/yx_20261107/comparisons/Yx20-parent.json), [HB8](../../research/yx_20261107/comparisons/Yx20-hb8.json), [HB5](../../research/yx_20261107/comparisons/Yx20-hb5.json). For negative parent PnL, the reported relative gain uses abs(parent); an improved losing probe is not a profitable production strategy. Equality is not a positive paired win. Best-point PnL 13156.90 does not establish a robust parameter plateau; the entire surface is retained.
+
+No causal regime classifier, queue-at-fill, matured markout, callback latency distribution or new coefficient fit was measured here. Such unavailable diagnostics limit the economic explanation. All account/online state resets count; sampled drawdown is the maximum of individual fold curves (peak starts at zero), not a concatenated equity curve. Penalty duration is amount / 10000 per second. LIMIT/IOC counts refer to submission type, not passive/aggressive liquidity roles.
+
+Attribution for all attempts: LufyCZ / gpt-6-astra / xhigh. Exact source/data/environment and actual fit intervals are in every request/source/fold record. No errors/timeouts occurred in the 65-candidate queue; preflight errors remain in audit.json.
+
+### Mechanism interpretation and next boundary
+
+U_MIX=.75 is the only passing point: 13156.90 versus HB8 9324.23, delta +3832.67 (+41.10% of HB8), positive pairs 4/5, penalty 362.10 versus 437.77, worst fold -24355.10 versus -25763. It remains below unchanged HB5 14498.87 and far below the contextual fixed HB5-R2ref 32702.87. Neighbours .25 and 1 do not pass, so this is not a demonstrated plateau. R mean weight is ~.534 in fold 1 and zero in the other four, which explains why the fixed U experiment is not an independent R ablation. No transfer or independent confirmation was run.
