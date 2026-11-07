@@ -203,3 +203,21 @@ On the user's explicit request ("run a submission with the Selected one"), [fina
 | UTC / attempt | Member / model / effort | Action | Result |
 | --- | --- | --- | --- |
 | 2026-11-07 22:51 / arena submission | LufyCZ / claude-opus-5-5 / xhigh | User-requested upload of regime_ifj_joint.py (80123c78…) | evaluationId 5f90fefc-fffb-4686-bb78-b3a47a86c2c9; outcome pending on dashboard |
+
+### Rounds 2–3 (user request 22:47 UTC: 10 more minutes, runner fine-tuning)
+
+Same pre-declared rule; parity and the round-1 winner were re-measured inside each grid, with identical results.
+- **Round 2** (36 configs; [cfg_joint2.json](results/cfg_joint2.json)): `TAKE_TH_G` {0.125, 0.15, 0.175, 0.2} × HB25 trigger {0.6, 0.8, 1.0} × time since mid change {50, 100, 200 ms}; cooldown 0, `VG_TH` 1.5. 29/36 are eligible, a broad plateau. The best min-gain is `TAKE_TH_G` 0.2, HB 1.0, 50 ms (+3089, vs +932 for round 1).
+- **Round 3** (18 configs past the grid edge; [cfg_joint3.json](results/cfg_joint3.json)): `TAKE_TH_G` 0.25–0.3 loses −5.7 to −7.4k on the late half, and HB 1.2/1.5 is worse. The round-2 winner stays best, so 0.2 is the upper edge of the good region. A more conservative plateau-centre neighbour is `TAKE_TH_G` 0.175 (min gain +2755, full 486256, WF 178807).
+
+| Config | dEarly | dLate | dWF | Full tape | WF (folds) | Penalty |
+| --- | ---: | ---: | ---: | ---: | --- | ---: |
+| IFJ parity | — | — | — | 480099 | 175644 | 917 |
+| round 1 (0.15, HB 0.8/100 ms) | +932 | +4116 | +3099 | 485147 | 178743 | 817 |
+| **round 2 selected (0.2, HB 1.0/50 ms)** | +3089 | +4092 | +3785 | **487280** | **179429** (34908, 53450, 44394, 22060, 24617) | 817 |
+
+Frozen [final/regime_ifj_joint2.py](final/regime_ifj_joint2.py), SHA-256 `f367bb37…cd83`, is byte-identical to runner upload `20261107T224912601164Z-afa8e6e5fa87`; standard CLI full tape 487280.05, penalty 816.95. Gain over IFJ: +1.5 % full tape, +2.2 % WF. Positive on early, late and WF, but all checks use the explored public tape. Not added to `active.json`; no submission.
+
+| UTC / attempt | Member / model / effort | Action | Result |
+| --- | --- | --- | --- |
+| 2026-11-07 22:48–22:55 / rounds 2–3 | LufyCZ / claude-opus-5-5 / xhigh | 36 + 18 configs on runner WF and full tape split early/late; same min-gain rule; freeze and CLI check | Selected 487280 full / 179429 WF; round-3 edge extension worse |
