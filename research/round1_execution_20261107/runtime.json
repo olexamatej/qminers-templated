@@ -1658,19 +1658,27 @@
     },
     "F35.prepare": {
       "state": "done",
-      "evidence": "experiments/r1-20261107-135748z-c004-standalone/preflight.json"
+      "valid": true,
+      "evidence": "experiments/r1-20261107-135748z-c004-standalone/summary.json",
+      "scope": "local worktree commit only; no main integration requested"
     },
     "F35.measure": {
-      "state": "planned",
-      "evidence": "experiments/r1-20261107-135748z-c004-standalone/preflight.json"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-135748z-c004-standalone/summary.json",
+      "scope": "local worktree commit only; no main integration requested"
     },
     "F35.evaluate": {
-      "state": "planned",
-      "evidence": "experiments/r1-20261107-135748z-c004-standalone/preflight.json"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-135748z-c004-standalone/summary.json",
+      "scope": "local worktree commit only; no main integration requested"
     },
     "F35.integrate": {
-      "state": "planned",
-      "evidence": "experiments/r1-20261107-135748z-c004-standalone/preflight.json"
+      "state": "integrated",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-135748z-c004-standalone/summary.json",
+      "scope": "local worktree commit only; no main integration requested"
     }
   },
   "environment": {
@@ -1791,9 +1799,17 @@
     "scope": "two TRAIN-only checks, local worktree only; no changes to frozen validation selection",
     "baseline": "20261107T132925000872Z-c686eaefeacb",
     "replay_limit": 2,
-    "replays_reserved": 2,
+    "replays_reserved": 0,
     "main_write": false,
     "validation_write": false,
-    "test_write": false
+    "test_write": false,
+    "status": "completed",
+    "runs": [
+      "20261107T140211006308Z-c500ada30b9a",
+      "20261107T140312728279Z-6df9a2989470"
+    ],
+    "summary": "experiments/r1-20261107-135748z-c004-standalone/summary.json",
+    "delivery": "strategies/inventory_market_maker_cap20.py",
+    "decision": "retain C004 lot20; standalone verified, lot10 sensitivity documented"
   }
 }

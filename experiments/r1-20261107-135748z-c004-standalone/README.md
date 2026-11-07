@@ -9,14 +9,19 @@ Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_2
 
 | Fáze | Stav |
 | --- | --- |
-| Příprava | [Hotovo](preflight.json) |
-| Měření | [Čeká](preflight.json) |
-| Vyhodnocení | [Čeká](preflight.json) |
-| Začlenění | [Čeká](preflight.json) |
+| Příprava | [Hotovo](summary.json) |
+| Měření | [Hotovo](summary.json) |
+| Vyhodnocení | [Hotovo](summary.json) |
+| Začlenění | [Začleněno](summary.json) |
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T135924395456Z-6f296d7bfd08](../runs/20261107T135924395456Z-6f296d7bfd08/outcome.json) | r1-20261107-135748z-c004-standalone-C001 | 362e8208 / train | Selhalo | — | — | — |
+| [20261107T135924446604Z-b59bc78f3cd2](../runs/20261107T135924446604Z-b59bc78f3cd2/outcome.json) | r1-20261107-135748z-c004-standalone-C002 | 362e8208 / train | Selhalo | — | — | — |
+| [20261107T140211006308Z-c500ada30b9a](../runs/20261107T140211006308Z-c500ada30b9a/outcome.json) | r1-20261107-135748z-c004-standalone-C001 | 362e8208 / train | Dokončeno | 87906 | 107 | 0 |
+| [20261107T140312728279Z-6df9a2989470](../runs/20261107T140312728279Z-6df9a2989470/outcome.json) | r1-20261107-135748z-c004-standalone-C002 | 362e8208 / train | Dokončeno | 71439 | 120 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -39,4 +44,28 @@ Parametry v průběhu měření nezměnit. Pending cancely drží rezervaci až 
 
 ## 3. Výsledky a rozhodnutí
 
-Měření zatím neprovedeno. Výsledky budou v existujícím trackeru; parent baseline se neopakuje, pokud kontext souhlasí. Finální soubor použít pouze po reprodukční kontrole. Bez submission/push/main merge.
+| Kandidát | TRAIN run | PnL | Δ baseline | sampled DD | Penalty | Filled IDs | Lots | I | Runtime s |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| C001 | [20261107T140211006308Z-c500ada30b9a](../runs/20261107T140211006308Z-c500ada30b9a/outcome.json) | 87906 | 0 | 107 | 0 | 23200 | 400634 | 20 | 26.700 |
+| C002 | [20261107T140312728279Z-6df9a2989470](../runs/20261107T140312728279Z-6df9a2989470/outcome.json) | 71439 | -16467 | 120 | 0 | 37746 | 350970 | 20 | 17.314 |
+
+C001 běžel s params `{}`. Všechny account metriky a PnL se přesně rovnají existující nativní baseline A014. Hashově jsou byte-identické také fills.csv,events.csv,book_deltas.csv,pnl.csv,trades.csv. [Přísný tracker compare](compare-standalone-baseline.json) prošel; žádná baseline se navíc nepočítala.
+
+| Varianta | Continuous TRAIN blok1 | Blok2 | Blok3 | Pending-risk bounds | Kontrol odeslání |
+|---|---:|---:|---:|---|---:|
+| C001 | 28756 | 29634 | 29516 | [-20,20] | 40114 |
+| C002 | 23393 | 23834 | 24212 | [-20,20] | 62039 |
+
+Lot10 zachoval 81.27% PnL lot20. PnL kleslo o16 467 (18.73%), objem o12.40%; sampled DD vzrostl107→120. Poloviční velikost jednotlivého orderu neznamená poloviční objem nebo riziko při stejném cap20 a více uskutečněných objednávkách. Všechny tři bloky zůstaly kladné. [Přísné párové srovnání](compare-lot10-lot20.json).
+
+**Rozhodnutí:** ponechat lot20/cap20. Standalone dodávka reprodukuje baseline. Lot10 je kladná lokální sizing kontrola, má ale nižší PnL a vyšší sampled DD. Žádné další ladění ani nové validation rozhodování; původní zmrazený výběr zůstává zachován. Jedna perturbace na známém TRAIN není statistický důkaz obecné robustnosti.
+
+## 4. Dodaný soubor a ověření
+
+- [Standalone lot20/cap20](../../strategies/inventory_market_maker_cap20.py) — jedna třída, volání konstruktoru bez argumentů, přesná byte-kopie skutečně změřeného snapshotu C001.
+- SHA-256 `ab0441c64f70784de35f579dd338d77ec738a36a605dd844f674e3b8996d8f26`.
+- [Strojové shrnutí](summary.json), [pending risk C001](risk-C001.json), [pending risk C002](risk-C002.json), [continuous bloky C001](blocks-C001.json), [continuous bloky C002](blocks-C002.json).
+- Ověření: AST shoda policy kromě dvou defaultů; import a no-arg konstrukce; dva skutečné nativní TRAIN replaye; strict compare s přesným kontextem; account/fill/cancel/remaining reconciliation a audit každého sendu. Široké starší testy nebyly opakovány.
+- Native moduly byly ověřeny proti neměnnému A014 snapshotu a zkopírovány pouze do ignorované části tohoto worktree. Sdílená `.venv` se používala pro čtení, bez uv sync, instalace nebo rebuild na main.
+- První dva starty byly přerušeny koordinátorem po zjištění souběžných replayů: exit130, bez úspěšného outcome/PnL tvrzení. Pokusy jsou v trackeru zachovány. Následné úspěšné běhy proběhly sériově s nice19 a jedním compute threadem.
+- Změny a registry zůstávají pouze na lokální větvi `research/round1-dag-execution-20261107`; main, běhy druhého vlákna a jeho reporty nebyly tímto doplňkem měněny. Žádný nový eval/validation/test, submission ani push.
