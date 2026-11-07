@@ -11,6 +11,7 @@ from experiment_tools.store import Store, read_json
 from experiment_tools.workflow import compare, comparison_table, doctor, scaffold
 from experiment_tools.catalog import catalog
 from experiment_tools.evaluation import EvaluationSpec, run_evaluation, make_plan, PROTOCOL_METHODS
+from experiment_tools.batch import run_batch
 
 
 def main():
@@ -59,6 +60,7 @@ def main():
     run.add_argument('--training-method', choices=('expanding', 'rolling', 'purged-kfold'), help='Default: expanding')
     run.add_argument('--training-window-us', type=int, help='Fixed rolling training duration; default: first training window')
     run.add_argument('--embargo-us', type=int, default=0, help='Extra gap beyond actual information-interval purging')
+    run.add_argument('--observe-execution', action='store_true', help='Store compact per-fold execution counts and digests')
     run.add_argument('--plan-only', action='store_true', help='Print fold timestamps without fitting, replay or run records')
     run.add_argument('--fit', choices=('auto', 'fixed', 'hb25-ols-v1'), default='auto')
     run.add_argument('--folds', type=int, default=5)
@@ -66,6 +68,11 @@ def main():
     run.add_argument('--model-available-us', type=int, default=0,
                      help='Availability provenance for an explicitly frozen learned model')
     run.add_argument('--timeout', type=float, default=900)
+    batch = sub.add_parser('batch', parents=[attributed],
+                           help='Evaluate candidates concurrently with the default five-fold train-only plan')
+    batch.add_argument('--config', type=Path, nargs='+', required=True)
+    batch.add_argument('--workers', type=int, default=2)
+    batch.add_argument('--timeout', type=float, default=900, help='Timeout for each complete evaluation')
     final = sub.add_parser('final', parents=[attributed], help='Explicitly open a reserved test for a frozen validation candidate')
     final.add_argument('--from', dest='parent', required=True)
     final.add_argument('--retry', help='Failed final attempt to retry, once, with the identical bundle')
@@ -86,7 +93,7 @@ def main():
             parser.error('--legacy-replay requires --split train or --split check')
     store = Store(args.root)
     try:
-        if args.command in ('new', 'run', 'final', 'note'):
+        if args.command in ('new', 'run', 'batch', 'final', 'note'):
             attribution = resolve_attribution(store.root, member=args.member, model=args.model,
                                               reasoning_effort=args.reasoning_effort)
             print(f'attribution: {attribution.member} / {attribution.model} / {attribution.reasoning_effort}',
@@ -118,6 +125,11 @@ def main():
             result = store.add_hypothesis(read_json(args.file)).model_dump()
         elif args.command == 'candidate':
             result = store.add_candidate(read_json(args.file)).model_dump()
+        elif args.command == 'batch':
+            result = run_batch(store, configs=args.config, attribution=attribution,
+                               workers=args.workers, timeout=args.timeout)
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return 0 if result['failed'] == 0 else 1
         elif args.command in ('run', 'final'):
             if args.command == 'run' and args.split is None:
                 if args.parent:
@@ -126,7 +138,7 @@ def main():
                 spec = EvaluationSpec(protocol=protocol, fit=args.fit, folds=args.folds,
                             initial_train_fraction=args.initial_train_fraction,
                             training_window_us=args.training_window_us, embargo_us=args.embargo_us,
-                            model_available_us=args.model_available_us)
+                            model_available_us=args.model_available_us, observe_execution=args.observe_execution)
                 if args.plan_only:
                     candidate = read_json(args.config)
                     dataset = store.dataset(candidate['dataset'])
@@ -141,7 +153,7 @@ def main():
                 return 0 if result['outcome']['status'] == 'completed' else 1
             if args.command == 'run':
                 if (args.training_method is not None or args.training_window_us is not None
-                        or args.embargo_us or args.plan_only):
+                        or args.embargo_us or args.plan_only or args.observe_execution):
                     raise ValueError('Training-method options cannot be combined with legacy --split')
                 print('protocol: legacy-single-window-v1 (explicit --split); not comparable to walk-forward',
                       file=sys.stderr)

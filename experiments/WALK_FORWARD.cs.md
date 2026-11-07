@@ -15,6 +15,22 @@ Každý fold má nový účet a strategii, market kniha a FIFO se rekonstruují 
 
 Expanding zůstává výchozí beze změny. Přepínač `--training-method rolling` používá stejná validační okna a pevnou délku trénování; `--training-method purged-kfold` dělí pouze zamčený train segment a smí trénovat také z budoucích bloků. Je to doplňková diagnostika, nikoli forward-only odhad. Každá metoda má samostatnou identitu protokolu a oddělený dashboard segment. [Společný návod](TRAINING.cs.md) ukazuje `--plan-only`, embargo, délku rolling okna a použití pro jiné strategie. Historické výsledky se kvůli této nadstavbě znovu nespouštějí.
 
+## Rychlé série kandidátů
+
+Zaregistrované kandidáty lze vyhodnotit souběžně na výchozích pěti expanding foldech:
+
+```bash
+uv run python experiment.py batch --workers 4 --config experiments/configs/moje-serie-*.json
+```
+
+Výchozí počet workerů je 2. Každý kandidát má vlastní proces, účet, seed, zdrojový snapshot a centrální záznam. Batch nastavuje jeden fold na kandidáta, aby se počet kandidátů nenásobil počtem souběžných foldů. Samostatný `run` dál používá paralelní foldy řízené přes `QMINERS_FOLD_JOBS`. Timeout platí pro celou evaluaci jednoho kandidáta. Výstup obsahuje všechny výsledky a chyby; selhání jednoho kandidáta nezruší ostatní. Pokud některý kandidát selže, příkaz vrátí nenulový exit code. Batch používá pouze train a neotevírá validation ani test.
+
+HB25 features a foldové fity se automaticky sdílejí mezi kompatibilními běhy a worktrees stejného uživatele. Změna obchodního parametru je znovu nevytváří. Klíče zahrnují příslušné zdroje, prostředí, toolchain, hash datasetu a konec dostupného prefixu. Fit navíc zahrnuje přesný fold. Změna těchto vstupů vytvoří nový klíč. Hotové artefakty se kontrolují podle hashů; poškozená cache se sestaví znovu. Souběžní zapisovači stejného klíče čekají na jediný kompletní výsledek.
+
+Trénovací cache standardně leží v systémovém dočasném adresáři pod `qminers-experiment-cache-<uid>`. Cestu lze změnit přes `QMINERS_CACHE_DIR`. Nastavení `QMINERS_CACHE=0` vypne cache features a fitů. Native build dál používá existující cache v `build_native.py`, řízenou přes `QMINERS_NATIVE_CACHE`; hodnota `off` vypne její používání. Trénovací cache nemaže starší klíče automaticky. Její odstranění mezi běhy neodstraní záznamy experimentů.
+
+Záznam `performance.json` a pole `performance` v `outcome.json` obsahují doby přípravy a stavy trénovací cache `hit`, `miss` nebo `disabled`. `backend`, `prepare` a `folds_wall` měří skutečně uplynulý čas. `fit` a `replay` jsou součty časů jednotlivých foldů, které při souběhu mohou přesáhnout `folds_wall`. Původní `evaluation_result.json` i ekonomické foldové artefakty si zachovávají svůj formát. První běh nových vstupů stále platí jejich přípravu. Replay a obchodní stav se mezi kandidáty nesdílejí. Po změně runneru zaregistruj nové kandidáty se současnými zdroji; původní zmrazené konfigurace a běhy nepřepisuj.
+
 ## Fit modelu
 
 `--fit auto` rozpozná přesnou existující HB25 implementaci v HB1, G, V a HB5. Převezme feature extraction a OLS z dokončené HB5 CV studie, fituje de-meaned target a před každým oknem nahradí jen `COEF` a `INTERCEPT`. Parametry obchodování zůstanou zmrazené. Všechny feature/label informační intervaly musejí ležet uvnitř trénovacího prefixu; zaznamenává se i delší závislost posledního cenového pohybu. Změna `_features` vyžaduje odpovídající a ověřenou změnu trénovacího adaptéru.
@@ -47,3 +63,5 @@ Native backend se sestaví jednou ze zachycených zdrojů. Celý batch má nejv�
 Dashboard odděluje nové záznamy do `walk-forward`, aby se nemíchaly s původním train leaderboardem. Samostatné křivky jsou v jednotlivých foldech; nejsou vydávány za jednu souvislou obchodní historii. Plné fill logy a post-fill markouty tento rychlý evaluátor nesbírá. Pro takovou diagnostiku proveď samostatný zmrazený replay s plnými logy.
 
 Walk-forward řeší čas fitu, nikoli předchozí výběr politiky na stejných datech. Všechny varianty, včetně neúspěšných, započítej do tuning budgetu. Public Round 1 je prozkoumaná vývojová evidence a je archivovaná. Nové experimenty a baseline spouštěj na Round 2 (`experiment.py new <id> --dataset 88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4`); čísla z Round 1 walk-forwardu se s Round 2 nesčítají ani neřadí do jednoho pořadí.
+
+Volitelné `--observe-execution` přidá do každého foldu `execution.json`: počty submit/cancel/modify, private statusů, matchů a lotů, ordered SHA-256 obou streamů a run/fold/source identitu. Observer nemění standalone strategii ani veřejný callback. Není to plný fill log; markout/queue/races zůstávají unavailable. `metadata.json` uvádí wall time samotného replaye a process peak RSS v KiB na Linuxu (může zahrnovat dřívější práci workeru). Vypnutí observeru je default; legacy replay tento flag nepřijímá.

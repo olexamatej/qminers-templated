@@ -29,5 +29,7 @@ PY
 (cd repo; ../runtime/venv/bin/python -c "from simulator.simulator import ExchangeSimulator; assert ExchangeSimulator.__module__ == 'simulator._engine_native'")
 runtime/venv/bin/python repo/runner/service.py --repo repo --state state --runtime runtime --secret-file secret > service.log 2>&1 &
 api_pid=$!
-trap 'kill "$api_pid" 2>/dev/null || true' EXIT
+runtime/venv/bin/python repo/runner/dashboard.py --state state --secret-file secret --upstream 8765 > dashboard.log 2>&1 &
+dashboard_pid=$!
+trap 'kill "$api_pid" "$dashboard_pid" 2>/dev/null || true' EXIT
 wait "$api_pid"

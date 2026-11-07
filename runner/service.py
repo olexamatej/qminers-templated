@@ -56,10 +56,12 @@ def sandbox_command(runtime, root):
 class Server(ThreadingHTTPServer):
     daemon_threads = True
 
-    def __init__(self, address, repo, state, runtime, secret):
+    def __init__(self, address, repo, state, runtime, secret, workers=32):
         super().__init__(address, Handler)
         self.repo, self.state, self.runtime, self.secret = repo, state, runtime, secret
-        self.busy = threading.Lock()
+        self.workers = workers
+        self.busy = threading.BoundedSemaphore(workers)
+        self.running = set()
 
     def execute(self, directory):
         try:
@@ -94,6 +96,7 @@ class Server(ThreadingHTTPServer):
         except Exception as error:
             self.save(directory.name, {'outcome': {'status': 'failed', 'error': str(error)}})
         finally:
+            self.running.discard(directory.name)
             self.busy.release()
 
     def save(self, job, value):
@@ -131,7 +134,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         route = self.route()
         if route == 'health':
-            return self.reply(200, {'status': 'ok', 'busy': self.server.busy.locked(),
+            return self.reply(200, {'status': 'ok', 'busy': len(self.server.running) >= self.server.workers,
+                                    'active_evaluations': len(self.server.running),
+                                    'max_parallel_evaluations': self.server.workers,
                                     'protocol': 'expanding-walk-forward-v1', 'folds': 5,
                                     'initial_train_fraction': 0.375, 'dataset': DATASET})
         if route and re.fullmatch(r'jobs/[a-f0-9]{32}', route):
@@ -161,7 +166,7 @@ class Handler(BaseHTTPRequestHandler):
         except (ValueError, SyntaxError, UnicodeError) as error:
             return self.reply(400, {'error': str(error)})
         if not self.server.busy.acquire(blocking=False):
-            return self.reply(409, {'error': 'An evaluation is running; retry after it finishes'})
+            return self.reply(409, {'error': 'All evaluation slots are occupied; retry later'})
         job = uuid.uuid4().hex
         directory = self.server.state / job
         try:
@@ -169,8 +174,10 @@ class Handler(BaseHTTPRequestHandler):
             (directory / 'strategy.py').write_bytes(source)
             (directory / 'upload.json').write_text(json.dumps(meta))
             self.server.save(job, {'outcome': {'status': 'running'}})
+            self.server.running.add(job)
             threading.Thread(target=self.server.execute, args=(directory,), daemon=True).start()
         except Exception:
+            self.server.running.discard(job)
             self.server.busy.release()
             raise
         self.reply(202, {'job': job, 'poll': f'/{self.server.secret}/jobs/{job}'})
@@ -181,7 +188,10 @@ def main():
     for name in ('repo', 'state', 'runtime', 'secret-file'):
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--port', type=int, default=8765)
+    parser.add_argument('--workers', type=int, default=32, help='Maximum simultaneous evaluations (five folds each)')
     args = parser.parse_args()
+    if args.workers < 1:
+        parser.error('--workers must be positive')
     args.state.mkdir(parents=True, exist_ok=True)
     secret = args.secret_file.read_text().strip()
     if not re.fullmatch(r'[a-f0-9]{64}', secret):
@@ -191,7 +201,7 @@ def main():
         if json.loads(path.read_text()).get('outcome', {}).get('status') == 'running':
             path.write_text(json.dumps({'outcome': {'status': 'failed', 'error': 'Service restarted'}}))
     Server(('127.0.0.1', args.port), args.repo.resolve(), args.state.resolve(),
-           args.runtime.resolve(), secret).serve_forever()
+           args.runtime.resolve(), secret, args.workers).serve_forever()
 
 
 if __name__ == '__main__':
