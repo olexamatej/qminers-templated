@@ -1,0 +1,51 @@
+[
+{
+"name": "e2_i60_r50",
+"params": {
+"EDGE2": 1.0,
+"PULL_INC_TH": 0.6,
+"PULL_RED_TH": 0.5
+}
+},
+{
+"name": "e2_i60_r55",
+"params": {
+"EDGE2": 1.0,
+"PULL_INC_TH": 0.6,
+"PULL_RED_TH": 0.55
+}
+},
+{
+"name": "e2_i65_r60",
+"params": {
+"EDGE2": 1.0,
+"PULL_INC_TH": 0.65,
+"PULL_RED_TH": 0.6
+}
+},
+{
+"name": "e2_i70_r60",
+"params": {
+"EDGE2": 1.0,
+"PULL_INC_TH": 0.7,
+"PULL_RED_TH": 0.6
+}
+},
+{
+"name": "e2_i60_r60_imp40",
+"params": {
+"EDGE2": 1.0,
+"PULL_INC_TH": 0.6,
+"PULL_RED_TH": 0.6,
+"IMP_RED_TH": 0.4
+}
+},
+{
+"name": "e2_i70_r55",
+"params": {
+"EDGE2": 1.0,
+"PULL_INC_TH": 0.7,
+"PULL_RED_TH": 0.55
+}
+}
+]

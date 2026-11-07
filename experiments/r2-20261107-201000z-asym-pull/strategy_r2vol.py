@@ -64,7 +64,7 @@ class HybridTakeReplace(BaseStrategy):
     ORDER_SIZE = 200
     MAX_ORDERS = 5
     EDGE = 0.15
-    EDGE2 = 0.5
+    EDGE2 = 1.0
     QI_SCALE = 1.0
     MAX_IMPROVE = 1
     MAX_DEPTH = 2
@@ -101,8 +101,10 @@ class HybridTakeReplace(BaseStrategy):
     # INC/RED set it replaces the symmetric PULL_TH block: the inventory-increasing side is pulled
     # at PULL_INC_TH, the inventory-reducing side only at PULL_RED_TH (0 = never pull exits).
     # Defaults 0 = off (identical to hybrid_mm_hb5_r2vol, forecast code untouched).
-    PULL_INC_TH = 0.0
-    PULL_RED_TH = 0.0
+    # Remote refit sweep: any tightening below 0.6 or loosening of the exit pull loses; the flat
+    # optimum INC 0.7 / RED 0.6 beats the EDGE2-only reference by +10 (noise) -> effectively neutral.
+    PULL_INC_TH = 0.7
+    PULL_RED_TH = 0.6
     INV_PULL_FRAC = 0.0         # 0 = off; |inv| > this * MAX_POS -> any adverse pred pulls the increasing side
     IMP_RED_TH = 0.0            # 0 = off; spread >= 2 and side*pred > this -> improving quote 1 tick inside the spread
     FAIR_K = 0.75
