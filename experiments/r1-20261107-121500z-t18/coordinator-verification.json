@@ -1,0 +1,18 @@
+{
+  "status": "pass",
+  "checks": [
+    "frozen strategy SHA; TRAIN request; terminal accounting",
+    "every fill cash/inventory independently reconstructed; cap20"
+  ],
+  "run": "20261107T123924222920Z-86e76db35419",
+  "fill_count": 17572,
+  "volume": 17572,
+  "cash": 22942,
+  "inventory": -2,
+  "max_abs_inventory": 20,
+  "limitations": [
+    "sampled drawdown may miss intrasecond losses",
+    "pnl_se is not significance interval",
+    "TRAIN only"
+  ]
+}

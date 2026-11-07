@@ -1,0 +1,6 @@
+{
+  "conclusion": "supported",
+  "created_utc": "2026-11-07T12:45:59.909565+00:00",
+  "run": "20261107T123924222920Z-86e76db35419",
+  "text": "TRAIN T18 C001: PnL +2836 proti kompatibilní nulové kontrole T17, sampled drawdown 532, penalty 0, inventory -2, volume 17572, max abs inventory 20. Každý fill účetně rekonstruován; cash 22942 + terminal sweep -20106 = 2836. Podporuje základní maker na train; není unseen záruka. pnl_se 957.28 není interval významnosti. Další test: continuous příspěvky tří 40min bloků a skutečné fill markouty 0.1/1/5s, expozice a fee stress bez nového replaye."
+}
