@@ -37,7 +37,8 @@ DEFINITIONS = {
 }
 EOF_TEXT = ('Poslední bod PnL na čase posledního market eventu obsahuje final_pnl včetně EOF doběhu; '
             'nejde o čistě kauzální stav v tomto čase.')
-LABELS = {'replacement-tape-20261107': 'Vývojová páska · 7. 11.', 'round-1-public-20261107': 'Round 1 · 7. 11.'}
+LABELS = {'replacement-tape-20261107': 'Vývojová páska · 7. 11.', 'round-1-public-20261107': 'Round 1 · archiv',
+          'round-2-public-20261107': 'Round 2 · 7. 11.'}
 
 
 def safe_markdown(text):
@@ -63,7 +64,7 @@ class Api:
         if not datasets:
             abort(404, 'V experiments/datasets/ není registrovaný dataset.')
         if dataset_id is None:
-            return datasets, next(iter(datasets.values()))
+            return datasets, datasets.get(market.CURRENT) or next(iter(datasets.values()))
         if dataset_id not in datasets:
             abort(404, 'Neznámý dataset')
         return datasets, datasets[dataset_id]
@@ -139,7 +140,8 @@ class Api:
     def state(self):
         datasets = self.sources.datasets()
         result = []
-        for dataset in datasets.values():
+        # Current round first: the frontend opens the first dataset when the URL names none.
+        for dataset in sorted(datasets.values(), key=lambda d: d['id'] != market.CURRENT):
             artifact = market.load(self.sources, dataset)
             locked = not self.sources.opening(dataset)
             result.append({
