@@ -5,11 +5,15 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: LufyCZ · gpt-6-astra · xhigh.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T211329365868Z-83eddbb91fa0](../runs/20261107T211329365868Z-83eddbb91fa0/outcome.json) | r2-20261107-211218z-zx6-hb8-refit-Zx6-hb8 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 9324.23 | 41813 | 437.77 |
+| [20261107T211351117784Z-919837c6ab74](../runs/20261107T211351117784Z-919837c6ab74/outcome.json) | r2-20261107-211218z-zx6-hb8-refit-Zx6-hb5 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 14498.9 | 42910 | 545.13 |
+| [20261107T211401761695Z-699841206764](../runs/20261107T211401761695Z-699841206764/outcome.json) | r2-20261107-211218z-zx6-hb8-refit-Zx6-refit | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | -2970.78 | 50459.1 | 1306.78 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -36,8 +40,30 @@ Fixed controls use documented historical artifact availability at67us, no coeffi
 
 ## 3. Actual results
 
-**NEPOTVRDENÉ / not run.** Decision pending. Next parent chosen only after evaluating the criterion; a rejected refit cannot silently become a promoted baseline. Zx7 may compare normalization to this refit as an experimental ablation, with original HB8 retained as control and acceptance still required.
+**Archive: preregistered trading criterion failed.** Next parent chosen only after evaluating the criterion; a rejected refit cannot silently become a promoted baseline. Zx7 may compare normalization to this refit as an experimental ablation, with original HB8 retained as control and acceptance still required.
 
 | UTC | Member / model / effort | Attempt | Result |
 | --- | --- | --- | --- |
 | 2026-11-07T21:12:18.488336+00:00 | LufyCZ / gpt-6-astra / xhigh | Preregistration | not run |
+
+### Complete remote results and decision
+
+[All three attempts](remote-runs.json), [refit comparison](compare-refit.json), [HB5 comparison](compare-hb5.json), [remote provenance](remote-provenance.json). All three batches completed, no failure/timeout/retry or sweep.
+
+| Fold | Frozen HB8 PnL | Refit PnL | Paired delta | Fit rows | Sampled prediction MSE fixed / refit | Base/U rank |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 11353.00 | 16946.00 | +5593.00 | 25440 | 9.7455 / 9.0809 | 26/131 |
+| 2 | -25763.00 | -38629.12 | -12866.12 | 33922 | 13.3405 / 13.3506 | 26/131 |
+| 3 | -8962.77 | -10573.62 | -1610.85 | 42414 | 9.4991 / 9.4804 | 26/131 |
+| 4 | 11867.00 | 6256.00 | -5611.00 | 50910 | 8.8608 / 9.5290 | 26/131 |
+| 5 | 20830.00 | 23029.96 | +2199.96 | 59398 | 9.0967 / 8.8358 | 26/131 |
+
+Total frozen HB8 PnL 9324.23; refit -2970.78; paired delta -12295.01; positive folds 2/5. Penalty 437.77 → 1306.78; worst fold -25763.00 → -38629.12; max sampled fold drawdown 41813.00 → 50459.12 (+20.68%). HB5 remains the secondary fixed control at 14498.87.
+
+Batch wall times: HB8 20.50s, HB5 9.54s, refit 119.13s, including fit/extraction. Timing breakdown, process RSS, full models/intercepts/blend, actual information intervals and prediction diagnostics are in runner records. No coefficient from score labels enters the fit. Counts/ranks and any sparse fallback are explicit in fit.json.
+
+**Archive.** The mechanism is causal and reproducible but this particular raw-unit recipe does not meet any trading promotion criterion. It does not establish that all possible HB8 refits fail. Original HB8 remains the accepted control. Zx7 must be a separately registered normalized-fit hypothesis against original HB8 plus this rejected raw-fit ablation; none of Zx6's fitted weights are applied to changed units or silently promoted. No alpha activation/submission. T1 not evaluated; public development evidence only.
+
+| UTC | Member / model / effort | Attempt | Result |
+| --- | --- | --- | --- |
+| 2026-11-07T21:17:43.748995+00:00 | LufyCZ / gpt-6-astra / xhigh | Three complete remote five-fold batches | Archive refit; original HB8 control retained |
