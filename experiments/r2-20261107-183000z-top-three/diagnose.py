@@ -143,14 +143,20 @@ def main():
          'tail_forecast': forecast((np.abs(s[:, 4]) > .6) & (s[:, 2] == 1)),
          'quote_markouts': markouts(fills[:, 7] != 8), 'ioc_markouts': markouts(fills[:, 7] == 8),
          'blocks': blocks}
+    bulk = ROOT / 'logs/r2-diagnostics' / out.name
+    bulk.mkdir(parents=True, exist_ok=False)
+    artifacts = {}
     for filename, header, rows in (
         ('mids.csv', ('timestamp_us', 'mid'), mids),
         ('samples.csv', ('timestamp_us', 'mid', 'spread', 'inventory', 'prediction', 'calibration_ratio'), samples),
         ('fills.csv', ('timestamp_us', 'sign', 'price', 'quantity', 'ahead', 'prediction', 'inventory_before', 'order_kind', 'bid', 'ask'), strategy.diag)):
-        with (out / filename).open('x', newline='') as stream:
+        with (bulk / filename).open('x', newline='') as stream:
             writer = csv.writer(stream)
             writer.writerow(header)
             writer.writerows(rows)
+        artifacts[filename] = {'path': str((bulk / filename).relative_to(ROOT)),
+                               'sha256': hashlib.sha256((bulk / filename).read_bytes()).hexdigest()}
+    save(out / 'artifacts.json', artifacts)
     save(out / 'outcome.json', summary)
     print(json.dumps({'directory': str(out), **summary}), flush=True)
 
