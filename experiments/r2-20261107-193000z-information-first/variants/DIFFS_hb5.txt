@@ -51,3 +51,13 @@
 >     TSL_MIN_US = 0      # track V: no take within this long after a mid change
 >     OPPQ_LO = 0              # track V: no take when the taken touch has fewer market lots
 >     CAL_MODE = 0              # track V: online tail calibration of the take threshold (0 = off)
+== tc_depth1.py vs hb5_tsl0_cal0.py
+65c65
+<     MAX_DEPTH = 2
+---
+>     MAX_DEPTH = 1
+== tc_depth0.py vs hb5_tsl0_cal0.py
+65c65
+<     MAX_DEPTH = 2
+---
+>     MAX_DEPTH = 0
