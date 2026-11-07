@@ -1,9 +1,23 @@
 {
-  "artifacts": [],
-  "candidate": "r2-20261107-201000z-spike-ladder-best",
-  "dataset": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
-  "hypothesis_revision": "r2-20261107-201000z-spike-ladder-r1",
-  "params": {},
-  "seed": 0,
-  "strategy": "experiments/r2-20261107-201000z-spike-ladder/strategy.py"
+ "artifacts": [],
+ "candidate": "r2-20261107-201000z-spike-ladder-best",
+ "claim": "Frozen: ladder overlay default-off; file reproduces hybrid_mm_hb5_r2vol exactly (97133). Overlay thesis rejected.",
+ "constants": {
+  "LADDER_ON": false,
+  "NOTE": "all 19 remote ladder-on configs below parity 97133 and e2 103573; ships default-off"
+ },
+ "dataset": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+ "fit_mode": "runner default (forecast refit per fold, like hybrid_mm_hb5_r2vol)",
+ "hypothesis_revision": "r2-20261107-201000z-spike-ladder-r1",
+ "outcome": {
+  "baseline_run_id": "hybrid_mm_hb5_r2vol parity",
+  "decision": "rejected",
+  "run_id": "20261107T212835166652Z-d8da0feef280",
+  "walk_forward_pnl": 97133.0
+ },
+ "params": {},
+ "protocol_note": "Remote walk-forward, 5 folds, refit per fold. Local s1/s2 history vs 32702.87 kept for discovery only.",
+ "seed": 0,
+ "strategy": "experiments/r2-20261107-201000z-spike-ladder/strategy.py",
+ "strategy_file": "experiments/r2-20261107-201000z-spike-ladder/strategy_r2vol.py"
 }

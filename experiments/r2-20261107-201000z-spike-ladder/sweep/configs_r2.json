@@ -1,0 +1,43 @@
+[
+ {
+  "name": "L-d5-s10-b25-t30",
+  "params": {
+   "EDGE2": 1.0,
+   "LADDER_ON": true,
+   "LADDER_SIZE": 10,
+   "LADDER_BUDGET": 25,
+   "LADDER_EXIT_S_US": 30000000
+  }
+ },
+ {
+  "name": "L-d5-s10-b25-t120",
+  "params": {
+   "EDGE2": 1.0,
+   "LADDER_ON": true,
+   "LADDER_SIZE": 10,
+   "LADDER_BUDGET": 25,
+   "LADDER_EXIT_S_US": 120000000
+  }
+ },
+ {
+  "name": "L-d12-s10-b25-t30",
+  "params": {
+   "EDGE2": 1.0,
+   "LADDER_ON": true,
+   "LADDER_DEPTH": 12,
+   "LADDER_SIZE": 10,
+   "LADDER_BUDGET": 25,
+   "LADDER_EXIT_S_US": 30000000
+  }
+ },
+ {
+  "name": "L-d5-s10-b25-x2",
+  "params": {
+   "EDGE2": 1.0,
+   "LADDER_ON": true,
+   "LADDER_SIZE": 10,
+   "LADDER_BUDGET": 25,
+   "LADDER_EXIT_TICKS": 2
+  }
+ }
+]
