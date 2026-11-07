@@ -1,0 +1,11 @@
+{
+  "based_on_runs": [],
+  "change_reason": null,
+  "claim": "Resting orders DEPTH ticks behind each touch, exiting at entry +/- REVERT or by IOC after 3 s, has positive train PnL (penalty < 0.5%) for at least one of D4R2, D3R1, D6R3, D8R4, and the best is positive on validation.",
+  "created_utc": "2026-11-07T15:25:24.686187+00:00",
+  "id": "r1-20261107-152413z-sweep-fade",
+  "parent": null,
+  "rationale": "Multi-level aggressive sweeps overshoot the efficient price and partly revert within seconds; deep orders only fill on such sweeps.",
+  "revision": 1,
+  "success_criterion": "Best of 4 pre-listed settings > 0 on train with penalty < 0.5% of PnL, and > 0 on validation; otherwise reject."
+}

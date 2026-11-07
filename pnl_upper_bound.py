@@ -1,6 +1,6 @@
 """Exact static-market optimum; an upper bound for flat-ending simulator PnL.
 
-Run: python pnl_upper_bound.py data/round1.csv.gz
+Run: python pnl_upper_bound.py data/archive/round1_ARCHIVED_DO_NOT_USE.csv.gz
 This is not the attainable maximum under the simulator's execution rules.
 """
 

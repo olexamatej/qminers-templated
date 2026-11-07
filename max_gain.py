@@ -27,7 +27,7 @@ engine's own result, so it is achievable by construction.
    reruns. The best simulator PnL is the answer.
 
 Usage:
-    uv run python max_gain.py data/round1.csv --output /tmp/max_gain.json
+    uv run python max_gain.py data/archive/round1_ARCHIVED_DO_NOT_USE.csv --output /tmp/max_gain.json
 """
 
 from __future__ import annotations

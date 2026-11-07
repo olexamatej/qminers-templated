@@ -277,7 +277,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--input', type=Path, required=True, help='Source CSV or CSV.GZ')
     ap.add_argument('--out-dir', type=Path, default=Path('data/lob_synthetic'))
-    ap.add_argument('--train-end', type=float, default=7200.0, help='Exclusive cutoff (seconds)')
+    ap.add_argument('--train-end', type=float, default=3600.0,
+                    help='Exclusive cutoff (seconds); 3600 is the end of the locked Round 2 train')
     ap.add_argument('--warmup', type=float, default=60.0)
     ap.add_argument('--interval', type=float, default=1.0)
     ap.add_argument('--horizon', type=float, default=5.0)

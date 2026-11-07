@@ -46,4 +46,4 @@ Native backend se sestaví jednou ze zachycených zdrojů. Celý batch má nejv�
 
 Dashboard odděluje nové záznamy do `walk-forward`, aby se nemíchaly s původním train leaderboardem. Samostatné křivky jsou v jednotlivých foldech; nejsou vydávány za jednu souvislou obchodní historii. Plné fill logy a post-fill markouty tento rychlý evaluátor nesbírá. Pro takovou diagnostiku proveď samostatný zmrazený replay s plnými logy.
 
-Walk-forward řeší čas fitu, nikoli předchozí výběr politiky na stejných datech. Všechny varianty, včetně neúspěšných, započítej do tuning budgetu. Public Round 1 je prozkoumaná vývojová evidence.
+Walk-forward řeší čas fitu, nikoli předchozí výběr politiky na stejných datech. Všechny varianty, včetně neúspěšných, započítej do tuning budgetu. Public Round 1 je prozkoumaná vývojová evidence a je archivovaná. Nové experimenty a baseline spouštěj na Round 2 (`experiment.py new <id> --dataset 88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4`); čísla z Round 1 walk-forwardu se s Round 2 nesčítají ani neřadí do jednoho pořadí.

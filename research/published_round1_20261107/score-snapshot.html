@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;color:var(--foreground);font-family:var(--font-sans)}
+p{font-size:13px;color:var(--muted-foreground);line-height:1.5}
+.chart{height:160px;display:grid;gap:16px;align-content:center}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr) 72px;align-items:center;gap:12px;font-size:13px}
+.track{height:22px;background:var(--secondary);border-radius:3px}
+.bar{height:22px;background:var(--chart-1);border-radius:3px}
+.value{text-align:right;font-variant-numeric:tabular-nums}
+a{color:var(--primary)}
+</style></head><body>
+<strong>Published public-score snapshot</strong>
+<p>34 teams · best PnL per team · last observation 15:27:15 Prague time, 7 Nov 2026</p>
+<div class="chart" role="img" aria-label="Mean best team PnL 344195, median 363894, leader 650611. These are published public backtest scores, not private scores.">
+<div class="row"><span>Mean</span><div class="track"><div class="bar" style="width:52.9034%"></div></div><span class="value">344,195</span></div>
+<div class="row"><span>Median</span><div class="track"><div class="bar" style="width:55.9311%"></div></div><span class="value">363,894</span></div>
+<div class="row"><span>Leader</span><div class="track"><div class="bar" style="width:100%;background:var(--chart-2)"></div></div><span class="value">650,611</span></div>
+</div>
+<p>Source: <a href="https://claude.ai/artifact/BsvMM3h2WtDUmcDYNRjUi8">Round 1 Live Screen</a>. Not directly comparable with our shorter local runs; private backtests decide final ranking.</p>
+</body></html>
