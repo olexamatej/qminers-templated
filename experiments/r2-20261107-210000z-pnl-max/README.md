@@ -45,3 +45,5 @@ Not run. Central runner records will retain every attempt, source identity, para
 | UTC / attempt | Member / model / effort | Action | Result |
 | --- | --- | --- | --- |
 | 2026-11-07 20:56 / registration | LufyCZ / gpt-6.1-sol / high | Read parent evidence and register train-only PnL objective | not run |
+
+Initial C001–C030 batch failed before replay: missing worktree dataset cache. No economic metrics. Corrected cache link and baked constants into standalone D001–D030 files (loader passes params to constructors, while parent intentionally has no arguments). Static assertions checked every generated constant. Failed runner records retained.
