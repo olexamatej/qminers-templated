@@ -1,0 +1,7 @@
+{
+  "source_commit": "e806d6669035efd43a8e90881da5b932958cf564",
+  "bundle_sha256": "a934388a272eafac88ddca5f692d4dd381bd0c14e10110a9a173e2fc1e4454c4",
+  "slurm_allocation": "50934",
+  "remote_directory": "/scratch/project/atr-26-7/xwitpe00/qminers-runner/zx/r2-20261107-214320z-zx9-huber-gate",
+  "command": "python3 launch.py; existing runner sandbox_command + srun; bootstrap invokes experiment.py"
+}

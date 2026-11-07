@@ -1,0 +1,2235 @@
+[
+  {
+    "name": "baseline-vol",
+    "candidate": "r2-20261107-205000z-channel-break-short-baseline-vol",
+    "params": {},
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/baseline-vol.py",
+    "sha256": "1c3f9358d1cbae937015b5cf5c00bb3c2b5fadb0d8b6409b8c53e89edd7caa2c"
+  },
+  {
+    "name": "baseline-hb5",
+    "candidate": "r2-20261107-205000z-channel-break-short-baseline-hb5",
+    "params": {},
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/baseline-hb5.py",
+    "sha256": "f2747b98c75305e9d73efcecb9fdb62bce862259ee73be3e5bfa43cc7609bd58"
+  },
+  {
+    "name": "baseline-r2ref",
+    "candidate": "r2-20261107-205000z-channel-break-short-baseline-r2ref",
+    "params": {},
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/baseline-r2ref.py",
+    "sha256": "b48141d6853a25e3e6689d35f9ed4fd4e54f52a06fe3d103c32e7e28287d5d01"
+  },
+  {
+    "name": "disabled-parity",
+    "candidate": "r2-20261107-205000z-channel-break-short-disabled-parity",
+    "params": {},
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/disabled-parity.py",
+    "sha256": "ff18f164ae397357fef6e31f3bf40fd2444168e8c26f2bcbd0db0f7268b79f96"
+  },
+  {
+    "name": "s-w1-b0p5-h0p25-q25-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w1-b0p5-h0p25-q25-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 0.5,
+      "CB_HOLD_US": 250000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w1-b0p5-h0p25-q25-a2.py",
+    "sha256": "036d7d0c027f7ae191069225e296ec7e89568e021e3439cb1a67ef014e30f82f"
+  },
+  {
+    "name": "s-w1-b0p5-h0p25-q25-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w1-b0p5-h0p25-q25-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 0.5,
+      "CB_HOLD_US": 250000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w1-b0p5-h0p25-q25-a3.py",
+    "sha256": "8fb5bd5d4ba6d64e550d385d1ea933da507e7e2d0e0c31fb3608df3b60c12f70"
+  },
+  {
+    "name": "s-w1-b0p5-h0p25-q75-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w1-b0p5-h0p25-q75-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 0.5,
+      "CB_HOLD_US": 250000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w1-b0p5-h0p25-q75-a2.py",
+    "sha256": "8d5aef1a365c9291a8b6f54026045710644f5dbec0926937b078883dc0f1ae9c"
+  },
+  {
+    "name": "s-w1-b0p5-h0p25-q75-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w1-b0p5-h0p25-q75-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 0.5,
+      "CB_HOLD_US": 250000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w1-b0p5-h0p25-q75-a3.py",
+    "sha256": "9a92dc404cd5e89ce7036031c068a3e2c96271999396e759e0b22266a7378b63"
+  },
+  {
+    "name": "s-w1-b0p5-h1-q25-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w1-b0p5-h1-q25-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 0.5,
+      "CB_HOLD_US": 1000000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w1-b0p5-h1-q25-a2.py",
+    "sha256": "42bbabb90909246391c7695d865c8f2258bdf023f7121acf8a1042bc9281b3d6"
+  },
+  {
+    "name": "s-w1-b0p5-h1-q25-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w1-b0p5-h1-q25-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 0.5,
+      "CB_HOLD_US": 1000000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w1-b0p5-h1-q25-a3.py",
+    "sha256": "55478a3387406d94804e5091cfd52a369e596e8d081ba4c3b54ccc0aafd26251"
+  },
+  {
+    "name": "s-w1-b0p5-h1-q75-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w1-b0p5-h1-q75-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 0.5,
+      "CB_HOLD_US": 1000000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w1-b0p5-h1-q75-a2.py",
+    "sha256": "846eb89e8bda69028e9d7f4ff67db30a08e0a1c1925934e4cfdc55aa9b85a741"
+  },
+  {
+    "name": "s-w1-b0p5-h1-q75-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w1-b0p5-h1-q75-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 0.5,
+      "CB_HOLD_US": 1000000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w1-b0p5-h1-q75-a3.py",
+    "sha256": "4e97aa4e95a5282766062756d3ebb2c5e5aa1e1bce2c8646ad8bf88132734fe6"
+  },
+  {
+    "name": "s-w1-b0p5-h3-q25-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w1-b0p5-h3-q25-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 0.5,
+      "CB_HOLD_US": 3000000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w1-b0p5-h3-q25-a2.py",
+    "sha256": "5bff0ca2e198b15a08f234801c373b0fce291c667c4e1f62eeb6efa814ab33be"
+  },
+  {
+    "name": "s-w1-b0p5-h3-q25-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w1-b0p5-h3-q25-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 0.5,
+      "CB_HOLD_US": 3000000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w1-b0p5-h3-q25-a3.py",
+    "sha256": "dafcd502daf0dcc7b15c0e3bd34ceb4158db3d46de9dedff6574f778aebf0f4f"
+  },
+  {
+    "name": "s-w1-b0p5-h3-q75-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w1-b0p5-h3-q75-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 0.5,
+      "CB_HOLD_US": 3000000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w1-b0p5-h3-q75-a2.py",
+    "sha256": "b248fb607c8e8b6f38f371e68fafdc9f9f9b6cb2ec6dd7b72d9b7ec441e4e5d1"
+  },
+  {
+    "name": "s-w1-b0p5-h3-q75-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w1-b0p5-h3-q75-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 0.5,
+      "CB_HOLD_US": 3000000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w1-b0p5-h3-q75-a3.py",
+    "sha256": "8d851aaf47ccba0f9a590266d4a8afa85746f3efb3d51cf65d1f24075ee3220c"
+  },
+  {
+    "name": "s-w1-b1-h0p25-q25-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w1-b1-h0p25-q25-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 1.0,
+      "CB_HOLD_US": 250000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w1-b1-h0p25-q25-a2.py",
+    "sha256": "bc5eee9b9c71f01761f2ba3028f2a2981d70505472980d8f9e3fefe99c30d797"
+  },
+  {
+    "name": "s-w1-b1-h0p25-q25-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w1-b1-h0p25-q25-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 1.0,
+      "CB_HOLD_US": 250000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w1-b1-h0p25-q25-a3.py",
+    "sha256": "a87881910683cee2ed4a976e7fc90e03bdd5674dde510e6baac4f9342d89a83f"
+  },
+  {
+    "name": "s-w1-b1-h0p25-q75-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w1-b1-h0p25-q75-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 1.0,
+      "CB_HOLD_US": 250000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w1-b1-h0p25-q75-a2.py",
+    "sha256": "dd9e88c722f2bdad039f37603d4cc2da80db075efa469d500c0691ceb094d43a"
+  },
+  {
+    "name": "s-w1-b1-h0p25-q75-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w1-b1-h0p25-q75-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 1.0,
+      "CB_HOLD_US": 250000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w1-b1-h0p25-q75-a3.py",
+    "sha256": "5c18c9d7b05108cfa111832edf37a36e5f436394d874ebd7306796d1d759f15f"
+  },
+  {
+    "name": "s-w1-b1-h1-q25-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w1-b1-h1-q25-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 1.0,
+      "CB_HOLD_US": 1000000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w1-b1-h1-q25-a2.py",
+    "sha256": "760bae643ce8446590a377acfefa1dea55861e3baa9280e4db0076c75051c374"
+  },
+  {
+    "name": "s-w1-b1-h1-q25-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w1-b1-h1-q25-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 1.0,
+      "CB_HOLD_US": 1000000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w1-b1-h1-q25-a3.py",
+    "sha256": "955da791142c4740f9162beea6ab15d76b1dcd1094eb9729997fea617c6ebd75"
+  },
+  {
+    "name": "s-w1-b1-h1-q75-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w1-b1-h1-q75-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 1.0,
+      "CB_HOLD_US": 1000000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w1-b1-h1-q75-a2.py",
+    "sha256": "d8e678541c07d3fcd2c3a84c57eec848dcc79463565f54a1d0329507530f11e1"
+  },
+  {
+    "name": "s-w1-b1-h1-q75-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w1-b1-h1-q75-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 1.0,
+      "CB_HOLD_US": 1000000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w1-b1-h1-q75-a3.py",
+    "sha256": "21c5c7ccb8f1ac661406f6b2a9b002203d5e4687bac097bfc47ce928a4f10d6f"
+  },
+  {
+    "name": "s-w1-b1-h3-q25-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w1-b1-h3-q25-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 1.0,
+      "CB_HOLD_US": 3000000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w1-b1-h3-q25-a2.py",
+    "sha256": "58236ebcced60637cb0e1f088a8e00390b4d864ba162e729e114e7aa7f432968"
+  },
+  {
+    "name": "s-w1-b1-h3-q25-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w1-b1-h3-q25-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 1.0,
+      "CB_HOLD_US": 3000000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w1-b1-h3-q25-a3.py",
+    "sha256": "3bd58f8f670dede3ddb7dffaa2a23100f63a282b36c6a15eec85d86aaf504298"
+  },
+  {
+    "name": "s-w1-b1-h3-q75-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w1-b1-h3-q75-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 1.0,
+      "CB_HOLD_US": 3000000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w1-b1-h3-q75-a2.py",
+    "sha256": "0d6a41bcd19c5d16b381520aba1385209e5371685f4a8787c9927e8d060a51bb"
+  },
+  {
+    "name": "s-w1-b1-h3-q75-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w1-b1-h3-q75-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 1.0,
+      "CB_HOLD_US": 3000000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w1-b1-h3-q75-a3.py",
+    "sha256": "2cb8f39f4325df64f33fb1ce99054b497c8f374b019c6fefc44bce57fd9c6284"
+  },
+  {
+    "name": "s-w1-b2-h0p25-q25-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w1-b2-h0p25-q25-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 2.0,
+      "CB_HOLD_US": 250000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w1-b2-h0p25-q25-a2.py",
+    "sha256": "fa2513ed40722bdfd7e4d2c98b3bcc4ac053185231d6528d60c751e2b5caf798"
+  },
+  {
+    "name": "s-w1-b2-h0p25-q25-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w1-b2-h0p25-q25-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 2.0,
+      "CB_HOLD_US": 250000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w1-b2-h0p25-q25-a3.py",
+    "sha256": "0e93d3e47cccf684d89a86dae0ed7a94e963652d2844084fa537e99891cd45c5"
+  },
+  {
+    "name": "s-w1-b2-h0p25-q75-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w1-b2-h0p25-q75-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 2.0,
+      "CB_HOLD_US": 250000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w1-b2-h0p25-q75-a2.py",
+    "sha256": "f127ec4face8c007972e435ee1bf992c2ecb28a12ac5ebedd754577ee34c853b"
+  },
+  {
+    "name": "s-w1-b2-h0p25-q75-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w1-b2-h0p25-q75-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 2.0,
+      "CB_HOLD_US": 250000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w1-b2-h0p25-q75-a3.py",
+    "sha256": "9c3fb85a222ff5ad9bac212bed44d182eb258a6fe3bb9f4453a4182e91855b6a"
+  },
+  {
+    "name": "s-w1-b2-h1-q25-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w1-b2-h1-q25-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 2.0,
+      "CB_HOLD_US": 1000000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w1-b2-h1-q25-a2.py",
+    "sha256": "96c976adec133641cac2a8d17e985a9bde0aad2e5a58dd97583941598de89b3a"
+  },
+  {
+    "name": "s-w1-b2-h1-q25-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w1-b2-h1-q25-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 2.0,
+      "CB_HOLD_US": 1000000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w1-b2-h1-q25-a3.py",
+    "sha256": "19d289a52775e9c3d433989bdddaa61b992cbef00fd8bf32cc533fc288950d65"
+  },
+  {
+    "name": "s-w1-b2-h1-q75-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w1-b2-h1-q75-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 2.0,
+      "CB_HOLD_US": 1000000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w1-b2-h1-q75-a2.py",
+    "sha256": "c71f8b209d1548b8571606a00b046f4ed819d82c381666d24bedf5e86ce86711"
+  },
+  {
+    "name": "s-w1-b2-h1-q75-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w1-b2-h1-q75-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 2.0,
+      "CB_HOLD_US": 1000000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w1-b2-h1-q75-a3.py",
+    "sha256": "855b060c6337aa812cf36378db770ad3960d3438d6421badb5c7bdc1a40a21a6"
+  },
+  {
+    "name": "s-w1-b2-h3-q25-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w1-b2-h3-q25-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 2.0,
+      "CB_HOLD_US": 3000000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w1-b2-h3-q25-a2.py",
+    "sha256": "09aead441fe33d4ec2398833a2385ea92b728eeba4157d0a84686e49e0ac59cb"
+  },
+  {
+    "name": "s-w1-b2-h3-q25-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w1-b2-h3-q25-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 2.0,
+      "CB_HOLD_US": 3000000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w1-b2-h3-q25-a3.py",
+    "sha256": "c3cd988f1f9d60e2cad929ae18bb46562215d7f5cdfcc1457ce5e0f3e3ac6729"
+  },
+  {
+    "name": "s-w1-b2-h3-q75-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w1-b2-h3-q75-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 2.0,
+      "CB_HOLD_US": 3000000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w1-b2-h3-q75-a2.py",
+    "sha256": "3a7d1b443ba0a0756ab4fbc8b6782dbf424458577fc693e50f6cf56b5080e855"
+  },
+  {
+    "name": "s-w1-b2-h3-q75-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w1-b2-h3-q75-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 2.0,
+      "CB_HOLD_US": 3000000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w1-b2-h3-q75-a3.py",
+    "sha256": "32326de039399dae51043e96b453cd0f363eefa8c82ebff369aaab440e33dda7"
+  },
+  {
+    "name": "s-w3-b0p5-h0p25-q25-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w3-b0p5-h0p25-q25-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 0.5,
+      "CB_HOLD_US": 250000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w3-b0p5-h0p25-q25-a2.py",
+    "sha256": "37d8576ad3aac587d965215e9d40e633303af78c10a396665f8c5bc474944f11"
+  },
+  {
+    "name": "s-w3-b0p5-h0p25-q25-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w3-b0p5-h0p25-q25-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 0.5,
+      "CB_HOLD_US": 250000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w3-b0p5-h0p25-q25-a3.py",
+    "sha256": "f67cded97088fe8ab69a17a76702f000c5a412f04410cc89cf47a1ea7248f01e"
+  },
+  {
+    "name": "s-w3-b0p5-h0p25-q75-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w3-b0p5-h0p25-q75-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 0.5,
+      "CB_HOLD_US": 250000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w3-b0p5-h0p25-q75-a2.py",
+    "sha256": "1ed4b3cf5f7bcd16cf1424939ac7f8fc714f2a5f682423226f40d903b8536894"
+  },
+  {
+    "name": "s-w3-b0p5-h0p25-q75-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w3-b0p5-h0p25-q75-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 0.5,
+      "CB_HOLD_US": 250000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w3-b0p5-h0p25-q75-a3.py",
+    "sha256": "3013bf6289dedca4167ad65f8b0a72f05bdfff3ced8238c33768f7a8af662060"
+  },
+  {
+    "name": "s-w3-b0p5-h1-q25-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w3-b0p5-h1-q25-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 0.5,
+      "CB_HOLD_US": 1000000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w3-b0p5-h1-q25-a2.py",
+    "sha256": "8e5c4f9c8e684440390b9b49d8c450d0cdf95806cffabe324b1aa0890221c8d9"
+  },
+  {
+    "name": "s-w3-b0p5-h1-q25-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w3-b0p5-h1-q25-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 0.5,
+      "CB_HOLD_US": 1000000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w3-b0p5-h1-q25-a3.py",
+    "sha256": "36b25ec94b6fb75d0ce93a0132db45cd270eb8e304e494851b07d4fba78e7638"
+  },
+  {
+    "name": "s-w3-b0p5-h1-q75-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w3-b0p5-h1-q75-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 0.5,
+      "CB_HOLD_US": 1000000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w3-b0p5-h1-q75-a2.py",
+    "sha256": "00f80f1588cfc5659dc3f1fa1fcfb41007c24fb7af0a33c5fe82b1bed58188fa"
+  },
+  {
+    "name": "s-w3-b0p5-h1-q75-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w3-b0p5-h1-q75-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 0.5,
+      "CB_HOLD_US": 1000000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w3-b0p5-h1-q75-a3.py",
+    "sha256": "45f1e661b471d0e7dc4b93977e7091222a8b266290247eb1cd7d638620fe4421"
+  },
+  {
+    "name": "s-w3-b0p5-h3-q25-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w3-b0p5-h3-q25-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 0.5,
+      "CB_HOLD_US": 3000000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w3-b0p5-h3-q25-a2.py",
+    "sha256": "3174b9cb9654b8989ac26a0dcfa165e575b0e3fd78684468bbe8b98880c0e2c6"
+  },
+  {
+    "name": "s-w3-b0p5-h3-q25-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w3-b0p5-h3-q25-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 0.5,
+      "CB_HOLD_US": 3000000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w3-b0p5-h3-q25-a3.py",
+    "sha256": "c2e5276e641e05d38249ed3d6842a3651a4da02f50af81889f5dfb093268eef6"
+  },
+  {
+    "name": "s-w3-b0p5-h3-q75-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w3-b0p5-h3-q75-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 0.5,
+      "CB_HOLD_US": 3000000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w3-b0p5-h3-q75-a2.py",
+    "sha256": "01ac0c2ffb6fbcbc77b3992372dfd9ee05078e0e7cbc4f9610a821817a2188cd"
+  },
+  {
+    "name": "s-w3-b0p5-h3-q75-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w3-b0p5-h3-q75-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 0.5,
+      "CB_HOLD_US": 3000000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w3-b0p5-h3-q75-a3.py",
+    "sha256": "9217166cf26065c1244301b8457a14499dd2ac69a9a3f6e9a12102f163a2178d"
+  },
+  {
+    "name": "s-w3-b1-h0p25-q25-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w3-b1-h0p25-q25-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 1.0,
+      "CB_HOLD_US": 250000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w3-b1-h0p25-q25-a2.py",
+    "sha256": "f064d9ed83e80e32698194836f8ae8cf51da15ed2cc23d3e5642f9dcd2504885"
+  },
+  {
+    "name": "s-w3-b1-h0p25-q25-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w3-b1-h0p25-q25-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 1.0,
+      "CB_HOLD_US": 250000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w3-b1-h0p25-q25-a3.py",
+    "sha256": "d772678c0fc15837272380593b27824e818c7faf0b87f0a01e882a3ead5cf80d"
+  },
+  {
+    "name": "s-w3-b1-h0p25-q75-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w3-b1-h0p25-q75-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 1.0,
+      "CB_HOLD_US": 250000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w3-b1-h0p25-q75-a2.py",
+    "sha256": "6f220fe620a6749c2d938acc4a99610baac2779270e4f331ba403dd24a79c321"
+  },
+  {
+    "name": "s-w3-b1-h0p25-q75-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w3-b1-h0p25-q75-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 1.0,
+      "CB_HOLD_US": 250000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w3-b1-h0p25-q75-a3.py",
+    "sha256": "59241d1c63d040c3cc22cd080b2842266cd63ed8dff21d264fd4262bde58dd71"
+  },
+  {
+    "name": "s-w3-b1-h1-q25-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w3-b1-h1-q25-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 1.0,
+      "CB_HOLD_US": 1000000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w3-b1-h1-q25-a2.py",
+    "sha256": "3a70e45221ce7773dc9a08860fcfa2653c1c9fefdc34c9d4093fdb0a33795be3"
+  },
+  {
+    "name": "s-w3-b1-h1-q25-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w3-b1-h1-q25-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 1.0,
+      "CB_HOLD_US": 1000000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w3-b1-h1-q25-a3.py",
+    "sha256": "dd6536f713060f76f8f0dbcacf915567a3d50728f2b9d394a6458120da922e52"
+  },
+  {
+    "name": "s-w3-b1-h1-q75-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w3-b1-h1-q75-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 1.0,
+      "CB_HOLD_US": 1000000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w3-b1-h1-q75-a2.py",
+    "sha256": "9d8602743e47faab1fd6c48c713fc85ca5e8def291c4cfa4ee75a2911e2ba27f"
+  },
+  {
+    "name": "s-w3-b1-h1-q75-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w3-b1-h1-q75-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 1.0,
+      "CB_HOLD_US": 1000000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w3-b1-h1-q75-a3.py",
+    "sha256": "a5a8c01629e5d59d1cf76fe9c456dcd2c7ab24752daf7afe627db717b49e276b"
+  },
+  {
+    "name": "s-w3-b1-h3-q25-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w3-b1-h3-q25-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 1.0,
+      "CB_HOLD_US": 3000000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w3-b1-h3-q25-a2.py",
+    "sha256": "1575b8717b637650d1fe0104fbf71708ad3dc8de8907fcb0f07d99260bf7ec85"
+  },
+  {
+    "name": "s-w3-b1-h3-q25-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w3-b1-h3-q25-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 1.0,
+      "CB_HOLD_US": 3000000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w3-b1-h3-q25-a3.py",
+    "sha256": "c13e429c100f6d9643914bb595a46b7e73d6e20646ffd8ee5e6ae9d91b131ee9"
+  },
+  {
+    "name": "s-w3-b1-h3-q75-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w3-b1-h3-q75-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 1.0,
+      "CB_HOLD_US": 3000000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w3-b1-h3-q75-a2.py",
+    "sha256": "72ff2e66f23b0f493266191407dd47caa2555775dbe81958e485f72fd284d148"
+  },
+  {
+    "name": "s-w3-b1-h3-q75-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w3-b1-h3-q75-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 1.0,
+      "CB_HOLD_US": 3000000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w3-b1-h3-q75-a3.py",
+    "sha256": "d53cbed57e9bc29fa0025518fa43b17623d371002eea6da05459a27cf22a873e"
+  },
+  {
+    "name": "s-w3-b2-h0p25-q25-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w3-b2-h0p25-q25-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 2.0,
+      "CB_HOLD_US": 250000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w3-b2-h0p25-q25-a2.py",
+    "sha256": "0f1b62e61bfc083648a8dd666ba20b7aa7613ec525edfe4e001090b7ed12af40"
+  },
+  {
+    "name": "s-w3-b2-h0p25-q25-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w3-b2-h0p25-q25-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 2.0,
+      "CB_HOLD_US": 250000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w3-b2-h0p25-q25-a3.py",
+    "sha256": "e37dc346d6da59f7dab25104ae8b8dc32f16a153b65f35d63984eae5a0cd1640"
+  },
+  {
+    "name": "s-w3-b2-h0p25-q75-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w3-b2-h0p25-q75-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 2.0,
+      "CB_HOLD_US": 250000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w3-b2-h0p25-q75-a2.py",
+    "sha256": "e68c4b62ec0f4655ff1d28b4e5db052b3c2f48c1af03022f1f51b35ca4b7ce74"
+  },
+  {
+    "name": "s-w3-b2-h0p25-q75-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w3-b2-h0p25-q75-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 2.0,
+      "CB_HOLD_US": 250000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w3-b2-h0p25-q75-a3.py",
+    "sha256": "abcc9588a395659d738fc431c8c44ec6c0fc18dffef23d34e84ff73cccac8621"
+  },
+  {
+    "name": "s-w3-b2-h1-q25-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w3-b2-h1-q25-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 2.0,
+      "CB_HOLD_US": 1000000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w3-b2-h1-q25-a2.py",
+    "sha256": "33faeb2ab970df6595ff781ca5ffc761a081eb240c88c965ada326dff8ac5dc8"
+  },
+  {
+    "name": "s-w3-b2-h1-q25-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w3-b2-h1-q25-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 2.0,
+      "CB_HOLD_US": 1000000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w3-b2-h1-q25-a3.py",
+    "sha256": "7367f94e4bb0702271813d63cb7ede55b257c1dc2a37f9cd341d53e9d42245e5"
+  },
+  {
+    "name": "s-w3-b2-h1-q75-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w3-b2-h1-q75-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 2.0,
+      "CB_HOLD_US": 1000000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w3-b2-h1-q75-a2.py",
+    "sha256": "ad5d9f6f64046232f420a024a26b7677675e63b8e2681df12cf66e796e96cfc1"
+  },
+  {
+    "name": "s-w3-b2-h1-q75-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w3-b2-h1-q75-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 2.0,
+      "CB_HOLD_US": 1000000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w3-b2-h1-q75-a3.py",
+    "sha256": "293226306cda8d5fdba5063a58e0c32ae48d6c631b9fb0fe9a63fd0aaefd8d55"
+  },
+  {
+    "name": "s-w3-b2-h3-q25-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w3-b2-h3-q25-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 2.0,
+      "CB_HOLD_US": 3000000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w3-b2-h3-q25-a2.py",
+    "sha256": "8274d31e2950e4fec3186a0bb90d4ee57b1f89eb38a65bb9c9e87b42386cf393"
+  },
+  {
+    "name": "s-w3-b2-h3-q25-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w3-b2-h3-q25-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 2.0,
+      "CB_HOLD_US": 3000000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w3-b2-h3-q25-a3.py",
+    "sha256": "981fba9b29690a7b4f929044cf3625ab1aa20226e2ceb3c3f5e473bb046050cf"
+  },
+  {
+    "name": "s-w3-b2-h3-q75-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w3-b2-h3-q75-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 2.0,
+      "CB_HOLD_US": 3000000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w3-b2-h3-q75-a2.py",
+    "sha256": "ebb76e83e49cbb534146d7fbf369c187887d2b38face8e229c9dabee9a6bbcba"
+  },
+  {
+    "name": "s-w3-b2-h3-q75-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w3-b2-h3-q75-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 2.0,
+      "CB_HOLD_US": 3000000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w3-b2-h3-q75-a3.py",
+    "sha256": "e8f3d7d4fe48199fce16dece874c33530290fafe994ffc4ed90cf4acb66c3cca"
+  },
+  {
+    "name": "s-w10-b0p5-h0p25-q25-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w10-b0p5-h0p25-q25-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 0.5,
+      "CB_HOLD_US": 250000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w10-b0p5-h0p25-q25-a2.py",
+    "sha256": "7312745eafbbff8ad14b714fd8cb2346f5a74ebf3f1b85e0df399bd914cab9a0"
+  },
+  {
+    "name": "s-w10-b0p5-h0p25-q25-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w10-b0p5-h0p25-q25-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 0.5,
+      "CB_HOLD_US": 250000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w10-b0p5-h0p25-q25-a3.py",
+    "sha256": "19efff3c2b157d0f960c305c13b8dc1e739773a14fd0951eab8e6eae2206d128"
+  },
+  {
+    "name": "s-w10-b0p5-h0p25-q75-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w10-b0p5-h0p25-q75-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 0.5,
+      "CB_HOLD_US": 250000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w10-b0p5-h0p25-q75-a2.py",
+    "sha256": "9fed74be01a79847ec7cda3bf88c361c6f9be70e947a98ea67f56d45f7da5805"
+  },
+  {
+    "name": "s-w10-b0p5-h0p25-q75-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w10-b0p5-h0p25-q75-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 0.5,
+      "CB_HOLD_US": 250000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w10-b0p5-h0p25-q75-a3.py",
+    "sha256": "99eea4965b7d6c1c7c6df0fea5339446f79325d60a921dd0018ba07c90fca267"
+  },
+  {
+    "name": "s-w10-b0p5-h1-q25-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w10-b0p5-h1-q25-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 0.5,
+      "CB_HOLD_US": 1000000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w10-b0p5-h1-q25-a2.py",
+    "sha256": "1678c14718b0b93ccc2fcee3d832ab0f2f95f2c0457d0bc2c35c481a3e6b5b69"
+  },
+  {
+    "name": "s-w10-b0p5-h1-q25-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w10-b0p5-h1-q25-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 0.5,
+      "CB_HOLD_US": 1000000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w10-b0p5-h1-q25-a3.py",
+    "sha256": "a732057ac6b9c9d20c5b864b76a95acd7dcb6c879bdaa826ba48161efbd88d89"
+  },
+  {
+    "name": "s-w10-b0p5-h1-q75-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w10-b0p5-h1-q75-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 0.5,
+      "CB_HOLD_US": 1000000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w10-b0p5-h1-q75-a2.py",
+    "sha256": "b055189aa9fd25bb0f68cbf8dcbae686c1f6d4a04142b3e247ff6cb31e9655df"
+  },
+  {
+    "name": "s-w10-b0p5-h1-q75-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w10-b0p5-h1-q75-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 0.5,
+      "CB_HOLD_US": 1000000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w10-b0p5-h1-q75-a3.py",
+    "sha256": "8b912dae28459826f2440fc403ba5c34ea8d1002e295b2ec5480076c883ff287"
+  },
+  {
+    "name": "s-w10-b0p5-h3-q25-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w10-b0p5-h3-q25-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 0.5,
+      "CB_HOLD_US": 3000000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w10-b0p5-h3-q25-a2.py",
+    "sha256": "cb8d18dcf19699f618c103e1a5ec8e74879d2ad4374948cd2e029583cef5eab9"
+  },
+  {
+    "name": "s-w10-b0p5-h3-q25-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w10-b0p5-h3-q25-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 0.5,
+      "CB_HOLD_US": 3000000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w10-b0p5-h3-q25-a3.py",
+    "sha256": "f08e0ee1f9e3b3472a6f130d9e355fa1a58930747ddc5349fc477407146ceaf5"
+  },
+  {
+    "name": "s-w10-b0p5-h3-q75-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w10-b0p5-h3-q75-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 0.5,
+      "CB_HOLD_US": 3000000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w10-b0p5-h3-q75-a2.py",
+    "sha256": "76b840e06e75a5591f01880e55531302bb3e0ce60bb1b275d66bbe26613a0c8b"
+  },
+  {
+    "name": "s-w10-b0p5-h3-q75-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w10-b0p5-h3-q75-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 0.5,
+      "CB_HOLD_US": 3000000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w10-b0p5-h3-q75-a3.py",
+    "sha256": "30b2ee0217e47648141373e717feba801c17269f6911dcf598e0e74264a8824c"
+  },
+  {
+    "name": "s-w10-b1-h0p25-q25-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w10-b1-h0p25-q25-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 1.0,
+      "CB_HOLD_US": 250000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w10-b1-h0p25-q25-a2.py",
+    "sha256": "da81b8e076f9c39ef1ee4faae796011688f7f49323cbb55415d2fa8101ed2841"
+  },
+  {
+    "name": "s-w10-b1-h0p25-q25-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w10-b1-h0p25-q25-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 1.0,
+      "CB_HOLD_US": 250000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w10-b1-h0p25-q25-a3.py",
+    "sha256": "ec0657a578d430301ed8d63479543b9fb4eceeceb1768474d993a6f073c2994a"
+  },
+  {
+    "name": "s-w10-b1-h0p25-q75-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w10-b1-h0p25-q75-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 1.0,
+      "CB_HOLD_US": 250000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w10-b1-h0p25-q75-a2.py",
+    "sha256": "bb8a26e18075a2741d8c493aa9c4f3599a5f8fa4f2028fa2540a8fe84636aa68"
+  },
+  {
+    "name": "s-w10-b1-h0p25-q75-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w10-b1-h0p25-q75-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 1.0,
+      "CB_HOLD_US": 250000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w10-b1-h0p25-q75-a3.py",
+    "sha256": "0ddaefeb6a36a3b2b45f3185268211f2cabf4f6ea592b1b581c796af7ea0749a"
+  },
+  {
+    "name": "s-w10-b1-h1-q25-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w10-b1-h1-q25-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 1.0,
+      "CB_HOLD_US": 1000000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w10-b1-h1-q25-a2.py",
+    "sha256": "bdfa02551a60e0eb824eababba1bb1088af4bf7916afad039dafffa5cdae95f1"
+  },
+  {
+    "name": "s-w10-b1-h1-q25-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w10-b1-h1-q25-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 1.0,
+      "CB_HOLD_US": 1000000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w10-b1-h1-q25-a3.py",
+    "sha256": "5772ca5457d2396197474558a80201060e173438f886557d3bd4ba5560696b5d"
+  },
+  {
+    "name": "s-w10-b1-h1-q75-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w10-b1-h1-q75-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 1.0,
+      "CB_HOLD_US": 1000000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w10-b1-h1-q75-a2.py",
+    "sha256": "aa040c5b2d146b7966a5dc7982e472cebd45df447e8b0dfc4e609ef98ff32579"
+  },
+  {
+    "name": "s-w10-b1-h1-q75-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w10-b1-h1-q75-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 1.0,
+      "CB_HOLD_US": 1000000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w10-b1-h1-q75-a3.py",
+    "sha256": "32223ff6ed0c6be9dd75ba6faf55d43feeb00ec2497b18e04a04d96475a18f03"
+  },
+  {
+    "name": "s-w10-b1-h3-q25-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w10-b1-h3-q25-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 1.0,
+      "CB_HOLD_US": 3000000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w10-b1-h3-q25-a2.py",
+    "sha256": "4a686ae96038d323b10fa70011ac860e38210030bed94c5e92bd8524bc6703ab"
+  },
+  {
+    "name": "s-w10-b1-h3-q25-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w10-b1-h3-q25-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 1.0,
+      "CB_HOLD_US": 3000000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w10-b1-h3-q25-a3.py",
+    "sha256": "18b0c303e45ae7e851df997c2b97ee0bf9778e8e131082d915f95f60b90c6cb4"
+  },
+  {
+    "name": "s-w10-b1-h3-q75-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w10-b1-h3-q75-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 1.0,
+      "CB_HOLD_US": 3000000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w10-b1-h3-q75-a2.py",
+    "sha256": "bc34c8bae18cd05aa7626bffcde0b4bd710ee5748e6b2a2aca4ae6df3700165c"
+  },
+  {
+    "name": "s-w10-b1-h3-q75-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w10-b1-h3-q75-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 1.0,
+      "CB_HOLD_US": 3000000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w10-b1-h3-q75-a3.py",
+    "sha256": "4810f483a9cbf6fb2f30b05bcf869a6d60e6f0594db1a55c1f9f8708c5b3a130"
+  },
+  {
+    "name": "s-w10-b2-h0p25-q25-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w10-b2-h0p25-q25-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 2.0,
+      "CB_HOLD_US": 250000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w10-b2-h0p25-q25-a2.py",
+    "sha256": "015f930f380ec5935de049300aaa6cccbb712fde6b799d3e89dbe4602307b2e0"
+  },
+  {
+    "name": "s-w10-b2-h0p25-q25-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w10-b2-h0p25-q25-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 2.0,
+      "CB_HOLD_US": 250000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w10-b2-h0p25-q25-a3.py",
+    "sha256": "8ed3840d568895d34cd3146b2e4f920a9a545a96258f4f79d66125e073d3c0f6"
+  },
+  {
+    "name": "s-w10-b2-h0p25-q75-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w10-b2-h0p25-q75-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 2.0,
+      "CB_HOLD_US": 250000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w10-b2-h0p25-q75-a2.py",
+    "sha256": "af0dd0fa25ab652044b48e2eb4367036f661ad22b3c452538dc37298df04bcf5"
+  },
+  {
+    "name": "s-w10-b2-h0p25-q75-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w10-b2-h0p25-q75-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 2.0,
+      "CB_HOLD_US": 250000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w10-b2-h0p25-q75-a3.py",
+    "sha256": "a3fede2d18e695a9bc4d9165060755714fcf22217410861e333f20f5dc87cc61"
+  },
+  {
+    "name": "s-w10-b2-h1-q25-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w10-b2-h1-q25-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 2.0,
+      "CB_HOLD_US": 1000000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w10-b2-h1-q25-a2.py",
+    "sha256": "9ad5f7a697396f61e81e0c82ecd6e9797d6cbc52ecd237a6c86b11dc802b2f12"
+  },
+  {
+    "name": "s-w10-b2-h1-q25-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w10-b2-h1-q25-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 2.0,
+      "CB_HOLD_US": 1000000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w10-b2-h1-q25-a3.py",
+    "sha256": "0c3740d7cdcaefa6bed365aa28113613ea223b110a603da8777acf05e88e785b"
+  },
+  {
+    "name": "s-w10-b2-h1-q75-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w10-b2-h1-q75-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 2.0,
+      "CB_HOLD_US": 1000000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w10-b2-h1-q75-a2.py",
+    "sha256": "f6d54b793f97e7ad115f36a1f44544275ecbf5c0560d4b4d3f9d84edbd93867a"
+  },
+  {
+    "name": "s-w10-b2-h1-q75-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w10-b2-h1-q75-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 2.0,
+      "CB_HOLD_US": 1000000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w10-b2-h1-q75-a3.py",
+    "sha256": "2eb40b2401866e86375601006a8bbe547b4c051793b4cf1372f7019cb29884e9"
+  },
+  {
+    "name": "s-w10-b2-h3-q25-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w10-b2-h3-q25-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 2.0,
+      "CB_HOLD_US": 3000000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w10-b2-h3-q25-a2.py",
+    "sha256": "4869f09a196b433038aabd3b704db43c88ff4f4ed225dc88a6772ae65e483e4a"
+  },
+  {
+    "name": "s-w10-b2-h3-q25-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w10-b2-h3-q25-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 2.0,
+      "CB_HOLD_US": 3000000,
+      "CB_TARGET": 25
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w10-b2-h3-q25-a3.py",
+    "sha256": "f5ed9b2bfe13ecf6f9cae07eb83f2e64317bd4aad4e5392bdf9c0be04013f6fa"
+  },
+  {
+    "name": "s-w10-b2-h3-q75-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w10-b2-h3-q75-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 2.0,
+      "CB_HOLD_US": 3000000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w10-b2-h3-q75-a2.py",
+    "sha256": "8f05d29e6282f918d9212017d22a76435f8e72d93f6942b0a9a585f5579627e0"
+  },
+  {
+    "name": "s-w10-b2-h3-q75-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-s-w10-b2-h3-q75-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 2.0,
+      "CB_HOLD_US": 3000000,
+      "CB_TARGET": 75
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/s-w10-b2-h3-q75-a3.py",
+    "sha256": "f1a3bf28a803a6c7b63e0683fd7d5c374d678bce4d50afe9b1a1ab1fd1a79d29"
+  },
+  {
+    "name": "both-w1-b0p5-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-both-w1-b0p5-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 0.5,
+      "CB_DIRECTION": 0,
+      "CB_FADE": false
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/both-w1-b0p5-a2.py",
+    "sha256": "93e7398e0ec981c014fda3a6add74988a3e6d8bbd9014f5efa40527cae09dbe9"
+  },
+  {
+    "name": "both-w1-b0p5-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-both-w1-b0p5-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 0.5,
+      "CB_DIRECTION": 0,
+      "CB_FADE": false
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/both-w1-b0p5-a3.py",
+    "sha256": "07a8c7b58e7eede2a791edd3ac5fb3849185f9ae743425e8b693be237dc823a5"
+  },
+  {
+    "name": "both-w1-b1-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-both-w1-b1-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 1.0,
+      "CB_DIRECTION": 0,
+      "CB_FADE": false
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/both-w1-b1-a2.py",
+    "sha256": "4a7e4d14add75b413c6200da256cc2459525b05e2221760107b6de15743698f0"
+  },
+  {
+    "name": "both-w1-b1-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-both-w1-b1-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 1.0,
+      "CB_DIRECTION": 0,
+      "CB_FADE": false
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/both-w1-b1-a3.py",
+    "sha256": "be726877a40bbdf6e7948ed38c43b79a3570edb9af057db484fd977343c68555"
+  },
+  {
+    "name": "both-w1-b2-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-both-w1-b2-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 2.0,
+      "CB_DIRECTION": 0,
+      "CB_FADE": false
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/both-w1-b2-a2.py",
+    "sha256": "8039903ad746c77db1d42fd5543a69a7a382b0819ac170fd31f2cef88b2f301b"
+  },
+  {
+    "name": "both-w1-b2-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-both-w1-b2-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 2.0,
+      "CB_DIRECTION": 0,
+      "CB_FADE": false
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/both-w1-b2-a3.py",
+    "sha256": "2bf1cbb32f6a78dc6d544e1957db97b69d998df73b139b88a3c82119aead8877"
+  },
+  {
+    "name": "both-w3-b0p5-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-both-w3-b0p5-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 0.5,
+      "CB_DIRECTION": 0,
+      "CB_FADE": false
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/both-w3-b0p5-a2.py",
+    "sha256": "48602d5febc94095338281046d09bffddeefcd72fa7f72e0c28dac60ee184ca4"
+  },
+  {
+    "name": "both-w3-b0p5-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-both-w3-b0p5-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 0.5,
+      "CB_DIRECTION": 0,
+      "CB_FADE": false
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/both-w3-b0p5-a3.py",
+    "sha256": "ac24613c12ee6e2f11a95b4b2cdd96e5b593376340c125bd76bcb7d242eb5251"
+  },
+  {
+    "name": "both-w3-b1-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-both-w3-b1-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 1.0,
+      "CB_DIRECTION": 0,
+      "CB_FADE": false
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/both-w3-b1-a2.py",
+    "sha256": "f017775192e4d72eef087d6e357fc92bb698a1d7fbd50874cf4beae81fc9de1d"
+  },
+  {
+    "name": "both-w3-b1-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-both-w3-b1-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 1.0,
+      "CB_DIRECTION": 0,
+      "CB_FADE": false
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/both-w3-b1-a3.py",
+    "sha256": "9a91e9bdc4bc19d2df347b583bacaeae03b787c7936d381fea9affaf7fea69dd"
+  },
+  {
+    "name": "both-w3-b2-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-both-w3-b2-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 2.0,
+      "CB_DIRECTION": 0,
+      "CB_FADE": false
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/both-w3-b2-a2.py",
+    "sha256": "f30b22409233eb518c31d2b0a7c948f7a0aa19e752ed12b090032510ecff6f83"
+  },
+  {
+    "name": "both-w3-b2-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-both-w3-b2-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 2.0,
+      "CB_DIRECTION": 0,
+      "CB_FADE": false
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/both-w3-b2-a3.py",
+    "sha256": "8d34a4ba2d0468ca1e868849ae26c8bca53cadb33fd685fc880aeeaefc87ca1e"
+  },
+  {
+    "name": "both-w10-b0p5-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-both-w10-b0p5-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 0.5,
+      "CB_DIRECTION": 0,
+      "CB_FADE": false
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/both-w10-b0p5-a2.py",
+    "sha256": "bebd8bddbb73a3523bfde2b9a84d535431fe7d185e0377c14bb2eda596c7b8ce"
+  },
+  {
+    "name": "both-w10-b0p5-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-both-w10-b0p5-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 0.5,
+      "CB_DIRECTION": 0,
+      "CB_FADE": false
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/both-w10-b0p5-a3.py",
+    "sha256": "07dd249f8a8eae796c84d8cbcfd5d6eaf856d3dfb7243eb9d38ccc0b935650da"
+  },
+  {
+    "name": "both-w10-b1-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-both-w10-b1-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 1.0,
+      "CB_DIRECTION": 0,
+      "CB_FADE": false
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/both-w10-b1-a2.py",
+    "sha256": "612cdf282e425e4a06734924783170e9ba72d935c5b913f738cddb0d40a596d3"
+  },
+  {
+    "name": "both-w10-b1-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-both-w10-b1-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 1.0,
+      "CB_DIRECTION": 0,
+      "CB_FADE": false
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/both-w10-b1-a3.py",
+    "sha256": "8c1f7f0a1e5026938c0e61deb1ac4dbdbf493c61289efa9388bfe1b6541223dc"
+  },
+  {
+    "name": "both-w10-b2-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-both-w10-b2-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 2.0,
+      "CB_DIRECTION": 0,
+      "CB_FADE": false
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/both-w10-b2-a2.py",
+    "sha256": "5c7366019d139e145d6ea88dbe533816f76ccd92ea3c0868284a7a1ec6796915"
+  },
+  {
+    "name": "both-w10-b2-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-both-w10-b2-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 2.0,
+      "CB_DIRECTION": 0,
+      "CB_FADE": false
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/both-w10-b2-a3.py",
+    "sha256": "507ea732671bfef6eef0ad2e99659a1774315c46a1af878a119d2949207a74e5"
+  },
+  {
+    "name": "long-w1-b0p5-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-long-w1-b0p5-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 0.5,
+      "CB_DIRECTION": 1,
+      "CB_FADE": false
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/long-w1-b0p5-a2.py",
+    "sha256": "8131c73cfc0bf735b21425d3f4061fd452b6e0f3c05e0637a7d792429c1c6ffc"
+  },
+  {
+    "name": "long-w1-b0p5-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-long-w1-b0p5-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 0.5,
+      "CB_DIRECTION": 1,
+      "CB_FADE": false
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/long-w1-b0p5-a3.py",
+    "sha256": "fc12a7fdc9eec14141a6a57342a5b4a8c3cce40ea164f29519d143732ae5868c"
+  },
+  {
+    "name": "long-w1-b1-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-long-w1-b1-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 1.0,
+      "CB_DIRECTION": 1,
+      "CB_FADE": false
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/long-w1-b1-a2.py",
+    "sha256": "d2cdb7177a953a4c8482221c743e72e745ea88f71850ef6bf8ae1f1385801589"
+  },
+  {
+    "name": "long-w1-b1-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-long-w1-b1-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 1.0,
+      "CB_DIRECTION": 1,
+      "CB_FADE": false
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/long-w1-b1-a3.py",
+    "sha256": "7ab41db7604bce3da82020e7514182fd7638640c654864a7d412cbad8d94e955"
+  },
+  {
+    "name": "long-w1-b2-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-long-w1-b2-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 2.0,
+      "CB_DIRECTION": 1,
+      "CB_FADE": false
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/long-w1-b2-a2.py",
+    "sha256": "cf914e6f36ed318bf299679872353b670da50cddb511821c056b5a46366dfb7d"
+  },
+  {
+    "name": "long-w1-b2-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-long-w1-b2-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 2.0,
+      "CB_DIRECTION": 1,
+      "CB_FADE": false
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/long-w1-b2-a3.py",
+    "sha256": "53f6e124bc61299567136c6cb23d41dbb36d2ac1ac863d419862ec8c55cb7c8c"
+  },
+  {
+    "name": "long-w3-b0p5-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-long-w3-b0p5-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 0.5,
+      "CB_DIRECTION": 1,
+      "CB_FADE": false
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/long-w3-b0p5-a2.py",
+    "sha256": "e26add26a4510b400cf97c572228deef0db650dae0f92c37cfb720cd5632c560"
+  },
+  {
+    "name": "long-w3-b0p5-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-long-w3-b0p5-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 0.5,
+      "CB_DIRECTION": 1,
+      "CB_FADE": false
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/long-w3-b0p5-a3.py",
+    "sha256": "1dc7209b97f406f27cd437a6b5331b09996b9910670ea4d7cb8e938a7c52ed73"
+  },
+  {
+    "name": "long-w3-b1-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-long-w3-b1-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 1.0,
+      "CB_DIRECTION": 1,
+      "CB_FADE": false
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/long-w3-b1-a2.py",
+    "sha256": "28a769d6f828c2baaa024b766aae413bd3d5ef2d7a56640a03fb6669fb649a9a"
+  },
+  {
+    "name": "long-w3-b1-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-long-w3-b1-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 1.0,
+      "CB_DIRECTION": 1,
+      "CB_FADE": false
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/long-w3-b1-a3.py",
+    "sha256": "0db7d3129895b0c2eb286523721f9940912f56c62333f2812597d552e4c1ea36"
+  },
+  {
+    "name": "long-w3-b2-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-long-w3-b2-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 2.0,
+      "CB_DIRECTION": 1,
+      "CB_FADE": false
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/long-w3-b2-a2.py",
+    "sha256": "cde68e73fbfa533db9d5e0babe609b74f7d2c4ec1f179b86dfa40d04ad51e92b"
+  },
+  {
+    "name": "long-w3-b2-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-long-w3-b2-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 2.0,
+      "CB_DIRECTION": 1,
+      "CB_FADE": false
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/long-w3-b2-a3.py",
+    "sha256": "3251d91e690e640eddda0308307b48cb39b314e2a5985d4f561b004cc30be985"
+  },
+  {
+    "name": "long-w10-b0p5-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-long-w10-b0p5-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 0.5,
+      "CB_DIRECTION": 1,
+      "CB_FADE": false
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/long-w10-b0p5-a2.py",
+    "sha256": "d9f8d3333f1063d2c0bb187a184cb300683fa4ac01bb77a8cf00a1353b5a02fc"
+  },
+  {
+    "name": "long-w10-b0p5-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-long-w10-b0p5-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 0.5,
+      "CB_DIRECTION": 1,
+      "CB_FADE": false
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/long-w10-b0p5-a3.py",
+    "sha256": "98cdc39354a34d40746e11fa155d4dc8490fcb19693470e3bcf62a8e3a2cdf13"
+  },
+  {
+    "name": "long-w10-b1-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-long-w10-b1-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 1.0,
+      "CB_DIRECTION": 1,
+      "CB_FADE": false
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/long-w10-b1-a2.py",
+    "sha256": "be60fb97782fa6caf1772ed8765df54e28093ae23cc8de1a393c0c02378db3ea"
+  },
+  {
+    "name": "long-w10-b1-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-long-w10-b1-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 1.0,
+      "CB_DIRECTION": 1,
+      "CB_FADE": false
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/long-w10-b1-a3.py",
+    "sha256": "274b3d46a3bc6502d67ff06935d89c798aae3d403a8d4fd3957dfefb35cc9960"
+  },
+  {
+    "name": "long-w10-b2-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-long-w10-b2-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 2.0,
+      "CB_DIRECTION": 1,
+      "CB_FADE": false
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/long-w10-b2-a2.py",
+    "sha256": "9c6979a3f9faa80abd72ede14b817cc82db6362e7c86387cb578abc888b0402f"
+  },
+  {
+    "name": "long-w10-b2-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-long-w10-b2-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 2.0,
+      "CB_DIRECTION": 1,
+      "CB_FADE": false
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/long-w10-b2-a3.py",
+    "sha256": "be4043fbcfb01ac4a27f0bfd16bbb37615e18cd21a2d1771e25d4556b215bd6b"
+  },
+  {
+    "name": "fade-w1-b0p5-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-fade-w1-b0p5-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 0.5,
+      "CB_DIRECTION": -1,
+      "CB_FADE": true
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/fade-w1-b0p5-a2.py",
+    "sha256": "010eefb1dbea86a0a10a56fd1c4738e152ae408eb8a4af1a8323150db3188591"
+  },
+  {
+    "name": "fade-w1-b0p5-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-fade-w1-b0p5-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 0.5,
+      "CB_DIRECTION": -1,
+      "CB_FADE": true
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/fade-w1-b0p5-a3.py",
+    "sha256": "aa9e9e7d4e3ddad91437970bebbe646d84816dd4513588dcbaec34c95dab9560"
+  },
+  {
+    "name": "fade-w1-b1-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-fade-w1-b1-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 1.0,
+      "CB_DIRECTION": -1,
+      "CB_FADE": true
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/fade-w1-b1-a2.py",
+    "sha256": "ba6e8e9d903074b619f1e164a0abf78f9c719cbaca548566f3b95b5597e10bfb"
+  },
+  {
+    "name": "fade-w1-b1-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-fade-w1-b1-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 1.0,
+      "CB_DIRECTION": -1,
+      "CB_FADE": true
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/fade-w1-b1-a3.py",
+    "sha256": "b29857e894743afd6393d0f38c79095393938915b117394df3a76cad5ada2fd7"
+  },
+  {
+    "name": "fade-w1-b2-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-fade-w1-b2-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 2.0,
+      "CB_DIRECTION": -1,
+      "CB_FADE": true
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/fade-w1-b2-a2.py",
+    "sha256": "5ed90f8f2155b228ef0ff13a5b48b947abde59c62355037bd115044c7a221213"
+  },
+  {
+    "name": "fade-w1-b2-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-fade-w1-b2-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 2.0,
+      "CB_DIRECTION": -1,
+      "CB_FADE": true
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/fade-w1-b2-a3.py",
+    "sha256": "ca316fb533fad2636aeaad5606299ec7bd58ef96790263fd6cadb1641120b8ce"
+  },
+  {
+    "name": "fade-w3-b0p5-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-fade-w3-b0p5-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 0.5,
+      "CB_DIRECTION": -1,
+      "CB_FADE": true
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/fade-w3-b0p5-a2.py",
+    "sha256": "96fe4bb6ef24bdb90994f988bbceff627cdc055d983d7ff1f7d258ad590937e1"
+  },
+  {
+    "name": "fade-w3-b0p5-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-fade-w3-b0p5-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 0.5,
+      "CB_DIRECTION": -1,
+      "CB_FADE": true
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/fade-w3-b0p5-a3.py",
+    "sha256": "83519fe2465d1cd966ac07d9132972eb26a652a961abee682c43f4422af541c5"
+  },
+  {
+    "name": "fade-w3-b1-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-fade-w3-b1-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 1.0,
+      "CB_DIRECTION": -1,
+      "CB_FADE": true
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/fade-w3-b1-a2.py",
+    "sha256": "54437bef547fca8adcf02df6a1a0b9fc27b32566dbb16f32098612d196a58c6d"
+  },
+  {
+    "name": "fade-w3-b1-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-fade-w3-b1-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 1.0,
+      "CB_DIRECTION": -1,
+      "CB_FADE": true
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/fade-w3-b1-a3.py",
+    "sha256": "e142daec782e7abdde0b0edef8738d674a71f55a49596dc2e50b0006a68313ef"
+  },
+  {
+    "name": "fade-w3-b2-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-fade-w3-b2-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 2.0,
+      "CB_DIRECTION": -1,
+      "CB_FADE": true
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/fade-w3-b2-a2.py",
+    "sha256": "e7dce313ccf1061d4bdde19dab2dafccbacb5f86162548c66d16a8939eab9516"
+  },
+  {
+    "name": "fade-w3-b2-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-fade-w3-b2-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 2.0,
+      "CB_DIRECTION": -1,
+      "CB_FADE": true
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/fade-w3-b2-a3.py",
+    "sha256": "f21897ac07c8c4864a3e396691b7519099db58827a2f616739b586359cdec1e7"
+  },
+  {
+    "name": "fade-w10-b0p5-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-fade-w10-b0p5-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 0.5,
+      "CB_DIRECTION": -1,
+      "CB_FADE": true
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/fade-w10-b0p5-a2.py",
+    "sha256": "cf3fa585d20ae037f61f35a5353734c64e650d94b6acc9d09ee8850230d540e2"
+  },
+  {
+    "name": "fade-w10-b0p5-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-fade-w10-b0p5-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 0.5,
+      "CB_DIRECTION": -1,
+      "CB_FADE": true
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/fade-w10-b0p5-a3.py",
+    "sha256": "3081b93f720c4aba688cfbcf94ce16a4f724e3e25a3487089e9bf7381d5e5033"
+  },
+  {
+    "name": "fade-w10-b1-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-fade-w10-b1-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 1.0,
+      "CB_DIRECTION": -1,
+      "CB_FADE": true
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/fade-w10-b1-a2.py",
+    "sha256": "bde58603ee32e4b99787cbd7a7f407064fe19c16f63437b76ccd79056cd75182"
+  },
+  {
+    "name": "fade-w10-b1-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-fade-w10-b1-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 1.0,
+      "CB_DIRECTION": -1,
+      "CB_FADE": true
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/fade-w10-b1-a3.py",
+    "sha256": "944f7eab60234ec566fcc370c3f7d417b842b84f567cc7fc401ecadead67d617"
+  },
+  {
+    "name": "fade-w10-b2-a2",
+    "candidate": "r2-20261107-205000z-channel-break-short-fade-w10-b2-a2",
+    "params": {
+      "CB_ACTION": 2,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 2.0,
+      "CB_DIRECTION": -1,
+      "CB_FADE": true
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/fade-w10-b2-a2.py",
+    "sha256": "41928daab17b4a436430ea6e7b4648da698afa833c6e63679661712976814a95"
+  },
+  {
+    "name": "fade-w10-b2-a3",
+    "candidate": "r2-20261107-205000z-channel-break-short-fade-w10-b2-a3",
+    "params": {
+      "CB_ACTION": 3,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 2.0,
+      "CB_DIRECTION": -1,
+      "CB_FADE": true
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/fade-w10-b2-a3.py",
+    "sha256": "32e5eef18cc994c5f477674e538bde33dd000160a0d237c42dcb5f38e6c6b177"
+  },
+  {
+    "name": "protect-w1-b0p5",
+    "candidate": "r2-20261107-205000z-channel-break-short-protect-w1-b0p5",
+    "params": {
+      "CB_ACTION": 1,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 0.5
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/protect-w1-b0p5.py",
+    "sha256": "2c615f972ee29061b9eeba13bca5586a034a23d83adedf3ad64413ca87bb5f6a"
+  },
+  {
+    "name": "protect-w1-b1",
+    "candidate": "r2-20261107-205000z-channel-break-short-protect-w1-b1",
+    "params": {
+      "CB_ACTION": 1,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 1.0
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/protect-w1-b1.py",
+    "sha256": "a931278965e196f6946b341747c9fb3f7b5fa66a2d0f9a85c6f18cf2a17837f6"
+  },
+  {
+    "name": "protect-w1-b2",
+    "candidate": "r2-20261107-205000z-channel-break-short-protect-w1-b2",
+    "params": {
+      "CB_ACTION": 1,
+      "CB_WINDOW_US": 1000000,
+      "CB_BREAK": 2.0
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/protect-w1-b2.py",
+    "sha256": "8627054f86a51906fdc56b1f5e7f2ace5bf68078a7db339cf25134055705a493"
+  },
+  {
+    "name": "protect-w3-b0p5",
+    "candidate": "r2-20261107-205000z-channel-break-short-protect-w3-b0p5",
+    "params": {
+      "CB_ACTION": 1,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 0.5
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/protect-w3-b0p5.py",
+    "sha256": "eb1ee959cf717f1eb536bbd6411af83e9d69a064d827810b0f61fd9ce7611891"
+  },
+  {
+    "name": "protect-w3-b1",
+    "candidate": "r2-20261107-205000z-channel-break-short-protect-w3-b1",
+    "params": {
+      "CB_ACTION": 1,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 1.0
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/protect-w3-b1.py",
+    "sha256": "65e0959a1c15488636212d1f8faa844c73b5920869166e80dc941a4a9ac3ea31"
+  },
+  {
+    "name": "protect-w3-b2",
+    "candidate": "r2-20261107-205000z-channel-break-short-protect-w3-b2",
+    "params": {
+      "CB_ACTION": 1,
+      "CB_WINDOW_US": 3000000,
+      "CB_BREAK": 2.0
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/protect-w3-b2.py",
+    "sha256": "351dc2185ad313fb2f5b7b1f0897a63592be54a0d1428f9fc835ed2c04a30dcd"
+  },
+  {
+    "name": "protect-w10-b0p5",
+    "candidate": "r2-20261107-205000z-channel-break-short-protect-w10-b0p5",
+    "params": {
+      "CB_ACTION": 1,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 0.5
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/protect-w10-b0p5.py",
+    "sha256": "23966c2e8c02d5c558eaafab634940a1fdc16d31dd106fd096e6c2aafadd2d12"
+  },
+  {
+    "name": "protect-w10-b1",
+    "candidate": "r2-20261107-205000z-channel-break-short-protect-w10-b1",
+    "params": {
+      "CB_ACTION": 1,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 1.0
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/protect-w10-b1.py",
+    "sha256": "e472f0940ec7037946ba95494a89c91722fd251be48ad45fcd3364e355a7b08a"
+  },
+  {
+    "name": "protect-w10-b2",
+    "candidate": "r2-20261107-205000z-channel-break-short-protect-w10-b2",
+    "params": {
+      "CB_ACTION": 1,
+      "CB_WINDOW_US": 10000000,
+      "CB_BREAK": 2.0
+    },
+    "strategy": "experiments/r2-20261107-205000z-channel-break-short/uploads/protect-w10-b2.py",
+    "sha256": "a416f17ecc9a0138f076f7bfc95089ddf025c728a509a9dea90ffa11776c5732"
+  }
+]

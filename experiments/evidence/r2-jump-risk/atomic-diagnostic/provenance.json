@@ -1,0 +1,38 @@
+{
+  "kind": "supplementary-market-diagnostic-not-economic-benchmark",
+  "attribution": {
+    "member": "Dominik Huml",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "xhigh"
+  },
+  "command": "PYTHONPATH=.:research/r2_jump_risk_20261107 OPENBLAS_NUM_THREADS=1 .venv/bin/python research/r2_jump_risk_20261107/event_diagnostic.py",
+  "exit_code": 0,
+  "source_sha256": {
+    "diagnose.py": "c16b72398bef1e802922498800a5d13874a4554805b5520f601453ba39c7f95a",
+    "event_diagnostic.py": "603d0d5bdf2b9276c5d8a33de5c7380e2e782e6583f164679449589bc7c90f3c"
+  },
+  "dataset": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+  "scope_us": [
+    67,
+    3600000000
+  ],
+  "cache_sha256": "80b55db2594cdeb576f7374ee669b15053e58e3a898160b3738d4ca134151cb5",
+  "limitations": "No economic replay; actual fill matching differs from no-order tape; cache includes all callbacks and invalid books.",
+  "reused_inputs_sha256": {
+    "/home/dev/.t3/r2-refit-logs-20261107/tsl0-f1/fills.csv": "2775964cb8507e3f14cb2b381300870817222dbfff41aad7b806cc6a7c2b75f5",
+    "/home/dev/.t3/r2-refit-logs-20261107/tsl0-f1/summary.json": "59b011ba18c796fee571fd8697c6fa01e24f0b55e2241e51f6c2df94aac3fb37",
+    "/home/dev/.t3/r2-refit-logs-20261107/tsl0-f1/book.csv": "f7a9eb397d333127acfbed9f6fe4ca0c6b93aea060ee25c2f71e2d59ac73edd3",
+    "/home/dev/.t3/r2-refit-logs-20261107/tsl0-f2/fills.csv": "eafd081a046747292554cff580df0076168f7d2058fce9df7d116e060f3df6b6",
+    "/home/dev/.t3/r2-refit-logs-20261107/tsl0-f2/summary.json": "1ce9d71b914c5adaf143186e67ddaf2cbfb5a03e566db0110606388a08a1c97e",
+    "/home/dev/.t3/r2-refit-logs-20261107/tsl0-f2/book.csv": "3dd766dbdb374b902df33194d7677f6ab45ec1b68e6a1b345fad98b60387729a",
+    "/home/dev/.t3/r2-refit-logs-20261107/tsl0-f3/fills.csv": "589abdcc73c4789ad7be6a44d2b32a75a6e502bf6554d12308352784f196fd59",
+    "/home/dev/.t3/r2-refit-logs-20261107/tsl0-f3/summary.json": "1bd3e0e73ef01bb10b5b0a761a860a69cf97234997272a42e78783063721b7fb",
+    "/home/dev/.t3/r2-refit-logs-20261107/tsl0-f3/book.csv": "6159c8c15d45a02babea67e4936e93884e3057b546054d3b1ebd1eb52fc61d77",
+    "/home/dev/.t3/r2-refit-logs-20261107/tsl0-f4/fills.csv": "141b8fbe1ac80333e85c266b0bbbd1f2a058f7f93d273ed6f83e81acae352f1d",
+    "/home/dev/.t3/r2-refit-logs-20261107/tsl0-f4/summary.json": "35c1669ed0df172505c358e3b0777e342ed7c5e14846c3a7148d5530e996a861",
+    "/home/dev/.t3/r2-refit-logs-20261107/tsl0-f4/book.csv": "51e69ab3e22c34fd640becc2bfaace9fbaa53d71f417fcf2649054f0954547a4",
+    "/home/dev/.t3/r2-refit-logs-20261107/tsl0-f5/fills.csv": "ce837b6181783826d39e99ae3ad73ad5194a8521ecdbcbfa471da32da554f04b",
+    "/home/dev/.t3/r2-refit-logs-20261107/tsl0-f5/summary.json": "66aea2e227287e694c93e35ef1f0dacfb312a8a013743bc5c2cc27ef991e2915",
+    "/home/dev/.t3/r2-refit-logs-20261107/tsl0-f5/book.csv": "48e6fde14faee23b01e540eda1ec075abbc582a49ee9fdfc005abbf2f19c36a2"
+  }
+}

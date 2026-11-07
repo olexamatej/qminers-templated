@@ -1,0 +1,110 @@
+{
+  "label": "one-event |delta market-only mid|>=2 ticks, threshold from prefix q99 100ms return",
+  "atomic_events": {
+    "n": 178,
+    "timely100ms": 80,
+    "latency_only": 7,
+    "same_event_only": 13,
+    "none": 78,
+    "last_cancelable_active": 48,
+    "same_event_active": 65,
+    "preceding100ms_already_moved": 69,
+    "timely_by_fold": [
+      12,
+      44,
+      24,
+      0,
+      0
+    ],
+    "n_by_fold": [
+      39,
+      70,
+      62,
+      3,
+      4
+    ],
+    "lead_quantiles_us": [
+      5470.0,
+      94954.5,
+      99928.0
+    ]
+  },
+  "clustered_onsets": {
+    "n": 52,
+    "timely100ms": 22,
+    "latency_only": 1,
+    "same_event_only": 6,
+    "none": 23,
+    "last_cancelable_active": 11,
+    "same_event_active": 17,
+    "preceding100ms_already_moved": 19,
+    "timely_by_fold": [
+      3,
+      13,
+      6,
+      0,
+      0
+    ],
+    "n_by_fold": [
+      8,
+      27,
+      12,
+      3,
+      2
+    ],
+    "lead_quantiles_us": [
+      5470.0,
+      95363.5,
+      99928.0
+    ]
+  },
+  "empty_side_censor": "atomic jumps require adjacent valid callbacks; no bridging empty sides",
+  "warning": "descriptive diagnostic; no zero-latency economic replay or oracle withdrawal",
+  "actual_tsl0_fills_same_event": [
+    {
+      "fold": 1,
+      "passive_matches": 1265,
+      "same_event_adverse2tick_matches": 3,
+      "same_event_adverse2tick_lots": 252,
+      "pre5ms_flow_alarm_lots": 26,
+      "callback_timestamp_unmatched_passive": 2,
+      "warning": "flow from no-order tape: causal proxy, not identical shared-book counterfactual"
+    },
+    {
+      "fold": 2,
+      "passive_matches": 1463,
+      "same_event_adverse2tick_matches": 17,
+      "same_event_adverse2tick_lots": 2290,
+      "pre5ms_flow_alarm_lots": 426,
+      "callback_timestamp_unmatched_passive": 7,
+      "warning": "flow from no-order tape: causal proxy, not identical shared-book counterfactual"
+    },
+    {
+      "fold": 3,
+      "passive_matches": 1287,
+      "same_event_adverse2tick_matches": 10,
+      "same_event_adverse2tick_lots": 1373,
+      "pre5ms_flow_alarm_lots": 400,
+      "callback_timestamp_unmatched_passive": 16,
+      "warning": "flow from no-order tape: causal proxy, not identical shared-book counterfactual"
+    },
+    {
+      "fold": 4,
+      "passive_matches": 1087,
+      "same_event_adverse2tick_matches": 1,
+      "same_event_adverse2tick_lots": 22,
+      "pre5ms_flow_alarm_lots": 0,
+      "callback_timestamp_unmatched_passive": 3,
+      "warning": "flow from no-order tape: causal proxy, not identical shared-book counterfactual"
+    },
+    {
+      "fold": 5,
+      "passive_matches": 1217,
+      "same_event_adverse2tick_matches": 0,
+      "same_event_adverse2tick_lots": 0,
+      "pre5ms_flow_alarm_lots": 0,
+      "callback_timestamp_unmatched_passive": 7,
+      "warning": "flow from no-order tape: causal proxy, not identical shared-book counterfactual"
+    }
+  ]
+}

@@ -33,20 +33,28 @@ Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky t
 
 ## 1. Hypothesis
 
-Investigate distribution-table under the user-supplied Yx campaign.
+A prefix distribution table yields useful take decisions with less model complexity by shrinking conditional outcomes toward global estimates.
 
-See the shared campaign contract. This task is planned and has no measured result.
+>=1% PnL improvement against abs(OLS parent PnL),>=4/5 positive paired deltas,no higher penalty,no worse worst fold;>5% drawdown deterioration explicit tradeoff. Report historical strict/CAL-off,HB5,HB8,HB5-R2ref separately. One negative point does not reject the whole family; tail sparsity is inconclusive.
 
 ## 2. Mechanism and declared design
 
-Proposed, unverified. Design/implementation and exact screen configuration are not yet frozen. No economic run is authorized by this draft alone; publish a concrete family hypothesis and candidates first.
+historical-prediction quantile bins {5,9} x minimum count {30,100} x shrinkage {10,50}:8. Fit directional event probabilities at move>.75 and expected signed move per bin; sparse cells use global prefix estimates, dense cells shrink n/(n+shrink). Duplicate edges collapse and counts/fallback stored. CDF quantiles and conditional win/other magnitudes retained. Take requires directional probability>=.5 AND expected move above .85, not hit-rate alone. This is distribution-gated mean calibration, distinct from unconditional mean-only calibration.
 
-Main new candidate allocation: 0; controls and stress/crash batches separately budgeted in the existing campaign runtime. Every error and timeout remains evidence. Unsupported metrics are unavailable, never zero. All immutable candidate settings must be published before measurement.
+Independent strict HB5 economic probe. Original historical HB25 forecast still prices passive quotes; only take signal changes. OVERSUB=False,TAKE_OVERSUB=False,TAKE_CANCEL=True, constant take cap200, freshness100ms,cooldown200ms,spread1,touch depth>=30. Existing online tail calibration disabled for ALL model candidates and their historical control, because it is keyed to the historical prediction. Ordinary I-CAL evidence is related but from another carrier; no claim that disabling calibration is newly discovered. Take threshold .85 ticks and all remaining action mapping fixed. Economic parent for fitted policies is OLS take model; historical strict/CAL-off plus frozen original HB5/HB8/HB5-R2ref are controls. No automatic transfer/promotion from this probe.
+
+Explicit yx-model-v1 uses existing HB25 market-only extraction, first observation in each absolute50ms time bin, complete Fold.training_mask plus label availability. Raw signed mid(t+1.005s)-mid(t+.005s), no target demeaning;>=60s feature history including stale anchors, extra embargo0. Prefix mean/std scaling(floor1e-6), exported into25 raw-unit coefficients/intercept with numeric export parity. Minimum200 eligible rows, otherwise fail. Fixed quoting model availability67us documented. Each fold resets account/orders/online feature state, market FIFO reconstructed from original prefix without trading. Same5 expanding folds/.375 within R2 train[67,3600000000)us; no validation/test/full tape. Development grid selection is exposed public tuning, not independent hyperparameter evidence. Models and inner solver diagnostics stored per fold; deployment needs only arrays/scalars.900s/candidate, numerical libraries and HiGHS1thread,4candidate x5fold workers. Quantile same-timestamp and EOF handling follows shared target contract.
+
+Compact SignalObserver captures output every>=50ms, matures same-timestamp-inclusive labels strictly after endpoint, excludes and counts EOF immature labels. Reports corr/direction/MSE/calibration/tail counts; logistic/table Brier/log-loss, quantile pinball/coverage/width. These are signal-label outcomes, not counterfactual fill rewards or net fill markout. Original HB8 forecast observer is unchanged. Mechanical tests include future perturbation, full five-fold fit, scalar export parity, observer action/PnL parity and probability direction guards.
+
+Main candidate budget:8; all controls counted separately. [Frozen design](../../research/yx_20261107/tranche3-plan.json).
 
 ## 3. Actual results
 
-Not run at registration. Decision pending; no family-wide conclusion is implied by one configuration. Source/environment/data/plan hashes and exact fit are owned by runner records. See runtime.json for live workflow state; generated catalog is the only status view.
+Not run.
 
 | UTC / attempt | Member / model / effort | Action | Outcome |
 | --- | --- | --- | --- |
-| 2026-11-07T20:48:23.639021+00:00 / registration | LufyCZ / gpt-6-astra / xhigh | Reserve user ID and freeze stated scope | not run |
+| 2026-11-07T21:34:23.764379+00:00 / preregistration | LufyCZ / gpt-6-astra / xhigh | Freeze model grid | not run |
+
+Premeasurement addendum:8 controls (one extra historical model observer-off control),35 main candidates. Shared ExecutionObserver now supplies1s net fill markouts by LIMIT/IOC submission type; no second spread deduction, EOF incomplete counted. No exact maker/taker classification. Feature/account state has zero warm-up at each score reset. If OLS aggregate is zero, use positive absolute gain and unchanged paired/risk rules.

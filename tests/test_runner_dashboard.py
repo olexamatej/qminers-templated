@@ -3,7 +3,11 @@ import json
 from pathlib import Path
 import tempfile
 import threading
+import time
 import unittest
+import shutil
+import subprocess
+from unittest.mock import patch
 from urllib.error import HTTPError
 from urllib.request import urlopen
 
@@ -13,6 +17,40 @@ spec.loader.exec_module(module)
 
 
 class DashboardTests(unittest.TestCase):
+    @unittest.skipUnless(shutil.which('node'), 'Node required for dashboard JavaScript checks')
+    def test_top_pnl_uses_only_complete_finite_five_fold_results(self):
+        html = (Path(__file__).parents[1] / 'runner/dashboard.html').read_text()
+        function = 'function topPnl' + html.split('function topPnl', 1)[1].split('function details', 1)[0]
+        checks = '''
+const assert=require('node:assert/strict');
+const job=(pnl,status='completed',folds=5)=>({status,folds,metrics:{pnl}});
+assert.equal(topPnl([]),null);
+assert.equal(topPnl([job(99,'running'),job(99,'failed'),job(99,'completed',4),job(NaN),job(Infinity),job(null)]),null);
+assert.equal(topPnl([job(-5),job(-2)]).metrics.pnl,-2);
+assert.equal(topPnl([job(-1),job(0)]).metrics.pnl,0);
+assert.equal(topPnl([job(8),job(20),job(10)]).metrics.pnl,20);
+'''
+        subprocess.run(['node', '-e', function + checks], check=True)
+
+    def test_slow_archive_scan_does_not_block_status(self):
+        release = threading.Event()
+        with tempfile.TemporaryDirectory() as temporary:
+            server = module.Dashboard(('127.0.0.1', 0), Path(temporary), 'b' * 64, 1)
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            def slow_snapshot():
+                release.wait(3)
+                return {'jobs': []}
+            try:
+                with patch.object(server, 'snapshot', side_effect=slow_snapshot):
+                    with urlopen(f'http://127.0.0.1:{server.server_port}/' + 'b' * 64 + '/status', timeout=0.5) as response:
+                        self.assertTrue(json.load(response)['loading'])
+            finally:
+                release.set()
+                server.shutdown()
+                server.server_close()
+                thread.join()
+
     def test_auth_metrics_and_live_fold_progress(self):
         with tempfile.TemporaryDirectory() as temporary:
             state = Path(temporary)
@@ -31,8 +69,12 @@ class DashboardTests(unittest.TestCase):
                 with self.assertRaises(HTTPError) as error:
                     urlopen(base + 'wrong/status')
                 self.assertEqual(error.exception.code, 404)
-                with urlopen(base + 'b' * 64 + '/status') as response:
-                    snapshot = json.load(response)
+                for attempt in range(20):
+                    with urlopen(base + 'b' * 64 + '/status') as response:
+                        snapshot = json.load(response)
+                    if not snapshot.get('loading'):
+                        break
+                    time.sleep(0.01)
                 self.assertEqual(snapshot['jobs'][0]['folds'], 1)
                 self.assertEqual(snapshot['jobs'][0]['status'], 'running')
                 self.assertTrue(snapshot['cpus'])

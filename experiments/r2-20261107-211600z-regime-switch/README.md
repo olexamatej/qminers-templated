@@ -5,7 +5,7 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: LufyCZ · claude-opus-5-5 · xhigh. Zpětně doplněno v [attribution.json](../attribution.json): Manual segment-suite runs and remote-runner uploads (headers recorded in results/wf1_runner.jsonl) without local central runner records; attribution resolved by experiment_tools.attribution for this Claude Code session.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 

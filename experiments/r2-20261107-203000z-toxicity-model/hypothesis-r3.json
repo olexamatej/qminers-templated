@@ -1,0 +1,15 @@
+{
+  "based_on_runs": [
+    "20261107T200914766696Z-cacbe697918a",
+    "20261107T204123271365Z-e837ea93c40b",
+    "20261107T204228425481Z-b72670738fca",
+    "20261107T204228432051Z-2806feeafdab"
+  ],
+  "change_reason": "Cycle 1 (TOX-A 45939.64, TOX-B 69590.50, RIOC 61880.16) all failed the primary criterion vs VOL21 refit. New input from root (research/r2_market_anatomy_20261107 on main): when order-count NI and volume QI at the touch disagree (~20% of samples) the 1 s move in the QI direction is negative in all 5 folds; the passive fair adds a fixed, R1-calibrated, non-refitted volume microprice correction (USE_QMM_FAIR, 0.096*qi+0.296*qi^3 at spread 1), which may pull quotes the wrong way.",
+  "claim": "Removing (QI_SCALE=0) or re-sourcing to order-count NI (QMM_SRC=1, same coefficients) the fixed volume microprice correction of the passive fair improves TSL0+VOL21 on R2 refit walk-forward.",
+  "id": "r2-20261107-203000z-toxicity-model",
+  "parent": "r2-20261107-203000z-toxicity-model-r2",
+  "rationale": "Two predeclared settings, no grid: QI0 = tsl0_vol21 with QI_SCALE 0.0 (no code); NIMP = tsl0_vol21 with QMM_SRC 1 (qi replaced by (nb-na)/(nb+na) of market orders at the touch inside the microprice adj only; HB25 forecast unchanged). Flag-off parity QMM_SRC=0 vs tsl0_vol21 exact on 1800-1900 s and 2700-2800 s (parity_qmm.py).",
+  "revision": 3,
+  "success_criterion": "R2 train expanding WF, 5 folds, init 0.375, fit hb25-ols-v1, native. Each variant vs TSL0+VOL21 refit 75271.16 (cacbe697918a): higher total, >=3/5 paired fold wins, worst fold >= 9823, total penalty <= 1009; else archive. Reported also vs TSL0, A, MAX_IMPROVE0, C, NNF (no selection). If QI0 passes and NIMP does not, the volume correction is harmful rather than mis-sourced; if NIMP > QI0 in total and >=3/5 paired folds, count imbalance carries usable fair information."
+}

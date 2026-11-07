@@ -1,0 +1,610 @@
+{
+  "created_utc": "2026-11-07T21:34:23.764379+00:00",
+  "main": 35,
+  "controls": 8,
+  "rows": [
+    {
+      "family": "Yx10",
+      "label": "Yx10-T3-01",
+      "params": {
+        "MODEL": "logistic",
+        "REG": 0.01,
+        "LABEL_H": 0.75,
+        "GATE": 0.75
+      },
+      "stage": "main",
+      "fit": "yx-model-v1",
+      "observe": true,
+      "forecast": true,
+      "strategy": "experiments/r2-20261107-204823z-yx10-logistic-takes/strategy.py"
+    },
+    {
+      "family": "Yx10",
+      "label": "Yx10-T3-02",
+      "params": {
+        "MODEL": "logistic",
+        "REG": 0.01,
+        "LABEL_H": 0.75,
+        "GATE": 0.9
+      },
+      "stage": "main",
+      "fit": "yx-model-v1",
+      "observe": true,
+      "forecast": true,
+      "strategy": "experiments/r2-20261107-204823z-yx10-logistic-takes/strategy.py"
+    },
+    {
+      "family": "Yx10",
+      "label": "Yx10-T3-03",
+      "params": {
+        "MODEL": "logistic",
+        "REG": 0.01,
+        "LABEL_H": 1.0,
+        "GATE": 0.75
+      },
+      "stage": "main",
+      "fit": "yx-model-v1",
+      "observe": true,
+      "forecast": true,
+      "strategy": "experiments/r2-20261107-204823z-yx10-logistic-takes/strategy.py"
+    },
+    {
+      "family": "Yx10",
+      "label": "Yx10-T3-04",
+      "params": {
+        "MODEL": "logistic",
+        "REG": 0.01,
+        "LABEL_H": 1.0,
+        "GATE": 0.9
+      },
+      "stage": "main",
+      "fit": "yx-model-v1",
+      "observe": true,
+      "forecast": true,
+      "strategy": "experiments/r2-20261107-204823z-yx10-logistic-takes/strategy.py"
+    },
+    {
+      "family": "Yx10",
+      "label": "Yx10-T3-05",
+      "params": {
+        "MODEL": "logistic",
+        "REG": 0.1,
+        "LABEL_H": 0.75,
+        "GATE": 0.75
+      },
+      "stage": "main",
+      "fit": "yx-model-v1",
+      "observe": true,
+      "forecast": true,
+      "strategy": "experiments/r2-20261107-204823z-yx10-logistic-takes/strategy.py"
+    },
+    {
+      "family": "Yx10",
+      "label": "Yx10-T3-06",
+      "params": {
+        "MODEL": "logistic",
+        "REG": 0.1,
+        "LABEL_H": 0.75,
+        "GATE": 0.9
+      },
+      "stage": "main",
+      "fit": "yx-model-v1",
+      "observe": true,
+      "forecast": true,
+      "strategy": "experiments/r2-20261107-204823z-yx10-logistic-takes/strategy.py"
+    },
+    {
+      "family": "Yx10",
+      "label": "Yx10-T3-07",
+      "params": {
+        "MODEL": "logistic",
+        "REG": 0.1,
+        "LABEL_H": 1.0,
+        "GATE": 0.75
+      },
+      "stage": "main",
+      "fit": "yx-model-v1",
+      "observe": true,
+      "forecast": true,
+      "strategy": "experiments/r2-20261107-204823z-yx10-logistic-takes/strategy.py"
+    },
+    {
+      "family": "Yx10",
+      "label": "Yx10-T3-08",
+      "params": {
+        "MODEL": "logistic",
+        "REG": 0.1,
+        "LABEL_H": 1.0,
+        "GATE": 0.9
+      },
+      "stage": "main",
+      "fit": "yx-model-v1",
+      "observe": true,
+      "forecast": true,
+      "strategy": "experiments/r2-20261107-204823z-yx10-logistic-takes/strategy.py"
+    },
+    {
+      "family": "Yx10",
+      "label": "Yx10-T3-09",
+      "params": {
+        "MODEL": "logistic",
+        "REG": 1.0,
+        "LABEL_H": 0.75,
+        "GATE": 0.75
+      },
+      "stage": "main",
+      "fit": "yx-model-v1",
+      "observe": true,
+      "forecast": true,
+      "strategy": "experiments/r2-20261107-204823z-yx10-logistic-takes/strategy.py"
+    },
+    {
+      "family": "Yx10",
+      "label": "Yx10-T3-10",
+      "params": {
+        "MODEL": "logistic",
+        "REG": 1.0,
+        "LABEL_H": 0.75,
+        "GATE": 0.9
+      },
+      "stage": "main",
+      "fit": "yx-model-v1",
+      "observe": true,
+      "forecast": true,
+      "strategy": "experiments/r2-20261107-204823z-yx10-logistic-takes/strategy.py"
+    },
+    {
+      "family": "Yx10",
+      "label": "Yx10-T3-11",
+      "params": {
+        "MODEL": "logistic",
+        "REG": 1.0,
+        "LABEL_H": 1.0,
+        "GATE": 0.75
+      },
+      "stage": "main",
+      "fit": "yx-model-v1",
+      "observe": true,
+      "forecast": true,
+      "strategy": "experiments/r2-20261107-204823z-yx10-logistic-takes/strategy.py"
+    },
+    {
+      "family": "Yx10",
+      "label": "Yx10-T3-12",
+      "params": {
+        "MODEL": "logistic",
+        "REG": 1.0,
+        "LABEL_H": 1.0,
+        "GATE": 0.9
+      },
+      "stage": "main",
+      "fit": "yx-model-v1",
+      "observe": true,
+      "forecast": true,
+      "strategy": "experiments/r2-20261107-204823z-yx10-logistic-takes/strategy.py"
+    },
+    {
+      "family": "Yx11",
+      "label": "Yx11-T3-01",
+      "params": {
+        "MODEL": "quantile",
+        "QUANTILE": 0.5,
+        "REG": 0.01
+      },
+      "stage": "main",
+      "fit": "yx-model-v1",
+      "observe": true,
+      "forecast": true,
+      "strategy": "experiments/r2-20261107-204823z-yx10-logistic-takes/strategy.py"
+    },
+    {
+      "family": "Yx11",
+      "label": "Yx11-T3-02",
+      "params": {
+        "MODEL": "quantile",
+        "QUANTILE": 0.5,
+        "REG": 0.1
+      },
+      "stage": "main",
+      "fit": "yx-model-v1",
+      "observe": true,
+      "forecast": true,
+      "strategy": "experiments/r2-20261107-204823z-yx10-logistic-takes/strategy.py"
+    },
+    {
+      "family": "Yx11",
+      "label": "Yx11-T3-03",
+      "params": {
+        "MODEL": "quantile",
+        "QUANTILE": 0.5,
+        "REG": 1.0
+      },
+      "stage": "main",
+      "fit": "yx-model-v1",
+      "observe": true,
+      "forecast": true,
+      "strategy": "experiments/r2-20261107-204823z-yx10-logistic-takes/strategy.py"
+    },
+    {
+      "family": "Yx11",
+      "label": "Yx11-T3-04",
+      "params": {
+        "MODEL": "quantile",
+        "QUANTILE": 0.7,
+        "REG": 0.01
+      },
+      "stage": "main",
+      "fit": "yx-model-v1",
+      "observe": true,
+      "forecast": true,
+      "strategy": "experiments/r2-20261107-204823z-yx10-logistic-takes/strategy.py"
+    },
+    {
+      "family": "Yx11",
+      "label": "Yx11-T3-05",
+      "params": {
+        "MODEL": "quantile",
+        "QUANTILE": 0.7,
+        "REG": 0.1
+      },
+      "stage": "main",
+      "fit": "yx-model-v1",
+      "observe": true,
+      "forecast": true,
+      "strategy": "experiments/r2-20261107-204823z-yx10-logistic-takes/strategy.py"
+    },
+    {
+      "family": "Yx11",
+      "label": "Yx11-T3-06",
+      "params": {
+        "MODEL": "quantile",
+        "QUANTILE": 0.7,
+        "REG": 1.0
+      },
+      "stage": "main",
+      "fit": "yx-model-v1",
+      "observe": true,
+      "forecast": true,
+      "strategy": "experiments/r2-20261107-204823z-yx10-logistic-takes/strategy.py"
+    },
+    {
+      "family": "Yx11",
+      "label": "Yx11-T3-07",
+      "params": {
+        "MODEL": "quantile",
+        "QUANTILE": 0.9,
+        "REG": 0.01
+      },
+      "stage": "main",
+      "fit": "yx-model-v1",
+      "observe": true,
+      "forecast": true,
+      "strategy": "experiments/r2-20261107-204823z-yx10-logistic-takes/strategy.py"
+    },
+    {
+      "family": "Yx11",
+      "label": "Yx11-T3-08",
+      "params": {
+        "MODEL": "quantile",
+        "QUANTILE": 0.9,
+        "REG": 0.1
+      },
+      "stage": "main",
+      "fit": "yx-model-v1",
+      "observe": true,
+      "forecast": true,
+      "strategy": "experiments/r2-20261107-204823z-yx10-logistic-takes/strategy.py"
+    },
+    {
+      "family": "Yx11",
+      "label": "Yx11-T3-09",
+      "params": {
+        "MODEL": "quantile",
+        "QUANTILE": 0.9,
+        "REG": 1.0
+      },
+      "stage": "main",
+      "fit": "yx-model-v1",
+      "observe": true,
+      "forecast": true,
+      "strategy": "experiments/r2-20261107-204823z-yx10-logistic-takes/strategy.py"
+    },
+    {
+      "family": "Yx12",
+      "label": "Yx12-T3-01",
+      "params": {
+        "MODEL": "table",
+        "BINS": 5,
+        "MIN_CELL": 30,
+        "SHRINK": 10
+      },
+      "stage": "main",
+      "fit": "yx-model-v1",
+      "observe": true,
+      "forecast": true,
+      "strategy": "experiments/r2-20261107-204823z-yx10-logistic-takes/strategy.py"
+    },
+    {
+      "family": "Yx12",
+      "label": "Yx12-T3-02",
+      "params": {
+        "MODEL": "table",
+        "BINS": 5,
+        "MIN_CELL": 30,
+        "SHRINK": 50
+      },
+      "stage": "main",
+      "fit": "yx-model-v1",
+      "observe": true,
+      "forecast": true,
+      "strategy": "experiments/r2-20261107-204823z-yx10-logistic-takes/strategy.py"
+    },
+    {
+      "family": "Yx12",
+      "label": "Yx12-T3-03",
+      "params": {
+        "MODEL": "table",
+        "BINS": 5,
+        "MIN_CELL": 100,
+        "SHRINK": 10
+      },
+      "stage": "main",
+      "fit": "yx-model-v1",
+      "observe": true,
+      "forecast": true,
+      "strategy": "experiments/r2-20261107-204823z-yx10-logistic-takes/strategy.py"
+    },
+    {
+      "family": "Yx12",
+      "label": "Yx12-T3-04",
+      "params": {
+        "MODEL": "table",
+        "BINS": 5,
+        "MIN_CELL": 100,
+        "SHRINK": 50
+      },
+      "stage": "main",
+      "fit": "yx-model-v1",
+      "observe": true,
+      "forecast": true,
+      "strategy": "experiments/r2-20261107-204823z-yx10-logistic-takes/strategy.py"
+    },
+    {
+      "family": "Yx12",
+      "label": "Yx12-T3-05",
+      "params": {
+        "MODEL": "table",
+        "BINS": 9,
+        "MIN_CELL": 30,
+        "SHRINK": 10
+      },
+      "stage": "main",
+      "fit": "yx-model-v1",
+      "observe": true,
+      "forecast": true,
+      "strategy": "experiments/r2-20261107-204823z-yx10-logistic-takes/strategy.py"
+    },
+    {
+      "family": "Yx12",
+      "label": "Yx12-T3-06",
+      "params": {
+        "MODEL": "table",
+        "BINS": 9,
+        "MIN_CELL": 30,
+        "SHRINK": 50
+      },
+      "stage": "main",
+      "fit": "yx-model-v1",
+      "observe": true,
+      "forecast": true,
+      "strategy": "experiments/r2-20261107-204823z-yx10-logistic-takes/strategy.py"
+    },
+    {
+      "family": "Yx12",
+      "label": "Yx12-T3-07",
+      "params": {
+        "MODEL": "table",
+        "BINS": 9,
+        "MIN_CELL": 100,
+        "SHRINK": 10
+      },
+      "stage": "main",
+      "fit": "yx-model-v1",
+      "observe": true,
+      "forecast": true,
+      "strategy": "experiments/r2-20261107-204823z-yx10-logistic-takes/strategy.py"
+    },
+    {
+      "family": "Yx12",
+      "label": "Yx12-T3-08",
+      "params": {
+        "MODEL": "table",
+        "BINS": 9,
+        "MIN_CELL": 100,
+        "SHRINK": 50
+      },
+      "stage": "main",
+      "fit": "yx-model-v1",
+      "observe": true,
+      "forecast": true,
+      "strategy": "experiments/r2-20261107-204823z-yx10-logistic-takes/strategy.py"
+    },
+    {
+      "family": "Yx26",
+      "label": "Yx26-T3-01",
+      "params": {
+        "MODEL": "huber",
+        "REG": 0.1
+      },
+      "stage": "main",
+      "fit": "yx-model-v1",
+      "observe": true,
+      "forecast": true,
+      "strategy": "experiments/r2-20261107-204823z-yx10-logistic-takes/strategy.py"
+    },
+    {
+      "family": "Yx26",
+      "label": "Yx26-T3-02",
+      "params": {
+        "MODEL": "huber",
+        "REG": 1.0
+      },
+      "stage": "main",
+      "fit": "yx-model-v1",
+      "observe": true,
+      "forecast": true,
+      "strategy": "experiments/r2-20261107-204823z-yx10-logistic-takes/strategy.py"
+    },
+    {
+      "family": "Yx26",
+      "label": "Yx26-T3-03",
+      "params": {
+        "MODEL": "signmag",
+        "REG": 0.1
+      },
+      "stage": "main",
+      "fit": "yx-model-v1",
+      "observe": true,
+      "forecast": true,
+      "strategy": "experiments/r2-20261107-204823z-yx10-logistic-takes/strategy.py"
+    },
+    {
+      "family": "Yx26",
+      "label": "Yx26-T3-04",
+      "params": {
+        "MODEL": "signmag",
+        "REG": 1.0
+      },
+      "stage": "main",
+      "fit": "yx-model-v1",
+      "observe": true,
+      "forecast": true,
+      "strategy": "experiments/r2-20261107-204823z-yx10-logistic-takes/strategy.py"
+    },
+    {
+      "family": "Yx26",
+      "label": "Yx26-T3-05",
+      "params": {
+        "MODEL": "hetero",
+        "REG": 0.1
+      },
+      "stage": "main",
+      "fit": "yx-model-v1",
+      "observe": true,
+      "forecast": true,
+      "strategy": "experiments/r2-20261107-204823z-yx10-logistic-takes/strategy.py"
+    },
+    {
+      "family": "Yx26",
+      "label": "Yx26-T3-06",
+      "params": {
+        "MODEL": "hetero",
+        "REG": 1.0
+      },
+      "stage": "main",
+      "fit": "yx-model-v1",
+      "observe": true,
+      "forecast": true,
+      "strategy": "experiments/r2-20261107-204823z-yx10-logistic-takes/strategy.py"
+    },
+    {
+      "family": "Yx2",
+      "label": "hb5",
+      "params": {},
+      "stage": "controls",
+      "fit": "fixed",
+      "observe": true,
+      "forecast": false,
+      "strategy": "strategies/hybrid_mm_hb5.py"
+    },
+    {
+      "family": "Yx2",
+      "label": "hb8",
+      "params": {},
+      "stage": "controls",
+      "fit": "fixed",
+      "observe": true,
+      "forecast": true,
+      "strategy": "strategies/hybrid_mm_hb8.py"
+    },
+    {
+      "family": "Yx2",
+      "label": "hb5-r2ref",
+      "params": {},
+      "stage": "controls",
+      "fit": "fixed",
+      "observe": true,
+      "forecast": false,
+      "strategy": "experiments/r2-20261107-191000z-hb8-params/hb5_r2ref.py"
+    },
+    {
+      "family": "Yx2",
+      "label": "historical",
+      "params": {
+        "MODEL": "historical"
+      },
+      "stage": "controls",
+      "fit": "yx-model-v1",
+      "observe": true,
+      "forecast": true,
+      "strategy": "experiments/r2-20261107-204823z-yx10-logistic-takes/strategy.py"
+    },
+    {
+      "family": "Yx2",
+      "label": "ols",
+      "params": {
+        "MODEL": "ols"
+      },
+      "stage": "controls",
+      "fit": "yx-model-v1",
+      "observe": true,
+      "forecast": true,
+      "strategy": "experiments/r2-20261107-204823z-yx10-logistic-takes/strategy.py"
+    },
+    {
+      "family": "Yx2",
+      "label": "ridge-p1",
+      "params": {
+        "MODEL": "ridge",
+        "REG": 0.1
+      },
+      "stage": "controls",
+      "fit": "yx-model-v1",
+      "observe": true,
+      "forecast": true,
+      "strategy": "experiments/r2-20261107-204823z-yx10-logistic-takes/strategy.py"
+    },
+    {
+      "family": "Yx2",
+      "label": "ridge-1",
+      "params": {
+        "MODEL": "ridge",
+        "REG": 1.0
+      },
+      "stage": "controls",
+      "fit": "yx-model-v1",
+      "observe": true,
+      "forecast": true,
+      "strategy": "experiments/r2-20261107-204823z-yx10-logistic-takes/strategy.py"
+    },
+    {
+      "family": "Yx2",
+      "label": "historical-off",
+      "params": {
+        "MODEL": "historical"
+      },
+      "stage": "controls",
+      "fit": "yx-model-v1",
+      "observe": true,
+      "forecast": false,
+      "strategy": "experiments/r2-20261107-204823z-yx10-logistic-takes/strategy.py"
+    }
+  ],
+  "contract": "Independent strict HB5 economic probe. Original historical HB25 forecast still prices passive quotes; only take signal changes. OVERSUB=False,TAKE_OVERSUB=False,TAKE_CANCEL=True, constant take cap200, freshness100ms,cooldown200ms,spread1,touch depth>=30. Existing online tail calibration disabled for ALL model candidates and their historical control, because it is keyed to the historical prediction. Ordinary I-CAL evidence is related but from another carrier; no claim that disabling calibration is newly discovered. Take threshold .85 ticks and all remaining action mapping fixed. Economic parent for fitted policies is OLS take model; historical strict/CAL-off plus frozen original HB5/HB8/HB5-R2ref are controls. No automatic transfer/promotion from this probe.\n\nExplicit yx-model-v1 uses existing HB25 market-only extraction, first observation in each absolute50ms time bin, complete Fold.training_mask plus label availability. Raw signed mid(t+1.005s)-mid(t+.005s), no target demeaning;>=60s feature history including stale anchors, extra embargo0. Prefix mean/std scaling(floor1e-6), exported into25 raw-unit coefficients/intercept with numeric export parity. Minimum200 eligible rows, otherwise fail. Fixed quoting model availability67us documented. Each fold resets account/orders/online feature state, market FIFO reconstructed from original prefix without trading. Same5 expanding folds/.375 within R2 train[67,3600000000)us; no validation/test/full tape. Development grid selection is exposed public tuning, not independent hyperparameter evidence. Models and inner solver diagnostics stored per fold; deployment needs only arrays/scalars.900s/candidate, numerical libraries and HiGHS1thread,4candidate x5fold workers. Quantile same-timestamp and EOF handling follows shared target contract.\n\nCompact SignalObserver captures output every>=50ms, matures same-timestamp-inclusive labels strictly after endpoint, excludes and counts EOF immature labels. Reports corr/direction/MSE/calibration/tail counts; logistic/table Brier/log-loss, quantile pinball/coverage/width. These are signal-label outcomes, not counterfactual fill rewards or net fill markout. Original HB8 forecast observer is unchanged. Mechanical tests include future perturbation, full five-fold fit, scalar export parity, observer action/PnL parity and probability direction guards.",
+  "criterion": ">=1% PnL improvement against abs(OLS parent PnL),>=4/5 positive paired deltas,no higher penalty,no worse worst fold;>5% drawdown deterioration explicit tradeoff. Report historical strict/CAL-off,HB5,HB8,HB5-R2ref separately. One negative point does not reject the whole family; tail sparsity is inconclusive.",
+  "premeasurement_addendum": {
+    "utc": "2026-11-07T21:45:24.909889+00:00",
+    "reason": "One additional unchanged historical model control with forecast observer disabled verifies full-grid action/PnL parity and measures noisy observer overhead. Shared Zx8 one-second net fill markouts now available. Zero OLS baseline uses positive absolute gain with the same paired/risk conditions.",
+    "source": "Main integration6eb0f708;59 tests passed. No model economic run yet."
+  }
+}

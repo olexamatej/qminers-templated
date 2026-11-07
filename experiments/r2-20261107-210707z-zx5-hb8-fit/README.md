@@ -5,7 +5,7 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: LufyCZ · gpt-6-astra · xhigh. Zpětně doplněno v [attribution.json](../attribution.json): Zx5 report progress rows and actual session attribution; technical synthetic checks only, no economic run..
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
@@ -31,7 +31,7 @@ Audited dimensions: 25 base + 52 extra + 18 EMA + 35 robust = 130, not the sourc
 
 ## 2. What works and how
 
-Proposed, not yet verified. Use frozen online methods on market-only callbacks, disable order-producing methods only during feature extraction. Sample first valid callback at least 50ms after previous sample. Label last valid market-only mid at t+1.005s minus at t+5ms, including all same-timestamp events. EOF incomplete labels excluded. Feature history begins at locked train start (67us on R2), conservatively covering unbounded EMA/history; no finite nominal lookback substitution. All fits call Fold.training_mask(information_start, information_end). Expanding only, extra embargo 0; actual interval end controls purge. Extraction ends at the latest allowed fit-prefix boundary, each fold mask selects only its own prefix. Score features/gates/accounts reset; market FIFO reconstructed without callbacks before score.
+Implemented and synthetically verified. Use frozen online methods on market-only callbacks, disable order-producing methods only during feature extraction. Sample first valid callback at least 50ms after previous sample. Label last valid market-only mid at t+1.005s minus at t+5ms, including all same-timestamp events. EOF incomplete labels excluded. Feature history begins at locked train start (67us on R2), conservatively covering unbounded EMA/history; no finite nominal lookback substitution. All fits call Fold.training_mask(information_start, information_end). Expanding only, extra embargo 0; actual interval end controls purge. Extraction ends at the latest allowed fit-prefix boundary, each fold mask selects only its own prefix. Score features/gates/accounts reset; market FIFO reconstructed without callbacks before score.
 
 Fixed numerical recipe, no sweep: raw-unit NumPy least squares rcond=1e-8, training target demeaned. Base25 plus intercept; U_BASE explicitly same base fit; U130 plus intercept split into U_COEF25/U_ECOEF105 and U_EINTERCEPT=0; R alternatives fit the same 25 features with zero intercept separately at spread=1 and spread>1, using the same prefix-demeaned target. Keep U_MIX=.5, U_PREFIX_BASE=True, online gate timing/loss/deadband and execution unchanged. Rank deficiency uses declared truncated least-norm solution; record ranks and singular values. Require >131 total eligible rows; each R subset needs >25, otherwise use the corresponding historical frozen R coefficient vector and record fallback/count (no silent inferred weights). No feature scaling, winsorization, regression sweep, new alpha or sizing.
 

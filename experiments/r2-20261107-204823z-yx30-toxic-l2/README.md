@@ -5,20 +5,27 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: LufyCZ · gpt-6-astra · xhigh.
 
 Stav práce přebíráme z [evidence kampaně](../../research/yx_20261107/runtime.json).
 
 | Fáze | Stav |
 | --- | --- |
-| Příprava | Čeká |
-| Měření | Čeká |
-| Vyhodnocení | Čeká |
-| Začlenění | Čeká |
+| Příprava | [Hotovo](../../research/yx_20261107/tranche2-queue.json) |
+| Měření | [Hotovo](README.md) |
+| Vyhodnocení | [Hotovo](README.md) |
+| Začlenění | [Začleněno](../../research/yx_20261107/tranche2-ranking.json) |
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T213028282881Z-88e04fa05a33](../runs/20261107T213028282881Z-88e04fa05a33/outcome.json) | r2-20261107-204823z-yx30-toxic-l2-T2-01 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 1702 | 40336 | 0 |
+| [20261107T213028674420Z-290740dae4e5](../runs/20261107T213028674420Z-290740dae4e5/outcome.json) | r2-20261107-204823z-yx30-toxic-l2-T2-02 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | -1067 | 41499 | 0 |
+| [20261107T213028897662Z-692b304196e6](../runs/20261107T213028897662Z-692b304196e6/outcome.json) | r2-20261107-204823z-yx30-toxic-l2-T2-03 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 831 | 39271 | 0 |
+| [20261107T213029016063Z-81b410f87f43](../runs/20261107T213029016063Z-81b410f87f43/outcome.json) | r2-20261107-204823z-yx30-toxic-l2-T2-04 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | -280 | 41170 | 0 |
+| [20261107T213041926367Z-8c604360b092](../runs/20261107T213041926367Z-8c604360b092/outcome.json) | r2-20261107-204823z-yx30-toxic-l2-T2-05 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | -8079 | 43605 | 0 |
+| [20261107T213041973376Z-72a140718249](../runs/20261107T213041973376Z-72a140718249/outcome.json) | r2-20261107-204823z-yx30-toxic-l2-T2-06 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | -4467 | 43355 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -33,20 +40,45 @@ Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky t
 
 ## 1. Hypothesis
 
-Investigate toxic-l2 under the user-supplied Yx campaign.
+Stepping toxic touch quotes back one tick improves fill quality because conditional adverse selection can exceed queue priority value.
 
-See the shared campaign contract. This task is planned and has no measured result.
+>=1% aggregate improvement using abs(parent PnL), >=4/5 positive paired fold deltas, no higher penalty, no worse worst fold. >5% sampled drawdown deterioration is an explicit tradeoff. Report HB5/HB8 and HB5-R2ref independently; passing isolated probe does not authorize promotion.
 
 ## 2. Mechanism and declared design
 
-Proposed, unverified. Design/implementation and exact screen configuration are not yet frozen. No economic run is authorized by this draft alone; publish a concrete family hypothesis and candidates first.
+criterion {pred,queue,flow} x prefix quantile {.75,.9}:6. pred adverse alpha>p75/p90(abs(alpha)); queue shallow same-side touch<p25/p10(depth) and adverse alpha; flow RMS(dm1)>p75/p90(abs(dm1)) plus adverse signed tanh(flow1s/1000)>prefix flow threshold. Queue criterion tests fragility proxy, not measured ahead probability. Same quantity/cancel/zero-hysteresis controller; only touch prices step to L2.
 
-Main new candidate allocation: 0; controls and stress/crash batches separately budgeted in the existing campaign runtime. Every error and timeout remains evidence. Unsupported metrics are unavailable, never zero. All immutable candidate settings must be published before measurement.
+Default expanding 5 folds / .375, R2 locked train [67,3600000000)us only. Historical HB5 forecast fixed with documented availability 67us; new yx-policy-v1 fits only reference scalars/quantiles from complete HB25 feature/label intervals contained by Fold.training_mask. Horizon 1s, activation5ms, history>=60s including stale last-change anchors, embargo0. Minimum100 eligible rows; otherwise fail, no later-prefix fallback. Scales warm start at their prefix reference; EWMA15s half-life updates with elapsed time, same timestamp weight0. Account/orders/online state reset; market FIFO rebuilt without trading. Fit scalars/source/cache artifacts remain in central runner records. Fixed HB5/HB8/HB5-R2ref and strict HB5 controls remeasured under same evaluator/environment. No validation/test/full tape. This is a development grid on an already explored public market, not independent hyperparameter confirmation. All error/timeout outcomes retained;900s/candidate. Historical fixed coefficients are not claimed OOS to fitting. Policy economic parent is strict HB5 (OVERSUB=False,TAKE_OVERSUB=False,TAKE_CANCEL=True), which lost money in tranche1; improvement against it alone cannot promote HB5/HB8.
+
+Prior evidence: Yx first-tranche surfaces, ordinary I-TIME/quote ablations, HB8 parameter study, archived vol-regime-params diagnostic and Zx3 safe reservation were audited. None is this exact matched strict-policy grid; no historical full-tape data are newly replayed. Zx6 raw130-feature refit has since failed its economic rule; it is not a promoted parent. Zx7 flow normalization is a distinct ongoing model mechanism.
+
+New main candidate allocation: 6. Full settings are frozen in [tranche2-plan.json](../../research/yx_20261107/tranche2-plan.json). Instrumentation lacks matured fill markout and exact queue-at-fill; these are unavailable, not zero.
 
 ## 3. Actual results
 
-Not run at registration. Decision pending; no family-wide conclusion is implied by one configuration. Source/environment/data/plan hashes and exact fit are owned by runner records. See runtime.json for live workflow state; generated catalog is the only status view.
+All preregistered tranche2 evaluations completed remotely; see detailed evidence below.
 
 | UTC / attempt | Member / model / effort | Action | Outcome |
 | --- | --- | --- | --- |
-| 2026-11-07T20:48:23.639021+00:00 / registration | LufyCZ / gpt-6-astra / xhigh | Reserve user ID and freeze stated scope | not run |
+| 2026-11-07T21:21:28.235586+00:00 / tranche2 preregistration | LufyCZ / gpt-6-astra / xhigh | Freeze independent policy grid | not run |
+
+### Complete tranche2 surface
+
+Family verdict: **supported** within this declared grid. 2/6 pass the registered economic screen against the isolated parent; 2 also satisfy the applicable matched mechanism comparison. Workflow: archive research evidence; no active strategy change or submission. 
+
+Parent [20261107T212657651617Z-5d66c0838038](../runs/20261107T212657651617Z-5d66c0838038/outcome.json), exact controls and full params/fold deltas/execution counts/inventory/runtime/source identities are linked from [surface](../../research/yx_20261107/tranche2-surface.json) and [guarded comparisons](../../research/yx_20261107/tranche2-comparisons/Yx30-parent.json).
+
+| Config | PnL | Delta parent | Positive folds | Penalty | Worst fold | Batch seconds | Economic pass |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Yx30-T2-02 | -1067.00 | +3373.00 | 3/5 | 0.00 | -28281.00 | 11.73 | False |
+| Yx30-T2-01 | 1702.00 | +6142.00 | 4/5 | 0.00 | -27044.00 | 12.26 | True |
+| Yx30-T2-03 | 831.00 | +5271.00 | 3/5 | 0.00 | -25982.00 | 12.16 | False |
+| Yx30-T2-04 | -280.00 | +4160.00 | 4/5 | 0.00 | -27654.00 | 12.28 | True |
+| Yx30-T2-05 | -8079.00 | -3639.00 | 1/5 | 0.00 | -31424.00 | 12.03 | False |
+| Yx30-T2-06 | -4467.00 | -27.00 | 2/5 | 0.00 | -30433.00 | 12.10 | False |
+
+Sampled drawdown is max within each reset fold; penalty amount, time abs(I)>=80/90/100 and LIMIT/IOC requested/filled lots are in the surface. LIMIT is a submission type, not guaranteed passive. Queue-at-fill, callback p95 and matured fill markouts are unavailable in this source version. Timing includes prepare/fit/replay/cache; summed parallel phase CPU durations are not wall time. Maximum chosen grid point is development evidence only; no independent confirmation, no future-round claim.
+
+| 2026-11-07T21:36:41.578709+00:00 / complete remote surface | LufyCZ / gpt-6-astra / xhigh | 6 immutable five-fold candidates | supported; archive |
+
+Sampled drawdown by config (parent 43588.0): Yx30-T2-02 41499.00 (-4.8%); Yx30-T2-01 40336.00 (-7.5%); Yx30-T2-03 39271.00 (-9.9%); Yx30-T2-04 41170.00 (-5.5%); Yx30-T2-05 43605.00 (+0.0%); Yx30-T2-06 43355.00 (-0.5%).

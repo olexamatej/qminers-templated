@@ -25,9 +25,16 @@ Open `RUNNER_URL` in a browser for the live dashboard. It refreshes every two
 seconds with node CPU usage, per-thread activity, memory, load and saved jobs.
 The table scrolls within the screen; search or filter it, then select a job for
 its metadata, live fold progress, metrics, errors and available timing profiles.
+The Top PnL card shows the highest finite aggregate PnL among completed five-fold
+evaluations across all jobs, regardless of table filters. Select it for that job's details.
 Pause stops refreshes while inspecting a row. CPU and memory describe the whole
 allocated node, including compilation and preparation, rather than one strategy.
 `GET /status` provides the same authenticated telemetry as JSON.
+Telemetry collection runs in the background and reuses unchanged completed-job
+metadata. After a dashboard restart, a loading count appears while the archive
+cache warms; subsequent requests return the latest snapshot immediately. Browser
+requests never overlap and time out after 15 seconds so connection failures are
+visible rather than leaving the page at Connecting.
 
 The dashboard is a gateway on compute-node loopback port 8767. It proxies the
 unchanged upload/result API to the evaluator; deploying it does not restart jobs.

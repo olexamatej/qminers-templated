@@ -1,0 +1,42 @@
+# timing: hypothesis created_utc <= candidate <= run; run git.head = registering commit; tracked changes empty
+bfdb92a2692a -r6 expanding fixed hyp 20:09:14.397 cand 20:09:14.520 run 20:09:14.760 head 4cbca836 20:09:14 OK
+cacbe697918a -r6 expanding hb25-ols-v1 hyp 20:09:14.397 cand 20:09:14.520 run 20:09:14.766 head 4cbca836 20:09:14 OK
+2581dacea96a -r6 expanding hb25-ols-v1 hyp 20:09:14.397 cand 20:10:43.308 run 20:10:43.727 head 51c6f819 20:10:43 OK
+575900e47ab0 -r6 expanding hb25-ols-v1 hyp 20:09:14.397 cand 20:10:43.433 run 20:10:43.750 head 51c6f819 20:10:43 OK
+283e0ac760ad -r9 expanding hb25-ols-v1 hyp 20:29:12.686 cand 20:29:12.809 run 20:29:13.431 head 427f2684 20:29:13 OK
+f4362ab1a83e -r9 expanding hb25-ols-v1 hyp 20:29:12.686 cand 20:29:13.062 run 20:29:13.449 head 427f2684 20:29:13 OK
+8c457a36963d -r9 expanding hb25-ols-v1 hyp 20:29:12.686 cand 20:29:12.946 run 20:29:13.449 head 427f2684 20:29:13 OK
+f76ae8ee306f r12 expanding hb25-ols-v1 hyp 20:37:02.012 cand 20:37:02.139 run 20:37:02.510 head b3ffc1c2 20:37:02 OK
+2606e9e4d4b5 r12 purged-kf hb25-ols-v1 hyp 20:37:02.012 cand 20:37:02.139 run 20:37:02.488 head b3ffc1c2 20:37:02 OK
+07a8e40ec06a r11 purged-kf hb25-ols-v1 hyp 20:34:19.806 cand 20:34:19.927 run 20:37:02.487 head b3ffc1c2 20:37:02 OK
+9384d1d9921f r13 expanding hb25-ols-v1 hyp 20:38:56.780 cand 20:38:56.926 run 20:38:57.195 head e951a28b 20:38:57 OK
+b9b484338227 r13 purged-kf hb25-ols-v1 hyp 20:38:56.780 cand 20:38:56.926 run 20:38:57.191 head e951a28b 20:38:57 OK
+
+# r6
+VOL21 fixed - TSL0 fixed: total 49542.0 vs 27052.35 (Δ +22489.65); Δfold [2025.0, 12403.65, 10110.0, 361.0, -2410.0]; wins 4/5; F4+F5 -2049.00; F1+F4+F5 -24.00; penalty 300.0 vs 371.65; worst -8008.0 vs -20411.65; maxDD 25612.0 vs 36736.65
+  PASS fixed: True
+VOL21 refit - TSL0 refit: total 75271.16 vs 31497.52 (Δ +43773.64); Δfold [3677.0, 27586.17, 13375.47, -1623.0, 758.0]; wins 4/5; F4+F5 -865.00; F1+F4+F5 +2812.00; penalty 593.84 vs 1125.48; worst 9823.0 vs -16090.17; maxDD 6488.0 vs 28184.17
+  PASS refit: True
+
+# r9
+C - A: total 83142.0 vs 54420.87 (Δ +28721.13); Δfold [1266.0, 23354.0, 5486.13, -516.0, -869.0]; wins 3/5; F4+F5 -1385.00; F1+F4+F5 -119.00; penalty 350.0 vs 745.13; worst 12938.0 vs -2158.0; maxDD 4916.0 vs 13190.0
+  PASS: False
+VOL21 - A (Opus A wording, not registered): total 75271.16 vs 54420.87 (Δ +20850.29); Δfold [2200.16, 13654.0, 6387.13, -3631.0, 2240.0]; wins 4/5; F4+F5 -1391.00; F1+F4+F5 +809.16; penalty 593.84 vs 745.13; worst 9823.0 vs -2158.0; maxDD 6488.0 vs 13190.0
+C - TSL0: total 83142.0 vs 31497.52 (Δ +51644.48); Δfold [2742.84, 37286.17, 12474.47, 1492.0, -2351.0]; wins 4/5; F4+F5 -859.00; F1+F4+F5 +1883.84; penalty 350.0 vs 1125.48; worst 12938.0 vs -16090.17; maxDD 4916.0 vs 28184.17
+
+# r12
+NOFLIP - TSL0 (expanding): total 49032.95 vs 31497.52 (Δ +17535.43); Δfold [2797.0, 9936.17, 5645.26, -626.0, -217.0]; wins 3/5; F4+F5 -843.00; F1+F4+F5 +1954.00; penalty 1316.05 vs 1125.48; worst -6154.0 vs -16090.17; maxDD 17652.0 vs 28184.17
+  dB 17535.43; PASS>= 21596.18; FAIL<= 10798.09; verdict INCONCLUSIVE ; F4+F5 check True
+PK NOFLIP - PK TSL0: total 99665.06 vs 75119.06 (Δ +24546.00); Δfold [7437.85, 1135.0, 12881.48, 4269.67, -1178.0]; wins 4/5; F4+F5 +3091.67; F1+F4+F5 +10529.52; penalty 2145.94 vs 1728.94; worst 10955.79 vs 3401.1800000000003; maxDD 15543.0 vs 25413.48
+  blocks 1,2 positive: True
+PK NOIMP - PK TSL0: total 98944.76 vs 75119.06 (Δ +23825.70); Δfold [3398.0, 2966.82, 822.0, 16519.88, 119.0]; wins 5/5; F4+F5 +16638.88; F1+F4+F5 +20036.88; penalty 1083.24 vs 1728.94; worst 4223.18 vs 3401.1800000000003; maxDD 20177.48 vs 25413.48
+  blocks 1,2 positive: True
+
+# r13
+K1 - noimp: total 69160.35 vs 56524.41 (Δ +12635.94); Δfold [-3112.0, 12268.96, 3896.98, 113.0, -531.0]; wins 3/5; F4+F5 -418.00; F1+F4+F5 -3530.00; penalty 996.65 vs 902.59; worst 661.79 vs -11607.17; maxDD 13540.21 vs 23150.17
+  PASS: True and PK blocks 1,2: True [8090.85, 2410.82, 13948.48, 24581.63, 270.0]
+K1 - NOFLIP: total 69160.35 vs 49032.95 (Δ +20127.40); Δfold [-8362.5, 6815.79, 9378.19, 8935.92, 3360.0]; wins 4/5; F4+F5 +12295.92; F1+F4+F5 +3933.42; penalty 996.65 vs 1316.05; worst 661.79 vs -6154.0; maxDD 13540.21 vs 17652.0
+K1 - TSL0: total 69160.35 vs 31497.52 (Δ +37662.83); Δfold [-5565.5, 16751.96, 15023.45, 8309.92, 3143.0]; wins 4/5; F4+F5 +11452.92; F1+F4+F5 +5887.42; penalty 996.65 vs 1125.48; worst 661.79 vs -16090.17; maxDD 13540.21 vs 28184.17
+noimp - TSL0: total 56524.41 vs 31497.52 (Δ +25026.89); Δfold [-2453.5, 4483.0, 11126.47, 8196.92, 3674.0]; wins 4/5; F4+F5 +11870.92; F1+F4+F5 +9417.42; penalty 902.59 vs 1125.48; worst -11607.17 vs -16090.17; maxDD 23150.17 vs 28184.17
+VOL21 - TSL0: total 75271.16 vs 31497.52 (Δ +43773.64); Δfold [3677.0, 27586.17, 13375.47, -1623.0, 758.0]; wins 4/5; F4+F5 -865.00; F1+F4+F5 +2812.00; penalty 593.84 vs 1125.48; worst 9823.0 vs -16090.17; maxDD 6488.0 vs 28184.17
+K1 folds [12664.66, 661.79, 15569.98, 19755.92, 20508.0] abs_inv_q50 [100, 100, 100, 100, 100] penalty/fold [291.34000000000003, 125.21, 315.02, 265.08000000000004, 0.0]

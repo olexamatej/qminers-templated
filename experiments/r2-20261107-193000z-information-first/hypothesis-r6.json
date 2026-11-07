@@ -1,0 +1,13 @@
+{
+  "based_on_runs": [
+    "20261107T195628249786Z-b97c04caa0f2",
+    "20261107T200419379116Z-856547763c07"
+  ],
+  "change_reason": "Logged HB5 folds 1-3: passive fills in the top tercile of trailing 10 s |dmid| path mark out -1.02/-1.19 (f2, 49k lots) and -0.89/-0.77 (f3) ticks/lot at 1/5 s, while low/mid volatility fills are positive in every fold and fold 1 high-vol fills are +0.28.",
+  "claim": "On the TSL0 base, widening both passive edges by 1 tick while the trailing 10 s realized |dmid| path exceeds 21 ticks raises R2 train expanding-WF PnL, with fixed and with refit forecast weights.",
+  "id": "r2-20261107-193000z-information-first",
+  "parent": "r2-20261107-193000z-information-first-r5",
+  "rationale": "Adverse selection of passive fills concentrates in high local volatility. Threshold 21.0 = time-weighted 80th percentile on train prefix [67,1350000041) us (vol_prefix.json), which precedes all scored windows; VOL_EDGE 1.0 fixed in advance. Flag-off parity and online-vol correctness verified (verify_volflag.json). Mechanism chosen after viewing fold 1-3 diagnostics (disclosed).",
+  "revision": 6,
+  "success_criterion": "Fixed: versus TSL0 20261107T195628249786Z-b97c04caa0f2 (27052.35): higher total, >=3/5 paired wins, worst fold >= -20411.65, penalty <= 545.13. Refit robustness: versus TSL0 refit 20261107T200419379116Z-856547763c07 (31497.52): higher total and >=3/5 paired wins, penalty <= 1125.48. Both required for continue; otherwise archive. No promotion/submission."
+}
