@@ -8,7 +8,7 @@ Standalone context for a person or research model: data, simulator, strategy API
 
 - Matyas supplied a signed organizer R2 download (`backtests/public/b37ca084-2486-4ea5-bf65-c8cf910bb741/round2_public.csv`, signed 18:15:55 UTC, valid one hour) as the Round 2 public input. It was saved byte-for-byte as `data/round2.csv` (git-ignored); the versioned file is `data/round2.csv.gz`, made with `gzip -9 -n` (18 MB), SHA-256 `def3c12fc72316da991c1b6ef08542b6146ffba7fe9cc1efb2656c1e2a0e8253`. Decompress with `gzip -dk data/round2.csv.gz`.
 - Plain CSV: 2 193 064 data rows, SHA-256 `88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4`, first `Time` 0.000067 s, last 5999.996013 s (100 minutes, half the Round 1 duration). Header matches the Arena schema and `Time` is non-decreasing. Import read metadata/integrity only, plus a 3-head/2-tail-row download sanity print; no market analysis or strategy evaluation.
-- **Round 2 registered and locked:** [manifest](experiments/datasets/88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4.json), [rationale/access policy](experiments/ROUND2_SPLITS.cs.md). Train `[0.000067,3600)`, validation `[3600,4800)`, reserved test `[4800,5999.996014)` seconds (60/20/20 minutes, the Round 1 proportions). Use the runner; do not run full-tape analysis or backtests while the test is reserved.
+- **Round 2 registered and locked (original partition; subsequently exposed):** [manifest](experiments/datasets/88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4.json), [rationale/access policy](experiments/ROUND2_SPLITS.cs.md). Train `[0.000067,3600)`, validation `[3600,4800)`, reserved test `[4800,5999.996014)` seconds (60/20/20 minutes, the Round 1 proportions). **Exposure update, 18:43 UTC:** the user explicitly requested full continuous HB5/V/G replays; all three processed every event, with original weights and no resets. The entire tape including validation/test is now explored development evidence, not an untouched holdout. [Original results, commands, source/data hashes and full-event verification](experiments/r2-20261107-183000z-top-three/README.md#full-round-2-outcome-2026-11-07-1843-utc); [current access/exposure policy](experiments/ROUND2_SPLITS.cs.md). The immutable manifest retains the initial boundaries/exposure declaration.
 - Overlap with Round 1 or the earlier sample was not examined. Round 1 findings are hypotheses for Round 2, not evidence; re-measure on Round 2 train.
 
 ## Previous data — Round 1, November 7, 2026 (archived, do not use for new work)
@@ -32,7 +32,7 @@ Standalone context for a person or research model: data, simulator, strategy API
 - Není to původní syntetický starter s 53 758 řádky. Zdroj stažení, round a reálný/generovaný původ nového souboru nejsou v commitu doložené; **neodvozovat je z názvu sample**. Starý README popis a staré audit/split manifesty platí pro původní hash.
 - [Recheck nových dat](research/data_recheck_20261107/REPORT.cs.md) a [HTML](research/data_recheck_20261107/overview.html) ověřují matching proti lokálnímu enginu. Pevná trendová sonda při 5 ms ztrácí ve všech časových blocích; výsledky původního starteru nelze přenášet. Jde o lokální výzkum, nikoli oficiální pravidla nebo private skóre.
 
-Historical sample splits and immutable experiment records: [runner workflow](experiments/WORKFLOW.cs.md). The last block of that already explored sample is `check`. Current Round 2 uses the separate reserved test above.
+Historical sample splits and immutable experiment records: [runner workflow](experiments/WORKFLOW.cs.md). The last block of that already explored sample is `check`. Round 2 retains its original partition above, but all segments are now economically exposed.
 
 ## 1. Context at a glance
 
@@ -93,7 +93,7 @@ with gzip.open('data/round2.csv.gz', 'rb') as source:
 PY
 
 # Register a hypothesis/candidate through the experiment workflow first.
-# Use the locked train segment; do not run the full Round 2 tape.
+# Default development stays on locked train; the user-authorized full replay is recorded above.
 uv run --no-sync python experiment.py run \
   --config experiments/configs/<candidate-id>.json --split train
 uv run --no-sync backtest-explorer --log-dir logs/experiments/<run-id>
