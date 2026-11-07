@@ -112,7 +112,7 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [Stažení ohrožené strany zmenšením objednávky místo zrušení](r1-20261107-131000z-modify-shrink-pull/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padias · claude-opus-5-5 · high | 4 |
 | [Standard-protocol replay of the 422k market maker](r1-20261107-132026z-maker-replay/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 2 |
 | [Jednotná reprodukce a audit experimentů](r1-20261107-132300z-alignment/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
-| [Round 1: prevzatie a meranie plánov 01–12](r1-20261107-133000z-plans-evaluation/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 2 |
+| [Round 1: prevzatie a meranie plánov 01–12](r1-20261107-133000z-plans-evaluation/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · high | 2 |
 <!-- experiment-catalog:end -->
 
 ## Strategie v repozitáři

@@ -5,6 +5,8 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
+Kdo / model / reasoning effort: neuvedeno.
+
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
 V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
@@ -97,3 +99,7 @@ Train market-only pooled side-quality quantiles after5s: pair1 off=-0.4577933450
 The local observer wraps identical source on a separate exact-prefix replay and asserts every final official result field and callback inventory/cash parity, including post-EOF ledger. It asserts both H90 reservation bounds at public callbacks. Markouts use volume-weighted signed `(future public market-only mid - fill price)`, censored at window end, with a last-public-at-or-before lookup and per-side breakdown. These diagnose execution quality rather than executable liquidation. Waits run from ACCEPTED, role volume includes EOF private matches, inventory weights use private-event elapsed time, and EOF records exact executable-sweep PnL before/after drain. Quote coverage includes accepted pending-cancel exposure and is a public-callback time approximation. Signal diagnostics split spread1/>1 and QI sign, provide five fixed raw-QI buckets, return correlation, nonzero-return sign accuracy and zero-predictor MSE. No fitted price model is claimed.
 
 Seven focused tests cover market L1 aggregation/symmetry/depth direction, own-only top, unknown side, causal horizon lookup/purge, no-trade observer integration, hysteresis/pending duplication/reservation, partial match accounting, rejected cancel retention and H90. Original organizer/source reports are read-only; their exact hashes and engine source hashes are in `source-references.json`.
+
+## Round 1 retest 2026-11-07
+
+Aktuálne merania, kontroly a obmedzenia: [prevzatie plánov 01–12](../r1-20261107-133000z-plans-evaluation/README.md), [úplná train tabuľka](../r1-20261107-133000z-plans-evaluation/results.md). Pôvodná evidencia vyššie zostáva historická; žiadna nová promotion tohto artefaktu.

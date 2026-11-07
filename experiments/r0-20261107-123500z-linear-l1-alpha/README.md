@@ -5,6 +5,8 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
+Kdo / model / reasoning effort: neuvedeno.
+
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
 V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
@@ -31,3 +33,7 @@ NOT RUN. Technical tests and actual-engine synthetic smoke pending. Economic new
 Code: [`finalization_tools/learn.py`](../../finalization_tools/learn.py), [`features.py`](../../finalization_tools/features.py), local standalone execution template `template.py`. QI plus correctly signed exponentially accumulated OFI and market–market signed flow, both decayed with real dt, tau250ms and normalized by current L1 mean depth. Empty/crossed books reset state; dt0 has decay1. Fixed alpha1 ridge and single-QI ridge control fit standardization/intercept on train only. No nonlinear model or grid. Target mid(t+55ms)-mid(t+5ms), last observation <=target including all rows at equal target time; max staleness10ms. Empty observations and target>=segment end censor. Features see causal prefixes; labels never cross splits. 4 learning tests PASS including offline matrix/scalar/runtime parity for levels1/3. Synthetic model JSON and standalone files live in integration evidence; they are engineering examples, not user-data weights. CLI supports prepare/export/fit/runtime/score and paired comparison.
 
 Evidence: [integration technical04](../r0-20261107-123500z-integration-artifacts/evidence/technical-04/summary.json). Economic results on forthcoming user data: **NOT RUN**. No promotion.
+
+## Round 1 retest 2026-11-07
+
+Aktuálne merania, kontroly a obmedzenia: [prevzatie plánov 01–12](../r1-20261107-133000z-plans-evaluation/README.md), [úplná train tabuľka](../r1-20261107-133000z-plans-evaluation/results.md). Pôvodná evidencia vyššie zostáva historická; žiadna nová promotion tohto artefaktu.

@@ -117,7 +117,8 @@ class AppTests(Fixture):
         validation = client.get('/api/series', query_string={'dataset': market.ROUND1, 'split': 'validation'}).get_json()
         self.assertEqual(validation['market']['t'], [])
         self.assertIn('jen na train', validation['market']['status'])
-        self.assertEqual(client.get('/api/series', query_string={'dataset': market.ROUND1, 'split': 'test'}).status_code, 403)
+        with patch('dashboard.sources.Sources.opening', return_value=None):
+            self.assertEqual(client.get('/api/series', query_string={'dataset': market.ROUND1, 'split': 'test'}).status_code, 403)
 
     def test_security_headers_and_report_sanitizing(self):
         response = self.client.get('/api/state')

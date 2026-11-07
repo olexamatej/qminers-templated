@@ -107,8 +107,8 @@ class Experiments(unittest.TestCase):
         self.assertEqual(self.outcome(run)['metrics']['pnl'], 0)
         saved = self.store.run_dir(run) / 'source'
         self.assertEqual(digest(saved / 'build_native.py'), self.candidate.source_sha256['build_native.py'])
-        binary = self.root / 'simulator/_engine_native_helpers.pxi'
-        binary.write_bytes(binary.read_bytes() + b'changed')
+        source_input = self.root / 'simulator/_engine_native_helpers.pxi'
+        source_input.write_bytes(source_input.read_bytes() + b'changed')
         failed = self.run_train()
         self.assertEqual(self.outcome(failed)['status'], 'failed')
         self.assertIn('Source changed', self.outcome(failed)['error']['message'])

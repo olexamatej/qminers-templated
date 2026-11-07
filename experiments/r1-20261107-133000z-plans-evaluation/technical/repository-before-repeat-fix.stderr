@@ -1,0 +1,195 @@
+test_a10_real_labels_provenance_and_eof (test_dashboard_app.AppTests.test_a10_real_labels_provenance_and_eof) ... ok
+test_a11_tab_callback_and_url_reload_preserve_context (test_dashboard_app.AppTests.test_a11_tab_callback_and_url_reload_preserve_context) ... ok
+test_a4_explicit_baseline_and_split_mismatch_via_actual_dash_callback (test_dashboard_app.AppTests.test_a4_explicit_baseline_and_split_mismatch_via_actual_dash_callback) ... ok
+test_a6_http_payload_does_not_leak_locked_final_or_market (test_dashboard_app.AppTests.test_a6_http_payload_does_not_leak_locked_final_or_market) ... ok
+test_a8_every_view_and_callback_are_read_only (test_dashboard_app.AppTests.test_a8_every_view_and_callback_are_read_only) ... ok
+test_cleanup_default_single_price_axis_and_line_switch (test_dashboard_app.AppTests.test_cleanup_default_single_price_axis_and_line_switch) ... ok
+test_cleanup_detail_one_pnl_chart_and_visible_penalty (test_dashboard_app.AppTests.test_cleanup_detail_one_pnl_chart_and_visible_penalty) ... ok
+test_cleanup_plotly_zoom_and_reset_on_both_charts (test_dashboard_app.AppTests.test_cleanup_plotly_zoom_and_reset_on_both_charts) ... ok
+test_cleanup_split_control_resets_zoom_without_cross_split_delta (test_dashboard_app.AppTests.test_cleanup_split_control_resets_zoom_without_cross_split_delta) ... ok
+test_cleanup_table_disclosures_and_tab_specific_controls (test_dashboard_app.AppTests.test_cleanup_table_disclosures_and_tab_specific_controls) ... ok
+test_empty_store_and_corrupt_record_callback_survive (test_dashboard_app.AppTests.test_empty_store_and_corrupt_record_callback_survive) ... ok
+test_report_does_not_load_remote_images_or_enable_html (test_dashboard_app.AppTests.test_report_does_not_load_remote_images_or_enable_html) ... ok
+test_url_invalid_parameters_and_bounds (test_dashboard_app.AppTests.test_url_invalid_parameters_and_bounds) ... ok
+test_a2_every_hard_field_and_science_presence (test_dashboard_compare.ComparisonTests.test_a2_every_hard_field_and_science_presence) ... ok
+test_a2_reflexive_symmetry_delta_and_translation (test_dashboard_compare.ComparisonTests.test_a2_reflexive_symmetry_delta_and_translation) ... ok
+test_a2_soft_differences_are_visible_conditional_warnings (test_dashboard_compare.ComparisonTests.test_a2_soft_differences_are_visible_conditional_warnings) ... ok
+test_a3_no_cross_split_ranking_a4_no_implicit_baseline (test_dashboard_compare.ComparisonTests.test_a3_no_cross_split_ranking_a4_no_implicit_baseline) ... ok
+test_a5_sampled_slice_without_interpolation_and_mismatched_grid (test_dashboard_compare.ComparisonTests.test_a5_sampled_slice_without_interpolation_and_mismatched_grid) ... ok
+test_mid_candles_are_ohlc_of_finite_samples_with_gaps (test_dashboard_compare.ComparisonTests.test_mid_candles_are_ohlc_of_finite_samples_with_gaps) ... ok
+test_a12_real_5750_points_and_correct_depth_semantics (test_dashboard_market.MarketTests.test_a12_real_5750_points_and_correct_depth_semantics) ... ok
+test_a6_authorized_final_and_retry_no_leaderboard (test_dashboard_market.MarketTests.test_a6_authorized_final_and_retry_no_leaderboard) ... ok
+test_a6_direct_url_run_overlay_and_cut_are_guarded (test_dashboard_market.MarketTests.test_a6_direct_url_run_overlay_and_cut_are_guarded) ... ok
+test_a6_locked_artifact_is_rejected_in_full_no_raw_reads (test_dashboard_market.MarketTests.test_a6_locked_artifact_is_rejected_in_full_no_raw_reads) ... ok
+test_a6_opening_existence_and_malformed_or_wrong_payload_do_not_unlock (test_dashboard_market.MarketTests.test_a6_opening_existence_and_malformed_or_wrong_payload_do_not_unlock) ... ok
+test_a7_metadata_hash_count_and_gaps (test_dashboard_market.MarketTests.test_a7_metadata_hash_count_and_gaps) ... ok
+test_a12_real_three_completed_zero_runs_and_note (test_dashboard_sources.SourceTests.test_a12_real_three_completed_zero_runs_and_note) ... ok
+test_a1_all_attempt_states_and_corruptions_are_isolated (test_dashboard_sources.SourceTests.test_a1_all_attempt_states_and_corruptions_are_isolated) ... ok
+test_a5_eof_fills_after_segment_are_legitimate (test_dashboard_sources.SourceTests.test_a5_eof_fills_after_segment_are_legitimate) ... ok
+test_a5_external_saved_path_and_repeated_logs_roots_require_hash (test_dashboard_sources.SourceTests.test_a5_external_saved_path_and_repeated_logs_roots_require_hash) ... ok
+test_a5_fills_after_actual_end_are_rejected (test_dashboard_sources.SourceTests.test_a5_fills_after_actual_end_are_rejected) ... ok
+test_a5_hash_corruption_and_missing_logs_keep_metrics (test_dashboard_sources.SourceTests.test_a5_hash_corruption_and_missing_logs_keep_metrics) ... ok
+test_a9_symlink_huge_infinite_invalid_id_and_bad_notes (test_dashboard_sources.SourceTests.test_a9_symlink_huge_infinite_invalid_id_and_bad_notes) ... ok
+test_malformed_nested_metadata_stays_with_its_record (test_dashboard_sources.SourceTests.test_malformed_nested_metadata_stays_with_its_record) ... ok
+test_short_completed_run_can_have_no_pnl_standard_error (test_dashboard_sources.SourceTests.test_short_completed_run_can_have_no_pnl_standard_error) ... ok
+test_all_attempts_are_visible_without_selecting_only_the_winner (test_experiment_catalog.Catalog.test_all_attempts_are_visible_without_selecting_only_the_winner) ... ok
+test_check_is_read_only_and_write_is_repeatable_preserving_prose (test_experiment_catalog.Catalog.test_check_is_read_only_and_write_is_repeatable_preserving_prose) ... ok
+test_cli_fails_on_stale_views_and_names_the_repair (test_experiment_catalog.Catalog.test_cli_fails_on_stale_views_and_names_the_repair) ... ok
+test_invalid_owners_states_and_missing_reports_are_rejected (test_experiment_catalog.Catalog.test_invalid_owners_states_and_missing_reports_are_rejected) ... ok
+test_manual_index_fragments_are_rejected (test_experiment_catalog.Catalog.test_manual_index_fragments_are_rejected) ... ok
+test_missing_worker_output_is_not_presented_as_completed_measurement (test_experiment_catalog.Catalog.test_missing_worker_output_is_not_presented_as_completed_measurement) ... ok
+test_new_outcome_invalidates_both_views (test_experiment_catalog.Catalog.test_new_outcome_invalidates_both_views) ... ok
+test_new_reports_are_discovered_without_a_manual_index_row (test_experiment_catalog.Catalog.test_new_reports_are_discovered_without_a_manual_index_row) ... ok
+test_original_774f77b_error_stale_report_disagrees_with_accepted_preparation (test_experiment_catalog.Catalog.test_original_774f77b_error_stale_report_disagrees_with_accepted_preparation) ... ok
+test_checked_in_views_match_their_sources (test_experiment_catalog.RepositoryCatalog.test_checked_in_views_match_their_sources) ... ok
+test_compare_real_loss_to_zero_baseline_and_json_cli (test_experiment_workflow.Workflow.test_compare_real_loss_to_zero_baseline_and_json_cli) ... ok
+test_comparison_refuses_failed_and_cross_split_runs (test_experiment_workflow.Workflow.test_comparison_refuses_failed_and_cross_split_runs) ... ok
+test_comparison_rejects_each_changed_condition_and_never_reads_final_results (test_experiment_workflow.Workflow.test_comparison_rejects_each_changed_condition_and_never_reads_final_results) ... ok
+test_doctor_checks_import_versions_and_the_actual_cached_bytes (test_experiment_workflow.Workflow.test_doctor_checks_import_versions_and_the_actual_cached_bytes) ... ok
+test_invalid_scaffold_and_unknown_baseline_leave_no_draft (test_experiment_workflow.Workflow.test_invalid_scaffold_and_unknown_baseline_leave_no_draft) ... ok
+test_scaffold_does_not_register_or_overwrite_and_filled_drafts_can_run (test_experiment_workflow.Workflow.test_scaffold_does_not_register_or_overwrite_and_filled_drafts_can_run) ... ok
+test_actual_timeout_kills_worker_and_preserves_attempt (test_experiments.Experiments.test_actual_timeout_kills_worker_and_preserves_attempt) ... ok
+test_bad_partition_and_explored_final_are_rejected (test_experiments.Experiments.test_bad_partition_and_explored_final_are_rejected) ... ok
+test_candidate_cannot_be_overwritten_and_missing_evidence_is_rejected (test_experiments.Experiments.test_candidate_cannot_be_overwritten_and_missing_evidence_is_rejected) ... ok
+test_changed_environment_is_a_recorded_failure (test_experiments.Experiments.test_changed_environment_is_a_recorded_failure) ... ok
+test_concurrent_publication_has_one_winner_and_complete_json (test_experiments.Experiments.test_concurrent_publication_has_one_winner_and_complete_json) ... ok
+test_different_frozen_candidate_cannot_replace_final_selection (test_experiments.Experiments.test_different_frozen_candidate_cannot_replace_final_selection) ... ok
+test_failed_authorized_final_can_retry_once_without_changing_bundle (test_experiments.Experiments.test_failed_authorized_final_can_retry_once_without_changing_bundle) ... ok
+test_native_build_inputs_are_frozen_and_build_failure_is_retained (test_experiments.Experiments.test_native_build_inputs_are_frozen_and_build_failure_is_retained) ... ok
+test_one_final_opening_with_controlled_concurrency (test_experiments.Experiments.test_one_final_opening_with_controlled_concurrency) ... ok
+test_one_partition_for_plain_csv_and_different_gzip_packaging (test_experiments.Experiments.test_one_partition_for_plain_csv_and_different_gzip_packaging) ... ok
+test_process_death_after_request_is_visible_and_new_attempt_can_succeed (test_experiments.Experiments.test_process_death_after_request_is_visible_and_new_attempt_can_succeed) ... ok
+test_rerun_uses_saved_code_data_and_environment (test_experiments.Experiments.test_rerun_uses_saved_code_data_and_environment) ... ok
+test_restore_local_cache_keeps_the_locked_registration (test_experiments.Experiments.test_restore_local_cache_keeps_the_locked_registration) ... ok
+test_revision_history_candidates_results_and_notes_remain_linked (test_experiments.Experiments.test_revision_history_candidates_results_and_notes_remain_linked) ... ok
+test_test_requires_final_and_second_candidate_cannot_use_it (test_experiments.Experiments.test_test_requires_final_and_second_candidate_cannot_use_it) ... ok
+test_train_validation_check_chain_has_fresh_accounts (test_experiments.Experiments.test_train_validation_check_chain_has_fresh_accounts) ... ok
+test_worker_exception_keeps_trace_and_failed_parent_cannot_advance (test_experiments.Experiments.test_worker_exception_keeps_trace_and_failed_parent_cannot_advance) ... ok
+test_worker_fill_ledger_and_retained_original_results (test_experiments.Experiments.test_worker_fill_ledger_and_retained_original_results) ... ok
+test_original_cli_logs_still_load_without_rewriting_metadata (test_explorer_runs.ExplorerRuns.test_original_cli_logs_still_load_without_rewriting_metadata) ... /home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/lib/python3.13/site-packages/dash/development/base_component.py:159: DeprecationWarning: 
+The dash_table.DataTable will be removed from the builtin dash components in a future major version.
+We recommend using dash-ag-grid as a replacement. Install with `pip install dash[ag-grid]`.
+
+  self._validate_deprecation()
+/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/lib/python3.13/site-packages/dash/development/base_component.py:159: DeprecationWarning: 
+The dash_table.DataTable will be removed from the builtin dash components in a future major version.
+We recommend using dash-ag-grid as a replacement. Install with `pip install dash[ag-grid]`.
+
+  self._validate_deprecation()
+ok
+test_runner_metadata_clock_book_prefix_and_real_app_responses (test_explorer_runs.ExplorerRuns.test_runner_metadata_clock_book_prefix_and_real_app_responses) ... /home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/lib/python3.13/site-packages/dash/development/base_component.py:159: DeprecationWarning: 
+The dash_table.DataTable will be removed from the builtin dash components in a future major version.
+We recommend using dash-ag-grid as a replacement. Install with `pip install dash[ag-grid]`.
+
+  self._validate_deprecation()
+/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/lib/python3.13/site-packages/dash/development/base_component.py:159: DeprecationWarning: 
+The dash_table.DataTable will be removed from the builtin dash components in a future major version.
+We recommend using dash-ag-grid as a replacement. Install with `pip install dash[ag-grid]`.
+
+  self._validate_deprecation()
+ok
+test_explicit_plan_and_output_do_not_require_ignored_briefs (test_finalization_tools.CalibrationCLI.test_explicit_plan_and_output_do_not_require_ignored_briefs) ... FAIL
+test_constant_distance_is_unidentified (test_glft_ofi.ArrivalTests.test_constant_distance_is_unidentified) ... ok
+test_poisson_fit_and_unidentified_state (test_glft_ofi.ArrivalTests.test_poisson_fit_and_unidentified_state) ... ok
+test_actual_simulator_delay_and_first_fill (test_glft_ofi.EndToEndTests.test_actual_simulator_delay_and_first_fill) ... ok
+test_cancel_credits_exposure_without_fabricated_fill (test_glft_ofi.StrategyTests.test_cancel_credits_exposure_without_fabricated_fill) ... ok
+test_identical_repeated_top_has_zero_ofi (test_glft_ofi.StrategyTests.test_identical_repeated_top_has_zero_ofi) ... ok
+test_initial_ladder_is_passive_and_small (test_glft_ofi.StrategyTests.test_initial_ladder_is_passive_and_small) ... ok
+test_no_dependency_on_original_lab (test_glft_ofi.StrategyTests.test_no_dependency_on_original_lab) ... ok
+test_private_fill_updates_actual_position_and_cash (test_glft_ofi.StrategyTests.test_private_fill_updates_actual_position_and_cash) ... ok
+test_public_both_sided_ofi_ignores_own_orders (test_glft_ofi.StrategyTests.test_public_both_sided_ofi_ignores_own_orders) ... ok
+test_requote_cancels_known_active_orders (test_glft_ofi.StrategyTests.test_requote_cancels_known_active_orders) ... ok
+test_trade_flow_is_not_book_event_ofi (test_glft_ofi.StrategyTests.test_trade_flow_is_not_book_event_ofi) ... ok
+test_activation_precedes_equal_timestamp_market_row (test_hindsight_pnl.HindsightTests.test_activation_precedes_equal_timestamp_market_row) ... ok
+test_nonflat_terminal_inventory_uses_engine_markout (test_hindsight_pnl.HindsightTests.test_nonflat_terminal_inventory_uses_engine_markout) ... ok
+test_partial_and_terminal_private_events (test_hindsight_pnl.HindsightTests.test_partial_and_terminal_private_events) ... ok
+test_penalties_and_hard_limits_remain_active (test_hindsight_pnl.HindsightTests.test_penalties_and_hard_limits_remain_active) ... ok
+test_real_replay_latency_partial_fills_and_accounting (test_hindsight_pnl.HindsightTests.test_real_replay_latency_partial_fills_and_accounting) ... ok
+test_integer_certificate_retains_band_penalty_and_terminal_fallback (test_maximum_pnl.MaximumPnlTests.test_integer_certificate_retains_band_penalty_and_terminal_fallback) ... ok
+test_interval_keeps_stronger_incumbent_and_rejects_contradiction (test_maximum_pnl.MaximumPnlTests.test_interval_keeps_stronger_incumbent_and_rejects_contradiction) ... ok
+test_lp_and_exact_evaluation_enclose_real_counterfactual_replays (test_maximum_pnl.MaximumPnlTests.test_lp_and_exact_evaluation_enclose_real_counterfactual_replays) ... ok
+test_rounding_lifetimes_and_reused_ids_conserve_original_volume (test_maximum_pnl.MaximumPnlTests.test_rounding_lifetimes_and_reused_ids_conserve_original_volume) ... ok
+test_segment_cover_has_no_missing_or_duplicate_knots (test_maximum_pnl.MaximumPnlTests.test_segment_cover_has_no_missing_or_duplicate_knots) ... ok
+test_unsupported_terminal_tail_and_malformed_input_fail_closed (test_maximum_pnl.MaximumPnlTests.test_unsupported_terminal_tail_and_malformed_input_fail_closed) ... ok
+test_changed_globals_keep_the_original_callbacks (test_native_loading.NativeLoadingTests.test_changed_globals_keep_the_original_callbacks) ... ok
+test_changed_numpy_functions_keep_the_original_callbacks (test_native_loading.NativeLoadingTests.test_changed_numpy_functions_keep_the_original_callbacks) ... ok
+test_class_callback_wrapper_is_not_removed (test_native_loading.NativeLoadingTests.test_class_callback_wrapper_is_not_removed) ... ok
+test_custom_strategies_do_not_import_native_strategy_modules (test_native_loading.NativeLoadingTests.test_custom_strategies_do_not_import_native_strategy_modules) ... ok
+test_disabled_and_stale_builds_fall_back (test_native_loading.NativeLoadingTests.test_disabled_and_stale_builds_fall_back) ... ok
+test_tape_file_is_closed_while_strategy_runs (test_native_loading.NativeLoadingTests.test_tape_file_is_closed_while_strategy_runs) ... ok
+test_trend_modified_sum_and_class_wrappers_are_not_fused (test_native_loading.NativeLoadingTests.test_trend_modified_sum_and_class_wrappers_are_not_fused) ... ok
+test_trend_template_is_eligible_and_keeps_private_callback (test_native_loading.NativeLoadingTests.test_trend_template_is_eligible_and_keeps_private_callback) ... ok
+test_unchanged_strategy_is_eligible (test_native_loading.NativeLoadingTests.test_unchanged_strategy_is_eligible) ... ok
+test_orders_private_updates_and_live_globals_match_original (test_native_strategy.NativeCallbackTests.test_orders_private_updates_and_live_globals_match_original) ... ok
+test_top_quote_callback_matches_full_snapshot_for_every_tier (test_native_strategy.NativeCallbackTests.test_top_quote_callback_matches_full_snapshot_for_every_tier) ... ok
+test_decreasing_timestamps_keep_python_exp_overflow (test_native_strategy.NativeFeatureTests.test_decreasing_timestamps_keep_python_exp_overflow) ... ok
+test_feature_history_flow_and_missing_quotes_match_python (test_native_strategy.NativeFeatureTests.test_feature_history_flow_and_missing_quotes_match_python) ... ok
+test_huge_trade_quantities_preserve_python_integer_flow (test_native_strategy.NativeFeatureTests.test_huge_trade_quantities_preserve_python_integer_flow) ... ok
+test_large_timestamp_promotion_retains_existing_history (test_native_strategy.NativeFeatureTests.test_large_timestamp_promotion_retains_existing_history) ... ok
+test_top_prices_have_identical_history_and_flow (test_native_strategy.NativeFeatureTests.test_top_prices_have_identical_history_and_flow) ... ok
+test_all_tiers_match_numpy_bit_for_bit (test_native_strategy.NativePredictorTests.test_all_tiers_match_numpy_bit_for_bit) ... ok
+test_array_subclasses_and_unaligned_storage_use_numpy (test_native_strategy.NativePredictorTests.test_array_subclasses_and_unaligned_storage_use_numpy) ... ok
+test_cached_powers_recover_after_an_unsupported_mutation (test_native_strategy.NativePredictorTests.test_cached_powers_recover_after_an_unsupported_mutation) ... ok
+test_numpy_error_settings_are_preserved (test_native_strategy.NativePredictorTests.test_numpy_error_settings_are_preserved) ... ok
+test_reads_strided_model_mutations_and_replacements (test_native_strategy.NativePredictorTests.test_reads_strided_model_mutations_and_replacements) ... ok
+test_reversed_strided_dot_products_are_bit_exact (test_native_strategy.NativePredictorTests.test_reversed_strided_dot_products_are_bit_exact) ... ok
+test_unsupported_models_and_inputs_use_numpy_behavior (test_native_strategy.NativePredictorTests.test_unsupported_models_and_inputs_use_numpy_behavior) ... ok
+test_cancel_and_reject_keep_existing_inflight_behavior (test_native_strategy.NativeTrendTests.test_cancel_and_reject_keep_existing_inflight_behavior) ... ok
+test_invalid_trade_side_raises_like_original (test_native_strategy.NativeTrendTests.test_invalid_trade_side_raises_like_original) ... ok
+test_no_trades_and_inflight_orders_do_not_read_quotes (test_native_strategy.NativeTrendTests.test_no_trades_and_inflight_orders_do_not_read_quotes) ... ok
+test_top_and_full_callbacks_match_original_trend (test_native_strategy.NativeTrendTests.test_top_and_full_callbacks_match_original_trend) ... ok
+test_user_trades_and_user_quotes_are_included (test_native_strategy.NativeTrendTests.test_user_trades_and_user_quotes_are_included) ... ok
+test_fused_quotes_trades_orders_and_private_events_match_full_feed (test_native_top_feed.NativeTopFeedTests.test_fused_quotes_trades_orders_and_private_events_match_full_feed) ... ok
+test_internal_parser_replay_and_errors_match_public_reference (test_native_top_feed.NativeTopFeedTests.test_internal_parser_replay_and_errors_match_public_reference) ... ok
+test_wrapped_callback_and_debug_logging_use_full_snapshots (test_native_top_feed.NativeTopFeedTests.test_wrapped_callback_and_debug_logging_use_full_snapshots) ... ok
+test_feed_observer_and_trade_log_keep_market_trade_records (test_native_trend.NativeTrendTradeTests.test_feed_observer_and_trade_log_keep_market_trade_records) ... ok
+test_own_resting_fill_can_make_the_entire_trade_prefix_relevant (test_native_trend.NativeTrendTradeTests.test_own_resting_fill_can_make_the_entire_trade_prefix_relevant) ... ok
+test_unused_market_trades_still_update_book_and_last_price (test_native_trend.NativeTrendTradeTests.test_unused_market_trades_still_update_book_and_last_price) ... ok
+test_csv_gzip_parity_and_relaxed_cancel_ioc (test_pnl_upper_bound.PnlUpperBoundTests.test_csv_gzip_parity_and_relaxed_cancel_ioc) ... ok
+test_greedy_matches_exhaustive_optimum (test_pnl_upper_bound.PnlUpperBoundTests.test_greedy_matches_exhaustive_optimum) ... ok
+test_invalid_input (test_pnl_upper_bound.PnlUpperBoundTests.test_invalid_input) ... ok
+test_partial_levels_and_unprofitable_trades (test_pnl_upper_bound.PnlUpperBoundTests.test_partial_levels_and_unprofitable_trades) ... ok
+test_cold_start_reconstructs_book_and_clears_past_trades (test_replay_windows.ReplayWindows.test_cold_start_reconstructs_book_and_clears_past_trades) ... ok
+test_empty_window_and_invalid_bounds_are_rejected (test_replay_windows.ReplayWindows.test_empty_window_and_invalid_bounds_are_rejected) ... ok
+test_fill_can_beat_a_delayed_cancel (test_replay_windows.ReplayWindows.test_fill_can_beat_a_delayed_cancel) ... ok
+test_full_window_matches_ordinary_replay_and_endpoint_ties_stay_out (test_replay_windows.ReplayWindows.test_full_window_matches_ordinary_replay_and_endpoint_ties_stay_out) ... ok
+test_future_suffix_does_not_affect_window_including_malformed_excluded_row (test_replay_windows.ReplayWindows.test_future_suffix_does_not_affect_window_including_malformed_excluded_row) ... ok
+test_partial_ioc_and_terminal_loss (test_replay_windows.ReplayWindows.test_partial_ioc_and_terminal_loss) ... ok
+test_penalty_is_accrued_over_actual_exposure_time (test_replay_windows.ReplayWindows.test_penalty_is_accrued_over_actual_exposure_time) ... ok
+test_pending_orders_drain_past_last_market_event (test_replay_windows.ReplayWindows.test_pending_orders_drain_past_last_market_event) ... ok
+test_strategy_parameters_are_explicit_constructor_arguments (test_replay_windows.ReplayWindows.test_strategy_parameters_are_explicit_constructor_arguments) ... ok
+test_callback_exception_closes_every_logger (test_simulator_equivalence.SimulatorEquivalenceTests.test_callback_exception_closes_every_logger) ... ok
+test_csv_parsing_and_validation_match_python (test_simulator_equivalence.SimulatorEquivalenceTests.test_csv_parsing_and_validation_match_python) ... ok
+test_eof_callbacks_queue_work_after_the_current_pending_batch (test_simulator_equivalence.SimulatorEquivalenceTests.test_eof_callbacks_queue_work_after_the_current_pending_batch) ... ok
+test_instance_method_overrides_during_callbacks_are_observed (test_simulator_equivalence.SimulatorEquivalenceTests.test_instance_method_overrides_during_callbacks_are_observed) ... ok
+test_latency_fifo_sweeps_modifications_rejections_and_end_drain (test_simulator_equivalence.SimulatorEquivalenceTests.test_latency_fifo_sweeps_modifications_rejections_and_end_drain) ... ok
+test_non_crossing_limit_still_calls_overridden_maker_lookup (test_simulator_equivalence.SimulatorEquivalenceTests.test_non_crossing_limit_still_calls_overridden_maker_lookup) ... ok
+test_randomized_replay_with_fifo_and_duplicate_timestamps (test_simulator_equivalence.SimulatorEquivalenceTests.test_randomized_replay_with_fifo_and_duplicate_timestamps) ... ok
+test_failed_upload_does_not_queue_evaluation (test_submit_strategy.SubmitStrategyTests.test_failed_upload_does_not_queue_evaluation) ... ok
+test_rejects_invalid_input_before_network (test_submit_strategy.SubmitStrategyTests.test_rejects_invalid_input_before_network) ... ok
+test_uploads_exact_bytes_then_submits (test_submit_strategy.SubmitStrategyTests.test_uploads_exact_bytes_then_submits) ... ok
+
+======================================================================
+FAIL: test_explicit_plan_and_output_do_not_require_ignored_briefs (test_finalization_tools.CalibrationCLI.test_explicit_plan_and_output_do_not_require_ignored_briefs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/tests/test_finalization_tools.py", line 25, in test_explicit_plan_and_output_do_not_require_ignored_briefs
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/experiments/r0-20261107-115622z-cost-gated-ioc/calibrate.py", line 187, in <module>
+    main()
+    ~~~~^^
+  File "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/experiments/r0-20261107-115622z-cost-gated-ioc/calibrate.py", line 143, in main
+    logs.mkdir(parents=True, exist_ok=False)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lufy/.local/share/uv/python/cpython-3.13.6-linux-x86_64-gnu/lib/python3.13/pathlib/_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: '/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/logs/r0-20261107-115622z-cost-gated-ioc/portable-cli-test'
+
+
+----------------------------------------------------------------------
+Ran 150 tests in 22.278s
+
+FAILED (failures=1)

@@ -417,5 +417,14 @@
       "confidence": "evidence",
       "source": "Claude Code session a02e3843 on Padias machine: run worktrees in its scratchpad, transcript logs model and effort per reply"
     }
+  ],
+  "r1-20261107-133000z-plans-evaluation": [
+    {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "resolve_attribution read the active local Codex session/config and Git identity on 2026-11-07; measurements predate attribution integration; immutable requests were preserved."
+    }
   ]
 }

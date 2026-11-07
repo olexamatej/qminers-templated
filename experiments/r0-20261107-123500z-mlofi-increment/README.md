@@ -5,6 +5,8 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
+Kdo / model / reasoning effort: neuvedeno.
+
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
 V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
@@ -31,3 +33,7 @@ NOT RUN. Technical tests and actual-engine synthetic smoke pending. Economic new
 Implementation shares the explicitly parameterized `Features(levels=3)` and learning pipeline from the L1 parent, not an empty placeholder. See `parameters.json`. Top3 means occupied visible market-price ranks, not tick offsets: rank2/3 on each side contributes a signed price-aligned quantity delta/current L1 depth, common-visibility mask, and tick distance from current best. New/missing/out-of-cutoff prices reset delta and mask; no inferred cancellation when a price exits view. Rank shifts retain only common-price comparisons; no complete-book claim. Same purged label, fixed alpha and execution comparator as L1. Feature cutoff/reset test and synthetic scalar export parity PASS. Same chronological manifest, one fit per family; separate contribution requires matched L1 vs top3 replay on future data.
 
 Evidence: [integration technical04](../r0-20261107-123500z-integration-artifacts/evidence/technical-04/summary.json). Economic results on forthcoming user data: **NOT RUN**. No promotion.
+
+## Round 1 retest 2026-11-07
+
+Aktuálne merania, kontroly a obmedzenia: [prevzatie plánov 01–12](../r1-20261107-133000z-plans-evaluation/README.md), [úplná train tabuľka](../r1-20261107-133000z-plans-evaluation/results.md). Pôvodná evidencia vyššie zostáva historická; žiadna nová promotion tohto artefaktu.

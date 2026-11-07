@@ -1,0 +1,96 @@
+{
+  "runs": [
+    "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/logs/plans-technical-retest/glft-cli/20261107T132923-0507a0096c",
+    "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/logs/plans-technical-retest/glft-cli/20261107T132923-f697bbc90d",
+    "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/logs/plans-technical-retest/glft-cli/20261107T132923-a567daa215"
+  ],
+  "comparisons": [
+    {
+      "baseline": {
+        "fills": 1,
+        "traded_volume": 1,
+        "inventory": 1,
+        "cash": -100.0,
+        "mark_price": 101.0,
+        "breach_penalty": 0.0,
+        "pnl": 1.0,
+        "pnl_se": null,
+        "abs_inventory_q50": 1,
+        "abs_inventory_q68": 1,
+        "abs_inventory_q95": 1,
+        "abs_inventory_q997": 1,
+        "runtime_s": 0.12413424905389547,
+        "sampled_max_drawdown": 0.0,
+        "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+        "sample_intervals_s": [
+          0.79
+        ]
+      },
+      "candidate": {
+        "fills": 3,
+        "traded_volume": 3,
+        "inventory": 1,
+        "cash": -90.0,
+        "mark_price": 101.0,
+        "breach_penalty": 0.0,
+        "pnl": 11.0,
+        "pnl_se": null,
+        "abs_inventory_q50": 1,
+        "abs_inventory_q68": 1,
+        "abs_inventory_q95": 2,
+        "abs_inventory_q997": 2,
+        "runtime_s": 0.1274331472814083,
+        "sampled_max_drawdown": 0.0,
+        "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+        "sample_intervals_s": [
+          0.79
+        ]
+      },
+      "delta_pnl": 10.0
+    },
+    {
+      "baseline": {
+        "fills": 1,
+        "traded_volume": 1,
+        "inventory": 1,
+        "cash": -100.0,
+        "mark_price": 101.0,
+        "breach_penalty": 0.0,
+        "pnl": 1.0,
+        "pnl_se": null,
+        "abs_inventory_q50": 1,
+        "abs_inventory_q68": 1,
+        "abs_inventory_q95": 1,
+        "abs_inventory_q997": 1,
+        "runtime_s": 0.12413424905389547,
+        "sampled_max_drawdown": 0.0,
+        "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+        "sample_intervals_s": [
+          0.79
+        ]
+      },
+      "candidate": {
+        "fills": 3,
+        "traded_volume": 3,
+        "inventory": 1,
+        "cash": -90.0,
+        "mark_price": 101.0,
+        "breach_penalty": 0.0,
+        "pnl": 11.0,
+        "pnl_se": null,
+        "abs_inventory_q50": 1,
+        "abs_inventory_q68": 1,
+        "abs_inventory_q95": 2,
+        "abs_inventory_q997": 2,
+        "runtime_s": 0.12698106188327074,
+        "sampled_max_drawdown": 0.0,
+        "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+        "sample_intervals_s": [
+          0.79
+        ]
+      },
+      "delta_pnl": 10.0
+    }
+  ],
+  "scope": "Actual CLI; isolated cold ledger, prefix signal warmup, standard EOF drain. Different ladder/queue policy is whole-candidate effect."
+}
