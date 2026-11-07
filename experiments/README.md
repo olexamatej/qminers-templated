@@ -1,130 +1,121 @@
-# Index stratégií a experimentov
+# Experimenty a výsledky
 
-Toto je centrálny rozcestník na `main`. Pred novým pokusom prejdi súvisiace metódy, ich výsledky a dôvody neúspechu. Pravidlá súťaže sú v [CORE_KNOWLEDGE.md](../CORE_KNOWLEDGE.md); pracovný postup v [AGENTS.md](../AGENTS.md) a v [skille market-experiment](../skills/market-experiment/SKILL.md).
+Tady najdeš, co jsme zkoušeli, co vyšlo a co zatím čeká na měření. Každý pokus má vlastní report s postupem, kódem a výsledky.
 
-**Aktuální Round 1 je zamknutý:** [hranice a pravidla](ROUND1_SPLITS.cs.md), [manifest `362e8208…`](datasets/362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940.json). Train do 7200 s, validation 7200–9600 s, test od 9600 s. Test je rezervovaný; zatím žádná celosouborová cenová analýza ani strategie přes celý Round 1. Starý `dd4e00…` je vývojová historická páska, nikoli Round 1.
+## Co zatím víme
 
-**Praktické spouštění a zamknuté splity:** [návod k append-only runneru](WORKFLOW.cs.md). Reporty a tento katalog zůstávají lidským rozcestníkem; `experiment.py` ukládá strojové záznamy, které z reportu pouze odkazujeme. Neměnné revize hypotéz mají stejné ID jako report; kandidáti odkazují na konkrétní revizi, běhy na kandidáta. Důvod změny a výsledky motivující další revizi se uchovají. Katalog není druhý nezávislý seznam běhů.
+- [InventoryMarketMaker](r1-20261107-123100z-inventory-mm-audit/README.md) vydělal na trénovací části Round 1 **245 851**, bez pokut. Všech šest časových bloků skončilo v plusu. Varianta s limitem pozice 20 vydělala 87 906, varianta s posunem kotací `skew0.02` vydělala 130 019. [Srovnání běhů](r1-20261107-123100z-inventory-mm-audit/compare-train.md).
+- [Základní pasivní kotování T18](r1-20261107-121500z-t18/README.md) vydělalo na trénovacích datech 2 836. Největší propad byl 532, pokuty 0, limit pozice 20.
+- [Strategie bez obchodů T17](r1-20261107-121500z-t17/README.md) skončila podle očekávání na nule. Ověřuje spouštění a účtování simulátoru.
+- Ostatní pokusy jsou rozepsané v tabulce níže. Úspěšné testy kódu samy o sobě neznamenají, že strategie vydělává.
 
-Rychlá smyčka: `experiment.py doctor` → `new <id> --dataset <hash>` → vyplnit a registrovat drafty → `run` → `compare <run-id> --baseline <run-id>` → `note`. `compare --json` slouží agentům; běhy na jiných podmínkách odmítne. Registrace reportu na main a vlastní větev pro strategii zůstávají podle skillu.
+Tyto obchodní výsledky pocházejí z trénovacích dat. Ověřovací a testovací část zatím nebyly použity pro tyto strategie, takže jejich ziskovost na nových datech neznáme.
 
-## Stratégie v `strategies/`
+## Která data smíme použít
 
-Prítomnosť v tomto adresári sama osebe neznamená overený prínos. Nové povýšené stratégie musia odkazovať na experiment a konkrétny dôkaz.
+Round 1 má pevně rozdělená data:
 
-| Stratégia / kód | Pôvod a mechanizmus | Dôkazy / obmedzenia | Zdrojový experiment |
+| Část | Čas v záznamu | Použití |
+| --- | --- | --- |
+| Trénovací | od začátku do 7 200 s | Vývoj a ladění |
+| Ověřovací | 7 200 až 9 600 s | Ověření vybrané varianty podle pravidel |
+| Testovací | od 9 600 s | Rezervováno pro závěrečné vyhodnocení |
+
+Dokud je test uzavřený, nespouštěj cenovou analýzu ani strategii přes celý soubor. Podrobnosti jsou v [pravidlech rozdělení dat](ROUND1_SPLITS.cs.md) a [manifestu aktuálního datasetu](datasets/362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940.json). Starší dataset `dd4e00…` sloužil k vývoji a není to Round 1.
+
+[Dosavadní přehled trhu a kontrola rozdělení 120/40/40 minut](r1-20261107-122600z-overview-splits/README.md) doporučují rozdělení ponechat. Analýza neotevřela rezervované části dat.
+
+## Přehled pokusů Round 1
+
+ID odkazuje na celý report. „Připraveno“ znamená, že existuje kód nebo postup a prošly uvedené kontroly. Výsledek na tržních datech může stále chybět. U každého pokusu určuje report přesnou srovnávací strategii a podmínky měření.
+
+| Report | Co zkoušíme | Stav | Dosavadní výsledek |
 | --- | --- | --- | --- |
-| [TemplateStrategy](../strategies/template_strategy.py) | Starter: prázdne callbacky, neposiela objednávky; nulová baseline | Ověřeno na třech zamknutých blocích aktuální pásky: cash/pozice/PnL/penalty/fills 0; pouze kontrola infrastruktury | [Tracker smoke](r0-20261107-112900z-tracker-smoke/README.md) |
-| [TrendFollowerStrategy](../strategies/trend_follower.py) | Starter: čistý tok obchodov → jednolotový IOC v smere toku, striedanie strán | **Známa chyba:** po `CANCELED`/`REJECTED` neuvoľní príznak in-flight; [zdrojový rozpor s prezentáciou](../CORE_KNOWLEDGE.md). Bez uloženého merania v tomto archíve; nie overená stratégia | Starter, bez experimentu |
-| [InventoryMarketMaker](../strategies/inventory_market_maker.py) | Tým (LufyCZ, `d8f7e02`): pasivní touch maker, +1 tick při spreadu ≥3, pozice ±100 včetně pending | Round 1 **train**: +245 851 vs no-trade, penalty 0, 6/6 bloků; validation/test neotevřeny; vývojová evidence | [r1-20261107-123100z-inventory-mm-audit](r1-20261107-123100z-inventory-mm-audit/README.md) |
+| [D01](r1-20261107-121500z-d01/README.md) | Původ a identita dat | Připraveno, čeká na měření | Kontroly přípravy prošly; výsledek na tržních datech zatím nezměřen |
+| [D02](r1-20261107-121500z-d02/README.md) | Rekonstrukce knihy a bilance objemu | Připraveno, čeká na měření | Kontroly přípravy prošly; výsledek na tržních datech zatím nezměřen |
+| [D03](r1-20261107-121500z-d03/README.md) | Časování událostí | Změřeno, aktivace příkazů zůstává nejasná | Časování na trénovacích datech; 17 kontrol prošlo |
+| [D04](r1-20261107-121500z-d04/README.md) | Vkládání, rušení a okamžité příkazy | Připraveno, čeká na měření | Kontroly přípravy prošly; výsledek na tržních datech zatím nezměřen |
+| [D05](r1-20261107-121500z-d05/README.md) | Rozpětí cen, hloubka knihy a pořadí objednávek | Připraveno, čeká na měření | Kontroly přípravy prošly; výsledek na tržních datech zatím nezměřen |
+| [D06](r1-20261107-121500z-d06/README.md) | Volatilita a chování trhu | Změřeno, popisná analýza | 71 999 řádků z trénovacích dat; 11 kontrol prošlo |
+| [D07](r1-20261107-121500z-d07/README.md) | Změna ceny po události | Připraveno, čeká na měření | Kontroly přípravy prošly; výsledek na tržních datech zatím nezměřen |
+| [D08](r1-20261107-121500z-d08/README.md) | Správa objednávek | Připraveno, čeká na měření | Kontroly přípravy prošly; výsledek na tržních datech zatím nezměřen |
+| [S09](r1-20261107-121500z-s09/README.md) | Poměr objemů na nejlepších cenách | Změřeno, popisná analýza | 9 kladných kombinací na trénovacích datech; 20 kontrol prošlo |
+| [S10](r1-20261107-121500z-s10/README.md) | Poměr objemů na více cenách | Připraveno, čeká na měření | Kontroly přípravy prošly; výsledek na tržních datech zatím nezměřen |
+| [S11](r1-20261107-121500z-s11/README.md) | Změny nabídky a poptávky v knize (OFI) | Připraveno, čeká na měření | 10 testů na umělých datech prošlo; výsledek na tržních datech zatím nezměřen |
+| [S12](r1-20261107-121500z-s12/README.md) | Objem nákupů a prodejů beroucích likviditu | Připraveno, čeká na měření | Kontroly přípravy prošly; výsledek na tržních datech zatím nezměřen |
+| [S13](r1-20261107-121500z-s13/README.md) | Pokračování cenového pohybu | Připraveno, čeká na měření | Kontroly přípravy prošly; výsledek na tržních datech zatím nezměřen |
+| [S14](r1-20261107-121500z-s14/README.md) | Návrat ceny k průměru | Připraveno, čeká na měření | Kontroly přípravy prošly; výsledek na tržních datech zatím nezměřen |
+| [S15](r1-20261107-121500z-s15/README.md) | Úbytek likvidity | Připraveno, čeká na měření | Kontroly přípravy prošly; výsledek na tržních datech zatím nezměřen |
+| [S16](r1-20261107-121500z-s16/README.md) | Závislost signálu na chování trhu | Připraveno, čeká na měření | Kontroly přípravy prošly; výsledek na tržních datech zatím nezměřen |
+| [T17](r1-20261107-121500z-t17/README.md) | Strategie bez obchodů | Dokončeno, archivováno | Trénovací data: zisk 0, pokuta 0, žádné vyplněné objednávky; [výsledek běhu](runs/20261107T122828140921Z-bffc725b80ee/outcome.json) |
+| [T18](r1-20261107-121500z-t18/README.md) | Základní pasivní kotování | Změřeno, kladný výsledek na trénovacích datech | Zisk +2 836; největší propad 532; pokuta 0; limit pozice 20 |
+| [T19](r1-20261107-121500z-t19/README.md) | Kotování dál od nejlepší ceny | Naplánováno, zatím nespuštěno | Zatím nespuštěno |
+| [T20](r1-20261107-121500z-t20/README.md) | Posun kotací podle otevřené pozice | Naplánováno, zatím nespuštěno | Zatím nespuštěno |
+| [T21](r1-20261107-121500z-t21/README.md) | Filtrování kotací podle poměru objemů | Naplánováno, zatím nespuštěno | Zatím nespuštěno |
+| [T22](r1-20261107-121500z-t22/README.md) | Filtrování kotací podle OFI | Naplánováno, zatím nespuštěno | Zatím nespuštěno |
+| [T23](r1-20261107-121500z-t23/README.md) | Obchodování ve směru cenového pohybu | Naplánováno, zatím nespuštěno | Zatím nespuštěno |
+| [T24](r1-20261107-121500z-t24/README.md) | Obchodování na návrat ceny | Připraveno, čeká na měření | 25 cílených kontrol prošlo; výsledek na tržních datech zatím nezměřen |
+| [R25](r1-20261107-121500z-r25/README.md) | Vliv zpoždění příkazů | Naplánováno, zatím nespuštěno | Zatím nespuštěno |
+| [R26](r1-20261107-121500z-r26/README.md) | Obnovování objednávek a pořadí ve frontě | Naplánováno, zatím nespuštěno | Zatím nespuštěno |
+| [R27](r1-20261107-121500z-r27/README.md) | Velikost objednávek | Naplánováno, zatím nespuštěno | Zatím nespuštěno |
+| [R28](r1-20261107-121500z-r28/README.md) | Limit otevřené pozice | Naplánováno, zatím nespuštěno | Zatím nespuštěno |
+| [R29](r1-20261107-121500z-r29/README.md) | Odolnost výsledku vůči nákladům | Připraveno, čeká na měření | 5 testů na umělých datech prošlo; výsledek na tržních datech zatím nezměřen |
+| [R30](r1-20261107-121500z-r30/README.md) | Stabilita výsledku v čase | Připraveno, čeká na měření | Kontroly přípravy prošly; výsledek na tržních datech zatím nezměřen |
+| [R31](r1-20261107-121500z-r31/README.md) | Srovnání s náhodným filtrem | Naplánováno, zatím nespuštěno | Zatím nespuštěno |
+| [R32](r1-20261107-121500z-r32/README.md) | Přínos jednotlivých částí strategie | Naplánováno, zatím nespuštěno | Zatím nespuštěno |
 
-Táto počiatočná inventúra pokrýva stratégie trackované na `d489cd6`. Cudzie necommitnuté súbory neboli prevzaté. Pri pridaní ďalšieho `strategies/*.py` doplň riadok, aj keď jeho dôkazy sú zatiaľ neznáme.
+## Strategie v repozitáři
 
-## Experimenty
+| Kód | Co dělá | Co je ověřené |
+| --- | --- | --- |
+| [TemplateStrategy](../strategies/template_strategy.py) | Neposílá objednávky. Slouží jako srovnání s nulovým obchodováním. | [Kontrola infrastruktury](r0-20261107-112900z-tracker-smoke/README.md): na třech tehdejších blocích byly hotovost, pozice, zisk, pokuty a počet vyplněných objednávek nulové. Jde o starší dataset. |
+| [TrendFollowerStrategy](../strategies/trend_follower.py) | Posílá okamžité jednolotové příkazy podle směru toku obchodů a střídá strany. | Má známou chybu: po `CANCELED` nebo `REJECTED` neuvolní příznak čekající objednávky. V archivu nemá uložené měření. [Podrobnosti](../CORE_KNOWLEDGE.md). |
+| [InventoryMarketMaker](../strategies/inventory_market_maker.py) | Kotuje na nejlepších cenách. Při rozpětí alespoň 3 ticků nabídne o tick lepší cenu. Hlídá pozici ±100 včetně čekajících příkazů. | [Audit na trénovacích datech Round 1](r1-20261107-123100z-inventory-mm-audit/README.md): zisk +245 851 proti nulové strategii, bez pokut. Ověřovací ani testovací část nebyla otevřena. Původní týmová verze: LufyCZ, `d8f7e02`. |
 
-První registrovaný pokus níže ověřuje infrastrukturu; nehledá obchodní výhodu. Dřívější analýzy jsou [audit původního syntetického starteru](../research/sample_audit_20261107/REPORT.cs.md) a [recheck nahrazené pásky](../research/data_recheck_20261107/REPORT.cs.md). Jde o existující evidenci jiného vlákna, zde ji nepřebíráme ani zpětně nepředstíráme registraci před výsledky.
+Samotné umístění v `strategies/` neznamená prokázaný přínos. Při přidání strategie doplň odkaz na experiment a měření.
 
-| ID / report | Metóda a parent / baseline | Vetva / kód | Stav / rozhodnutie | Výsledok a dôkazy | Povýšená stratégia |
-| --- | --- | --- | --- | --- | --- |
-| [r0-20261107-112900z-tracker-smoke](r0-20261107-112900z-tracker-smoke/README.md) | Nulová strategie; baseline: starter TemplateStrategy | `experiments/r0-20261107-112900z-tracker-smoke`; [kód](r0-20261107-112900z-tracker-smoke/strategy.py) | completed / archive | Train/validation/check: účet 0, 2 000 000 eventů; run důkazy v reportu; bez unseen tvrzení | — |
+## Jak přidat další pokus
 
-Pre nový riadok použi tento formát a nahraď všetky zástupné hodnoty:
+Nejdřív si přečti související reporty, [pravidla práce s experimenty](../skills/market-experiment/SKILL.md) a [návod ke spouštění](WORKFLOW.cs.md). Pravidla soutěže jsou v [CORE_KNOWLEDGE.md](../CORE_KNOWLEDGE.md).
 
-```markdown
-| [<id>](<id>/README.md) | <metóda>; parent: <report alebo starter>; baseline: <zdroj + revízia> | [experiments/<id>](https://github.com/olexamatej/qminers-templated/tree/experiments/<id>); [kód na vetve](https://github.com/olexamatej/qminers-templated/blob/experiments/<id>/experiments/<id>/strategy.py) | planned / pending | not run | — |
+1. Zapiš, co očekáváš, proč by to mělo fungovat a s čím výsledek porovnáš. Zaregistruj report na `main` před měřením.
+2. Pro kód založ vlastní větev `experiments/<id>`. Pokud navazuješ na starší pokus, uveď ho v reportu a převezmi potřebný kód z aktuálního `main`.
+3. Spusť kandidáta i srovnávací strategii na stejných datech a se stejným nastavením. Nové běhy vytvářej přes `experiment.py` podle návodu.
+4. Do reportu napiš skutečné výsledky, jejich omezení a rozhodnutí. Zaznamenej i neúspěch nebo chybu při spuštění.
+5. Dokončenou větev sluč přes `--no-ff`. Zachovej původní commity. Kód pokusu zůstává v `experiments/`; prokázaný přínos lze převést také do `strategies/`.
+
+Stav práce se ukládá jako `planned`, `running`, `completed` nebo `blocked`. Rozhodnutí je zvlášť: `pending`, `promote` nebo `archive`. U `promote` vždy uveď data, časové okno a srovnávací strategii. Výsledek na jednom úseku není obecný důkaz ziskovosti.
+
+## Kde najít kód a výsledky
+
+- `experiments/<id>/README.md` obsahuje popis pokusu, závěry a odkazy na běhy.
+- `datasets/`, `hypotheses/`, `configs/` a `runs/<run-id>/` uvnitř `experiments/` obsahují neměnné záznamy runneru. Report na ně odkazuje, nekopíruje je do dalšího seznamu.
+- `request.json` uchovává zadání běhu a odkazy na uložené zdroje v `source/`. `outcome.json` obsahuje výsledek nebo chybu, dobu běhu a návratový kód. Runner kopíruje také původní `result.json` a `metadata.json`.
+- Starší ruční běhy mají pod reportem `runs/<run-id>/` se strategií, příkazem, údaji o původu a výstupy. Tento formát zůstává podporovaný, ale nevytvářej ho navíc k automatickému záznamu.
+- Velké logy patří do lokálního `logs/<id>/<run-id>/`, vstupní data do `data/`. Git je ignoruje.
+
+Pro zopakování běhu musí být dohledatelné přesné znění příkazu, spuštěný kód a jeho SHA-256, původ a SHA-256 dat, časové okno, commit, parametry simulátoru, verze prostředí, čas spuštění, délka běhu a návratový kód. Samotné `metadata.json` tyto údaje všechny neobsahuje. U ručního běhu je doplň do `provenance.md`.
+
+Ulož všechny zkoušené varianty, nejen nejlepší výsledek. Přilož průběh zisku nebo diagnostiku, pokud o ně opíráš závěr. Pokud vstup není dostupný, uveď, kde ho získat a co bez něj nejde zopakovat. Nové běhy a komentáře přidávej jako nové záznamy; původní výsledky nepřepisuj.
+
+Spuštěný pokus má report na `main`, ale kód může být zatím jen na jeho větvi. Odkaz na GitHubu začne fungovat po jejím odeslání. Lokálně lze kód přečíst takto:
+
+```bash
+git show experiments/<id>:experiments/<id>/strategy.py
 ```
 
-Po merge nahraď odkaz na kód relatívnym `<id>/strategy.py` a pripoj dôkazy z `<id>/runs/<run-id>/result.json`. Pri bežiacom pokuse je report už na `main`, zdrojový kód je zatiaľ na uvedenej vetve. Odkaz na kód začne fungovať po jej pushnutí; lokálne ho nájdeš cez `git show experiments/<id>:experiments/<id>/strategy.py`. Registrácia sama vetvu nepublikuje.
-
-Stav práce a rozhodnutie sú oddelené:
-
-| Pole | Hodnoty |
-| --- | --- |
-| Stav | `planned` → `running` → `completed`; `blocked` pri konkrétnej prekážke |
-| Rozhodnutie | `pending`, `promote` (splnené kritérium), `archive` (neúspech alebo nepriekazný výsledok) |
-
-Aj chyba pri spustení alebo neúspešný nápad dostane report, dôkazy a rozhodnutie. `promote` musí uviesť dataset/okno a baseline; nejde o všeobecné tvrdenie o ziskovosti.
-
-## Kde čo žije
-
-Nové měřené běhy vytvářej přes `experiment.py` podle [návodu](WORKFLOW.cs.md). Sdílená umístění `datasets/`, `hypotheses/`, `configs/` a `runs/<run-id>/` jsou neměnná; report `experiments/<id>/README.md` na ně odkazuje. `request.json` nahrazuje ručně psané `command.txt`/`provenance.md`, uchovává i kód enginu a runneru v `source/`. `outcome.json` uchovává metriky nebo chybu, runtime a exit status; původní malé `result.json`/`metadata.json` se kopírují automaticky. Nové interpretace patří do `note`, nové vysvětlení do nové revize hypotézy. Oprava původních strojových záznamů přepsáním není dovolena.
-
-Následující původní struktura zůstává podporovaná pro ruční/legacy běhy; nevytvářej k automatickému běhu ještě její duplicitní kopii:
-
-```text
-main
-├── experiments/README.md                      tento index vrátane rozpracovaných pokusov
-├── experiments/<id>/README.md                 hypotéza, mechanizmus, výsledky, rozhodnutie
-├── experiments/<id>/strategy.py               posledná experimentálna verzia po merge
-├── experiments/<id>/runs/<run-id>/            malé, nemenné dôkazy jednotlivých behov
-│   ├── strategy.py                            presne tá verzia, ktorá sa spustila
-│   ├── command.txt, provenance.md             príkaz, hashe, revízia, konfigurácia, prostredie
-│   ├── result.json, metadata.json             pôvodný výstup úspešného simulátora
-│   └── stdout.txt, stderr.txt, exit-code.txt   priebeh a prípadné zlyhanie
-└── strategies/<name>.py                       overený prínos + existujúce startery
-
-experiments/<id>                               vlastná Git vetva každého pokusu
-logs/<id>/<run-id>/                            veľké lokálne výstupy, ignorované Gitom
-data/                                         lokálne vstupy, ignorované Gitom
-```
-
-Všetky ukončené vetvy sa mergujú cez `--no-ff`: neúspešný kód zostane izolovaný v `experiments/`, úspešná metóda sa môže navyše preniesť do `strategies/`. Tak možno z `main` čítať aj spustiť starý pokus bez prepínania vetiev. Vetvy a pôvodné commity zachovaj. Ak nový pokus stojí na starom, založ ho z aktuálneho `main`, skopíruj potrebný zdroj a uveď parent; nepokračuj úpravami uzavretého reportu.
-
-## Čo stačí na reprodukciu
-
-Pre každý beh ulož konkrétny príkaz, snapshot stratégie a jeho SHA-256, vstupný SHA-256 a pôvod dát/kolo, rozsah času, code commit, všetky parametre a nastavenia simulátora, Python/dependency verzie alebo hash lockfile, čas spustenia, runtime a exit status. `metadata.json` samo neobsahuje hash zdroja, dát ani všetky nastavenia; doplň ich do `provenance.md`. Zmeraj candidate aj baseline a prepoj ich run ID. Neopisuj len najlepší bod sweepu: zachovaj konfigurácie a výsledky všetkých vyhodnotených variantov alebo kompaktnú tabuľku s odkazmi na ich behy.
-
-Výstupy z `logs/` sa automaticky necommitujú. Do `runs/` skopíruj malé originálne `result.json` a `metadata.json`; pri páde nechaj chybu bez predstieraného výsledku. PnL krivku, modelové metriky alebo diagnostiku prilož, keď podopierajú záver; hromadné logy a dáta sem nekopíruj. Výsledok bez dostupného vstupu označ obmedzenou reprodukovateľnosťou a uveď, odkiaľ vstup získať.
-
-## Opätovné testovanie z `main`
-
-Po merge možno spustiť uloženú verziu aj neskôr, napríklad:
+Uloženou verzi staršího ručního běhu lze znovu spustit například takto. Nahraď zástupné cesty skutečnými:
 
 ```bash
 uv run exchange-simulator --strategy experiments/<id>/runs/<run-id>/strategy.py --backtest /absolute/path/to/round.csv --log-dir logs/<id>/retest-01 --public-depth 20 --no-logs
 ```
 
-Zástupné hodnoty nahraď skutočnými cestami. Nový výsledok zaznamenaj ako nový run alebo nadväzujúci experiment s aktuálnou verziou simulátora; staré dôkazy neprepisuj. Povýšená stratégia musí zostať samostatným submission súborom, nesmie pri behu importovať archív experimentov.
+Nový výsledek patří do nového běhu nebo navazujícího experimentu. Strategie určená k odevzdání musí být samostatný soubor a nesmí při běhu importovat archiv experimentů.
 
-## Round 1 campaign 2026-11-07
+## Starší podklady
 
-| [r1-20261107-121500z-d01](r1-20261107-121500z-d01/README.md) | D01: Původ a identita; baseline dle reportu | vlastní delegovaná větev | prepared / pending | příprava PASS; economic not run | — |
-| [r1-20261107-121500z-d02](r1-20261107-121500z-d02/README.md) | D02: Kniha a objemová bilance; baseline dle reportu | vlastní delegovaná větev | prepared / pending | příprava PASS; economic not run | — |
-| [r1-20261107-121500z-d03](r1-20261107-121500z-d03/README.md) | D03: Časování eventů; baseline dle reportu | vlastní delegovaná větev | measured / inconclusive activation | TRAIN timing; 17 checks PASS | — |
-| [r1-20261107-121500z-d04](r1-20261107-121500z-d04/README.md) | D04: Insert cancel IOC; baseline dle reportu | vlastní delegovaná větev | prepared / pending | příprava PASS; economic not run | — |
-| [r1-20261107-121500z-d05](r1-20261107-121500z-d05/README.md) | D05: Spread depth fronta; baseline dle reportu | vlastní delegovaná větev | prepared / pending | příprava PASS; economic not run | — |
-| [r1-20261107-121500z-d06](r1-20261107-121500z-d06/README.md) | D06: Volatilita a režimy; baseline dle reportu | vlastní delegovaná větev | measured / descriptive | 71999 TRAIN rows; 11 checks PASS | — |
-| [r1-20261107-121500z-d07](r1-20261107-121500z-d07/README.md) | D07: Odezva na událost; baseline dle reportu | vlastní delegovaná větev | prepared / pending | příprava PASS; economic not run | — |
-| [r1-20261107-121500z-d08](r1-20261107-121500z-d08/README.md) | D08: Správce příkazů; baseline dle reportu | vlastní delegovaná větev | prepared / pending | příprava PASS; economic not run | — |
-| [r1-20261107-121500z-s09](r1-20261107-121500z-s09/README.md) | S09: Imbalance touch; baseline dle reportu | [příprava](r1-20261107-121500z-s09/handoff.json) | measured / descriptive | 9 positive train cells; 20 checks PASS | — |
-| [r1-20261107-121500z-s10](r1-20261107-121500z-s10/README.md) | S10: Imbalance více cen; baseline dle reportu | vlastní delegovaná větev | prepared / pending | příprava PASS; economic not run | — |
-| [r1-20261107-121500z-s11](r1-20261107-121500z-s11/README.md) | S11: Event OFI; baseline dle reportu | [příprava](r1-20261107-121500z-s11/handoff.json) | prepared / pending | 10 synthetic tests PASS; economic not run | — |
-| [r1-20261107-121500z-s12](r1-20261107-121500z-s12/README.md) | S12: Agresivní objem; baseline dle reportu | vlastní delegovaná větev | prepared / pending | příprava PASS; economic not run | — |
-| [r1-20261107-121500z-s13](r1-20261107-121500z-s13/README.md) | S13: Momentum; baseline dle reportu | vlastní delegovaná větev | prepared / pending | příprava PASS; economic not run | — |
-| [r1-20261107-121500z-s14](r1-20261107-121500z-s14/README.md) | S14: Návrat ceny; baseline dle reportu | vlastní delegovaná větev | prepared / pending | příprava PASS; economic not run | — |
-| [r1-20261107-121500z-s15](r1-20261107-121500z-s15/README.md) | S15: Ústup likvidity; baseline dle reportu | vlastní delegovaná větev | prepared / pending | příprava PASS; economic not run | — |
-| [r1-20261107-121500z-s16](r1-20261107-121500z-s16/README.md) | S16: Podmínění režimem; baseline dle reportu | vlastní delegovaná větev | prepared / pending | příprava PASS; economic not run | — |
-| [r1-20261107-121500z-t17](r1-20261107-121500z-t17/README.md) | T17: No trade; baseline dle reportu | `t3/prepare-no-trade-check`; [kód](r1-20261107-121500z-t17/strategy.py) | completed / archive | train PnL0, penalty0, fills0; [run](runs/20261107T122828140921Z-bffc725b80ee/outcome.json) | — |
-| [r1-20261107-121500z-t18](r1-20261107-121500z-t18/README.md) | T18: Základní maker; baseline dle reportu | vlastní delegovaná větev | measured / train supported | PnL +2836; DD532; penalty0; cap20 | — |
-| [r1-20261107-121500z-t19](r1-20261107-121500z-t19/README.md) | T19: Širší kotace; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
-| [r1-20261107-121500z-t20](r1-20261107-121500z-t20/README.md) | T20: Inventory skew; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
-| [r1-20261107-121500z-t21](r1-20261107-121500z-t21/README.md) | T21: Maker imbalance filtr; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
-| [r1-20261107-121500z-t22](r1-20261107-121500z-t22/README.md) | T22: Maker OFI filtr; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
-| [r1-20261107-121500z-t23](r1-20261107-121500z-t23/README.md) | T23: Taker momentum; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
-| [r1-20261107-121500z-t24](r1-20261107-121500z-t24/README.md) | T24: Taker návrat; baseline dle reportu | vlastní delegovaná větev | prepared / pending | 25 targeted checks PASS; economic not run | — |
-| [r1-20261107-121500z-r25](r1-20261107-121500z-r25/README.md) | R25: Latence; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
-| [r1-20261107-121500z-r26](r1-20261107-121500z-r26/README.md) | R26: Obnovování fronty; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
-| [r1-20261107-121500z-r27](r1-20261107-121500z-r27/README.md) | R27: Velikost; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
-| [r1-20261107-121500z-r28](r1-20261107-121500z-r28/README.md) | R28: Limit rizika; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
-| [r1-20261107-121500z-r29](r1-20261107-121500z-r29/README.md) | R29: Nákladová rezerva; baseline dle reportu | [příprava](r1-20261107-121500z-r29/handoff.json) | prepared / pending | 5 synthetic tests PASS; economic not run | — |
-| [r1-20261107-121500z-r30](r1-20261107-121500z-r30/README.md) | R30: Stabilita v čase; baseline dle reportu | vlastní delegovaná větev | prepared / pending | příprava PASS; economic not run | — |
-| [r1-20261107-121500z-r31](r1-20261107-121500z-r31/README.md) | R31: Náhodný filtr; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
-| [r1-20261107-121500z-r32](r1-20261107-121500z-r32/README.md) | R32: Odebrání složek; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+- [Kontrola runneru na nulové strategii](r0-20261107-112900z-tracker-smoke/README.md): 2 000 000 událostí, nulový výsledek na tehdejších blocích. Dokončeno a archivováno.
+- [Audit původních syntetických dat](../research/sample_audit_20261107/REPORT.cs.md).
+- [Opětovná kontrola nahrazeného datasetu](../research/data_recheck_20261107/REPORT.cs.md).
 
-| [r1-20261107-122600z-overview-splits](r1-20261107-122600z-overview-splits/README.md) | Train overview a audit 120/40/40; parent D02, historický recheck | [kód](../research/round1_overview_20261107/analyze.py) | completed / archive | [report](../research/round1_overview_20261107/REPORT.cs.md): spread1,0699; imbalance5s +0,157/+0,198/+0,186;120/40/40 ponechat; rezervy neotevřeny | — |
-
-## Samostatné experimenty Round 1
-
-| ID / report | Metóda a parent / baseline | Vetva / kód | Stav / rozhodnutie | Výsledok a dôkazy | Povýšená stratégia |
-| --- | --- | --- | --- | --- | --- |
-| [r1-20261107-123100z-inventory-mm-audit](r1-20261107-123100z-inventory-mm-audit/README.md) | Audit týmového InventoryMarketMaker (C001) + cap20 (C002) + skew0.02 (C003); parent: strategies/inventory_market_maker.py ff12c8d5; baseline: no-trade C000 | `experiments/r1-20261107-123100z-inventory-mm-audit`; [kód](r1-20261107-123100z-inventory-mm-audit/strategy.py) | completed / promote (Round 1 train) | Train PnL C001 **+245 851** vs 0, penalty 0, 6/6 bloků kladných; C002 +87 906; C003 +130 019; [compare](r1-20261107-123100z-inventory-mm-audit/compare-train.md), [report](r1-20261107-123100z-inventory-mm-audit/README.md) | [InventoryMarketMaker](../strategies/inventory_market_maker.py) |
+Tyto podklady vznikly před současnou sérií experimentů. Nejde o dodatečně zaregistrované pokusy Round 1.
