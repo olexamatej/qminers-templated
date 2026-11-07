@@ -30,6 +30,14 @@ gzip -dk data/round1.csv.gz                     # retain the archive; simulator 
 
 The current input is `data/round1.csv.gz`, supplied by Matyas as `~/Downloads/round1.csv` on November 7, 2026. It replaces the previous sample files. **[Round 1 splits are locked](experiments/ROUND1_SPLITS.cs.md): train before 7200 s, validation 7200–9600 s, test from 9600 s. Use the experiment runner; do not inspect/backtest the full tape while the test is reserved.** See [CORE_KNOWLEDGE.md](CORE_KNOWLEDGE.md) for file hashes and historical dataset details. `strategies/trend_follower.py` is a simple trend-following example with a known order-lifecycle issue documented in the core knowledge; it is not a validated baseline. Official rounds use recorded market data.
 
+## Generating training snapshots
+
+Use `uv run python data/generate_snapshots.py --input data/round1.csv.gz --out-dir data/lob_synthetic`
+to reconstruct train-only L2 snapshots and generate augmented copies. See
+[data/README.md](data/README.md) for parameters and output format. These ML samples
+are not Insert/Cancel tapes for simulator backtests; the default exclusive cutoff
+is 7200 seconds for the locked Round 1 training split.
+
 ## Using the my-quant knowledge base
 
 The adjacent `../my-quant` checkout provides curated trading research, the
