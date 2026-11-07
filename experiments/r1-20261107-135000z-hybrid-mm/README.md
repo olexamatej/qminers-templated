@@ -5,11 +5,14 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: LufyCZ · claude-opus-5-5 · xhigh.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T142403953122Z-d32531a7d8ae](../runs/20261107T142403953122Z-d32531a7d8ae/outcome.json) | r1-20261107-135000z-hybrid-mm-HB1 | LufyCZ · claude-opus-5-5 · xhigh | 362e8208 / train | Dokončeno | 336372 | 773 | 50 |
+| [20261107T142403963157Z-c74d48c7e1f4](../runs/20261107T142403963157Z-c74d48c7e1f4/outcome.json) | r1-20261107-135000z-hybrid-mm-QMM | LufyCZ · claude-opus-5-5 · xhigh | 362e8208 / train | Dokončeno | 274691 | 832 | 50 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -48,7 +51,14 @@ Measured microstructure facts (train, no-trade observer, [research/observe.py](r
 
 ## 3. Results
 
-Not run.
+### Pre-validation freeze (written 14:28 UTC, before any validation run of this experiment)
+
+- Frozen candidate **HB1** = [hybrid_mm_hb1.py](hybrid_mm_hb1.py) (standalone, params `{}`; class defaults: v2 25-feature forecast fitted on train `[0, 4740 s)`, `FAIR_K=0.45`, `EDGE=0.15`, `EDGE2=0.5`, `EDGE_INC=0.2`, `EDGE_RED=0.1`, queue_mm tilt and `OVERSUB` on, takes/pulls off). Candidate `r1-20261107-135000z-hybrid-mm-HB1`.
+- Baseline: queue_mm `experiments/r1-20261107-130600z-queue-mm/strategy.py` as candidate `…-QMM` (same config already measured on validation by queue-mm outside the runner: 91 022; repeating it adds no new unique configuration).
+- Budget: this experiment opens **one** new unique validation configuration (HB1). Team count before this: ~9 of 12 (runner: C001, A2, C004, T20, T17; queue-mm: 4 outside the runner).
+- Selection rule: promote HB1 if validation PnL > queue_mm validation PnL on the identical runner path, penalty < 0.5 % of PnL, and sampled drawdown ≤ D_max = 2 000. Otherwise archive. No parameter change after reading validation.
+- Test: the team's one-shot test was already opened for frozen C001 (`20261107T134208326360Z-143ed56ad966`); this experiment does not run on test.
+
 
 ### Interim attempts
 
