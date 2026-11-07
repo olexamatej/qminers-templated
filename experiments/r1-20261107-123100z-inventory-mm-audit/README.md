@@ -25,11 +25,22 @@ Samostatná analýza; viz původní předregistrace. Přesný původní postup, 
 
 ## Výsledky a závěr
 
-Historické měření je doloženo v původním reportu; pro jednotné srovnání použij samostatnou novou evidenci.
+<!-- alignment-evidence:begin -->
+Aktuální společné vyhodnocení 7. 11. 2026; původní hypotéza a všechny historické výsledky zůstávají v nezměněném archivu.
 
-Nový výsledek lze tvrdit až podle dokončeného běhu ve společné evidenci. Zachování původního reportu není potvrzením jeho závěrů. Nezměřené nebo neaplikovatelné položky se nedoplňují odhadem.
+Nově dokončeno **4** zmrazených konfigurací na společném nativním Round 1 train; všechny requesty jsou train/!final a strict compare přijal společný kontext.
 
-- Původní kohorta Python 3.13.9, 6×20min bloky a markout proxy 1/10 s nejsou společným protokolem 3×40min a mid markoutů 0.1/1/5 s. Cap100 a cap20 se neporovnávají jako shodný risk.
+| Konfigurace / původní označení | Nový run | PnL | Δ no-trade | Δ T18 | DD sampled | Penalty | Fills ID / matche / lots | PnL/lot | Koncová I | abs(I) q50 / q68 / q95 / q99.7 | Cash / terminal sweep | Cykly | Runtime s / exit |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **A001** r0-tracker-smoke-C001, T17 C001, T17 C002, INVENTORY-MM-AUDIT C000 | [20261107T132848833821Z-654d9030eca3](../runs/20261107T132848833821Z-654d9030eca3/outcome.json) | 0 | 0 | -2836 | 0 | 0 | 0 / 0 / 0 | N/A | 0 | 0 / 0 / 0 / 0 | 0 / 0 | 0 | 12.710 / 0 |
+| **A013** INVENTORY-MM-AUDIT C001 | [20261107T132924619294Z-eeae043f0520](../runs/20261107T132924619294Z-eeae043f0520/outcome.json) | 245851 | 245851 | 243015 | 899 | 0 | 17800 / 29853 / 1571277 | 0.156466 | 49 | 97 / 100 / 100 / 100 | -246697 / 492548 | 8133 | 21.012 / 0 |
+| **A014** INVENTORY-MM-AUDIT C002, INVENTORY-MM-AUDIT C004 | [20261107T132925000872Z-c686eaefeacb](../runs/20261107T132925000872Z-c686eaefeacb/outcome.json) | 87906 | 87906 | 85070 | 107 | 0 | 23200 / 26382 / 400634 | 0.219417 | 20 | 20 / 20 / 20 / 20 | -113134 / 201040 | 10069 | 27.348 / 0 |
+| **A015** INVENTORY-MM-AUDIT C003 | [20261107T132925763523Z-7706c086cd9e](../runs/20261107T132925763523Z-7706c086cd9e/outcome.json) | 130019 | 130019 | 127183 | 1071 | 0 | 11475 / 18629 / 1393512 | 0.0933031 | 2 | 63 / 100 / 100 / 100 | 109915 / 20104 | 9539 | 18.293 / 0 |
+
+Přesné efektivní parametry a risk: [neměnný plán včetně aliasů](../../research/experiment_alignment_20261107/plan.json). Rozdílné cap/size nejsou izolovaný signál.
+
+Společné podmínky, definice metrik a omezení: [úplný audit](../../research/experiment_alignment_20261107/REPORT.cs.md). Train evidence není unseen výhoda, významnost ani nové povýšení.
+<!-- alignment-evidence:end -->
 
 ## Historie a důkazy
 
@@ -53,6 +64,10 @@ Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou
 | [20261107T123523886847Z-e23134dc6c55](../runs/20261107T123523886847Z-e23134dc6c55/outcome.json) | r1-20261107-123100z-inventory-mm-audit-C001 | 362e8208 / train | Dokončeno | 245851 | 899 | 0 |
 | [20261107T130321897144Z-618a74af9460](../runs/20261107T130321897144Z-618a74af9460/outcome.json) | r1-20261107-123100z-inventory-mm-audit-C004 | 362e8208 / train | Dokončeno | 87906 | 107 | 0 |
 | [20261107T132352431286Z-14cf355357cc](../runs/20261107T132352431286Z-14cf355357cc/outcome.json) | r1-20261107-123100z-inventory-mm-audit-C004 | 362e8208 / validation | Selhalo | — | — | — |
+| [20261107T132546744911Z-d11c187f0077](../runs/20261107T132546744911Z-d11c187f0077/outcome.json) | r1-20261107-123100z-inventory-mm-audit-C004 | 362e8208 / validation | Dokončeno | 30448 | 109 | 0 |
+| [20261107T132924619294Z-eeae043f0520](../runs/20261107T132924619294Z-eeae043f0520/outcome.json) | r1-20261107-132300z-alignment-A013 | 362e8208 / train | Dokončeno | 245851 | 899 | 0 |
+| [20261107T132925000872Z-c686eaefeacb](../runs/20261107T132925000872Z-c686eaefeacb/outcome.json) | r1-20261107-132300z-alignment-A014 | 362e8208 / train | Dokončeno | 87906 | 107 | 0 |
+| [20261107T132925763523Z-7706c086cd9e](../runs/20261107T132925763523Z-7706c086cd9e/outcome.json) | r1-20261107-132300z-alignment-A015 | 362e8208 / train | Dokončeno | 130019 | 1071 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->

@@ -31,9 +31,10 @@ class AlignmentReports(unittest.TestCase):
 
     def test_uniform_reports_and_local_links(self):
         audit = read_json(HERE / 'report-audit.json')
-        for record in audit['reports']:
-            with self.subTest(report=record['report']):
-                report = ROOT / record['report']
+        reports = sorted((ROOT / 'experiments').glob('*/README.md'))
+        self.assertEqual(len(reports), 40)
+        for report in reports:
+            with self.subTest(report=str(report)):
                 text = report.read_text()
                 prose = re.sub(r'<!-- experiment-catalog:begin -->.*?'
                                r'<!-- experiment-catalog:end -->', '', text,
@@ -53,6 +54,25 @@ class AlignmentReports(unittest.TestCase):
         manifest = ROOT / 'experiments/datasets' / (DATASET + '.json')
         self.assertEqual(hashlib.sha256(manifest.read_bytes()).hexdigest(),
                          MANIFEST_SHA256)
+
+    def test_frozen_native_payload_matches_all_plan_candidates(self):
+        import tarfile
+        manifest = read_json(HERE / 'native-artifacts.json')
+        archive = HERE / manifest['archive']
+        self.assertEqual(hashlib.sha256(archive.read_bytes()).hexdigest(),
+                         manifest['sha256'])
+        with tarfile.open(archive, 'r:gz') as bundle:
+            files = {member.name: member for member in bundle.getmembers()
+                     if member.isfile()}
+            self.assertEqual(set(files), set(manifest['files']))
+            for name, expected in manifest['files'].items():
+                content = bundle.extractfile(files[name]).read()
+                self.assertEqual(hashlib.sha256(content).hexdigest(), expected)
+        plan = read_json(HERE / 'plan.json')
+        for candidate in plan['candidates']:
+            for name, expected in manifest['files'].items():
+                with self.subTest(candidate=candidate['candidate'], file=name):
+                    self.assertEqual(candidate['source_sha256'][name], expected)
 
     def test_legacy_inventory_paths_and_limits(self):
         inventory = read_json(HERE / 'legacy-reports.json')

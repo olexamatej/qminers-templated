@@ -1,0 +1,11 @@
+{
+  "correction": "Actual frozen EventOFI.window_us=100000:100ms. No measured code,params,metrics or selection changed.",
+  "created_utc": "2026-11-07T13:35:01.608098+00:00",
+  "error": "A012 OFI window was incorrectly described as one second in initial plan and retrospective table.",
+  "evidence": "experiments/r1-20261107-121500z-t22/strategy.py:EventOFI.__init__",
+  "kind": "interpretation-correction",
+  "original_plan_sha256": "da00215f6a3c608204d2ff9fbd7448bec84dfbba7bcdc7cd697e8cd04f6223a6",
+  "replacement": "r32-v2.json",
+  "supersedes": "r32.json",
+  "verified_source_sha256": "20d13739f13a80abd841a6a423b974612a4cbbfd6214ec79dab9318da21fcb62"
+}

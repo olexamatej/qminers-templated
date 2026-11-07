@@ -1,0 +1,12 @@
+{
+  "archive": "native-artifacts.tar.gz",
+  "sha256": "8cd2f34c08ff685539e78d3b909898bd6a35f3effdd6592c5600d93b8c456c93",
+  "files": {
+    "simulator/_engine_native.cpython-313-x86_64-linux-gnu.so": "1f8d1f8367d8821b0d4c1b80e7cc380636c217c8dd5212e073b9d0084af551da",
+    "simulator/_models_native.cpython-313-x86_64-linux-gnu.so": "3ce0ef79049d7d8a92d9c914ef536fd537de2a85f336393b340516524442ea40",
+    "simulator/_native_manifest.py": "a113f15defe91a8db92ab7bd0855d94136106f5e7212656ab9ea84b3b370b8fe",
+    "simulator/_strategy_native.cpython-313-x86_64-linux-gnu.so": "038db721645e7e7e2022a7b26c3a2e3d5f122fde984d973c790b8b284bce1f18",
+    "simulator/_trend_native.cpython-313-x86_64-linux-gnu.so": "9e4e7f202b4a26b33a39625d6ebe7d9ba0e8a0fbf7b071987c4991f4884d2843"
+  },
+  "purpose": "Exact shared native payload for all25 frozen snapshots. Source/build inputs are separately captured per run. Binary ABI is CPython3.13 Linux x86_64; rebuilding elsewhere needs a new candidate, not changed old evidence."
+}

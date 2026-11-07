@@ -1,0 +1,191 @@
+{
+  "schema": "alignment-diagnostic-v1",
+  "experiment": "d07",
+  "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+  "split": "train",
+  "interval_us": [
+    8661,
+    7200000000
+  ],
+  "blocks_us": [
+    8661,
+    2400000000,
+    4800000000,
+    7200000000
+  ],
+  "horizons_us": [
+    100000,
+    1000000,
+    5000000
+  ],
+  "inputs_sha256": {
+    "grid_100ms.csv": "6dfc53fa56157fb018ef159d8d834c8d484f4e356e90543e4d7668919b0df81b",
+    "events.csv.gz": "993464fa3d582e974cd194db91840723c2b724a67a3d05f2abac6ef0000416ec"
+  },
+  "adapter_sha256": "54e4ded3128cf4270d8efb8a004a44b3af302feeb8b25c73aa9ca2116c9b26ca",
+  "kind": "analytical; no trading PnL",
+  "producer": {
+    "source_commit": "947f1faf80447fb8216b8e6a9e08a472251845bd",
+    "engine": "historical Python market-only producer, independently FIFO checked",
+    "current_engine_correspondence": "not established by old artifacts; current source adds optional native loader"
+  },
+  "git_head": "a30daf9e2409df7da85fa430efe47e613547aeba",
+  "status": "completed",
+  "result": {
+    "schema_version": 1,
+    "train_window_us": [
+      8661,
+      7200000000
+    ],
+    "impulses_in_train": 56866,
+    "impulses_outside_train_ignored": 0,
+    "horizons": {
+      "100ms": {
+        "horizon_us": 100000,
+        "eligible_events": 56844,
+        "excluded_events": {
+          "boundary_purged": 6,
+          "missing_pre_mid": 4,
+          "missing_post_mid": 12
+        },
+        "event_weighted": {
+          "mean_signed_markout": 0.10432059672085005,
+          "n_events": 56844,
+          "block_standard_error": 0.0015503964641571351,
+          "n_blocks": 3
+        },
+        "executed_quantity_weighted": {
+          "mean_signed_markout": 0.2976134062649939,
+          "total_executed_quantity": 8092873,
+          "block_standard_error": 0.0038559829574129462,
+          "n_blocks": 3
+        },
+        "blocks": [
+          {
+            "block_start_us": 0,
+            "n_events": 18830,
+            "executed_quantity": 2711936,
+            "event_weighted_mean": 0.10390334572490706,
+            "executed_quantity_weighted_mean": 0.29685471928541085
+          },
+          {
+            "block_start_us": 2400000000,
+            "n_events": 18886,
+            "executed_quantity": 2664812,
+            "event_weighted_mean": 0.10184792968336334,
+            "executed_quantity_weighted_mean": 0.2912826495827848
+          },
+          {
+            "block_start_us": 4800000000,
+            "n_events": 19128,
+            "executed_quantity": 2716125,
+            "event_weighted_mean": 0.10717273107486408,
+            "executed_quantity_weighted_mean": 0.30458207924893
+          }
+        ]
+      },
+      "1s": {
+        "horizon_us": 1000000,
+        "eligible_events": 56833,
+        "excluded_events": {
+          "boundary_purged": 25,
+          "missing_pre_mid": 4,
+          "missing_post_mid": 4
+        },
+        "event_weighted": {
+          "mean_signed_markout": 0.28556472471979305,
+          "n_events": 56833,
+          "block_standard_error": 0.004367561051763296,
+          "n_blocks": 3
+        },
+        "executed_quantity_weighted": {
+          "mean_signed_markout": 0.6254241774409857,
+          "total_executed_quantity": 8096258,
+          "block_standard_error": 0.011892139463284252,
+          "n_blocks": 3
+        },
+        "blocks": [
+          {
+            "block_start_us": 0,
+            "n_events": 18832,
+            "executed_quantity": 2714847,
+            "event_weighted_mean": 0.2941004672897196,
+            "executed_quantity_weighted_mean": 0.6491308718318196
+          },
+          {
+            "block_start_us": 2400000000,
+            "n_events": 18880,
+            "executed_quantity": 2664975,
+            "event_weighted_mean": 0.28307733050847456,
+            "executed_quantity_weighted_mean": 0.6130731057514611
+          },
+          {
+            "block_start_us": 4800000000,
+            "n_events": 19121,
+            "executed_quantity": 2716436,
+            "event_weighted_mean": 0.2796140369227551,
+            "executed_quantity_weighted_mean": 0.6138484396466547
+          }
+        ]
+      },
+      "5s": {
+        "horizon_us": 5000000,
+        "eligible_events": 56739,
+        "excluded_events": {
+          "boundary_purged": 116,
+          "missing_pre_mid": 4,
+          "missing_post_mid": 7
+        },
+        "event_weighted": {
+          "mean_signed_markout": 0.29084051534218086,
+          "n_events": 56739,
+          "block_standard_error": 0.007340813657769569,
+          "n_blocks": 3
+        },
+        "executed_quantity_weighted": {
+          "mean_signed_markout": 0.6307013930891006,
+          "total_executed_quantity": 8084910,
+          "block_standard_error": 0.0175111682366855,
+          "n_blocks": 3
+        },
+        "blocks": [
+          {
+            "block_start_us": 0,
+            "n_events": 18804,
+            "executed_quantity": 2711475,
+            "event_weighted_mean": 0.3013454584131036,
+            "executed_quantity_weighted_mean": 0.6552706552706553
+          },
+          {
+            "block_start_us": 2400000000,
+            "n_events": 18849,
+            "executed_quantity": 2663007,
+            "event_weighted_mean": 0.2946310149079527,
+            "executed_quantity_weighted_mean": 0.6401534055299141
+          },
+          {
+            "block_start_us": 4800000000,
+            "n_events": 19086,
+            "executed_quantity": 2710428,
+            "event_weighted_mean": 0.27674735408152573,
+            "executed_quantity_weighted_mean": 0.596835997857165
+          }
+        ]
+      }
+    },
+    "block_duration_us": 2400000000,
+    "label_purge": "nominal event+horizon strictly before each 40min block end",
+    "observation_archive": {
+      "path": "/home/dev/projects/personal/qminers-templated/logs/experiment-alignment-20261107/d07-observations-1794058209541259518.jsonl.gz",
+      "sha256": "bf2832d99562b32a7d7a2ef80650cddca815a2b395b78fe3cc2f7c96463b7b96",
+      "counts": {
+        "100ms": 56844,
+        "1s": 56833,
+        "5s": 56739
+      }
+    },
+    "target_definition": "Aggressive market insert event; signed midpoint markout using 100ms as-of grid, not exact event-time price or strategy fill PnL."
+  },
+  "consumer_sha256": "bd5bb98a73764079bc60baf0627a1769b4573c1d3f3374d6123c3b4e529e1898",
+  "runtime_seconds": 13.15729853301309
+}

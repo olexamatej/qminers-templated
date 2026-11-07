@@ -25,11 +25,15 @@ Analýza predikčního signálu. Přesný původní postup, zdroj a parametry js
 
 ## Výsledky a závěr
 
-Ekonomické měření dosud nedoloženo; technická příprava ani testy kódu nejsou výsledkem strategie.
+<!-- alignment-evidence:begin -->
+Aktuální společné vyhodnocení 7. 11. 2026; původní hypotéza a všechny historické výsledky zůstávají v nezměněném archivu.
 
-Nový výsledek lze tvrdit až podle dokončeného běhu ve společné evidenci. Zachování původního reportu není potvrzením jeho závěrů. Nezměřené nebo neaplikovatelné položky se nedoplňují odhadem.
+Nově změřeny signály na společné masce ve spread/volatility skupinách. Volatility median je popisné rozdělení daného train bloku, nikoli kauzálně fitovaný predikční klasifikátor.
 
-- Samostatný popis mechanismu v původním reportu chyběl; nelze jej nahrazovat generickou předregistrací.
+Důkaz: [s16.json](../../research/experiment_alignment_20261107/diagnostics-results-v3/s16.json).
+
+Společné podmínky, definice metrik a omezení: [úplný audit](../../research/experiment_alignment_20261107/REPORT.cs.md). Train evidence není unseen výhoda, významnost ani nové povýšení.
+<!-- alignment-evidence:end -->
 
 ## Historie a důkazy
 
@@ -48,9 +52,9 @@ Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_2
 | Fáze | Stav |
 | --- | --- |
 | Příprava | [Hotovo](handoff.json) |
-| Měření | Čeká |
-| Vyhodnocení | Čeká |
-| Začlenění | Čeká |
+| Měření | [Hotovo](../../research/experiment_alignment_20261107/diagnostics-results-v3/s16.json) |
+| Vyhodnocení | [Hotovo](../../research/experiment_alignment_20261107/REPORT.cs.md) |
+| Začlenění | [Začleněno](../../research/experiment_alignment_20261107/REPORT.cs.md) |
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 

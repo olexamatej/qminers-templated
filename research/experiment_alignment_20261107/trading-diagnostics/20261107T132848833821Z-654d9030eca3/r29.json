@@ -1,0 +1,45 @@
+{
+  "baseline_pnl": "0",
+  "engine_explicit_fee_per_lot": "0",
+  "filled_lots_by_side": {
+    "buy": 0,
+    "sell": 0
+  },
+  "match_count": 0,
+  "provenance": {
+    "analysis_sha256": "a9db47eb6b3bb9f3d6f798a3c7bf9458ef7c7fcaf49b1c1c8a36f284168a99d8",
+    "fills_sha256": "91df6d93603580fcc31d7e1f82d955e0d59fb2e7b1fb9764f0de4e8173612bce",
+    "input_schema": [
+      "side",
+      "quantity"
+    ],
+    "outcome_sha256": "07d93e55283c7a10edf25ef6dd68071d4f5566013f85fde4108c2371131ccbc3",
+    "run_id": "20261107T132848833821Z-654d9030eca3",
+    "tracker_side_mapping": {
+      "A": "sell",
+      "B": "buy"
+    }
+  },
+  "scenarios": [
+    {
+      "additional_fees": "0",
+      "delta_from_baseline": "0",
+      "hypothetical_fee_per_lot": "0",
+      "stressed_pnl": "0"
+    },
+    {
+      "additional_fees": "0",
+      "delta_from_baseline": "0",
+      "hypothetical_fee_per_lot": "0.1",
+      "stressed_pnl": "0"
+    },
+    {
+      "additional_fees": "0",
+      "delta_from_baseline": "0",
+      "hypothetical_fee_per_lot": "0.5",
+      "stressed_pnl": "0"
+    }
+  ],
+  "schema_version": 1,
+  "total_filled_lots": 0
+}

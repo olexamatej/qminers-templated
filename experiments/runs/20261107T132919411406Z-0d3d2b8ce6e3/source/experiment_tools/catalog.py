@@ -1,0 +1,170 @@
+"""Generate research views from campaign state and saved development runs."""
+
+import json
+import os.path
+from pathlib import Path
+import re
+
+BEGIN = '<!-- experiment-catalog:begin -->'
+END = '<!-- experiment-catalog:end -->'
+PHASES = (('prepare', 'Příprava'), ('measure', 'Měření'),
+          ('evaluate', 'Vyhodnocení'), ('integrate', 'Začlenění'))
+STATES = {'planned': 'Čeká', 'running': 'Běží', 'done': 'Hotovo',
+          'integrated': 'Začleněno', 'blocked': 'Blokováno', 'failed': 'Selhalo',
+          'skipped': 'Vynecháno', 'queued': 'Ve frontě', 'preparing': 'Připravuje se'}
+# These were live status fields in the original campaign templates.
+OLD_STATUS = re.compile(r'^planned; not run\..*$|^not run / pending\..*$|'
+                        r'^\| Stav / rozhodn(?:utí|utie) \|.*$', re.MULTILINE)
+
+
+def read(path):
+    return json.loads(path.read_text())
+
+
+def cell(value):
+    return str(value).replace('|', '&#124;').replace('\n', ' ').replace('<', '&lt;')
+
+
+def link(path, label, parent):
+    return f'[{cell(label)}]({os.path.relpath(path, parent)})'
+
+
+def block(text, generated):
+    if BEGIN in text or END in text:
+        if text.count(BEGIN) != 1 or text.count(END) != 1 or text.index(BEGIN) > text.index(END):
+            raise ValueError('Invalid catalog markers')
+        start, end = text.index(BEGIN), text.index(END) + len(END)
+        return text[:start] + generated + text[end:]
+    heading, newline, rest = text.partition('\n')
+    return heading + newline + '\n' + generated + '\n' + rest
+
+
+def runs_by_experiment(root):
+    result = {}
+    for directory in sorted((root / 'experiments/runs').glob('*')):
+        if not directory.is_dir():
+            continue
+        request = read(directory / 'request.json')
+        identifier = request['hypothesis']['id']
+        # Never read a reserved final result while building a development view.
+        if request['final'] or request['segment']['name'] == 'test':
+            continue
+        path = directory / 'outcome.json'
+        outcome = read(path) if path.exists() else {'status': 'unfinished'}
+        result.setdefault(identifier, []).append((directory, request, outcome))
+    return result
+
+
+def campaigns(root):
+    result = {}
+    for path in sorted((root / 'research').glob('*/runtime.json')):
+        runtime = read(path)
+        for code, identifier in runtime['experiment_ids'].items():
+            if identifier in result:
+                raise ValueError(f'{identifier}: multiple campaign owners')
+            result[identifier] = (path, code, runtime['nodes'])
+    return result
+
+
+def phase_cell(root, node, parent):
+    state = node.get('state', 'planned')
+    if state not in STATES:
+        raise ValueError(f'Unknown campaign state {state!r}')
+    label = STATES[state]
+    if state in ('done', 'integrated') and node.get('valid') is False:
+        label = 'Dokončeno bez platného výsledku'
+    if state in ('done', 'integrated') and node.get('run'):
+        directory = root / 'experiments/runs' / node['run']
+        if not all((directory / name).is_file() for name in ('request.json', 'outcome.json')):
+            return 'Čeká na převzetí důkazu'
+    evidence = node.get('evidence')
+    if evidence:
+        # Earlier inherited handoffs use "commit:path; explanation".
+        name = evidence.split(';', 1)[0]
+        name = re.sub(r'^[0-9a-f]{7,40}:', '', name)
+        path = root / name
+        if path.is_file():
+            return link(path, label, parent)
+        if state in ('done', 'integrated'):
+            return 'Čeká na převzetí důkazu'
+    if state in ('done', 'integrated'):
+        raise ValueError('Completed campaign phase needs evidence')
+    return label
+
+
+def render_report(root, report, campaign, runs):
+    lines = [BEGIN, '## Aktuální stav a uložené běhy', '',
+             'Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.', '']
+    if campaign:
+        path, code, nodes = campaign
+        lines += [f'Stav práce přebíráme z {link(path, "evidence kampaně", report.parent)}.', '',
+                  '| Fáze | Stav |', '| --- | --- |']
+        for phase, title in PHASES:
+            lines.append(f'| {title} | {phase_cell(root, nodes.get(f"{code}.{phase}", {}), report.parent)} |')
+        lines += ['', 'Hotová příprava ani začlenění neznamenají prokázanou ziskovost.', '']
+    else:
+        lines += ['Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.', '']
+    if runs:
+        lines += ['| Běh | Kandidát | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |',
+                  '| --- | --- | --- | --- | ---: | ---: | ---: |']
+        for directory, request, outcome in runs:
+            metrics = (outcome.get('metrics') or {}) if outcome['status'] == 'completed' else {}
+            status = {'completed': 'Dokončeno', 'failed': 'Selhalo', 'unfinished': 'Nedokončeno'}.get(
+                outcome['status'], outcome['status'])
+            target = directory / ('outcome.json' if (directory / 'outcome.json').exists() else 'request.json')
+            values = [link(target, directory.name, report.parent), cell(request['candidate']['candidate']),
+                      cell(request['candidate']['dataset'][:8] + ' / ' + request['segment']['name']), status]
+            values += [f'{metrics[key]:g}' if key in metrics else '—'
+                       for key in ('pnl', 'drawdown_sampled', 'breach_penalty')]
+            lines.append('| ' + ' | '.join(values) + ' |')
+    else:
+        lines += ['V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. '
+                  'Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.']
+    lines += ['', 'Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. '
+              'Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.', END]
+    return '\n'.join(lines)
+
+
+def catalog(root, write=False):
+    root = Path(root)
+    ownership, runs = campaigns(root), runs_by_experiment(root)
+    reports = sorted((root / 'experiments').glob('*/README.md'))
+    fragments = list((root / 'experiments').glob('*/index-row.md'))
+    if fragments:
+        raise ValueError('Remove obsolete index-row.md files; run python experiment.py catalog --write')
+    known = {p.parent.name for p in reports}
+    missing = (set(ownership) | set(runs)) - known
+    if missing:
+        raise ValueError(f'Missing experiment reports: {", ".join(sorted(missing))}')
+    index = root / 'experiments/README.md'
+    lines = [BEGIN, '## Přehled experimentů', '',
+             'Generováno z evidence kampaní a uložených běhů. '
+             'Odkaz na report obsahuje všechny dostupné vývojové běhy a jejich výsledky.', '',
+             '| Report | Příprava | Měření | Vyhodnocení | Začlenění | Běhy runneru |',
+             '| --- | --- | --- | --- | --- | ---: |']
+    updates = {}
+    for report in reports:
+        identifier = report.parent.name
+        original = report.read_text()
+        title = original.splitlines()[0].lstrip('# ').split(' — ', 1)[-1]
+        campaign = ownership.get(identifier)
+        experiment_runs = runs.get(identifier, [])
+        if campaign:
+            _, code, nodes = campaign
+            title = f'{code}: {title}'
+            phases = [phase_cell(root, nodes.get(f'{code}.{phase}', {}), index.parent) for phase, _ in PHASES]
+        else:
+            phases = ['Mimo kampaň', 'Viz report', 'Viz report', 'Viz report']
+        lines.append('| ' + ' | '.join([link(report, title, index.parent), *phases, str(len(experiment_runs))]) + ' |')
+        generated = render_report(root, report, campaign, experiment_runs)
+        # Remove the obsolete live status fields, not historical results or claims.
+        cleaned = OLD_STATUS.sub('', original)
+        updates[report] = block(cleaned, generated).rstrip() + '\n'
+    lines += [END]
+    updates[index] = block(index.read_text(), '\n'.join(lines))
+    stale = [str(path.relative_to(root)) for path, text in updates.items() if path.read_text() != text]
+    if write:
+        for path, text in updates.items():
+            if str(path.relative_to(root)) in stale:
+                path.write_text(text)
+    return stale
