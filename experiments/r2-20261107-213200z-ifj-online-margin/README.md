@@ -12,14 +12,38 @@ Stav práce přebíráme z [evidence kampaně](../../research/ifj_astra_20261107
 | Fáze | Stav |
 | --- | --- |
 | Příprava | [Hotovo](IMPLEMENTATION.md) |
-| Měření | [Běží](../../research/ifj_astra_20261107/RESULTS.md) |
-| Vyhodnocení | Čeká |
+| Měření | [Hotovo](../../research/ifj_astra_20261107/RESULTS.md) |
+| Vyhodnocení | [Hotovo](WAVE2.md) |
 | Začlenění | Čeká |
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
 | Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
 | --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [client-ifj-B2_g0.5_t120.0_r0](../runs/client-ifj-B2_g0.5_t120.0_r0/outcome.json) | B2_g0.5_t120.0_r0 | Dominik Huml · gpt-6-astra · high | 88ff641e / train / walk-forward | Dokončeno | 171764 | 3311 | 250 |
+| [client-ifj-B2_g0.5_t120.0_r1](../runs/client-ifj-B2_g0.5_t120.0_r1/outcome.json) | B2_g0.5_t120.0_r1 | Dominik Huml · gpt-6-astra · high | 88ff641e / train / walk-forward | Dokončeno | 170611 | 3311 | 250 |
+| [client-ifj-B2_g0.5_t30.0_r0](../runs/client-ifj-B2_g0.5_t30.0_r0/outcome.json) | B2_g0.5_t30.0_r0 | Dominik Huml · gpt-6-astra · high | 88ff641e / train / walk-forward | Dokončeno | 170280 | 3039 | 200 |
+| [client-ifj-B2_g0.5_t30.0_r1](../runs/client-ifj-B2_g0.5_t30.0_r1/outcome.json) | B2_g0.5_t30.0_r1 | Dominik Huml · gpt-6-astra · high | 88ff641e / train / walk-forward | Dokončeno | 172491 | 3199 | 250 |
+| [client-ifj-B2_g0.5_t300.0_r0](../runs/client-ifj-B2_g0.5_t300.0_r0/outcome.json) | B2_g0.5_t300.0_r0 | Dominik Huml · gpt-6-astra · high | 88ff641e / train / walk-forward | Dokončeno | 173101 | 3311 | 250 |
+| [client-ifj-B2_g0.5_t300.0_r1](../runs/client-ifj-B2_g0.5_t300.0_r1/outcome.json) | B2_g0.5_t300.0_r1 | Dominik Huml · gpt-6-astra · high | 88ff641e / train / walk-forward | Dokončeno | 170977 | 3311 | 250 |
+| [client-ifj-B2_g0.5_t60_c0.05](../runs/client-ifj-B2_g0.5_t60_c0.05/outcome.json) | B2_g0.5_t60_c0.05 | Dominik Huml · gpt-6-astra · high | 88ff641e / train / walk-forward | Dokončeno | 171257 | 3311 | 250 |
+| [client-ifj-B2_g0.5_t60_c0.1](../runs/client-ifj-B2_g0.5_t60_c0.1/outcome.json) | B2_g0.5_t60_c0.1 | Dominik Huml · gpt-6-astra · high | 88ff641e / train / walk-forward | Dokončeno | 171760 | 3311 | 250 |
+| [client-ifj-B2_g1.0_t120.0_r0](../runs/client-ifj-B2_g1.0_t120.0_r0/outcome.json) | B2_g1.0_t120.0_r0 | Dominik Huml · gpt-6-astra · high | 88ff641e / train / walk-forward | Dokončeno | 171024 | 3199 | 150 |
+| [client-ifj-B2_g1.0_t120.0_r1](../runs/client-ifj-B2_g1.0_t120.0_r1/outcome.json) | B2_g1.0_t120.0_r1 | Dominik Huml · gpt-6-astra · high | 88ff641e / train / walk-forward | Dokončeno | 171912 | 3311 | 250 |
+| [client-ifj-B2_g1.0_t30.0_r0](../runs/client-ifj-B2_g1.0_t30.0_r0/outcome.json) | B2_g1.0_t30.0_r0 | Dominik Huml · gpt-6-astra · high | 88ff641e / train / walk-forward | Dokončeno | 167275 | 3140 | 482.79 |
+| [client-ifj-B2_g1.0_t30.0_r1](../runs/client-ifj-B2_g1.0_t30.0_r1/outcome.json) | B2_g1.0_t30.0_r1 | Dominik Huml · gpt-6-astra · high | 88ff641e / train / walk-forward | Dokončeno | 169074 | 3140 | 300 |
+| [client-ifj-B2_g1.0_t300.0_r0](../runs/client-ifj-B2_g1.0_t300.0_r0/outcome.json) | B2_g1.0_t300.0_r0 | Dominik Huml · gpt-6-astra · high | 88ff641e / train / walk-forward | Dokončeno | 171882 | 3311 | 250 |
+| [client-ifj-B2_g1.0_t300.0_r1](../runs/client-ifj-B2_g1.0_t300.0_r1/outcome.json) | B2_g1.0_t300.0_r1 | Dominik Huml · gpt-6-astra · high | 88ff641e / train / walk-forward | Dokončeno | 170866 | 3311 | 250 |
+| [client-ifj-B2_g1.0_t60_c0.05](../runs/client-ifj-B2_g1.0_t60_c0.05/outcome.json) | B2_g1.0_t60_c0.05 | Dominik Huml · gpt-6-astra · high | 88ff641e / train / walk-forward | Dokončeno | 171277 | 3199 | 250 |
+| [client-ifj-B2_g1.0_t60_c0.1](../runs/client-ifj-B2_g1.0_t60_c0.1/outcome.json) | B2_g1.0_t60_c0.1 | Dominik Huml · gpt-6-astra · high | 88ff641e / train / walk-forward | Dokončeno | 172826 | 3199 | 250 |
+| [client-ifj-B2_g1.5_t120.0_r0](../runs/client-ifj-B2_g1.5_t120.0_r0/outcome.json) | B2_g1.5_t120.0_r0 | Dominik Huml · gpt-6-astra · high | 88ff641e / train / walk-forward | Dokončeno | 171007 | 3039 | 150 |
+| [client-ifj-B2_g1.5_t120.0_r1](../runs/client-ifj-B2_g1.5_t120.0_r1/outcome.json) | B2_g1.5_t120.0_r1 | Dominik Huml · gpt-6-astra · high | 88ff641e / train / walk-forward | Dokončeno | 171611 | 3199 | 250 |
+| [client-ifj-B2_g1.5_t30.0_r0](../runs/client-ifj-B2_g1.5_t30.0_r0/outcome.json) | B2_g1.5_t30.0_r0 | Dominik Huml · gpt-6-astra · high | 88ff641e / train / walk-forward | Dokončeno | 164222 | 3063 | 656.44 |
+| [client-ifj-B2_g1.5_t30.0_r1](../runs/client-ifj-B2_g1.5_t30.0_r1/outcome.json) | B2_g1.5_t30.0_r1 | Dominik Huml · gpt-6-astra · high | 88ff641e / train / walk-forward | Dokončeno | 168783 | 3063 | 632.79 |
+| [client-ifj-B2_g1.5_t300.0_r0](../runs/client-ifj-B2_g1.5_t300.0_r0/outcome.json) | B2_g1.5_t300.0_r0 | Dominik Huml · gpt-6-astra · high | 88ff641e / train / walk-forward | Dokončeno | 171143 | 3311 | 250 |
+| [client-ifj-B2_g1.5_t300.0_r1](../runs/client-ifj-B2_g1.5_t300.0_r1/outcome.json) | B2_g1.5_t300.0_r1 | Dominik Huml · gpt-6-astra · high | 88ff641e / train / walk-forward | Dokončeno | 170513 | 3311 | 250 |
+| [client-ifj-B2_g1.5_t60_c0.05](../runs/client-ifj-B2_g1.5_t60_c0.05/outcome.json) | B2_g1.5_t60_c0.05 | Dominik Huml · gpt-6-astra · high | 88ff641e / train / walk-forward | Dokončeno | 169792 | 3039 | 250 |
+| [client-ifj-B2_g1.5_t60_c0.1](../runs/client-ifj-B2_g1.5_t60_c0.1/outcome.json) | B2_g1.5_t60_c0.1 | Dominik Huml · gpt-6-astra · high | 88ff641e / train / walk-forward | Dokončeno | 170967 | 3039 | 300 |
 | [client-ifj-B_01_g0.25_t2.0_c0.25_r0](../runs/client-ifj-B_01_g0.25_t2.0_c0.25_r0/outcome.json) | B_01_g0.25_t2.0_c0.25_r0 | Dominik Huml · gpt-6-astra · high | 88ff641e / train / walk-forward | Dokončeno | 166351 | 3402 | 323.65 |
 | [client-ifj-B_02_g0.25_t2.0_c0.25_r1](../runs/client-ifj-B_02_g0.25_t2.0_c0.25_r1/outcome.json) | B_02_g0.25_t2.0_c0.25_r1 | Dominik Huml · gpt-6-astra · high | 88ff641e / train / walk-forward | Dokončeno | 165357 | 3342 | 532.79 |
 | [client-ifj-B_03_g0.25_t2.0_c0.5_r0](../runs/client-ifj-B_03_g0.25_t2.0_c0.5_r0/outcome.json) | B_03_g0.25_t2.0_c0.5_r0 | Dominik Huml · gpt-6-astra · high | 88ff641e / train / walk-forward | Dokončeno | 166132 | 3402 | 323.65 |
@@ -125,3 +149,7 @@ Not run at registration. Exact uploaded source, client receipt, job/run IDs and 
 ## Progress
 
 - 2026-11-07 preregistration: Dominik Huml / gpt-6-astra / high; no new economic measurements yet.
+
+## Measured conclusion
+
+See [WAVE2.md](WAVE2.md) and the [complete campaign table](../../research/ifj_astra_20261107/RESULTS.md). Decision: archive; failed the preregistered improvement gate despite minor positive variants. All attempts retained.

@@ -1,0 +1,61 @@
+{
+  "receipt_kind": "client-generated; original server request not exported",
+  "hypothesis": {
+    "id": "r2-20261107-213200z-ifj-online-margin",
+    "claim": "B2_g1.0_t60_c0.1"
+  },
+  "candidate": {
+    "candidate": "B2_g1.0_t60_c0.1",
+    "dataset": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4"
+  },
+  "segment": {
+    "name": "train",
+    "start_us": 67,
+    "end_us": 3600000000
+  },
+  "evaluation": {
+    "protocol": "expanding-walk-forward-v1",
+    "folds": 5,
+    "initial_train_fraction": 0.375,
+    "account_mode": "reset each fold; market prefix reconstruction"
+  },
+  "final": false,
+  "attribution": {
+    "member": "Dominik Huml",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "high"
+  },
+  "params": {
+    "CAL_ENABLE": 1,
+    "CAL_GAIN": 1.0,
+    "CAL_TAU_S": 60.0,
+    "CAL_CLAMP": 0.1,
+    "CAL_SEPARATE": 1
+  },
+  "strategy_sha256": "873bfd98f4b223325bf73b53e125c584e39013ad1b033dc63fbdda94350e7d47",
+  "source_base": "experiments/r2-20261107-213200z-ifj-online-margin/strategy.py",
+  "client_git_commit": "48976da9f0fd5da97ac58675c5cd5ab5571ffe05",
+  "created_utc_epoch": 1794087740.9345944,
+  "server_health": {
+    "status": "ok",
+    "busy": false,
+    "active_evaluations": 10,
+    "max_parallel_evaluations": 32,
+    "protocol": "expanding-walk-forward-v1",
+    "folds": 5,
+    "initial_train_fraction": 0.375,
+    "dataset": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4"
+  },
+  "transport_errors": [],
+  "full_tape": {
+    "status": "unavailable",
+    "pnl": null,
+    "reason": "Verified remote API only offers expanding WF; continuous full replay mode unavailable.",
+    "start_us": 67,
+    "end_us": 5999996014,
+    "account_mode": "continuous cold-start replay, not sum of folds"
+  },
+  "job": "3d2b753bcb9b4fdf820edf950f027b2a",
+  "submitted_utc_epoch": 1794087741.8291564,
+  "run_id": "20261107T214227213839Z-31387884888c"
+}

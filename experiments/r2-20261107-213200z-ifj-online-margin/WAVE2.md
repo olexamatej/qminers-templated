@@ -9,3 +9,7 @@ Hypothesis: slower adaptation avoids noise while retaining regime-specific corre
 Same exact IFJ baseline, fixed source coefficients, train-only five reset folds, identical qualification gates. Full-tape remains unavailable; user deferred full-mode implementation. No other mechanism or fit change. All attempts count, including outcomes equal to an earlier policy.
 
 Results: pending at registration.
+
+## Actual result
+
+All 24 follow-ups completed, for 96 enabled B trials total. Best `B2_g0.5_t300.0_r0` = 173101, +1419 (+0.827%), 4/5 paired wins, penalty250, max fold DD3311. Fails original >=2% qualification; no promotion. Slow pooled calibration is retained as a bounded research alternative. Stop standalone B tuning now; no justification for broader grid. See generated campaign RESULTS.md/CSV and original per-run responses for every attempt. Full-tape unavailable per deferred API scope.

@@ -16,10 +16,12 @@
       "evidence": "experiments/r2-20261107-213200z-ifj-reachable-edge/IMPLEMENTATION.md"
     },
     "A.measure": {
-      "state": "planned"
+      "state": "done",
+      "evidence": "research/ifj_astra_20261107/RESULTS.md"
     },
     "A.evaluate": {
-      "state": "planned"
+      "state": "done",
+      "evidence": "experiments/r2-20261107-213200z-ifj-reachable-edge/RESULTS.md"
     },
     "A.integrate": {
       "state": "planned"
@@ -29,17 +31,19 @@
       "evidence": "experiments/r2-20261107-213200z-ifj-online-margin/IMPLEMENTATION.md"
     },
     "B.measure": {
-      "state": "running",
+      "state": "done",
       "evidence": "research/ifj_astra_20261107/RESULTS.md"
     },
     "B.evaluate": {
-      "state": "planned"
+      "state": "done",
+      "evidence": "experiments/r2-20261107-213200z-ifj-online-margin/WAVE2.md"
     },
     "B.integrate": {
       "state": "planned"
     },
     "C.prepare": {
-      "state": "running"
+      "state": "done",
+      "evidence": "experiments/r2-20261107-213200z-ifj-signal-timing/IMPLEMENTATION.md"
     },
     "C.measure": {
       "state": "planned"
@@ -51,7 +55,7 @@
       "state": "planned"
     }
   },
-  "full_tape_exception": "User explicitly authorized/requested continuous full R2 reporting; remote API currently WF only; selection remains train WF.",
+  "full_tape_exception": "User initially requested full public R2 results, then explicitly deferred full replay infrastructure; all unmeasured full PnL remain unavailable. Selection remains train WF.",
   "baseline_run": "client-ifj-baseline",
   "baseline_repeat": "client-ifj-baseline_repeat",
   "baseline_native_verified": true,

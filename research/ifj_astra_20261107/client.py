@@ -4,7 +4,7 @@ Saved request.json is explicitly a client receipt, not a server filesystem recei
 POST ambiguity stops that candidate rather than risking duplicate execution.
 """
 import argparse
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 import hashlib
 import json
 import os
@@ -147,10 +147,32 @@ def main():
     assert health['folds'] == 5 and health['initial_train_fraction'] == .375
     specs = json.loads(Path(args.manifest).read_text())
     assert len({s['name'] for s in specs}) == len(specs)
-    workers = max(1, min(args.inflight, health['max_parallel_evaluations'] - health['active_evaluations']))
-    print('capacity', health['active_evaluations'], '/', health['max_parallel_evaluations'], 'client_inflight', workers, 'candidates', len(specs), flush=True)
-    with ThreadPoolExecutor(max_workers=workers) as executor:
-        list(executor.map(lambda spec: run_one(base, spec, health), specs))
+    limit = min(args.inflight, health['max_parallel_evaluations'])
+    print('capacity', health['active_evaluations'], '/', health['max_parallel_evaluations'], 'client_limit', limit, 'candidates', len(specs), flush=True)
+    pending = iter(specs)
+    exhausted = False
+    futures = set()
+    refresh_at = 0
+    target = 0
+    with ThreadPoolExecutor(max_workers=limit) as executor:
+        while futures or not exhausted:
+            if time.monotonic() >= refresh_at:
+                current = call(base, 'health')
+                available = current['max_parallel_evaluations'] - current['active_evaluations']
+                target = min(limit, len(futures) + available)
+                refresh_at = time.monotonic() + 20
+            while not exhausted and len(futures) < target:
+                spec = next(pending, None)
+                if spec is None:
+                    exhausted = True
+                else:
+                    futures.add(executor.submit(run_one, base, spec, health))
+            if futures:
+                done, futures = wait(futures, timeout=2, return_when=FIRST_COMPLETED)
+                for future in done:
+                    future.result()
+            elif not exhausted:
+                time.sleep(2)
 
 
 if __name__ == '__main__':

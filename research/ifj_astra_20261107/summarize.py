@@ -51,7 +51,7 @@ def main():
     base, rows = collect()
     columns = list(dict.fromkeys(key for r in rows for key in r))
     with (CAMPAIGN / 'RESULTS.csv').open('w') as stream:
-        writer = csv.DictWriter(stream, fieldnames=columns)
+        writer = csv.DictWriter(stream, fieldnames=columns, lineterminator='\n')
         writer.writeheader(); writer.writerows(rows)
     completed = [r for r in rows if r['status'] == 'completed']
     ranked = sorted(completed, key=lambda r: r['pnl'], reverse=True)
