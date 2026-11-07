@@ -1,0 +1,34 @@
+[
+ {
+  "name": "sg_t8",
+  "params": {
+   "SG_TICKS": 8.0,
+   "SG_COOL_US": 2000000,
+   "SG_BOTH": 1
+  }
+ },
+ {
+  "name": "sg_t10",
+  "params": {
+   "SG_TICKS": 10.0,
+   "SG_COOL_US": 2000000,
+   "SG_BOTH": 1
+  }
+ },
+ {
+  "name": "sg_both0_t7",
+  "params": {
+   "SG_TICKS": 7.0,
+   "SG_COOL_US": 2000000,
+   "SG_BOTH": 0
+  }
+ },
+ {
+  "name": "sg_t4_c02s",
+  "params": {
+   "SG_TICKS": 4.0,
+   "SG_COOL_US": 200000,
+   "SG_BOTH": 1
+  }
+ }
+]
