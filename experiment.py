@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import sys
 
+from experiment_tools.attribution import resolve_attribution
 from experiment_tools.runner import run_candidate, worker
 from experiment_tools.store import Store, read_json
 from experiment_tools.workflow import compare, comparison_table, doctor, scaffold
@@ -14,6 +15,12 @@ from experiment_tools.catalog import catalog
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parent)
+    # Required on every command that records work; see experiment_tools/attribution.py for detection.
+    attributed = argparse.ArgumentParser(add_help=False)
+    who = attributed.add_argument_group('attribution (default: QMINERS_* or the calling Claude Code/Codex session)')
+    who.add_argument('--member', help='Team member responsible; default: Git user.name')
+    who.add_argument('--model', help='Exact AI model ID that did the work, e.g. claude-opus-5-5')
+    who.add_argument('--effort', dest='reasoning_effort', metavar='EFFORT', help='Reasoning effort the session ran with, e.g. high')
     sub = parser.add_subparsers(dest='command', required=True)
     overview = sub.add_parser('catalog', help='Generate or check experiment views from existing records')
     mode = overview.add_mutually_exclusive_group(required=True)
@@ -21,7 +28,7 @@ def main():
     mode.add_argument('--check', action='store_true', help='Fail if generated views are stale')
     health = sub.add_parser('doctor', help='Check Python, imports, dependency versions and cached locked data')
     health.add_argument('--dataset', help='Check only this registered dataset; default checks all')
-    new = sub.add_parser('new', help='Create editable report/strategy/JSON drafts without registering or running')
+    new = sub.add_parser('new', parents=[attributed], help='Create editable report/strategy/JSON drafts without registering or running')
     new.add_argument('id')
     new.add_argument('--dataset', required=True)
     new.add_argument('--baseline', help='Existing development run to reference in the draft report')
@@ -40,17 +47,17 @@ def main():
     for command in ('hypothesis', 'candidate'):
         entry = sub.add_parser(command, help=f'Publish a new immutable {command} record')
         entry.add_argument('--file', type=Path, required=True)
-    run = sub.add_parser('run', help='Run train, validation or an already explored check segment')
+    run = sub.add_parser('run', parents=[attributed], help='Run train, validation or an already explored check segment')
     source = run.add_mutually_exclusive_group(required=True)
     source.add_argument('--config', type=Path)
     source.add_argument('--from', dest='parent')
     run.add_argument('--split', choices=('train', 'validation', 'check'), required=True)
     run.add_argument('--timeout', type=float, default=900)
-    final = sub.add_parser('final', help='Explicitly open a reserved test for a frozen validation candidate')
+    final = sub.add_parser('final', parents=[attributed], help='Explicitly open a reserved test for a frozen validation candidate')
     final.add_argument('--from', dest='parent', required=True)
     final.add_argument('--retry', help='Failed final attempt to retry, once, with the identical bundle')
     final.add_argument('--timeout', type=float, default=900)
-    note = sub.add_parser('note', help='Append an interpretation without editing earlier claims or results')
+    note = sub.add_parser('note', parents=[attributed], help='Append an interpretation without editing earlier claims or results')
     note.add_argument('--run', required=True)
     note.add_argument('--text', required=True)
     note.add_argument('--conclusion', choices=('supported', 'refuted', 'inconclusive', 'comment'), default='comment')
@@ -60,6 +67,11 @@ def main():
     args = parser.parse_args()
     store = Store(args.root)
     try:
+        if args.command in ('new', 'run', 'final', 'note'):
+            attribution = resolve_attribution(store.root, member=args.member, model=args.model,
+                                              reasoning_effort=args.reasoning_effort)
+            print(f'attribution: {attribution.member} / {attribution.model} / {attribution.reasoning_effort}',
+                  file=sys.stderr)
         if args.command == 'catalog':
             stale = catalog(store.root, write=args.write)
             if stale and args.check:
@@ -73,7 +85,7 @@ def main():
             print(json.dumps(result, ensure_ascii=False, indent=2))
             return 0 if result['ready'] else 1
         elif args.command == 'new':
-            result = scaffold(store, args.id, args.dataset, args.baseline)
+            result = scaffold(store, args.id, args.dataset, attribution, args.baseline)
         elif args.command == 'compare':
             result = compare(store, args.runs, args.baseline)
             print(json.dumps(result, ensure_ascii=False, indent=2) if args.json else comparison_table(result))
@@ -88,7 +100,7 @@ def main():
         elif args.command == 'candidate':
             result = store.add_candidate(read_json(args.file)).model_dump()
         elif args.command in ('run', 'final'):
-            run_id = run_candidate(store, config=getattr(args, 'config', None), parent=args.parent,
+            run_id = run_candidate(store, attribution=attribution, config=getattr(args, 'config', None), parent=args.parent,
                                    split='test' if args.command == 'final' else args.split,
                                    final=args.command == 'final', retry=getattr(args, 'retry', None),
                                    timeout=args.timeout)
@@ -96,7 +108,7 @@ def main():
             print(json.dumps(result, ensure_ascii=False, indent=2))
             return 0 if result['outcome']['status'] == 'completed' else 1
         elif args.command == 'note':
-            result = store.add_note(args.run, text=args.text, conclusion=args.conclusion)
+            result = store.add_note(args.run, text=args.text, conclusion=args.conclusion, attribution=attribution)
         elif args.command == 'list':
             result = store.list_runs()
         else:

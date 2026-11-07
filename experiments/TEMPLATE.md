@@ -2,9 +2,12 @@
 
 Toto je šablóna, nie vykonaný experiment. Pri kopírovaní túto vetu odstráň a nahraď zástupné hodnoty. Neznáme údaje označ `unknown`, nevykonané meranie `not run`.
 
+Člen tímu, model a reasoning effort sú povinné. Uveď presné ID modelu (napr. `claude-opus-5-5`) a effort, s ktorým session skutočne bežala; človek bez AI asistenta uvedie `none`. Ak experiment preberie iný člen alebo iný model/effort, nedopĺňaj hlavičku, ale zapíš to do tabuľky priebežných pokusov.
+
 | Pole | Hodnota |
 | --- | --- |
-| ID / kolo / autor | <id> / <round alebo playground> / <autor alebo agent> |
+| ID / kolo | <id> / <round alebo playground> |
+| Člen tímu / model / reasoning effort | <člen> / <model> / <effort> |
 | Vetva | `experiments/<id>` |
 | Vytvorené / aktualizované | <UTC časy> |
 | Parent a zdroje | <odkazy na staršie reporty, konkrétny zdroj a revíziu, prípadne paper + strana> |
@@ -68,8 +71,8 @@ Pri predikcii navyše uveď metriky cieľa podľa horizontu (napr. MAE, korelác
 
 ### Priebežné pokusy
 
-| UTC / run / commit | Čo sme skúsili | Výsledok / chyba / poučenie |
-| --- | --- | --- |
-| <čas> | <pokus vrátane neúspešného> | <pozorovanie alebo not run> |
+| UTC / run / commit | Člen / model / effort | Čo sme skúsili | Výsledok / chyba / poučenie |
+| --- | --- | --- | --- |
+| <čas> | <člen> / <model> / <effort> | <pokus vrátane neúspešného> | <pozorovanie alebo not run> |
 
 Aktualizuj pri checkpoint commitoch najmenej každých 30 minút aktívneho výskumu. Uzavretý report a run artefakty zachovaj; opravu záveru označ dátumom a novým dôkazom.

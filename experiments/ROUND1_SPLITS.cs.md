@@ -43,3 +43,5 @@ uv sync --frozen
 ```
 
 Registrace je již hotová; `dataset` znovu nevolej. Zamknutí platí v registry/Git workflow, nikoli jako souborový zákaz čtení. Samostatné clony musí převzít tento manifest a sdílet záznam final otevření.
+
+**Další hlášený rozpor při auditu (7. 11. 2026):** původní [předregistrace certified-pnl](r1-20261107-125829z-certified-pnl/archive/20261107-before-alignment.md) tvrdí dřívější full-tape analýzy a odkazuje na `c7aeb3f` a dřívější maker výsledek. Tento audit převzal pouze hlášení v reportu; příslušné ekonomické testové výsledky ani tape neotevřel a nezávisle neověřil rozsah přístupu. Jde o nevyřešený rozpor proti prohlášení `uninspected`, nikoli o novou testovou evidenci. Dokud není vyjasněn původ a rozsah dřívějšího přístupu, nelze týmově garantovat unseen test. Neměnný manifest a hranice zůstávají zachovány; opakování train tento problém neodstraňuje. Viz [společný audit](../research/experiment_alignment_20261107/REPORT.cs.md).

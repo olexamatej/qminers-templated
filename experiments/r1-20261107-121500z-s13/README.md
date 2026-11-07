@@ -1,18 +1,59 @@
 # r1-20261107-121500z-s13 — Pokračování cenového pohybu
 
+Sjednoceno 7. 11. 2026. [Společný audit a protokol](../../research/experiment_alignment_20261107/REPORT.cs.md) · [nová společná evidence](../../research/experiment_alignment_20261107/results.json).
+Původní předregistrace, závěry a měření zůstávají beze změny v [archivu](archive/20261107-before-alignment.md).
+
+## Hypotéza
+
+Nedávný růst či pokles pokračuje i na nové pásce.
+
+Přesné původní znění a kritérium úspěchu jsou v archivu; nové výsledky je zpětně nepřepisují.
+
+## Mechanismus
+
+Analýza predikčního signálu. Přesný původní postup, zdroj a parametry jsou v archivu a zachycených zdrojích běhů. Chybějící doložená definice zůstává `unknown`.
+
+## Podmínky a metriky
+
+| Pole | Pravidlo |
+| --- | --- |
+| Historická data | Round 1 `362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940`; podrobné původní hranice a prostředí jsou v archivu. |
+| Společný nový dataset a okno | Round 1 `362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940`, train `[8661,7200000000)` µs; validation/test se tímto auditem neotevírají. |
+| Podmínky | Původní engine, prostředí, risk, účet a hranice se nepovažují automaticky za shodné s novou kohortou. Novou společnou konfiguraci určuje audit a konkrétní request nového běhu. |
+| Metriky | Počet příkladů, missing/purge, pevné bloky a horizonty; signed target, korelace a nejistota podle typu analýzy. Tradingové PnL: nepoužitelné bez exekučního běhu. |
+| Srovnatelnost | Shodný dataset, interval, engine, účet a prostředí jsou nutné; risk/quantity a diagnostické definice musí být explicitní. Train není unseen evidence. |
+
+## Výsledky a závěr
+
+Historické měření je doloženo v původní evidenci. Rozsah a omezení jsou uvedeny v archivu a generovaném přehledu; nové jednotné přeměření má vlastní záznam.
+
+Nový výsledek lze tvrdit až podle dokončeného běhu ve společné evidenci. Zachování původního reportu není potvrzením jeho závěrů. Nezměřené nebo neaplikovatelné položky se nedoplňují odhadem.
+
+- Původní report měl prázdnou výsledkovou sekci navzdory dokončené fázi katalogu; vyprávěný závěr proto chybí (unknown).
+- Samostatný popis mechanismu v původním reportu chyběl; nelze jej nahrazovat generickou předregistrací.
+
+## Historie a důkazy
+
+- [Původní report včetně původních tvrzení](archive/20261107-before-alignment.md).
+- SHA-256 archivovaných bajtů: `2fdf3725a5f2e0a57152539e66d0a15302f0b6e62384c9f7d662692d2a534308`.
+- Relativní odkazy uvnitř nezměněného archivu jsou původní a vyhodnocují se vůči původnímu adresáři experimentu, nikoli `archive/`.
+- Původní run records, hypotézy, kandidáti i implementace zůstávají na původních cestách.
+
 <!-- experiment-catalog:begin -->
 ## Aktuální stav a uložené běhy
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Kdo / model / reasoning effort: Dominik Huml · gpt-6-luna · xhigh. Zpětně doplněno v [attribution.json](../attribution.json): Codex delegates recorded in research/round1_execution_20261107/delegations.*.json.
 
 Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_20261107/runtime.json).
 
 | Fáze | Stav |
 | --- | --- |
 | Příprava | [Hotovo](handoff.json) |
-| Měření | Běží |
-| Vyhodnocení | Čeká |
-| Začlenění | Čeká |
+| Měření | [Hotovo](train-analysis.json) |
+| Vyhodnocení | [Hotovo](train-analysis.json) |
+| Začlenění | [Začleněno](train-analysis.json) |
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
@@ -20,21 +61,3 @@ V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Ana
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
-
-## 1. Hypotéza
-
-Nedávný růst či pokles pokračuje i na nové pásce.
-
-Mechanismus: Round 1 campaign S13: Momentum. Mechanism and dependencies: D06. Prior sample conclusions are not transferred.
-
-Kritérium před měřením: Podepsaný následný pohyb, závislost na spreadu, bez tvrzení o PnL. Trading: penalty=0, declared cap <=20 except explicit size/risk experiment; train PnL delta >0 versus corresponding baseline and no-trade for promotion, runtime <=900 s. Analytical: disclose all horizons/blocks and missingness; no trading PnL claim.
-
-Dataset: [362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940](../datasets/362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940.json). Pouze train [8661,7200000000) us; prefix kauzální, pořadí zachovat. Validation/test nepovoleny workerům. Baseline: independent reconstruction / naive zero predictor as appropriate.
-
-DAG: S13; tracking: external_analysis; parent: research/next_round_campaign_20261107. Jediný vlastník kódu, centrální katalog a registry spravuje koordinátor.
-
-## 2. Mechanismus a ověření
-
-
-
-## 3. Výsledky a rozhodnutí

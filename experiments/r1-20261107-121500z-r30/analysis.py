@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import bisect
 import csv
+import hashlib
 import json
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
@@ -282,8 +283,26 @@ def main() -> None:
     parser.add_argument("--pnl", required=True, type=Path, help="tracker pnl.csv")
     parser.add_argument("--outcome", required=True, type=Path, help="tracker outcome.json")
     parser.add_argument("--fills", type=Path, help="optional tracker fills.csv")
+    parser.add_argument("--run-id", required=True, help="immutable tracker run id")
+    parser.add_argument("--output", type=Path, help="write JSON here instead of stdout")
     args = parser.parse_args()
-    print(json.dumps(analyze(args.pnl, args.outcome, args.fills), indent=2, sort_keys=True))
+    result = analyze(args.pnl, args.outcome, args.fills)
+    inputs = {"pnl.csv": args.pnl, "outcome.json": args.outcome}
+    if args.fills is not None:
+        inputs["fills.csv"] = args.fills
+    result["provenance"] = {
+        "run_id": args.run_id,
+        "input_sha256": {
+            name: hashlib.sha256(path.read_bytes()).hexdigest()
+            for name, path in inputs.items()
+        },
+        "analysis_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+    }
+    rendered = json.dumps(result, indent=2, sort_keys=True) + "\n"
+    if args.output is None:
+        print(rendered, end="")
+    else:
+        args.output.write_text(rendered, encoding="utf-8")
 
 
 if __name__ == "__main__":

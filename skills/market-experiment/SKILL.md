@@ -13,6 +13,10 @@ Use the main index to find related reports, archived source, failed attempts and
 
 If a strategy already exists without a report, register its provenance and evidence as unknown, then measure it. Do not silently classify it as successful. Leave other agents' uncommitted work alone.
 
+## Record who did it
+
+Every experiment records the **team member**, the exact **AI model ID** and the **reasoning effort**. The runner fills these automatically for `new`, `run`, `final` and `note` from a Claude Code or Codex session (live model/effort first, then the agent's configured defaults; member from Git `user.name`) and prints them as `attribution: …` on stderr. Check that line; if it is wrong or the command reports a missing value, pass `--member/--model/--effort` or set `QMINERS_MEMBER/QMINERS_MODEL/QMINERS_REASONING_EFFORT`. Never guess the effort; ask the user. A human without an AI assistant records `none`. `catalog --write` shows them per run and per experiment; pre-runner experiments are backfilled in `experiments/attribution.json` (`confidence: guess` marks estimates, correct them there). Copy the same values into the report's progress-table row for each attempt; when another member, model or effort continues, add a row and never rewrite earlier attribution.
+
 ## Register, then isolate
 
 Choose an ID `r<round>-<UTC timestamp>-<method>`, for example `r1-20261107-130000z-order-flow-imbalance`; use `r0` for playground. Before measuring, register its initial `experiments/<id>/README.md` on `main`, copied from `experiments/TEMPLATE.md`. Fill the hypothesis, causal mechanism, baseline, data windows and success criterion. Run `python experiment.py catalog --write` to include the report in the generated index. Do not hand-write live status fields.
@@ -51,7 +55,7 @@ Commit the implementation before measuring, or preserve an exact diff as well as
 The steps below remain the manual alternative for legacy workflows. Do not maintain a second archive for a runner-managed attempt.
 
 1. Create `experiments/<id>/runs/<run-id>/`. Copy the exact measured strategy there as `strategy.py` and run **that snapshot**.
-2. Write `command.txt` with literal reproducible paths/arguments. In `provenance.md`, record UTC time, source SHA-256, code commit, data SHA-256 and origin/round/window, role/baseline run ID, parameter values, simulator settings, Python/dependencies or lockfile hash. Hash before running; record actual elapsed time and exit code afterwards. The settings include public depth, latency, position limits and penalty configuration; defaults must be explicit too.
+2. Write `command.txt` with literal reproducible paths/arguments. In `provenance.md`, record team member, AI model and reasoning effort, UTC time, source SHA-256, code commit, data SHA-256 and origin/round/window, role/baseline run ID, parameter values, simulator settings, Python/dependencies or lockfile hash. Hash before running; record actual elapsed time and exit code afterwards. The settings include public depth, latency, position limits and penalty configuration; defaults must be explicit too.
 3. Run the existing CLI, adapting the paths below. Capture stdout/stderr and exit status under the run directory. The flags shown are supported by `simulator/main.py`; check source if settings change.
 
    ```bash

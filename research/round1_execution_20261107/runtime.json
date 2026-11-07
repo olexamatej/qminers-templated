@@ -553,7 +553,7 @@
     },
     "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A3ef95597-e15f-415a-9bc4-cda00236a34f": {
       "experiment": "S13",
-      "status": "running",
+      "status": "completed",
       "model": "gpt-6-luna",
       "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A3ef95597-e15f-415a-9bc4-cda00236a34f",
       "options": [
@@ -565,11 +565,12 @@
           "id": "serviceTier",
           "value": "priority"
         }
-      ]
+      ],
+      "reserved_slot": false
     },
     "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A080cbcf5-2ed0-4b57-a43a-b23e3acc3c59": {
       "experiment": "R29R30",
-      "status": "running",
+      "status": "completed",
       "model": "gpt-6-luna",
       "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A080cbcf5-2ed0-4b57-a43a-b23e3acc3c59",
       "options": [
@@ -581,7 +582,8 @@
           "id": "serviceTier",
           "value": "priority"
         }
-      ]
+      ],
+      "reserved_slot": false
     },
     "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Aa9755daa-cbe9-41ac-9d37-e1dc16c88be0": {
       "experiment": "T19R26",
@@ -630,9 +632,59 @@
           "value": "default"
         }
       ]
+    },
+    "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A259c6876-ae59-44c0-b14b-5bb345c60b29": {
+      "experiment": "R31cal",
+      "status": "completed",
+      "model": "gpt-6-luna",
+      "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A259c6876-ae59-44c0-b14b-5bb345c60b29",
+      "options": [
+        {
+          "id": "reasoningEffort",
+          "value": "xhigh"
+        },
+        {
+          "id": "serviceTier",
+          "value": "priority"
+        }
+      ]
+    },
+    "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Aab9f9a41-422b-4459-9911-d6876ddb7177": {
+      "experiment": "R30M",
+      "status": "completed",
+      "model": "gpt-6-luna",
+      "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Aab9f9a41-422b-4459-9911-d6876ddb7177",
+      "options": [
+        {
+          "id": "reasoningEffort",
+          "value": "xhigh"
+        },
+        {
+          "id": "serviceTier",
+          "value": "priority"
+        }
+      ],
+      "reserved_slot": false
+    },
+    "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Af95f6683-d2b1-4a4d-a23e-89f85888223c": {
+      "experiment": "decision-gate",
+      "status": "cancelled",
+      "model": "gpt-6-luna",
+      "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Af95f6683-d2b1-4a4d-a23e-89f85888223c",
+      "options": [
+        {
+          "id": "reasoningEffort",
+          "value": "xhigh"
+        },
+        {
+          "id": "serviceTier",
+          "value": "priority"
+        }
+      ],
+      "reason": "General audit stopped; coordinator directly completed specific pending-risk check and accepted existing blocks."
     }
   },
-  "validation_cohort": null,
+  "validation_cohort": "research/round1_execution_20261107/validation.frozen.json",
   "nodes": {
     "G00.contract": {
       "state": "done",
@@ -716,13 +768,19 @@
       "verification": "Coordinator reran 4 synthetic tests PASS; physical D02 adapter pending"
     },
     "D04.measure": {
-      "state": "planned"
+      "state": "skipped",
+      "valid": false,
+      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
     },
     "D04.evaluate": {
-      "state": "planned"
+      "state": "skipped",
+      "valid": false,
+      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
     },
     "D04.integrate": {
-      "state": "planned"
+      "state": "skipped",
+      "valid": false,
+      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
     },
     "D05.prepare": {
       "state": "done",
@@ -781,13 +839,19 @@
       "verification": "Coordinator reran 10 synthetic tests PASS; physical D02 adapter pending"
     },
     "D07.measure": {
-      "state": "planned"
+      "state": "skipped",
+      "valid": false,
+      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
     },
     "D07.evaluate": {
-      "state": "planned"
+      "state": "skipped",
+      "valid": false,
+      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
     },
     "D07.integrate": {
-      "state": "planned"
+      "state": "skipped",
+      "valid": false,
+      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
     },
     "D08.prepare": {
       "state": "done",
@@ -847,13 +911,19 @@
       "verification": "Coordinator reran 6 focused tests: PASS"
     },
     "S10.measure": {
-      "state": "planned"
+      "state": "skipped",
+      "valid": false,
+      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
     },
     "S10.evaluate": {
-      "state": "planned"
+      "state": "skipped",
+      "valid": false,
+      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
     },
     "S10.integrate": {
-      "state": "planned"
+      "state": "skipped",
+      "valid": false,
+      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
     },
     "S11.prepare": {
       "state": "done",
@@ -887,13 +957,19 @@
       "verification": "Coordinator reran 9 synthetic tests PASS; physical D02 adapter pending"
     },
     "S12.measure": {
-      "state": "planned"
+      "state": "skipped",
+      "valid": false,
+      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
     },
     "S12.evaluate": {
-      "state": "planned"
+      "state": "skipped",
+      "valid": false,
+      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
     },
     "S12.integrate": {
-      "state": "planned"
+      "state": "skipped",
+      "valid": false,
+      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
     },
     "S13.prepare": {
       "state": "done",
@@ -902,17 +978,25 @@
       "verification": "Coordinator reran 6 synthetic tests PASS; physical D02 adapter pending"
     },
     "S13.measure": {
-      "state": "running",
-      "reserved_slot": true,
-      "model": "gpt-6-luna",
-      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A3ef95597-e15f-415a-9bc4-cda00236a34f",
-      "resource_reserved": "grid_consumer:1"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-s13/train-analysis.json",
+      "verification": "Actual handoff and output hash checked; evidence/source reviewed; no repeated replay or test suite",
+      "integration_scope": "coordinator branch; full main merge awaits foreign dirty work"
     },
     "S13.evaluate": {
-      "state": "planned"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-s13/train-analysis.json",
+      "verification": "Actual handoff and output hash checked; evidence/source reviewed; no repeated replay or test suite",
+      "integration_scope": "coordinator branch; full main merge awaits foreign dirty work"
     },
     "S13.integrate": {
-      "state": "planned"
+      "state": "integrated",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-s13/train-analysis.json",
+      "verification": "Actual handoff and output hash checked; evidence/source reviewed; no repeated replay or test suite",
+      "integration_scope": "coordinator branch; full main merge awaits foreign dirty work"
     },
     "S14.prepare": {
       "state": "done",
@@ -921,13 +1005,19 @@
       "verification": "Coordinator reran 6 synthetic tests PASS; physical D02 adapter pending"
     },
     "S14.measure": {
-      "state": "planned"
+      "state": "skipped",
+      "valid": false,
+      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
     },
     "S14.evaluate": {
-      "state": "planned"
+      "state": "skipped",
+      "valid": false,
+      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
     },
     "S14.integrate": {
-      "state": "planned"
+      "state": "skipped",
+      "valid": false,
+      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
     },
     "S15.prepare": {
       "state": "done",
@@ -936,13 +1026,19 @@
       "verification": "Coordinator reran 7 synthetic tests PASS; physical D02 adapter pending"
     },
     "S15.measure": {
-      "state": "planned"
+      "state": "skipped",
+      "valid": false,
+      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
     },
     "S15.evaluate": {
-      "state": "planned"
+      "state": "skipped",
+      "valid": false,
+      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
     },
     "S15.integrate": {
-      "state": "planned"
+      "state": "skipped",
+      "valid": false,
+      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
     },
     "S16.prepare": {
       "state": "done",
@@ -951,13 +1047,19 @@
       "verification": "Coordinator reran 7 synthetic tests PASS; physical D02 adapter pending"
     },
     "S16.measure": {
-      "state": "planned"
+      "state": "skipped",
+      "valid": false,
+      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
     },
     "S16.evaluate": {
-      "state": "planned"
+      "state": "skipped",
+      "valid": false,
+      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
     },
     "S16.integrate": {
-      "state": "planned"
+      "state": "skipped",
+      "valid": false,
+      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
     },
     "T17.prepare": {
       "state": "done",
@@ -1034,10 +1136,16 @@
       "resource_reserved": null
     },
     "T19.evaluate": {
-      "state": "planned"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-t19/coordinator-verification.json",
+      "reason": "Actual TRAIN run retained and reviewed; see final shortlist decision. No additional run."
     },
     "T19.integrate": {
-      "state": "planned"
+      "state": "integrated",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-t19/coordinator-verification.json",
+      "reason": "Actual TRAIN run retained and reviewed; see final shortlist decision. No additional run."
     },
     "T20.prepare": {
       "state": "done",
@@ -1055,10 +1163,16 @@
       "resource_reserved": null
     },
     "T20.evaluate": {
-      "state": "planned"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-t20/coordinator-verification.json",
+      "reason": "Actual TRAIN run retained and reviewed; see final shortlist decision. No additional run."
     },
     "T20.integrate": {
-      "state": "planned"
+      "state": "integrated",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-t20/coordinator-verification.json",
+      "reason": "Actual TRAIN run retained and reviewed; see final shortlist decision. No additional run."
     },
     "T21.prepare": {
       "state": "done",
@@ -1076,10 +1190,16 @@
       "resource_reserved": null
     },
     "T21.evaluate": {
-      "state": "planned"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-t21/coordinator-verification.json",
+      "reason": "Actual TRAIN run retained and reviewed; see final shortlist decision. No additional run."
     },
     "T21.integrate": {
-      "state": "planned"
+      "state": "integrated",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-t21/coordinator-verification.json",
+      "reason": "Actual TRAIN run retained and reviewed; see final shortlist decision. No additional run."
     },
     "T22.prepare": {
       "state": "done",
@@ -1097,10 +1217,16 @@
       "resource_reserved": null
     },
     "T22.evaluate": {
-      "state": "planned"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-t22/coordinator-verification.json",
+      "reason": "Actual TRAIN run retained and reviewed; see final shortlist decision. No additional run."
     },
     "T22.integrate": {
-      "state": "planned"
+      "state": "integrated",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-t22/coordinator-verification.json",
+      "reason": "Actual TRAIN run retained and reviewed; see final shortlist decision. No additional run."
     },
     "T23.prepare": {
       "state": "done",
@@ -1110,13 +1236,19 @@
       "verification": "Coordinator reran 19 tests PASS; exact D08 core prefix"
     },
     "T23.measure": {
-      "state": "planned"
+      "state": "skipped",
+      "valid": false,
+      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
     },
     "T23.evaluate": {
-      "state": "planned"
+      "state": "skipped",
+      "valid": false,
+      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
     },
     "T23.integrate": {
-      "state": "planned"
+      "state": "skipped",
+      "valid": false,
+      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
     },
     "T24.prepare": {
       "state": "done",
@@ -1126,40 +1258,65 @@
       "verification": "Coordinator reran 25 targeted tests PASS; no economic measurement"
     },
     "T24.measure": {
-      "state": "planned"
+      "state": "skipped",
+      "valid": false,
+      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
     },
     "T24.evaluate": {
-      "state": "planned"
+      "state": "skipped",
+      "valid": false,
+      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
     },
     "T24.integrate": {
-      "state": "planned"
+      "state": "skipped",
+      "valid": false,
+      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
     },
     "R25.prepare": {
-      "state": "planned"
+      "state": "skipped",
+      "valid": false,
+      "reason": "Unsupported alternative latency in frozen engine; no implicit infrastructure/engine change authorized for this convergence."
     },
     "R25.measure": {
-      "state": "planned"
+      "state": "skipped",
+      "valid": false,
+      "reason": "Unsupported alternative latency in frozen engine; no implicit infrastructure/engine change authorized for this convergence."
     },
     "R25.evaluate": {
-      "state": "planned"
+      "state": "skipped",
+      "valid": false,
+      "reason": "Unsupported alternative latency in frozen engine; no implicit infrastructure/engine change authorized for this convergence."
     },
     "R25.integrate": {
-      "state": "planned"
+      "state": "skipped",
+      "valid": false,
+      "reason": "Unsupported alternative latency in frozen engine; no implicit infrastructure/engine change authorized for this convergence."
     },
     "R26.prepare": {
-      "state": "running",
-      "model": "gpt-6.1-sol",
-      "reserved_slot": true,
-      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Aa9755daa-cbe9-41ac-9d37-e1dc16c88be0"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/configs/r1-20261107-121500z-r26-C001.json",
+      "verification": "Exact verified T18 source, fixed supported refresh500000; no test repetition"
     },
     "R26.measure": {
-      "state": "planned"
+      "state": "done",
+      "valid": true,
+      "run": "20261107T130012496288Z-d48249baba1e",
+      "candidate": "r1-20261107-121500z-r26-C001",
+      "evidence": "experiments/runs/20261107T130012496288Z-d48249baba1e/outcome.json",
+      "resource_reserved": null
     },
     "R26.evaluate": {
-      "state": "planned"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-r26/coordinator-verification.json",
+      "reason": "Actual TRAIN run retained and reviewed; see final shortlist decision. No additional run."
     },
     "R26.integrate": {
-      "state": "planned"
+      "state": "integrated",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-r26/coordinator-verification.json",
+      "reason": "Actual TRAIN run retained and reviewed; see final shortlist decision. No additional run."
     },
     "R27.prepare": {
       "state": "done",
@@ -1176,10 +1333,16 @@
       "resource_reserved": null
     },
     "R27.evaluate": {
-      "state": "planned"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-r27/coordinator-verification.json",
+      "reason": "Actual TRAIN run retained and reviewed; see final shortlist decision. No additional run."
     },
     "R27.integrate": {
-      "state": "planned"
+      "state": "integrated",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-r27/coordinator-verification.json",
+      "reason": "Actual TRAIN run retained and reviewed; see final shortlist decision. No additional run."
     },
     "R28.prepare": {
       "state": "done",
@@ -1196,10 +1359,16 @@
       "resource_reserved": null
     },
     "R28.evaluate": {
-      "state": "planned"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-r28/coordinator-verification.json",
+      "reason": "Actual TRAIN run retained and reviewed; see final shortlist decision. No additional run."
     },
     "R28.integrate": {
-      "state": "planned"
+      "state": "integrated",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-r28/coordinator-verification.json",
+      "reason": "Actual TRAIN run retained and reviewed; see final shortlist decision. No additional run."
     },
     "R29.prepare": {
       "state": "done",
@@ -1209,18 +1378,25 @@
       "verification": "Coordinator reran 5 focused synthetic tests: PASS; no economic measurement"
     },
     "R29.measure": {
-      "state": "running",
-      "reserved_slot": true,
-      "model": "gpt-6-luna",
-      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A080cbcf5-2ed0-4b57-a43a-b23e3acc3c59",
-      "resource_reserved": "small_analysis:2",
-      "shared_resource_task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A080cbcf5-2ed0-4b57-a43a-b23e3acc3c59"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-r29/results.measure.json",
+      "verification": "Actual handoff and output hash checked; evidence/source reviewed; no repeated replay or test suite",
+      "integration_scope": "coordinator branch; full main merge awaits foreign dirty work"
     },
     "R29.evaluate": {
-      "state": "planned"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-r29/results.measure.json",
+      "verification": "Actual handoff and output hash checked; evidence/source reviewed; no repeated replay or test suite",
+      "integration_scope": "coordinator branch; full main merge awaits foreign dirty work"
     },
     "R29.integrate": {
-      "state": "planned"
+      "state": "integrated",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-r29/results.measure.json",
+      "verification": "Actual handoff and output hash checked; evidence/source reviewed; no repeated replay or test suite",
+      "integration_scope": "coordinator branch; full main merge awaits foreign dirty work"
     },
     "R30.prepare": {
       "state": "done",
@@ -1229,18 +1405,25 @@
       "verification": "Coordinator reran 7 synthetic tests PASS; physical D02 adapter pending"
     },
     "R30.measure": {
-      "state": "running",
-      "reserved_slot": true,
-      "model": "gpt-6-luna",
-      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A080cbcf5-2ed0-4b57-a43a-b23e3acc3c59",
-      "resource_reserved": "small_analysis:2",
-      "shared_resource_task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A080cbcf5-2ed0-4b57-a43a-b23e3acc3c59"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-r30/results.measure.json",
+      "verification": "Actual handoff and output hash checked; evidence/source reviewed; no repeated replay or test suite",
+      "integration_scope": "coordinator branch; full main merge awaits foreign dirty work"
     },
     "R30.evaluate": {
-      "state": "planned"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-r30/results.measure.json",
+      "verification": "Actual handoff and output hash checked; evidence/source reviewed; no repeated replay or test suite",
+      "integration_scope": "coordinator branch; full main merge awaits foreign dirty work"
     },
     "R30.integrate": {
-      "state": "planned"
+      "state": "integrated",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-r30/results.measure.json",
+      "verification": "Actual handoff and output hash checked; evidence/source reviewed; no repeated replay or test suite",
+      "integration_scope": "coordinator branch; full main merge awaits foreign dirty work"
     },
     "R31.prepare": {
       "state": "done",
@@ -1250,25 +1433,45 @@
       "sha256": "62e2c0c3311cb343b0c9bcb665ca61ca375ee67ba85c843afaff460543eb7590"
     },
     "R31.measure": {
-      "state": "planned"
+      "state": "skipped",
+      "valid": false,
+      "measured_seeds": [
+        11,
+        23
+      ],
+      "unrun_seed": 47,
+      "reason": "User convergence priority; T21 filter excluded shortlist; no complete3seed-control claim",
+      "completion": "partial: two measured seeds retained; third seed deferred by user convergence priority"
     },
     "R31.evaluate": {
-      "state": "planned"
+      "state": "skipped",
+      "valid": false,
+      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
     },
     "R31.integrate": {
-      "state": "planned"
+      "state": "skipped",
+      "valid": false,
+      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
     },
     "R32.prepare": {
-      "state": "planned"
+      "state": "skipped",
+      "valid": false,
+      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
     },
     "R32.measure": {
-      "state": "planned"
+      "state": "skipped",
+      "valid": false,
+      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
     },
     "R32.evaluate": {
-      "state": "planned"
+      "state": "skipped",
+      "valid": false,
+      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
     },
     "R32.integrate": {
-      "state": "planned"
+      "state": "skipped",
+      "valid": false,
+      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
     },
     "G01.dataset": {
       "state": "done",
@@ -1276,16 +1479,32 @@
       "evidence": "6f1d726:experiments/ROUND1_SPLITS.cs.md; inherited split handoff, not new measurement"
     },
     "R30M.prepare": {
-      "state": "planned"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-125500z-r30m/markout_measure.json",
+      "verification": "Actual handoff and output hash checked; evidence/source reviewed; no repeated replay or test suite",
+      "integration_scope": "coordinator branch; full main merge awaits foreign dirty work"
     },
     "R30M.measure": {
-      "state": "planned"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-125500z-r30m/markout_measure.json",
+      "verification": "Actual handoff and output hash checked; evidence/source reviewed; no repeated replay or test suite",
+      "integration_scope": "coordinator branch; full main merge awaits foreign dirty work"
     },
     "R30M.evaluate": {
-      "state": "planned"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-125500z-r30m/markout_measure.json",
+      "verification": "Actual handoff and output hash checked; evidence/source reviewed; no repeated replay or test suite",
+      "integration_scope": "coordinator branch; full main merge awaits foreign dirty work"
     },
     "R30M.integrate": {
-      "state": "planned"
+      "state": "integrated",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-125500z-r30m/markout_measure.json",
+      "verification": "Actual handoff and output hash checked; evidence/source reviewed; no repeated replay or test suite",
+      "integration_scope": "coordinator branch; full main merge awaits foreign dirty work"
     }
   },
   "environment": {
@@ -1341,6 +1560,56 @@
   "resource_policy_note": "2026-11-07: allow two additional bounded 8.9MB grid consumers; retain max2 event-stream scans and max2 replay processes. Host reports 43.5GB available RAM and58GB free disk; ps namespace is not a host CPU audit. All compute threads1.",
   "maker_train_run": "20261107T123924222920Z-86e76db35419",
   "overview_alignment": "research/round1_execution_20261107/OVERVIEW_ALIGNMENT.cs.md",
-  "user_priority": "measure ready frozen strategies first; no repeated tests; R33/T34 postponed; ledger diagnostics parallel",
-  "dag_revision": "research/round1_execution_20261107/dag.revision2.json"
+  "user_priority": "converge on C004/T20 shortlist; no more train candidates or broad DAG completion",
+  "dag_revision": "research/round1_execution_20261107/dag.revision2.json",
+  "convergence_gate": {
+    "state": "passed",
+    "evidence": "research/round1_execution_20261107/decision-gate/C004-risk.json",
+    "submission_checks": 40114,
+    "upper": 20,
+    "lower": -20,
+    "C004_blocks": [
+      28756,
+      29634,
+      29516
+    ]
+  },
+  "test": "closed; final/submission not executed",
+  "main_integration": {
+    "full_campaign": "Committed campaign evidence; main integration verified by Git ancestry after final no-ff merge",
+    "frozen_protocol": "selectively committed to main with threeconfigs and C004 run; no foreign file changed",
+    "campaign_commit": "38dee63"
+  },
+  "validation_execution": {
+    "protocol": "research/round1_execution_20261107/validation.frozen.json",
+    "unique_configs_reserved": 3,
+    "global_limit": 12,
+    "status": "complete",
+    "replay_slots_reserved": 0,
+    "test": "closed",
+    "routing_amendment": "research/round1_execution_20261107/validation.routing.json",
+    "technical_failure": "environment mismatch before worker; retained failed attempt; no validation economics read",
+    "unique_configs_measured": 3,
+    "runs": [
+      "20261107T132546744911Z-d11c187f0077",
+      "20261107T132546744718Z-3c04f438e125",
+      "20261107T132627241843Z-b9dea84bf065"
+    ],
+    "selection": "r1-20261107-123100z-inventory-mm-audit-C004",
+    "decision": "research/round1_execution_20261107/validation.decision.json"
+  },
+  "campaign_status": "completed under revised user scope: empirical convergence, frozen validation selection, remaining DAG work explicitly skipped/deferred",
+  "remaining_replays_to_decision": 0,
+  "replay_slots_active": 0,
+  "source_pin_restoration": {
+    "restored_to_git_HEAD": [
+      "simulator/models.py",
+      "simulator/simulator.py",
+      "pyproject.toml",
+      "uv.lock"
+    ],
+    "all_cohort_processes_completed": true,
+    "frozen_run_sources_unchanged": true
+  },
+  "final_report": "research/round1_execution_20261107/FINAL.cs.md"
 }

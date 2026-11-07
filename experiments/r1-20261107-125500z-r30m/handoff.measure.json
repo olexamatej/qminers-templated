@@ -1,0 +1,289 @@
+{
+  "analysis_base_commit": "4c571bf2b96cedfc343acfc010903c6508812ec9",
+  "artifact_schema": {
+    "handoff.measure.json": {
+      "contents": "this handoff, exact run/source/input/output provenance and verification results",
+      "schema_version": 1
+    },
+    "markout_measure.json": {
+      "contents": "four run provenance records, input hashes, fill/account reconciliation, terminal sweep, per-block/per-horizon markout counts and 60-second cluster SEs",
+      "schema_version": 1
+    },
+    "stream_diagnostic.py": {
+      "dependencies": "Python standard library only",
+      "interface": "--self-check; --coordinator-root PATH --output PATH"
+    }
+  },
+  "branch": "t3/r30m-stream-markout-diagnostic",
+  "changed_paths": [
+    "experiments/r1-20261107-125500z-r30m/README.md",
+    "experiments/r1-20261107-125500z-r30m/stream_diagnostic.py",
+    "experiments/r1-20261107-125500z-r30m/markout_measure.json",
+    "experiments/r1-20261107-125500z-r30m/handoff.measure.json"
+  ],
+  "conclusion": "All 36 signed mean markout point estimates are positive. The values are conditional on fills in each candidate\u2019s own impacted replay path; they are descriptive diagnostics, not alpha, standalone strategy value, or unseen performance.",
+  "experiment_id": "r1-20261107-125500z-r30m",
+  "limitations": [
+    "All fills were one lot, so per-fill and quantity-weighted per-lot estimates coincide.",
+    "The 60-second cluster SE has 40 clusters per cell; cells share run paths and are not independent strategy comparisons.",
+    "The broader quote-availability/quote-time part of the registered claim was not measured by this fill-markout-only task.",
+    "R27/R28 additional runs were optional and excluded; no artifact was awaited.",
+    "No D02 baseline mid was substituted; the market-owned book includes each candidate\u2019s realized execution impact."
+  ],
+  "missing_prerequisites": [],
+  "next_test": "Use immutable user-order lifecycle events from the same completed replays to calculate quote exposure/time per block with a frozen definition and the same 60-second clustering; do not infer this from fill counts.",
+  "nodes": [
+    "R30M.prepare",
+    "R30M.measure"
+  ],
+  "outputs": {
+    "README.md": {
+      "sha256": "8c8f149502f07ed9d4e079a1e2e4adf847c21c822bf19b5105f234ebfa48be95"
+    },
+    "markout_measure.json": {
+      "sha256": "e168430eb97473bbae29ce882292aa30a6941f89b5043ced9d01154157f9786f"
+    },
+    "stream_diagnostic.py": {
+      "sha256": "21e0024a66d442fd334b78d97894c355543f61ee41a34025d6bc715e38550357"
+    }
+  },
+  "registered_inputs": {
+    "d02_market_data_opened": false,
+    "dataset_id": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+    "events_csv_opened": false,
+    "manifest_path": "experiments/datasets/362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940.json",
+    "manifest_sha256": "175441cd6d01050bcd6618f60e103820fb78d9eef16afb22d83a42549ffdf448",
+    "new_replay_run": false,
+    "permitted_interval_us": [
+      8661,
+      7200000000
+    ],
+    "raw_tape_opened": false,
+    "runs": [
+      {
+        "account_mode": "flat-cold-start-market-history-eof-drain-v1",
+        "actual_end_us": 7199997241,
+        "bundle_sha256": "e17bcccec5b122378b3aeed5748f5886780afd7771d966f3653c5d6ea91fe1df",
+        "candidate_id": "r1-20261107-121500z-t18-C001",
+        "dataset_id": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+        "fill_ledger": {
+          "block_fill_rows": [
+            5866,
+            5822,
+            5884
+          ],
+          "block_quantity": [
+            5866,
+            5822,
+            5884
+          ],
+          "cash": 22942,
+          "identity": "row-by-row cash -= sign*quantity*price; inventory += sign*quantity",
+          "inventory": -2,
+          "quantity": 17572,
+          "rows": 17572
+        },
+        "hashes": {
+          "book_deltas_csv": "a14dd4434861816599199e3d54a6a356ab82214dcf51c20e1cb5231771df6d5b",
+          "fills_csv": "e8f5de0bad4f4f9364d55af6a1b89c8a11e220ec8da101b1c21265eb759a28e9",
+          "outcome_json": "5c1fe756678e47a7fab0735ee395b7372cad53579c35c82f1152f776691ac350",
+          "request_json": "41b2d5f9e4cff21403c8705a385b7419fb17442129f8199325fe7a3796666d53"
+        },
+        "run_id": "20261107T123924222920Z-86e76db35419",
+        "source_branch": "research/round1-dag-execution-20261107",
+        "source_commit": "a623aa7feadb64096a76cdedacfdfa47785d257e",
+        "strategy_path": "experiments/r1-20261107-121500z-t18/strategy.py",
+        "strategy_sha256": "dfb587c0b8068b6db20463c1c93cca06c12255bd21a8841dcfc69060dc6e0732",
+        "terminal_account": {
+          "breach_penalty": 0.0,
+          "cash": 22942,
+          "consistency": "cash + terminal_sweep_markout - breach_penalty == pnl; mark_price*inventory == terminal_sweep_markout",
+          "inventory": -2,
+          "pnl": 2836.0,
+          "terminal_sweep_markout": -20106.0
+        }
+      },
+      {
+        "account_mode": "flat-cold-start-market-history-eof-drain-v1",
+        "actual_end_us": 7199997241,
+        "bundle_sha256": "1d054e9a7b8fadeabdf4717d61110c378e9189ba72bcbe502a12b7199536f051",
+        "candidate_id": "r1-20261107-121500z-t20-C001",
+        "dataset_id": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+        "fill_ledger": {
+          "block_fill_rows": [
+            5502,
+            5411,
+            5527
+          ],
+          "block_quantity": [
+            5502,
+            5411,
+            5527
+          ],
+          "cash": -18514,
+          "identity": "row-by-row cash -= sign*quantity*price; inventory += sign*quantity",
+          "inventory": 2,
+          "quantity": 16440,
+          "rows": 16440
+        },
+        "hashes": {
+          "book_deltas_csv": "f5efe05d252601f5fe5f41c22302e7f010ab6646451a01219696c304cc2a2f5d",
+          "fills_csv": "e727c7e5e074d9484e158a7e9ffca0f0a8f731861d364d875d586c51a429602d",
+          "outcome_json": "3f3cc83a8650849c006f880bbba171bcd28b552f13882f48e72dd87b722ad03f",
+          "request_json": "3b5fbc524f41c5d5b4c8fbd78179a0f3c7b3bf86d832e7ad3546b70ad9d103e2"
+        },
+        "run_id": "20261107T125519628183Z-ea8aed8cea8e",
+        "source_branch": "research/round1-dag-execution-20261107",
+        "source_commit": "79a77772e9f82cce51234c7366e5d0d755691d34",
+        "strategy_path": "experiments/r1-20261107-121500z-t20/strategy.py",
+        "strategy_sha256": "a788119444739762ea7d6ae6a5b7ac58844ba56fa12c840099144c0e8b511a55",
+        "terminal_account": {
+          "breach_penalty": 0.0,
+          "cash": -18514,
+          "consistency": "cash + terminal_sweep_markout - breach_penalty == pnl; mark_price*inventory == terminal_sweep_markout",
+          "inventory": 2,
+          "pnl": 1590.0,
+          "terminal_sweep_markout": 20104.0
+        }
+      },
+      {
+        "account_mode": "flat-cold-start-market-history-eof-drain-v1",
+        "actual_end_us": 7199997241,
+        "bundle_sha256": "e64a762db5e19a02e909094d065710e7d1b68174177ed81abc8c33a65afc53f2",
+        "candidate_id": "r1-20261107-121500z-t21-C001",
+        "dataset_id": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+        "fill_ledger": {
+          "block_fill_rows": [
+            875,
+            882,
+            890
+          ],
+          "block_quantity": [
+            875,
+            882,
+            890
+          ],
+          "cash": -129599,
+          "identity": "row-by-row cash -= sign*quantity*price; inventory += sign*quantity",
+          "inventory": 13,
+          "quantity": 2647,
+          "rows": 2647
+        },
+        "hashes": {
+          "book_deltas_csv": "68a289024dc0b9765ef0cc49b4e130b7cce4f3d4c27befafc3e6becce96f293b",
+          "fills_csv": "d5a5ca3d990f5d9f61a29424459860c2e1f2d519e3011ff63573c03a1ebebc8b",
+          "outcome_json": "293292c5ecc7c21d0490d7efd3e6d91ba75300b8107e128f4d8d97006b3f3e3f",
+          "request_json": "cfe8c2ab48052e3c76c3dab93b3c4d32fd746d0fe1601eb7978d2949b207ee69"
+        },
+        "run_id": "20261107T125520781258Z-7582baa6c91c",
+        "source_branch": "research/round1-dag-execution-20261107",
+        "source_commit": "79a77772e9f82cce51234c7366e5d0d755691d34",
+        "strategy_path": "experiments/r1-20261107-121500z-t21/strategy.py",
+        "strategy_sha256": "8e922472fe2321b30efcac673d1e51536cdccb2a3222dba2405d596dfae6021a",
+        "terminal_account": {
+          "breach_penalty": 0.0,
+          "cash": -129599,
+          "consistency": "cash + terminal_sweep_markout - breach_penalty == pnl; mark_price*inventory == terminal_sweep_markout",
+          "inventory": 13,
+          "pnl": 1077.0,
+          "terminal_sweep_markout": 130676.0
+        }
+      },
+      {
+        "account_mode": "flat-cold-start-market-history-eof-drain-v1",
+        "actual_end_us": 7199997241,
+        "bundle_sha256": "6acc3cb93a22ec1c742826493d823cfa7341394ccdac36acea6cd2e716cd7b99",
+        "candidate_id": "r1-20261107-121500z-t22-C001",
+        "dataset_id": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+        "fill_ledger": {
+          "block_fill_rows": [
+            717,
+            705,
+            698
+          ],
+          "block_quantity": [
+            717,
+            705,
+            698
+          ],
+          "cash": -19877,
+          "identity": "row-by-row cash -= sign*quantity*price; inventory += sign*quantity",
+          "inventory": 2,
+          "quantity": 2120,
+          "rows": 2120
+        },
+        "hashes": {
+          "book_deltas_csv": "aba02bf0a994a644cbe6e8616fe20faeb8f78845aa72cea2c05c1d240f179bf1",
+          "fills_csv": "9775c9131fb2e8cb7d100bbfda133f7490b2127c02b3b361fa013f58758c0c3f",
+          "outcome_json": "03ee5fbed1b9f56825f005646292c97533123ea153ab10bd2f08428bbdb7e5a6",
+          "request_json": "0d3e90139d97cee7426cd5756e4b5b0ad8bca16d1654925b26e72d45039ef1df"
+        },
+        "run_id": "20261107T125627781749Z-74ceb63b207e",
+        "source_branch": "research/round1-dag-execution-20261107",
+        "source_commit": "79a77772e9f82cce51234c7366e5d0d755691d34",
+        "strategy_path": "experiments/r1-20261107-121500z-t22/strategy.py",
+        "strategy_sha256": "20d13739f13a80abd841a6a423b974612a4cbbfd6214ec79dab9318da21fcb62",
+        "terminal_account": {
+          "breach_penalty": 0.0,
+          "cash": -19877,
+          "consistency": "cash + terminal_sweep_markout - breach_penalty == pnl; mark_price*inventory == terminal_sweep_markout",
+          "inventory": 2,
+          "pnl": 227.0,
+          "terminal_sweep_markout": 20104.0
+        }
+      }
+    ],
+    "validation_or_test_read": false
+  },
+  "schema_version": 1,
+  "verification": {
+    "commands": [
+      {
+        "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python experiments/r1-20261107-125500z-r30m/stream_diagnostic.py --self-check",
+        "exit_code": 0,
+        "result": "PASS: target boundary, timestamp ties, as-of no-future, market-only mid, signed orientation"
+      },
+      {
+        "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python experiments/r1-20261107-125500z-r30m/stream_diagnostic.py --coordinator-root /home/dev/.t3/worktrees/qminers-templated/research-round1-dag-execution-20261107 --output experiments/r1-20261107-125500z-r30m/markout_measure.json",
+        "exit_code": 0,
+        "result": "PASS: hashes matched; four completed TRAIN runs measured; fills and terminal account reconciled; output written"
+      },
+      {
+        "command": "git diff --check",
+        "exit_code": 0,
+        "result": "PASS: no whitespace errors"
+      },
+      {
+        "command": "python3 -m json.tool experiments/r1-20261107-125500z-r30m/handoff.measure.json >/dev/null && python3 -m json.tool experiments/r1-20261107-125500z-r30m/markout_measure.json >/dev/null",
+        "exit_code": 0,
+        "result": "PASS: both JSON artifacts parse"
+      }
+    ],
+    "development_corrections": [
+      "Initial synthetic fixture used timestamps before the locked TRAIN start and was rejected; fixture timestamps were shifted into TRAIN before the passing check.",
+      "Initial run validation compared the full request segment object; adjusted to validate the immutable name/start/end fields while permitting recorded metadata fields."
+    ],
+    "method": "one synthetic boundary/as-of check and one bounded pass over the four completed replay log pairs.",
+    "observable_result": {
+      "actual_end_censored_count": 0,
+      "block_end_purged_count_by_horizon": {
+        "100000": 0,
+        "1000000": 12,
+        "5000000": 63
+      },
+      "cell_count": 36,
+      "fill_ledgers_reconciled": true,
+      "market_qty_negative_groups": 0,
+      "missing_mid_count_by_horizon": {
+        "100000": 15,
+        "1000000": 8,
+        "5000000": 5
+      },
+      "positive_point_estimate_cells": 36,
+      "run_count": 4,
+      "terminal_sweep_identities_reconciled": true
+    },
+    "risk": "timestamp ties, future lookahead, negative reconstructed quantity, ledger mismatch, and terminal-midpoint substitution.",
+    "rule": "signed as-of fill markout uses only market-owned book after all deltas <= target; target stays in its fixed TRAIN block and no later than actual_end_us."
+  }
+}
