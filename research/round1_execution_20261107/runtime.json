@@ -43,7 +43,296 @@
     "analyses": 2,
     "validation": 12
   },
-  "tasks": {},
+  "tasks": {
+    "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A0315f75f-97a4-41ce-a228-3cff05b80fb6": {
+      "experiment": "D08",
+      "status": "running",
+      "model": "gpt-6.1-sol",
+      "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A0315f75f-97a4-41ce-a228-3cff05b80fb6",
+      "options": [
+        {
+          "id": "reasoningEffort",
+          "value": "high"
+        },
+        {
+          "id": "serviceTier",
+          "value": "default"
+        }
+      ]
+    },
+    "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Afe909522-7c69-45e1-a27c-d2f59cb4bcb4": {
+      "experiment": "D02",
+      "status": "running",
+      "model": "gpt-6.1-sol",
+      "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Afe909522-7c69-45e1-a27c-d2f59cb4bcb4",
+      "options": [
+        {
+          "id": "reasoningEffort",
+          "value": "high"
+        },
+        {
+          "id": "serviceTier",
+          "value": "default"
+        }
+      ]
+    },
+    "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A3f3c5f85-bf51-416d-ab5c-1d1838a947ef": {
+      "experiment": "S09",
+      "status": "running",
+      "model": "gpt-6.1-sol",
+      "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A3f3c5f85-bf51-416d-ab5c-1d1838a947ef",
+      "options": [
+        {
+          "id": "reasoningEffort",
+          "value": "high"
+        },
+        {
+          "id": "serviceTier",
+          "value": "default"
+        }
+      ]
+    },
+    "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A921221cb-fcfb-42e0-9723-8c3cc5ec35ed": {
+      "experiment": "S11",
+      "status": "running",
+      "model": "gpt-6.1-sol",
+      "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A921221cb-fcfb-42e0-9723-8c3cc5ec35ed",
+      "options": [
+        {
+          "id": "reasoningEffort",
+          "value": "high"
+        },
+        {
+          "id": "serviceTier",
+          "value": "default"
+        }
+      ]
+    },
+    "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Ae7dab6b7-bd5e-41c4-9577-9ac9623faf17": {
+      "experiment": "D03",
+      "status": "running",
+      "model": "gpt-6-luna",
+      "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Ae7dab6b7-bd5e-41c4-9577-9ac9623faf17",
+      "options": [
+        {
+          "id": "reasoningEffort",
+          "value": "xhigh"
+        },
+        {
+          "id": "serviceTier",
+          "value": "priority"
+        }
+      ]
+    },
+    "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A8c7a9e5d-a0c4-43fc-afc2-36157b8361e0": {
+      "experiment": "D04",
+      "status": "running",
+      "model": "gpt-6-luna",
+      "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A8c7a9e5d-a0c4-43fc-afc2-36157b8361e0",
+      "options": [
+        {
+          "id": "reasoningEffort",
+          "value": "xhigh"
+        },
+        {
+          "id": "serviceTier",
+          "value": "priority"
+        }
+      ]
+    },
+    "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Aa0de31d8-d3c1-4923-b419-b2af22a0ed86": {
+      "experiment": "D05",
+      "status": "running",
+      "model": "gpt-6-luna",
+      "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Aa0de31d8-d3c1-4923-b419-b2af22a0ed86",
+      "options": [
+        {
+          "id": "reasoningEffort",
+          "value": "xhigh"
+        },
+        {
+          "id": "serviceTier",
+          "value": "priority"
+        }
+      ]
+    },
+    "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A46ba196d-0917-4aed-aed5-8efc6217903f": {
+      "experiment": "D06",
+      "status": "running",
+      "model": "gpt-6-luna",
+      "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A46ba196d-0917-4aed-aed5-8efc6217903f",
+      "options": [
+        {
+          "id": "reasoningEffort",
+          "value": "xhigh"
+        },
+        {
+          "id": "serviceTier",
+          "value": "priority"
+        }
+      ]
+    },
+    "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A50f29699-69b1-4219-a656-ec0872774a3f": {
+      "experiment": "D07",
+      "status": "running",
+      "model": "gpt-6-luna",
+      "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A50f29699-69b1-4219-a656-ec0872774a3f",
+      "options": [
+        {
+          "id": "reasoningEffort",
+          "value": "xhigh"
+        },
+        {
+          "id": "serviceTier",
+          "value": "priority"
+        }
+      ]
+    },
+    "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A7d84a4bc-3014-48ba-b19d-b6876e2311ab": {
+      "experiment": "S10",
+      "status": "running",
+      "model": "gpt-6-luna",
+      "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A7d84a4bc-3014-48ba-b19d-b6876e2311ab",
+      "options": [
+        {
+          "id": "reasoningEffort",
+          "value": "xhigh"
+        },
+        {
+          "id": "serviceTier",
+          "value": "priority"
+        }
+      ]
+    },
+    "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A3a129224-6b03-420b-97e9-457debbaef49": {
+      "experiment": "S12",
+      "status": "running",
+      "model": "gpt-6-luna",
+      "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A3a129224-6b03-420b-97e9-457debbaef49",
+      "options": [
+        {
+          "id": "reasoningEffort",
+          "value": "xhigh"
+        },
+        {
+          "id": "serviceTier",
+          "value": "priority"
+        }
+      ]
+    },
+    "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Ad2c6f40c-fc5b-48a1-9ef4-4610dd654b43": {
+      "experiment": "S13",
+      "status": "running",
+      "model": "gpt-6-luna",
+      "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Ad2c6f40c-fc5b-48a1-9ef4-4610dd654b43",
+      "options": [
+        {
+          "id": "reasoningEffort",
+          "value": "xhigh"
+        },
+        {
+          "id": "serviceTier",
+          "value": "priority"
+        }
+      ]
+    },
+    "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A4a1e7872-2b3c-4c57-8979-58e1831a2dd3": {
+      "experiment": "S14",
+      "status": "running",
+      "model": "gpt-6-luna",
+      "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A4a1e7872-2b3c-4c57-8979-58e1831a2dd3",
+      "options": [
+        {
+          "id": "reasoningEffort",
+          "value": "xhigh"
+        },
+        {
+          "id": "serviceTier",
+          "value": "priority"
+        }
+      ]
+    },
+    "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A689feca7-bbba-42f6-b171-429ac346ef2b": {
+      "experiment": "S15",
+      "status": "running",
+      "model": "gpt-6-luna",
+      "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A689feca7-bbba-42f6-b171-429ac346ef2b",
+      "options": [
+        {
+          "id": "reasoningEffort",
+          "value": "xhigh"
+        },
+        {
+          "id": "serviceTier",
+          "value": "priority"
+        }
+      ]
+    },
+    "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A2f058efc-0383-4f69-b40b-df4cc31cb3e6": {
+      "experiment": "S16",
+      "status": "running",
+      "model": "gpt-6-luna",
+      "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A2f058efc-0383-4f69-b40b-df4cc31cb3e6",
+      "options": [
+        {
+          "id": "reasoningEffort",
+          "value": "xhigh"
+        },
+        {
+          "id": "serviceTier",
+          "value": "priority"
+        }
+      ]
+    },
+    "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Af3b333c3-3e11-44c2-944e-6c117a09354c": {
+      "experiment": "R29",
+      "status": "running",
+      "model": "gpt-6-luna",
+      "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Af3b333c3-3e11-44c2-944e-6c117a09354c",
+      "options": [
+        {
+          "id": "reasoningEffort",
+          "value": "xhigh"
+        },
+        {
+          "id": "serviceTier",
+          "value": "priority"
+        }
+      ]
+    },
+    "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A84da9665-bf9b-4e6e-be2b-9d6962e230a9": {
+      "experiment": "R30",
+      "status": "running",
+      "model": "gpt-6-luna",
+      "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A84da9665-bf9b-4e6e-be2b-9d6962e230a9",
+      "options": [
+        {
+          "id": "reasoningEffort",
+          "value": "xhigh"
+        },
+        {
+          "id": "serviceTier",
+          "value": "priority"
+        }
+      ]
+    },
+    "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Af2637817-bcda-4a19-8101-31081ae1f51c": {
+      "experiment": "T17",
+      "status": "completed",
+      "model": "gpt-6-luna",
+      "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Af2637817-bcda-4a19-8101-31081ae1f51c",
+      "options": [
+        {
+          "id": "reasoningEffort",
+          "value": "xhigh"
+        },
+        {
+          "id": "serviceTier",
+          "value": "priority"
+        }
+      ]
+    }
+  },
   "validation_cohort": null,
   "nodes": {
     "G00.contract": {
@@ -72,10 +361,15 @@
       "evidence": "6f1d726:experiments/ROUND1_SPLITS.cs.md; inherited split handoff, not new measurement"
     },
     "D02.prepare": {
-      "state": "planned"
+      "state": "running",
+      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Afe909522-7c69-45e1-a27c-d2f59cb4bcb4",
+      "model": "gpt-6.1-sol",
+      "reserved_slot": true
     },
     "D02.measure": {
-      "state": "planned"
+      "state": "dispatching",
+      "model": "gpt-6.1-sol",
+      "resource_reserved": "analysis:1"
     },
     "D02.evaluate": {
       "state": "planned"
@@ -84,7 +378,10 @@
       "state": "planned"
     },
     "D03.prepare": {
-      "state": "planned"
+      "state": "running",
+      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Ae7dab6b7-bd5e-41c4-9577-9ac9623faf17",
+      "model": "gpt-6-luna",
+      "reserved_slot": true
     },
     "D03.measure": {
       "state": "planned"
@@ -96,7 +393,10 @@
       "state": "planned"
     },
     "D04.prepare": {
-      "state": "planned"
+      "state": "running",
+      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A8c7a9e5d-a0c4-43fc-afc2-36157b8361e0",
+      "model": "gpt-6-luna",
+      "reserved_slot": true
     },
     "D04.measure": {
       "state": "planned"
@@ -108,7 +408,10 @@
       "state": "planned"
     },
     "D05.prepare": {
-      "state": "planned"
+      "state": "running",
+      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Aa0de31d8-d3c1-4923-b419-b2af22a0ed86",
+      "model": "gpt-6-luna",
+      "reserved_slot": true
     },
     "D05.measure": {
       "state": "planned"
@@ -120,7 +423,10 @@
       "state": "planned"
     },
     "D06.prepare": {
-      "state": "planned"
+      "state": "running",
+      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A46ba196d-0917-4aed-aed5-8efc6217903f",
+      "model": "gpt-6-luna",
+      "reserved_slot": true
     },
     "D06.measure": {
       "state": "planned"
@@ -132,7 +438,10 @@
       "state": "planned"
     },
     "D07.prepare": {
-      "state": "planned"
+      "state": "running",
+      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A50f29699-69b1-4219-a656-ec0872774a3f",
+      "model": "gpt-6-luna",
+      "reserved_slot": true
     },
     "D07.measure": {
       "state": "planned"
@@ -144,10 +453,14 @@
       "state": "planned"
     },
     "D08.prepare": {
-      "state": "planned"
+      "state": "running",
+      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A0315f75f-97a4-41ce-a228-3cff05b80fb6",
+      "model": "gpt-6.1-sol",
+      "reserved_slot": true
     },
     "D08.measure": {
-      "state": "planned"
+      "state": "dispatching",
+      "model": "gpt-6.1-sol"
     },
     "D08.evaluate": {
       "state": "planned"
@@ -156,7 +469,10 @@
       "state": "planned"
     },
     "S09.prepare": {
-      "state": "planned"
+      "state": "running",
+      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A3f3c5f85-bf51-416d-ab5c-1d1838a947ef",
+      "model": "gpt-6.1-sol",
+      "reserved_slot": true
     },
     "S09.measure": {
       "state": "planned"
@@ -168,7 +484,10 @@
       "state": "planned"
     },
     "S10.prepare": {
-      "state": "planned"
+      "state": "running",
+      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A7d84a4bc-3014-48ba-b19d-b6876e2311ab",
+      "model": "gpt-6-luna",
+      "reserved_slot": true
     },
     "S10.measure": {
       "state": "planned"
@@ -180,7 +499,10 @@
       "state": "planned"
     },
     "S11.prepare": {
-      "state": "planned"
+      "state": "running",
+      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A921221cb-fcfb-42e0-9723-8c3cc5ec35ed",
+      "model": "gpt-6.1-sol",
+      "reserved_slot": true
     },
     "S11.measure": {
       "state": "planned"
@@ -192,7 +514,10 @@
       "state": "planned"
     },
     "S12.prepare": {
-      "state": "planned"
+      "state": "running",
+      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A3a129224-6b03-420b-97e9-457debbaef49",
+      "model": "gpt-6-luna",
+      "reserved_slot": true
     },
     "S12.measure": {
       "state": "planned"
@@ -204,7 +529,10 @@
       "state": "planned"
     },
     "S13.prepare": {
-      "state": "planned"
+      "state": "running",
+      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Ad2c6f40c-fc5b-48a1-9ef4-4610dd654b43",
+      "model": "gpt-6-luna",
+      "reserved_slot": true
     },
     "S13.measure": {
       "state": "planned"
@@ -216,7 +544,10 @@
       "state": "planned"
     },
     "S14.prepare": {
-      "state": "planned"
+      "state": "running",
+      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A4a1e7872-2b3c-4c57-8979-58e1831a2dd3",
+      "model": "gpt-6-luna",
+      "reserved_slot": true
     },
     "S14.measure": {
       "state": "planned"
@@ -228,7 +559,10 @@
       "state": "planned"
     },
     "S15.prepare": {
-      "state": "planned"
+      "state": "running",
+      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A689feca7-bbba-42f6-b171-429ac346ef2b",
+      "model": "gpt-6-luna",
+      "reserved_slot": true
     },
     "S15.measure": {
       "state": "planned"
@@ -240,7 +574,10 @@
       "state": "planned"
     },
     "S16.prepare": {
-      "state": "planned"
+      "state": "running",
+      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A2f058efc-0383-4f69-b40b-df4cc31cb3e6",
+      "model": "gpt-6-luna",
+      "reserved_slot": true
     },
     "S16.measure": {
       "state": "planned"
@@ -252,7 +589,11 @@
       "state": "planned"
     },
     "T17.prepare": {
-      "state": "planned"
+      "state": "done",
+      "valid": true,
+      "commit": "012bd2b2b3e67287466be9f8bc6862c75bbebbd4",
+      "evidence": "experiments/r1-20261107-121500z-t17/handoff.json",
+      "verification": "Coordinator reran actual engine fixtures: 2 tests PASS; template source hashes match"
     },
     "T17.measure": {
       "state": "planned"
@@ -396,7 +737,10 @@
       "state": "planned"
     },
     "R29.prepare": {
-      "state": "planned"
+      "state": "running",
+      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Af3b333c3-3e11-44c2-944e-6c117a09354c",
+      "model": "gpt-6-luna",
+      "reserved_slot": true
     },
     "R29.measure": {
       "state": "planned"
@@ -408,7 +752,10 @@
       "state": "planned"
     },
     "R30.prepare": {
-      "state": "planned"
+      "state": "running",
+      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A84da9665-bf9b-4e6e-be2b-9d6962e230a9",
+      "model": "gpt-6-luna",
+      "reserved_slot": true
     },
     "R30.measure": {
       "state": "planned"

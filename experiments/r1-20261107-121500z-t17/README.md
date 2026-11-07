@@ -14,7 +14,7 @@ DAG: T17; tracking: runner; parent: research/next_round_campaign_20261107. Jedin
 
 ## 2. Mechanismus a ověření
 
-planned; not run. Implementace, přesné parametry a ověření budou připojeny před měřením. Engine 5 ms, FIFO, explicitní fees 0, public depth 20; flat-cold-start-market-history-eof-drain-v1. Pending cancel rezervuje kapacitu až do potvrzení.
+T17.prepare dokončeno a nezávisle ověřeno koordinátorem: 2 syntetické testy skutečného enginu prošly. [Handoff](handoff.json), [testy](test_analysis.py). Strategie je byte-identická starter template (SHA-256 f6513d77cd9d83a6e5f8ab817ea196aa678b5ec6431f287872724da76ed9d2f3). V řízeném replayi cash/inventory/PnL/penalty/fills/volume přesně 0. Jde jen o technickou kontrolu; Round 1 měření čeká na D08. Engine 5 ms, FIFO, explicitní fees 0, public depth 20; flat-cold-start-market-history-eof-drain-v1. Pending cancel rezervuje kapacitu až do potvrzení.
 
 ## 3. Výsledky a rozhodnutí
 
