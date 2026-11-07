@@ -175,3 +175,23 @@ Wall time was 60–97 s per full tape with eight concurrent runs, and about 55 M
 | 2026-11-07 21:40–22:04 / stages 3–6 + parity | LufyCZ / claude-opus-5-5 / xhigh | Cooldown/threshold/window/calibration/slip/second forecast; Python reference parity on v29 | Selected regime_mm full 416.0k; parity exact |
 | 2026-11-07 22:12–22:26 / IFJ core | LufyCZ / claude-opus-5-5 / xhigh | IFJ jumpk2 on the suite; regime_ifj volatile knobs (22); IFJ gated refit offline; HB25 second-model trigger (14) | IFJ 480.1k; no robust improvement (best +2.5k, noise) |
 | 2026-11-07 22:27–22:35 / runner WF + frozen CLI checks | LufyCZ / claude-opus-5-5 / xhigh | 11 uploads; frozen files on CLI full tape and [3600,6000); static compliance scan | regime_mm WF 125877 vs 107900, full 416001.52; all criteria pass; promote `r2-regime` candidate; IFJ variants not promoted |
+
+## Follow-up: joint IFJ volatile-state grid (user request 22:35 UTC, "10 minutes, as good as possible while not overfitting")
+
+Registered at 22:37 before results ([cfg_joint.json](results/cfg_joint.json), [joint_select.py](tools/joint_select.py)). The 36-config factorial is volatile cooldown {0, 25 ms} × gated take margin `TAKE_TH_G` {0.05, 0.10, 0.15} × gate `VG_TH` {1.4, 1.5, 1.6} × HB25 trigger {off, 0.8 within 100 ms}, plus parity. Each config ran as a continuous full tape split at 3000 s into early and late halves ([joint_full.jsonl](results/joint_full.jsonl)) and as a runner expanding WF ([joint_runner.jsonl](results/joint_runner.jsonl)). **Rule:** a config must beat parity on early, late and WF; among those, take the max of the minimum gain.
+
+Four of 36 configs are eligible, all at `VG_TH` 1.5. Entry levels 1.4 and 1.6 lose in most cells.
+
+| Config | dEarly | dLate | dWF | Full tape | WF (folds) | Penalty |
+| --- | ---: | ---: | ---: | ---: | --- | ---: |
+| IFJ parity | — | — | — | 480099 | 175644 | 917 |
+| **selected: cool 0, `TAKE_TH_G` 0.15, `VG_TH` 1.5, HB25 0.8/100 ms** | +932 | +4116 | +3099 | **485147** | **178743** (35054, 53494, 43952, 22007, 24236) | 817 |
+| cool 0, 0.15, 1.5, no HB25 | +1880 | +633 | +1135 | 482612 | 176779 | 917 |
+| cool 25 ms, 0.10, 1.5, no HB25 | +754 | +855 | +601 | 481708 | 176245 | 917 |
+| cool 0, 0.10, 1.5, no HB25 | +365 | +2175 | +505 | 482639 | 176149 | 917 |
+
+Frozen [final/regime_ifj_joint.py](final/regime_ifj_joint.py), SHA-256 `80123c78…c9da`, is byte-identical to the runner upload (run `20261107T223714089655Z-108db0d0f2ff`); standard CLI full tape 485147.05, penalty 816.95. The gain over IFJ is small (+1.1 % full tape, +1.8 % WF) but positive on all three checks. The early/late halves both belong to the whole public tape, which earlier experiments explored, so this is a robustness filter, not an out-of-sample test. Not added to `active.json` in this follow-up; no submission.
+
+| UTC / attempt | Member / model / effort | Action | Result |
+| --- | --- | --- | --- |
+| 2026-11-07 22:37–22:42 / joint IFJ grid | LufyCZ / claude-opus-5-5 / xhigh | 37 configs × (full tape split early/late + runner WF); pre-declared min-gain rule; freeze and CLI check | Selected 485147 full / 178743 WF vs 480099 / 175644; 4/36 eligible |
