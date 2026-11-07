@@ -23,7 +23,7 @@ Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky t
 | Parent | [HB8 parameter retune / R2 reference](../r2-20261107-191000z-hb8-params/README.md); [volatility diagnosis](../r2-20261107-185500z-vol-regime-params/README.md); [ordinary volatility](../r2-20261107-193300z-noncrash-volatility/REPORT.md); after the 20:55 UTC pivot also [HB5 vol extension](../r2-20261107-202500z-hb5-vol-extension/README.md) |
 | Baseline | before the pivot: [hb5_r2ref.py](../../experiments/r2-20261107-191000z-hb8-params/hb5_r2ref.py) (HB5 + MAX_POS 50 + PULL_TH 0.6), local frozen-weight walk-forward 32702.87 (folds 10965 / −6103 / 3048.87 / 10992 / 13800, penalty 395), runner record [20261107T194336961708Z-30d6c3867be7](../runs/20261107T194336961708Z-30d6c3867be7/outcome.json). after the pivot: `strategies/hybrid_mm_hb5_r2vol.py` (realized-vol pull-all gate), remote walk-forward with per-fold refit **97133**, and **103573** with `EDGE2 = 1.0` |
 | Experimental code | `strategy_r2vol.py` (mechanism on the current team baseline, default off) and `strategy.py` (same mechanism on hb5_r2ref, local history) |
-| Decision | promote-candidate: remote walk-forward **107157** vs 103573 (`EDGE2 1.0`) / 97133 (unchanged baseline); runner runs `20261107T212523601372Z-24e4ee9fe143` (106060, first freeze) and the final v2 record below |
+| Decision | **archive** (PIVOT 2): the calibration is negative on the IFJ baseline (every variant ≤ 173027, best −168), frozen off in `strategy_ifj.py`, record `20261107T214439227593Z-e054d513c562` = 173027 exact parity. History: on the HB5/r2vol baseline the same estimator reached **107157** vs 97133 / 103573, runner run `20261107T213219606828Z-5f3db658e4c2` |
 
 Incremental mechanism on the R2 reference maker. One of 16 parallel pi-subagent experiments launched 2026-11-07 20:10 UTC; each develops on its own branch and worktree.
 
@@ -359,6 +359,82 @@ spread-2 damping is removed.
   +3.5 %, which is inside the range where a different tape could halve it. 84 remote configurations were evaluated for
   this experiment (budget ~100).
 
+## 4. PIVOT 2 (21:40 UTC): the mechanism on the IFJ baseline — **negative result**
+
+New team baseline `strategies/insert_fair_mm.py` (IFJ): remote walk-forward **173027** (folds 31808 / 52505 / 40641 /
+23242 / 24831, penalty 250, run `20261107T213727609488Z-e844eec82313`), which supersedes every HB5/r2vol number in this
+report as a target. Section 3 above stays as history.
+
+**Port (`strategy_ifj.py`).** The same `_cal2` estimator as in section 2, default `CAL2_MODE = 0`, wired into the two
+*passive* uses of `pred`: the `FAIR_K` fair-value skew (`fair = mid + FAIR_K * (1 - K + K * slope_hat) * pred`) and the
+`PULL_TH` quote-cancel test (`slope_hat * pred` against the threshold). Takes, the volatility gate and the snipe keep the
+raw `pred`. `CAL2_H_US = 500000`: IFJ's coefficients are a 0.5 s forecast (its report chose H = 0.5 s on the fit prefix),
+so the calibration regresses the realized 0.5 s mid change on `pred`. `COEF` / `INTERCEPT` / feature code are untouched and
+IFJ runs with those fixed literals (fitted on `[0,1350)` s only). A probe run shows the estimator reads **slope ≈ 0.78**
+in fold 1, so the forecast really does over-predict outside its fit prefix — the precondition the hypothesis needs was
+present, and the mechanism still did not pay.
+
+Parity: `i1_parity` = **173027.0** exactly, folds identical to the baseline record.
+
+**I1 remote on IFJ** (15 configurations, baseline 173027.0)
+
+| name | total | Δ | folds | penalty | params |
+| --- | ---: | ---: | --- | ---: | --- |
+| i1_fk075 | 174154.00 | +1127 | 31420 53310 40620 23706 25098 | 200.0 | FAIR_K=0.75 |
+| i1_parity | 173027.00 | +0 | 31808 52505 40641 23242 24831 | 250.0 | default |
+| i1_m1_lo1 | 172859.00 | -168 | 31808 52455 40489 23242 24865 | 250.0 | CAL2_HL=600.0, CAL2_LO=1.0, CAL2_MODE=1 |
+| i1_m1_hl30 | 172854.00 | -173 | 31264 52986 40472 23388 24744 | 250.0 | CAL2_HL=30.0, CAL2_MODE=1 |
+| i1_m1k05_hl120 | 172747.00 | -280 | 30684 53245 40892 23388 24538 | 250.0 | CAL2_HL=120.0, CAL2_MODE=1, CAL2_SKEW_K=0.5 |
+| i1_m1k05_hl600 | 172707.00 | -320 | 30657 53245 40879 23388 24538 | 250.0 | CAL2_HL=600.0, CAL2_MODE=1, CAL2_SKEW_K=0.5 |
+| i1_pull045 | 172571.00 | -456 | 31085 53376 40271 23216 24623 | 200.0 | PULL_TH=0.45 |
+| i1_pull08 | 172415.00 | -612 | 31260 52516 40811 22793 25035 | 250.0 | PULL_TH=0.8 |
+| i1_fk045 | 172056.00 | -971 | 30657 52504 40969 23388 24538 | 250.0 | FAIR_K=0.45 |
+| i1_m1_hl120 | 171849.00 | -1178 | 30687 52483 40719 23388 24572 | 250.0 | CAL2_HL=120.0, CAL2_MODE=1 |
+| i1_m1_hl600 | 171791.00 | -1236 | 30657 52455 40719 23388 24572 | 250.0 | CAL2_HL=600.0, CAL2_MODE=1 |
+| i1_m2_hl120 | 171655.00 | -1372 | 31027 52497 40199 22728 25204 | 250.0 | CAL2_HL=120.0, CAL2_MODE=2 |
+| i1_m2_hl600 | 171618.00 | -1409 | 31027 52483 40176 22728 25204 | 250.0 | CAL2_HL=600.0, CAL2_MODE=2 |
+| i1_m3_hl120 | 164225.00 | -8802 | 27837 52527 38546 22031 23284 | 150.0 | CAL2_HL=120.0, CAL2_MODE=3 |
+| i1_m3_hl600 | 163721.00 | -9306 | 27568 52522 38690 22125 22816 | 150.0 | CAL2_HL=600.0, CAL2_MODE=3 |
+
+**I2 remote on IFJ** (6 configurations, baseline 173027.0)
+
+| name | total | Δ | folds | penalty | params |
+| --- | ---: | ---: | --- | ---: | --- |
+| i2_fk07 | 175129.00 | +2102 | 32565 53348 40567 23770 24879 | 250.0 | FAIR_K=0.7 |
+| i2_fk065 | 173580.00 | +553 | 32280 52870 40460 23068 24902 | 250.0 | FAIR_K=0.65 |
+| i2_fk075_cal | 173029.00 | +2 | 32004 52999 40405 22810 24811 | 200.0 | CAL2_HL=120.0, CAL2_MODE=1, CAL2_SKEW_K=0.5, FAIR_K=0.75 |
+| i2_fk09 | 171668.00 | -1359 | 32275 53108 39648 22511 24126 | 150.0 | FAIR_K=0.9 |
+| i2_fk08 | 171452.00 | -1575 | 31173 53249 40110 22632 24288 | 200.0 | FAIR_K=0.8 |
+| i2_fk085 | 171346.00 | -1681 | 32043 53121 39958 22248 23976 | 150.0 | FAIR_K=0.85 |
+
+
+**Verdict on the mechanism: it does not help on IFJ.** Every calibration variant is at or below parity — best is
+`i1_m1_hl30` at 172854 (−173); skew-only with a realistic memory is −1178 (120 s) and −1179 (600 s); pull-only −1372 /
+−1409; both paths together −8802 / −9306; the damped weight (`CAL2_SKEW_K 0.5`) −280 / −320; amplify-only (`CAL2_LO 1.0`)
+−168. Combining the best calibration setting with the best constant (`FAIR_K 0.75` + `CAL2_MODE 1, SKEW_K 0.5, HL 120`)
+gives 173029, i.e. +2 over parity but −1125 below `FAIR_K 0.75` alone: the calibration is not additive with the retune, it
+cancels it. 21 IFJ configurations used of the 60 budget; nothing here is promoted.
+
+Interpretation (hypothesis, not proof): IFJ's passive path is far less forecast-driven than HB5's — `FAIR_K 0.6` on a
+forecast whose own tail is ≈1.6 ticks, with `PULL_TH 0.6` and `TAKE_TH 0.4` — so the only correction available to the
+estimator (a ≈22 % over-prediction that is roughly constant across folds) is better expressed as one number than as a
+half-life-tuned online estimate that must converge inside a 450 s fold. Where the calibration *did* pay (section 3, on
+the vol-gated HB5) it paid because the right skew weight differed by regime and by spread and a single constant could not
+capture that; IFJ has one `FAIR_K` for all spreads and a 2 s volatility gate already absorbing the regime change.
+
+**The `FAIR_K` map (not this experiment's mechanism — reported for the IFJ owner).** 0.45 172056 / 0.6 173027 (baseline) /
+0.65 173580 / **0.7 175129** / 0.75 174154 / 0.8 171452 / 0.85 171346 / 0.9 171668. Per the lead's test `FAIR_K 0.75` is
+**rejected**: only 3/5 folds beat the IFJ folds and its 0.8 neighbour is 1552 *below* parity. `FAIR_K 0.7` does satisfy the
+PIVOT-2 selection rule as written — best total of everything measured here, 4/5 folds above the IFJ folds (losing fold 3 by
+74), penalty 250 ≤ 2250, and both neighbours 0.65/0.75 above parity — so it is flagged for the lead's decision instead of
+adopted here: it is a plain constant retune of another experiment's baseline, its shelf ends abruptly at 0.8, and +2102
+(+1.2 %) is inside the fold-to-fold noise visible in tables I1/I2.
+
+**Decision: archive.** The frozen `strategy_ifj.py` keeps the mechanism *off* (`CAL2_MODE = 0`), behaves identically to IFJ,
+and its official record is the standalone run in `remote/ifj_frozen.json`; the experiment publishes no candidate. If the
+mechanism is revisited it should be on a strategy whose passive skew weight genuinely varies across regimes, and the
+label horizon must track the forecast horizon as it does here.
+
 ## Progress
 
 | UTC / attempt | Member / model / effort | Action | Result |
@@ -375,3 +451,5 @@ spread-2 damping is removed.
 | 2026-11-07 22:25 UTC | Padias / cerit/qwen3.8-flash-next / medium | First freeze (`EDGE2 1.0, CAL2_MODE 1, SKEW_K 0.5, HL 600`) submitted standalone | run `20261107T212523601372Z-24e4ee9fe143`: 106060, folds 30297/25376/13503/17552/19332, penalty 450 — exactly the swept number |
 | 2026-11-07 22:25-22:50 UTC | Padias / cerit/qwen3.8-flash-next / medium | Remote sweeps R6-R8 (19 configs): label sampling/horizon, `FAIR_K_S2` ladder, weight/memory re-check, no-calibration control | `FAIR_K_S2 0.75` + calibration 107157; the same constant without the calibration 102877 → the effect is an interaction; refrozen |
 | 2026-11-07 22:50 UTC | Padias / cerit/qwen3.8-flash-next / medium | Final frozen file submitted standalone for the official record | run `20261107T213219606828Z-5f3db658e4c2`: **107157**, folds 30208/25896/13641/17429/19983, penalty 350 — exactly the swept number |
+| 2026-11-07 21:40-22:05 UTC | Padias / cerit/qwen3.8-flash-next / medium | PIVOT 2: ported `_cal2` to `strategy_ifj.py` (IFJ, label horizon 0.5 s = its forecast horizon), remote parity, sweep I1 (15 configs incl. `FAIR_K`/`PULL_TH` controls) | parity 173027 exact; **every** calibration variant ≤ parity (best −168); calibration + `FAIR_K 0.75` = 173029, i.e. it cancels the retune |
+| 2026-11-07 22:30-22:44 UTC | Padias / cerit/qwen3.8-flash-next / medium | Sweep I2 (6 configs): the `FAIR_K` map the lead asked for, then the frozen parity file submitted standalone | `FAIR_K 0.75` rejected (3/5 folds, 0.8 neighbour below parity); `FAIR_K 0.7` = 175129 with 4/5 folds and both neighbours above parity — flagged for the lead, not adopted; frozen record run `20261107T214439227593Z-e054d513c562` = 173027 |
