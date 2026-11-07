@@ -1,0 +1,14 @@
+{
+  "unit_tests": 8,
+  "complete_candidates": 11,
+  "complete_folds": 55,
+  "default_copy_exact_parity": true,
+  "all_captured_source_hashes_match": true,
+  "all_native": true,
+  "identical_plan": true,
+  "all_fixed_weights_available_before_R2": true,
+  "validation_test_runs": 0,
+  "only_ioc_family_passes": true,
+  "combination_run_performed": false,
+  "combination_not_needed": "The registered rule requires two independently passing families; only IOC passed."
+}

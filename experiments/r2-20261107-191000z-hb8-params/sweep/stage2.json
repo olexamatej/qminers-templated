@@ -1,0 +1,295 @@
+[
+ {
+  "name": "mp100_pull0.0_e20.5",
+  "params": {}
+ },
+ {
+  "name": "mp100_pull0.0_e21.0",
+  "params": {
+   "EDGE2": 1.0
+  }
+ },
+ {
+  "name": "mp100_pull0.4_e20.5",
+  "params": {
+   "PULL_TH": 0.4
+  }
+ },
+ {
+  "name": "mp100_pull0.4_e21.0",
+  "params": {
+   "PULL_TH": 0.4,
+   "EDGE2": 1.0
+  }
+ },
+ {
+  "name": "mp100_pull0.6_e20.5",
+  "params": {
+   "PULL_TH": 0.6
+  }
+ },
+ {
+  "name": "mp100_pull0.6_e21.0",
+  "params": {
+   "PULL_TH": 0.6,
+   "EDGE2": 1.0
+  }
+ },
+ {
+  "name": "mp100_pull0.8_e20.5",
+  "params": {
+   "PULL_TH": 0.8
+  }
+ },
+ {
+  "name": "mp100_pull0.8_e21.0",
+  "params": {
+   "PULL_TH": 0.8,
+   "EDGE2": 1.0
+  }
+ },
+ {
+  "name": "mp50_pull0.0_e20.5",
+  "params": {
+   "MAX_POS": 50
+  }
+ },
+ {
+  "name": "mp50_pull0.0_e21.0",
+  "params": {
+   "MAX_POS": 50,
+   "EDGE2": 1.0
+  }
+ },
+ {
+  "name": "mp50_pull0.4_e20.5",
+  "params": {
+   "MAX_POS": 50,
+   "PULL_TH": 0.4
+  }
+ },
+ {
+  "name": "mp50_pull0.4_e21.0",
+  "params": {
+   "MAX_POS": 50,
+   "PULL_TH": 0.4,
+   "EDGE2": 1.0
+  }
+ },
+ {
+  "name": "mp50_pull0.6_e20.5",
+  "params": {
+   "MAX_POS": 50,
+   "PULL_TH": 0.6
+  }
+ },
+ {
+  "name": "mp50_pull0.6_e21.0",
+  "params": {
+   "MAX_POS": 50,
+   "PULL_TH": 0.6,
+   "EDGE2": 1.0
+  }
+ },
+ {
+  "name": "mp50_pull0.8_e20.5",
+  "params": {
+   "MAX_POS": 50,
+   "PULL_TH": 0.8
+  }
+ },
+ {
+  "name": "mp50_pull0.8_e21.0",
+  "params": {
+   "MAX_POS": 50,
+   "PULL_TH": 0.8,
+   "EDGE2": 1.0
+  }
+ },
+ {
+  "name": "mp35_pull0.0_e20.5",
+  "params": {
+   "MAX_POS": 35
+  }
+ },
+ {
+  "name": "mp35_pull0.0_e21.0",
+  "params": {
+   "MAX_POS": 35,
+   "EDGE2": 1.0
+  }
+ },
+ {
+  "name": "mp35_pull0.4_e20.5",
+  "params": {
+   "MAX_POS": 35,
+   "PULL_TH": 0.4
+  }
+ },
+ {
+  "name": "mp35_pull0.4_e21.0",
+  "params": {
+   "MAX_POS": 35,
+   "PULL_TH": 0.4,
+   "EDGE2": 1.0
+  }
+ },
+ {
+  "name": "mp35_pull0.6_e20.5",
+  "params": {
+   "MAX_POS": 35,
+   "PULL_TH": 0.6
+  }
+ },
+ {
+  "name": "mp35_pull0.6_e21.0",
+  "params": {
+   "MAX_POS": 35,
+   "PULL_TH": 0.6,
+   "EDGE2": 1.0
+  }
+ },
+ {
+  "name": "mp35_pull0.8_e20.5",
+  "params": {
+   "MAX_POS": 35,
+   "PULL_TH": 0.8
+  }
+ },
+ {
+  "name": "mp35_pull0.8_e21.0",
+  "params": {
+   "MAX_POS": 35,
+   "PULL_TH": 0.8,
+   "EDGE2": 1.0
+  }
+ },
+ {
+  "name": "mp25_pull0.0_e20.5",
+  "params": {
+   "MAX_POS": 25
+  }
+ },
+ {
+  "name": "mp25_pull0.0_e21.0",
+  "params": {
+   "MAX_POS": 25,
+   "EDGE2": 1.0
+  }
+ },
+ {
+  "name": "mp25_pull0.4_e20.5",
+  "params": {
+   "MAX_POS": 25,
+   "PULL_TH": 0.4
+  }
+ },
+ {
+  "name": "mp25_pull0.4_e21.0",
+  "params": {
+   "MAX_POS": 25,
+   "PULL_TH": 0.4,
+   "EDGE2": 1.0
+  }
+ },
+ {
+  "name": "mp25_pull0.6_e20.5",
+  "params": {
+   "MAX_POS": 25,
+   "PULL_TH": 0.6
+  }
+ },
+ {
+  "name": "mp25_pull0.6_e21.0",
+  "params": {
+   "MAX_POS": 25,
+   "PULL_TH": 0.6,
+   "EDGE2": 1.0
+  }
+ },
+ {
+  "name": "mp25_pull0.8_e20.5",
+  "params": {
+   "MAX_POS": 25,
+   "PULL_TH": 0.8
+  }
+ },
+ {
+  "name": "mp25_pull0.8_e21.0",
+  "params": {
+   "MAX_POS": 25,
+   "PULL_TH": 0.8,
+   "EDGE2": 1.0
+  }
+ },
+ {
+  "name": "mp100_pull0.6_e21.0_step0.3",
+  "params": {
+   "PULL_TH": 0.6,
+   "EDGE2": 1.0,
+   "STEP_TH": 0.3
+  }
+ },
+ {
+  "name": "mp100_pull0.6_e21.0_ztake0.6",
+  "params": {
+   "PULL_TH": 0.6,
+   "EDGE2": 1.0,
+   "Z_TAKE_TH": 0.6
+  }
+ },
+ {
+  "name": "mp50_pull0.6_e21.0_step0.3",
+  "params": {
+   "PULL_TH": 0.6,
+   "EDGE2": 1.0,
+   "MAX_POS": 50,
+   "STEP_TH": 0.3
+  }
+ },
+ {
+  "name": "mp50_pull0.6_e21.0_ztake0.6",
+  "params": {
+   "PULL_TH": 0.6,
+   "EDGE2": 1.0,
+   "MAX_POS": 50,
+   "Z_TAKE_TH": 0.6
+  }
+ },
+ {
+  "name": "mp35_pull0.6_e21.0_step0.3",
+  "params": {
+   "PULL_TH": 0.6,
+   "EDGE2": 1.0,
+   "MAX_POS": 35,
+   "STEP_TH": 0.3
+  }
+ },
+ {
+  "name": "mp35_pull0.6_e21.0_ztake0.6",
+  "params": {
+   "PULL_TH": 0.6,
+   "EDGE2": 1.0,
+   "MAX_POS": 35,
+   "Z_TAKE_TH": 0.6
+  }
+ },
+ {
+  "name": "mp25_pull0.6_e21.0_step0.3",
+  "params": {
+   "PULL_TH": 0.6,
+   "EDGE2": 1.0,
+   "MAX_POS": 25,
+   "STEP_TH": 0.3
+  }
+ },
+ {
+  "name": "mp25_pull0.6_e21.0_ztake0.6",
+  "params": {
+   "PULL_TH": 0.6,
+   "EDGE2": 1.0,
+   "MAX_POS": 25,
+   "Z_TAKE_TH": 0.6
+  }
+ }
+]

@@ -192,6 +192,8 @@ class Api:
             logs = self.logs(run) if run.status == 'completed' else {'status': 'běh nedokončen'}
             if logs['status'] != 'ověřeno':
                 curves[run.id] = {'status': logs['status']}
+                if run.request.get('evaluation'):
+                    curves[run.id]['folds'] = self.sources.fold_curves(run)
                 continue
             verified[run.id] = logs
             pnl = [p for p in logs['pnl'] if low <= p['timestamp_us'] <= high]

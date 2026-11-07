@@ -141,6 +141,12 @@ uv run --no-sync python experiment.py run --config experiments/configs/<candidat
 
 First register your hypothesis/candidate using the [workflow](experiments/WORKFLOW.cs.md). The runner returns a new run ID, stores immutable inputs/results in `experiments/runs/<run-id>/`, and writes full local logs plus `pnl.csv` to `logs/experiments/<run-id>/`. PnL includes cash, terminal inventory markout and penalties. The underlying `exchange-simulator` CLI can replay a whole tape, so use the runner's five expanding walk-forward folds inside the current round's locked train segment (Round 2). Single-window train/check reproduction requires `--legacy-replay`; validation and final are separate frozen-candidate confirmations.
 
+Walk-forward folds are independent. Each starts a fresh strategy, engine and
+account and is reseeded, so on Linux the worker runs them in parallel (one
+forked process per fold, up to the CPU count). The published records are
+byte-identical to sequential execution. Set `QMINERS_FOLD_JOBS=1` to run folds
+sequentially, for example inside a sweep that already uses every core.
+
 ## Optional native backtests
 
 Build the local Cython/C++ accelerator once (requires a C and C++ compiler):
@@ -157,6 +163,17 @@ Debug logging and wrapped callbacks retain the full public snapshot feed.
 
 Set `QMINERS_PYTHON=1` to run the Python reference. Changes to accelerator source
 files invalidate the build and select the reference until you rebuild.
+
+Compiled extensions are cached in `~/.cache/qminers-native/` (or
+`$XDG_CACHE_HOME`), keyed by the SHA-256 of every accelerator source plus the
+Python, Cython, NumPy, setuptools and compiler versions and flags. A rebuild with
+an unchanged key copies the cached binaries in about 0.3 s instead of recompiling
+for about 25 s. The runner rebuilds each captured run tree, so every runner
+run gets this saving. Parallel builds of the same key wait for a single compile.
+Any source or toolchain change produces a new key, which triggers a full
+compile. The cache keeps the 8 most recently used builds. Set
+`QMINERS_NATIVE_CACHE=<dir>` to move it, or `QMINERS_NATIVE_CACHE=off` to always
+compile.
 Measure replay time in separate processes and check matching results:
 
 ```bash

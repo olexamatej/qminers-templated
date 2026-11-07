@@ -173,6 +173,27 @@ class Evaluation(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'execution_source'):
             compare(self.store,['execution-changed'],run)
 
+    def test_parallel_folds_publish_the_same_records_as_sequential_folds(self):
+        self.ready('from simulator.strategy import BaseStrategy\n'
+                   'from simulator.models import OrderRequest, Side, OrderType\n'
+                   'class Strategy(BaseStrategy):\n'
+                   ' def on_order_book_change(self, s, trades):\n'
+                   '  self.send_order(OrderRequest(side=Side.BUY, price=101, quantity=1, order_type=OrderType.IOC))\n')
+        records = {}
+        for jobs in ('1', '5'):
+            with patch.dict('os.environ', {'QMINERS_FOLD_JOBS': jobs}):
+                run = self.evaluate()
+            directory = self.store.run_dir(run)
+            self.assertEqual(self.outcome(run)['status'], 'completed', self.outcome(run))
+            records[jobs] = {str(p.relative_to(directory)): p.read_bytes()
+                             for p in sorted((directory / 'folds').rglob('*'))
+                             if p.is_file() and p.name not in ('request.json', 'performance.json')}
+            profile = read_json(directory / 'performance.json')
+            self.assertEqual(profile['fold_workers'], int(jobs))
+            self.assertGreater(profile['seconds']['folds_wall'], 0)
+            records[jobs]['evaluation_result.json'] = (directory / 'evaluation_result.json').read_bytes()
+        self.assertEqual(records['1'], records['5'])
+
     def test_failed_later_fold_is_not_ranked_as_partial_success(self):
         self.ready('from simulator.strategy import BaseStrategy\nclass Strategy(BaseStrategy):\n'
                    ' def on_order_book_change(self,s,trades):\n'
@@ -208,6 +229,55 @@ class Evaluation(unittest.TestCase):
         self.assertEqual(sources.logs(runs[wf])['pnl'], [])
         segments = Api(sources).state()['datasets'][0]['segments']
         self.assertIn('walk-forward', [s['name'] for s in segments])
+
+    def test_saved_fold_curves_reach_http_without_logs_and_reject_corruption(self):
+        import shutil
+        from dashboard.app import create_app
+        from dashboard.sources import Sources
+        self.ready()
+        run = self.evaluate()
+        self.assertEqual(self.outcome(run)['status'], 'completed')
+        shutil.rmtree(self.root / 'logs')
+        client = create_app(self.root).test_client()
+        response = client.get('/api/series', query_string={
+            'dataset': self.dataset.id, 'split': 'walk-forward', 'runs': run})
+        self.assertEqual(response.status_code, 200)
+        curves = response.json['runs'][run]['folds']
+        self.assertEqual(len(curves), 5)
+        for curve, recorded in zip(curves, self.outcome(run)['folds']):
+            self.assertEqual(curve['status'], 'ověřeno', curve)
+            self.assertEqual(curve['integrity'], 'SHA-256')
+            self.assertEqual(curve['pnl'][-1], recorded['metrics']['pnl'])
+            start, end = curve['validation']
+            self.assertTrue(all(start <= t * 1e6 < end for t in curve['t']))
+        target = self.store.run_dir(run) / 'folds/1/pnl.csv'
+        original = target.read_bytes()
+        target.write_bytes(original.replace(b',0.0', b',1.0'))
+        sources = Sources(self.root)
+        record = sources.runs()[0]
+        self.assertEqual(sources.fold_curves(record)[0]['status'], 'nesedí hash')
+        target.write_bytes(original)
+        target.unlink()
+        self.assertNotEqual(sources.fold_curves(record)[0]['status'], 'ověřeno')
+        self.assertEqual(sources.fold_curves(record)[1]['status'], 'ověřeno')
+
+    def test_historical_fold_curves_expose_missing_hash_and_check_terminal_pnl(self):
+        from dashboard.sources import Sources
+        from experiment_tools.store import json_bytes
+        self.ready()
+        run = self.evaluate()
+        outcome = self.outcome(run)
+        for row in outcome['folds']:
+            row.pop('output_sha256')
+        (self.store.run_dir(run) / 'outcome.json').write_bytes(json_bytes(outcome))
+        sources = Sources(self.root)
+        record = sources.runs()[0]
+        curve = sources.fold_curves(record)[0]
+        self.assertEqual(curve['status'], 'ověřeno')
+        self.assertEqual(curve['integrity'], 'bez dobového hashe')
+        target = self.store.run_dir(run) / 'folds/1/pnl.csv'
+        target.write_bytes(target.read_bytes().replace(b',0.0', b',1.0'))
+        self.assertNotEqual(sources.fold_curves(record)[0]['status'], 'ověřeno')
 
     def test_known_feature_recipe_and_changed_computation(self):
         source = (fixtures.PROJECT/'strategies/hybrid_mm_hb5.py').read_text()
