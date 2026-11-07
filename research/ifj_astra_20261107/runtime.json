@@ -12,7 +12,7 @@
   },
   "nodes": {
     "A.prepare": {
-      "state": "planned"
+      "state": "running"
     },
     "A.measure": {
       "state": "planned"
@@ -24,7 +24,8 @@
       "state": "planned"
     },
     "B.prepare": {
-      "state": "planned"
+      "state": "done",
+      "evidence": "experiments/r2-20261107-213200z-ifj-online-margin/IMPLEMENTATION.md"
     },
     "B.measure": {
       "state": "planned"
@@ -36,7 +37,7 @@
       "state": "planned"
     },
     "C.prepare": {
-      "state": "planned"
+      "state": "running"
     },
     "C.measure": {
       "state": "planned"
@@ -48,5 +49,12 @@
       "state": "planned"
     }
   },
-  "full_tape_exception": "User explicitly authorized/requested continuous full R2 reporting; remote API currently WF only; selection remains train WF."
+  "full_tape_exception": "User explicitly authorized/requested continuous full R2 reporting; remote API currently WF only; selection remains train WF.",
+  "baseline_run": "client-ifj-baseline",
+  "baseline_repeat": "client-ifj-baseline_repeat",
+  "baseline_native_verified": true,
+  "baseline_disabled_controls": {
+    "no_takes": 91934,
+    "no_quotes": 105785
+  }
 }

@@ -5,20 +5,25 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: Dominik Huml · gpt-6-astra · high.
 
 Stav práce přebíráme z [evidence kampaně](../../research/ifj_astra_20261107/runtime.json).
 
 | Fáze | Stav |
 | --- | --- |
-| Příprava | Čeká |
+| Příprava | Běží |
 | Měření | Čeká |
 | Vyhodnocení | Čeká |
 | Začlenění | Čeká |
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [client-ifj-baseline](../runs/client-ifj-baseline/outcome.json) | baseline | Dominik Huml · gpt-6-astra · high | 88ff641e / train / walk-forward | Dokončeno | 171682 | 3311 | 250 |
+| [client-ifj-baseline_repeat](../runs/client-ifj-baseline_repeat/outcome.json) | baseline_repeat | Dominik Huml · gpt-6-astra · high | 88ff641e / train / walk-forward | Dokončeno | 171682 | 3311 | 250 |
+| [client-ifj-control_no_quotes](../runs/client-ifj-control_no_quotes/outcome.json) | control_no_quotes | Dominik Huml · gpt-6-astra · high | 88ff641e / train / walk-forward | Dokončeno | 105785 | 3311 | 0 |
+| [client-ifj-control_no_takes](../runs/client-ifj-control_no_takes/outcome.json) | control_no_takes | Dominik Huml · gpt-6-astra · high | 88ff641e / train / walk-forward | Dokončeno | 91934 | 5100 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->

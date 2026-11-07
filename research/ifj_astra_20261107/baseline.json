@@ -1,0 +1,34 @@
+[
+  {
+    "name": "baseline",
+    "base": "experiments/r2-20261107-205200z-insert-fair-jump-mm/strategy.py",
+    "experiment": "r2-20261107-213200z-ifj-reachable-edge",
+    "params": {},
+    "hypothesis": "Exact submitted IFJ fresh baseline"
+  },
+  {
+    "name": "baseline_repeat",
+    "base": "experiments/r2-20261107-205200z-insert-fair-jump-mm/strategy.py",
+    "experiment": "r2-20261107-213200z-ifj-reachable-edge",
+    "params": {},
+    "hypothesis": "Exact baseline source repeat"
+  },
+  {
+    "name": "control_no_takes",
+    "base": "experiments/r2-20261107-205200z-insert-fair-jump-mm/strategy.py",
+    "experiment": "r2-20261107-213200z-ifj-reachable-edge",
+    "params": {
+      "TAKE_TH": 0.0
+    },
+    "hypothesis": "Disable IOC takes"
+  },
+  {
+    "name": "control_no_quotes",
+    "base": "experiments/r2-20261107-205200z-insert-fair-jump-mm/strategy.py",
+    "experiment": "r2-20261107-213200z-ifj-reachable-edge",
+    "params": {
+      "QUOTE": 0
+    },
+    "hypothesis": "Disable passive quotes"
+  }
+]
