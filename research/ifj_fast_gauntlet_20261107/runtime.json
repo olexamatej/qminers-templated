@@ -1,5 +1,5 @@
 {
-  "status": "agents_completed_parent_verifying",
+  "status": "completed",
   "baseline_sha256": "e20f087109b8fc9ef5e838a53705512c8c706fa824fd5cdde3c2534dce4b704e",
   "lanes": {
     "forecast": {
@@ -75,5 +75,18 @@
   "corrected_baseline_sha256": "80123c78a02edd419ea54ac8f56a12fae1ae91990617984d51311229084ec9da",
   "corrected_baseline_path": "research/ifj_fast_gauntlet_20261107/baseline_hb25.py",
   "corrected_weight_audit": "Exact HB25 fit uses full train; label support ends3599995512us, overlaps requested scored folds. Verified causal prefix fitter required before corrected economic benchmark.",
-  "followup_experiment": "r2-20261107-231500z-hb25-prefix-economics"
+  "followup_experiment": "r2-20261107-231500z-hb25-prefix-economics",
+  "followup_result": {
+    "experiment": "r2-20261107-231500z-hb25-prefix-economics",
+    "status": "completed",
+    "runs": {
+      "baseline": "20261107T231645190556Z-0931dea7cb5f",
+      "hb-off": "20261107T231645183429Z-2427cbdfbd79",
+      "hb-agree": "20261107T231645174494Z-036b801fce08",
+      "sparse": "20261107T231645174622Z-4b477a04d939"
+    },
+    "best_local_delta": 785,
+    "promotion": false,
+    "submission": false
+  }
 }
