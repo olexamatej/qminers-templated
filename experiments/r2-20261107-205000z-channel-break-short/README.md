@@ -47,10 +47,12 @@ Failure modes: breakouts may reverse after crossing costs; price sampling may mi
 
 ## 3. Results after running
 
-Not run at registration. Remote access URL is pending through secure input. Preserve all failures and distinguish infrastructure checks from economic measurements. Prediction accuracy is not measured separately: this is a fixed causal policy test; the contrarian policy is the signal-direction control.
+Not run at registration. Remote access was subsequently supplied through secure input; the health endpoint confirms the registered dataset and five-fold protocol. Preserve all failures and distinguish infrastructure checks from economic measurements. Prediction accuracy is not measured separately: this is a fixed causal policy test; the contrarian policy is the signal-direction control.
 
 ### Progress
 
 | UTC / attempt | Member / model / effort | Action | Outcome |
 | --- | --- | --- | --- |
 | 2026-11-07 20:50 registration | Padi142 / gpt-6.1-sol / high | Freeze mechanism, 175-configuration budget, fit recipe, risk conditions and train-only plan | not run |
+
+| 2026-11-07 20:49–20:50 preparation repair | Padi142 / gpt-6.1-sol / high | Candidate registry rejected decimal points in generated IDs; use p separators and resume existing immutable controls | No strategies uploaded before repair; 9 unit checks pass; 175 sources/configurations now frozen |

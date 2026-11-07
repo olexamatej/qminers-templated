@@ -10,13 +10,15 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 DATASET = '88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4'
 store = Store(ROOT)
-store.add_hypothesis(dict(id=HERE.name,revision=1,
+if not (ROOT/"experiments/hypotheses"/HERE.name/"r1.json").exists():
+ store.add_hypothesis(dict(id=HERE.name,revision=1,
     claim='Lagged price-channel downside breaks support bounded explicit short targets beyond volatility-gated HB5.',
     rationale='The parent withdraws in volatile regimes; test continuation, with opposite-side, symmetric, contrarian and protection-only controls.',
     success_criterion='Aggregate >= max(1.05*baseline,baseline+1000), >=3 paired fold wins, >=4 positive folds, penalty <= baseline+500, maximum sampled fold drawdown <=1.10*baseline; exact selected repeat. Fixed 175 uploads.'))
 base = (HERE/'strategy.py').read_text()
 configs = []
 def add(name, params, source=None):
+    name = name.replace(".", "p")
     src = source or base
     for key,value in params.items():
         pattern = re.compile(r'^    '+key+r' = .*$', re.M)
@@ -26,7 +28,8 @@ def add(name, params, source=None):
     path.parent.mkdir(exist_ok=True)
     path.write_text(src)
     candidate = HERE.name+'-'+name
-    store.add_candidate(dict(candidate=candidate,hypothesis_revision=HERE.name+'-r1',dataset=DATASET,
+    if not (ROOT/"experiments/configs"/(candidate+".json")).exists():
+     store.add_candidate(dict(candidate=candidate,hypothesis_revision=HERE.name+'-r1',dataset=DATASET,
                              strategy=str(path.relative_to(ROOT))))
     configs.append(dict(name=name,candidate=candidate,params=params,strategy=str(path.relative_to(ROOT)),
                         sha256=hashlib.sha256(src.encode()).hexdigest()))
