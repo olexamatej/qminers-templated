@@ -55,8 +55,8 @@ class SignalObserver:
                 metrics=[]
                 for column,sign in ((4,1),(5,-1)):
                     prob = np.clip(data[:,column],1e-12,1-1e-12)
-                    truth = sign*y>hurdle
-                    metrics.append(dict(count=len(y),positive=int(truth.sum()),brier=float(np.mean((prob-truth)**2)),
+                    truth = (y<=0) if self.strategy.MODEL=='signmag' and sign==-1 else sign*y>hurdle
+                    metrics.append(dict(label=('positive/nonpositive sign head' if self.strategy.MODEL=='signmag' else f'signed move>{hurdle}'),count=len(y),positive=int(truth.sum()),brier=float(np.mean((prob-truth)**2)),
                         log_loss=float(-np.mean(truth*np.log(prob)+(1-truth)*np.log(1-prob)))))
                 result['probability_buy_sell']=metrics
             if self.strategy.MODEL=='quantile':

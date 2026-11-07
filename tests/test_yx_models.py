@@ -58,6 +58,13 @@ class ModelChecks(unittest.TestCase):
             magnitudes=[[-1.,-1.],[-3.,-3.]],gates={'.75':[0.,0.],'0.75':[0.,0.]})
         self.assertEqual(s._take_signal(1,0),0)
 
+    def test_sign_probability_complement_includes_zero_moves(self):
+        strategy=SimpleNamespace(MODEL='signmag',LABEL_H=.75,_take_signal=lambda now,h:0.)
+        observer=SignalObserver(strategy,(0,2000000))
+        observer.rows=[[0,.2,.2,.2,.4,.6,.2,100.,0.]]
+        result=observer.result()['overall']['probability_buy_sell']
+        self.assertEqual([row['positive'] for row in result],[0,1])
+
     def test_signal_observer_same_timestamp_maturity_and_end_exclusion(self):
         strategy=SimpleNamespace(MODEL='historical',last_mid=100.,model_output=(1.,1.,None,None),
                                   _take_signal=lambda now,h:1.)
