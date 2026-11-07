@@ -62,5 +62,21 @@
     "folds_above_ifj": 4,
     "fills": 4472,
     "drawdown_sampled": 3099.0
+  },
+  {
+    "name": "jk2-fk07-cf-rv",
+    "run": "20261107T222126329940Z-3353d0ad99da",
+    "total": 181165.0,
+    "folds": [
+      34885.0,
+      54265.0,
+      41971.0,
+      24258.0,
+      25786.0
+    ],
+    "penalty": 250.0,
+    "folds_above_ifj": 5,
+    "fills": 4241,
+    "drawdown_sampled": 3099.0
   }
 ]
