@@ -64,7 +64,7 @@ class HybridTakeReplace(BaseStrategy):
     ORDER_SIZE = 200
     MAX_ORDERS = 5
     EDGE = 0.15
-    EDGE2 = 0.5
+    EDGE2 = 1.0               # frozen: spread>=2 edge, jointly selected with MIN_LOT (remote sweep)
     QI_SCALE = 1.0
     MAX_IMPROVE = 1
     MAX_DEPTH = 2
@@ -163,11 +163,12 @@ class HybridTakeReplace(BaseStrategy):
     VS_REF = 0.0              # continuous: per-side limit *= min(1, VS_REF / vol); 0 = off
     VE_K = 0.0                # continuous: edges += VE_K * max(0, vol - VE_REF); 0 = off
     VE_REF = 2.0
-    # ---- r2-20261107-201000z-inv-sizing overlays (0/off == unchanged r2vol) ----
-    SZ_RULE = 0               # inventory-aware quote sizing in _side (see inv-sizing README)
-    SIZE_EXTRA = 0            # reducing-side quote size = |inv| + SIZE_EXTRA
-    MIN_LOT = 0               # skip the increasing side when its room < MIN_LOT
-    GUARD_MODIFY = 0          # _guard shrinks resting quotes via modify before cancelling
+    # ---- r2-20261107-201000z-inv-sizing overlays (frozen best: remote wf 104233.0) ----
+    SZ_RULE = 1               # inventory-aware quote sizing in _side (see inv-sizing README)
+    SIZE_EXTRA = 100          # reducing-side quote size = |inv| + SIZE_EXTRA; at MAX_POS 100 this
+                              # equals the full band room, i.e. unchanged reducing-side quoting
+    MIN_LOT = 25              # skip the increasing side when its room < MIN_LOT (the winning lever)
+    GUARD_MODIFY = 0          # exact no-op on both tapes (kept for reference)
 
     def __init__(self):
         super().__init__()
