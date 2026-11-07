@@ -61,7 +61,7 @@ class Targets(BaseStrategy):
 
 def make_commands(experts,times,seconds):
  end=int(times[-1]);width=seconds*1000000;commands=[];chosen=[]
- for lo in range(0,end+1,width):
+ for lo in range(int(times[0]),end+1,width):
   hi=min(end+1,lo+width)
   scores=[]
   for targets,curve,_ in experts:
@@ -78,7 +78,16 @@ def make_commands(experts,times,seconds):
  return commands,chosen
 
 
+def check_time_alignment():
+ times=np.array([67,1000067,2000067,3000067])
+ first=([],[(67,0),(1000067,10),(2000067,10),(3000067,10)],{})
+ second=([],[(67,0),(1000067,0),(2000067,20),(3000067,20)],{})
+ _,chosen=make_commands([first,second],times,1)
+ assert chosen[:2]==[0,1],chosen
+
+
 def main():
+ check_time_alignment()
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--references',type=Path,nargs='+',required=True)
  p.add_argument('--data',type=Path,required=True);p.add_argument('--label',required=True)
  p.add_argument('--seconds',type=int,nargs='+',default=[30,60,120,300]);a=p.parse_args()

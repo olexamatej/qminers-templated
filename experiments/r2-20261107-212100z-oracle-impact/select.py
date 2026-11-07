@@ -25,6 +25,7 @@ def choose(scores,inventory,cost,fixed):
 
 
 def self_check():
+    BASE['check_time_alignment']()
     scores=np.array([[3.,3.,0.],[0.,0.,10.]])
     inv=np.array([[0,100,100],[0,-100,-100]])
     assert choose(scores,inv,0.,0.).tolist()==[0,0,1]
@@ -45,7 +46,7 @@ def main():
  for e in experts:assert sha256(Path(e['source']))==e['sha256']
  import pickle
  with Path('/tmp/r2-oracle-dense-v1.pkl').open('rb') as f:times=pickle.load(f)['T']
- width=a.seconds*1000000;boundaries=np.arange(0,int(times[-1])+1,width);events=np.searchsorted(times,boundaries)
+ width=a.seconds*1000000;boundaries=np.arange(int(times[0]),int(times[-1])+1,width);events=np.searchsorted(times,boundaries)
  high=np.r_[boundaries[1:],int(times[-1])+1]
  scores=[];inventory=[]
  for e in experts:
