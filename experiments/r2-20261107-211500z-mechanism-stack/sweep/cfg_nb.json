@@ -1,0 +1,258 @@
+[
+ {
+  "name": "nb_sgt3",
+  "params": {
+   "EDGE2": 1.0,
+   "SG_BOTH": 1,
+   "SG_TICKS": 3.0,
+   "SG_COOL_US": 2000000,
+   "MBO_AGE_W": 0.075,
+   "MBO_SH_W": 0.175,
+   "TAKE_TH_INC": 0.45,
+   "OPPQ_LO": 50,
+   "TAKE_COOLDOWN_US": 50000,
+   "K_REF": 0.8
+  }
+ },
+ {
+  "name": "nb_sgt5",
+  "params": {
+   "EDGE2": 1.0,
+   "SG_BOTH": 1,
+   "SG_TICKS": 5.0,
+   "SG_COOL_US": 2000000,
+   "MBO_AGE_W": 0.075,
+   "MBO_SH_W": 0.175,
+   "TAKE_TH_INC": 0.45,
+   "OPPQ_LO": 50,
+   "TAKE_COOLDOWN_US": 50000,
+   "K_REF": 0.8
+  }
+ },
+ {
+  "name": "nb_sgcool1s",
+  "params": {
+   "EDGE2": 1.0,
+   "SG_BOTH": 1,
+   "SG_TICKS": 4.0,
+   "SG_COOL_US": 1000000,
+   "MBO_AGE_W": 0.075,
+   "MBO_SH_W": 0.175,
+   "TAKE_TH_INC": 0.45,
+   "OPPQ_LO": 50,
+   "TAKE_COOLDOWN_US": 50000,
+   "K_REF": 0.8
+  }
+ },
+ {
+  "name": "nb_sgcool3s",
+  "params": {
+   "EDGE2": 1.0,
+   "SG_BOTH": 1,
+   "SG_TICKS": 4.0,
+   "SG_COOL_US": 3000000,
+   "MBO_AGE_W": 0.075,
+   "MBO_SH_W": 0.175,
+   "TAKE_TH_INC": 0.45,
+   "OPPQ_LO": 50,
+   "TAKE_COOLDOWN_US": 50000,
+   "K_REF": 0.8
+  }
+ },
+ {
+  "name": "nb_sgboth0",
+  "params": {
+   "EDGE2": 1.0,
+   "SG_BOTH": 0,
+   "SG_TICKS": 4.0,
+   "SG_COOL_US": 2000000,
+   "MBO_AGE_W": 0.075,
+   "MBO_SH_W": 0.175,
+   "TAKE_TH_INC": 0.45,
+   "OPPQ_LO": 50,
+   "TAKE_COOLDOWN_US": 50000,
+   "K_REF": 0.8
+  }
+ },
+ {
+  "name": "nb_agew0.05",
+  "params": {
+   "EDGE2": 1.0,
+   "SG_BOTH": 1,
+   "SG_TICKS": 4.0,
+   "SG_COOL_US": 2000000,
+   "MBO_AGE_W": 0.05,
+   "MBO_SH_W": 0.175,
+   "TAKE_TH_INC": 0.45,
+   "OPPQ_LO": 50,
+   "TAKE_COOLDOWN_US": 50000,
+   "K_REF": 0.8
+  }
+ },
+ {
+  "name": "nb_agew0.1",
+  "params": {
+   "EDGE2": 1.0,
+   "SG_BOTH": 1,
+   "SG_TICKS": 4.0,
+   "SG_COOL_US": 2000000,
+   "MBO_AGE_W": 0.1,
+   "MBO_SH_W": 0.175,
+   "TAKE_TH_INC": 0.45,
+   "OPPQ_LO": 50,
+   "TAKE_COOLDOWN_US": 50000,
+   "K_REF": 0.8
+  }
+ },
+ {
+  "name": "nb_shw0.15",
+  "params": {
+   "EDGE2": 1.0,
+   "SG_BOTH": 1,
+   "SG_TICKS": 4.0,
+   "SG_COOL_US": 2000000,
+   "MBO_AGE_W": 0.075,
+   "MBO_SH_W": 0.15,
+   "TAKE_TH_INC": 0.45,
+   "OPPQ_LO": 50,
+   "TAKE_COOLDOWN_US": 50000,
+   "K_REF": 0.8
+  }
+ },
+ {
+  "name": "nb_shw0.2",
+  "params": {
+   "EDGE2": 1.0,
+   "SG_BOTH": 1,
+   "SG_TICKS": 4.0,
+   "SG_COOL_US": 2000000,
+   "MBO_AGE_W": 0.075,
+   "MBO_SH_W": 0.2,
+   "TAKE_TH_INC": 0.45,
+   "OPPQ_LO": 50,
+   "TAKE_COOLDOWN_US": 50000,
+   "K_REF": 0.8
+  }
+ },
+ {
+  "name": "nb_tinc0.3",
+  "params": {
+   "EDGE2": 1.0,
+   "SG_BOTH": 1,
+   "SG_TICKS": 4.0,
+   "SG_COOL_US": 2000000,
+   "MBO_AGE_W": 0.075,
+   "MBO_SH_W": 0.175,
+   "TAKE_TH_INC": 0.3,
+   "OPPQ_LO": 50,
+   "TAKE_COOLDOWN_US": 50000,
+   "K_REF": 0.8
+  }
+ },
+ {
+  "name": "nb_tinc0.6",
+  "params": {
+   "EDGE2": 1.0,
+   "SG_BOTH": 1,
+   "SG_TICKS": 4.0,
+   "SG_COOL_US": 2000000,
+   "MBO_AGE_W": 0.075,
+   "MBO_SH_W": 0.175,
+   "TAKE_TH_INC": 0.6,
+   "OPPQ_LO": 50,
+   "TAKE_COOLDOWN_US": 50000,
+   "K_REF": 0.8
+  }
+ },
+ {
+  "name": "nb_cd25k",
+  "params": {
+   "EDGE2": 1.0,
+   "SG_BOTH": 1,
+   "SG_TICKS": 4.0,
+   "SG_COOL_US": 2000000,
+   "MBO_AGE_W": 0.075,
+   "MBO_SH_W": 0.175,
+   "TAKE_TH_INC": 0.45,
+   "OPPQ_LO": 50,
+   "TAKE_COOLDOWN_US": 25000,
+   "K_REF": 0.8
+  }
+ },
+ {
+  "name": "nb_cd75k",
+  "params": {
+   "EDGE2": 1.0,
+   "SG_BOTH": 1,
+   "SG_TICKS": 4.0,
+   "SG_COOL_US": 2000000,
+   "MBO_AGE_W": 0.075,
+   "MBO_SH_W": 0.175,
+   "TAKE_TH_INC": 0.45,
+   "OPPQ_LO": 50,
+   "TAKE_COOLDOWN_US": 75000,
+   "K_REF": 0.8
+  }
+ },
+ {
+  "name": "nb_oppq30",
+  "params": {
+   "EDGE2": 1.0,
+   "SG_BOTH": 1,
+   "SG_TICKS": 4.0,
+   "SG_COOL_US": 2000000,
+   "MBO_AGE_W": 0.075,
+   "MBO_SH_W": 0.175,
+   "TAKE_TH_INC": 0.45,
+   "OPPQ_LO": 30,
+   "TAKE_COOLDOWN_US": 50000,
+   "K_REF": 0.8
+  }
+ },
+ {
+  "name": "nb_oppq70",
+  "params": {
+   "EDGE2": 1.0,
+   "SG_BOTH": 1,
+   "SG_TICKS": 4.0,
+   "SG_COOL_US": 2000000,
+   "MBO_AGE_W": 0.075,
+   "MBO_SH_W": 0.175,
+   "TAKE_TH_INC": 0.45,
+   "OPPQ_LO": 70,
+   "TAKE_COOLDOWN_US": 50000,
+   "K_REF": 0.8
+  }
+ },
+ {
+  "name": "nb_kref0.9",
+  "params": {
+   "EDGE2": 1.0,
+   "SG_BOTH": 1,
+   "SG_TICKS": 4.0,
+   "SG_COOL_US": 2000000,
+   "MBO_AGE_W": 0.075,
+   "MBO_SH_W": 0.175,
+   "TAKE_TH_INC": 0.45,
+   "OPPQ_LO": 50,
+   "TAKE_COOLDOWN_US": 50000,
+   "K_REF": 0.9
+  }
+ },
+ {
+  "name": "nb_emause90",
+  "params": {
+   "EDGE2": 1.0,
+   "SG_BOTH": 1,
+   "SG_TICKS": 4.0,
+   "SG_COOL_US": 2000000,
+   "MBO_AGE_W": 0.075,
+   "MBO_SH_W": 0.175,
+   "TAKE_TH_INC": 0.45,
+   "OPPQ_LO": 50,
+   "TAKE_COOLDOWN_US": 50000,
+   "K_REF": 0.8,
+   "MBO_EMA_US": 90000000
+  }
+ }
+]
