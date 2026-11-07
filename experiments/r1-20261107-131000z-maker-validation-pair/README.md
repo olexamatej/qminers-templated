@@ -4,7 +4,7 @@
 | --- | --- |
 | ID / kolo / autor | r1-20261107-131000z-maker-validation-pair / Round 1 / Matyas + Claude agent (na pokyn Matyase) |
 | Vetva | `experiments/r1-20261107-131000z-maker-validation-pair` |
-| Stav / rozhodnutie | `planned` / `pending` |
+| Stav / rozhodnutie | `completed` / `promote` C001 (validation, vývojová evidence); A2 `archive` |
 | Vytvorené | 2026-11-07 13:10 UTC |
 | Parent | Zmrazené train běhy C001 [`…e23134dc6c55`](../runs/20261107T123523886847Z-e23134dc6c55/outcome.json) a A2 [`…0f40e9192f74`](../runs/20261107T125746134776Z-0f40e9192f74/outcome.json) |
 | Baseline | C001 na stejném validation bloku |
@@ -24,4 +24,15 @@ Beze změny kódu; viz parent reporty.
 
 ## 3. Výsledky po spustení
 
-not run
+Spuštěno 13:12 UTC přes `experiment.py run --from <train-run> --split validation`: uložený kód/parametry/prostředí parentů, flat cold start s knihou z prefixu, EOF drain. Python 3.13.9, Python reference engine (zachycený zdroj parentů). [compare-validation.md](compare-validation.md), [diagnostics-validation.json](diagnostics-validation.json).
+
+| Run | Kandidát (parent) | PnL | Δ vs C001 | DD | Penalty | Fills / objem | Konc. inventory | Bloky 20 min | Markout 1 s / 10 s | Runtime |
+| --- | --- | ---: | ---: | ---: | ---: | --- | ---: | --- | --- | ---: |
+| [`…ca3f34244fe9`](../runs/20261107T131215916157Z-ca3f34244fe9/outcome.json) | C001 (`…e23134dc6c55`) | **88 384** | — | 697 | 0 | 5 956 / 528 506 | −100 | 43 908 · 44 476 | 0.153 / 0.165 | 17 s |
+| [`…8d575f266205`](../runs/20261107T131215916157Z-8d575f266205/outcome.json) | A2 (`…0f40e9192f74`) | 88 123 | −261 (−0.3 %) | 678 | 0 | 5 289 / 483 182 | −100 | 42 722 · 45 401 | 0.172 / 0.194 | 27 s |
+
+### Záver a rozhodnutie
+
+- Obě podmínky splněny (penalty 0, PnL > 0). A2 nevydělal víc než C001 → hypotéza o přínosu A2 **vyvrácena** na validation; rozdíl < 2 % → pravidlo vybírá jednodušší C001.
+- C001 drží tempo z train (train ~41 k / 20 min, validation ~44 k / 20 min). A2 má lepší markout na lot, ale menší objem; čistý efekt nulový.
+- Rozhodnutí: C001 (`strategies/inventory_market_maker.py`) je vybraný kandidát Round 1 podle validation; A2 archivovat. Použity 2 z 12 validačních konfigurací. Test neotevřen; jeho otevření (`final`) je samostatné rozhodnutí týmu a validation/test nejsou týmově neprohlédnuté.
