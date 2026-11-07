@@ -21,6 +21,21 @@ curl --fail-with-body "$RUNNER_URL/jobs" \
   --data-binary @strategy.py
 ```
 
+Open `RUNNER_URL` in a browser for the live dashboard. It refreshes every two
+seconds with node CPU usage, per-thread activity, memory, load and saved jobs.
+The table scrolls within the screen; search or filter it, then select a job for
+its metadata, live fold progress, metrics, errors and available timing profiles.
+Pause stops refreshes while inspecting a row. CPU and memory describe the whole
+allocated node, including compilation and preparation, rather than one strategy.
+`GET /status` provides the same authenticated telemetry as JSON.
+
+The dashboard is a gateway on compute-node loopback port 8767. It proxies the
+unchanged upload/result API to the evaluator; deploying it does not restart jobs.
+The current allocation uses upstream 8766; fresh `start.sh` deployments use 8765.
+The latest evaluator code from main is copied for new uploads; existing frozen
+jobs retain their original code. Evaluation caches remain isolated per upload;
+this deployment does not mount a writable cache shared by uploaded strategies.
+
 The response is HTTP 202 with `job` and `poll`. Read the result with:
 
 ```sh
