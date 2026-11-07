@@ -49,8 +49,24 @@ Feature-verification: L0 skutečný callback/matching kontrakt; L1 příklady a 
 
 ## 3. Skutečné výsledky a rozhodnutí
 
-Nové tržní diagnostiky a ekonomické běhy: **not run**. Rozhodnutí: pending.
+**Rozhodnutí: archive této implementace podle předem zapsaného gate.** Nové ekonomické běhy: 0; nové ekonomické PnL není změřené. První no-action diagnostika četla pouze prefix do1350s; žádná scored-fold ani full data.
+
+[diagnostic.json](diagnostic.json): 25459 zaznamenaných řádků, 24310 fit rows s konzervativním cutoffem u poslední zaznamenané změny midu. Všech 240454 původně přijatých insertových zpráv mělo CSV insert time rovný callback time; 62 patřilo k veřejně nejistému původu. Nula false-fresh v tomto prefixu vyvrací význam detector opravy zde, nikoli na celé R2 nebo jiné pásce. Lifecycle stále rozlišuje další osud opravdového insertu.
+
+| Korekce | Relativní změna MSE: 900–1050s / 1050–1200s / 1200–1350s | Gate |
+| --- | --- | --- |
+| Lifecycle | -0.377% / -0.677% / +0.176% | fail: jen1/3 lepší |
+| Původ | -1.112% / +6.499% / -0.747% | fail: poslední blok horší |
+| Obě | -1.625% / +6.343% / -0.845% | fail: poslední blok horší |
+
+Znaménko plus znamená nižší chybu. Tři vnitřní bloky jsou diagnostika residualu vůči původnímu fixed forecastu fitnutému na celém původním1350s prefixu; nejsou samostatnou kauzální ekonomickou validací původní baseline. Jejich selhání opravňuje zastavit tuto implementaci, nikoli vyvrátit veškerou možnou lifecycle informaci.
+
+Šest cílených testů prošlo. Parent zopakoval syntetické důkazy A/B/C včetně obou enginů. No-action recorder měl nulové send/cancel/modify pokusy (každý by vyvolal chybu), fills, volume i PnL. Runtime source zachycen v commitu c36b19de; baseline source je přesný179431stack. Žádný nový kandidát není promoted.
+
+Následující odlišná hypotéza: přecentrovaná cenová kotva; dostane samostatnou registraci, nebude přepsána jako dodatečné pokračování úspěchu tohoto pokusu.
 
 | UTC / pokus | Člen / model / effort | Co a proč | Skutečný výsledek |
 | --- | --- | --- | --- |
 | 22:21 registrace | Dominik Huml / gpt-6.1-sol / xhigh | První odlišný test po třech Astra/high auditech; současný serverový leader ověřen i source na novějším main | not run |
+
+| 22:26 prefix diagnostic | Dominik Huml / gpt-6.1-sol / xhigh | Lifecycle, origin a combined residuals, bez objednávek | všechny3 gate fail; archive, žádné serverové varianty |
