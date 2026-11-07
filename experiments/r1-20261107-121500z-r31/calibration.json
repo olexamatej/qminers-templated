@@ -1,0 +1,78 @@
+{
+  "book_rule": {
+    "eligible": "both market touches valid; buy iff bid_qty >= ask_qty; sell iff bid_qty <= ask_qty",
+    "opportunity": "valid positive side target before live-order/capacity checks",
+    "owners_tracked_separately": [
+      "market",
+      "user"
+    ],
+    "public_window": "distance < 20 ticks from full market+user best on each side",
+    "touch": "best visible market-only price; aggregate market quantity at that price"
+  },
+  "boundary_assertions": {
+    "all_applied_deltas_within_train": true,
+    "all_callbacks_in_train": true,
+    "callback_rows_match_t21_measured_events": true,
+    "input_event_hash_matches_d02_manifest": true,
+    "last_callback_matches_t21_last_market_event": true,
+    "nonnegative_market_user_and_total_quantities": true,
+    "nonzero_denominators": true,
+    "opportunity_plus_missing_equals_refresh_for_both_sides": true,
+    "t21_book_delta_hash_matches_outcome": true,
+    "timestamps_in_row_order_and_unique": true
+  },
+  "callback_timestamps_sha256_be_u64": "8b812064839f3700be0c505f4358d19a814442b43e6f89bd50aa6eb808402f25",
+  "counts": {
+    "callback_count": 2646627,
+    "delta_rows_applied_at_callbacks": 2686224,
+    "eligible_count": {
+      "buy": 34925,
+      "sell": 35012
+    },
+    "missing_touch_count": {
+      "buy": 4,
+      "sell": 10
+    },
+    "opportunity_count": {
+      "buy": 69930,
+      "sell": 69924
+    },
+    "refresh_count": 69934
+  },
+  "dataset_id": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+  "inputs": {
+    "d02_events_gzip": "/home/dev/.t3/worktrees/qminers-templated/t3-b9b03309/logs/campaign/d02/train-v1/events.csv.gz",
+    "d02_events_gzip_sha256": "993464fa3d582e974cd194db91840723c2b724a67a3d05f2abac6ef0000416ec",
+    "t21_book_deltas": "/home/dev/.t3/worktrees/qminers-templated/research-round1-dag-execution-20261107/logs/experiments/20261107T125520781258Z-7582baa6c91c/book_deltas.csv",
+    "t21_book_deltas_sha256": "68a289024dc0b9765ef0cc49b4e130b7cce4f3d4c27befafc3e6becce96f293b",
+    "t21_outcome_sha256": "293292c5ecc7c21d0490d7efd3e6d91ba75300b8107e128f4d8d97006b3f3e3f",
+    "t21_request_sha256": "cfe8c2ab48052e3c76c3dab93b3c4d32fd746d0fe1601eb7978d2949b207ee69",
+    "t21_run_id": "20261107T125520781258Z-7582baa6c91c"
+  },
+  "interval_us": {
+    "end_exclusive": 7200000000,
+    "start_inclusive": 8661
+  },
+  "method": "stream T21 book deltas in artifact row order through each D02 callback timestamp",
+  "output": {
+    "csv_path": "experiments/r1-20261107-121500z-r31/calibration.csv",
+    "csv_sha256": "1d1b897d507b9b410562b59d3063b7818be5b486044698f23a5de9acc6ad5457",
+    "script_sha256": "f9cfe50787453f3860d462660649c7361136ee64173ffa8f420aa3a6426df6ea"
+  },
+  "probability": {
+    "buy": 0.4994279994279994,
+    "sell": 0.5007150620673875
+  },
+  "probability_decimal": {
+    "buy": "0.49942799942799943",
+    "sell": "0.50071506206738747"
+  },
+  "refresh_rule": "first callback, then now_us >= previous_refresh_us + 100000; next = now_us + 100000",
+  "schema_version": 1,
+  "source": {
+    "t21_engine_snapshot_sha256": "2510c1df8577ec5207e74b9dd4e3f89edf7c42e951cf1cbff9f0af3b8e5da422",
+    "t21_source_commit": "79a77772e9f82cce51234c7366e5d0d755691d34",
+    "t21_strategy_path": "/home/dev/.t3/worktrees/qminers-templated/research-round1-dag-execution-20261107/experiments/runs/20261107T125520781258Z-7582baa6c91c/source/experiments/r1-20261107-121500z-t21/strategy.py",
+    "t21_strategy_snapshot_sha256": "8e922472fe2321b30efcac673d1e51536cdccb2a3222dba2405d596dfae6021a"
+  }
+}
