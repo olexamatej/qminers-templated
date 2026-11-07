@@ -69,6 +69,28 @@ class Fixture(unittest.TestCase):
 
 
 class SourceTests(Fixture):
+    def test_short_completed_run_can_have_no_pnl_standard_error(self):
+        directory, _, outcome = self.make_run('short')
+        outcome['metrics']['pnl_se'] = None
+        write(directory / 'outcome.json', outcome)
+        run = self.sources.runs()[0]
+        self.assertEqual(run.status, 'completed')
+        self.assertIsNone(run.metrics['pnl_se'])
+
+    def test_malformed_nested_metadata_stays_with_its_record(self):
+        self.make_run('good')
+        for name, field, value in [('badgit', 'git', []), ('badcommand', 'worker_command', {})]:
+            directory, request, _ = self.make_run(name)
+            request[field] = value
+            write(directory / 'request.json', request)
+        write(self.root / 'experiments/runs/good/notes/bad-time.json',
+              {'run': 'good', 'created_utc': {}, 'text': 'bad time', 'conclusion': 'comment'})
+        runs = {r.id: r for r in self.sources.runs()}
+        self.assertEqual(runs['good'].status, 'completed')
+        self.assertEqual(runs['good'].warnings, ['Poškozená poznámka'])
+        for name in ('badgit', 'badcommand'):
+            self.assertEqual(runs[name].status, 'corrupt_or_incomplete')
+
     def test_a1_all_attempt_states_and_corruptions_are_isolated(self):
         self.make_run('completed')
         self.make_run('failed', status='failed')
@@ -158,7 +180,8 @@ class SourceTests(Fixture):
 
     def test_a12_real_three_completed_zero_runs_and_note(self):
         sources = Sources(ROOT)
-        runs = sources.runs()
+        runs = [r for r in sources.runs()
+                if r.request.get('candidate', {}).get('candidate') == 'r0-tracker-smoke-C001']
         self.assertEqual(len(runs), 3)
         self.assertEqual([r.status for r in runs], ['completed'] * 3)
         self.assertEqual([r.metrics['pnl'] for r in runs], [0] * 3)

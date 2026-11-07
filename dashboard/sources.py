@@ -163,6 +163,11 @@ class Sources:
             raise ValueError('Chybí prostředí')
         if not value['environment'].get('python') or not value.get('account_mode'):
             raise ValueError('Chybí Python/account mode')
+        if not isinstance(value.get('git', {}), dict):
+            raise ValueError('Neplatná Git metadata')
+        if not isinstance(value.get('worker_command', []), list) or not all(
+                isinstance(arg, str) for arg in value.get('worker_command', [])):
+            raise ValueError('Neplatný worker command')
         number(value['timeout_seconds'])
         datetime.fromisoformat(value['created_utc'])
         checked_id(value['bundle'])
@@ -240,7 +245,11 @@ class Sources:
                         raise ValueError('Neznámý stav')
                     if outcome['status'] == 'completed':
                         for name in METRICS:
+                            if name == 'pnl_se' and outcome['metrics'][name] is None:
+                                continue
                             number(outcome['metrics'][name])
+                        if not isinstance(outcome.get('output_sha256', {}), dict):
+                            raise ValueError('Neplatné hashe výstupů')
                         for name in RISK:
                             number(outcome['execution_config'][name])
                         result_json = read_json(directory / 'result.json')
@@ -264,7 +273,8 @@ class Sources:
                     try:
                         note = read_json(path)
                         if (note['run'] != run.id or note['conclusion'] not in
-                                ('supported', 'refuted', 'inconclusive', 'comment') or not isinstance(note['text'], str)):
+                                ('supported', 'refuted', 'inconclusive', 'comment') or not isinstance(note['text'], str)
+                                or not isinstance(note.get('created_utc'), str)):
                             raise ValueError('Neplatná poznámka')
                         run.notes.append(note)
                     except (ValueError, OSError, KeyError, TypeError):

@@ -66,14 +66,14 @@ class AppTests(Fixture):
     def test_a10_real_labels_provenance_and_eof(self):
         app = create_app(ROOT)
         client = app.server.test_client()
-        runs = Sources(ROOT).runs()
-        run = runs[0]
-        response = callback(client, app, encode({'run': run.id, 'baseline': run.id}))
+        run = next(r for r in Sources(ROOT).runs()
+                   if r.request.get('candidate', {}).get('candidate') == 'r0-tracker-smoke-C001')
+        response = callback(client, app, encode({'dataset': run.dataset, 'run': run.id, 'baseline': run.id}))
         text = json.dumps(response, ensure_ascii=False)
         for expected in ('sekundové vzorky', 'nejde o nezávislé obchody', 'VČETNĚ EOF', 'syntetické přiřazení', 'actual_end_us', 'check', run.request['dataset']['provenance']):
             self.assertIn(expected, text)
         self.assertNotIn('EOF doběh příkazů po posledním eventu není', text)
-        response = callback(client, app, '?tab=trh')
+        response = callback(client, app, encode({'dataset': run.dataset, 'tab': 'trh'}))
         text = json.dumps(response, ensure_ascii=False)
         self.assertIn('5750 bodů', text)
         self.assertIn('bid_visible', text)
