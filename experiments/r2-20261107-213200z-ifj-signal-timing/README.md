@@ -11,7 +11,7 @@ Stav práce přebíráme z [evidence kampaně](../../research/ifj_astra_20261107
 
 | Fáze | Stav |
 | --- | --- |
-| Příprava | Čeká |
+| Příprava | Běží |
 | Měření | Čeká |
 | Vyhodnocení | Čeká |
 | Začlenění | Čeká |
