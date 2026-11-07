@@ -113,6 +113,8 @@ def compare(store, runs, baseline):
     requests = {identifier: store.request(identifier) for identifier in identifiers}
     if any(r['final'] or r['segment']['name'] == 'test' for r in requests.values()):
         raise ValueError('Final/test runs are excluded from development comparisons')
+    if any(r.get('evidence_origin') == 'remote-http-client-receipt-v1' for r in requests.values()):
+        raise ValueError('Remote HTTP receipts lack original worker provenance; a verified comparison is unavailable')
     rows = []
     context = None
     for identifier, request in requests.items():
