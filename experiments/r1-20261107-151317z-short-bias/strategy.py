@@ -87,8 +87,13 @@ class HybridMarketMaker(BaseStrategy):
     QA_PRED_TH = 0.0          # ... unless side * pred exceeds this
     USE_QMM_FAIR = True
 
-    def __init__(self):
+    def __init__(self, **params):
+        """Optional keyword overrides of existing class constants (runner `params`)."""
         super().__init__()
+        for k, v in params.items():
+            if not hasattr(type(self), k):
+                raise AttributeError(k)
+            setattr(self, k, v)
         self.inv = 0
         # order id -> [sign, price, remaining, state, kind]; state 0 sent, 1 resting, 2 cancel sent
         self.orders = {}
