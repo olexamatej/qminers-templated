@@ -26,78 +26,55 @@ Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou
 | [20261107T130010829022Z-60e73184540f](../runs/20261107T130010829022Z-60e73184540f/outcome.json) | r1-20261107-125300z-alpha-mm-combos-P07 | — | 362e8208 / train | Dokončeno | 246366 | 899 | 0 |
 | [20261107T130010829646Z-b6f402401872](../runs/20261107T130010829646Z-b6f402401872/outcome.json) | r1-20261107-125300z-alpha-mm-combos-R05 | — | 362e8208 / train | Dokončeno | 213140 | 1305 | 0 |
 | [20261107T131215916157Z-8d575f266205](../runs/20261107T131215916157Z-8d575f266205/outcome.json) | r1-20261107-125300z-alpha-mm-combos-A2 | — | 362e8208 / validation | Dokončeno | 88123 | 678 | 0 |
+| [20261107T140510300495Z-ae1e8c676aac](../runs/20261107T140510300495Z-ae1e8c676aac/outcome.json) | r1-20261107-135300z-imported-replays-I117 | — | 362e8208 / train | Dokončeno | 245851 | 899 | 0 |
+| [20261107T140608169470Z-3c2f83fdae44](../runs/20261107T140608169470Z-3c2f83fdae44/outcome.json) | r1-20261107-135300z-imported-replays-I117 | — | 362e8208 / validation | Dokončeno | 88384 | 697 | 0 |
+| [20261107T140614039229Z-c0773f6d78b9](../runs/20261107T140614039229Z-c0773f6d78b9/outcome.json) | r1-20261107-135300z-imported-replays-I119 | — | 362e8208 / train | Dokončeno | 248473 | 1017 | 0 |
+| [20261107T140702650287Z-467f1d514a1c](../runs/20261107T140702650287Z-467f1d514a1c/outcome.json) | r1-20261107-135300z-imported-replays-I119 | — | 362e8208 / validation | Dokončeno | 88123 | 678 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
 
-| Pole | Hodnota |
-| --- | --- |
-| ID / kolo / autor | r1-20261107-125300z-alpha-mm-combos / Round 1 / Matyas + Claude agent |
-| Vetva | `experiments/r1-20261107-125300z-alpha-mm-combos` |
-| Vytvorené / aktualizované | 2026-11-07 12:53 UTC / 13:10 UTC |
-| Parent a zdroje | [inventory-mm-audit](../r1-20261107-123100z-inventory-mm-audit/README.md) C001; predikce z [ridge-mid-signal](../r1-20261107-125300z-ridge-mid-signal/README.md) (koeficienty zmrazené z fit bloku `[0, 80 min)`). Kampaň T21 (imbalance filtr), T22 (OFI filtr), R27 (velikost/ladder), R31 (náhodný filtr) – zde nezávislý pokus, vlastnictví uzlů nepřebírá. |
-| Baseline | C001 InventoryMarketMaker, run [`20261107T123523886847Z-e23134dc6c55`](../runs/20261107T123523886847Z-e23134dc6c55/outcome.json), stejný dataset/split/engine/prostředí; no-trade [`…481792756873`](../runs/20261107T123523886770Z-481792756873/outcome.json) |
-| Experimentálny / povýšený kód | [strategy.py](strategy.py) (r1), [strategy_r2.py](strategy_r2.py) (r2, + `pull_mode`) / none |
+Importováno ze zachovaných Git objektů bez změny původních větví. Vybraná verze: `9ce05c3a6a1259fb88c65a533f4150af4cfd631d` z `refs/remotes/origin/main`; výběr podle nejnovějšího timestampu commitu, všechny ostatní verze zachovány.
 
-## 1. Hypotéza
+## Hypotéza
 
 **Pokud C001 maker použije kauzální predikci mid za 1 s k posunu kotací, stažení ohrožené strany nebo k IOC výstupu z pozice, pak na posledních 40 min train (mimo fit predikce) vydělá víc než C001 se stejným risk capem ±100, protože se vyhne fillům těsně před nepříznivým pohybem.**
 
-Jedna standalone strategie `AlphaMarketMaker` s flagy; `pred` = ridge predikce z ridge-mid-signal vložená jako literály. Kandidáti (parametry předem pevné, žádné ladění podle výsledků):
+Přesné původní kritérium a původní závěry: [nezměněný archiv](archive/20261107-before-train-eval.md).
 
-| Kandidát | Mechanismus | Parametry |
-| --- | --- | --- |
-| A0 | Reimplementace C001 v nové třídě (kontrola parity) | lot 200, cap 100, improve 1, edge 0.5 |
-| A1 alpha-skew | fair = mid + `k`·pred | k = 1.0 |
-| A2 alpha-pull | nekotovat/zrušit bid při pred < −θ, ask při pred > +θ | θ = 0.5 ticku |
-| A3 ladder | kapacita rozdělená: 50 lotů na ceně kotace + 50 lotů o 1 tick hlouběji | lot 50, 2 úrovně |
-| A4 taker exit | při \|inv\| ≥ 50 a pred proti pozici ≥ spread: IOC na protější touch, max \|inv\| | — |
-| C12 | A1 + A2 | |
-| C123 | A1 + A2 + A3 | |
-| C1234 | A1 + A2 + A3 + A4 | |
+## Mechanismus
 
-- Kritérium (primární): součet PnL bloků 5–6 (80–120 min train, mark-to-market z `pnl.csv`) > C001 (40 757 + 44 851 = **85 608**), penalty 0, cap ±100 zachován, runtime ≤ 900 s. Sekundárně celý train (obsahuje fit blok predikce → in-sample, jen informativně), 1s/10s markout, objem.
-- Ablace: A0 vs C001 ověří parity; A1/A2/A3/A4 samostatně oddělují efekt; pokud A2 projde, doplní se náhodný pull se stejnou mírou stažení (R31) jako nový kandidát s odkazem na tento výsledek.
-- Data: Round 1 train only, validation/test zavřené.
+Typ: `strategy`. Zdrojové varianty, závislosti, parametry a fit/test entrypointy jsou v [konkrétním manifestu](../../research/train_eval_20261107/imports/r1-20261107-125300z-alpha-mm-combos/manifest.json). Historická implementace není automaticky potvrzený predikční signál.
 
-## 2. Čo funguje a ako to funguje
+## Podmínky a metriky
 
-- `AlphaMarketMaker`: logika C001 + `FeatureState` doslova z ridge-mid-signal + `pred = INTERCEPT + Σ COEF·x` (literály, fit blok 0–80 min). Všechny mechanismy defaultně vypnuté.
-- [test_strategy.py](test_strategy.py): 2 testy – kód příznaků je v obou strategiích doslovně shodný s testovaným `features.py`, koeficienty přesně odpovídají `fit-report.json`. PASS. Strategie bez zakázaných konstrukcí, 10 kB, ~54–61 s na 2.65 M eventů.
-- A0 reprodukuje C001 přesně (PnL, fills, objem, DD shodné) → rozdíly ostatních kandidátů patří jejich mechanismu.
-- Pozorovaný mechanismus: PnL ≈ objem × edge na lot. Signál zvyšuje edge na lot (A1 markout 0.34 vs 0.13), ale každé stažení/posun ztrácí místo ve frontě a objem (A1 −60 % objemu). Vyplatí se jen řídké, silné stažení (A2, |pred| > 0.5 ≈ 7 % času).
-- **Revize 2 (kontrola R31):** stejné časování stažení, jen strana podle signálu / opačná / náhodná (LCG seed 1 po epizodách). Odděluje informaci o směru od samotného snížení aktivity. `strategy_r2.py` je kopie s přidaným `pull_mode`; r1 kandidáti zůstávají reprodukovatelní z uložených `source/`.
-- Selhání: ladder (A3) staví druhou úroveň za frontu a ztrácí objem; taker exit (A4) téměř nespouští (pred ≤ −spread je vzácné při spreadu 1 tick); kombinace sčítají ztráty objemu.
+Společný Round 1 dataset `362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940`; train `[8661,7200000000)` µs, eval/validation `[7200000000,9600000000)` µs. Fit, scaling a výběr parametrů pouze na train; vyhodnocení zmrazeného artefaktu na eval. Přímo autorizované vyhodnocení všech metod nahrazuje dřívější limit12 eval konfigurací. Test `[9600000000,11999999026)` µs se neotevírá.
 
-## 3. Výsledky po spustení
+Trading: stejný nativní engine a společné účetnictví; PnL, drawdown, penalty, fills/matche/lots, pozice, runtime a explicitní risk. Predikce navíc vyžaduje label/horizont, počty, missing/purge a naivní baseline. Technické kontroly nemají smyšlený obchodní PnL. Oracle se označuje jako nekauzální reference; nepovažuje se za strategii.
 
-Dataset `362e8208…`, pouze train `[8661, 7200000000)` µs, engine 5 ms / FIFO / depth 20 / ±100, stejné prostředí jako C001. Bloky = přírůstky sekundové PnL po 20 min; **b5+b6 = 80–120 min = primární metrika mimo fit predikce**. Úplné tabulky: [compare-train.md](compare-train.md), [compare-train-r2.md](compare-train-r2.md), [diagnostics-train.json](diagnostics-train.json), [diagnostics-train-r2.json](diagnostics-train-r2.json).
+## Výsledky a závěr
 
-| Kandidát | Run | Celý train PnL | b5+b6 | Δ b5+b6 vs C001 | Fills / objem | Markout 1 s / 10 s | Penalty |
-| --- | --- | ---: | ---: | ---: | --- | --- | ---: |
-| C001 (baseline) | [`…e23134dc6c55`](../runs/20261107T123523886847Z-e23134dc6c55/outcome.json) | 245 851 | 85 608 | — | 17 800 / 1 571 277 | 0.128 / 0.145 | 0 |
-| A0 parita | [`…5c08d7728d52`](../runs/20261107T125746134885Z-5c08d7728d52/outcome.json) | 245 851 | 85 608 | 0 | 17 800 / 1 571 277 | 0.128 / 0.145 | 0 |
-| A1 skew k=1 | [`…a9f243d9b0aa`](../runs/20261107T125746135253Z-a9f243d9b0aa/outcome.json) | 208 096 | 72 806 | −12 802 | 5 202 / 623 802 | 0.336 / 0.325 | 0 |
-| **A2 pull θ=0.5** | [`…0f40e9192f74`](../runs/20261107T125746134776Z-0f40e9192f74/outcome.json) | **248 473** | **88 854** | **+3 246** | 16 108 / 1 455 840 | 0.149 / 0.160 | 0 |
-| A3 ladder 2×50 | [`…49f6b63ad270`](../runs/20261107T125746135798Z-49f6b63ad270/outcome.json) | 182 801 | 64 496 | −21 112 | 23 981 / 844 171 | 0.219 / 0.204 | 0 |
-| A4 taker exit | [`…02903c017e20`](../runs/20261107T125746137134Z-02903c017e20/outcome.json) | 246 122 | 85 372 | −236 | 17 981 / 1 578 520 | 0.128 / 0.144 | 0 |
-| C12 | [`…53d7468a5387`](../runs/20261107T125746137835Z-53d7468a5387/outcome.json) | 174 034 | 60 119 | −25 489 | 4 199 / 540 472 | 0.315 / 0.331 | 0 |
-| C123 | [`…f43ec054b9aa`](../runs/20261107T125746134765Z-f43ec054b9aa/outcome.json) | 120 936 | 43 782 | −41 826 | 7 015 / 287 168 | 0.415 / 0.416 | 0 |
-| C1234 | [`…aa97968173c4`](../runs/20261107T125746138017Z-aa97968173c4/outcome.json) | 121 247 | 43 290 | −42 318 | 7 014 / 288 028 | 0.416 / 0.415 | 0 |
-| r2 P05 signál (parita s A2) | [`…a50a817351f2`](../runs/20261107T130010827212Z-a50a817351f2/outcome.json) | 248 473 | 88 854 | +3 246 | 16 108 / 1 455 840 | 0.149 / 0.160 | 0 |
-| r2 R05 náhodná strana | [`…b6f402401872`](../runs/20261107T130010829646Z-b6f402401872/outcome.json) | 213 140 | 77 905 | −7 703 | 16 146 / 1 459 100 | 0.116 / 0.128 | 0 |
-| r2 F05 opačná strana | [`…1806a587c40d`](../runs/20261107T130010828596Z-1806a587c40d/outcome.json) | 188 125 | 67 629 | −17 979 | 16 095 / 1 457 040 | 0.098 / 0.113 | 0 |
-| r2 P03 (post-hoc) | [`…f48e9d4fcb81`](../runs/20261107T130010827129Z-f48e9d4fcb81/outcome.json) | 225 693 | 80 353 | −5 255 | 10 128 / 1 017 720 | 0.216 / 0.214 | 0 |
-| r2 P07 (post-hoc) | [`…60e73184540f`](../runs/20261107T130010829022Z-60e73184540f/outcome.json) | 246 366 | 86 083 | +475 | 17 446 / 1 549 100 | 0.131 / 0.147 | 0 |
-| r2 P10 (post-hoc) | [`…30a022ebeb3b`](../runs/20261107T130010827791Z-30a022ebeb3b/outcome.json) | 246 181 | 85 736 | +128 | 17 756 / 1 567 830 | 0.129 / 0.145 | 0 |
+<!-- train-eval-canonical:begin -->
+Aktuální kanonické TRAIN → EVAL vyhodnocení; historické alternativy jsou archivované.
 
-A2 bloky: 38 374 · 36 782 · 43 095 · 41 368 · 42 378 · 46 476 (C001: 39 934 · 36 907 · 42 619 · 40 783 · 40 757 · 44 851) → nad C001 ve 4/6 blocích, oba hodnoticí bloky nad.
+Typ: `strategy`; kandidát: `r1-20261107-135300z-imported-replays-I117`; parametry `{}`.
 
-### Záver a rozhodnutie
+| Část | Stav / konkrétní důkaz | PnL | DD sampled | Penalty | Fills ID / matche / lots | Koncová I | Runtime s |
+| --- | --- | ---: | ---: | ---: | --- | ---: | ---: |
+| TRAIN | [completed](../runs/20261107T140510300495Z-ae1e8c676aac/outcome.json) | 245851 | 899 | 0 | 17800 / 29853 / 1571277 | 49 | 56.035 |
+| EVAL | [completed](../runs/20261107T140608169470Z-3c2f83fdae44/outcome.json) | 88384 | 697 | 0 | 5956 / 9939 / 528506 | -100 | 21.7757 |
 
-- r1 podpořeno pouze pro A2: b5+b6 88 854 > 85 608, penalty 0, cap ±100, runtime 59 s. Ostatní mechanismy a všechny kombinace hypotézu vyvrátily.
-- r2 podpořeno: P05 přesně reprodukuje A2 a pořadí P05 88 854 > R05 77 905 > F05 67 629 s F05 < C001 → směr predikce nese informaci (~+11 k vs náhodná strana), samotné stahování stojí ~−8 k kvůli ztrátě fronty. Čistý přínos +3.8 % na hodnoticích blocích je malý.
-- θ: 0.3 přetahuje, 0.7/1.0 ≈ C001; 0.5 je zatím nejlepší, ale výběr je post-hoc na již použitém bloku.
-- Nevíme: zda +3 k přežije validation; rozdíl je v řádu variability mezi bloky (C001 bloky 36.9–44.9 k).
-- Rozhodnutí: `pending`. Doporučený validation shortlist: C001 (jednodušší) a A2 (`strategy.py`, `pull_theta=0.5`); při shodě dle pravidla kampaně preferovat jednodušší C001. Nic nepovýšeno do `strategies/`.
-- Další pokus: stahovat bez ztráty fronty – `modify` na menší velikost (zachovává prioritu) místo cancel, a predikce pro horizont doby čekání ve frontě; příp. pull jen pro část velikosti.
+Naměřený PnL TRAIN **245851**, EVAL **88384**. Jde o různě dlouhá pevná okna; absolutní PnL mezi okny neurčuje zlepšení strategie. Žádné doladění na EVAL.
+
+[Úplné metriky a evidence všech 78 ID](../../research/train_eval_20261107/results.json) · [Společný přehled](../../research/train_eval_20261107/README.md). EVAL je `[7200,9600)` s; žádný reserved TEST. Historický full-tape přístup je doložen, nejde o unseen garanci.
+<!-- train-eval-canonical:end -->
+
+## Historie a důkazy
+
+- [Souběžný report z remote main před sloučením](archive/20261107-remote-before-train-eval-merge.md); zachován v původním znění.
+
+- [Původní report](archive/20261107-before-train-eval.md); SHA-256 `566fd13b7e4925b2f2fb15e82a5b3706d7438bc8ccb686233b036492b738c440`.
+- Všechny další zachované verze jsou v `archive/version-<git-blob>.md`.
+- [Přesné importované zdroje, konfigurace a původ](../../research/train_eval_20261107/imports/r1-20261107-125300z-alpha-mm-combos/manifest.json).
+- [Všechny importované metody](../../research/train_eval_20261107/imports/runnable-inventory.json).
+- Relativní cesty uvnitř přesných archivů se vztahují k původnímu adresáři experimentu.

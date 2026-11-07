@@ -1,0 +1,10 @@
+{
+  "train_pnl": [
+    1515.0,
+    978.0,
+    817.0
+  ],
+  "winner": 1,
+  "criterion": "max train PnL; first pair on tie",
+  "selected_source_sha256": "e330e562e0fa85930c71874376280354f646b88dfdb3ac934b7483c304a9cf5a"
+}

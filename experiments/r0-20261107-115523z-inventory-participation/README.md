@@ -9,73 +9,57 @@ Kdo / model / reasoning effort: neuvedeno.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T140411319974Z-09a12d27629e](../runs/20261107T140411319974Z-09a12d27629e/outcome.json) | r1-20261107-135300z-imported-replays-I078 | — | 362e8208 / train | Dokončeno | 6829 | 3608 | 0 |
+| [20261107T140436353506Z-ab46c2e40d69](../runs/20261107T140436353506Z-ab46c2e40d69/outcome.json) | r1-20261107-135300z-imported-replays-I078 | — | 362e8208 / validation | Dokončeno | 2454 | 549 | 0 |
+| [20261107T140721634416Z-f0390d4b4f5e](../runs/20261107T140721634416Z-f0390d4b4f5e/outcome.json) | r1-20261107-135300z-imported-replays-I076 | — | 362e8208 / train | Dokončeno | 5773 | 1768 | 0 |
+| [20261107T140746164859Z-b5909eca7f25](../runs/20261107T140746164859Z-b5909eca7f25/outcome.json) | r1-20261107-135300z-imported-replays-I076 | — | 362e8208 / validation | Dokončeno | 2454 | 549 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
 
-| Pole | Hodnota |
-| --- | --- |
-| ID / round / author | r0-20261107-115523z-inventory-participation / playground / Codex |
-| Branch | `experiments/r0-20261107-115523z-inventory-participation` |
-| Status / decision | blocked / pending (technical implementation verified; economics awaits baseline03) |
-| Parent | [verified lifecycle](../r0-20261107-114016z-order-lifecycle/README.md), commit 2de69a9, strategy SHA ee393f116bd64799b008e4062635c669de658998e0e5a0c1df58b82a0a86e912 |
-| Economic baseline | [03 one-lot](../r0-20261107-114338z-one-lot-passive/README.md): measured frozen evidence unavailable at registration |
-| Artifact | [strategy.py](strategy.py); no promotion |
+Importováno ze zachovaných Git objektů bez změny původních větví. Vybraná verze: `b4bddcb49484a7be420e79ad054beb7d9eeb32d6` z `refs/remotes/origin/experiments/finalization-09-12-20261107`; výběr podle nejnovějšího timestampu commitu, všechny ostatní verze zachovány.
 
-## 1. Hypotéza
+## Hypotéza
 
 Participation/size skew lowers adding-side exposure and improves net PnL; soft25/50/75 train-only choice.
 
-No predictive model. H90, integer q>=1 only with capacity. Each mechanism has its own branch/worktree. Separate controls disable participation, price skew and IOC; size comparison fixes all three off. No factorial sweep. Risk success uses strict PnL criterion, no loss tolerance: zero penalty, correct ledger, positive aggregate delta and delta in BOTH later blocks, positive net PnL at q1. IOC additionally requires lower drawdown or terminal liquidation cost; prevention of nonexistent penalty is insufficient. Size needs positive q1 economics and nonnegative PnL/volume at all declared sizes, without claiming exact scalability.
+Přesné původní kritérium a původní závěry: [nezměněný archiv](archive/20261107-before-train-eval.md).
 
-Data protocol: copied split-plan.json from 03; bundled sample is previously inspected development data of unknown round. Train only fitting/selection; two isolated causal-prefix validation windows; final80–100% reserved and never run. Common5s warmup, no pre-window trading, EOF pending drain disclosed. If baseline03 evidence is absent, implement/test independently but do not tune/run economic comparisons or claim promotion.
+## Mechanismus
 
-## 2. Čo funguje a ako to funguje
+Typ: `strategy`. Zdrojové varianty, závislosti, parametry a fit/test entrypointy jsou v [konkrétním manifestu](../../research/train_eval_20261107/imports/r0-20261107-115523z-inventory-participation/manifest.json). Historická implementace není automaticky potvrzený predikční signál.
 
-Technically verified in contracts-05; economic mechanism unverified. Reuse pinned lifecycle ledger and conservative per-side reservations, including sends/cancels/modifies and IOC. Same-price keep and reduction use existing-order capacity; new sends use remaining room. No tape-end flatten. See strategy.py parameters. Original reports preserved; CORE §5.3/7/10 and simulator source are authority for accounting/execution.
+## Podmínky a metriky
 
-Parameters: `participation_enabled=True`, H90,q1. soft25/50/75; default50. q=min(base,max(0,soft-signedI),capacity). At q1 adding-side participation stops at soft. Existing keep/reduction uses its own capacity including its reservation.
+Společný Round 1 dataset `362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940`; train `[8661,7200000000)` µs, eval/validation `[7200000000,9600000000)` µs. Fit, scaling a výběr parametrů pouze na train; vyhodnocení zmrazeného artefaktu na eval. Přímo autorizované vyhodnocení všech metod nahrazuje dřívější limit12 eval konfigurací. Test `[9600000000,11999999026)` µs se neotevírá.
 
-The standalone file has one no-argument BaseStrategy subclass and only public simulator imports. Inherited reference ledger preserves fill-only accounting and pending modify quantity; max16 active IDs. It assumes engine private events are delivered exactly once. Market snapshot filtering cannot recover prices hidden by own orders. No unknown-tape-end flatten. Configuring soft75 is legal without panic; panic ordering is validated only when valve is enabled.
+Trading: stejný nativní engine a společné účetnictví; PnL, drawdown, penalty, fills/matche/lots, pozice, runtime a explicitní risk. Predikce navíc vyžaduje label/horizont, počty, missing/purge a naivní baseline. Technické kontroly nemají smyšlený obchodní PnL. Oracle se označuje jako nekauzální reference; nepovažuje se za strategii.
 
-[diagnostics.py](diagnostics.py) observes private-event timing for time-weighted inventory, q95 and time above100, public/private sampled drawdown, terminal sweep contribution, PnL/volume, visible own share, all-trade volume share including EOF user matches, fill midpoint markout5ms with explicit observation delay/EOF censoring, and IOC send-best slippage/midpoint concession/volume. Diagnostics are local research helpers and are not imported by the strategy. Full matched counterfactual shared-book change is **not implemented**; consumed IOC market volume and observed depth share are proxies. Drawdown misses extrema between public/private events. Slippage references send-time visible market liquidity, not a promise of fill cost.
+## Výsledky a závěr
 
-## 3. Výsledky po spustení
+<!-- train-eval-canonical:begin -->
+Aktuální kanonické TRAIN → EVAL vyhodnocení; historické alternativy jsou archivované.
 
-**Technical implementation verified; economic comparison: not run.** Baseline03 is registered but has no frozen measured report/artifact on main at registration. Own alpha-off control is implemented; its equivalence to future baseline03 is unverified. To continue economics, pin measured03 source/hash, establish execution equivalence (or report this as a separate maker), then run the declared train and both validation windows. Final80–100% remains reserved; no sample replay/calibration/holdout use occurred here. No promote/archive economic decision is manufactured; `blocked / pending` records this concrete prerequisite.
+Typ: `strategy`; kandidát: `r1-20261107-135300z-imported-replays-I076`; parametry `{}`.
 
-| Evidence | Actual result |
-| --- | --- |
-| [contracts-05](runs/contracts-05/stderr.txt) | 12/12 pass on final source; ledger parity with real engine, reservation races, partial IOC residual, EOF fill, integer capacity, soft75 and invalid-panic guard |
-| [direct engine results](runs/contracts-05/engine-results.json) | EOF IOC risk case I78, volume82; partial IOC residual I1; fill during cancel latency I2; all penalty0; exact synthetic tapes and local diagnostics retained |
-| [smoke-02 baseline](runs/smoke-02-baseline/result.json) / [candidate](runs/smoke-02-candidate/result.json) | Both PnL+2, delta0, volume2, fills2, finalI0, absI q95=1, penalty0. q1 CLI integration only; IOC does not trigger and higher thresholds are not exercised by this fixture |
-| [prior contracts-02](runs/contracts-02/stderr.txt) / [contracts-04](runs/contracts-04/stderr.txt) | 9/9 and 12/12 pass; preserved intermediate snapshots |
-| smoke-01 baseline/candidate | Both PnL+2, delta0, penalty0 on preceding guard version; retained, not overwritten |
+| Část | Stav / konkrétní důkaz | PnL | DD sampled | Penalty | Fills ID / matche / lots | Koncová I | Runtime s |
+| --- | --- | ---: | ---: | ---: | --- | ---: | ---: |
+| TRAIN | [completed](../runs/20261107T140721634416Z-f0390d4b4f5e/outcome.json) | 5773 | 1768 | 0 | 22222 / 22222 / 22222 | 24 | 22.4268 |
+| EVAL | [completed](../runs/20261107T140746164859Z-b5909eca7f25/outcome.json) | 2454 | 549 | 0 | 7388 / 7388 / 7388 | 18 | 14.0036 |
 
-Each run has exact command, immutable snapshot, data/source/engine/lock hashes, Python version, code revision, elapsed seconds, exit code and stdout/stderr. CLI runs preserve original result.json/metadata.json/pnl.csv. Direct contracts preserve SimulationResult dumps and exact synthetic tapes rather than inventing CLI metadata. Reports cannot infer scalable profit or private robustness from these fixtures. IOC risk fixture deliberately buys80 as a scripted inventory seed; it is a contract test, not the default q1 trading strategy.
+Naměřený PnL TRAIN **5773**, EVAL **2454**. Jde o různě dlouhá pevná okna; absolutní PnL mezi okny neurčuje zlepšení strategie. Žádné doladění na EVAL.
 
-### Reproduction
+[Úplné metriky a evidence všech 78 ID](../../research/train_eval_20261107/results.json) · [Společný přehled](../../research/train_eval_20261107/README.md). EVAL je `[7200,9600)` s; žádný reserved TEST. Historický full-tape přístup je doložen, nejde o unseen garanci.
+<!-- train-eval-canonical:end -->
 
-From repository root, Python3.13 and uv.lock dependencies:
+## Historie a důkazy
 
-```bash
-PYTHONPATH=. .venv/bin/python experiments/r0-20261107-115523z-inventory-participation/test_strategy.py
-.venv/bin/python experiments/r0-20261107-115523z-inventory-participation/run_evidence.py contracts-retest-01
-.venv/bin/python experiments/r0-20261107-115523z-inventory-participation/run_smoke.py smoke-retest-01
-```
+- [Souběžný report z remote main před sloučením](archive/20261107-remote-before-train-eval-merge.md); zachován v původním znění.
 
-Runners refuse to overwrite run directories; use new IDs. Direct test writes engine-results.json beside the test, so immutable retained evidence should be produced through run_evidence.py. Actual original absolute commands and timings are in `runs/*/command.txt` and `provenance.json`; their worktrees remain available. For economic isolated windows after baseline03 is pinned, use [validated harness](../r0-20261107-114016z-validation-harness/harness.py) with this split-plan.json and an explicit alpha-off matched baseline. No trade before activation; exact prefix and EOF-drain semantics must remain identical.
-
-### Attempts and limitations
-
-- Registered before measurement, isolated branch/worktree per mechanism; original reports and other work untouched.
-- contracts-02: initial contracts passed; contracts-04 added diagnostic checks and saved direct engine results. Risk experiment also retains contracts-01 failed helper probe (wrong engine attribute), corrected to `_inventory`/`_cash`, plus contracts-03 12/12 pass.
-- Code review found soft75 was incorrectly rejected even with panic disabled. Fixed guard and added regression; final contracts-05 and smoke-02 pass. No economic tuning followed.
-- [sources.json](sources.json) pins original hypothesis documents and reference implementation; organizer/API behavior is distinguished from proposed economics.
-- train-fitted median/selected soft, economic drawdown, IOC benefit, replay-size effect, validation deltas and private robustness: **not run / unknown**. Technical scripts and policy controls are ready; no profitable contribution claimed.
-- No promotion, push, submission or final selection. Private repo/antoninkriz Read access remains unverified.
-
-## Round 1 retest 2026-11-07
-
-Aktuálne merania, kontroly a obmedzenia: [prevzatie plánov 01–12](../r1-20261107-133000z-plans-evaluation/README.md), [úplná train tabuľka](../r1-20261107-133000z-plans-evaluation/results.md). Pôvodná evidencia vyššie zostáva historická; žiadna nová promotion tohto artefaktu.
+- [Původní report](archive/20261107-before-train-eval.md); SHA-256 `2081211aa75bfb25e540378f579a30d43da0c8ee05553ba208d3d4d88e9f0132`.
+- Všechny další zachované verze jsou v `archive/version-<git-blob>.md`.
+- [Přesné importované zdroje, konfigurace a původ](../../research/train_eval_20261107/imports/r0-20261107-115523z-inventory-participation/manifest.json).
+- [Všechny importované metody](../../research/train_eval_20261107/imports/runnable-inventory.json).
+- Relativní cesty uvnitř přesných archivů se vztahují k původnímu adresáři experimentu.

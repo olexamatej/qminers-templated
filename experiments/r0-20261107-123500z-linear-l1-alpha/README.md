@@ -9,31 +9,58 @@ Kdo / model / reasoning effort: neuvedeno.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T140456927707Z-d179c61f6988](../runs/20261107T140456927707Z-d179c61f6988/outcome.json) | r1-20261107-135300z-imported-replays-I115 | — | 362e8208 / train | Dokončeno | 3280 | 47 | 0 |
+| [20261107T140538769598Z-ba6409e69bd9](../runs/20261107T140538769598Z-ba6409e69bd9/outcome.json) | r1-20261107-135300z-imported-replays-I115 | — | 362e8208 / validation | Dokončeno | 1113 | 31 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
 
-Status: completed / archive (functional prototype; economics pending). Registered on isolated local integration main before measurements.
-Parent: r0-20261107-121533z-linear-l1-alpha (unimplemented handoff registration); integration parent: handoff 01–08.
+Importováno ze zachovaných Git objektů bez změny původních větví. Vybraná verze: `b4bddcb49484a7be420e79ad054beb7d9eeb32d6` z `refs/remotes/origin/experiments/finalization-09-12-20261107`; výběr podle nejnovějšího timestampu commitu, všechny ostatní verze zachovány.
 
-## Hypothesis
+## Hypotéza
+
 Functional linear-l1-alpha can meet the handoff technical contract. Economic acceptance requires positive matched deltas on two preregistered future-data validation blocks and zero penalty. No promotion before that evidence.
 
-## Mechanism and protocol
-Synthetic engineering data only now. No Round 1 or historical validation access. Fixed ridge alpha=1, horizon=50ms after 5ms, no grid; max top3 occupied-price ranks with common visible-price intersection deltas and missing masks. Midpoint last-observation at target, max staleness=10ms; censor beyond split or empty book. Train-only standardization. QAS qty1/H90/soft25 slopes .025/.120, hysteresis .30 and optional QI .65*spread*QI/2 clipped 2.5. GLFT audit H20/qty1, fixed-arrival fallback; no ODE or new intensity fitting. Paired controls share execution and cap. Integration candidate inventory-only QAS provisionally, fallback frozen soft25.
+Přesné původní kritérium a původní závěry: [nezměněný archiv](archive/20261107-before-train-eval.md).
 
-All new-data runs require manifest, origin/archive+CSV hash, access disclosure, chronological locked train/validation/final, purged labels, trial budget 1/model, prefix reconstruction and standard EOF drain. Final stays closed until shortlist frozen.
+## Mechanismus
 
-## Actual results
-NOT RUN. Technical tests and actual-engine synthetic smoke pending. Economic new-data comparison NOT RUN. Full production resource limits and server sandbox unverified. No submission or push authorized.
+Typ: `train-fit-export`. Zdrojové varianty, závislosti, parametry a fit/test entrypointy jsou v [konkrétním manifestu](../../research/train_eval_20261107/imports/r0-20261107-123500z-linear-l1-alpha/manifest.json). Historická implementace není automaticky potvrzený predikční signál.
 
-## Implemented mechanism and actual technical results
+## Podmínky a metriky
 
-Code: [`finalization_tools/learn.py`](../../finalization_tools/learn.py), [`features.py`](../../finalization_tools/features.py), local standalone execution template `template.py`. QI plus correctly signed exponentially accumulated OFI and market–market signed flow, both decayed with real dt, tau250ms and normalized by current L1 mean depth. Empty/crossed books reset state; dt0 has decay1. Fixed alpha1 ridge and single-QI ridge control fit standardization/intercept on train only. No nonlinear model or grid. Target mid(t+55ms)-mid(t+5ms), last observation <=target including all rows at equal target time; max staleness10ms. Empty observations and target>=segment end censor. Features see causal prefixes; labels never cross splits. 4 learning tests PASS including offline matrix/scalar/runtime parity for levels1/3. Synthetic model JSON and standalone files live in integration evidence; they are engineering examples, not user-data weights. CLI supports prepare/export/fit/runtime/score and paired comparison.
+Společný Round 1 dataset `362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940`; train `[8661,7200000000)` µs, eval/validation `[7200000000,9600000000)` µs. Fit, scaling a výběr parametrů pouze na train; vyhodnocení zmrazeného artefaktu na eval. Přímo autorizované vyhodnocení všech metod nahrazuje dřívější limit12 eval konfigurací. Test `[9600000000,11999999026)` µs se neotevírá.
 
-Evidence: [integration technical04](../r0-20261107-123500z-integration-artifacts/evidence/technical-04/summary.json). Economic results on forthcoming user data: **NOT RUN**. No promotion.
+Trading: stejný nativní engine a společné účetnictví; PnL, drawdown, penalty, fills/matche/lots, pozice, runtime a explicitní risk. Predikce navíc vyžaduje label/horizont, počty, missing/purge a naivní baseline. Technické kontroly nemají smyšlený obchodní PnL. Oracle se označuje jako nekauzální reference; nepovažuje se za strategii.
 
-## Round 1 retest 2026-11-07
+## Výsledky a závěr
 
-Aktuálne merania, kontroly a obmedzenia: [prevzatie plánov 01–12](../r1-20261107-133000z-plans-evaluation/README.md), [úplná train tabuľka](../r1-20261107-133000z-plans-evaluation/results.md). Pôvodná evidencia vyššie zostáva historická; žiadna nová promotion tohto artefaktu.
+<!-- train-eval-canonical:begin -->
+Aktuální kanonické TRAIN → EVAL vyhodnocení; historické alternativy jsou archivované.
+
+Typ: `train-fit-export`; kandidát: `r1-20261107-135300z-imported-replays-I115`; parametry `{}`.
+
+| Část | Stav / konkrétní důkaz | PnL | DD sampled | Penalty | Fills ID / matche / lots | Koncová I | Runtime s |
+| --- | --- | ---: | ---: | ---: | --- | ---: | ---: |
+| TRAIN | [completed](../runs/20261107T140456927707Z-d179c61f6988/outcome.json) | 3280 | 47 | 0 | 10923 / 10923 / 10923 | -1 | 39.3014 |
+| EVAL | [completed](../runs/20261107T140538769598Z-ba6409e69bd9/outcome.json) | 1113 | 31 | 0 | 3641 / 3641 / 3641 | -3 | 19.961 |
+
+Naměřený PnL TRAIN **3280**, EVAL **1113**. Jde o různě dlouhá pevná okna; absolutní PnL mezi okny neurčuje zlepšení strategie. Žádné doladění na EVAL.
+
+- Source and exporter preserved; fit/export requires existing train/eval split adapter, not a missing model implementation.
+- Review train_fit_commands and refit only Round1 train; preserved historical embedded weights/thresholds are historical variants, not newly fitted Round1 models.
+
+[Úplné metriky a evidence všech 78 ID](../../research/train_eval_20261107/results.json) · [Společný přehled](../../research/train_eval_20261107/README.md). EVAL je `[7200,9600)` s; žádný reserved TEST. Historický full-tape přístup je doložen, nejde o unseen garanci.
+<!-- train-eval-canonical:end -->
+
+## Historie a důkazy
+
+- [Souběžný report z remote main před sloučením](archive/20261107-remote-before-train-eval-merge.md); zachován v původním znění.
+
+- [Původní report](archive/20261107-before-train-eval.md); SHA-256 `842d4e087fb6ed6d120760107b770d02abfc88c569dee0880f5158e085f622e8`.
+- Všechny další zachované verze jsou v `archive/version-<git-blob>.md`.
+- [Přesné importované zdroje, konfigurace a původ](../../research/train_eval_20261107/imports/r0-20261107-123500z-linear-l1-alpha/manifest.json).
+- [Všechny importované metody](../../research/train_eval_20261107/imports/runnable-inventory.json).
+- Relativní cesty uvnitř přesných archivů se vztahují k původnímu adresáři experimentu.

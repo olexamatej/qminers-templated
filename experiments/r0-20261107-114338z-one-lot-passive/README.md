@@ -9,71 +9,55 @@ Kdo / model / reasoning effort: neuvedeno.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T140411262027Z-ee1c4fca6bda](../runs/20261107T140411262027Z-ee1c4fca6bda/outcome.json) | r1-20261107-135300z-imported-replays-I043 | — | 362e8208 / train | Dokončeno | 1021 | 2323 | 0 |
+| [20261107T140439895482Z-2404fa68a870](../runs/20261107T140439895482Z-2404fa68a870/outcome.json) | r1-20261107-135300z-imported-replays-I043 | — | 362e8208 / validation | Dokončeno | 2454 | 549 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
 
-Status: **completed / archive**. Sample development evidence retained; no `strategies/` promotion, submission, final-selection change or push.
-Branch: `experiments/r0-20261107-114338z-one-lot-passive`. Registered main: `1a83d78`.
-Parent: no-trade starter; new independent ledger.
-Code: [strategy.py](strategy.py). Frozen source SHA-256: `f024068be460063d3a53580167afaf24ff606a5f80512de42398f7dbaf7785a9`.
+Importováno ze zachovaných Git objektů bez změny původních větví. Vybraná verze: `b4bddcb49484a7be420e79ad054beb7d9eeb32d6` z `refs/remotes/origin/experiments/finalization-09-12-20261107`; výběr podle nejnovějšího timestampu commitu, všechny ostatní verze zachovány.
 
-## 1. Hypotéza
+## Hypotéza
 
 Correct one-lot best bid/ask maker earns positive net PnL versus no-trade in both later blocks.
 
-**Baseline:** No-trade template at registration revision.
+Přesné původní kritérium a původní závěry: [nezměněný archiv](archive/20261107-before-train-eval.md).
 
-**Parameters and preregistered selection:** qty1,H90,no alpha/IOC/soft skew. Same-price keep; cancel/readd after confirmation. No parameter tuning.
+## Mechanismus
 
-**Success criterion:** correct private ledger, zero penalty, positive aggregate delta and positive delta in BOTH later validation blocks; trading candidate also positive net PnL vs no-trade at qty1; signal needs fill-quality evidence. Failures/sparse evidence archive; no profitability assumed.
+Typ: `strategy`. Zdrojové varianty, závislosti, parametry a fit/test entrypointy jsou v [konkrétním manifestu](../../research/train_eval_20261107/imports/r0-20261107-114338z-one-lot-passive/manifest.json). Historická implementace není automaticky potvrzený predikční signál.
 
-**Data/protocol:** [split-plan.json](split-plan.json) fixes hash and40/60/80% chronological boundaries. Bundled sample provenance unknown, previously inspected aggregates; development evidence only. Common5s train warmup; validation uses entire causal prefix, zero prior trading/inventory. Standard isolated-prefix inclusive E plus EOF pending drain; not continuous-live PnL. Final80-100% NEVER run in this batch. Fit/choose only train, freeze before both validation windows; purge post-latency labels. Full file byte hash and prior known endpoints do not inspect final trading outcomes.
+## Podmínky a metriky
 
+Společný Round 1 dataset `362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940`; train `[8661,7200000000)` µs, eval/validation `[7200000000,9600000000)` µs. Fit, scaling a výběr parametrů pouze na train; vyhodnocení zmrazeného artefaktu na eval. Přímo autorizované vyhodnocení všech metod nahrazuje dřívější limit12 eval konfigurací. Test `[9600000000,11999999026)` µs se neotevírá.
 
-## 2. Čo funguje a ako to funguje
+Trading: stejný nativní engine a společné účetnictví; PnL, drawdown, penalty, fills/matche/lots, pozice, runtime a explicitní risk. Predikce navíc vyžaduje label/horizont, počty, missing/purge a naivní baseline. Technické kontroly nemají smyšlený obchodní PnL. Oracle se označuje jako nekauzální reference; nepovažuje se za strategii.
 
-Observed implementation: standalone one `BaseStrategy` subclass, quantity1, H90, no predictive alpha, no IOC and no price skew. Market orders at the best visible market price are aggregated. Valid two-sided uncrossed books quote their best bid/ask. Missing/crossed sides cancel existing accepted quotes. Same price keeps FIFO. A changed price sends cancel and waits for confirmation and another public callback before replacement. Pending sends and pending cancels keep their residual reservation; at most one order per side and two records total. Private per-match fills alone update inventory/cash; late failed cancels cannot resurrect terminal IDs. No tuple deduplication of distinct equal-valued fills. Cancellation of pending sends waits for acceptance and a subsequent public callback. LIMIT can take after latency; role volumes below measure this.
+## Výsledky a závěr
 
-soft_cap=0 disables skew. No economic parameter tuning.
+<!-- train-eval-canonical:begin -->
+Aktuální kanonické TRAIN → EVAL vyhodnocení; historické alternativy jsou archivované.
 
-Technical evidence: [five lifecycle tests](../r0-20261107-114338z-one-lot-passive/test_strategy.py) passed, including pending reservations, fill during cancel/late reject, FIFO against the real engine, empty/crossed books, H90/soft gate, and prefix warmup guard. [stderr](../r0-20261107-114338z-one-lot-passive/test-stderr.txt) preserves the result. The external plan02 contract was reviewed at source2df2e49; no unverified dependency was imported into the standalone strategy. The first10s diagnostic had38 private ledger checks and exact CLI/observer result parity. Each economic run additionally asserts private inventory/cash parity, <=one slot/side and each worst-case exposure <=90. Full result dictionaries from separate official CLI and read-only observer replays matched for every run.
+Typ: `strategy`; kandidát: `r1-20261107-135300z-imported-replays-I014`; parametry `{}`.
 
-[split-plan.json](split-plan.json) defines exact train5s activation and later windows. Prefix reconstruction preserves the book; zero prior trading/inventory makes the window score isolated. Standard EOF pending drain is included. The observer captures before/after drain, terminal sweep and the exact internal final time. Public post-fill midpoint markout is the first callback **at/after** fill+5/50/250ms, with actual delay, coverage and missing/end censoring recorded; it is not executable liquidation or a price at exactly the target timestamp. Cash+inventory-at-anchor, inventory drift and terminal sweep-minus-mid are separate diagnostics, not causal profit attribution. Official abs inventory q95 includes the inactive zero prefix; active-period TW |I| and maximum |I| are separately retained. Drawdown uses engine1s samples plus endpoint and can miss intrasecond excursions. Wall runtime includes local process contention.
+| Část | Stav / konkrétní důkaz | PnL | DD sampled | Penalty | Fills ID / matche / lots | Koncová I | Runtime s |
+| --- | --- | ---: | ---: | ---: | --- | ---: | ---: |
+| TRAIN | [completed](../runs/20261107T135942821122Z-ff72d9bb892b/outcome.json) | 6829 | 3608 | 0 | 22264 / 22264 / 22264 | 64 | 28.9309 |
+| EVAL | [completed](../runs/20261107T140014005437Z-7424b930a699/outcome.json) | 2454 | 549 | 0 | 7388 / 7388 / 7388 | 18 | 16.4515 |
 
-Reusable code stays in experiments; source has only allowed simulator imports and bounded persistent state. Signal followers may copy the frozen alpha-off engine and must retain their own matched alpha-off control. No claim of deployed server equivalence or private-data robustness.
+Naměřený PnL TRAIN **6829**, EVAL **2454**. Jde o různě dlouhá pevná okna; absolutní PnL mezi okny neurčuje zlepšení strategie. Žádné doladění na EVAL.
 
-## 3. Výsledky po spustení
+[Úplné metriky a evidence všech 78 ID](../../research/train_eval_20261107/results.json) · [Společný přehled](../../research/train_eval_20261107/README.md). EVAL je `[7200,9600)` s; žádný reserved TEST. Historický full-tape přístup je doložen, nejde o unseen garanci.
+<!-- train-eval-canonical:end -->
 
-All runs below exited0, penalty0 and exact observer/official CLI parity. `fills` counts distinct filled IDs, whereas diagnostics separately count maker/taker matches and volumes.
+## Historie a důkazy
 
-| Window / role / run | PnL | Delta vs matched baseline | Fills / volume | Final I / official abs q95 | Active TW abs I / max abs I | Sampled drawdown | CLI wall s |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| train / no_trade / [20261107T115508-f07003cc06](runs/20261107T115508-f07003cc06/result.json) | 0 | — | 0 / 0 | 0 / 0 | 0.000 / 0 | 0 | 12.50 |
-| train / maker / [20261107T115521-f358f0d4a4](runs/20261107T115521-f358f0d4a4/result.json) | 1856 | +1856 | 4286 / 4286 | 44 / 68 | 43.877 / 75 | 1005 | 35.22 |
-| validation1 / no_trade / [20261107T120943-8b7d4a24dd](runs/20261107T120943-8b7d4a24dd/result.json) | 0 | — | 0 / 0 | 0 / 0 | 0.000 / 0 | 0 | 27.81 |
-| validation2 / no_trade / [20261107T120944-a51145744a](runs/20261107T120944-a51145744a/result.json) | 0 | — | 0 / 0 | 0 / 0 | 0.000 / 0 | 0 | 36.74 |
-| validation1 / maker / [20261107T121045-cf96808679](runs/20261107T121045-cf96808679/result.json) | 1182 | +1182 | 2179 / 2179 | -43 / 41 | 28.872 / 56 | 554 | 37.12 |
-| validation2 / maker / [20261107T121105-eabc39a526](runs/20261107T121105-eabc39a526/result.json) | 1308 | +1308 | 2184 / 2184 | 4 / 13 | 7.907 / 23 | 64 | 41.84 |
+- [Souběžný report z remote main před sloučením](archive/20261107-remote-before-train-eval-merge.md); zachován v původním znění.
 
-Matched IDs/settings are in [comparisons.json](comparisons.json), complete measurements and diagnostics in [metrics.json](metrics.json), and every immutable run contains exact strategy/source snapshots, literal command, source/data/prefix/environment hashes, original result/metadata/pnl/stdout/stderr, runtime/exit status and compact diagnostics. Initial train provenance used pending baseline labels while controls ran concurrently; comparisons.json resolves those exact IDs without editing historical artifacts. Engine SHA dictionaries, data, prefix, windows, endpoint, settings and lockfile all match; branch HEADs differ because experiments are isolated. Every setting is explicit5ms/20ticks/100/1000/10000. Data CSV SHA256 is `dd4e00e281abe50c9a19e16c147ccbc0b5b69835fee567f00136402ef1e01d08`, bundled source/round unknown and previously inspected in aggregate. Data and bulk logs remain ignored/shared locally; reproduction requires that input.
-
-Later validation deltas are +1182 and +1308, aggregate +2490. The maker met the preregistered local sample economic criterion against no-trade.
-
-Decision: **archive**. The available data are development sample of unknown origin; passing local criteria does not establish an appropriate private-round contribution or justify production promotion. Preserve the working mechanism and all wins/losses for fresh-data evaluation. No final80–100% trading or diagnostics were run. No additional tuning was attempted after validation, and no unmeasured private robustness is claimed.
-
-### Reproduction
-
-Use Python3.13 from repository root, with dependencies matching uv.lock. `harness.py run split-plan.json <train|validation1|validation2> strategy.py <NEW-RUN-DIRECTORY>` creates a fresh immutable official CLI snapshot; `observe.observe(new_run)` performs the separate parity-checked local diagnostic replay. Keep source `on_warmup` present. The exact original command for each CLI execution is in its command.txt. Helpers were pinned from technical plan01 sourceef123e4; custom read-only observe.py and the untouched engine are separately archived. [Tooling/source provenance](../r0-20261107-114338z-one-lot-passive/tooling-provenance.json) records hashes, parent commits and original research-report hashes. No network is required for strategy execution.
-
-### Attempts and checkpoints
-
-- f1f9f4a: freeze alpha-off maker before measurements; f923c4f: targeted tests and pinned observer/harness.
-- a0ca357: freeze every preregistered skew setting;0d6eac6: train-only soft25 selection.
-- 6c025f9 /7808e94: preserve all train controls/sweep evidence. All three settings and the first10s technical diagnostic remain discoverable.
-- Later validation: frozen source only, no tuning, exact two windows; final commit delegated to root because this worker's .git remained read-only.
-
-## Round 1 retest 2026-11-07
-
-Aktuálne merania, kontroly a obmedzenia: [prevzatie plánov 01–12](../r1-20261107-133000z-plans-evaluation/README.md), [úplná train tabuľka](../r1-20261107-133000z-plans-evaluation/results.md). Pôvodná evidencia vyššie zostáva historická; žiadna nová promotion tohto artefaktu.
+- [Původní report](archive/20261107-before-train-eval.md); SHA-256 `3be79d1a93003b4c0b9e2d3b792285c6a0b21cad9b1b4c451eb3c8ab6db12a67`.
+- Všechny další zachované verze jsou v `archive/version-<git-blob>.md`.
+- [Přesné importované zdroje, konfigurace a původ](../../research/train_eval_20261107/imports/r0-20261107-114338z-one-lot-passive/manifest.json).
+- [Všechny importované metody](../../research/train_eval_20261107/imports/runnable-inventory.json).
+- Relativní cesty uvnitř přesných archivů se vztahují k původnímu adresáři experimentu.

@@ -1,0 +1,2785 @@
+{
+  "archived_historical_variants": 121,
+  "authorization": "User requests all experiments train then eval; previous12configuration validation budget superseded; reserved test remains closed.",
+  "baseline": {
+    "eval_run": "20261107T134802220028Z-7ad4b55dbcea",
+    "train_run": "20261107T132848833821Z-654d9030eca3"
+  },
+  "candidates": [
+    {
+      "aliases": [
+        {
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+          "experiment": "r0-20261107-114016z-order-lifecycle",
+          "hypothesis_revision": "r0-20261107-114016z-order-lifecycle-r1",
+          "imported_path": "research/train_eval_20261107/imports/r0-20261107-114016z-order-lifecycle/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/runs/contract-01/strategy.py",
+          "original_candidate": null,
+          "original_path": "experiments/r0-20261107-114016z-order-lifecycle/runs/contract-01/strategy.py",
+          "original_sha256": "ee393f116bd64799b008e4062635c669de658998e0e5a0c1df58b82a0a86e912",
+          "params": {},
+          "seed": 0,
+          "source_aliases": [
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114016z-order-lifecycle",
+              "path": "experiments/r0-20261107-114016z-order-lifecycle/runs/contract-01/strategy.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114016z-order-lifecycle",
+              "path": "experiments/r0-20261107-114016z-order-lifecycle/runs/contract-02/strategy.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114016z-order-lifecycle",
+              "path": "experiments/r0-20261107-114016z-order-lifecycle/runs/contract-03/strategy.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114016z-order-lifecycle",
+              "path": "experiments/r0-20261107-114016z-order-lifecycle/runs/smoke-candidate-01/strategy.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114016z-order-lifecycle",
+              "path": "experiments/r0-20261107-114016z-order-lifecycle/strategy.py"
+            }
+          ]
+        }
+      ],
+      "artifacts": [],
+      "candidate": "r1-20261107-135300z-imported-replays-I001",
+      "canonical_reports": [
+        "r0-20261107-114016z-order-lifecycle"
+      ],
+      "config": "experiments/configs/r1-20261107-135300z-imported-replays-I001.json",
+      "dependency_sha256": {},
+      "effective_params": {},
+      "hypothesis_revision": "r0-20261107-114016z-order-lifecycle-r1",
+      "identity": "334a980f26374effacd25f9157782939e81fdc601363904f57eefc2907a6d0e4",
+      "params": {},
+      "reuse": {
+        "candidate": "r1-20261107-135300z-imported-replays-I001",
+        "eval_run": "20261107T135958741347Z-b04c098acb1d",
+        "train_run": "20261107T135902161661Z-2521acebd193"
+      },
+      "seed": 0,
+      "selected_class": "LifecycleStrategy",
+      "source_sha256": {
+        "build_native.py": "01fa2f86481104b8adc68fd6ea3ebebb8692a73388c37527e5740011342c1dca",
+        "experiment.py": "57b8bfb0d2ad7a0c8d9ad7a1b1658ff4314db2e256b5ec9d3e03fcd85756116d",
+        "experiment_tools/__init__.py": "f894e59a85654d2c402e141ad70fcbbff21863a72f8d5e6b01f37b2807bf413a",
+        "experiment_tools/catalog.py": "5397d6a7337685890540a7022b7e2cb409ceff637e15cbaad9a42c5c9165bf1d",
+        "experiment_tools/models.py": "f0d1f9381f57f8556d2ac28d3f9cfc786317bb8bbf9b71d04a5192825a3c4716",
+        "experiment_tools/runner.py": "97ccde78984215cf5d22131e1fb9f31523ca04084c3aebf98848fb02b0491f87",
+        "experiment_tools/store.py": "216339426a92152a2f18bf70df84b3b226232eb666eb47aefb95656bd138f9e5",
+        "experiment_tools/workflow.py": "684770cf46693d9488525648330e237ad1ef7043110c1aed2251e1045b141eee",
+        "pyproject.toml": "cfddf512b55bb61536b4419e59540f9aa3d51f9faeb1b84caa05e3454982fd2b",
+        "research/train_eval_20261107/imported-source/ee393f116bd64799b008e4062635c669de658998e0e5a0c1df58b82a0a86e912.py": "ee393f116bd64799b008e4062635c669de658998e0e5a0c1df58b82a0a86e912",
+        "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+        "simulator/_engine_native.cpython-313-x86_64-linux-gnu.so": "1f8d1f8367d8821b0d4c1b80e7cc380636c217c8dd5212e073b9d0084af551da",
+        "simulator/_engine_native.pxd": "524c7b522cf3689102997ba358b81210df1c58cccacd25cc2a40d53bfc061cbf",
+        "simulator/_engine_native_helpers.pxi": "f343bc86b2b1861be1484033a422cb71ab7f1ea6263275c558a05c9b4fec64f8",
+        "simulator/_models_native.cpython-313-x86_64-linux-gnu.so": "3ce0ef79049d7d8a92d9c914ef536fd537de2a85f336393b340516524442ea40",
+        "simulator/_models_native.pxd": "3f31d27a5304bf2e83c48e41376ccede014c7c7273e180b2998d048508d100aa",
+        "simulator/_native_manifest.py": "a113f15defe91a8db92ab7bd0855d94136106f5e7212656ab9ea84b3b370b8fe",
+        "simulator/_strategy_native.cpython-313-x86_64-linux-gnu.so": "038db721645e7e7e2022a7b26c3a2e3d5f122fde984d973c790b8b284bce1f18",
+        "simulator/_strategy_native.pyx": "8b7513fc82d17d6175853e4a8431fe7f74dc7def85e05ce56630d6b57e04c3e6",
+        "simulator/_trend_native.cpython-313-x86_64-linux-gnu.so": "9e4e7f202b4a26b33a39625d6ebe7d9ba0e8a0fbf7b071987c4991f4884d2843",
+        "simulator/_trend_native.pyx": "27e255e81c360be22eddbf877508c9b2c0958e9a48ebbc31bd1c08e22ee5272f",
+        "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+        "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+        "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+        "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+        "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+        "uv.lock": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0"
+      },
+      "strategy": "research/train_eval_20261107/imported-source/ee393f116bd64799b008e4062635c669de658998e0e5a0c1df58b82a0a86e912.py",
+      "strategy_sha256": "ee393f116bd64799b008e4062635c669de658998e0e5a0c1df58b82a0a86e912",
+      "training_provenance": "Archived constants/embedded fitted coefficients retained unchanged; this replay does not refit historical models. Validation is a transfer evaluation, not evidence of fresh training."
+    },
+    {
+      "aliases": [
+        {
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+          "experiment": "r0-20261107-114016z-validation-harness",
+          "hypothesis_revision": "r0-20261107-114016z-validation-harness-r1",
+          "imported_path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114601-95506b53c4/source.py",
+          "original_candidate": null,
+          "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114601-95506b53c4/source.py",
+          "original_sha256": "1998b790b7670b9a311a1986daec5552aa886bd448cc1a322199af11fbe3415e",
+          "params": {},
+          "seed": 0,
+          "source_aliases": [
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114016z-validation-harness",
+              "path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114601-95506b53c4/source.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114016z-validation-harness",
+              "path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-9f8f9828a7/source.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114016z-validation-harness",
+              "path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114625-1228a1b081/source.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114016z-validation-harness",
+              "path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114646-3e575f8413/source.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114016z-validation-harness",
+              "path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114728-29a63639a9/source.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114016z-validation-harness",
+              "path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-a50fd23e50/source.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114016z-validation-harness",
+              "path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114747-18a269bb4d/source.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114016z-validation-harness",
+              "path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114806-5144c6c685/source.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114016z-validation-harness",
+              "path": "experiments/r0-20261107-114016z-validation-harness/strategy.py"
+            }
+          ]
+        }
+      ],
+      "artifacts": [],
+      "candidate": "r1-20261107-135300z-imported-replays-I002",
+      "canonical_reports": [
+        "r0-20261107-114016z-validation-harness"
+      ],
+      "config": "experiments/configs/r1-20261107-135300z-imported-replays-I002.json",
+      "dependency_sha256": {},
+      "effective_params": {},
+      "hypothesis_revision": "r0-20261107-114016z-validation-harness-r1",
+      "identity": "f954584b190b7eba75c4b87490c0b464f5ba61277cf2d04708c2587890f623fa",
+      "params": {},
+      "reuse": {
+        "candidate": "r1-20261107-135300z-imported-replays-I002",
+        "eval_run": "20261107T135921129911Z-04504f665ed1",
+        "train_run": "20261107T135902180591Z-8d572d012fb2"
+      },
+      "seed": 0,
+      "selected_class": "NoTrade",
+      "source_sha256": {
+        "build_native.py": "01fa2f86481104b8adc68fd6ea3ebebb8692a73388c37527e5740011342c1dca",
+        "experiment.py": "57b8bfb0d2ad7a0c8d9ad7a1b1658ff4314db2e256b5ec9d3e03fcd85756116d",
+        "experiment_tools/__init__.py": "f894e59a85654d2c402e141ad70fcbbff21863a72f8d5e6b01f37b2807bf413a",
+        "experiment_tools/catalog.py": "5397d6a7337685890540a7022b7e2cb409ceff637e15cbaad9a42c5c9165bf1d",
+        "experiment_tools/models.py": "f0d1f9381f57f8556d2ac28d3f9cfc786317bb8bbf9b71d04a5192825a3c4716",
+        "experiment_tools/runner.py": "97ccde78984215cf5d22131e1fb9f31523ca04084c3aebf98848fb02b0491f87",
+        "experiment_tools/store.py": "216339426a92152a2f18bf70df84b3b226232eb666eb47aefb95656bd138f9e5",
+        "experiment_tools/workflow.py": "684770cf46693d9488525648330e237ad1ef7043110c1aed2251e1045b141eee",
+        "pyproject.toml": "cfddf512b55bb61536b4419e59540f9aa3d51f9faeb1b84caa05e3454982fd2b",
+        "research/train_eval_20261107/imported-source/1998b790b7670b9a311a1986daec5552aa886bd448cc1a322199af11fbe3415e.py": "1998b790b7670b9a311a1986daec5552aa886bd448cc1a322199af11fbe3415e",
+        "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+        "simulator/_engine_native.cpython-313-x86_64-linux-gnu.so": "1f8d1f8367d8821b0d4c1b80e7cc380636c217c8dd5212e073b9d0084af551da",
+        "simulator/_engine_native.pxd": "524c7b522cf3689102997ba358b81210df1c58cccacd25cc2a40d53bfc061cbf",
+        "simulator/_engine_native_helpers.pxi": "f343bc86b2b1861be1484033a422cb71ab7f1ea6263275c558a05c9b4fec64f8",
+        "simulator/_models_native.cpython-313-x86_64-linux-gnu.so": "3ce0ef79049d7d8a92d9c914ef536fd537de2a85f336393b340516524442ea40",
+        "simulator/_models_native.pxd": "3f31d27a5304bf2e83c48e41376ccede014c7c7273e180b2998d048508d100aa",
+        "simulator/_native_manifest.py": "a113f15defe91a8db92ab7bd0855d94136106f5e7212656ab9ea84b3b370b8fe",
+        "simulator/_strategy_native.cpython-313-x86_64-linux-gnu.so": "038db721645e7e7e2022a7b26c3a2e3d5f122fde984d973c790b8b284bce1f18",
+        "simulator/_strategy_native.pyx": "8b7513fc82d17d6175853e4a8431fe7f74dc7def85e05ce56630d6b57e04c3e6",
+        "simulator/_trend_native.cpython-313-x86_64-linux-gnu.so": "9e4e7f202b4a26b33a39625d6ebe7d9ba0e8a0fbf7b071987c4991f4884d2843",
+        "simulator/_trend_native.pyx": "27e255e81c360be22eddbf877508c9b2c0958e9a48ebbc31bd1c08e22ee5272f",
+        "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+        "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+        "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+        "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+        "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+        "uv.lock": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0"
+      },
+      "strategy": "research/train_eval_20261107/imported-source/1998b790b7670b9a311a1986daec5552aa886bd448cc1a322199af11fbe3415e.py",
+      "strategy_sha256": "1998b790b7670b9a311a1986daec5552aa886bd448cc1a322199af11fbe3415e",
+      "training_provenance": "Archived constants/embedded fitted coefficients retained unchanged; this replay does not refit historical models. Validation is a transfer evaluation, not evidence of fresh training."
+    },
+    {
+      "aliases": [
+        {
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+          "experiment": "r0-20261107-114338z-l1-ofi",
+          "hypothesis_revision": "r0-20261107-114338z-l1-ofi-r1",
+          "imported_path": "research/train_eval_20261107/imports/r0-20261107-114338z-l1-ofi/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-l1-ofi/candidate-tau1000000.py",
+          "original_candidate": null,
+          "original_path": "experiments/r0-20261107-114338z-l1-ofi/candidate-tau1000000.py",
+          "original_sha256": "f1425af14d2177352ad6b91252aaa94bdb8efc22bdb3e5c429e062ff29aacc18",
+          "params": {},
+          "seed": 0,
+          "source_aliases": [
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114338z-l1-ofi",
+              "path": "experiments/r0-20261107-114338z-l1-ofi/candidate-tau1000000.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114338z-l1-ofi",
+              "path": "experiments/r0-20261107-114338z-l1-ofi/runs/20261107T121035-f0cb90239f/source.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114338z-l1-ofi",
+              "path": "experiments/r0-20261107-114338z-l1-ofi/runs/20261107T121404-37d1db55ea/source.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114338z-l1-ofi",
+              "path": "experiments/r0-20261107-114338z-l1-ofi/runs/20261107T121428-d2fb8f0ed0/source.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114338z-l1-ofi",
+              "path": "experiments/r0-20261107-114338z-l1-ofi/strategy.py"
+            }
+          ]
+        }
+      ],
+      "artifacts": [],
+      "candidate": "r1-20261107-135300z-imported-replays-I008",
+      "canonical_reports": [
+        "r0-20261107-114338z-l1-ofi"
+      ],
+      "config": "experiments/configs/r1-20261107-135300z-imported-replays-I008.json",
+      "dependency_sha256": {},
+      "effective_params": {},
+      "hypothesis_revision": "r0-20261107-114338z-l1-ofi-r1",
+      "identity": "07787e76de92dfb6a68103db2f12e9b61b13aad2017e93904989265da3810b1c",
+      "params": {},
+      "reuse": {
+        "candidate": "r1-20261107-135300z-imported-replays-I008",
+        "eval_run": "20261107T135944456740Z-2c4cadd747ef",
+        "train_run": "20261107T135902131021Z-f0102083928a"
+      },
+      "seed": 0,
+      "selected_class": "PassiveMaker",
+      "source_sha256": {
+        "build_native.py": "01fa2f86481104b8adc68fd6ea3ebebb8692a73388c37527e5740011342c1dca",
+        "experiment.py": "57b8bfb0d2ad7a0c8d9ad7a1b1658ff4314db2e256b5ec9d3e03fcd85756116d",
+        "experiment_tools/__init__.py": "f894e59a85654d2c402e141ad70fcbbff21863a72f8d5e6b01f37b2807bf413a",
+        "experiment_tools/catalog.py": "5397d6a7337685890540a7022b7e2cb409ceff637e15cbaad9a42c5c9165bf1d",
+        "experiment_tools/models.py": "f0d1f9381f57f8556d2ac28d3f9cfc786317bb8bbf9b71d04a5192825a3c4716",
+        "experiment_tools/runner.py": "97ccde78984215cf5d22131e1fb9f31523ca04084c3aebf98848fb02b0491f87",
+        "experiment_tools/store.py": "216339426a92152a2f18bf70df84b3b226232eb666eb47aefb95656bd138f9e5",
+        "experiment_tools/workflow.py": "684770cf46693d9488525648330e237ad1ef7043110c1aed2251e1045b141eee",
+        "pyproject.toml": "cfddf512b55bb61536b4419e59540f9aa3d51f9faeb1b84caa05e3454982fd2b",
+        "research/train_eval_20261107/imported-source/f1425af14d2177352ad6b91252aaa94bdb8efc22bdb3e5c429e062ff29aacc18.py": "f1425af14d2177352ad6b91252aaa94bdb8efc22bdb3e5c429e062ff29aacc18",
+        "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+        "simulator/_engine_native.cpython-313-x86_64-linux-gnu.so": "1f8d1f8367d8821b0d4c1b80e7cc380636c217c8dd5212e073b9d0084af551da",
+        "simulator/_engine_native.pxd": "524c7b522cf3689102997ba358b81210df1c58cccacd25cc2a40d53bfc061cbf",
+        "simulator/_engine_native_helpers.pxi": "f343bc86b2b1861be1484033a422cb71ab7f1ea6263275c558a05c9b4fec64f8",
+        "simulator/_models_native.cpython-313-x86_64-linux-gnu.so": "3ce0ef79049d7d8a92d9c914ef536fd537de2a85f336393b340516524442ea40",
+        "simulator/_models_native.pxd": "3f31d27a5304bf2e83c48e41376ccede014c7c7273e180b2998d048508d100aa",
+        "simulator/_native_manifest.py": "a113f15defe91a8db92ab7bd0855d94136106f5e7212656ab9ea84b3b370b8fe",
+        "simulator/_strategy_native.cpython-313-x86_64-linux-gnu.so": "038db721645e7e7e2022a7b26c3a2e3d5f122fde984d973c790b8b284bce1f18",
+        "simulator/_strategy_native.pyx": "8b7513fc82d17d6175853e4a8431fe7f74dc7def85e05ce56630d6b57e04c3e6",
+        "simulator/_trend_native.cpython-313-x86_64-linux-gnu.so": "9e4e7f202b4a26b33a39625d6ebe7d9ba0e8a0fbf7b071987c4991f4884d2843",
+        "simulator/_trend_native.pyx": "27e255e81c360be22eddbf877508c9b2c0958e9a48ebbc31bd1c08e22ee5272f",
+        "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+        "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+        "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+        "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+        "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+        "uv.lock": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0"
+      },
+      "strategy": "research/train_eval_20261107/imported-source/f1425af14d2177352ad6b91252aaa94bdb8efc22bdb3e5c429e062ff29aacc18.py",
+      "strategy_sha256": "f1425af14d2177352ad6b91252aaa94bdb8efc22bdb3e5c429e062ff29aacc18",
+      "training_provenance": "Archived constants/embedded fitted coefficients retained unchanged; this replay does not refit historical models. Validation is a transfer evaluation, not evidence of fresh training."
+    },
+    {
+      "aliases": [
+        {
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+          "experiment": "r0-20261107-114338z-market-trade-flow",
+          "hypothesis_revision": "r0-20261107-114338z-market-trade-flow-r1",
+          "imported_path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/candidate-tau250000.py",
+          "original_candidate": null,
+          "original_path": "experiments/r0-20261107-114338z-market-trade-flow/candidate-tau250000.py",
+          "original_sha256": "6f0935d17d7108826e0b717bb6f3b2166ff4768193b3722149b3a135ebf08c8f",
+          "params": {},
+          "seed": 0,
+          "source_aliases": [
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114338z-market-trade-flow",
+              "path": "experiments/r0-20261107-114338z-market-trade-flow/candidate-tau250000.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114338z-market-trade-flow",
+              "path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120950-cc231a765d/source.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114338z-market-trade-flow",
+              "path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121408-381c393b15/source.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114338z-market-trade-flow",
+              "path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121425-c2f8959bbe/source.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114338z-market-trade-flow",
+              "path": "experiments/r0-20261107-114338z-market-trade-flow/strategy.py"
+            }
+          ]
+        }
+      ],
+      "artifacts": [],
+      "candidate": "r1-20261107-135300z-imported-replays-I024",
+      "canonical_reports": [
+        "r0-20261107-114338z-market-trade-flow"
+      ],
+      "config": "experiments/configs/r1-20261107-135300z-imported-replays-I024.json",
+      "dependency_sha256": {},
+      "effective_params": {},
+      "hypothesis_revision": "r0-20261107-114338z-market-trade-flow-r1",
+      "identity": "667678559d25f1881e668c7251337f1dac1929e79f1d654cecdce69ba3655403",
+      "params": {},
+      "reuse": {
+        "candidate": "r1-20261107-135300z-imported-replays-I024",
+        "eval_run": "20261107T140158597003Z-3aaa7209ca8f",
+        "train_run": "20261107T140123785743Z-44324c9bcb07"
+      },
+      "seed": 0,
+      "selected_class": "PassiveMaker",
+      "source_sha256": {
+        "build_native.py": "01fa2f86481104b8adc68fd6ea3ebebb8692a73388c37527e5740011342c1dca",
+        "experiment.py": "57b8bfb0d2ad7a0c8d9ad7a1b1658ff4314db2e256b5ec9d3e03fcd85756116d",
+        "experiment_tools/__init__.py": "f894e59a85654d2c402e141ad70fcbbff21863a72f8d5e6b01f37b2807bf413a",
+        "experiment_tools/catalog.py": "5397d6a7337685890540a7022b7e2cb409ceff637e15cbaad9a42c5c9165bf1d",
+        "experiment_tools/models.py": "f0d1f9381f57f8556d2ac28d3f9cfc786317bb8bbf9b71d04a5192825a3c4716",
+        "experiment_tools/runner.py": "97ccde78984215cf5d22131e1fb9f31523ca04084c3aebf98848fb02b0491f87",
+        "experiment_tools/store.py": "216339426a92152a2f18bf70df84b3b226232eb666eb47aefb95656bd138f9e5",
+        "experiment_tools/workflow.py": "684770cf46693d9488525648330e237ad1ef7043110c1aed2251e1045b141eee",
+        "pyproject.toml": "cfddf512b55bb61536b4419e59540f9aa3d51f9faeb1b84caa05e3454982fd2b",
+        "research/train_eval_20261107/imported-source/6f0935d17d7108826e0b717bb6f3b2166ff4768193b3722149b3a135ebf08c8f.py": "6f0935d17d7108826e0b717bb6f3b2166ff4768193b3722149b3a135ebf08c8f",
+        "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+        "simulator/_engine_native.cpython-313-x86_64-linux-gnu.so": "1f8d1f8367d8821b0d4c1b80e7cc380636c217c8dd5212e073b9d0084af551da",
+        "simulator/_engine_native.pxd": "524c7b522cf3689102997ba358b81210df1c58cccacd25cc2a40d53bfc061cbf",
+        "simulator/_engine_native_helpers.pxi": "f343bc86b2b1861be1484033a422cb71ab7f1ea6263275c558a05c9b4fec64f8",
+        "simulator/_models_native.cpython-313-x86_64-linux-gnu.so": "3ce0ef79049d7d8a92d9c914ef536fd537de2a85f336393b340516524442ea40",
+        "simulator/_models_native.pxd": "3f31d27a5304bf2e83c48e41376ccede014c7c7273e180b2998d048508d100aa",
+        "simulator/_native_manifest.py": "a113f15defe91a8db92ab7bd0855d94136106f5e7212656ab9ea84b3b370b8fe",
+        "simulator/_strategy_native.cpython-313-x86_64-linux-gnu.so": "038db721645e7e7e2022a7b26c3a2e3d5f122fde984d973c790b8b284bce1f18",
+        "simulator/_strategy_native.pyx": "8b7513fc82d17d6175853e4a8431fe7f74dc7def85e05ce56630d6b57e04c3e6",
+        "simulator/_trend_native.cpython-313-x86_64-linux-gnu.so": "9e4e7f202b4a26b33a39625d6ebe7d9ba0e8a0fbf7b071987c4991f4884d2843",
+        "simulator/_trend_native.pyx": "27e255e81c360be22eddbf877508c9b2c0958e9a48ebbc31bd1c08e22ee5272f",
+        "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+        "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+        "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+        "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+        "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+        "uv.lock": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0"
+      },
+      "strategy": "research/train_eval_20261107/imported-source/6f0935d17d7108826e0b717bb6f3b2166ff4768193b3722149b3a135ebf08c8f.py",
+      "strategy_sha256": "6f0935d17d7108826e0b717bb6f3b2166ff4768193b3722149b3a135ebf08c8f",
+      "training_provenance": "Archived constants/embedded fitted coefficients retained unchanged; this replay does not refit historical models. Validation is a transfer evaluation, not evidence of fresh training."
+    },
+    {
+      "aliases": [
+        {
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+          "experiment": "r0-20261107-114338z-one-lot-passive",
+          "hypothesis_revision": "r0-20261107-114338z-one-lot-passive-r1",
+          "imported_path": "research/train_eval_20261107/imports/r0-20261107-114338z-one-lot-passive/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-one-lot-passive/runs/20261107T115459-6e349fc816/source.py",
+          "original_candidate": null,
+          "original_path": "experiments/r0-20261107-114338z-one-lot-passive/runs/20261107T115459-6e349fc816/source.py",
+          "original_sha256": "f024068be460063d3a53580167afaf24ff606a5f80512de42398f7dbaf7785a9",
+          "params": {},
+          "seed": 0,
+          "source_aliases": [
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114338z-one-lot-passive",
+              "path": "experiments/r0-20261107-114338z-one-lot-passive/runs/20261107T115459-6e349fc816/source.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114338z-one-lot-passive",
+              "path": "experiments/r0-20261107-114338z-one-lot-passive/runs/20261107T115521-f358f0d4a4/source.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114338z-one-lot-passive",
+              "path": "experiments/r0-20261107-114338z-one-lot-passive/runs/20261107T121045-cf96808679/source.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114338z-one-lot-passive",
+              "path": "experiments/r0-20261107-114338z-one-lot-passive/runs/20261107T121105-eabc39a526/source.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114338z-one-lot-passive",
+              "path": "experiments/r0-20261107-114338z-one-lot-passive/strategy.py"
+            }
+          ]
+        }
+      ],
+      "artifacts": [],
+      "candidate": "r1-20261107-135300z-imported-replays-I014",
+      "canonical_reports": [
+        "r0-20261107-114338z-one-lot-passive"
+      ],
+      "config": "experiments/configs/r1-20261107-135300z-imported-replays-I014.json",
+      "dependency_sha256": {},
+      "effective_params": {},
+      "hypothesis_revision": "r0-20261107-114338z-l1-ofi-r1",
+      "identity": "41de0f8611082f6748874757dd0ee70b385fec3cd941502f937772603a66206d",
+      "params": {},
+      "reuse": {
+        "candidate": "r1-20261107-135300z-imported-replays-I014",
+        "eval_run": "20261107T140014005437Z-7424b930a699",
+        "train_run": "20261107T135942821122Z-ff72d9bb892b"
+      },
+      "seed": 0,
+      "selected_class": "PassiveMaker",
+      "source_sha256": {
+        "build_native.py": "01fa2f86481104b8adc68fd6ea3ebebb8692a73388c37527e5740011342c1dca",
+        "experiment.py": "57b8bfb0d2ad7a0c8d9ad7a1b1658ff4314db2e256b5ec9d3e03fcd85756116d",
+        "experiment_tools/__init__.py": "f894e59a85654d2c402e141ad70fcbbff21863a72f8d5e6b01f37b2807bf413a",
+        "experiment_tools/catalog.py": "5397d6a7337685890540a7022b7e2cb409ceff637e15cbaad9a42c5c9165bf1d",
+        "experiment_tools/models.py": "f0d1f9381f57f8556d2ac28d3f9cfc786317bb8bbf9b71d04a5192825a3c4716",
+        "experiment_tools/runner.py": "97ccde78984215cf5d22131e1fb9f31523ca04084c3aebf98848fb02b0491f87",
+        "experiment_tools/store.py": "216339426a92152a2f18bf70df84b3b226232eb666eb47aefb95656bd138f9e5",
+        "experiment_tools/workflow.py": "684770cf46693d9488525648330e237ad1ef7043110c1aed2251e1045b141eee",
+        "pyproject.toml": "cfddf512b55bb61536b4419e59540f9aa3d51f9faeb1b84caa05e3454982fd2b",
+        "research/train_eval_20261107/imported-source/f024068be460063d3a53580167afaf24ff606a5f80512de42398f7dbaf7785a9.py": "f024068be460063d3a53580167afaf24ff606a5f80512de42398f7dbaf7785a9",
+        "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+        "simulator/_engine_native.cpython-313-x86_64-linux-gnu.so": "1f8d1f8367d8821b0d4c1b80e7cc380636c217c8dd5212e073b9d0084af551da",
+        "simulator/_engine_native.pxd": "524c7b522cf3689102997ba358b81210df1c58cccacd25cc2a40d53bfc061cbf",
+        "simulator/_engine_native_helpers.pxi": "f343bc86b2b1861be1484033a422cb71ab7f1ea6263275c558a05c9b4fec64f8",
+        "simulator/_models_native.cpython-313-x86_64-linux-gnu.so": "3ce0ef79049d7d8a92d9c914ef536fd537de2a85f336393b340516524442ea40",
+        "simulator/_models_native.pxd": "3f31d27a5304bf2e83c48e41376ccede014c7c7273e180b2998d048508d100aa",
+        "simulator/_native_manifest.py": "a113f15defe91a8db92ab7bd0855d94136106f5e7212656ab9ea84b3b370b8fe",
+        "simulator/_strategy_native.cpython-313-x86_64-linux-gnu.so": "038db721645e7e7e2022a7b26c3a2e3d5f122fde984d973c790b8b284bce1f18",
+        "simulator/_strategy_native.pyx": "8b7513fc82d17d6175853e4a8431fe7f74dc7def85e05ce56630d6b57e04c3e6",
+        "simulator/_trend_native.cpython-313-x86_64-linux-gnu.so": "9e4e7f202b4a26b33a39625d6ebe7d9ba0e8a0fbf7b071987c4991f4884d2843",
+        "simulator/_trend_native.pyx": "27e255e81c360be22eddbf877508c9b2c0958e9a48ebbc31bd1c08e22ee5272f",
+        "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+        "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+        "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+        "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+        "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+        "uv.lock": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0"
+      },
+      "strategy": "research/train_eval_20261107/imported-source/f024068be460063d3a53580167afaf24ff606a5f80512de42398f7dbaf7785a9.py",
+      "strategy_sha256": "f024068be460063d3a53580167afaf24ff606a5f80512de42398f7dbaf7785a9",
+      "training_provenance": "Archived constants/embedded fitted coefficients retained unchanged; this replay does not refit historical models. Validation is a transfer evaluation, not evidence of fresh training."
+    },
+    {
+      "aliases": [
+        {
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+          "experiment": "r0-20261107-114338z-passive-inventory-skew",
+          "hypothesis_revision": "r0-20261107-114338z-passive-inventory-skew-r1",
+          "imported_path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115509-6f5acebbbf/source.py",
+          "original_candidate": null,
+          "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115509-6f5acebbbf/source.py",
+          "original_sha256": "b61ef37ac768bb4a4e4e4cd2c51446f488b6faa7782c64a927ce891ecb8faec7",
+          "params": {},
+          "seed": 0,
+          "source_aliases": [
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114338z-passive-inventory-skew",
+              "path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115509-6f5acebbbf/source.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114338z-passive-inventory-skew",
+              "path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121201-153f240ac7/source.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114338z-passive-inventory-skew",
+              "path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121238-f01a5cfa87/source.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114338z-passive-inventory-skew",
+              "path": "experiments/r0-20261107-114338z-passive-inventory-skew/soft25.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114338z-passive-inventory-skew",
+              "path": "experiments/r0-20261107-114338z-passive-inventory-skew/strategy.py"
+            }
+          ]
+        }
+      ],
+      "artifacts": [],
+      "candidate": "r1-20261107-135300z-imported-replays-I044",
+      "canonical_reports": [
+        "r0-20261107-114338z-passive-inventory-skew"
+      ],
+      "config": "experiments/configs/r1-20261107-135300z-imported-replays-I044.json",
+      "dependency_sha256": {},
+      "effective_params": {},
+      "hypothesis_revision": "r0-20261107-114338z-passive-inventory-skew-r1",
+      "identity": "34ab7e27cf16761c671fb89e60714e977ceb1b9f774359c61d26a41fb6491f0d",
+      "params": {},
+      "seed": 0,
+      "selected_class": "PassiveMaker",
+      "source_sha256": {
+        "build_native.py": "01fa2f86481104b8adc68fd6ea3ebebb8692a73388c37527e5740011342c1dca",
+        "experiment.py": "57b8bfb0d2ad7a0c8d9ad7a1b1658ff4314db2e256b5ec9d3e03fcd85756116d",
+        "experiment_tools/__init__.py": "f894e59a85654d2c402e141ad70fcbbff21863a72f8d5e6b01f37b2807bf413a",
+        "experiment_tools/catalog.py": "5397d6a7337685890540a7022b7e2cb409ceff637e15cbaad9a42c5c9165bf1d",
+        "experiment_tools/models.py": "f0d1f9381f57f8556d2ac28d3f9cfc786317bb8bbf9b71d04a5192825a3c4716",
+        "experiment_tools/runner.py": "97ccde78984215cf5d22131e1fb9f31523ca04084c3aebf98848fb02b0491f87",
+        "experiment_tools/store.py": "216339426a92152a2f18bf70df84b3b226232eb666eb47aefb95656bd138f9e5",
+        "experiment_tools/workflow.py": "684770cf46693d9488525648330e237ad1ef7043110c1aed2251e1045b141eee",
+        "pyproject.toml": "cfddf512b55bb61536b4419e59540f9aa3d51f9faeb1b84caa05e3454982fd2b",
+        "research/train_eval_20261107/imported-source/b61ef37ac768bb4a4e4e4cd2c51446f488b6faa7782c64a927ce891ecb8faec7.py": "b61ef37ac768bb4a4e4e4cd2c51446f488b6faa7782c64a927ce891ecb8faec7",
+        "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+        "simulator/_engine_native.cpython-313-x86_64-linux-gnu.so": "1f8d1f8367d8821b0d4c1b80e7cc380636c217c8dd5212e073b9d0084af551da",
+        "simulator/_engine_native.pxd": "524c7b522cf3689102997ba358b81210df1c58cccacd25cc2a40d53bfc061cbf",
+        "simulator/_engine_native_helpers.pxi": "f343bc86b2b1861be1484033a422cb71ab7f1ea6263275c558a05c9b4fec64f8",
+        "simulator/_models_native.cpython-313-x86_64-linux-gnu.so": "3ce0ef79049d7d8a92d9c914ef536fd537de2a85f336393b340516524442ea40",
+        "simulator/_models_native.pxd": "3f31d27a5304bf2e83c48e41376ccede014c7c7273e180b2998d048508d100aa",
+        "simulator/_native_manifest.py": "a113f15defe91a8db92ab7bd0855d94136106f5e7212656ab9ea84b3b370b8fe",
+        "simulator/_strategy_native.cpython-313-x86_64-linux-gnu.so": "038db721645e7e7e2022a7b26c3a2e3d5f122fde984d973c790b8b284bce1f18",
+        "simulator/_strategy_native.pyx": "8b7513fc82d17d6175853e4a8431fe7f74dc7def85e05ce56630d6b57e04c3e6",
+        "simulator/_trend_native.cpython-313-x86_64-linux-gnu.so": "9e4e7f202b4a26b33a39625d6ebe7d9ba0e8a0fbf7b071987c4991f4884d2843",
+        "simulator/_trend_native.pyx": "27e255e81c360be22eddbf877508c9b2c0958e9a48ebbc31bd1c08e22ee5272f",
+        "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+        "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+        "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+        "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+        "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+        "uv.lock": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0"
+      },
+      "strategy": "research/train_eval_20261107/imported-source/b61ef37ac768bb4a4e4e4cd2c51446f488b6faa7782c64a927ce891ecb8faec7.py",
+      "strategy_sha256": "b61ef37ac768bb4a4e4e4cd2c51446f488b6faa7782c64a927ce891ecb8faec7",
+      "training_provenance": "Archived constants/embedded fitted coefficients retained unchanged; this replay does not refit historical models. Validation is a transfer evaluation, not evidence of fresh training."
+    },
+    {
+      "aliases": [
+        {
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+          "experiment": "r0-20261107-114338z-qi-withdrawal",
+          "hypothesis_revision": "r0-20261107-114338z-qi-withdrawal-r1",
+          "imported_path": "research/train_eval_20261107/imports/r0-20261107-114338z-qi-withdrawal/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-qi-withdrawal/candidate.py",
+          "original_candidate": null,
+          "original_path": "experiments/r0-20261107-114338z-qi-withdrawal/candidate.py",
+          "original_sha256": "e330e562e0fa85930c71874376280354f646b88dfdb3ac934b7483c304a9cf5a",
+          "params": {},
+          "seed": 0,
+          "source_aliases": [
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114338z-qi-withdrawal",
+              "path": "experiments/r0-20261107-114338z-qi-withdrawal/candidate.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114338z-qi-withdrawal",
+              "path": "experiments/r0-20261107-114338z-qi-withdrawal/strategy.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114338z-qi-withdrawal",
+              "path": "experiments/r0-20261107-114338z-qi-withdrawal/variants/pair1.py"
+            }
+          ]
+        }
+      ],
+      "artifacts": [],
+      "candidate": "r1-20261107-135300z-imported-replays-I052",
+      "canonical_reports": [
+        "r0-20261107-114338z-qi-withdrawal"
+      ],
+      "config": "experiments/configs/r1-20261107-135300z-imported-replays-I052.json",
+      "dependency_sha256": {},
+      "effective_params": {},
+      "hypothesis_revision": "r0-20261107-114338z-qi-withdrawal-r1",
+      "identity": "61efbd7ee340c2f7971811cf4dce8dfe06c86d507639890da9bbc1a363b6a08a",
+      "params": {},
+      "reuse": {
+        "candidate": "r1-20261107-135300z-imported-replays-I052",
+        "eval_run": "20261107T140444713181Z-648d462e18f5",
+        "train_run": "20261107T140411286905Z-91abd838e831"
+      },
+      "seed": 0,
+      "selected_class": "QIMaker",
+      "source_sha256": {
+        "build_native.py": "01fa2f86481104b8adc68fd6ea3ebebb8692a73388c37527e5740011342c1dca",
+        "experiment.py": "57b8bfb0d2ad7a0c8d9ad7a1b1658ff4314db2e256b5ec9d3e03fcd85756116d",
+        "experiment_tools/__init__.py": "f894e59a85654d2c402e141ad70fcbbff21863a72f8d5e6b01f37b2807bf413a",
+        "experiment_tools/catalog.py": "5397d6a7337685890540a7022b7e2cb409ceff637e15cbaad9a42c5c9165bf1d",
+        "experiment_tools/models.py": "f0d1f9381f57f8556d2ac28d3f9cfc786317bb8bbf9b71d04a5192825a3c4716",
+        "experiment_tools/runner.py": "97ccde78984215cf5d22131e1fb9f31523ca04084c3aebf98848fb02b0491f87",
+        "experiment_tools/store.py": "216339426a92152a2f18bf70df84b3b226232eb666eb47aefb95656bd138f9e5",
+        "experiment_tools/workflow.py": "684770cf46693d9488525648330e237ad1ef7043110c1aed2251e1045b141eee",
+        "pyproject.toml": "cfddf512b55bb61536b4419e59540f9aa3d51f9faeb1b84caa05e3454982fd2b",
+        "research/train_eval_20261107/imported-source/e330e562e0fa85930c71874376280354f646b88dfdb3ac934b7483c304a9cf5a.py": "e330e562e0fa85930c71874376280354f646b88dfdb3ac934b7483c304a9cf5a",
+        "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+        "simulator/_engine_native.cpython-313-x86_64-linux-gnu.so": "1f8d1f8367d8821b0d4c1b80e7cc380636c217c8dd5212e073b9d0084af551da",
+        "simulator/_engine_native.pxd": "524c7b522cf3689102997ba358b81210df1c58cccacd25cc2a40d53bfc061cbf",
+        "simulator/_engine_native_helpers.pxi": "f343bc86b2b1861be1484033a422cb71ab7f1ea6263275c558a05c9b4fec64f8",
+        "simulator/_models_native.cpython-313-x86_64-linux-gnu.so": "3ce0ef79049d7d8a92d9c914ef536fd537de2a85f336393b340516524442ea40",
+        "simulator/_models_native.pxd": "3f31d27a5304bf2e83c48e41376ccede014c7c7273e180b2998d048508d100aa",
+        "simulator/_native_manifest.py": "a113f15defe91a8db92ab7bd0855d94136106f5e7212656ab9ea84b3b370b8fe",
+        "simulator/_strategy_native.cpython-313-x86_64-linux-gnu.so": "038db721645e7e7e2022a7b26c3a2e3d5f122fde984d973c790b8b284bce1f18",
+        "simulator/_strategy_native.pyx": "8b7513fc82d17d6175853e4a8431fe7f74dc7def85e05ce56630d6b57e04c3e6",
+        "simulator/_trend_native.cpython-313-x86_64-linux-gnu.so": "9e4e7f202b4a26b33a39625d6ebe7d9ba0e8a0fbf7b071987c4991f4884d2843",
+        "simulator/_trend_native.pyx": "27e255e81c360be22eddbf877508c9b2c0958e9a48ebbc31bd1c08e22ee5272f",
+        "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+        "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+        "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+        "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+        "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+        "uv.lock": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0"
+      },
+      "strategy": "research/train_eval_20261107/imported-source/e330e562e0fa85930c71874376280354f646b88dfdb3ac934b7483c304a9cf5a.py",
+      "strategy_sha256": "e330e562e0fa85930c71874376280354f646b88dfdb3ac934b7483c304a9cf5a",
+      "training_provenance": "Archived constants/embedded fitted coefficients retained unchanged; this replay does not refit historical models. Validation is a transfer evaluation, not evidence of fresh training."
+    },
+    {
+      "aliases": [
+        {
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+          "experiment": "r0-20261107-114421z-queue-conditioned-cancel",
+          "hypothesis_revision": "r0-20261107-114421z-queue-conditioned-cancel-r1",
+          "imported_path": "research/train_eval_20261107/imports/r0-20261107-114421z-queue-conditioned-cancel/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/contracts-01/strategy.py",
+          "original_candidate": null,
+          "original_path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/contracts-01/strategy.py",
+          "original_sha256": "bbc777a1d52b0f0caf278a25a241c2d52501c502760b79624c7f47fb956d3bea",
+          "params": {},
+          "seed": 0,
+          "source_aliases": [
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114421z-queue-conditioned-cancel",
+              "path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/contracts-01/strategy.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114421z-queue-conditioned-cancel",
+              "path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-02-blind/strategy.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114421z-queue-conditioned-cancel",
+              "path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/strategy.py"
+            }
+          ]
+        }
+      ],
+      "artifacts": [],
+      "candidate": "r1-20261107-135300z-imported-replays-I065",
+      "canonical_reports": [
+        "r0-20261107-114421z-queue-conditioned-cancel"
+      ],
+      "config": "experiments/configs/r1-20261107-135300z-imported-replays-I065.json",
+      "dependency_sha256": {},
+      "effective_params": {},
+      "hypothesis_revision": "r0-20261107-114421z-queue-conditioned-cancel-r1",
+      "identity": "5969d1b61d2a6215a3553c078f7b14931f204b289d4a9eb0ca40e5bd65ec523b",
+      "params": {},
+      "seed": 0,
+      "selected_class": "QueueMaker",
+      "source_sha256": {
+        "build_native.py": "01fa2f86481104b8adc68fd6ea3ebebb8692a73388c37527e5740011342c1dca",
+        "experiment.py": "57b8bfb0d2ad7a0c8d9ad7a1b1658ff4314db2e256b5ec9d3e03fcd85756116d",
+        "experiment_tools/__init__.py": "f894e59a85654d2c402e141ad70fcbbff21863a72f8d5e6b01f37b2807bf413a",
+        "experiment_tools/catalog.py": "5397d6a7337685890540a7022b7e2cb409ceff637e15cbaad9a42c5c9165bf1d",
+        "experiment_tools/models.py": "f0d1f9381f57f8556d2ac28d3f9cfc786317bb8bbf9b71d04a5192825a3c4716",
+        "experiment_tools/runner.py": "97ccde78984215cf5d22131e1fb9f31523ca04084c3aebf98848fb02b0491f87",
+        "experiment_tools/store.py": "216339426a92152a2f18bf70df84b3b226232eb666eb47aefb95656bd138f9e5",
+        "experiment_tools/workflow.py": "684770cf46693d9488525648330e237ad1ef7043110c1aed2251e1045b141eee",
+        "pyproject.toml": "cfddf512b55bb61536b4419e59540f9aa3d51f9faeb1b84caa05e3454982fd2b",
+        "research/train_eval_20261107/imported-source/bbc777a1d52b0f0caf278a25a241c2d52501c502760b79624c7f47fb956d3bea.py": "bbc777a1d52b0f0caf278a25a241c2d52501c502760b79624c7f47fb956d3bea",
+        "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+        "simulator/_engine_native.cpython-313-x86_64-linux-gnu.so": "1f8d1f8367d8821b0d4c1b80e7cc380636c217c8dd5212e073b9d0084af551da",
+        "simulator/_engine_native.pxd": "524c7b522cf3689102997ba358b81210df1c58cccacd25cc2a40d53bfc061cbf",
+        "simulator/_engine_native_helpers.pxi": "f343bc86b2b1861be1484033a422cb71ab7f1ea6263275c558a05c9b4fec64f8",
+        "simulator/_models_native.cpython-313-x86_64-linux-gnu.so": "3ce0ef79049d7d8a92d9c914ef536fd537de2a85f336393b340516524442ea40",
+        "simulator/_models_native.pxd": "3f31d27a5304bf2e83c48e41376ccede014c7c7273e180b2998d048508d100aa",
+        "simulator/_native_manifest.py": "a113f15defe91a8db92ab7bd0855d94136106f5e7212656ab9ea84b3b370b8fe",
+        "simulator/_strategy_native.cpython-313-x86_64-linux-gnu.so": "038db721645e7e7e2022a7b26c3a2e3d5f122fde984d973c790b8b284bce1f18",
+        "simulator/_strategy_native.pyx": "8b7513fc82d17d6175853e4a8431fe7f74dc7def85e05ce56630d6b57e04c3e6",
+        "simulator/_trend_native.cpython-313-x86_64-linux-gnu.so": "9e4e7f202b4a26b33a39625d6ebe7d9ba0e8a0fbf7b071987c4991f4884d2843",
+        "simulator/_trend_native.pyx": "27e255e81c360be22eddbf877508c9b2c0958e9a48ebbc31bd1c08e22ee5272f",
+        "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+        "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+        "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+        "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+        "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+        "uv.lock": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0"
+      },
+      "strategy": "research/train_eval_20261107/imported-source/bbc777a1d52b0f0caf278a25a241c2d52501c502760b79624c7f47fb956d3bea.py",
+      "strategy_sha256": "bbc777a1d52b0f0caf278a25a241c2d52501c502760b79624c7f47fb956d3bea",
+      "training_provenance": "Archived constants/embedded fitted coefficients retained unchanged; this replay does not refit historical models. Validation is a transfer evaluation, not evidence of fresh training."
+    },
+    {
+      "aliases": [
+        {
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+          "experiment": "r0-20261107-114421z-queue-persistence",
+          "hypothesis_revision": "r0-20261107-114421z-queue-persistence-r1",
+          "imported_path": "research/train_eval_20261107/imports/r0-20261107-114421z-queue-persistence/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-persistence/runs/contracts-01/strategy.py",
+          "original_candidate": null,
+          "original_path": "experiments/r0-20261107-114421z-queue-persistence/runs/contracts-01/strategy.py",
+          "original_sha256": "e90bcb4ee3a3c897c01ff39889067997d55563422995f237aa38d24a4316a63c",
+          "params": {},
+          "seed": 0,
+          "source_aliases": [
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114421z-queue-persistence",
+              "path": "experiments/r0-20261107-114421z-queue-persistence/runs/contracts-01/strategy.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114421z-queue-persistence",
+              "path": "experiments/r0-20261107-114421z-queue-persistence/runs/smoke-02-keep/strategy.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-114421z-queue-persistence",
+              "path": "experiments/r0-20261107-114421z-queue-persistence/strategy.py"
+            }
+          ]
+        }
+      ],
+      "artifacts": [],
+      "candidate": "r1-20261107-135300z-imported-replays-I071",
+      "canonical_reports": [
+        "r0-20261107-114421z-queue-persistence"
+      ],
+      "config": "experiments/configs/r1-20261107-135300z-imported-replays-I071.json",
+      "dependency_sha256": {},
+      "effective_params": {},
+      "hypothesis_revision": "r0-20261107-114421z-queue-persistence-r1",
+      "identity": "79beed7d73ae993b0e3432b23c953305bcf6b3a7c42991a820088962ad4ec00e",
+      "params": {},
+      "seed": 0,
+      "selected_class": "QueueMaker",
+      "source_sha256": {
+        "build_native.py": "01fa2f86481104b8adc68fd6ea3ebebb8692a73388c37527e5740011342c1dca",
+        "experiment.py": "57b8bfb0d2ad7a0c8d9ad7a1b1658ff4314db2e256b5ec9d3e03fcd85756116d",
+        "experiment_tools/__init__.py": "f894e59a85654d2c402e141ad70fcbbff21863a72f8d5e6b01f37b2807bf413a",
+        "experiment_tools/catalog.py": "5397d6a7337685890540a7022b7e2cb409ceff637e15cbaad9a42c5c9165bf1d",
+        "experiment_tools/models.py": "f0d1f9381f57f8556d2ac28d3f9cfc786317bb8bbf9b71d04a5192825a3c4716",
+        "experiment_tools/runner.py": "97ccde78984215cf5d22131e1fb9f31523ca04084c3aebf98848fb02b0491f87",
+        "experiment_tools/store.py": "216339426a92152a2f18bf70df84b3b226232eb666eb47aefb95656bd138f9e5",
+        "experiment_tools/workflow.py": "684770cf46693d9488525648330e237ad1ef7043110c1aed2251e1045b141eee",
+        "pyproject.toml": "cfddf512b55bb61536b4419e59540f9aa3d51f9faeb1b84caa05e3454982fd2b",
+        "research/train_eval_20261107/imported-source/e90bcb4ee3a3c897c01ff39889067997d55563422995f237aa38d24a4316a63c.py": "e90bcb4ee3a3c897c01ff39889067997d55563422995f237aa38d24a4316a63c",
+        "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+        "simulator/_engine_native.cpython-313-x86_64-linux-gnu.so": "1f8d1f8367d8821b0d4c1b80e7cc380636c217c8dd5212e073b9d0084af551da",
+        "simulator/_engine_native.pxd": "524c7b522cf3689102997ba358b81210df1c58cccacd25cc2a40d53bfc061cbf",
+        "simulator/_engine_native_helpers.pxi": "f343bc86b2b1861be1484033a422cb71ab7f1ea6263275c558a05c9b4fec64f8",
+        "simulator/_models_native.cpython-313-x86_64-linux-gnu.so": "3ce0ef79049d7d8a92d9c914ef536fd537de2a85f336393b340516524442ea40",
+        "simulator/_models_native.pxd": "3f31d27a5304bf2e83c48e41376ccede014c7c7273e180b2998d048508d100aa",
+        "simulator/_native_manifest.py": "a113f15defe91a8db92ab7bd0855d94136106f5e7212656ab9ea84b3b370b8fe",
+        "simulator/_strategy_native.cpython-313-x86_64-linux-gnu.so": "038db721645e7e7e2022a7b26c3a2e3d5f122fde984d973c790b8b284bce1f18",
+        "simulator/_strategy_native.pyx": "8b7513fc82d17d6175853e4a8431fe7f74dc7def85e05ce56630d6b57e04c3e6",
+        "simulator/_trend_native.cpython-313-x86_64-linux-gnu.so": "9e4e7f202b4a26b33a39625d6ebe7d9ba0e8a0fbf7b071987c4991f4884d2843",
+        "simulator/_trend_native.pyx": "27e255e81c360be22eddbf877508c9b2c0958e9a48ebbc31bd1c08e22ee5272f",
+        "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+        "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+        "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+        "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+        "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+        "uv.lock": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0"
+      },
+      "strategy": "research/train_eval_20261107/imported-source/e90bcb4ee3a3c897c01ff39889067997d55563422995f237aa38d24a4316a63c.py",
+      "strategy_sha256": "e90bcb4ee3a3c897c01ff39889067997d55563422995f237aa38d24a4316a63c",
+      "training_provenance": "Archived constants/embedded fitted coefficients retained unchanged; this replay does not refit historical models. Validation is a transfer evaluation, not evidence of fresh training."
+    },
+    {
+      "aliases": [
+        {
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+          "experiment": "r0-20261107-115523z-inventory-participation",
+          "hypothesis_revision": "r0-20261107-115523z-inventory-participation-r1",
+          "imported_path": "research/train_eval_20261107/imports/r0-20261107-115523z-inventory-participation/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115523z-inventory-participation/runs/contracts-05/strategy.py",
+          "original_candidate": null,
+          "original_path": "experiments/r0-20261107-115523z-inventory-participation/runs/contracts-05/strategy.py",
+          "original_sha256": "b598739ed22e9ac56ae10a04af9efb5184932b767e1d91e77569f522bc8ef16f",
+          "params": {},
+          "seed": 0,
+          "source_aliases": [
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-115523z-inventory-participation",
+              "path": "experiments/r0-20261107-115523z-inventory-participation/runs/contracts-05/strategy.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-115523z-inventory-participation",
+              "path": "experiments/r0-20261107-115523z-inventory-participation/runs/smoke-02-candidate/strategy.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-115523z-inventory-participation",
+              "path": "experiments/r0-20261107-115523z-inventory-participation/strategy.py"
+            }
+          ]
+        }
+      ],
+      "artifacts": [],
+      "candidate": "r1-20261107-135300z-imported-replays-I076",
+      "canonical_reports": [
+        "r0-20261107-115523z-inventory-participation"
+      ],
+      "config": "experiments/configs/r1-20261107-135300z-imported-replays-I076.json",
+      "dependency_sha256": {},
+      "effective_params": {},
+      "hypothesis_revision": "r0-20261107-115523z-inventory-participation-r1",
+      "identity": "b714a4ba389e9db8fc0b8e14eb293f410c281ab798858df4164e5d18ba7be769",
+      "params": {},
+      "seed": 0,
+      "selected_class": "InventoryMaker",
+      "source_sha256": {
+        "build_native.py": "01fa2f86481104b8adc68fd6ea3ebebb8692a73388c37527e5740011342c1dca",
+        "experiment.py": "57b8bfb0d2ad7a0c8d9ad7a1b1658ff4314db2e256b5ec9d3e03fcd85756116d",
+        "experiment_tools/__init__.py": "f894e59a85654d2c402e141ad70fcbbff21863a72f8d5e6b01f37b2807bf413a",
+        "experiment_tools/catalog.py": "5397d6a7337685890540a7022b7e2cb409ceff637e15cbaad9a42c5c9165bf1d",
+        "experiment_tools/models.py": "f0d1f9381f57f8556d2ac28d3f9cfc786317bb8bbf9b71d04a5192825a3c4716",
+        "experiment_tools/runner.py": "97ccde78984215cf5d22131e1fb9f31523ca04084c3aebf98848fb02b0491f87",
+        "experiment_tools/store.py": "216339426a92152a2f18bf70df84b3b226232eb666eb47aefb95656bd138f9e5",
+        "experiment_tools/workflow.py": "684770cf46693d9488525648330e237ad1ef7043110c1aed2251e1045b141eee",
+        "pyproject.toml": "cfddf512b55bb61536b4419e59540f9aa3d51f9faeb1b84caa05e3454982fd2b",
+        "research/train_eval_20261107/imported-source/b598739ed22e9ac56ae10a04af9efb5184932b767e1d91e77569f522bc8ef16f.py": "b598739ed22e9ac56ae10a04af9efb5184932b767e1d91e77569f522bc8ef16f",
+        "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+        "simulator/_engine_native.cpython-313-x86_64-linux-gnu.so": "1f8d1f8367d8821b0d4c1b80e7cc380636c217c8dd5212e073b9d0084af551da",
+        "simulator/_engine_native.pxd": "524c7b522cf3689102997ba358b81210df1c58cccacd25cc2a40d53bfc061cbf",
+        "simulator/_engine_native_helpers.pxi": "f343bc86b2b1861be1484033a422cb71ab7f1ea6263275c558a05c9b4fec64f8",
+        "simulator/_models_native.cpython-313-x86_64-linux-gnu.so": "3ce0ef79049d7d8a92d9c914ef536fd537de2a85f336393b340516524442ea40",
+        "simulator/_models_native.pxd": "3f31d27a5304bf2e83c48e41376ccede014c7c7273e180b2998d048508d100aa",
+        "simulator/_native_manifest.py": "a113f15defe91a8db92ab7bd0855d94136106f5e7212656ab9ea84b3b370b8fe",
+        "simulator/_strategy_native.cpython-313-x86_64-linux-gnu.so": "038db721645e7e7e2022a7b26c3a2e3d5f122fde984d973c790b8b284bce1f18",
+        "simulator/_strategy_native.pyx": "8b7513fc82d17d6175853e4a8431fe7f74dc7def85e05ce56630d6b57e04c3e6",
+        "simulator/_trend_native.cpython-313-x86_64-linux-gnu.so": "9e4e7f202b4a26b33a39625d6ebe7d9ba0e8a0fbf7b071987c4991f4884d2843",
+        "simulator/_trend_native.pyx": "27e255e81c360be22eddbf877508c9b2c0958e9a48ebbc31bd1c08e22ee5272f",
+        "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+        "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+        "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+        "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+        "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+        "uv.lock": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0"
+      },
+      "strategy": "research/train_eval_20261107/imported-source/b598739ed22e9ac56ae10a04af9efb5184932b767e1d91e77569f522bc8ef16f.py",
+      "strategy_sha256": "b598739ed22e9ac56ae10a04af9efb5184932b767e1d91e77569f522bc8ef16f",
+      "training_provenance": "Archived constants/embedded fitted coefficients retained unchanged; this replay does not refit historical models. Validation is a transfer evaluation, not evidence of fresh training."
+    },
+    {
+      "aliases": [
+        {
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+          "experiment": "r0-20261107-115523z-inventory-price-skew",
+          "hypothesis_revision": "r0-20261107-115523z-inventory-price-skew-r1",
+          "imported_path": "research/train_eval_20261107/imports/r0-20261107-115523z-inventory-price-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115523z-inventory-price-skew/runs/contracts-05/strategy.py",
+          "original_candidate": null,
+          "original_path": "experiments/r0-20261107-115523z-inventory-price-skew/runs/contracts-05/strategy.py",
+          "original_sha256": "80b6094e74fadcc028e1423caee4ed13c71a3b00f8d28d7f42e16d54d3e1f634",
+          "params": {},
+          "seed": 0,
+          "source_aliases": [
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-115523z-inventory-price-skew",
+              "path": "experiments/r0-20261107-115523z-inventory-price-skew/runs/contracts-05/strategy.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-115523z-inventory-price-skew",
+              "path": "experiments/r0-20261107-115523z-inventory-price-skew/runs/smoke-02-candidate/strategy.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-115523z-inventory-price-skew",
+              "path": "experiments/r0-20261107-115523z-inventory-price-skew/strategy.py"
+            }
+          ]
+        }
+      ],
+      "artifacts": [],
+      "candidate": "r1-20261107-135300z-imported-replays-I080",
+      "canonical_reports": [
+        "r0-20261107-115523z-inventory-price-skew"
+      ],
+      "config": "experiments/configs/r1-20261107-135300z-imported-replays-I080.json",
+      "dependency_sha256": {},
+      "effective_params": {},
+      "hypothesis_revision": "r0-20261107-115523z-inventory-price-skew-r1",
+      "identity": "b0e856205aebde67b24a35b32146ebab593a78b9d19b8c653f28e983ec2140e6",
+      "params": {},
+      "seed": 0,
+      "selected_class": "InventoryMaker",
+      "source_sha256": {
+        "build_native.py": "01fa2f86481104b8adc68fd6ea3ebebb8692a73388c37527e5740011342c1dca",
+        "experiment.py": "57b8bfb0d2ad7a0c8d9ad7a1b1658ff4314db2e256b5ec9d3e03fcd85756116d",
+        "experiment_tools/__init__.py": "f894e59a85654d2c402e141ad70fcbbff21863a72f8d5e6b01f37b2807bf413a",
+        "experiment_tools/catalog.py": "5397d6a7337685890540a7022b7e2cb409ceff637e15cbaad9a42c5c9165bf1d",
+        "experiment_tools/models.py": "f0d1f9381f57f8556d2ac28d3f9cfc786317bb8bbf9b71d04a5192825a3c4716",
+        "experiment_tools/runner.py": "97ccde78984215cf5d22131e1fb9f31523ca04084c3aebf98848fb02b0491f87",
+        "experiment_tools/store.py": "216339426a92152a2f18bf70df84b3b226232eb666eb47aefb95656bd138f9e5",
+        "experiment_tools/workflow.py": "684770cf46693d9488525648330e237ad1ef7043110c1aed2251e1045b141eee",
+        "pyproject.toml": "cfddf512b55bb61536b4419e59540f9aa3d51f9faeb1b84caa05e3454982fd2b",
+        "research/train_eval_20261107/imported-source/80b6094e74fadcc028e1423caee4ed13c71a3b00f8d28d7f42e16d54d3e1f634.py": "80b6094e74fadcc028e1423caee4ed13c71a3b00f8d28d7f42e16d54d3e1f634",
+        "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+        "simulator/_engine_native.cpython-313-x86_64-linux-gnu.so": "1f8d1f8367d8821b0d4c1b80e7cc380636c217c8dd5212e073b9d0084af551da",
+        "simulator/_engine_native.pxd": "524c7b522cf3689102997ba358b81210df1c58cccacd25cc2a40d53bfc061cbf",
+        "simulator/_engine_native_helpers.pxi": "f343bc86b2b1861be1484033a422cb71ab7f1ea6263275c558a05c9b4fec64f8",
+        "simulator/_models_native.cpython-313-x86_64-linux-gnu.so": "3ce0ef79049d7d8a92d9c914ef536fd537de2a85f336393b340516524442ea40",
+        "simulator/_models_native.pxd": "3f31d27a5304bf2e83c48e41376ccede014c7c7273e180b2998d048508d100aa",
+        "simulator/_native_manifest.py": "a113f15defe91a8db92ab7bd0855d94136106f5e7212656ab9ea84b3b370b8fe",
+        "simulator/_strategy_native.cpython-313-x86_64-linux-gnu.so": "038db721645e7e7e2022a7b26c3a2e3d5f122fde984d973c790b8b284bce1f18",
+        "simulator/_strategy_native.pyx": "8b7513fc82d17d6175853e4a8431fe7f74dc7def85e05ce56630d6b57e04c3e6",
+        "simulator/_trend_native.cpython-313-x86_64-linux-gnu.so": "9e4e7f202b4a26b33a39625d6ebe7d9ba0e8a0fbf7b071987c4991f4884d2843",
+        "simulator/_trend_native.pyx": "27e255e81c360be22eddbf877508c9b2c0958e9a48ebbc31bd1c08e22ee5272f",
+        "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+        "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+        "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+        "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+        "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+        "uv.lock": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0"
+      },
+      "strategy": "research/train_eval_20261107/imported-source/80b6094e74fadcc028e1423caee4ed13c71a3b00f8d28d7f42e16d54d3e1f634.py",
+      "strategy_sha256": "80b6094e74fadcc028e1423caee4ed13c71a3b00f8d28d7f42e16d54d3e1f634",
+      "training_provenance": "Archived constants/embedded fitted coefficients retained unchanged; this replay does not refit historical models. Validation is a transfer evaluation, not evidence of fresh training."
+    },
+    {
+      "aliases": [
+        {
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+          "experiment": "r0-20261107-115523z-risk-ioc-valve",
+          "hypothesis_revision": "r0-20261107-115523z-risk-ioc-valve-r1",
+          "imported_path": "research/train_eval_20261107/imports/r0-20261107-115523z-risk-ioc-valve/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115523z-risk-ioc-valve/runs/contracts-05/strategy.py",
+          "original_candidate": null,
+          "original_path": "experiments/r0-20261107-115523z-risk-ioc-valve/runs/contracts-05/strategy.py",
+          "original_sha256": "d3aa0dcbbc3bdf36b2dbca146f1af5114a4e6be48f76c65d6bde9253d1220da2",
+          "params": {},
+          "seed": 0,
+          "source_aliases": [
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-115523z-risk-ioc-valve",
+              "path": "experiments/r0-20261107-115523z-risk-ioc-valve/runs/contracts-05/strategy.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-115523z-risk-ioc-valve",
+              "path": "experiments/r0-20261107-115523z-risk-ioc-valve/runs/smoke-02-candidate/strategy.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-115523z-risk-ioc-valve",
+              "path": "experiments/r0-20261107-115523z-risk-ioc-valve/strategy.py"
+            }
+          ]
+        }
+      ],
+      "artifacts": [],
+      "candidate": "r1-20261107-135300z-imported-replays-I082",
+      "canonical_reports": [
+        "r0-20261107-115523z-risk-ioc-valve"
+      ],
+      "config": "experiments/configs/r1-20261107-135300z-imported-replays-I082.json",
+      "dependency_sha256": {},
+      "effective_params": {},
+      "hypothesis_revision": "r0-20261107-115523z-risk-ioc-valve-r1",
+      "identity": "e584b666ba1cd7e9f340304297211b2f441c4f1442176110c74d69f5748f4a1f",
+      "params": {},
+      "seed": 0,
+      "selected_class": "InventoryMaker",
+      "source_sha256": {
+        "build_native.py": "01fa2f86481104b8adc68fd6ea3ebebb8692a73388c37527e5740011342c1dca",
+        "experiment.py": "57b8bfb0d2ad7a0c8d9ad7a1b1658ff4314db2e256b5ec9d3e03fcd85756116d",
+        "experiment_tools/__init__.py": "f894e59a85654d2c402e141ad70fcbbff21863a72f8d5e6b01f37b2807bf413a",
+        "experiment_tools/catalog.py": "5397d6a7337685890540a7022b7e2cb409ceff637e15cbaad9a42c5c9165bf1d",
+        "experiment_tools/models.py": "f0d1f9381f57f8556d2ac28d3f9cfc786317bb8bbf9b71d04a5192825a3c4716",
+        "experiment_tools/runner.py": "97ccde78984215cf5d22131e1fb9f31523ca04084c3aebf98848fb02b0491f87",
+        "experiment_tools/store.py": "216339426a92152a2f18bf70df84b3b226232eb666eb47aefb95656bd138f9e5",
+        "experiment_tools/workflow.py": "684770cf46693d9488525648330e237ad1ef7043110c1aed2251e1045b141eee",
+        "pyproject.toml": "cfddf512b55bb61536b4419e59540f9aa3d51f9faeb1b84caa05e3454982fd2b",
+        "research/train_eval_20261107/imported-source/d3aa0dcbbc3bdf36b2dbca146f1af5114a4e6be48f76c65d6bde9253d1220da2.py": "d3aa0dcbbc3bdf36b2dbca146f1af5114a4e6be48f76c65d6bde9253d1220da2",
+        "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+        "simulator/_engine_native.cpython-313-x86_64-linux-gnu.so": "1f8d1f8367d8821b0d4c1b80e7cc380636c217c8dd5212e073b9d0084af551da",
+        "simulator/_engine_native.pxd": "524c7b522cf3689102997ba358b81210df1c58cccacd25cc2a40d53bfc061cbf",
+        "simulator/_engine_native_helpers.pxi": "f343bc86b2b1861be1484033a422cb71ab7f1ea6263275c558a05c9b4fec64f8",
+        "simulator/_models_native.cpython-313-x86_64-linux-gnu.so": "3ce0ef79049d7d8a92d9c914ef536fd537de2a85f336393b340516524442ea40",
+        "simulator/_models_native.pxd": "3f31d27a5304bf2e83c48e41376ccede014c7c7273e180b2998d048508d100aa",
+        "simulator/_native_manifest.py": "a113f15defe91a8db92ab7bd0855d94136106f5e7212656ab9ea84b3b370b8fe",
+        "simulator/_strategy_native.cpython-313-x86_64-linux-gnu.so": "038db721645e7e7e2022a7b26c3a2e3d5f122fde984d973c790b8b284bce1f18",
+        "simulator/_strategy_native.pyx": "8b7513fc82d17d6175853e4a8431fe7f74dc7def85e05ce56630d6b57e04c3e6",
+        "simulator/_trend_native.cpython-313-x86_64-linux-gnu.so": "9e4e7f202b4a26b33a39625d6ebe7d9ba0e8a0fbf7b071987c4991f4884d2843",
+        "simulator/_trend_native.pyx": "27e255e81c360be22eddbf877508c9b2c0958e9a48ebbc31bd1c08e22ee5272f",
+        "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+        "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+        "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+        "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+        "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+        "uv.lock": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0"
+      },
+      "strategy": "research/train_eval_20261107/imported-source/d3aa0dcbbc3bdf36b2dbca146f1af5114a4e6be48f76c65d6bde9253d1220da2.py",
+      "strategy_sha256": "d3aa0dcbbc3bdf36b2dbca146f1af5114a4e6be48f76c65d6bde9253d1220da2",
+      "training_provenance": "Archived constants/embedded fitted coefficients retained unchanged; this replay does not refit historical models. Validation is a transfer evaluation, not evidence of fresh training."
+    },
+    {
+      "aliases": [
+        {
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+          "experiment": "r0-20261107-115523z-size-robustness",
+          "hypothesis_revision": "r0-20261107-115523z-size-robustness-r1",
+          "imported_path": "research/train_eval_20261107/imports/r0-20261107-115523z-size-robustness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115523z-size-robustness/runs/contracts-05/strategy.py",
+          "original_candidate": null,
+          "original_path": "experiments/r0-20261107-115523z-size-robustness/runs/contracts-05/strategy.py",
+          "original_sha256": "2170e03e263b3a5080f9329ef315d84ed836e0f647df4481537b0ff91477e0a3",
+          "params": {},
+          "seed": 0,
+          "source_aliases": [
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-115523z-size-robustness",
+              "path": "experiments/r0-20261107-115523z-size-robustness/runs/contracts-05/strategy.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-115523z-size-robustness",
+              "path": "experiments/r0-20261107-115523z-size-robustness/runs/smoke-02-baseline/strategy.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-115523z-size-robustness",
+              "path": "experiments/r0-20261107-115523z-size-robustness/runs/smoke-02-candidate/strategy.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-115523z-size-robustness",
+              "path": "experiments/r0-20261107-115523z-size-robustness/strategy.py"
+            }
+          ]
+        }
+      ],
+      "artifacts": [],
+      "candidate": "r1-20261107-135300z-imported-replays-I078",
+      "canonical_reports": [
+        "r0-20261107-115523z-size-robustness"
+      ],
+      "config": "experiments/configs/r1-20261107-135300z-imported-replays-I078.json",
+      "dependency_sha256": {},
+      "effective_params": {},
+      "hypothesis_revision": "r0-20261107-115523z-inventory-participation-r1",
+      "identity": "95e6ccd3f5a30c1a5c47152c845f943da79d99fb0784bebbdc4d9d9b138618ff",
+      "params": {},
+      "reuse": {
+        "candidate": "r1-20261107-135300z-imported-replays-I078",
+        "eval_run": "20261107T140436353506Z-ab46c2e40d69",
+        "train_run": "20261107T140411319974Z-09a12d27629e"
+      },
+      "seed": 0,
+      "selected_class": "InventoryMaker",
+      "source_sha256": {
+        "build_native.py": "01fa2f86481104b8adc68fd6ea3ebebb8692a73388c37527e5740011342c1dca",
+        "experiment.py": "57b8bfb0d2ad7a0c8d9ad7a1b1658ff4314db2e256b5ec9d3e03fcd85756116d",
+        "experiment_tools/__init__.py": "f894e59a85654d2c402e141ad70fcbbff21863a72f8d5e6b01f37b2807bf413a",
+        "experiment_tools/catalog.py": "5397d6a7337685890540a7022b7e2cb409ceff637e15cbaad9a42c5c9165bf1d",
+        "experiment_tools/models.py": "f0d1f9381f57f8556d2ac28d3f9cfc786317bb8bbf9b71d04a5192825a3c4716",
+        "experiment_tools/runner.py": "97ccde78984215cf5d22131e1fb9f31523ca04084c3aebf98848fb02b0491f87",
+        "experiment_tools/store.py": "216339426a92152a2f18bf70df84b3b226232eb666eb47aefb95656bd138f9e5",
+        "experiment_tools/workflow.py": "684770cf46693d9488525648330e237ad1ef7043110c1aed2251e1045b141eee",
+        "pyproject.toml": "cfddf512b55bb61536b4419e59540f9aa3d51f9faeb1b84caa05e3454982fd2b",
+        "research/train_eval_20261107/imported-source/2170e03e263b3a5080f9329ef315d84ed836e0f647df4481537b0ff91477e0a3.py": "2170e03e263b3a5080f9329ef315d84ed836e0f647df4481537b0ff91477e0a3",
+        "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+        "simulator/_engine_native.cpython-313-x86_64-linux-gnu.so": "1f8d1f8367d8821b0d4c1b80e7cc380636c217c8dd5212e073b9d0084af551da",
+        "simulator/_engine_native.pxd": "524c7b522cf3689102997ba358b81210df1c58cccacd25cc2a40d53bfc061cbf",
+        "simulator/_engine_native_helpers.pxi": "f343bc86b2b1861be1484033a422cb71ab7f1ea6263275c558a05c9b4fec64f8",
+        "simulator/_models_native.cpython-313-x86_64-linux-gnu.so": "3ce0ef79049d7d8a92d9c914ef536fd537de2a85f336393b340516524442ea40",
+        "simulator/_models_native.pxd": "3f31d27a5304bf2e83c48e41376ccede014c7c7273e180b2998d048508d100aa",
+        "simulator/_native_manifest.py": "a113f15defe91a8db92ab7bd0855d94136106f5e7212656ab9ea84b3b370b8fe",
+        "simulator/_strategy_native.cpython-313-x86_64-linux-gnu.so": "038db721645e7e7e2022a7b26c3a2e3d5f122fde984d973c790b8b284bce1f18",
+        "simulator/_strategy_native.pyx": "8b7513fc82d17d6175853e4a8431fe7f74dc7def85e05ce56630d6b57e04c3e6",
+        "simulator/_trend_native.cpython-313-x86_64-linux-gnu.so": "9e4e7f202b4a26b33a39625d6ebe7d9ba0e8a0fbf7b071987c4991f4884d2843",
+        "simulator/_trend_native.pyx": "27e255e81c360be22eddbf877508c9b2c0958e9a48ebbc31bd1c08e22ee5272f",
+        "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+        "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+        "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+        "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+        "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+        "uv.lock": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0"
+      },
+      "strategy": "research/train_eval_20261107/imported-source/2170e03e263b3a5080f9329ef315d84ed836e0f647df4481537b0ff91477e0a3.py",
+      "strategy_sha256": "2170e03e263b3a5080f9329ef315d84ed836e0f647df4481537b0ff91477e0a3",
+      "training_provenance": "Archived constants/embedded fitted coefficients retained unchanged; this replay does not refit historical models. Validation is a transfer evaluation, not evidence of fresh training."
+    },
+    {
+      "aliases": [
+        {
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+          "experiment": "r0-20261107-115622z-cost-gated-ioc",
+          "hypothesis_revision": "r0-20261107-115622z-cost-gated-ioc-r1",
+          "imported_path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121113-a2d7c26fb0/source.py",
+          "original_candidate": null,
+          "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121113-a2d7c26fb0/source.py",
+          "original_sha256": "16946ffe4e84c489d52a5f7ecacca63c6bb1ba5e395b3432f816199c578a146e",
+          "params": {},
+          "seed": 0,
+          "source_aliases": [
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-115622z-cost-gated-ioc",
+              "path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121113-a2d7c26fb0/source.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-115622z-cost-gated-ioc",
+              "path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121149-2ecf5cf9df/source.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-115622z-cost-gated-ioc",
+              "path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/contracts-01/strategy.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-115622z-cost-gated-ioc",
+              "path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/train-calibration-01/strategy.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-115622z-cost-gated-ioc",
+              "path": "experiments/r0-20261107-115622z-cost-gated-ioc/strategy.py"
+            }
+          ]
+        }
+      ],
+      "artifacts": [],
+      "candidate": "r1-20261107-135300z-imported-replays-I083",
+      "canonical_reports": [
+        "r0-20261107-115622z-cost-gated-ioc"
+      ],
+      "config": "experiments/configs/r1-20261107-135300z-imported-replays-I083.json",
+      "dependency_sha256": {},
+      "effective_params": {},
+      "hypothesis_revision": "r0-20261107-115622z-cost-gated-ioc-r1",
+      "identity": "e56a1563a5d3930c204fac203cfc35ddfb56a4afad4660e06e256050f32e4de2",
+      "params": {},
+      "seed": 0,
+      "selected_class": "CostGatedIOC",
+      "source_sha256": {
+        "build_native.py": "01fa2f86481104b8adc68fd6ea3ebebb8692a73388c37527e5740011342c1dca",
+        "experiment.py": "57b8bfb0d2ad7a0c8d9ad7a1b1658ff4314db2e256b5ec9d3e03fcd85756116d",
+        "experiment_tools/__init__.py": "f894e59a85654d2c402e141ad70fcbbff21863a72f8d5e6b01f37b2807bf413a",
+        "experiment_tools/catalog.py": "5397d6a7337685890540a7022b7e2cb409ceff637e15cbaad9a42c5c9165bf1d",
+        "experiment_tools/models.py": "f0d1f9381f57f8556d2ac28d3f9cfc786317bb8bbf9b71d04a5192825a3c4716",
+        "experiment_tools/runner.py": "97ccde78984215cf5d22131e1fb9f31523ca04084c3aebf98848fb02b0491f87",
+        "experiment_tools/store.py": "216339426a92152a2f18bf70df84b3b226232eb666eb47aefb95656bd138f9e5",
+        "experiment_tools/workflow.py": "684770cf46693d9488525648330e237ad1ef7043110c1aed2251e1045b141eee",
+        "pyproject.toml": "cfddf512b55bb61536b4419e59540f9aa3d51f9faeb1b84caa05e3454982fd2b",
+        "research/train_eval_20261107/imported-source/16946ffe4e84c489d52a5f7ecacca63c6bb1ba5e395b3432f816199c578a146e.py": "16946ffe4e84c489d52a5f7ecacca63c6bb1ba5e395b3432f816199c578a146e",
+        "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+        "simulator/_engine_native.cpython-313-x86_64-linux-gnu.so": "1f8d1f8367d8821b0d4c1b80e7cc380636c217c8dd5212e073b9d0084af551da",
+        "simulator/_engine_native.pxd": "524c7b522cf3689102997ba358b81210df1c58cccacd25cc2a40d53bfc061cbf",
+        "simulator/_engine_native_helpers.pxi": "f343bc86b2b1861be1484033a422cb71ab7f1ea6263275c558a05c9b4fec64f8",
+        "simulator/_models_native.cpython-313-x86_64-linux-gnu.so": "3ce0ef79049d7d8a92d9c914ef536fd537de2a85f336393b340516524442ea40",
+        "simulator/_models_native.pxd": "3f31d27a5304bf2e83c48e41376ccede014c7c7273e180b2998d048508d100aa",
+        "simulator/_native_manifest.py": "a113f15defe91a8db92ab7bd0855d94136106f5e7212656ab9ea84b3b370b8fe",
+        "simulator/_strategy_native.cpython-313-x86_64-linux-gnu.so": "038db721645e7e7e2022a7b26c3a2e3d5f122fde984d973c790b8b284bce1f18",
+        "simulator/_strategy_native.pyx": "8b7513fc82d17d6175853e4a8431fe7f74dc7def85e05ce56630d6b57e04c3e6",
+        "simulator/_trend_native.cpython-313-x86_64-linux-gnu.so": "9e4e7f202b4a26b33a39625d6ebe7d9ba0e8a0fbf7b071987c4991f4884d2843",
+        "simulator/_trend_native.pyx": "27e255e81c360be22eddbf877508c9b2c0958e9a48ebbc31bd1c08e22ee5272f",
+        "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+        "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+        "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+        "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+        "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+        "uv.lock": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0"
+      },
+      "strategy": "research/train_eval_20261107/imported-source/16946ffe4e84c489d52a5f7ecacca63c6bb1ba5e395b3432f816199c578a146e.py",
+      "strategy_sha256": "16946ffe4e84c489d52a5f7ecacca63c6bb1ba5e395b3432f816199c578a146e",
+      "training_provenance": "Archived constants/embedded fitted coefficients retained unchanged; this replay does not refit historical models. Validation is a transfer evaluation, not evidence of fresh training."
+    },
+    {
+      "aliases": [
+        {
+          "commit": null,
+          "experiment": "r0-20261107-120000z-glft-event-ofi",
+          "hypothesis_revision": "r0-20261107-120000z-glft-event-ofi-r1",
+          "imported_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/strategies/glft_ofi.py",
+          "original_candidate": null,
+          "original_path": "strategies/glft_ofi.py",
+          "original_sha256": "33ddbfe05582660aa92b5ac6afa2c515927f0187cb1ccf99a6c88c93100241cc",
+          "params": {},
+          "seed": 0,
+          "source_aliases": []
+        }
+      ],
+      "artifacts": [],
+      "candidate": "r1-20261107-135300z-imported-replays-I140",
+      "canonical_reports": [
+        "r0-20261107-120000z-glft-event-ofi"
+      ],
+      "config": "experiments/configs/r1-20261107-135300z-imported-replays-I140.json",
+      "dependency_sha256": {},
+      "effective_params": {},
+      "hypothesis_revision": "r0-20261107-120000z-glft-event-ofi-r1",
+      "identity": "c0dea40789087ecfb6f4fb12655bf5b4184187bf178d6e2f6b5a94839d8070d1",
+      "params": {},
+      "seed": 0,
+      "selected_class": "GLFTOFIStrategy",
+      "source_sha256": {
+        "build_native.py": "01fa2f86481104b8adc68fd6ea3ebebb8692a73388c37527e5740011342c1dca",
+        "experiment.py": "57b8bfb0d2ad7a0c8d9ad7a1b1658ff4314db2e256b5ec9d3e03fcd85756116d",
+        "experiment_tools/__init__.py": "f894e59a85654d2c402e141ad70fcbbff21863a72f8d5e6b01f37b2807bf413a",
+        "experiment_tools/catalog.py": "5397d6a7337685890540a7022b7e2cb409ceff637e15cbaad9a42c5c9165bf1d",
+        "experiment_tools/models.py": "f0d1f9381f57f8556d2ac28d3f9cfc786317bb8bbf9b71d04a5192825a3c4716",
+        "experiment_tools/runner.py": "97ccde78984215cf5d22131e1fb9f31523ca04084c3aebf98848fb02b0491f87",
+        "experiment_tools/store.py": "216339426a92152a2f18bf70df84b3b226232eb666eb47aefb95656bd138f9e5",
+        "experiment_tools/workflow.py": "684770cf46693d9488525648330e237ad1ef7043110c1aed2251e1045b141eee",
+        "pyproject.toml": "cfddf512b55bb61536b4419e59540f9aa3d51f9faeb1b84caa05e3454982fd2b",
+        "research/train_eval_20261107/imported-source/33ddbfe05582660aa92b5ac6afa2c515927f0187cb1ccf99a6c88c93100241cc.py": "33ddbfe05582660aa92b5ac6afa2c515927f0187cb1ccf99a6c88c93100241cc",
+        "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+        "simulator/_engine_native.cpython-313-x86_64-linux-gnu.so": "1f8d1f8367d8821b0d4c1b80e7cc380636c217c8dd5212e073b9d0084af551da",
+        "simulator/_engine_native.pxd": "524c7b522cf3689102997ba358b81210df1c58cccacd25cc2a40d53bfc061cbf",
+        "simulator/_engine_native_helpers.pxi": "f343bc86b2b1861be1484033a422cb71ab7f1ea6263275c558a05c9b4fec64f8",
+        "simulator/_models_native.cpython-313-x86_64-linux-gnu.so": "3ce0ef79049d7d8a92d9c914ef536fd537de2a85f336393b340516524442ea40",
+        "simulator/_models_native.pxd": "3f31d27a5304bf2e83c48e41376ccede014c7c7273e180b2998d048508d100aa",
+        "simulator/_native_manifest.py": "a113f15defe91a8db92ab7bd0855d94136106f5e7212656ab9ea84b3b370b8fe",
+        "simulator/_strategy_native.cpython-313-x86_64-linux-gnu.so": "038db721645e7e7e2022a7b26c3a2e3d5f122fde984d973c790b8b284bce1f18",
+        "simulator/_strategy_native.pyx": "8b7513fc82d17d6175853e4a8431fe7f74dc7def85e05ce56630d6b57e04c3e6",
+        "simulator/_trend_native.cpython-313-x86_64-linux-gnu.so": "9e4e7f202b4a26b33a39625d6ebe7d9ba0e8a0fbf7b071987c4991f4884d2843",
+        "simulator/_trend_native.pyx": "27e255e81c360be22eddbf877508c9b2c0958e9a48ebbc31bd1c08e22ee5272f",
+        "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+        "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+        "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+        "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+        "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+        "uv.lock": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0"
+      },
+      "strategy": "research/train_eval_20261107/imported-source/33ddbfe05582660aa92b5ac6afa2c515927f0187cb1ccf99a6c88c93100241cc.py",
+      "strategy_sha256": "33ddbfe05582660aa92b5ac6afa2c515927f0187cb1ccf99a6c88c93100241cc",
+      "training_provenance": "Archived constants/embedded fitted coefficients retained unchanged; this replay does not refit historical models. Validation is a transfer evaluation, not evidence of fresh training."
+    },
+    {
+      "aliases": [
+        {
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+          "experiment": "r0-20261107-121533z-glft-correctness-audit",
+          "hypothesis_revision": "r0-20261107-121533z-glft-correctness-audit-r1",
+          "imported_path": "research/train_eval_20261107/imports/r0-20261107-123500z-glft-correctness-audit/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-123500z-glft-correctness-audit/strategy.py",
+          "original_candidate": null,
+          "original_path": "experiments/r0-20261107-123500z-glft-correctness-audit/strategy.py",
+          "original_sha256": "28c5fdc648983969eebd2177b505b94705b632c70dbdda80212b997c276a4fad",
+          "params": {},
+          "seed": 0,
+          "source_aliases": [
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-123500z-glft-correctness-audit",
+              "path": "experiments/r0-20261107-123500z-glft-correctness-audit/strategy.py"
+            }
+          ]
+        },
+        {
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+          "experiment": "r0-20261107-121533z-glft-passive-comparison",
+          "hypothesis_revision": "r0-20261107-121533z-glft-passive-comparison-r1",
+          "imported_path": "research/train_eval_20261107/imports/r0-20261107-123500z-glft-passive-comparison/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-123500z-glft-passive-comparison/strategy.py",
+          "original_candidate": null,
+          "original_path": "experiments/r0-20261107-123500z-glft-passive-comparison/strategy.py",
+          "original_sha256": "28c5fdc648983969eebd2177b505b94705b632c70dbdda80212b997c276a4fad",
+          "params": {},
+          "seed": 0,
+          "source_aliases": [
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-123500z-glft-passive-comparison",
+              "path": "experiments/r0-20261107-123500z-glft-passive-comparison/strategy.py"
+            }
+          ]
+        },
+        {
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+          "experiment": "r0-20261107-123500z-glft-correctness-audit",
+          "hypothesis_revision": "r0-20261107-123500z-glft-correctness-audit-r1",
+          "imported_path": "research/train_eval_20261107/imports/r0-20261107-123500z-glft-correctness-audit/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-123500z-glft-correctness-audit/strategy.py",
+          "original_candidate": null,
+          "original_path": "experiments/r0-20261107-123500z-glft-correctness-audit/strategy.py",
+          "original_sha256": "28c5fdc648983969eebd2177b505b94705b632c70dbdda80212b997c276a4fad",
+          "params": {},
+          "seed": 0,
+          "source_aliases": [
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-123500z-glft-correctness-audit",
+              "path": "experiments/r0-20261107-123500z-glft-correctness-audit/strategy.py"
+            }
+          ]
+        },
+        {
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+          "experiment": "r0-20261107-123500z-glft-passive-comparison",
+          "hypothesis_revision": "r0-20261107-123500z-glft-passive-comparison-r1",
+          "imported_path": "research/train_eval_20261107/imports/r0-20261107-123500z-glft-passive-comparison/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-123500z-glft-passive-comparison/strategy.py",
+          "original_candidate": null,
+          "original_path": "experiments/r0-20261107-123500z-glft-passive-comparison/strategy.py",
+          "original_sha256": "28c5fdc648983969eebd2177b505b94705b632c70dbdda80212b997c276a4fad",
+          "params": {},
+          "seed": 0,
+          "source_aliases": [
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-123500z-glft-passive-comparison",
+              "path": "experiments/r0-20261107-123500z-glft-passive-comparison/strategy.py"
+            }
+          ]
+        }
+      ],
+      "artifacts": [],
+      "candidate": "r1-20261107-135300z-imported-replays-I091",
+      "canonical_reports": [
+        "r0-20261107-121533z-glft-correctness-audit",
+        "r0-20261107-121533z-glft-passive-comparison",
+        "r0-20261107-123500z-glft-correctness-audit",
+        "r0-20261107-123500z-glft-passive-comparison"
+      ],
+      "config": "experiments/configs/r1-20261107-135300z-imported-replays-I091.json",
+      "dependency_sha256": {},
+      "effective_params": {},
+      "hypothesis_revision": "r0-20261107-121533z-glft-correctness-audit-r1",
+      "identity": "3cc0bb9ddaeb96ff09a6bbe4eb3b4cc58fe9af6d1638ccb35fefcc188b59c556",
+      "params": {},
+      "seed": 0,
+      "selected_class": "GLFTOFIStrategy",
+      "source_sha256": {
+        "build_native.py": "01fa2f86481104b8adc68fd6ea3ebebb8692a73388c37527e5740011342c1dca",
+        "experiment.py": "57b8bfb0d2ad7a0c8d9ad7a1b1658ff4314db2e256b5ec9d3e03fcd85756116d",
+        "experiment_tools/__init__.py": "f894e59a85654d2c402e141ad70fcbbff21863a72f8d5e6b01f37b2807bf413a",
+        "experiment_tools/catalog.py": "5397d6a7337685890540a7022b7e2cb409ceff637e15cbaad9a42c5c9165bf1d",
+        "experiment_tools/models.py": "f0d1f9381f57f8556d2ac28d3f9cfc786317bb8bbf9b71d04a5192825a3c4716",
+        "experiment_tools/runner.py": "97ccde78984215cf5d22131e1fb9f31523ca04084c3aebf98848fb02b0491f87",
+        "experiment_tools/store.py": "216339426a92152a2f18bf70df84b3b226232eb666eb47aefb95656bd138f9e5",
+        "experiment_tools/workflow.py": "684770cf46693d9488525648330e237ad1ef7043110c1aed2251e1045b141eee",
+        "pyproject.toml": "cfddf512b55bb61536b4419e59540f9aa3d51f9faeb1b84caa05e3454982fd2b",
+        "research/train_eval_20261107/imported-source/28c5fdc648983969eebd2177b505b94705b632c70dbdda80212b997c276a4fad.py": "28c5fdc648983969eebd2177b505b94705b632c70dbdda80212b997c276a4fad",
+        "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+        "simulator/_engine_native.cpython-313-x86_64-linux-gnu.so": "1f8d1f8367d8821b0d4c1b80e7cc380636c217c8dd5212e073b9d0084af551da",
+        "simulator/_engine_native.pxd": "524c7b522cf3689102997ba358b81210df1c58cccacd25cc2a40d53bfc061cbf",
+        "simulator/_engine_native_helpers.pxi": "f343bc86b2b1861be1484033a422cb71ab7f1ea6263275c558a05c9b4fec64f8",
+        "simulator/_models_native.cpython-313-x86_64-linux-gnu.so": "3ce0ef79049d7d8a92d9c914ef536fd537de2a85f336393b340516524442ea40",
+        "simulator/_models_native.pxd": "3f31d27a5304bf2e83c48e41376ccede014c7c7273e180b2998d048508d100aa",
+        "simulator/_native_manifest.py": "a113f15defe91a8db92ab7bd0855d94136106f5e7212656ab9ea84b3b370b8fe",
+        "simulator/_strategy_native.cpython-313-x86_64-linux-gnu.so": "038db721645e7e7e2022a7b26c3a2e3d5f122fde984d973c790b8b284bce1f18",
+        "simulator/_strategy_native.pyx": "8b7513fc82d17d6175853e4a8431fe7f74dc7def85e05ce56630d6b57e04c3e6",
+        "simulator/_trend_native.cpython-313-x86_64-linux-gnu.so": "9e4e7f202b4a26b33a39625d6ebe7d9ba0e8a0fbf7b071987c4991f4884d2843",
+        "simulator/_trend_native.pyx": "27e255e81c360be22eddbf877508c9b2c0958e9a48ebbc31bd1c08e22ee5272f",
+        "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+        "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+        "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+        "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+        "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+        "uv.lock": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0"
+      },
+      "strategy": "research/train_eval_20261107/imported-source/28c5fdc648983969eebd2177b505b94705b632c70dbdda80212b997c276a4fad.py",
+      "strategy_sha256": "28c5fdc648983969eebd2177b505b94705b632c70dbdda80212b997c276a4fad",
+      "training_provenance": "Archived constants/embedded fitted coefficients retained unchanged; this replay does not refit historical models. Validation is a transfer evaluation, not evidence of fresh training."
+    },
+    {
+      "aliases": [
+        {
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+          "experiment": "r0-20261107-121533z-linear-l1-alpha",
+          "hypothesis_revision": "r0-20261107-121533z-linear-l1-alpha-r1",
+          "imported_path": "research/train_eval_20261107/imports/r0-20261107-123500z-linear-l1-alpha/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-123500z-linear-l1-alpha/template.py",
+          "original_candidate": null,
+          "original_path": "experiments/r0-20261107-123500z-linear-l1-alpha/template.py",
+          "original_sha256": "7b98584b292c0bbd97e33031f33d6cb4fa5fcccc1a4e9c8bdc872b4bcf2ba55c",
+          "params": {},
+          "seed": 0,
+          "source_aliases": [
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-123500z-linear-l1-alpha",
+              "path": "experiments/r0-20261107-123500z-linear-l1-alpha/template.py"
+            }
+          ]
+        },
+        {
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+          "experiment": "r0-20261107-123500z-linear-l1-alpha",
+          "hypothesis_revision": "r0-20261107-123500z-linear-l1-alpha-r1",
+          "imported_path": "research/train_eval_20261107/imports/r0-20261107-123500z-linear-l1-alpha/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-123500z-linear-l1-alpha/template.py",
+          "original_candidate": null,
+          "original_path": "experiments/r0-20261107-123500z-linear-l1-alpha/template.py",
+          "original_sha256": "7b98584b292c0bbd97e33031f33d6cb4fa5fcccc1a4e9c8bdc872b4bcf2ba55c",
+          "params": {},
+          "seed": 0,
+          "source_aliases": [
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-123500z-linear-l1-alpha",
+              "path": "experiments/r0-20261107-123500z-linear-l1-alpha/template.py"
+            }
+          ]
+        }
+      ],
+      "artifacts": [],
+      "candidate": "r1-20261107-135300z-imported-replays-I115",
+      "canonical_reports": [
+        "r0-20261107-121533z-linear-l1-alpha",
+        "r0-20261107-123500z-linear-l1-alpha"
+      ],
+      "config": "experiments/configs/r1-20261107-135300z-imported-replays-I115.json",
+      "dependency_sha256": {},
+      "effective_params": {},
+      "hypothesis_revision": "r0-20261107-121533z-linear-l1-alpha-r1",
+      "identity": "2d33762ba61d8b37b8c14b4f00344164875d5ab97ec6cf60aba89f506c8f9f4a",
+      "params": {},
+      "reuse": {
+        "candidate": "r1-20261107-135300z-imported-replays-I115",
+        "eval_run": "20261107T140538769598Z-ba6409e69bd9",
+        "train_run": "20261107T140456927707Z-d179c61f6988"
+      },
+      "seed": 0,
+      "selected_class": "QASMaker",
+      "source_sha256": {
+        "build_native.py": "01fa2f86481104b8adc68fd6ea3ebebb8692a73388c37527e5740011342c1dca",
+        "experiment.py": "57b8bfb0d2ad7a0c8d9ad7a1b1658ff4314db2e256b5ec9d3e03fcd85756116d",
+        "experiment_tools/__init__.py": "f894e59a85654d2c402e141ad70fcbbff21863a72f8d5e6b01f37b2807bf413a",
+        "experiment_tools/catalog.py": "5397d6a7337685890540a7022b7e2cb409ceff637e15cbaad9a42c5c9165bf1d",
+        "experiment_tools/models.py": "f0d1f9381f57f8556d2ac28d3f9cfc786317bb8bbf9b71d04a5192825a3c4716",
+        "experiment_tools/runner.py": "97ccde78984215cf5d22131e1fb9f31523ca04084c3aebf98848fb02b0491f87",
+        "experiment_tools/store.py": "216339426a92152a2f18bf70df84b3b226232eb666eb47aefb95656bd138f9e5",
+        "experiment_tools/workflow.py": "684770cf46693d9488525648330e237ad1ef7043110c1aed2251e1045b141eee",
+        "pyproject.toml": "cfddf512b55bb61536b4419e59540f9aa3d51f9faeb1b84caa05e3454982fd2b",
+        "research/train_eval_20261107/imported-source/7b98584b292c0bbd97e33031f33d6cb4fa5fcccc1a4e9c8bdc872b4bcf2ba55c.py": "7b98584b292c0bbd97e33031f33d6cb4fa5fcccc1a4e9c8bdc872b4bcf2ba55c",
+        "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+        "simulator/_engine_native.cpython-313-x86_64-linux-gnu.so": "1f8d1f8367d8821b0d4c1b80e7cc380636c217c8dd5212e073b9d0084af551da",
+        "simulator/_engine_native.pxd": "524c7b522cf3689102997ba358b81210df1c58cccacd25cc2a40d53bfc061cbf",
+        "simulator/_engine_native_helpers.pxi": "f343bc86b2b1861be1484033a422cb71ab7f1ea6263275c558a05c9b4fec64f8",
+        "simulator/_models_native.cpython-313-x86_64-linux-gnu.so": "3ce0ef79049d7d8a92d9c914ef536fd537de2a85f336393b340516524442ea40",
+        "simulator/_models_native.pxd": "3f31d27a5304bf2e83c48e41376ccede014c7c7273e180b2998d048508d100aa",
+        "simulator/_native_manifest.py": "a113f15defe91a8db92ab7bd0855d94136106f5e7212656ab9ea84b3b370b8fe",
+        "simulator/_strategy_native.cpython-313-x86_64-linux-gnu.so": "038db721645e7e7e2022a7b26c3a2e3d5f122fde984d973c790b8b284bce1f18",
+        "simulator/_strategy_native.pyx": "8b7513fc82d17d6175853e4a8431fe7f74dc7def85e05ce56630d6b57e04c3e6",
+        "simulator/_trend_native.cpython-313-x86_64-linux-gnu.so": "9e4e7f202b4a26b33a39625d6ebe7d9ba0e8a0fbf7b071987c4991f4884d2843",
+        "simulator/_trend_native.pyx": "27e255e81c360be22eddbf877508c9b2c0958e9a48ebbc31bd1c08e22ee5272f",
+        "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+        "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+        "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+        "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+        "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+        "uv.lock": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0"
+      },
+      "strategy": "research/train_eval_20261107/imported-source/7b98584b292c0bbd97e33031f33d6cb4fa5fcccc1a4e9c8bdc872b4bcf2ba55c.py",
+      "strategy_sha256": "7b98584b292c0bbd97e33031f33d6cb4fa5fcccc1a4e9c8bdc872b4bcf2ba55c",
+      "training_provenance": "Archived constants/embedded fitted coefficients retained unchanged; this replay does not refit historical models. Validation is a transfer evaluation, not evidence of fresh training."
+    },
+    {
+      "aliases": [
+        {
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+          "experiment": "r0-20261107-121533z-qas-alpha-price",
+          "hypothesis_revision": "r0-20261107-121533z-qas-alpha-price-r1",
+          "imported_path": "research/train_eval_20261107/imports/r0-20261107-123500z-qas-alpha-price/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-123500z-qas-alpha-price/strategy.py",
+          "original_candidate": null,
+          "original_path": "experiments/r0-20261107-123500z-qas-alpha-price/strategy.py",
+          "original_sha256": "2f1e600dd5ce0a51d1f8649f907f824b0c45bad71ef90127a3935f7c19fd7362",
+          "params": {},
+          "seed": 0,
+          "source_aliases": [
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-123500z-qas-alpha-price",
+              "path": "experiments/r0-20261107-123500z-qas-alpha-price/strategy.py"
+            }
+          ]
+        },
+        {
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+          "experiment": "r0-20261107-123500z-qas-alpha-price",
+          "hypothesis_revision": "r0-20261107-123500z-qas-alpha-price-r1",
+          "imported_path": "research/train_eval_20261107/imports/r0-20261107-123500z-qas-alpha-price/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-123500z-qas-alpha-price/strategy.py",
+          "original_candidate": null,
+          "original_path": "experiments/r0-20261107-123500z-qas-alpha-price/strategy.py",
+          "original_sha256": "2f1e600dd5ce0a51d1f8649f907f824b0c45bad71ef90127a3935f7c19fd7362",
+          "params": {},
+          "seed": 0,
+          "source_aliases": [
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-123500z-qas-alpha-price",
+              "path": "experiments/r0-20261107-123500z-qas-alpha-price/strategy.py"
+            }
+          ]
+        }
+      ],
+      "artifacts": [],
+      "candidate": "r1-20261107-135300z-imported-replays-I111",
+      "canonical_reports": [
+        "r0-20261107-121533z-qas-alpha-price",
+        "r0-20261107-123500z-qas-alpha-price"
+      ],
+      "config": "experiments/configs/r1-20261107-135300z-imported-replays-I111.json",
+      "dependency_sha256": {},
+      "effective_params": {},
+      "hypothesis_revision": "r0-20261107-121533z-qas-alpha-price-r1",
+      "identity": "3959be329dcb8f65fdb1c1d69ced752d82dc06ed74f5dd6473dfec527bbae58c",
+      "params": {},
+      "reuse": {
+        "candidate": "r1-20261107-135300z-imported-replays-I111",
+        "eval_run": "20261107T140601175842Z-a79ba349f408",
+        "train_run": "20261107T140458239745Z-93b4553554fe"
+      },
+      "seed": 0,
+      "selected_class": "QASMaker",
+      "source_sha256": {
+        "build_native.py": "01fa2f86481104b8adc68fd6ea3ebebb8692a73388c37527e5740011342c1dca",
+        "experiment.py": "57b8bfb0d2ad7a0c8d9ad7a1b1658ff4314db2e256b5ec9d3e03fcd85756116d",
+        "experiment_tools/__init__.py": "f894e59a85654d2c402e141ad70fcbbff21863a72f8d5e6b01f37b2807bf413a",
+        "experiment_tools/catalog.py": "5397d6a7337685890540a7022b7e2cb409ceff637e15cbaad9a42c5c9165bf1d",
+        "experiment_tools/models.py": "f0d1f9381f57f8556d2ac28d3f9cfc786317bb8bbf9b71d04a5192825a3c4716",
+        "experiment_tools/runner.py": "97ccde78984215cf5d22131e1fb9f31523ca04084c3aebf98848fb02b0491f87",
+        "experiment_tools/store.py": "216339426a92152a2f18bf70df84b3b226232eb666eb47aefb95656bd138f9e5",
+        "experiment_tools/workflow.py": "684770cf46693d9488525648330e237ad1ef7043110c1aed2251e1045b141eee",
+        "pyproject.toml": "cfddf512b55bb61536b4419e59540f9aa3d51f9faeb1b84caa05e3454982fd2b",
+        "research/train_eval_20261107/imported-source/2f1e600dd5ce0a51d1f8649f907f824b0c45bad71ef90127a3935f7c19fd7362.py": "2f1e600dd5ce0a51d1f8649f907f824b0c45bad71ef90127a3935f7c19fd7362",
+        "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+        "simulator/_engine_native.cpython-313-x86_64-linux-gnu.so": "1f8d1f8367d8821b0d4c1b80e7cc380636c217c8dd5212e073b9d0084af551da",
+        "simulator/_engine_native.pxd": "524c7b522cf3689102997ba358b81210df1c58cccacd25cc2a40d53bfc061cbf",
+        "simulator/_engine_native_helpers.pxi": "f343bc86b2b1861be1484033a422cb71ab7f1ea6263275c558a05c9b4fec64f8",
+        "simulator/_models_native.cpython-313-x86_64-linux-gnu.so": "3ce0ef79049d7d8a92d9c914ef536fd537de2a85f336393b340516524442ea40",
+        "simulator/_models_native.pxd": "3f31d27a5304bf2e83c48e41376ccede014c7c7273e180b2998d048508d100aa",
+        "simulator/_native_manifest.py": "a113f15defe91a8db92ab7bd0855d94136106f5e7212656ab9ea84b3b370b8fe",
+        "simulator/_strategy_native.cpython-313-x86_64-linux-gnu.so": "038db721645e7e7e2022a7b26c3a2e3d5f122fde984d973c790b8b284bce1f18",
+        "simulator/_strategy_native.pyx": "8b7513fc82d17d6175853e4a8431fe7f74dc7def85e05ce56630d6b57e04c3e6",
+        "simulator/_trend_native.cpython-313-x86_64-linux-gnu.so": "9e4e7f202b4a26b33a39625d6ebe7d9ba0e8a0fbf7b071987c4991f4884d2843",
+        "simulator/_trend_native.pyx": "27e255e81c360be22eddbf877508c9b2c0958e9a48ebbc31bd1c08e22ee5272f",
+        "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+        "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+        "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+        "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+        "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+        "uv.lock": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0"
+      },
+      "strategy": "research/train_eval_20261107/imported-source/2f1e600dd5ce0a51d1f8649f907f824b0c45bad71ef90127a3935f7c19fd7362.py",
+      "strategy_sha256": "2f1e600dd5ce0a51d1f8649f907f824b0c45bad71ef90127a3935f7c19fd7362",
+      "training_provenance": "Archived constants/embedded fitted coefficients retained unchanged; this replay does not refit historical models. Validation is a transfer evaluation, not evidence of fresh training."
+    },
+    {
+      "aliases": [
+        {
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+          "experiment": "r0-20261107-121533z-qas-inventory-price",
+          "hypothesis_revision": "r0-20261107-121533z-qas-inventory-price-r1",
+          "imported_path": "research/train_eval_20261107/imports/r0-20261107-123500z-qas-inventory-price/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-123500z-qas-inventory-price/strategy.py",
+          "original_candidate": null,
+          "original_path": "experiments/r0-20261107-123500z-qas-inventory-price/strategy.py",
+          "original_sha256": "2a0502c723ec278fe17f1fce97f5fb9310574ac9c3326b226b7891be520c3b3a",
+          "params": {},
+          "seed": 0,
+          "source_aliases": [
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-123500z-qas-inventory-price",
+              "path": "experiments/r0-20261107-123500z-qas-inventory-price/strategy.py"
+            }
+          ]
+        },
+        {
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+          "experiment": "r0-20261107-123500z-integration-artifacts",
+          "hypothesis_revision": "r0-20261107-123500z-integration-artifacts-r1",
+          "imported_path": "research/train_eval_20261107/imports/r0-20261107-123500z-integration-artifacts/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-123500z-integration-artifacts/candidate.py",
+          "original_candidate": null,
+          "original_path": "experiments/r0-20261107-123500z-integration-artifacts/candidate.py",
+          "original_sha256": "2a0502c723ec278fe17f1fce97f5fb9310574ac9c3326b226b7891be520c3b3a",
+          "params": {},
+          "seed": 0,
+          "source_aliases": [
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-123500z-integration-artifacts",
+              "path": "experiments/r0-20261107-123500z-integration-artifacts/candidate.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-123500z-integration-artifacts",
+              "path": "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-01/integration-cli/20261107T124109-592b217fe1/source.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-123500z-integration-artifacts",
+              "path": "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-01/qas-cli/20261107T124107-f9d5947d5c/source.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-123500z-integration-artifacts",
+              "path": "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-02/integration-cli/20261107T124229-22d9d43193/source.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-123500z-integration-artifacts",
+              "path": "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-02/qas-cli/20261107T124228-0959d721b5/source.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-123500z-integration-artifacts",
+              "path": "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-03/integration-cli/20261107T124320-295000b50e/source.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-123500z-integration-artifacts",
+              "path": "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-03/qas-cli/20261107T124319-547523ac3b/source.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-123500z-integration-artifacts",
+              "path": "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-04/integration-cli/20261107T124454-441b5f4a15/source.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-123500z-integration-artifacts",
+              "path": "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-04/inventory-cli/20261107T124453-83736012a8/source.py"
+            },
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-123500z-integration-artifacts",
+              "path": "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-04/qas-cli/20261107T124453-71b1bde1f8/source.py"
+            }
+          ]
+        },
+        {
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+          "experiment": "r0-20261107-123500z-qas-inventory-price",
+          "hypothesis_revision": "r0-20261107-123500z-qas-inventory-price-r1",
+          "imported_path": "research/train_eval_20261107/imports/r0-20261107-123500z-qas-inventory-price/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-123500z-qas-inventory-price/strategy.py",
+          "original_candidate": null,
+          "original_path": "experiments/r0-20261107-123500z-qas-inventory-price/strategy.py",
+          "original_sha256": "2a0502c723ec278fe17f1fce97f5fb9310574ac9c3326b226b7891be520c3b3a",
+          "params": {},
+          "seed": 0,
+          "source_aliases": [
+            {
+              "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+              "experiment": "r0-20261107-123500z-qas-inventory-price",
+              "path": "experiments/r0-20261107-123500z-qas-inventory-price/strategy.py"
+            }
+          ]
+        }
+      ],
+      "artifacts": [],
+      "candidate": "r1-20261107-135300z-imported-replays-I093",
+      "canonical_reports": [
+        "r0-20261107-121533z-qas-inventory-price",
+        "r0-20261107-123500z-integration-artifacts",
+        "r0-20261107-123500z-qas-inventory-price"
+      ],
+      "config": "experiments/configs/r1-20261107-135300z-imported-replays-I093.json",
+      "dependency_sha256": {},
+      "effective_params": {},
+      "hypothesis_revision": "r0-20261107-121533z-qas-alpha-price-r1",
+      "identity": "8ba243ff53202359d160469ee230961e9eb83ee47f47789512965c3f79a361b9",
+      "params": {},
+      "reuse": {
+        "candidate": "r1-20261107-135300z-imported-replays-I093",
+        "eval_run": "20261107T140612366058Z-a5bbe6364a6b",
+        "train_run": "20261107T140458919720Z-05d484d7c6ba"
+      },
+      "seed": 0,
+      "selected_class": "QASMaker",
+      "source_sha256": {
+        "build_native.py": "01fa2f86481104b8adc68fd6ea3ebebb8692a73388c37527e5740011342c1dca",
+        "experiment.py": "57b8bfb0d2ad7a0c8d9ad7a1b1658ff4314db2e256b5ec9d3e03fcd85756116d",
+        "experiment_tools/__init__.py": "f894e59a85654d2c402e141ad70fcbbff21863a72f8d5e6b01f37b2807bf413a",
+        "experiment_tools/catalog.py": "5397d6a7337685890540a7022b7e2cb409ceff637e15cbaad9a42c5c9165bf1d",
+        "experiment_tools/models.py": "f0d1f9381f57f8556d2ac28d3f9cfc786317bb8bbf9b71d04a5192825a3c4716",
+        "experiment_tools/runner.py": "97ccde78984215cf5d22131e1fb9f31523ca04084c3aebf98848fb02b0491f87",
+        "experiment_tools/store.py": "216339426a92152a2f18bf70df84b3b226232eb666eb47aefb95656bd138f9e5",
+        "experiment_tools/workflow.py": "684770cf46693d9488525648330e237ad1ef7043110c1aed2251e1045b141eee",
+        "pyproject.toml": "cfddf512b55bb61536b4419e59540f9aa3d51f9faeb1b84caa05e3454982fd2b",
+        "research/train_eval_20261107/imported-source/2a0502c723ec278fe17f1fce97f5fb9310574ac9c3326b226b7891be520c3b3a.py": "2a0502c723ec278fe17f1fce97f5fb9310574ac9c3326b226b7891be520c3b3a",
+        "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+        "simulator/_engine_native.cpython-313-x86_64-linux-gnu.so": "1f8d1f8367d8821b0d4c1b80e7cc380636c217c8dd5212e073b9d0084af551da",
+        "simulator/_engine_native.pxd": "524c7b522cf3689102997ba358b81210df1c58cccacd25cc2a40d53bfc061cbf",
+        "simulator/_engine_native_helpers.pxi": "f343bc86b2b1861be1484033a422cb71ab7f1ea6263275c558a05c9b4fec64f8",
+        "simulator/_models_native.cpython-313-x86_64-linux-gnu.so": "3ce0ef79049d7d8a92d9c914ef536fd537de2a85f336393b340516524442ea40",
+        "simulator/_models_native.pxd": "3f31d27a5304bf2e83c48e41376ccede014c7c7273e180b2998d048508d100aa",
+        "simulator/_native_manifest.py": "a113f15defe91a8db92ab7bd0855d94136106f5e7212656ab9ea84b3b370b8fe",
+        "simulator/_strategy_native.cpython-313-x86_64-linux-gnu.so": "038db721645e7e7e2022a7b26c3a2e3d5f122fde984d973c790b8b284bce1f18",
+        "simulator/_strategy_native.pyx": "8b7513fc82d17d6175853e4a8431fe7f74dc7def85e05ce56630d6b57e04c3e6",
+        "simulator/_trend_native.cpython-313-x86_64-linux-gnu.so": "9e4e7f202b4a26b33a39625d6ebe7d9ba0e8a0fbf7b071987c4991f4884d2843",
+        "simulator/_trend_native.pyx": "27e255e81c360be22eddbf877508c9b2c0958e9a48ebbc31bd1c08e22ee5272f",
+        "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+        "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+        "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+        "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+        "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+        "uv.lock": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0"
+      },
+      "strategy": "research/train_eval_20261107/imported-source/2a0502c723ec278fe17f1fce97f5fb9310574ac9c3326b226b7891be520c3b3a.py",
+      "strategy_sha256": "2a0502c723ec278fe17f1fce97f5fb9310574ac9c3326b226b7891be520c3b3a",
+      "training_provenance": "Archived constants/embedded fitted coefficients retained unchanged; this replay does not refit historical models. Validation is a transfer evaluation, not evidence of fresh training."
+    },
+    {
+      "aliases": [
+        {
+          "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+          "experiment": "r1-20261107-125300z-alpha-mm-combos",
+          "hypothesis_revision": "r1-20261107-125300z-alpha-mm-combos-r1",
+          "imported_path": "research/train_eval_20261107/imports/r1-20261107-125300z-alpha-mm-combos/versions/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-125300z-alpha-mm-combos/strategy_r2.py",
+          "original_candidate": null,
+          "original_path": "experiments/r1-20261107-125300z-alpha-mm-combos/strategy_r2.py",
+          "original_sha256": "e95ef9389b5d42e660d8e19b731c120da6f7c1c0867b2d342dc45a0c821c8156",
+          "params": {},
+          "seed": 0,
+          "source_aliases": [
+            {
+              "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+              "experiment": "r1-20261107-125300z-alpha-mm-combos",
+              "path": "experiments/r1-20261107-125300z-alpha-mm-combos/strategy_r2.py"
+            }
+          ]
+        }
+      ],
+      "artifacts": [],
+      "candidate": "r1-20261107-135300z-imported-replays-I117",
+      "canonical_reports": [
+        "r1-20261107-125300z-alpha-mm-combos"
+      ],
+      "config": "experiments/configs/r1-20261107-135300z-imported-replays-I117.json",
+      "dependency_sha256": {},
+      "effective_params": {
+        "edge": 0.5,
+        "exit_inventory": 0,
+        "improve": 1,
+        "ladder_levels": 1,
+        "ladder_lot": 50,
+        "lot_size": 200,
+        "max_orders": 3,
+        "max_position": 100,
+        "pull_mode": "signal",
+        "pull_theta": 0.0,
+        "seed": 1,
+        "skew_k": 0.0
+      },
+      "hypothesis_revision": "r1-20261107-125300z-alpha-mm-combos-r1",
+      "identity": "cda875db2c2427cfeebb8d1e6c76e855c8402fd44e0484b3fd60b9dacf0084ed",
+      "params": {},
+      "reuse": {
+        "candidate": "r1-20261107-135300z-imported-replays-I117",
+        "eval_run": "20261107T140608169470Z-3c2f83fdae44",
+        "train_run": "20261107T140510300495Z-ae1e8c676aac"
+      },
+      "seed": 0,
+      "selected_class": "AlphaMarketMaker",
+      "source_sha256": {
+        "build_native.py": "01fa2f86481104b8adc68fd6ea3ebebb8692a73388c37527e5740011342c1dca",
+        "experiment.py": "57b8bfb0d2ad7a0c8d9ad7a1b1658ff4314db2e256b5ec9d3e03fcd85756116d",
+        "experiment_tools/__init__.py": "f894e59a85654d2c402e141ad70fcbbff21863a72f8d5e6b01f37b2807bf413a",
+        "experiment_tools/catalog.py": "5397d6a7337685890540a7022b7e2cb409ceff637e15cbaad9a42c5c9165bf1d",
+        "experiment_tools/models.py": "f0d1f9381f57f8556d2ac28d3f9cfc786317bb8bbf9b71d04a5192825a3c4716",
+        "experiment_tools/runner.py": "97ccde78984215cf5d22131e1fb9f31523ca04084c3aebf98848fb02b0491f87",
+        "experiment_tools/store.py": "216339426a92152a2f18bf70df84b3b226232eb666eb47aefb95656bd138f9e5",
+        "experiment_tools/workflow.py": "684770cf46693d9488525648330e237ad1ef7043110c1aed2251e1045b141eee",
+        "pyproject.toml": "cfddf512b55bb61536b4419e59540f9aa3d51f9faeb1b84caa05e3454982fd2b",
+        "research/train_eval_20261107/imported-source/e95ef9389b5d42e660d8e19b731c120da6f7c1c0867b2d342dc45a0c821c8156.py": "e95ef9389b5d42e660d8e19b731c120da6f7c1c0867b2d342dc45a0c821c8156",
+        "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+        "simulator/_engine_native.cpython-313-x86_64-linux-gnu.so": "1f8d1f8367d8821b0d4c1b80e7cc380636c217c8dd5212e073b9d0084af551da",
+        "simulator/_engine_native.pxd": "524c7b522cf3689102997ba358b81210df1c58cccacd25cc2a40d53bfc061cbf",
+        "simulator/_engine_native_helpers.pxi": "f343bc86b2b1861be1484033a422cb71ab7f1ea6263275c558a05c9b4fec64f8",
+        "simulator/_models_native.cpython-313-x86_64-linux-gnu.so": "3ce0ef79049d7d8a92d9c914ef536fd537de2a85f336393b340516524442ea40",
+        "simulator/_models_native.pxd": "3f31d27a5304bf2e83c48e41376ccede014c7c7273e180b2998d048508d100aa",
+        "simulator/_native_manifest.py": "a113f15defe91a8db92ab7bd0855d94136106f5e7212656ab9ea84b3b370b8fe",
+        "simulator/_strategy_native.cpython-313-x86_64-linux-gnu.so": "038db721645e7e7e2022a7b26c3a2e3d5f122fde984d973c790b8b284bce1f18",
+        "simulator/_strategy_native.pyx": "8b7513fc82d17d6175853e4a8431fe7f74dc7def85e05ce56630d6b57e04c3e6",
+        "simulator/_trend_native.cpython-313-x86_64-linux-gnu.so": "9e4e7f202b4a26b33a39625d6ebe7d9ba0e8a0fbf7b071987c4991f4884d2843",
+        "simulator/_trend_native.pyx": "27e255e81c360be22eddbf877508c9b2c0958e9a48ebbc31bd1c08e22ee5272f",
+        "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+        "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+        "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+        "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+        "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+        "uv.lock": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0"
+      },
+      "strategy": "research/train_eval_20261107/imported-source/e95ef9389b5d42e660d8e19b731c120da6f7c1c0867b2d342dc45a0c821c8156.py",
+      "strategy_sha256": "e95ef9389b5d42e660d8e19b731c120da6f7c1c0867b2d342dc45a0c821c8156",
+      "training_provenance": "Archived constants/embedded fitted coefficients retained unchanged; this replay does not refit historical models. Validation is a transfer evaluation, not evidence of fresh training."
+    },
+    {
+      "aliases": [
+        {
+          "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+          "experiment": "r1-20261107-130600z-queue-mm",
+          "hypothesis_revision": "r1-20261107-130600z-queue-mm-r1",
+          "imported_path": "research/train_eval_20261107/imports/r1-20261107-130600z-queue-mm/versions/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-130600z-queue-mm/strategy.py",
+          "original_candidate": null,
+          "original_path": "experiments/r1-20261107-130600z-queue-mm/strategy.py",
+          "original_sha256": "ecc3087c6b9841e1ea6b4eefa577628ab1f152413f3ee6c7b85e3072a7ad1e84",
+          "params": {},
+          "seed": 0,
+          "source_aliases": [
+            {
+              "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+              "experiment": "r1-20261107-130600z-queue-mm",
+              "path": "experiments/r1-20261107-130600z-queue-mm/strategy.py"
+            }
+          ]
+        }
+      ],
+      "artifacts": [],
+      "candidate": "r1-20261107-135300z-imported-replays-I134",
+      "canonical_reports": [
+        "r1-20261107-130600z-queue-mm"
+      ],
+      "config": "experiments/configs/r1-20261107-135300z-imported-replays-I134.json",
+      "dependency_sha256": {},
+      "effective_params": {},
+      "hypothesis_revision": "r1-20261107-130600z-queue-mm-r1",
+      "identity": "3070018f5351c429bfa3d856647a54da7b808ed3016dbe2d7c4d8d64025f3dbb",
+      "params": {},
+      "reuse": {
+        "candidate": "r1-20261107-135300z-imported-replays-I134",
+        "eval_run": "20261107T140635718190Z-363719d3e1ac",
+        "train_run": "20261107T140600777443Z-0c76b61d977c"
+      },
+      "seed": 0,
+      "selected_class": "QueueMarketMaker",
+      "source_sha256": {
+        "build_native.py": "01fa2f86481104b8adc68fd6ea3ebebb8692a73388c37527e5740011342c1dca",
+        "experiment.py": "57b8bfb0d2ad7a0c8d9ad7a1b1658ff4314db2e256b5ec9d3e03fcd85756116d",
+        "experiment_tools/__init__.py": "f894e59a85654d2c402e141ad70fcbbff21863a72f8d5e6b01f37b2807bf413a",
+        "experiment_tools/catalog.py": "5397d6a7337685890540a7022b7e2cb409ceff637e15cbaad9a42c5c9165bf1d",
+        "experiment_tools/models.py": "f0d1f9381f57f8556d2ac28d3f9cfc786317bb8bbf9b71d04a5192825a3c4716",
+        "experiment_tools/runner.py": "97ccde78984215cf5d22131e1fb9f31523ca04084c3aebf98848fb02b0491f87",
+        "experiment_tools/store.py": "216339426a92152a2f18bf70df84b3b226232eb666eb47aefb95656bd138f9e5",
+        "experiment_tools/workflow.py": "684770cf46693d9488525648330e237ad1ef7043110c1aed2251e1045b141eee",
+        "pyproject.toml": "cfddf512b55bb61536b4419e59540f9aa3d51f9faeb1b84caa05e3454982fd2b",
+        "research/train_eval_20261107/imported-source/ecc3087c6b9841e1ea6b4eefa577628ab1f152413f3ee6c7b85e3072a7ad1e84.py": "ecc3087c6b9841e1ea6b4eefa577628ab1f152413f3ee6c7b85e3072a7ad1e84",
+        "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+        "simulator/_engine_native.cpython-313-x86_64-linux-gnu.so": "1f8d1f8367d8821b0d4c1b80e7cc380636c217c8dd5212e073b9d0084af551da",
+        "simulator/_engine_native.pxd": "524c7b522cf3689102997ba358b81210df1c58cccacd25cc2a40d53bfc061cbf",
+        "simulator/_engine_native_helpers.pxi": "f343bc86b2b1861be1484033a422cb71ab7f1ea6263275c558a05c9b4fec64f8",
+        "simulator/_models_native.cpython-313-x86_64-linux-gnu.so": "3ce0ef79049d7d8a92d9c914ef536fd537de2a85f336393b340516524442ea40",
+        "simulator/_models_native.pxd": "3f31d27a5304bf2e83c48e41376ccede014c7c7273e180b2998d048508d100aa",
+        "simulator/_native_manifest.py": "a113f15defe91a8db92ab7bd0855d94136106f5e7212656ab9ea84b3b370b8fe",
+        "simulator/_strategy_native.cpython-313-x86_64-linux-gnu.so": "038db721645e7e7e2022a7b26c3a2e3d5f122fde984d973c790b8b284bce1f18",
+        "simulator/_strategy_native.pyx": "8b7513fc82d17d6175853e4a8431fe7f74dc7def85e05ce56630d6b57e04c3e6",
+        "simulator/_trend_native.cpython-313-x86_64-linux-gnu.so": "9e4e7f202b4a26b33a39625d6ebe7d9ba0e8a0fbf7b071987c4991f4884d2843",
+        "simulator/_trend_native.pyx": "27e255e81c360be22eddbf877508c9b2c0958e9a48ebbc31bd1c08e22ee5272f",
+        "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+        "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+        "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+        "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+        "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+        "uv.lock": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0"
+      },
+      "strategy": "research/train_eval_20261107/imported-source/ecc3087c6b9841e1ea6b4eefa577628ab1f152413f3ee6c7b85e3072a7ad1e84.py",
+      "strategy_sha256": "ecc3087c6b9841e1ea6b4eefa577628ab1f152413f3ee6c7b85e3072a7ad1e84",
+      "training_provenance": "Archived constants/embedded fitted coefficients retained unchanged; this replay does not refit historical models. Validation is a transfer evaluation, not evidence of fresh training."
+    },
+    {
+      "aliases": [
+        {
+          "commit": null,
+          "experiment": "r1-20261107-131000z-improve-ablation",
+          "hypothesis_revision": "r1-20261107-131000z-improve-ablation-r1",
+          "imported_path": "research/train_eval_20261107/imports/snapshots/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py",
+          "original_candidate": null,
+          "original_path": "experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py",
+          "original_sha256": "c0148d6f144e3a118630316ad9a1a9a8cc06aeaf04bf95206b466e23f3ac2905",
+          "params": {
+            "improve": 0
+          },
+          "seed": 0,
+          "source_aliases": []
+        },
+        {
+          "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+          "experiment": "r1-20261107-131000z-improve-ablation",
+          "hypothesis_revision": "r1-20261107-131000z-improve-ablation-r1",
+          "imported_path": "research/train_eval_20261107/imports/snapshots/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py",
+          "original_candidate": "r1-20261107-131000z-improve-ablation-I0",
+          "original_path": "experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py",
+          "original_sha256": "c0148d6f144e3a118630316ad9a1a9a8cc06aeaf04bf95206b466e23f3ac2905",
+          "params": {
+            "improve": 0
+          },
+          "seed": 0,
+          "source_aliases": [
+            {
+              "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+              "experiment": "r1-20261107-131000z-improve-ablation",
+              "path": "experiments/configs/r1-20261107-131000z-improve-ablation-I0.json"
+            }
+          ]
+        }
+      ],
+      "artifacts": [],
+      "candidate": "r1-20261107-135300z-imported-replays-I135",
+      "canonical_reports": [
+        "r1-20261107-131000z-improve-ablation"
+      ],
+      "config": "experiments/configs/r1-20261107-135300z-imported-replays-I135.json",
+      "dependency_sha256": {},
+      "effective_params": {
+        "edge": 0.5,
+        "exit_inventory": 0,
+        "improve": 0,
+        "ladder_levels": 1,
+        "ladder_lot": 50,
+        "lot_size": 200,
+        "max_orders": 3,
+        "max_position": 100,
+        "pull_action": "cancel",
+        "pull_mode": "signal",
+        "pull_theta": 0.0,
+        "seed": 1,
+        "shrink_frac": 0.0,
+        "skew_k": 0.0
+      },
+      "hypothesis_revision": "r1-20261107-131000z-improve-ablation-r1",
+      "identity": "eede53b6a27df5ad59d872f9bedf3c9cf9aaa4b33e3b4a60c33e5eeac4c43a6d",
+      "params": {
+        "improve": 0
+      },
+      "seed": 0,
+      "selected_class": "AlphaMarketMaker",
+      "source_sha256": {
+        "build_native.py": "01fa2f86481104b8adc68fd6ea3ebebb8692a73388c37527e5740011342c1dca",
+        "experiment.py": "57b8bfb0d2ad7a0c8d9ad7a1b1658ff4314db2e256b5ec9d3e03fcd85756116d",
+        "experiment_tools/__init__.py": "f894e59a85654d2c402e141ad70fcbbff21863a72f8d5e6b01f37b2807bf413a",
+        "experiment_tools/catalog.py": "5397d6a7337685890540a7022b7e2cb409ceff637e15cbaad9a42c5c9165bf1d",
+        "experiment_tools/models.py": "f0d1f9381f57f8556d2ac28d3f9cfc786317bb8bbf9b71d04a5192825a3c4716",
+        "experiment_tools/runner.py": "97ccde78984215cf5d22131e1fb9f31523ca04084c3aebf98848fb02b0491f87",
+        "experiment_tools/store.py": "216339426a92152a2f18bf70df84b3b226232eb666eb47aefb95656bd138f9e5",
+        "experiment_tools/workflow.py": "684770cf46693d9488525648330e237ad1ef7043110c1aed2251e1045b141eee",
+        "pyproject.toml": "cfddf512b55bb61536b4419e59540f9aa3d51f9faeb1b84caa05e3454982fd2b",
+        "research/train_eval_20261107/imported-source/c0148d6f144e3a118630316ad9a1a9a8cc06aeaf04bf95206b466e23f3ac2905.py": "c0148d6f144e3a118630316ad9a1a9a8cc06aeaf04bf95206b466e23f3ac2905",
+        "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+        "simulator/_engine_native.cpython-313-x86_64-linux-gnu.so": "1f8d1f8367d8821b0d4c1b80e7cc380636c217c8dd5212e073b9d0084af551da",
+        "simulator/_engine_native.pxd": "524c7b522cf3689102997ba358b81210df1c58cccacd25cc2a40d53bfc061cbf",
+        "simulator/_engine_native_helpers.pxi": "f343bc86b2b1861be1484033a422cb71ab7f1ea6263275c558a05c9b4fec64f8",
+        "simulator/_models_native.cpython-313-x86_64-linux-gnu.so": "3ce0ef79049d7d8a92d9c914ef536fd537de2a85f336393b340516524442ea40",
+        "simulator/_models_native.pxd": "3f31d27a5304bf2e83c48e41376ccede014c7c7273e180b2998d048508d100aa",
+        "simulator/_native_manifest.py": "a113f15defe91a8db92ab7bd0855d94136106f5e7212656ab9ea84b3b370b8fe",
+        "simulator/_strategy_native.cpython-313-x86_64-linux-gnu.so": "038db721645e7e7e2022a7b26c3a2e3d5f122fde984d973c790b8b284bce1f18",
+        "simulator/_strategy_native.pyx": "8b7513fc82d17d6175853e4a8431fe7f74dc7def85e05ce56630d6b57e04c3e6",
+        "simulator/_trend_native.cpython-313-x86_64-linux-gnu.so": "9e4e7f202b4a26b33a39625d6ebe7d9ba0e8a0fbf7b071987c4991f4884d2843",
+        "simulator/_trend_native.pyx": "27e255e81c360be22eddbf877508c9b2c0958e9a48ebbc31bd1c08e22ee5272f",
+        "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+        "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+        "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+        "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+        "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+        "uv.lock": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0"
+      },
+      "strategy": "research/train_eval_20261107/imported-source/c0148d6f144e3a118630316ad9a1a9a8cc06aeaf04bf95206b466e23f3ac2905.py",
+      "strategy_sha256": "c0148d6f144e3a118630316ad9a1a9a8cc06aeaf04bf95206b466e23f3ac2905",
+      "training_provenance": "Archived constants/embedded fitted coefficients retained unchanged; this replay does not refit historical models. Validation is a transfer evaluation, not evidence of fresh training."
+    },
+    {
+      "aliases": [
+        {
+          "commit": null,
+          "experiment": "r1-20261107-131000z-maker-validation-pair",
+          "hypothesis_revision": "r1-20261107-131000z-maker-validation-pair-r1",
+          "imported_path": "research/train_eval_20261107/imports/snapshots/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-125300z-alpha-mm-combos/strategy.py",
+          "original_candidate": null,
+          "original_path": "experiments/r1-20261107-125300z-alpha-mm-combos/strategy.py",
+          "original_sha256": "e9538487eebd6f0bb6cd8f63a8c10a1a41998326922066a61b9686eb6c2a1274",
+          "params": {
+            "pull_theta": 0.5
+          },
+          "seed": 0,
+          "source_aliases": [
+            {
+              "candidate": "A2",
+              "experiment": "r1-20261107-131000z-maker-validation-pair"
+            }
+          ]
+        }
+      ],
+      "artifacts": [],
+      "candidate": "r1-20261107-135300z-imported-replays-I119",
+      "canonical_reports": [
+        "r1-20261107-131000z-maker-validation-pair"
+      ],
+      "config": "experiments/configs/r1-20261107-135300z-imported-replays-I119.json",
+      "dependency_sha256": {},
+      "effective_params": {
+        "edge": 0.5,
+        "exit_inventory": 0,
+        "improve": 1,
+        "ladder_levels": 1,
+        "ladder_lot": 50,
+        "lot_size": 200,
+        "max_orders": 3,
+        "max_position": 100,
+        "pull_theta": 0.5,
+        "skew_k": 0.0
+      },
+      "hypothesis_revision": "r1-20261107-125300z-alpha-mm-combos-r1",
+      "identity": "142d3007e2769e27e919694cc3df8a2528cf609f9e78f3ce4064e2e38b5e5813",
+      "params": {
+        "pull_theta": 0.5
+      },
+      "seed": 0,
+      "selected_class": "AlphaMarketMaker",
+      "source_sha256": {
+        "build_native.py": "01fa2f86481104b8adc68fd6ea3ebebb8692a73388c37527e5740011342c1dca",
+        "experiment.py": "57b8bfb0d2ad7a0c8d9ad7a1b1658ff4314db2e256b5ec9d3e03fcd85756116d",
+        "experiment_tools/__init__.py": "f894e59a85654d2c402e141ad70fcbbff21863a72f8d5e6b01f37b2807bf413a",
+        "experiment_tools/catalog.py": "5397d6a7337685890540a7022b7e2cb409ceff637e15cbaad9a42c5c9165bf1d",
+        "experiment_tools/models.py": "f0d1f9381f57f8556d2ac28d3f9cfc786317bb8bbf9b71d04a5192825a3c4716",
+        "experiment_tools/runner.py": "97ccde78984215cf5d22131e1fb9f31523ca04084c3aebf98848fb02b0491f87",
+        "experiment_tools/store.py": "216339426a92152a2f18bf70df84b3b226232eb666eb47aefb95656bd138f9e5",
+        "experiment_tools/workflow.py": "684770cf46693d9488525648330e237ad1ef7043110c1aed2251e1045b141eee",
+        "pyproject.toml": "cfddf512b55bb61536b4419e59540f9aa3d51f9faeb1b84caa05e3454982fd2b",
+        "research/train_eval_20261107/imported-source/e9538487eebd6f0bb6cd8f63a8c10a1a41998326922066a61b9686eb6c2a1274.py": "e9538487eebd6f0bb6cd8f63a8c10a1a41998326922066a61b9686eb6c2a1274",
+        "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+        "simulator/_engine_native.cpython-313-x86_64-linux-gnu.so": "1f8d1f8367d8821b0d4c1b80e7cc380636c217c8dd5212e073b9d0084af551da",
+        "simulator/_engine_native.pxd": "524c7b522cf3689102997ba358b81210df1c58cccacd25cc2a40d53bfc061cbf",
+        "simulator/_engine_native_helpers.pxi": "f343bc86b2b1861be1484033a422cb71ab7f1ea6263275c558a05c9b4fec64f8",
+        "simulator/_models_native.cpython-313-x86_64-linux-gnu.so": "3ce0ef79049d7d8a92d9c914ef536fd537de2a85f336393b340516524442ea40",
+        "simulator/_models_native.pxd": "3f31d27a5304bf2e83c48e41376ccede014c7c7273e180b2998d048508d100aa",
+        "simulator/_native_manifest.py": "a113f15defe91a8db92ab7bd0855d94136106f5e7212656ab9ea84b3b370b8fe",
+        "simulator/_strategy_native.cpython-313-x86_64-linux-gnu.so": "038db721645e7e7e2022a7b26c3a2e3d5f122fde984d973c790b8b284bce1f18",
+        "simulator/_strategy_native.pyx": "8b7513fc82d17d6175853e4a8431fe7f74dc7def85e05ce56630d6b57e04c3e6",
+        "simulator/_trend_native.cpython-313-x86_64-linux-gnu.so": "9e4e7f202b4a26b33a39625d6ebe7d9ba0e8a0fbf7b071987c4991f4884d2843",
+        "simulator/_trend_native.pyx": "27e255e81c360be22eddbf877508c9b2c0958e9a48ebbc31bd1c08e22ee5272f",
+        "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+        "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+        "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+        "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+        "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+        "uv.lock": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0"
+      },
+      "strategy": "research/train_eval_20261107/imported-source/e9538487eebd6f0bb6cd8f63a8c10a1a41998326922066a61b9686eb6c2a1274.py",
+      "strategy_sha256": "e9538487eebd6f0bb6cd8f63a8c10a1a41998326922066a61b9686eb6c2a1274",
+      "training_provenance": "Archived constants/embedded fitted coefficients retained unchanged; this replay does not refit historical models. Validation is a transfer evaluation, not evidence of fresh training."
+    },
+    {
+      "aliases": [
+        {
+          "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+          "experiment": "r1-20261107-131000z-modify-shrink-pull",
+          "hypothesis_revision": "r1-20261107-131000z-modify-shrink-pull-r1",
+          "imported_path": "research/train_eval_20261107/imports/r1-20261107-131000z-modify-shrink-pull/versions/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py",
+          "original_candidate": null,
+          "original_path": "experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py",
+          "original_sha256": "c0148d6f144e3a118630316ad9a1a9a8cc06aeaf04bf95206b466e23f3ac2905",
+          "params": {},
+          "seed": 0,
+          "source_aliases": [
+            {
+              "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+              "experiment": "r1-20261107-131000z-modify-shrink-pull",
+              "path": "experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py"
+            }
+          ]
+        },
+        {
+          "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+          "experiment": "r1-20261107-131000z-modify-shrink-pull",
+          "hypothesis_revision": "r1-20261107-131000z-modify-shrink-pull-r1",
+          "imported_path": "research/train_eval_20261107/imports/snapshots/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py",
+          "original_candidate": "r1-20261107-131000z-modify-shrink-pull-B0",
+          "original_path": "experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py",
+          "original_sha256": "c0148d6f144e3a118630316ad9a1a9a8cc06aeaf04bf95206b466e23f3ac2905",
+          "params": {},
+          "seed": 0,
+          "source_aliases": [
+            {
+              "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+              "experiment": "r1-20261107-131000z-modify-shrink-pull",
+              "path": "experiments/configs/r1-20261107-131000z-modify-shrink-pull-B0.json"
+            }
+          ]
+        }
+      ],
+      "artifacts": [],
+      "candidate": "r1-20261107-135300z-imported-replays-I136",
+      "canonical_reports": [
+        "r1-20261107-131000z-modify-shrink-pull"
+      ],
+      "config": "experiments/configs/r1-20261107-135300z-imported-replays-I136.json",
+      "dependency_sha256": {},
+      "effective_params": {
+        "edge": 0.5,
+        "exit_inventory": 0,
+        "improve": 1,
+        "ladder_levels": 1,
+        "ladder_lot": 50,
+        "lot_size": 200,
+        "max_orders": 3,
+        "max_position": 100,
+        "pull_action": "cancel",
+        "pull_mode": "signal",
+        "pull_theta": 0.0,
+        "seed": 1,
+        "shrink_frac": 0.0,
+        "skew_k": 0.0
+      },
+      "hypothesis_revision": "r1-20261107-131000z-modify-shrink-pull-r1",
+      "identity": "1e5f520e29679ffd19e00eb9819451777cd8875b88cd4d9499ea9f8667a1fe3c",
+      "params": {},
+      "seed": 0,
+      "selected_class": "AlphaMarketMaker",
+      "source_sha256": {
+        "build_native.py": "01fa2f86481104b8adc68fd6ea3ebebb8692a73388c37527e5740011342c1dca",
+        "experiment.py": "57b8bfb0d2ad7a0c8d9ad7a1b1658ff4314db2e256b5ec9d3e03fcd85756116d",
+        "experiment_tools/__init__.py": "f894e59a85654d2c402e141ad70fcbbff21863a72f8d5e6b01f37b2807bf413a",
+        "experiment_tools/catalog.py": "5397d6a7337685890540a7022b7e2cb409ceff637e15cbaad9a42c5c9165bf1d",
+        "experiment_tools/models.py": "f0d1f9381f57f8556d2ac28d3f9cfc786317bb8bbf9b71d04a5192825a3c4716",
+        "experiment_tools/runner.py": "97ccde78984215cf5d22131e1fb9f31523ca04084c3aebf98848fb02b0491f87",
+        "experiment_tools/store.py": "216339426a92152a2f18bf70df84b3b226232eb666eb47aefb95656bd138f9e5",
+        "experiment_tools/workflow.py": "684770cf46693d9488525648330e237ad1ef7043110c1aed2251e1045b141eee",
+        "pyproject.toml": "cfddf512b55bb61536b4419e59540f9aa3d51f9faeb1b84caa05e3454982fd2b",
+        "research/train_eval_20261107/imported-source/c0148d6f144e3a118630316ad9a1a9a8cc06aeaf04bf95206b466e23f3ac2905.py": "c0148d6f144e3a118630316ad9a1a9a8cc06aeaf04bf95206b466e23f3ac2905",
+        "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+        "simulator/_engine_native.cpython-313-x86_64-linux-gnu.so": "1f8d1f8367d8821b0d4c1b80e7cc380636c217c8dd5212e073b9d0084af551da",
+        "simulator/_engine_native.pxd": "524c7b522cf3689102997ba358b81210df1c58cccacd25cc2a40d53bfc061cbf",
+        "simulator/_engine_native_helpers.pxi": "f343bc86b2b1861be1484033a422cb71ab7f1ea6263275c558a05c9b4fec64f8",
+        "simulator/_models_native.cpython-313-x86_64-linux-gnu.so": "3ce0ef79049d7d8a92d9c914ef536fd537de2a85f336393b340516524442ea40",
+        "simulator/_models_native.pxd": "3f31d27a5304bf2e83c48e41376ccede014c7c7273e180b2998d048508d100aa",
+        "simulator/_native_manifest.py": "a113f15defe91a8db92ab7bd0855d94136106f5e7212656ab9ea84b3b370b8fe",
+        "simulator/_strategy_native.cpython-313-x86_64-linux-gnu.so": "038db721645e7e7e2022a7b26c3a2e3d5f122fde984d973c790b8b284bce1f18",
+        "simulator/_strategy_native.pyx": "8b7513fc82d17d6175853e4a8431fe7f74dc7def85e05ce56630d6b57e04c3e6",
+        "simulator/_trend_native.cpython-313-x86_64-linux-gnu.so": "9e4e7f202b4a26b33a39625d6ebe7d9ba0e8a0fbf7b071987c4991f4884d2843",
+        "simulator/_trend_native.pyx": "27e255e81c360be22eddbf877508c9b2c0958e9a48ebbc31bd1c08e22ee5272f",
+        "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+        "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+        "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+        "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+        "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+        "uv.lock": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0"
+      },
+      "strategy": "research/train_eval_20261107/imported-source/c0148d6f144e3a118630316ad9a1a9a8cc06aeaf04bf95206b466e23f3ac2905.py",
+      "strategy_sha256": "c0148d6f144e3a118630316ad9a1a9a8cc06aeaf04bf95206b466e23f3ac2905",
+      "training_provenance": "Archived constants/embedded fitted coefficients retained unchanged; this replay does not refit historical models. Validation is a transfer evaluation, not evidence of fresh training."
+    }
+  ],
+  "canonical_mapping": [
+    {
+      "candidate": "r1-20261107-135300z-imported-replays-I001",
+      "experiment": "r0-20261107-114016z-order-lifecycle",
+      "identity": "334a980f26374effacd25f9157782939e81fdc601363904f57eefc2907a6d0e4",
+      "original_path": "experiments/r0-20261107-114016z-order-lifecycle/strategy.py",
+      "params": {},
+      "selection": "Actual delivered top-level strategy.py bytes and constructor defaults; no outcome-based choice."
+    },
+    {
+      "candidate": "r1-20261107-135300z-imported-replays-I002",
+      "experiment": "r0-20261107-114016z-validation-harness",
+      "identity": "f954584b190b7eba75c4b87490c0b464f5ba61277cf2d04708c2587890f623fa",
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/strategy.py",
+      "params": {},
+      "selection": "Actual delivered top-level strategy.py bytes and constructor defaults; no outcome-based choice."
+    },
+    {
+      "candidate": "r1-20261107-135300z-imported-replays-I008",
+      "experiment": "r0-20261107-114338z-l1-ofi",
+      "identity": "07787e76de92dfb6a68103db2f12e9b61b13aad2017e93904989265da3810b1c",
+      "original_path": "experiments/r0-20261107-114338z-l1-ofi/strategy.py",
+      "params": {},
+      "selection": "Actual delivered top-level strategy.py bytes and constructor defaults; no outcome-based choice."
+    },
+    {
+      "candidate": "r1-20261107-135300z-imported-replays-I024",
+      "experiment": "r0-20261107-114338z-market-trade-flow",
+      "identity": "667678559d25f1881e668c7251337f1dac1929e79f1d654cecdce69ba3655403",
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/strategy.py",
+      "params": {},
+      "selection": "Actual delivered top-level strategy.py bytes and constructor defaults; no outcome-based choice."
+    },
+    {
+      "candidate": "r1-20261107-135300z-imported-replays-I014",
+      "experiment": "r0-20261107-114338z-one-lot-passive",
+      "identity": "41de0f8611082f6748874757dd0ee70b385fec3cd941502f937772603a66206d",
+      "original_path": "experiments/r0-20261107-114338z-one-lot-passive/strategy.py",
+      "params": {},
+      "selection": "Actual delivered top-level strategy.py bytes and constructor defaults; no outcome-based choice."
+    },
+    {
+      "candidate": "r1-20261107-135300z-imported-replays-I044",
+      "experiment": "r0-20261107-114338z-passive-inventory-skew",
+      "identity": "34ab7e27cf16761c671fb89e60714e977ceb1b9f774359c61d26a41fb6491f0d",
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/strategy.py",
+      "params": {},
+      "selection": "Actual delivered top-level strategy.py bytes and constructor defaults; no outcome-based choice."
+    },
+    {
+      "candidate": "r1-20261107-135300z-imported-replays-I052",
+      "experiment": "r0-20261107-114338z-qi-withdrawal",
+      "identity": "61efbd7ee340c2f7971811cf4dce8dfe06c86d507639890da9bbc1a363b6a08a",
+      "original_path": "experiments/r0-20261107-114338z-qi-withdrawal/strategy.py",
+      "params": {},
+      "selection": "Actual delivered top-level strategy.py bytes and constructor defaults; no outcome-based choice."
+    },
+    {
+      "candidate": "r1-20261107-135300z-imported-replays-I065",
+      "experiment": "r0-20261107-114421z-queue-conditioned-cancel",
+      "identity": "5969d1b61d2a6215a3553c078f7b14931f204b289d4a9eb0ca40e5bd65ec523b",
+      "original_path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/strategy.py",
+      "params": {},
+      "selection": "Actual delivered top-level strategy.py bytes and constructor defaults; no outcome-based choice."
+    },
+    {
+      "candidate": "r1-20261107-135300z-imported-replays-I071",
+      "experiment": "r0-20261107-114421z-queue-persistence",
+      "identity": "79beed7d73ae993b0e3432b23c953305bcf6b3a7c42991a820088962ad4ec00e",
+      "original_path": "experiments/r0-20261107-114421z-queue-persistence/strategy.py",
+      "params": {},
+      "selection": "Actual delivered top-level strategy.py bytes and constructor defaults; no outcome-based choice."
+    },
+    {
+      "candidate": "r1-20261107-135300z-imported-replays-I076",
+      "experiment": "r0-20261107-115523z-inventory-participation",
+      "identity": "b714a4ba389e9db8fc0b8e14eb293f410c281ab798858df4164e5d18ba7be769",
+      "original_path": "experiments/r0-20261107-115523z-inventory-participation/strategy.py",
+      "params": {},
+      "selection": "Actual delivered top-level strategy.py bytes and constructor defaults; no outcome-based choice."
+    },
+    {
+      "candidate": "r1-20261107-135300z-imported-replays-I080",
+      "experiment": "r0-20261107-115523z-inventory-price-skew",
+      "identity": "b0e856205aebde67b24a35b32146ebab593a78b9d19b8c653f28e983ec2140e6",
+      "original_path": "experiments/r0-20261107-115523z-inventory-price-skew/strategy.py",
+      "params": {},
+      "selection": "Actual delivered top-level strategy.py bytes and constructor defaults; no outcome-based choice."
+    },
+    {
+      "candidate": "r1-20261107-135300z-imported-replays-I082",
+      "experiment": "r0-20261107-115523z-risk-ioc-valve",
+      "identity": "e584b666ba1cd7e9f340304297211b2f441c4f1442176110c74d69f5748f4a1f",
+      "original_path": "experiments/r0-20261107-115523z-risk-ioc-valve/strategy.py",
+      "params": {},
+      "selection": "Actual delivered top-level strategy.py bytes and constructor defaults; no outcome-based choice."
+    },
+    {
+      "candidate": "r1-20261107-135300z-imported-replays-I078",
+      "experiment": "r0-20261107-115523z-size-robustness",
+      "identity": "95e6ccd3f5a30c1a5c47152c845f943da79d99fb0784bebbdc4d9d9b138618ff",
+      "original_path": "experiments/r0-20261107-115523z-size-robustness/strategy.py",
+      "params": {},
+      "selection": "Actual delivered top-level strategy.py bytes and constructor defaults; no outcome-based choice."
+    },
+    {
+      "candidate": "r1-20261107-135300z-imported-replays-I083",
+      "experiment": "r0-20261107-115622z-cost-gated-ioc",
+      "identity": "e56a1563a5d3930c204fac203cfc35ddfb56a4afad4660e06e256050f32e4de2",
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/strategy.py",
+      "params": {},
+      "selection": "Actual delivered top-level strategy.py bytes and constructor defaults; no outcome-based choice."
+    },
+    {
+      "candidate": "r1-20261107-135300z-imported-replays-I140",
+      "experiment": "r0-20261107-120000z-glft-event-ofi",
+      "identity": "c0dea40789087ecfb6f4fb12655bf5b4184187bf178d6e2f6b5a94839d8070d1",
+      "original_path": "strategies/glft_ofi.py",
+      "params": {},
+      "selection": "Canonical top-level strategy/revision, otherwise latest preserved executable snapshot; no result-based choice."
+    },
+    {
+      "candidate": "r1-20261107-135300z-imported-replays-I091",
+      "experiment": "r0-20261107-121533z-glft-correctness-audit",
+      "identity": "3cc0bb9ddaeb96ff09a6bbe4eb3b4cc58fe9af6d1638ccb35fefcc188b59c556",
+      "original_path": "experiments/r0-20261107-123500z-glft-correctness-audit/strategy.py",
+      "params": {},
+      "selection": "Canonical top-level strategy/revision, otherwise latest preserved executable snapshot; no result-based choice."
+    },
+    {
+      "candidate": "r1-20261107-135300z-imported-replays-I091",
+      "experiment": "r0-20261107-121533z-glft-passive-comparison",
+      "identity": "3cc0bb9ddaeb96ff09a6bbe4eb3b4cc58fe9af6d1638ccb35fefcc188b59c556",
+      "original_path": "experiments/r0-20261107-123500z-glft-passive-comparison/strategy.py",
+      "params": {},
+      "selection": "Canonical top-level strategy/revision, otherwise latest preserved executable snapshot; no result-based choice."
+    },
+    {
+      "candidate": "r1-20261107-135300z-imported-replays-I115",
+      "experiment": "r0-20261107-121533z-linear-l1-alpha",
+      "identity": "2d33762ba61d8b37b8c14b4f00344164875d5ab97ec6cf60aba89f506c8f9f4a",
+      "original_path": "experiments/r0-20261107-123500z-linear-l1-alpha/template.py",
+      "params": {},
+      "selection": "Canonical top-level strategy/revision, otherwise latest preserved executable snapshot; no result-based choice."
+    },
+    {
+      "candidate": "r1-20261107-135300z-imported-replays-I111",
+      "experiment": "r0-20261107-121533z-qas-alpha-price",
+      "identity": "3959be329dcb8f65fdb1c1d69ced752d82dc06ed74f5dd6473dfec527bbae58c",
+      "original_path": "experiments/r0-20261107-123500z-qas-alpha-price/strategy.py",
+      "params": {},
+      "selection": "Canonical top-level strategy/revision, otherwise latest preserved executable snapshot; no result-based choice."
+    },
+    {
+      "candidate": "r1-20261107-135300z-imported-replays-I093",
+      "experiment": "r0-20261107-121533z-qas-inventory-price",
+      "identity": "8ba243ff53202359d160469ee230961e9eb83ee47f47789512965c3f79a361b9",
+      "original_path": "experiments/r0-20261107-123500z-qas-inventory-price/strategy.py",
+      "params": {},
+      "selection": "Canonical top-level strategy/revision, otherwise latest preserved executable snapshot; no result-based choice."
+    },
+    {
+      "candidate": "r1-20261107-135300z-imported-replays-I091",
+      "experiment": "r0-20261107-123500z-glft-correctness-audit",
+      "identity": "3cc0bb9ddaeb96ff09a6bbe4eb3b4cc58fe9af6d1638ccb35fefcc188b59c556",
+      "original_path": "experiments/r0-20261107-123500z-glft-correctness-audit/strategy.py",
+      "params": {},
+      "selection": "Actual delivered top-level strategy.py bytes and constructor defaults; no outcome-based choice."
+    },
+    {
+      "candidate": "r1-20261107-135300z-imported-replays-I091",
+      "experiment": "r0-20261107-123500z-glft-passive-comparison",
+      "identity": "3cc0bb9ddaeb96ff09a6bbe4eb3b4cc58fe9af6d1638ccb35fefcc188b59c556",
+      "original_path": "experiments/r0-20261107-123500z-glft-passive-comparison/strategy.py",
+      "params": {},
+      "selection": "Actual delivered top-level strategy.py bytes and constructor defaults; no outcome-based choice."
+    },
+    {
+      "candidate": "r1-20261107-135300z-imported-replays-I093",
+      "experiment": "r0-20261107-123500z-integration-artifacts",
+      "identity": "8ba243ff53202359d160469ee230961e9eb83ee47f47789512965c3f79a361b9",
+      "original_path": "experiments/r0-20261107-123500z-integration-artifacts/candidate.py",
+      "params": {},
+      "selection": "Canonical top-level strategy/revision, otherwise latest preserved executable snapshot; no result-based choice."
+    },
+    {
+      "candidate": "r1-20261107-135300z-imported-replays-I115",
+      "experiment": "r0-20261107-123500z-linear-l1-alpha",
+      "identity": "2d33762ba61d8b37b8c14b4f00344164875d5ab97ec6cf60aba89f506c8f9f4a",
+      "original_path": "experiments/r0-20261107-123500z-linear-l1-alpha/template.py",
+      "params": {},
+      "selection": "Canonical top-level strategy/revision, otherwise latest preserved executable snapshot; no result-based choice."
+    },
+    {
+      "candidate": "r1-20261107-135300z-imported-replays-I111",
+      "experiment": "r0-20261107-123500z-qas-alpha-price",
+      "identity": "3959be329dcb8f65fdb1c1d69ced752d82dc06ed74f5dd6473dfec527bbae58c",
+      "original_path": "experiments/r0-20261107-123500z-qas-alpha-price/strategy.py",
+      "params": {},
+      "selection": "Actual delivered top-level strategy.py bytes and constructor defaults; no outcome-based choice."
+    },
+    {
+      "candidate": "r1-20261107-135300z-imported-replays-I093",
+      "experiment": "r0-20261107-123500z-qas-inventory-price",
+      "identity": "8ba243ff53202359d160469ee230961e9eb83ee47f47789512965c3f79a361b9",
+      "original_path": "experiments/r0-20261107-123500z-qas-inventory-price/strategy.py",
+      "params": {},
+      "selection": "Actual delivered top-level strategy.py bytes and constructor defaults; no outcome-based choice."
+    },
+    {
+      "candidate": "r1-20261107-135300z-imported-replays-I117",
+      "experiment": "r1-20261107-125300z-alpha-mm-combos",
+      "identity": "cda875db2c2427cfeebb8d1e6c76e855c8402fd44e0484b3fd60b9dacf0084ed",
+      "original_path": "experiments/r1-20261107-125300z-alpha-mm-combos/strategy_r2.py",
+      "params": {},
+      "selection": "Canonical top-level strategy/revision, otherwise latest preserved executable snapshot; no result-based choice."
+    },
+    {
+      "candidate": "r1-20261107-135300z-imported-replays-I134",
+      "experiment": "r1-20261107-130600z-queue-mm",
+      "identity": "3070018f5351c429bfa3d856647a54da7b808ed3016dbe2d7c4d8d64025f3dbb",
+      "original_path": "experiments/r1-20261107-130600z-queue-mm/strategy.py",
+      "params": {},
+      "selection": "Actual delivered top-level strategy.py bytes and constructor defaults; no outcome-based choice."
+    },
+    {
+      "candidate": "r1-20261107-135300z-imported-replays-I135",
+      "experiment": "r1-20261107-131000z-improve-ablation",
+      "identity": "eede53b6a27df5ad59d872f9bedf3c9cf9aaa4b33e3b4a60c33e5eeac4c43a6d",
+      "original_path": "experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py",
+      "params": {
+        "improve": 0
+      },
+      "selection": "Canonical top-level strategy/revision, otherwise latest preserved executable snapshot; no result-based choice."
+    },
+    {
+      "candidate": "r1-20261107-135300z-imported-replays-I119",
+      "experiment": "r1-20261107-131000z-maker-validation-pair",
+      "identity": "142d3007e2769e27e919694cc3df8a2528cf609f9e78f3ce4064e2e38b5e5813",
+      "original_path": "experiments/r1-20261107-125300z-alpha-mm-combos/strategy.py",
+      "params": {
+        "pull_theta": 0.5
+      },
+      "selection": "Canonical top-level strategy/revision, otherwise latest preserved executable snapshot; no result-based choice."
+    },
+    {
+      "candidate": "r1-20261107-135300z-imported-replays-I136",
+      "experiment": "r1-20261107-131000z-modify-shrink-pull",
+      "identity": "1e5f520e29679ffd19e00eb9819451777cd8875b88cd4d9499ea9f8667a1fe3c",
+      "original_path": "experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py",
+      "params": {},
+      "selection": "Actual delivered top-level strategy.py bytes and constructor defaults; no outcome-based choice."
+    }
+  ],
+  "created_utc": "2026-11-07T14:07:21.160329+00:00",
+  "criterion": "All preserved concrete variants and explicit configurations, no tuning, train before validation,16same metrics, expose risk differences; no promotion/unseen claim.",
+  "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+  "environment": {
+    "implementation": "CPython",
+    "packages": {
+      "annotated-types": "0.8.0",
+      "blinker": "1.9.0",
+      "certifi": "2026.10.23",
+      "charset-normalizer": "3.5.2",
+      "click": "8.5.0",
+      "cloudpickle": "3.1.2",
+      "comm": "0.2.3",
+      "cython": "3.3.1",
+      "dash": "4.5.0",
+      "flask": "3.1.3",
+      "idna": "3.20",
+      "importlib-metadata": "10.1.0",
+      "itsdangerous": "2.2.0",
+      "janus": "2.0.0",
+      "jinja2": "3.1.6",
+      "joblib": "1.6.0",
+      "markupsafe": "3.0.4",
+      "narwhals": "2.28.0",
+      "nest-asyncio": "1.6.0",
+      "numpy": "2.5.4",
+      "orjson": "3.13.0",
+      "packaging": "26.3",
+      "pandas": "3.0.6",
+      "plotly": "6.9.0",
+      "plotly-resampler": "0.11.1",
+      "pydantic": "2.14.3",
+      "pydantic-core": "2.50.4",
+      "pydantic_core": "2.50.4",
+      "python-dateutil": "4.0.0",
+      "pytz": "2026.6",
+      "qminers-algo-arena": "0.1.0",
+      "requests": "2.34.2",
+      "retrying": "1.4.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "setuptools": "84.2.1",
+      "threadpoolctl": "3.8.0",
+      "tsdownsample": "0.1.5.1",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.0",
+      "werkzeug": "3.1.9",
+      "zipp": "4.1.2"
+    },
+    "python": "3.13.15"
+  },
+  "eval_interval_us": [
+    7200000000,
+    9600000000
+  ],
+  "historical_constructor_failure_records": "imported-plan-v2.json:preparation_failures",
+  "inventory_sha256": "2512ce86ec3ae4e0c1993643e48ce5843ff0e9af6b08b40a5a8d4afa5f167cc0",
+  "methods": [
+    {
+      "id": "r0-20261107-114016z-order-lifecycle",
+      "input_count": 2,
+      "kind": "strategy",
+      "unresolved": []
+    },
+    {
+      "id": "r0-20261107-114016z-validation-harness",
+      "input_count": 8,
+      "kind": "strategy",
+      "unresolved": []
+    },
+    {
+      "id": "r0-20261107-114338z-l1-ofi",
+      "input_count": 15,
+      "kind": "strategy",
+      "unresolved": []
+    },
+    {
+      "id": "r0-20261107-114338z-market-trade-flow",
+      "input_count": 15,
+      "kind": "strategy",
+      "unresolved": []
+    },
+    {
+      "id": "r0-20261107-114338z-one-lot-passive",
+      "input_count": 8,
+      "kind": "strategy",
+      "unresolved": []
+    },
+    {
+      "id": "r0-20261107-114338z-passive-inventory-skew",
+      "input_count": 8,
+      "kind": "strategy",
+      "unresolved": []
+    },
+    {
+      "id": "r0-20261107-114338z-qi-withdrawal",
+      "input_count": 15,
+      "kind": "strategy",
+      "unresolved": []
+    },
+    {
+      "id": "r0-20261107-114421z-queue-conditioned-cancel",
+      "input_count": 6,
+      "kind": "strategy",
+      "unresolved": []
+    },
+    {
+      "id": "r0-20261107-114421z-queue-persistence",
+      "input_count": 4,
+      "kind": "strategy",
+      "unresolved": []
+    },
+    {
+      "id": "r0-20261107-115523z-inventory-participation",
+      "input_count": 4,
+      "kind": "strategy",
+      "unresolved": []
+    },
+    {
+      "id": "r0-20261107-115523z-inventory-price-skew",
+      "input_count": 4,
+      "kind": "strategy",
+      "unresolved": []
+    },
+    {
+      "id": "r0-20261107-115523z-risk-ioc-valve",
+      "input_count": 4,
+      "kind": "strategy",
+      "unresolved": []
+    },
+    {
+      "id": "r0-20261107-115523z-size-robustness",
+      "input_count": 2,
+      "kind": "strategy",
+      "unresolved": []
+    },
+    {
+      "id": "r0-20261107-115622z-cost-gated-ioc",
+      "input_count": 7,
+      "kind": "strategy",
+      "unresolved": []
+    },
+    {
+      "id": "r0-20261107-120000z-deeplob-lite",
+      "input_count": 0,
+      "kind": "planned-no-delivered-source",
+      "unresolved": [
+        "No delivered model architecture/trainer in cached experiment refs. External /home/metju/my-quant input is not in Git. New explicit implementation required."
+      ]
+    },
+    {
+      "id": "r0-20261107-120000z-glft-event-ofi",
+      "input_count": 1,
+      "kind": "strategy",
+      "unresolved": []
+    },
+    {
+      "id": "r0-20261107-120000z-offline-basket",
+      "input_count": 0,
+      "kind": "planned-missing-multileg-data",
+      "unresolved": [
+        "No delivered adapter in cached refs. Round1 has one anonymized instrument; synchronized independent target/hedge leg tapes are absent. A fabricated duplicate leg would not verify original basket hypothesis."
+      ]
+    },
+    {
+      "id": "r0-20261107-121533z-glft-correctness-audit",
+      "input_count": 2,
+      "kind": "implementation-registration-alias",
+      "unresolved": []
+    },
+    {
+      "id": "r0-20261107-121533z-glft-passive-comparison",
+      "input_count": 3,
+      "kind": "implementation-registration-alias",
+      "unresolved": []
+    },
+    {
+      "id": "r0-20261107-121533z-linear-l1-alpha",
+      "input_count": 1,
+      "kind": "train-fit-export",
+      "unresolved": [
+        "Source and exporter preserved; fit/export requires existing train/eval split adapter, not a missing model implementation."
+      ]
+    },
+    {
+      "id": "r0-20261107-121533z-mlofi-increment",
+      "input_count": 0,
+      "kind": "train-fit-export",
+      "unresolved": [
+        "Source and exporter preserved; fit/export requires existing train/eval split adapter, not a missing model implementation."
+      ]
+    },
+    {
+      "id": "r0-20261107-121533z-qas-alpha-price",
+      "input_count": 2,
+      "kind": "implementation-registration-alias",
+      "unresolved": []
+    },
+    {
+      "id": "r0-20261107-121533z-qas-inventory-price",
+      "input_count": 2,
+      "kind": "implementation-registration-alias",
+      "unresolved": []
+    },
+    {
+      "id": "r0-20261107-123500z-glft-correctness-audit",
+      "input_count": 2,
+      "kind": "strategy",
+      "unresolved": []
+    },
+    {
+      "id": "r0-20261107-123500z-glft-passive-comparison",
+      "input_count": 3,
+      "kind": "strategy",
+      "unresolved": []
+    },
+    {
+      "id": "r0-20261107-123500z-integration-artifacts",
+      "input_count": 26,
+      "kind": "strategy",
+      "unresolved": []
+    },
+    {
+      "id": "r0-20261107-123500z-linear-l1-alpha",
+      "input_count": 1,
+      "kind": "train-fit-export",
+      "unresolved": [
+        "Source and exporter preserved; fit/export requires existing train/eval split adapter, not a missing model implementation."
+      ]
+    },
+    {
+      "id": "r0-20261107-123500z-mlofi-increment",
+      "input_count": 0,
+      "kind": "train-fit-export",
+      "unresolved": [
+        "Source and exporter preserved; fit/export requires existing train/eval split adapter, not a missing model implementation."
+      ]
+    },
+    {
+      "id": "r0-20261107-123500z-qas-alpha-price",
+      "input_count": 2,
+      "kind": "strategy",
+      "unresolved": []
+    },
+    {
+      "id": "r0-20261107-123500z-qas-inventory-price",
+      "input_count": 2,
+      "kind": "strategy",
+      "unresolved": []
+    },
+    {
+      "id": "r1-20261107-121554z-pnl-bound",
+      "input_count": 0,
+      "kind": "oracle-reference",
+      "unresolved": []
+    },
+    {
+      "id": "r1-20261107-122133z-executable-hindsight",
+      "input_count": 0,
+      "kind": "oracle-reference",
+      "unresolved": []
+    },
+    {
+      "id": "r1-20261107-125300z-alpha-mm-combos",
+      "input_count": 16,
+      "kind": "strategy",
+      "unresolved": []
+    },
+    {
+      "id": "r1-20261107-125300z-ridge-mid-signal",
+      "input_count": 0,
+      "kind": "prediction-analysis",
+      "unresolved": [
+        "Adapt record.py to bounded train/eval feed; fit scalers/ridge only train, score frozen coefficients on eval; current fit.py assumes internal80min split."
+      ]
+    },
+    {
+      "id": "r1-20261107-130600z-queue-mm",
+      "input_count": 4,
+      "kind": "strategy",
+      "unresolved": []
+    },
+    {
+      "id": "r1-20261107-131000z-improve-ablation",
+      "input_count": 2,
+      "kind": "paired-strategy-replay",
+      "unresolved": []
+    },
+    {
+      "id": "r1-20261107-131000z-maker-validation-pair",
+      "input_count": 2,
+      "kind": "paired-strategy-replay",
+      "unresolved": []
+    },
+    {
+      "id": "r1-20261107-131000z-modify-shrink-pull",
+      "input_count": 5,
+      "kind": "strategy",
+      "unresolved": []
+    }
+  ],
+  "preparation_failures": [],
+  "scope_correction": "Canonical by actual top-level delivered bytes; correct primary archived-alias filename ambiguity; existing algorithms only.",
+  "script_sha256": "a53dd5c0f36b760ac40fd93f325d9612af1a76f1c3ad6c568e4d3ef911a821c4",
+  "splits": [
+    "train",
+    "validation"
+  ],
+  "superseded_plan_sha256": "d8ed661f9cdf8953729e126e29d0b81378d788263da04ce2cbb8d242ca2e89b9",
+  "supersedes": "imported-plan-canonical.json",
+  "train_interval_us": [
+    8661,
+    7200000000
+  ],
+  "unimplemented_or_separate": [
+    {
+      "experiment": "r0-20261107-120000z-deeplob-lite",
+      "kind": "planned-no-delivered-source",
+      "reason": "No delivered runnable strategy; historical plans/analysis/oracles remain explicitly separate."
+    },
+    {
+      "experiment": "r0-20261107-120000z-offline-basket",
+      "kind": "planned-missing-multileg-data",
+      "reason": "No delivered runnable strategy; historical plans/analysis/oracles remain explicitly separate."
+    },
+    {
+      "experiment": "r0-20261107-121533z-mlofi-increment",
+      "kind": "train-fit-export",
+      "reason": "No delivered runnable strategy; historical plans/analysis/oracles remain explicitly separate."
+    },
+    {
+      "experiment": "r0-20261107-123500z-mlofi-increment",
+      "kind": "train-fit-export",
+      "reason": "No delivered runnable strategy; historical plans/analysis/oracles remain explicitly separate."
+    },
+    {
+      "experiment": "r1-20261107-121554z-pnl-bound",
+      "kind": "oracle-reference",
+      "reason": "No delivered runnable strategy; historical plans/analysis/oracles remain explicitly separate."
+    },
+    {
+      "experiment": "r1-20261107-122133z-executable-hindsight",
+      "kind": "oracle-reference",
+      "reason": "No delivered runnable strategy; historical plans/analysis/oracles remain explicitly separate."
+    },
+    {
+      "experiment": "r1-20261107-125300z-ridge-mid-signal",
+      "kind": "prediction-analysis",
+      "reason": "No delivered runnable strategy; historical plans/analysis/oracles remain explicitly separate."
+    }
+  ]
+}

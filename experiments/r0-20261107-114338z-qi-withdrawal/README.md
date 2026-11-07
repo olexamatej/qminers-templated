@@ -9,97 +9,57 @@ Kdo / model / reasoning effort: neuvedeno.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T140411286905Z-91abd838e831](../runs/20261107T140411286905Z-91abd838e831/outcome.json) | r1-20261107-135300z-imported-replays-I052 | — | 362e8208 / train | Dokončeno | 3294 | 512 | 0 |
+| [20261107T140444713181Z-648d462e18f5](../runs/20261107T140444713181Z-648d462e18f5/outcome.json) | r1-20261107-135300z-imported-replays-I052 | — | 362e8208 / validation | Dokončeno | 733 | 435 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
 
-| Pole | Hodnota |
-| --- | --- |
-| ID / round / author | r0-20261107-114338z-qi-withdrawal / playground / GPT-6.1 Sol medium |
-| Branch | experiments/r0-20261107-114338z-qi-withdrawal |
-| Status / decision | completed / archive (economically inconclusive) |
-| Parent / baseline | Frozen train-selected plan03 inventory maker hash/soft; own-off control if implementation differs. |
-| Code / promoted artifact | [strategy.py](strategy.py), [QI-off](variants/off.py), [generator](batch.py) / none |
+Importováno ze zachovaných Git objektů bez změny původních větví. Vybraná verze: `b4bddcb49484a7be420e79ad054beb7d9eeb32d6` z `refs/remotes/origin/experiments/finalization-09-12-20261107`; výběr podle nejnovějšího timestampu commitu, všechny ostatní verze zachovány.
 
-## 1. Hypotéza
+## Hypotéza
 
 QI gate improves fill quality and net PnL versus identical inventory-controlled alpha-off maker.
 
-**Baseline:** Frozen train-selected plan03 inventory maker hash/soft; own-off control if implementation differs.
+Přesné původní kritérium a původní závěry: [nezměněný archiv](archive/20261107-before-train-eval.md).
 
-**Parameters and preregistered selection:** qty1/H90,fixed inventory policy,no price skew/IOC/OFI. QI aggregated market-only best depth. side quality=s*QI; three pooled train quantile off/add pairs Q20/Q40,Q30/Q50,Q40/Q60. Callback-weighted fit after5s; choose highest train PnL,tie first pair. Labels mid(t+5ms+h)-mid(t+5ms),h50/250/1000ms,naive zero,purge boundaries. Last causal mid at/before target.
+## Mechanismus
 
-**Success criterion:** correct private ledger, zero penalty, positive aggregate delta and positive delta in BOTH later validation blocks; trading candidate also positive net PnL vs no-trade at qty1; signal needs fill-quality evidence. Failures/sparse evidence archive; no profitability assumed.
+Typ: `strategy`. Zdrojové varianty, závislosti, parametry a fit/test entrypointy jsou v [konkrétním manifestu](../../research/train_eval_20261107/imports/r0-20261107-114338z-qi-withdrawal/manifest.json). Historická implementace není automaticky potvrzený predikční signál.
 
-**Data/protocol:** [split-plan.json](split-plan.json) fixes hash and40/60/80% chronological boundaries. Bundled sample provenance unknown, previously inspected aggregates; development evidence only. Common5s train warmup; validation uses entire causal prefix, zero prior trading/inventory. Standard isolated-prefix inclusive E plus EOF pending drain; not continuous-live PnL. Final80-100% NEVER run in this batch. Fit/choose only train, freeze before both validation windows; purge post-latency labels. Full file byte hash and prior known endpoints do not inspect final trading outcomes.
+## Podmínky a metriky
 
-## 2. Čo funguje a ako to funguje
+Společný Round 1 dataset `362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940`; train `[8661,7200000000)` µs, eval/validation `[7200000000,9600000000)` µs. Fit, scaling a výběr parametrů pouze na train; vyhodnocení zmrazeného artefaktu na eval. Přímo autorizované vyhodnocení všech metod nahrazuje dřívější limit12 eval konfigurací. Test `[9600000000,11999999026)` µs se neotevírá.
 
-**Implemented and technically verified.** Standalone one BaseStrategy subclass, integer orders, market-only aggregated L1, private per-match inventory, pending-send/cancel/modify reservations, H90. Identical baseline/candidate5ms/20tick/100/1000/10000. Core/API verified by source and tests before economics. Source reports remain original and hashes recorded. Plans01/02 are ongoing external prerequisites: validate own equivalent or pin verified output; reuse optional. Helpers may be new/local, final strategy standalone.
+Trading: stejný nativní engine a společné účetnictví; PnL, drawdown, penalty, fills/matche/lots, pozice, runtime a explicitní risk. Predikce navíc vyžaduje label/horizont, počty, missing/purge a naivní baseline. Technické kontroly nemají smyšlený obchodní PnL. Oracle se označuje jako nekauzální reference; nepovažuje se za strategii.
 
-Diagnostics: PnL/delta by block, maker/taker matches/volume, filled IDs versus matches, ledger parity, wait/cancel/reject, post-fill markouts with horizons/censoring, TW abs inventory/q95, drawdown sampling, penalty, terminal sweep/EOF, runtime. Signal metrics include causal label/naive predictor. Missing metrics explicitly unknown.
+## Výsledky a závěr
 
-## 3. Výsledky po spustení
+<!-- train-eval-canonical:begin -->
+Aktuální kanonické TRAIN → EVAL vyhodnocení; historické alternativy jsou archivované.
 
-**Implementation complete; archive / economically inconclusive.** The user changed priority to functioning prototypes for new data while the existing train batch was active. That already-running batch completed; no further old-sample validation was scheduled. Validation1, validation2 and reserved final are **NOT RUN** for this QI experiment. This is a completed technical prototype with deferred economic validation, not an implementation blocker.
+Typ: `strategy`; kandidát: `r1-20261107-135300z-imported-replays-I052`; parametry `{}`.
 
-All six completed original CLI runs and their diagnostic replays are preserved in `runs/`; each observer matched every official result field. Own-off exactly matched the frozen plan03 comparator. All runs had zero penalty and all observed matches were maker matches. No IOC or price alpha was added. The fixed train-only rule selected pair1: off=-0.45779334500875657, add=-0.12849162011173185, q1/H90/soft25. The other two threshold losses remain available.
+| Část | Stav / konkrétní důkaz | PnL | DD sampled | Penalty | Fills ID / matche / lots | Koncová I | Runtime s |
+| --- | --- | ---: | ---: | ---: | --- | ---: | ---: |
+| TRAIN | [completed](../runs/20261107T140411286905Z-91abd838e831/outcome.json) | 3294 | 512 | 0 | 6780 / 6780 / 6780 | 6 | 30.9927 |
+| EVAL | [completed](../runs/20261107T140444713181Z-648d462e18f5/outcome.json) | 733 | 435 | 0 | 2255 / 2255 / 2255 | 5 | 22.9973 |
 
-| Run | PnL | Delta vs off | Penalty | Fills/volume | Final I | TW abs I | Max abs I | CLI seconds | 50/250/1000ms markout |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| [train-fit](runs/train-fit/result.json) | 0 | — | 0 | 0/0 | 0 | 0.00 | 0 | 7.63 | NA/NA/NA |
-| [train-baseline](runs/train-baseline/result.json) | 2619 | 0.0 | 0 | 4236/4236 | -6 | 13.03 | 25 | 25.80 | 0.5788/0.6093/0.6423 |
-| [train-off](runs/train-off/result.json) | 2619 | 0.0 | 0 | 4236/4236 | -6 | 13.03 | 25 | 29.34 | 0.5788/0.6093/0.6423 |
-| [train-pair1](runs/train-pair1/result.json) | 1515 | -1104.0 | 0 | 1667/1667 | 7 | 11.40 | 25 | 32.40 | 0.7376/0.7873/0.7994 |
-| [train-pair2](runs/train-pair2/result.json) | 978 | -1641.0 | 0 | 1115/1115 | 17 | 9.17 | 25 | 28.14 | 0.7350/0.8179/0.8640 |
-| [train-pair3](runs/train-pair3/result.json) | 817 | -1802.0 | 0 | 730/730 | 2 | 9.14 | 25 | 44.03 | 0.6890/0.8068/0.8669 |
+Naměřený PnL TRAIN **3294**, EVAL **733**. Jde o různě dlouhá pevná okna; absolutní PnL mezi okny neurčuje zlepšení strategie. Žádné doladění na EVAL.
 
-The QI gate improved train fill quality: selected pair1 post-fill markout rose from0.5788 to0.7376 ticks at50ms,0.6093 to0.7873 at250ms, and0.6423 to0.7994 at1s. However, volume fell from4236 to1667 and net PnL fell by1104. The gate avoided fills, including economically useful ones; better conditional markouts did not offset reduced participation on this development train block. This explanation is a hypothesis supported by measured coverage/volume, not a proof about future tapes. Train signal return correlation at50ms was0.2581, which did not establish a trading gain.
+- Review train_fit_commands and refit only Round1 train; preserved historical embedded weights/thresholds are historical variants, not newly fitted Round1 models.
 
-Selected pair1 bid/ask quote coverage was0.688/0.703 versus0.967/0.989 for off; submitted orders5246 versus6534, cancels3585 versus2309, and median ACCEPTED-to-fill wait874160 versus665028.5us. Inventory time-weighted absolute value was11.40 versus13.03; private-time q95/max24/25 and no time outside100. One-second sampled drawdown was131 versus203. EOF sweep PnL contribution was0 for all completed economic runs. Complete lifecycle/side markouts/censoring/observation-age details are in each `diagnostics.json` and [results-summary.json](results-summary.json). Quote coverage remains the declared callback-time approximation.
+[Úplné metriky a evidence všech 78 ID](../../research/train_eval_20261107/results.json) · [Společný přehled](../../research/train_eval_20261107/README.md). EVAL je `[7200,9600)` s; žádný reserved TEST. Historický full-tape přístup je doložen, nejde o unseen garanci.
+<!-- train-eval-canonical:end -->
 
-The economic success criterion is unmet: all train overlays underperformed; both required later QI blocks were not measured. No promotion to `strategies/`, no final-holdout access, no claim of a profitable or robust QI overlay. Positive train PnL against no-trade alone is insufficient. Sample origin remains unknown and prior aggregate inspection was disclosed.
+## Historie a důkazy
 
-### Reproduction and fresh data
+- [Souběžný report z remote main před sloučením](archive/20261107-remote-before-train-eval-merge.md); zachován v původním znění.
 
-Final standalone prototype SHA-256: `e330e562e0fa85930c71874376280354f646b88dfdb3ac934b7483c304a9cf5a` (`strategy.py` and `candidate.py` are byte-identical to selected `variants/pair1.py`). Its `ACTIVE_START_US=0` is a local configuration placeholder; the measured immutable train snapshot injects5027441us. Every run stores its actual executed snapshot/hash and explicit5ms/20tick/100/1000/10000 settings, command, source/data/lock/code identities, UTC, original metadata/result/PnL curve/stdout/stderr/status and diagnostic parity. `baseline03-selected-raw.py` preserves exact upstream source and `preparation-note.md` preserves a harmless failed textual provenance assertion. No economic run failed.
-
-Existing completed runs can be reproduced by their `command.txt` after rebuilding their prefix files from `split-plan.json`; bulk prefixes remain local ignored logs. For **new data**, first register the new experiment and causal split manifest under the market-experiment workflow. Use a unique run ID; no run directory is overwritten. The local runner accepts the new manifest and explicitly refuses reserved final:
-
-```bash
-/home/metju/qminers-templated/.venv/bin/python experiments/r0-20261107-114338z-qi-withdrawal/research.py train experiments/r0-20261107-114338z-qi-withdrawal/no_trade.py NEW-UNIQUE-fit --plan /absolute/new-plan.json --fit
-```
-
-The manifest declares exact input path/SHA256, start/end/reserved flags and scoring protocol. Prefix cache names contain the data identity and endpoint to avoid stale reuse. The saved fit diagnostic exposes the three preregistered pooled quantile pairs. `strategy-template.py`, `thresholds.json`, `configuration.json` and `batch.py prepare --soft 25` demonstrate the explicit parameter/source-generation interface; a fresh experiment must point its threshold file at its own train-fit output and preserve all new trials. Existing `batch.py train/validate` intentionally uses fixed run IDs and refuses reruns through directory uniqueness; do not overwrite old evidence. No fresh-data measurement has been run here.
-
-Seven focused synthetic tests pass; source static checks and import/class/size identity are recorded in [technical-checks.json](technical-checks.json). This does not assert server sandbox validation. Run technical tests without consuming market holdout data:
-
-```bash
-/home/metju/qminers-templated/.venv/bin/python -m unittest discover -s experiments/r0-20261107-114338z-qi-withdrawal -p 'test_*.py' -v
-```
-
-### Recommendation for06/08/10
-
-Retain the QI side gate and off ablation as reusable prototype mechanics. There is no measured QI economic contribution to promote into combined execution/queue models. On fresh data, refit only the registered training distribution, freeze baseline/inventory policy and thresholds, then measure matched later blocks and fill-quality diagnostics. Reserved final remains unavailable until explicit authorization for a frozen shortlist. No push, submission, final-selection change, or private repository/access verification was performed.
-
-### Checkpoints
-
-- `493e2e7`: causal diagnostic runner and no-trade source before train-distribution replay.
-- `2e178b6`: standalone QI gate, tests and original immutable fit evidence.
-- `e3b748c`: frozen soft25 comparator and all three threshold sources before the existing train economic batch.
-- Final report/source/evidence checkpoint: root performs owned-path commit and preserves branch with `--no-ff` merge.
-
-### Frozen parent and implementation detail
-
-Plan03 selected soft25 on train before any validation (`0d6eac6`, raw source SHA-256 `b61ef37ac768bb4a4e4cd2c51446f488b6faa7782c64a927ce891ecb8faec7`, preserved in `baseline03-selected-raw.py`). Original alpha-off technical source is also preserved. Our baseline changes only local activation gating and the soft-cap literal; a comment differs from the selected raw source. Candidate uses identical `_allowed`, `_cancel`, `_reconcile`, private ledger and order sizes. The side gate uses `QI` on bid and `-QI` on ask. Between off/add, an existing quote follows the baseline price reconciliation but new joins are suppressed; an old quote at a changed market price is canceled as in baseline. Pending sends/cancels retain the side slot and reservation until private terminal notification. No price alpha, OFI, flow or IOC.
-
-Train market-only pooled side-quality quantiles after5s: pair1 off=-0.45779334500875657/add=-0.12849162011173185; pair2 off=-0.27175843694493784/add=0; pair3 off=-0.12849162011173185/add=0.12849162011173185. Fit comes solely from original no-trade `train-fit` replay. Positive QI means buy pressure. Empty/crossed/unknown sides suppress both quotes. Filtering own liquidity cannot recover levels already hidden by the shared-book public cutoff.
-
-The local observer wraps identical source on a separate exact-prefix replay and asserts every final official result field and callback inventory/cash parity, including post-EOF ledger. It asserts both H90 reservation bounds at public callbacks. Markouts use volume-weighted signed `(future public market-only mid - fill price)`, censored at window end, with a last-public-at-or-before lookup and per-side breakdown. These diagnose execution quality rather than executable liquidation. Waits run from ACCEPTED, role volume includes EOF private matches, inventory weights use private-event elapsed time, and EOF records exact executable-sweep PnL before/after drain. Quote coverage includes accepted pending-cancel exposure and is a public-callback time approximation. Signal diagnostics split spread1/>1 and QI sign, provide five fixed raw-QI buckets, return correlation, nonzero-return sign accuracy and zero-predictor MSE. No fitted price model is claimed.
-
-Seven focused tests cover market L1 aggregation/symmetry/depth direction, own-only top, unknown side, causal horizon lookup/purge, no-trade observer integration, hysteresis/pending duplication/reservation, partial match accounting, rejected cancel retention and H90. Original organizer/source reports are read-only; their exact hashes and engine source hashes are in `source-references.json`.
-
-## Round 1 retest 2026-11-07
-
-Aktuálne merania, kontroly a obmedzenia: [prevzatie plánov 01–12](../r1-20261107-133000z-plans-evaluation/README.md), [úplná train tabuľka](../r1-20261107-133000z-plans-evaluation/results.md). Pôvodná evidencia vyššie zostáva historická; žiadna nová promotion tohto artefaktu.
+- [Původní report](archive/20261107-before-train-eval.md); SHA-256 `926197308b993b26acb0344b69ddee33ba1eedfb45f4131205c2c7d7136a2491`.
+- Všechny další zachované verze jsou v `archive/version-<git-blob>.md`.
+- [Přesné importované zdroje, konfigurace a původ](../../research/train_eval_20261107/imports/r0-20261107-114338z-qi-withdrawal/manifest.json).
+- [Všechny importované metody](../../research/train_eval_20261107/imports/runnable-inventory.json).
+- Relativní cesty uvnitř přesných archivů se vztahují k původnímu adresáři experimentu.

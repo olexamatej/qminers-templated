@@ -1,0 +1,60 @@
+{
+  "candidate": "r1-20261107-135300z-imported-replays-I043",
+  "outcome": {
+    "actual_end_us": 7199997241,
+    "backend": "simulator._engine_native",
+    "execution_config": {
+      "book_delta_log_path": "/home/dev/projects/personal/qminers-templated/logs/experiments/20261107T140411262027Z-ee1c4fca6bda/book_deltas.csv",
+      "event_log_path": "/home/dev/projects/personal/qminers-templated/logs/experiments/20261107T140411262027Z-ee1c4fca6bda/events.csv",
+      "max_position": 100,
+      "max_potential_position": 1000,
+      "min_log_level": "INFO",
+      "order_accept_delay_ms": 5,
+      "position_breach_penalty_per_second": 10000.0,
+      "progress_fd": 2,
+      "public_depth": 20,
+      "run_log_path": "/home/dev/projects/personal/qminers-templated/logs/experiments/20261107T140411262027Z-ee1c4fca6bda/run.jsonl",
+      "show_progress": false,
+      "trade_log_path": "/home/dev/projects/personal/qminers-templated/logs/experiments/20261107T140411262027Z-ee1c4fca6bda/trades.csv"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-11-07T14:04:38.246975+00:00",
+    "last_market_event_us": 7199997241,
+    "measured_events": 2646627,
+    "metrics": {
+      "abs_inventory_q50": 9,
+      "abs_inventory_q68": 24,
+      "abs_inventory_q95": 56,
+      "abs_inventory_q997": 71,
+      "breach_penalty": 0.0,
+      "cash": -511631,
+      "closed_position_cycles": 15,
+      "drawdown_sampled": 2323.0,
+      "fills": 11611,
+      "inventory": 51,
+      "mark_price": 10052.0,
+      "own_fill_events": 11611,
+      "pnl": 1021.0,
+      "pnl_se": 2077.204745468896,
+      "terminal_markout": 512652.0,
+      "traded_volume": 11611
+    },
+    "output_sha256": {
+      "book_deltas.csv": "75cc8c85c11ec27f2ff5217f0e34ce1bfd91574f828ca401d69a5c42f03ae5d6",
+      "events.csv": "24305b250a4d9387c04de0c7d5e34648135cb5f8c613b03fbf10ee14b62e0e14",
+      "fills.csv": "01c9603ec8c4a1d6943c0bc204141dc6af5506e7ef1dbbd7c0782bcde2ef551e",
+      "metadata.json": "c1f536f4a3b0545482d9b99bcae0d9a576fbf7abeb6aeb9821cf2cf90a015e72",
+      "pnl.csv": "119835a31fe66d3ef7633daaafb8855a38173caa53a00a15d28b161f9a30c4ae",
+      "result.json": "3f139dd4b5a8d28ce1fc9d257f4333ae33faa96f6d256396c446cc2bee813edf",
+      "run.jsonl": "60eae7951ac1c7cf0757d51f5c7eec277bb3136e922f4125e1055f05bb3efa41",
+      "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trades.csv": "233aa6d1119d6f93fe74904eef2c937441ce878462f385b068cdffec49076bbd",
+      "worker_result.json": "2eb05203b8fbf898e1fe4814a390bfeb6687bfe0f8ff5565489009871b2dbc90"
+    },
+    "runtime_seconds": 26.958102823002264,
+    "status": "completed",
+    "strategy_class": "PassiveMaker"
+  },
+  "run": "20261107T140411262027Z-ee1c4fca6bda"
+}

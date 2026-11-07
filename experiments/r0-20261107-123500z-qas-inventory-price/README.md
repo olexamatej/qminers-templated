@@ -14,26 +14,47 @@ V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Ana
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
 
-Status: completed / archive (functional prototype; economics pending). Registered on isolated local integration main before measurements.
-Parent: r0-20261107-121533z-qas-inventory-price (unimplemented handoff registration); integration parent: handoff 01–08.
+Importováno ze zachovaných Git objektů bez změny původních větví. Vybraná verze: `b4bddcb49484a7be420e79ad054beb7d9eeb32d6` z `refs/remotes/origin/experiments/finalization-09-12-20261107`; výběr podle nejnovějšího timestampu commitu, všechny ostatní verze zachovány.
 
-## Hypothesis
+## Hypotéza
+
 Functional qas-inventory-price can meet the handoff technical contract. Economic acceptance requires positive matched deltas on two preregistered future-data validation blocks and zero penalty. No promotion before that evidence.
 
-## Mechanism and protocol
-Synthetic engineering data only now. No Round 1 or historical validation access. Fixed ridge alpha=1, horizon=50ms after 5ms, no grid; max top3 occupied-price ranks with common visible-price intersection deltas and missing masks. Midpoint last-observation at target, max staleness=10ms; censor beyond split or empty book. Train-only standardization. QAS qty1/H90/soft25 slopes .025/.120, hysteresis .30 and optional QI .65*spread*QI/2 clipped 2.5. GLFT audit H20/qty1, fixed-arrival fallback; no ODE or new intensity fitting. Paired controls share execution and cap. Integration candidate inventory-only QAS provisionally, fallback frozen soft25.
+Přesné původní kritérium a původní závěry: [nezměněný archiv](archive/20261107-before-train-eval.md).
 
-All new-data runs require manifest, origin/archive+CSV hash, access disclosure, chronological locked train/validation/final, purged labels, trial budget 1/model, prefix reconstruction and standard EOF drain. Final stays closed until shortlist frozen.
+## Mechanismus
 
-## Actual results
-NOT RUN. Technical tests and actual-engine synthetic smoke pending. Economic new-data comparison NOT RUN. Full production resource limits and server sandbox unverified. No submission or push authorized.
+Typ: `strategy`. Zdrojové varianty, závislosti, parametry a fit/test entrypointy jsou v [konkrétním manifestu](../../research/train_eval_20261107/imports/r0-20261107-123500z-qas-inventory-price/manifest.json). Historická implementace není automaticky potvrzený predikční signál.
 
-## Implemented mechanism and actual technical results
+## Podmínky a metriky
 
-`strategy.py`: standalone inventory-only maker, H90/soft25/qty1, provisional piecewise .025/.120 slopes and .30 tick hysteresis; `control.py`: same execution with both skew slopes0. Keep within ±(1+hysteresis) of continuous target; an unsafe crossing overrides keep. Targets are positive integers with passive clamp; price changes retire and wait for confirmation before re-entry. Size reduction uses confirmed FIFO-preserving modify. New-order and existing-residual room are separate calculations. Side reservations include pending sends, cancels and modifies, never net opposite sides. One slot/side; queue unknown stays None. Flags for volatility, queue toxicity, risk/speculative IOC exist but reject enabling until their separately tested contributions are integrated. Parameters are explicit constructor attributes; modify a copy, hash it and preregister any new trial. 18 tests run:17PASS,1 intentionally unsafe-cap test skipped because conservative validation prevents that send. Actual-engine tests cover per-match accounting, partial cancel/modify races, equal timestamp ordering, cutoff visibility, pending slots, existing cap, empty recovery and hysteresis. Control/candidate synthetic CLI +1/+1 only.
+Společný Round 1 dataset `362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940`; train `[8661,7200000000)` µs, eval/validation `[7200000000,9600000000)` µs. Fit, scaling a výběr parametrů pouze na train; vyhodnocení zmrazeného artefaktu na eval. Přímo autorizované vyhodnocení všech metod nahrazuje dřívější limit12 eval konfigurací. Test `[9600000000,11999999026)` µs se neotevírá.
 
-Evidence: [integration technical04](../r0-20261107-123500z-integration-artifacts/evidence/technical-04/summary.json). Economic results on forthcoming user data: **NOT RUN**. No promotion.
+Trading: stejný nativní engine a společné účetnictví; PnL, drawdown, penalty, fills/matche/lots, pozice, runtime a explicitní risk. Predikce navíc vyžaduje label/horizont, počty, missing/purge a naivní baseline. Technické kontroly nemají smyšlený obchodní PnL. Oracle se označuje jako nekauzální reference; nepovažuje se za strategii.
 
-## Round 1 retest 2026-11-07
+## Výsledky a závěr
 
-Aktuálne merania, kontroly a obmedzenia: [prevzatie plánov 01–12](../r1-20261107-133000z-plans-evaluation/README.md), [úplná train tabuľka](../r1-20261107-133000z-plans-evaluation/results.md). Pôvodná evidencia vyššie zostáva historická; žiadna nová promotion tohto artefaktu.
+<!-- train-eval-canonical:begin -->
+Aktuální kanonické TRAIN → EVAL vyhodnocení; historické alternativy jsou archivované.
+
+Typ: `strategy`; kandidát: `r1-20261107-135300z-imported-replays-I093`; parametry `{}`.
+
+| Část | Stav / konkrétní důkaz | PnL | DD sampled | Penalty | Fills ID / matche / lots | Koncová I | Runtime s |
+| --- | --- | ---: | ---: | ---: | --- | ---: | ---: |
+| TRAIN | [completed](../runs/20261107T140458919720Z-05d484d7c6ba/outcome.json) | 3280 | 47 | 0 | 10923 / 10923 / 10923 | -1 | 71.4493 |
+| EVAL | [completed](../runs/20261107T140612366058Z-a5bbe6364a6b/outcome.json) | 1113 | 31 | 0 | 3641 / 3641 / 3641 | -3 | 31.3038 |
+
+Naměřený PnL TRAIN **3280**, EVAL **1113**. Jde o různě dlouhá pevná okna; absolutní PnL mezi okny neurčuje zlepšení strategie. Žádné doladění na EVAL.
+
+[Úplné metriky a evidence všech 78 ID](../../research/train_eval_20261107/results.json) · [Společný přehled](../../research/train_eval_20261107/README.md). EVAL je `[7200,9600)` s; žádný reserved TEST. Historický full-tape přístup je doložen, nejde o unseen garanci.
+<!-- train-eval-canonical:end -->
+
+## Historie a důkazy
+
+- [Souběžný report z remote main před sloučením](archive/20261107-remote-before-train-eval-merge.md); zachován v původním znění.
+
+- [Původní report](archive/20261107-before-train-eval.md); SHA-256 `c07d668760b98755095ece305c6780cd576b454e063baf917c65ef71840fe2a1`.
+- Všechny další zachované verze jsou v `archive/version-<git-blob>.md`.
+- [Přesné importované zdroje, konfigurace a původ](../../research/train_eval_20261107/imports/r0-20261107-123500z-qas-inventory-price/manifest.json).
+- [Všechny importované metody](../../research/train_eval_20261107/imports/runnable-inventory.json).
+- Relativní cesty uvnitř přesných archivů se vztahují k původnímu adresáři experimentu.

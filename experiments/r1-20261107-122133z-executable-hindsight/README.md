@@ -14,107 +14,57 @@ V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Ana
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
 
-Status: completed / archive as a feasible benchmark; exact maximum unresolved. Created 2026-11-07 UTC.
-Branch: `experiments/r1-20261107-122133z-executable-hindsight`.
-Parent: [static bound](../r1-20261107-121554z-pnl-bound/README.md).
-Baseline: no trading, cash/inventory/PnL/penalty zero.
+Importováno ze zachovaných Git objektů bez změny původních větví. Vybraná verze: `b4bddcb49484a7be420e79ad054beb7d9eeb32d6` z `refs/remotes/origin/experiments/finalization-09-12-20261107`; výběr podle nejnovějšího timestampu commitu, všechny ostatní verze zachovány.
 
-## 1. Hypothesis
+## Hypotéza
 
 A fixed one-second hindsight IOC policy can earn positive PnL on Round 1 when
 every action is executed by the actual simulator. Success requires positive
 PnL versus no trading, consistent fill accounting, inventory within +/-100,
 and all actual execution/risk/valuation settings retained. Results: not run.
 
-This is an **achievable hindsight lower bound**, never an exact maximum.
-The whole tape has already been inspected. No training, tuning, validation or
-unseen-data claim is intended; this cannot be a competition submission.
+Přesné původní kritérium a původní závěry: [nezměněný archiv](archive/20261107-before-train-eval.md).
 
-## 2. Proposed mechanism
+## Mechanismus
 
-Replay the untouched tape to collect timestamped market best quotes. At each
-actual public callback, look up reference quotes strictly before order arrival
-(now + 5 ms) and at arrival + 1 second. Buy toward +100 if that future bid
-exceeds the reference arrival ask; sell toward -100 for the converse. Keep the
-current position when neither direction qualifies; attempt to flatten when the
-lookahead extends beyond EOF. Use one outstanding IOC, account for actual
-partial fills, and route every request through the real engine.
+Typ: `oracle-reference`. Zdrojové varianty, závislosti, parametry a fit/test entrypointy jsou v [konkrétním manifestu](../../research/train_eval_20261107/imports/r1-20261107-122133z-executable-hindsight/manifest.json). Historická implementace není automaticky potvrzený predikční signál.
 
-Reference quotes guide orders only. The traded replay has its own mutable book;
-liquidity consumed by us is not replenished by the reference trace. Simulator
-FIFO, 5 ms latency, 20-tick public feed, +/-100 penalty-free band, +/-1000
-potential limit, 10,000/second penalty, and final sweep/fallback valuation all
-remain active. The policy voluntarily stays within +/-100; it does not optimize
-use of the larger penalized band or search all legal maker/IOC policies.
+## Podmínky a metriky
 
-## 3. Actual results
+Společný Round 1 dataset `362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940`; train `[8661,7200000000)` µs, eval/validation `[7200000000,9600000000)` µs. Fit, scaling a výběr parametrů pouze na train; vyhodnocení zmrazeného artefaktu na eval. Přímo autorizované vyhodnocení všech metod nahrazuje dřívější limit12 eval konfigurací. Test `[9600000000,11999999026)` µs se neotevírá.
 
-Not run. Use a manual analysis archive because this is an offline, whole-tape
-oracle rather than a causal standalone candidate under the split-based runner.
-Preserve code/engine identities, original results, parameters and test evidence.
+Trading: stejný nativní engine a společné účetnictví; PnL, drawdown, penalty, fills/matche/lots, pozice, runtime a explicitní risk. Predikce navíc vyžaduje label/horizont, počty, missing/purge a naivní baseline. Technické kontroly nemají smyšlený obchodní PnL. Oracle se označuje jako nekauzální reference; nepovažuje se za strategii.
 
+## Výsledky a závěr
 
-### Measured result — 2026-11-07 UTC
+<!-- train-eval-canonical:begin -->
+Aktuální kanonické TRAIN → EVAL vyhodnocení; historické alternativy jsou archivované.
 
-One predetermined configuration, horizon 1 second and position target 100:
+Typ: `oracle-reference`; kandidát: `N/A`; parametry `{}`.
 
-| Quantity | No-trading baseline | Hindsight IOC |
+| Část | Stav / konkrétní důkaz | PnL | DD sampled | Penalty | Fills ID / matche / lots | Koncová I | Runtime s |
+| --- | --- | ---: | ---: | ---: | --- | ---: | ---: |
+| TRAIN | [completed](../../research/train_eval_20261107/oracles/train/outcome.json) | 179816 | 600 | 0 | 1332 / 3334 / 120526 | 0 | 22.2334 |
+| EVAL | [completed](../../research/train_eval_20261107/oracles/eval/outcome.json) | 53739 | 551 | 0 | 351 / 902 / 39022 | 0 | 32.8388 |
+
+| Rozsah | Feasible hindsight lower | Relaxed flat-ending upper |
 | --- | ---: | ---: |
-| PnL / cash | 0 | **285,229** |
-| Ending inventory | 0 | 0 |
-| Breach penalty | 0 | 0 |
-| Filled user order IDs | 0 | 2,073 |
-| Traded lots | 0 | 195,374 |
-| Maximum absolute inventory | 0 | 100 |
+| TRAIN | 179816 | 996286997 |
+| EVAL | 53739 | 186756508 |
 
-6,923 requests, zero rejected orders. End market timestamp 11999.999025 s.
-Native reference plus traded replay took 21.0581 seconds on Python 3.13.6.
-The CSV hash matches Round 1: `362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940`.
-The reference trace contained 30,990 best-price changes; unchanged quotes need
-not be stored. No parameter sweep or learning was performed.
+Naměřený PnL TRAIN **179816**, EVAL **53739**. Jde o různě dlouhá pevná okna; absolutní PnL mezi okny neurčuje zlepšení strategie. Žádné doladění na EVAL.
 
-[Original combined result](runs/20261107-hindsight-1s-100/report.json),
-[simulator result](runs/20261107-hindsight-1s-100/result.json),
-[zero-trading result](runs/20261107-hindsight-1s-100/baseline_result.json),
-[command](runs/20261107-hindsight-1s-100/command.txt),
-[provenance](runs/20261107-hindsight-1s-100/provenance.json), and
-[exact source snapshot](runs/20261107-hindsight-1s-100/source/hindsight_pnl.py).
-The snapshot includes the engine, native build inputs, manifest and dependency
-lockfile because the active engine/accelerator had other uncommitted work. Its
-[engine diff](runs/20261107-hindsight-1s-100/engine.diff) is retained. Those working
-files were not modified or committed by this experiment. The native module was
-verified active before the full replay; its source hashes match the snapshot.
+- Future information only within named slice; feasible hindsight lower bound and relaxed flat-ending upper bound. Global nonflat maximum proof is NOT established.
 
-Five focused tests passed: actual 5 ms fill time and partial liquidity, matching
-Python/native results, hard-limit rejection and time-based penalties, private
-partial/cancel/reject accounting, arrival before equal-time tape events, and
-nonflat terminal inventory valued with the engine's sweep/fallback.
-[Tests](../../tests/test_hindsight_pnl.py).
+[Úplné metriky a evidence všech 78 ID](../../research/train_eval_20261107/results.json) · [Společný přehled](../../research/train_eval_20261107/README.md). EVAL je `[7200,9600)` s; žádný reserved TEST. Historický full-tape přístup je doložen, nejde o unseen garanci.
+<!-- train-eval-canonical:end -->
 
-Reuse from the main checkout with an active native build:
+## Historie a důkazy
 
-```bash
-.venv/bin/python hindsight_pnl.py data/round1.csv
-# Also accepts data/round1.csv.gz; output always labels this a lower bound.
-.venv/bin/python hindsight_pnl.py data/round1.csv.gz --output /tmp/new-hindsight-result.json
-```
+- [Souběžný report z remote main před sloučením](archive/20261107-remote-before-train-eval-merge.md); zachován v původním znění.
 
-`--horizon-ms` and `--position` change the heuristic policy only. Engine latency,
-public depth and 100/1000/10000 risk settings stay fixed. Positions above 100
-therefore incur real penalties; that option has not been measured here.
-
-### Decision and remaining question
-
-The positive-PnL feasibility criterion passed. Retain the reusable calculator;
-archive the hypothesis without promoting a trading strategy. **285,229 is a
-lower bound on the theoretical maximum**, not an estimate or certificate of that
-maximum. Actual execution constraints were enforced in this result; no external
-price-path accounting substitutes for fills or final PnL.
-
-An exact maximum across all legal policies still requires an optimizer over
-counterfactual book states, resting orders, pending actions and inventory. This
-fixed IOC heuristic does not search maker placement, all timing, quantities or
-the penalized band. The previous static upper bound applies to flat-ending
-policies only. Neither result determines the exact maximum requested by the user.
-No competition submission, unseen validation, broad repository test suite or
-claim of future profitability is included.
+- [Původní report](archive/20261107-before-train-eval.md); SHA-256 `db629c0593205b6fa30a729317c55e586db283fd80a9dfe6a12ea5953dd5c8c8`.
+- Všechny další zachované verze jsou v `archive/version-<git-blob>.md`.
+- [Přesné importované zdroje, konfigurace a původ](../../research/train_eval_20261107/imports/r1-20261107-122133z-executable-hindsight/manifest.json).
+- [Všechny importované metody](../../research/train_eval_20261107/imports/runnable-inventory.json).
+- Relativní cesty uvnitř přesných archivů se vztahují k původnímu adresáři experimentu.

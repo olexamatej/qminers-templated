@@ -1,0 +1,84 @@
+{
+  "id": "r0-20261107-123500z-mlofi-increment",
+  "chosen_ref": "refs/remotes/origin/experiments/finalization-09-12-20261107",
+  "chosen_commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+  "selection": "newest cached owning-ref commit timestamp, then SHA/ref lexical order",
+  "report_versions": [
+    {
+      "original_path": "experiments/r0-20261107-123500z-mlofi-increment/README.md",
+      "git_blob": "476eb42534bafdc0631c3bf3f3895f08c6968938",
+      "sha256": "6820dbee54bebd9e5598ded69845f1864c1d368d3ed2f6d99778ead7feac0ef3",
+      "path": "research/train_eval_20261107/imports/r0-20261107-123500z-mlofi-increment/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-123500z-mlofi-increment/README.md",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107"
+      ],
+      "bytes": 2739
+    }
+  ],
+  "files": [
+    {
+      "original_path": "experiments/r0-20261107-123500z-mlofi-increment/README.md",
+      "git_blob": "476eb42534bafdc0631c3bf3f3895f08c6968938",
+      "sha256": "6820dbee54bebd9e5598ded69845f1864c1d368d3ed2f6d99778ead7feac0ef3",
+      "path": "research/train_eval_20261107/imports/r0-20261107-123500z-mlofi-increment/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-123500z-mlofi-increment/README.md",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107"
+      ],
+      "bytes": 2739
+    },
+    {
+      "original_path": "experiments/r0-20261107-123500z-mlofi-increment/parameters.json",
+      "git_blob": "2bafc6da7a666a52b2c4c95c8b35bff52b3ac403",
+      "sha256": "7e20922eff02ec9fafb33929834ec4be9230d01e2eb4368a925b27e074193064",
+      "path": "research/train_eval_20261107/imports/r0-20261107-123500z-mlofi-increment/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-123500z-mlofi-increment/parameters.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107"
+      ],
+      "bytes": 178
+    }
+  ],
+  "strategy_variants": [],
+  "scripts": [],
+  "configs": [],
+  "hypotheses": [],
+  "status": "imported-not-run",
+  "kind": "train-fit-export",
+  "unresolved": [
+    "Source and exporter preserved; fit/export requires existing train/eval split adapter, not a missing model implementation."
+  ],
+  "execution_root": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+  "dependency_manifest": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/source-manifest.json",
+  "registered_configs": [],
+  "registered_hypotheses": [],
+  "unique_runnable_variants": [],
+  "technical_entrypoints": [],
+  "train_fit_commands": [
+    {
+      "script": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/finalization_tools/learn.py",
+      "levels": 3,
+      "mode_variants": [
+        "ridge",
+        "zero",
+        "qi"
+      ],
+      "template": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-123500z-linear-l1-alpha/template.py",
+      "steps": [
+        "bounded export of fixed train and eval with locked Round1 manifest",
+        "fit <TRAIN features> <model.json>",
+        "runtime <model.json> <template.py> <new strategy.py> --mode ridge|zero|qi",
+        "score frozen model on eval only after train fit"
+      ],
+      "status": "requires bounded export adapter: do not call legacy prepare or change locked splits",
+      "fit_params": {
+        "ridge_alpha": 1.0,
+        "label_us": 55000,
+        "order_delay_us": 5000
+      }
+    }
+  ],
+  "training_requirement": "Review train_fit_commands and refit only Round1 train; preserved historical embedded weights/thresholds are historical variants, not newly fitted Round1 models.",
+  "aliases_to_other_implementations": []
+}

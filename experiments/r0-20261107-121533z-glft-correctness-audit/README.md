@@ -14,50 +14,47 @@ V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Ana
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
 
-| Pole | Hodnota |
-| --- | --- |
-| ID / round / author | r0-20261107-121533z-glft-correctness-audit / playground / GPT-6.1 Sol medium |
-| Branch | experiments/r0-20261107-121533z-glft-correctness-audit |
-| Status / decision | planned / pending |
-| Parent/baseline | Plan03 soft25 frozen source b61ef37ac768bb4a4e4e4cd2c51446f488b6faa7782c64a927ce891ecb8faec7; relevant parent exact hash recorded before tests |
-| Code / promoted artifact | not implemented / none |
+Importováno ze zachovaných Git objektů bez změny původních větví. Vybraná verze: `b4bddcb49484a7be420e79ad054beb7d9eeb32d6` z `refs/remotes/origin/experiments/finalization-09-12-20261107`; výběr podle nejnovějšího timestampu commitu, všechny ostatní verze zachovány.
 
-## 1. Hypotéza
+## Hypotéza
 
 Specific source-level aggregation, rejection, multilevel-reservation and bounded-state failures can be reproduced and repaired without altering original source.
 
-**User scope clarification before implementation:** Working implementations are the immediate goal; user will supply new data later for performance evaluation. Thus weak/inconclusive oldsample trading edge does NOT block prototype implementation. This overrides local plan09 economics-as-prerequisite for building code, not the experiment skill, causal validation, evidence or promotion rules. All helpers can be newly implemented. Every distinct hypothesis keeps its own branch/worktree.
+Přesné původní kritérium a původní závěry: [nezměněný archiv](archive/20261107-before-train-eval.md).
 
-**Predeclared mechanism/parameters/budget:** Audit tracked strategies/glft_ofi.py at current source revision/hash; original files untouched. Work only own snapshots. qty1 serial per-send reservation, H20 initial source-compatible risk, bounded distance bins, exact private ledger, explicit inactive/failed fit fallback. Reproduce attainable bugs before repair, focused real-engine tests and CLI smoke. No new ODE model or parameter sweep.
+## Mechanismus
 
-**Technical acceptance:** meaningful targeted feature/lifecycle/risk tests, at least one actual engine/officialCLI integration smoke with exact config5ms/20tick/100/1000/10000 and paired control, stable bounded state, one standalone BaseStrategy subclass/no required args, scalar fit-export parity where relevant, provenance/source/data/commit/settings hashes and immutable successful/failed runs. No performance-based tuning on old validation. Public sandbox success is not established by local loader.
+Typ: `implementation-registration-alias`. Zdrojové varianty, závislosti, parametry a fit/test entrypointy jsou v [konkrétním manifestu](../../research/train_eval_20261107/imports/r0-20261107-121533z-glft-correctness-audit/manifest.json). Historická implementace není automaticky potvrzený predikční signál.
 
-**Economic acceptance remains:** correct ledger and zero penalty; positive aggregate delta and both prereg later blocks against matched baseline, q1/netpositive vs no-trade, supported mechanism. NOT RUN on forthcoming user data; no unmeasured promotion. No invented trained coefficients/results. Synthetic fits/profits demonstrate integration only. Existing sample unknown-origin, aggregates and some train/validation already inspected; development only. Reserved final80-100% untouched by this batch, no rebranding of old blocks as unseen. Split manifest copied for identity; new data requires new origin/hash/round/window manifest and new experiment registration before measuring.
+## Podmínky a metriky
 
-## 2. Čo funguje a ako to funguje
+Společný Round 1 dataset `362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940`; train `[8661,7200000000)` µs, eval/validation `[7200000000,9600000000)` µs. Fit, scaling a výběr parametrů pouze na train; vyhodnocení zmrazeného artefaktu na eval. Přímo autorizované vyhodnocení všech metod nahrazuje dřívější limit12 eval konfigurací. Test `[9600000000,11999999026)` µs se neotevírá.
 
-Proposed/unverified. Read AGENTS.md, CORE-KNOWLEDGE-AGENTIC.md, relevant CORE_KNOWLEDGE.md, experiments index/full market-experiment skill, assigned ignored olexa-plan09/10/11 and source reports. Verify behavior in engine/tests. Preserve all source originals. One strategy file, default constructor, private per-match accounting, pending same-side reservations and bounded callbacks; offline local modules allowed, no runtime local imports/files/network in strategy. No EOF knowledge. Track source/data/config identity and distinguish research hypotheses from organizer rules.
+Trading: stejný nativní engine a společné účetnictví; PnL, drawdown, penalty, fills/matche/lots, pozice, runtime a explicitní risk. Predikce navíc vyžaduje label/horizont, počty, missing/purge a naivní baseline. Technické kontroly nemají smyšlený obchodní PnL. Oracle se označuje jako nekauzální reference; nepovažuje se za strategii.
 
-## 3. Výsledky po spustení
+## Výsledky a závěr
 
-**not run**
+<!-- train-eval-canonical:begin -->
+Aktuální kanonické TRAIN → EVAL vyhodnocení; historické alternativy jsou archivované.
 
-### Reprodukcia a dôkazy
+Typ: `implementation-registration-alias`; kandidát: `r1-20261107-135300z-imported-replays-I091`; parametry `{}`.
 
-Save each actual measured strategy snapshot and hash, command.txt, provenance.md/json, code commit or exactdiff, data hash/origin, parameters, explicit engine settings, Python/lockhash, UTC/runtime/status/stdout/stderr. Keep original result.json and metadata.json for successful CLI runs; failures keep actual error. Include compact test/fit-export evidence, no bulk datasets/logs in Git. Every baseline has its own run; no overwriting. Prepare documented commands to fit/export/compare on user-supplied data later.
+| Část | Stav / konkrétní důkaz | PnL | DD sampled | Penalty | Fills ID / matche / lots | Koncová I | Runtime s |
+| --- | --- | ---: | ---: | ---: | --- | ---: | ---: |
+| TRAIN | [completed](../runs/20261107T140456750029Z-c7d2624332dd/outcome.json) | 661 | 7 | 0 | 2572 / 2572 / 2572 | 0 | 130.365 |
+| EVAL | [completed](../runs/20261107T140708986115Z-a97e9560117b/outcome.json) | 221 | 7 | 0 | 817 / 817 / 817 | -1 | 48.3651 |
 
-### Merania
+Naměřený PnL TRAIN **661**, EVAL **221**. Jde o různě dlouhá pevná okna; absolutní PnL mezi okny neurčuje zlepšení strategie. Žádné doladění na EVAL.
 
-| Run | Technical result | PnL/metric scope | Evidence |
-| --- | --- | --- | --- |
-| not run | — | economic result not run | — |
+[Úplné metriky a evidence všech 78 ID](../../research/train_eval_20261107/results.json) · [Společný přehled](../../research/train_eval_20261107/README.md). EVAL je `[7200,9600)` s; žádný reserved TEST. Historický full-tape přístup je doložen, nejde o unseen garanci.
+<!-- train-eval-canonical:end -->
 
-### Záver a rozhodnutie
+## Historie a důkazy
 
-pending. Technical completion does not imply profitable promotion. State exactly which controls ran and which future-data comparisons remain NOT RUN. Keep archived prototypes and reusable flags; no push/submission/final selection. Root coordinates index/all --no-ff main merges, keep branches/history; checkpoint conventional commits<=30min, no squash/rebase/force-push, preserve identity/others' work. Repo privacy/antoninkriz Read access unverified.
+- [Souběžný report z remote main před sloučením](archive/20261107-remote-before-train-eval-merge.md); zachován v původním znění.
 
-### Priebežné pokusy
-
-| UTC/run/commit | Attempt | Outcome |
-| --- | --- | --- |
-| preregistration 20261107-121533z | functional scope and budget fixed before implementation | not run |
+- [Původní report](archive/20261107-before-train-eval.md); SHA-256 `094c7e44e13e712d38d52b5f608848fcf3f8ec601065717d6121e89e66cea83f`.
+- Všechny další zachované verze jsou v `archive/version-<git-blob>.md`.
+- [Přesné importované zdroje, konfigurace a původ](../../research/train_eval_20261107/imports/r0-20261107-121533z-glft-correctness-audit/manifest.json).
+- [Všechny importované metody](../../research/train_eval_20261107/imports/runnable-inventory.json).
+- Relativní cesty uvnitř přesných archivů se vztahují k původnímu adresáři experimentu.

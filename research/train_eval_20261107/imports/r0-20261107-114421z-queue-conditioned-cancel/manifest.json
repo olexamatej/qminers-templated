@@ -1,0 +1,891 @@
+{
+  "id": "r0-20261107-114421z-queue-conditioned-cancel",
+  "chosen_ref": "refs/remotes/origin/experiments/finalization-09-12-20261107",
+  "chosen_commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+  "selection": "newest cached owning-ref commit timestamp, then SHA/ref lexical order",
+  "report_versions": [
+    {
+      "original_path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/README.md",
+      "git_blob": "73e98419968d692c78ddad458fffab3bf878d6ae",
+      "sha256": "4c2aeab647816e3961e57365cc475d98d887dcf162a2d13b03167b3b3591776c",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114421z-queue-conditioned-cancel/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/README.md",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 11892
+    }
+  ],
+  "files": [
+    {
+      "original_path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/README.md",
+      "git_blob": "73e98419968d692c78ddad458fffab3bf878d6ae",
+      "sha256": "4c2aeab647816e3961e57365cc475d98d887dcf162a2d13b03167b3b3591776c",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114421z-queue-conditioned-cancel/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/README.md",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 11892
+    },
+    {
+      "original_path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/diagnostics.py",
+      "git_blob": "106b250a67aa74129a45559a85692cce7fda2fec",
+      "sha256": "1bd1d22f1b9249a423a3c447bcff03f4e06e3e24678b882c6e03fb653ae75f42",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114421z-queue-conditioned-cancel/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/diagnostics.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6536,
+      "imports": [
+        "import csv",
+        "from simulator.models import OrderStatus"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/run_smoke.py",
+      "git_blob": "da0748dd197b20921300b3545bfb0a35c125045b",
+      "sha256": "dbd59e4a7869815e204e4ad9b7edaa594d3f5b730f68ad91ee3f847e845f664b",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114421z-queue-conditioned-cancel/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/run_smoke.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 5546,
+      "imports": [
+        "import hashlib",
+        "import importlib.util",
+        "import json",
+        "import os",
+        "from pathlib import Path",
+        "import shlex",
+        "import shutil",
+        "import subprocess",
+        "import sys",
+        "import time",
+        "from datetime import datetime, timezone",
+        "from simulator.main import load_strategy_from_file",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/contracts-01/diagnostics.py",
+      "git_blob": "106b250a67aa74129a45559a85692cce7fda2fec",
+      "sha256": "1bd1d22f1b9249a423a3c447bcff03f4e06e3e24678b882c6e03fb653ae75f42",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114421z-queue-conditioned-cancel/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/contracts-01/diagnostics.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6536,
+      "imports": [
+        "import csv",
+        "from simulator.models import OrderStatus"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/contracts-01/strategy.py",
+      "git_blob": "77708ef52967a82a5b2dcabedfccd657a83db06a",
+      "sha256": "bbc777a1d52b0f0caf278a25a241c2d52501c502760b79624c7f47fb956d3bea",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114421z-queue-conditioned-cancel/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/contracts-01/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 10077,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "QueueMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/contracts-01/test_strategy.py",
+      "git_blob": "d0e1ccc3207cd29bdb377f06f6910dbaa6ff5f99",
+      "sha256": "75d0c0e0f9d84911a26e870db9da516caa647e4e610cafac34b2cbe6d766d29d",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114421z-queue-conditioned-cancel/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/contracts-01/test_strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 12356,
+      "imports": [
+        "import importlib.util",
+        "from pathlib import Path",
+        "import tempfile",
+        "import unittest",
+        "from types import SimpleNamespace",
+        "from simulator.models import BookOrderView, OrderBookSnapshot, OrderStatus, PrivateOrderEvent, Side",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from simulator.strategy import StrategyContext"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-01-blind/strategy.py",
+      "git_blob": "398d36e62047d6882ba5c409145a62428773881a",
+      "sha256": "f0f46909c7f6c7407714234f99e3743c0f4ce40d560b454cddc08cf95dd06117",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114421z-queue-conditioned-cancel/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-01-blind/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 9922,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "QueueMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-01-deep/strategy.py",
+      "git_blob": "cc3afd83b8f9782221bc94dfdf446fc9da994eb8",
+      "sha256": "9553215feee903950f7584743937fd8d16c24d3d691c539c8a2b803474483556",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114421z-queue-conditioned-cancel/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-01-deep/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 9921,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "QueueMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-01-gemini/strategy.py",
+      "git_blob": "c1cd2ef56fe31d0e12459ddb35c10d58a4c76a4c",
+      "sha256": "de1578afb2abff5e627b984c73b278bbb375a0647762ade0ff232d67c778d4d0",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114421z-queue-conditioned-cancel/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-01-gemini/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 9923,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "QueueMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-02-blind/strategy.py",
+      "git_blob": "77708ef52967a82a5b2dcabedfccd657a83db06a",
+      "sha256": "bbc777a1d52b0f0caf278a25a241c2d52501c502760b79624c7f47fb956d3bea",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114421z-queue-conditioned-cancel/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-02-blind/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 10077,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "QueueMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-02-deep/strategy.py",
+      "git_blob": "6aafa6ae31444f1f3f979f59a305dd418f732868",
+      "sha256": "92658f4a37c697915a5e6cbf4e2c1f3d1d9f6bb26829b810b15d531e646b1a1c",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114421z-queue-conditioned-cancel/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-02-deep/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 10076,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "QueueMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-02-gemini/strategy.py",
+      "git_blob": "c47758e5bf144fd811a35f9c96a98397d412f6af",
+      "sha256": "e3330d79f1e3a305575f027635f360e5af2038c6c9de5d5a6936111cf0bd6833",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114421z-queue-conditioned-cancel/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-02-gemini/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 10078,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "QueueMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/strategy.py",
+      "git_blob": "77708ef52967a82a5b2dcabedfccd657a83db06a",
+      "sha256": "bbc777a1d52b0f0caf278a25a241c2d52501c502760b79624c7f47fb956d3bea",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114421z-queue-conditioned-cancel/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 10077,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "QueueMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/test_strategy.py",
+      "git_blob": "d0e1ccc3207cd29bdb377f06f6910dbaa6ff5f99",
+      "sha256": "75d0c0e0f9d84911a26e870db9da516caa647e4e610cafac34b2cbe6d766d29d",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114421z-queue-conditioned-cancel/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/test_strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 12356,
+      "imports": [
+        "import importlib.util",
+        "from pathlib import Path",
+        "import tempfile",
+        "import unittest",
+        "from types import SimpleNamespace",
+        "from simulator.models import BookOrderView, OrderBookSnapshot, OrderStatus, PrivateOrderEvent, Side",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from simulator.strategy import StrategyContext"
+      ],
+      "strategy_classes": []
+    }
+  ],
+  "strategy_variants": [
+    {
+      "original_path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/contracts-01/strategy.py",
+      "git_blob": "77708ef52967a82a5b2dcabedfccd657a83db06a",
+      "sha256": "bbc777a1d52b0f0caf278a25a241c2d52501c502760b79624c7f47fb956d3bea",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114421z-queue-conditioned-cancel/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/contracts-01/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 10077,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "QueueMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/contracts-01/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-01-blind/strategy.py",
+      "git_blob": "398d36e62047d6882ba5c409145a62428773881a",
+      "sha256": "f0f46909c7f6c7407714234f99e3743c0f4ce40d560b454cddc08cf95dd06117",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114421z-queue-conditioned-cancel/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-01-blind/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 9922,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "QueueMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-01-blind/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-01-deep/strategy.py",
+      "git_blob": "cc3afd83b8f9782221bc94dfdf446fc9da994eb8",
+      "sha256": "9553215feee903950f7584743937fd8d16c24d3d691c539c8a2b803474483556",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114421z-queue-conditioned-cancel/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-01-deep/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 9921,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "QueueMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-01-deep/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-01-gemini/strategy.py",
+      "git_blob": "c1cd2ef56fe31d0e12459ddb35c10d58a4c76a4c",
+      "sha256": "de1578afb2abff5e627b984c73b278bbb375a0647762ade0ff232d67c778d4d0",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114421z-queue-conditioned-cancel/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-01-gemini/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 9923,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "QueueMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-01-gemini/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-02-blind/strategy.py",
+      "git_blob": "77708ef52967a82a5b2dcabedfccd657a83db06a",
+      "sha256": "bbc777a1d52b0f0caf278a25a241c2d52501c502760b79624c7f47fb956d3bea",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114421z-queue-conditioned-cancel/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-02-blind/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 10077,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "QueueMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-02-blind/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-02-deep/strategy.py",
+      "git_blob": "6aafa6ae31444f1f3f979f59a305dd418f732868",
+      "sha256": "92658f4a37c697915a5e6cbf4e2c1f3d1d9f6bb26829b810b15d531e646b1a1c",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114421z-queue-conditioned-cancel/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-02-deep/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 10076,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "QueueMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-02-deep/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-02-gemini/strategy.py",
+      "git_blob": "c47758e5bf144fd811a35f9c96a98397d412f6af",
+      "sha256": "e3330d79f1e3a305575f027635f360e5af2038c6c9de5d5a6936111cf0bd6833",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114421z-queue-conditioned-cancel/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-02-gemini/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 10078,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "QueueMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-02-gemini/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/strategy.py",
+      "git_blob": "77708ef52967a82a5b2dcabedfccd657a83db06a",
+      "sha256": "bbc777a1d52b0f0caf278a25a241c2d52501c502760b79624c7f47fb956d3bea",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114421z-queue-conditioned-cancel/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 10077,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "QueueMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/strategy.py",
+      "seed": 0
+    }
+  ],
+  "scripts": [
+    {
+      "original_path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/diagnostics.py",
+      "git_blob": "106b250a67aa74129a45559a85692cce7fda2fec",
+      "sha256": "1bd1d22f1b9249a423a3c447bcff03f4e06e3e24678b882c6e03fb653ae75f42",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114421z-queue-conditioned-cancel/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/diagnostics.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6536,
+      "imports": [
+        "import csv",
+        "from simulator.models import OrderStatus"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/run_smoke.py",
+      "git_blob": "da0748dd197b20921300b3545bfb0a35c125045b",
+      "sha256": "dbd59e4a7869815e204e4ad9b7edaa594d3f5b730f68ad91ee3f847e845f664b",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114421z-queue-conditioned-cancel/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/run_smoke.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 5546,
+      "imports": [
+        "import hashlib",
+        "import importlib.util",
+        "import json",
+        "import os",
+        "from pathlib import Path",
+        "import shlex",
+        "import shutil",
+        "import subprocess",
+        "import sys",
+        "import time",
+        "from datetime import datetime, timezone",
+        "from simulator.main import load_strategy_from_file",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/contracts-01/diagnostics.py",
+      "git_blob": "106b250a67aa74129a45559a85692cce7fda2fec",
+      "sha256": "1bd1d22f1b9249a423a3c447bcff03f4e06e3e24678b882c6e03fb653ae75f42",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114421z-queue-conditioned-cancel/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/contracts-01/diagnostics.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6536,
+      "imports": [
+        "import csv",
+        "from simulator.models import OrderStatus"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/contracts-01/test_strategy.py",
+      "git_blob": "d0e1ccc3207cd29bdb377f06f6910dbaa6ff5f99",
+      "sha256": "75d0c0e0f9d84911a26e870db9da516caa647e4e610cafac34b2cbe6d766d29d",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114421z-queue-conditioned-cancel/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/contracts-01/test_strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 12356,
+      "imports": [
+        "import importlib.util",
+        "from pathlib import Path",
+        "import tempfile",
+        "import unittest",
+        "from types import SimpleNamespace",
+        "from simulator.models import BookOrderView, OrderBookSnapshot, OrderStatus, PrivateOrderEvent, Side",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from simulator.strategy import StrategyContext"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/test_strategy.py",
+      "git_blob": "d0e1ccc3207cd29bdb377f06f6910dbaa6ff5f99",
+      "sha256": "75d0c0e0f9d84911a26e870db9da516caa647e4e610cafac34b2cbe6d766d29d",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114421z-queue-conditioned-cancel/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/test_strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 12356,
+      "imports": [
+        "import importlib.util",
+        "from pathlib import Path",
+        "import tempfile",
+        "import unittest",
+        "from types import SimpleNamespace",
+        "from simulator.models import BookOrderView, OrderBookSnapshot, OrderStatus, PrivateOrderEvent, Side",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from simulator.strategy import StrategyContext"
+      ],
+      "strategy_classes": []
+    }
+  ],
+  "configs": [],
+  "hypotheses": [],
+  "status": "imported-not-run",
+  "kind": "strategy",
+  "unresolved": [],
+  "execution_root": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+  "dependency_manifest": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/source-manifest.json",
+  "registered_configs": [],
+  "registered_hypotheses": [],
+  "unique_runnable_variants": [
+    {
+      "original_path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/contracts-01/strategy.py",
+      "git_blob": "77708ef52967a82a5b2dcabedfccd657a83db06a",
+      "sha256": "bbc777a1d52b0f0caf278a25a241c2d52501c502760b79624c7f47fb956d3bea",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114421z-queue-conditioned-cancel/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/contracts-01/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 10077,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "QueueMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/contracts-01/strategy.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-114421z-queue-conditioned-cancel",
+          "path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/contracts-01/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-114421z-queue-conditioned-cancel",
+          "path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-02-blind/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-114421z-queue-conditioned-cancel",
+          "path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-01-blind/strategy.py",
+      "git_blob": "398d36e62047d6882ba5c409145a62428773881a",
+      "sha256": "f0f46909c7f6c7407714234f99e3743c0f4ce40d560b454cddc08cf95dd06117",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114421z-queue-conditioned-cancel/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-01-blind/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 9922,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "QueueMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-01-blind/strategy.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-114421z-queue-conditioned-cancel",
+          "path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-01-blind/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-01-deep/strategy.py",
+      "git_blob": "cc3afd83b8f9782221bc94dfdf446fc9da994eb8",
+      "sha256": "9553215feee903950f7584743937fd8d16c24d3d691c539c8a2b803474483556",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114421z-queue-conditioned-cancel/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-01-deep/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 9921,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "QueueMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-01-deep/strategy.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-114421z-queue-conditioned-cancel",
+          "path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-01-deep/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-01-gemini/strategy.py",
+      "git_blob": "c1cd2ef56fe31d0e12459ddb35c10d58a4c76a4c",
+      "sha256": "de1578afb2abff5e627b984c73b278bbb375a0647762ade0ff232d67c778d4d0",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114421z-queue-conditioned-cancel/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-01-gemini/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 9923,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "QueueMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-01-gemini/strategy.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-114421z-queue-conditioned-cancel",
+          "path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-01-gemini/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-02-deep/strategy.py",
+      "git_blob": "6aafa6ae31444f1f3f979f59a305dd418f732868",
+      "sha256": "92658f4a37c697915a5e6cbf4e2c1f3d1d9f6bb26829b810b15d531e646b1a1c",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114421z-queue-conditioned-cancel/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-02-deep/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 10076,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "QueueMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-02-deep/strategy.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-114421z-queue-conditioned-cancel",
+          "path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-02-deep/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-02-gemini/strategy.py",
+      "git_blob": "c47758e5bf144fd811a35f9c96a98397d412f6af",
+      "sha256": "e3330d79f1e3a305575f027635f360e5af2038c6c9de5d5a6936111cf0bd6833",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114421z-queue-conditioned-cancel/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-02-gemini/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 10078,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "QueueMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-02-gemini/strategy.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-114421z-queue-conditioned-cancel",
+          "path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-02-gemini/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    }
+  ],
+  "technical_entrypoints": [
+    {
+      "path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/contracts-01/test_strategy.py",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/contracts-01",
+        "-p",
+        "test_strategy.py",
+        "-v"
+      ],
+      "status": "not-run"
+    },
+    {
+      "path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel/test_strategy.py",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114421z-queue-conditioned-cancel",
+        "-p",
+        "test_strategy.py",
+        "-v"
+      ],
+      "status": "not-run"
+    }
+  ],
+  "train_fit_commands": [],
+  "aliases_to_other_implementations": []
+}

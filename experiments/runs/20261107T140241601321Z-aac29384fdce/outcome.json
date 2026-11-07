@@ -1,0 +1,10 @@
+{
+  "status": "failed",
+  "finished_utc": "2026-11-07T14:02:44.136079+00:00",
+  "exit_code": null,
+  "runtime_seconds": null,
+  "error": {
+    "type": "ScopeCancelled",
+    "message": "User narrowed scope from exhaustive historical variants to one canonical implementation per report. Own orchestration and active worker tree terminated; partial logs preserved. No economic conclusion."
+  }
+}

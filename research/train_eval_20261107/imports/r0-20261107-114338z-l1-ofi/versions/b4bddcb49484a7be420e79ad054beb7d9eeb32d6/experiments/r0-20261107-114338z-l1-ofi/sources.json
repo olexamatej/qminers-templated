@@ -1,0 +1,27 @@
+{
+  "sources": {
+    "/home/metju/qminers-templated/CORE-KNOWLEDGE-AGENTIC.md": "cdc5435b4290b10478d7fda015165fb3052734b2d9ca34d5adab64a7b611da71",
+    "/home/metju/qminers-templated/AGENTS.md": "f6c10f948320f32db71e257f4c59a7e0ad6c59e63668f0a715727dcf69d4f6d3",
+    "/home/metju/qminers-templated/CORE_KNOWLEDGE.md": "b20849b94e89cc648931aa4d5809511f36d0576c266280f909b5f456bf14c07b",
+    "/home/metju/qminers-templated/skills/market-experiment/SKILL.md": "b85baf8e134af06479c295ea8b3ce9836137c413c9892a73655b06234aa4a9ba",
+    "/home/metju/qminers-templated/olexa-plan/00-spolocne-pravidla.md": "2a87327cbec8e0917a3ebdb237ba1971f2b05459e235ed0797771fba2435ba20",
+    "/home/metju/qminers-templated/olexa-plan/05-ofi-a-trade-flow.md": "326317407ed2f8029864f50b2c350bf824b8f19ff63f6dae00fc3ea9328afb4f",
+    "/home/metju/qminers-templated/olexa-plan/ZDROJE-A-ROZPORY.md": "46e888ce60a2bed661c8bdf4529e11b29fc8c3da578d72c2ef887be82b48e7be",
+    "/home/metju/qminers-templated/docs/deep-research-report.md": "05c4984c6deb57c271a8c48296678b2063cb7a6533d9fd33962ef9ad28e13ca5",
+    "/home/metju/qminers-templated/docs/gemini-strat.md": "d60ec3080c10aed3658eec71225187c93a65f90eaa7a853183ff70edb705db56"
+  },
+  "parent": {
+    "source": "plan03 frozen one-lot passive source; only soft_cap set25 by train-selected result",
+    "sha256": "f024068be460063d3a53580167afaf24ff606a5f80512de42398f7dbaf7785a9"
+  },
+  "helper": {
+    "source": "plan01 verified implementation ef123e4 merged b329239",
+    "sha256": {
+      "harness.py": "5018fc51cce99aa14b859ae207c9abf3b9b70ffd32306e264c57ec69be7d2ee2",
+      "observer.py": "7f6bec4b54a8fe4948712418fc05868c9d1015cca431bb00fc0bd86a57eac679",
+      "diagnostics.py": "d4d35be6652288fcf152f70294fab035498b809b47a1a4895fcf20aa6710317d"
+    }
+  },
+  "access": "source docs ignored/untracked read-only; no git add or editing",
+  "discrepancy": "Original deep report ask-price-change signs are reversed versus standard OFI. Root corrected ignored plan05 before registration; source report preserved. Implemented ask up +Aprev, same Aprev-A, down -A. Trade-flow sign remains ask+,bid-; both owners market."
+}

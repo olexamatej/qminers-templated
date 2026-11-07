@@ -25,23 +25,24 @@ Samostatná analýza; viz původní předregistrace. Přesný původní postup, 
 
 ## Výsledky a závěr
 
-<!-- alignment-evidence:begin -->
-Aktuální společné vyhodnocení 7. 11. 2026; původní hypotéza a všechny historické výsledky zůstávají v nezměněném archivu.
+<!-- train-eval-canonical:begin -->
+Aktuální kanonické TRAIN → EVAL vyhodnocení; historické alternativy jsou archivované.
 
-Nově dokončeno **3** zmrazených konfigurací na společném nativním Round 1 train; všechny requesty jsou train/!final a strict compare přijal společný kontext.
+Typ: `strategy`; kandidát: `r1-20261107-132300z-alignment-A017`; parametry `{"inventory_skew": 0.01, "levels": 2, "quote_size": 95, "soft_limit": 80}`.
 
-| Konfigurace / původní označení | Nový run | PnL | Δ no-trade | Δ T18 | DD sampled | Penalty | Fills ID / matche / lots | PnL/lot | Koncová I | abs(I) q50 / q68 / q95 / q99.7 | Cash / terminal sweep | Cykly | Runtime s / exit |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **A016** MM-CAPACITY C001, MM-CAPACITY C003 | [20261107T132926978515Z-d59dc4308f35](../runs/20261107T132926978515Z-d59dc4308f35/outcome.json) | 122225 | 122225 | 119389 | 306 | 0 | 11156 / 14107 / 593253 | 0.206025 | 11 | 26 / 37 / 56 / 83 | 11653 / 110572 | 9057 | 31.873 / 0 |
-| **A017** MM-CAPACITY C002, MM-CAPACITY C004 | [20261107T132937288320Z-c3c5b3f016b0](../runs/20261107T132937288320Z-c3c5b3f016b0/outcome.json) | 178899 | 178899 | 176063 | 604 | 0 | 13043 / 18197 / 885186 | 0.202103 | 0 | 37 / 57 / 95 / 95 | 178899 / 0 | 7325 | 35.590 / 0 |
-| **A018** MM-CAPACITY C005, strategies/inventory_market_maker.py, experiments/r1-20261107-125907z-legacy-mm/current.py | [20261107T132944192393Z-3ba9500b369c](../runs/20261107T132944192393Z-3ba9500b369c/outcome.json) | 245851 | 245851 | 243015 | 899 | 0 | 17800 / 29853 / 1571277 | 0.156466 | 49 | 97 / 100 / 100 / 100 | -246697 / 492548 | 8133 | 22.784 / 0 |
+| Část | Stav / konkrétní důkaz | PnL | DD sampled | Penalty | Fills ID / matche / lots | Koncová I | Runtime s |
+| --- | --- | ---: | ---: | ---: | --- | ---: | ---: |
+| TRAIN | [completed](../runs/20261107T132937288320Z-c3c5b3f016b0/outcome.json) | 178899 | 604 | 0 | 13043 / 18197 / 885186 | 0 | 35.5896 |
+| EVAL | [completed](../runs/20261107T134837857866Z-063f34f92e9a/outcome.json) | 65295 | 455 | 0 | 4344 / 6059 / 296582 | -66 | 19.778 |
 
-Přesné efektivní parametry a risk: [neměnný plán včetně aliasů](../../research/experiment_alignment_20261107/plan.json). Rozdílné cap/size nejsou izolovaný signál.
+Naměřený PnL TRAIN **178899**, EVAL **65295**. Jde o různě dlouhá pevná okna; absolutní PnL mezi okny neurčuje zlepšení strategie. Žádné doladění na EVAL.
 
-Společné podmínky, definice metrik a omezení: [úplný audit](../../research/experiment_alignment_20261107/REPORT.cs.md). Train evidence není unseen výhoda, významnost ani nové povýšení.
-<!-- alignment-evidence:end -->
+[Úplné metriky a evidence všech 78 ID](../../research/train_eval_20261107/results.json) · [Společný přehled](../../research/train_eval_20261107/README.md). EVAL je `[7200,9600)` s; žádný reserved TEST. Historický full-tape přístup je doložen, nejde o unseen garanci.
+<!-- train-eval-canonical:end -->
 
 ## Historie a důkazy
+
+- [Souběžný report z remote main před sloučením](archive/20261107-remote-before-train-eval-merge.md); zachován v původním znění.
 
 - [Původní report včetně původních tvrzení](archive/20261107-before-alignment.md).
 - SHA-256 archivovaných bajtů: `ea4e3ff1cee9e84a294753f77cc6547c756156a51ba8f889465a4fde9b756358`.
@@ -65,6 +66,9 @@ Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou
 | [20261107T132926978515Z-d59dc4308f35](../runs/20261107T132926978515Z-d59dc4308f35/outcome.json) | r1-20261107-132300z-alignment-A016 | — | 362e8208 / train | Dokončeno | 122225 | 306 | 0 |
 | [20261107T132937288320Z-c3c5b3f016b0](../runs/20261107T132937288320Z-c3c5b3f016b0/outcome.json) | r1-20261107-132300z-alignment-A017 | — | 362e8208 / train | Dokončeno | 178899 | 604 | 0 |
 | [20261107T132944192393Z-3ba9500b369c](../runs/20261107T132944192393Z-3ba9500b369c/outcome.json) | r1-20261107-132300z-alignment-A018 | — | 362e8208 / train | Dokončeno | 245851 | 899 | 0 |
+| [20261107T134827617031Z-7b74c763e393](../runs/20261107T134827617031Z-7b74c763e393/outcome.json) | r1-20261107-132300z-alignment-A016 | — | 362e8208 / validation | Dokončeno | 41873 | 296 | 0 |
+| [20261107T134837857866Z-063f34f92e9a](../runs/20261107T134837857866Z-063f34f92e9a/outcome.json) | r1-20261107-132300z-alignment-A017 | — | 362e8208 / validation | Dokončeno | 65295 | 455 | 0 |
+| [20261107T134839251792Z-42cb8b6dfdbc](../runs/20261107T134839251792Z-42cb8b6dfdbc/outcome.json) | r1-20261107-132300z-alignment-A018 | — | 362e8208 / validation | Dokončeno | 88384 | 697 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->

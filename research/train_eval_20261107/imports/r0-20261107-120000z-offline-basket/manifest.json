@@ -1,0 +1,51 @@
+{
+  "id": "r0-20261107-120000z-offline-basket",
+  "chosen_ref": "refs/remotes/origin/experiments/finalization-09-12-20261107",
+  "chosen_commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+  "selection": "newest cached owning-ref commit timestamp, then SHA/ref lexical order",
+  "report_versions": [
+    {
+      "original_path": "experiments/r0-20261107-120000z-offline-basket/README.md",
+      "git_blob": "f3db8f3f58f906b89c7af379fec731f9d98cda85",
+      "sha256": "ea304284c7f47d59039666508728e6a8e9b3f4db1f698b5d23f9b5eb2fc2d492",
+      "path": "research/train_eval_20261107/imports/r0-20261107-120000z-offline-basket/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-120000z-offline-basket/README.md",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 5119
+    }
+  ],
+  "files": [
+    {
+      "original_path": "experiments/r0-20261107-120000z-offline-basket/README.md",
+      "git_blob": "f3db8f3f58f906b89c7af379fec731f9d98cda85",
+      "sha256": "ea304284c7f47d59039666508728e6a8e9b3f4db1f698b5d23f9b5eb2fc2d492",
+      "path": "research/train_eval_20261107/imports/r0-20261107-120000z-offline-basket/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-120000z-offline-basket/README.md",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 5119
+    }
+  ],
+  "strategy_variants": [],
+  "scripts": [],
+  "configs": [],
+  "hypotheses": [],
+  "status": "imported-not-run",
+  "kind": "planned-missing-multileg-data",
+  "unresolved": [
+    "No delivered adapter in cached refs. Round1 has one anonymized instrument; synchronized independent target/hedge leg tapes are absent. A fabricated duplicate leg would not verify original basket hypothesis."
+  ],
+  "execution_root": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+  "dependency_manifest": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/source-manifest.json",
+  "registered_configs": [],
+  "registered_hypotheses": [],
+  "unique_runnable_variants": [],
+  "technical_entrypoints": [],
+  "train_fit_commands": [],
+  "aliases_to_other_implementations": []
+}

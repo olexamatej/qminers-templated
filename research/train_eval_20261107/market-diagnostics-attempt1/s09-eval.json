@@ -1,0 +1,124 @@
+{
+  "schema": "train-eval-diagnostic-v1",
+  "experiment": "s09",
+  "kind": "market-analytical",
+  "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+  "split": "eval",
+  "runner_split_name": "validation",
+  "interval_us": [
+    7200000000,
+    9600000000
+  ],
+  "block_edges_us": [
+    7200000000,
+    9600000000
+  ],
+  "horizons_us": [
+    100000,
+    1000000,
+    5000000
+  ],
+  "inputs_sha256": {
+    "grid_100ms.csv": "31cef0f8c724a94f2b83a6bc845e4bf90ec39c68c914a76acf97129ed68fad62",
+    "events.csv.gz": "77748ac2d26cb29c5d59dce38c4ee2960d7be64cdfae68055decacb298ac71e9"
+  },
+  "driver_sha256": "3a2df8e0a42601b28f5bce6aaa880a174f5b43de25e7b6895ad3b1b392c2fd86",
+  "status": "completed",
+  "metrics": {
+    "rows": [
+      {
+        "block": 1,
+        "start_us": 7200000000,
+        "end_us": 9600000000,
+        "horizon_us": 100000,
+        "signal": "touch_imbalance",
+        "paired_n": 23989,
+        "correlation": 0.3011197324686151,
+        "mean_signed_move_ticks": 0.0664679644837217,
+        "zero_predictor_mse": 0.08287131601984243,
+        "missing_or_purged_n": 11,
+        "bootstrap": {
+          "method": "paired_nonoverlapping_wall_clock_block_percentile",
+          "seed": 20261107,
+          "resamples": 2000,
+          "block_us": 60000000,
+          "blocks": 40,
+          "occupied_blocks": 40,
+          "signed_target_mean_ci95": {
+            "lower": 0.06355677888834443,
+            "upper": 0.06928523564738136,
+            "valid_resamples": 2000
+          },
+          "correlation_ci95": {
+            "lower": 0.2924335613455738,
+            "upper": 0.30931777657265425,
+            "valid_resamples": 2000
+          }
+        }
+      },
+      {
+        "block": 1,
+        "start_us": 7200000000,
+        "end_us": 9600000000,
+        "horizon_us": 1000000,
+        "signal": "touch_imbalance",
+        "paired_n": 23980,
+        "correlation": 0.25429599245390266,
+        "mean_signed_move_ticks": 0.19124270225187656,
+        "zero_predictor_mse": 0.8188594662218516,
+        "missing_or_purged_n": 20,
+        "bootstrap": {
+          "method": "paired_nonoverlapping_wall_clock_block_percentile",
+          "seed": 20261107,
+          "resamples": 2000,
+          "block_us": 60000000,
+          "blocks": 40,
+          "occupied_blocks": 40,
+          "signed_target_mean_ci95": {
+            "lower": 0.1719611969229485,
+            "upper": 0.21012004001333773,
+            "valid_resamples": 2000
+          },
+          "correlation_ci95": {
+            "lower": 0.23288671511096867,
+            "upper": 0.27553778905673704,
+            "valid_resamples": 2000
+          }
+        }
+      },
+      {
+        "block": 1,
+        "start_us": 7200000000,
+        "end_us": 9600000000,
+        "horizon_us": 5000000,
+        "signal": "touch_imbalance",
+        "paired_n": 23940,
+        "correlation": 0.1172294989657647,
+        "mean_signed_move_ticks": 0.17616959064327486,
+        "zero_predictor_mse": 3.798705096073517,
+        "missing_or_purged_n": 60,
+        "bootstrap": {
+          "method": "paired_nonoverlapping_wall_clock_block_percentile",
+          "seed": 20261107,
+          "resamples": 2000,
+          "block_us": 60000000,
+          "blocks": 40,
+          "occupied_blocks": 40,
+          "signed_target_mean_ci95": {
+            "lower": 0.13554082464044814,
+            "upper": 0.21901077985080364,
+            "valid_resamples": 2000
+          },
+          "correlation_ci95": {
+            "lower": 0.09460067275146072,
+            "upper": 0.1410507408914142,
+            "valid_resamples": 2000
+          }
+        }
+      }
+    ],
+    "feature": "(bid_qty-ask_qty)/(bid_qty+ask_qty)",
+    "fit": "none"
+  },
+  "runtime_seconds": 0.04218718898482621
+}

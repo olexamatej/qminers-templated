@@ -25,15 +25,20 @@ Analýza predikčního signálu. Přesný původní postup, zdroj a parametry js
 
 ## Výsledky a závěr
 
-<!-- alignment-evidence:begin -->
-Aktuální společné vyhodnocení 7. 11. 2026; původní hypotéza a všechny historické výsledky zůstávají v nezměněném archivu.
+<!-- train-eval-canonical:begin -->
+Aktuální kanonické TRAIN → EVAL vyhodnocení; historické alternativy jsou archivované.
 
-Původní train touch evidence zachována. Párové srovnání s OFI obsahuje S11, nikoli rozdíl samostatných tabulek.
+Typ: `market-or-technical-diagnostic`; kandidát: `N/A`; parametry `{}`.
 
-Důkaz: [analysis-result.json](analysis-result.json).
+| Část | Stav / konkrétní důkaz | PnL | DD sampled | Penalty | Fills ID / matche / lots | Koncová I | Runtime s |
+| --- | --- | ---: | ---: | ---: | --- | ---: | ---: |
+| TRAIN | [completed](../../research/train_eval_20261107/market-diagnostics-attempt1/s09-train.json) | N/A | N/A | N/A | N/A / N/A / N/A | N/A | 0.152636 |
+| EVAL | [completed](../../research/train_eval_20261107/market-diagnostics-attempt1/s09-eval.json) | N/A | N/A | N/A | N/A / N/A / N/A | N/A | 0.0421872 |
 
-Společné podmínky, definice metrik a omezení: [úplný audit](../../research/experiment_alignment_20261107/REPORT.cs.md). Train evidence není unseen výhoda, významnost ani nové povýšení.
-<!-- alignment-evidence:end -->
+Obě pevná okna byla skutečně vyhodnocena; analytické metriky jsou v odkazovaných receipts. N/A v tradingových sloupcích neznamená nulové PnL.
+
+[Úplné metriky a evidence všech 78 ID](../../research/train_eval_20261107/results.json) · [Společný přehled](../../research/train_eval_20261107/README.md). EVAL je `[7200,9600)` s; žádný reserved TEST. Historický full-tape přístup je doložen, nejde o unseen garanci.
+<!-- train-eval-canonical:end -->
 
 ## Historie a důkazy
 
