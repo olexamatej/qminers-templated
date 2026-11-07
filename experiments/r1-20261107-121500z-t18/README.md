@@ -92,22 +92,21 @@ původní Round 1 tape ani D02 ekonomické artefakty nebyly čteny.
 
 ## 3. Výsledky a rozhodnutí
 
-**Prepared / pending:** 16/16 T18 checks PASS, 37/37 projektových checks PASS.
-Projektové checks používají izolované syntetické fixtures, nikoli Round 1
-registrace nebo měření. Existující Dash deprecation warnings neovlivnily
-výsledek. Whitespace check PASS a engine/runner diff proti `b1048b1` prázdný.
-Důkazy: [verification.json](verification.json), [verification.txt](verification.txt),
-[handoff.adapter.json](handoff.adapter.json).
+TRAIN dokončen, technicky validní a předběžně supported na vývojovém úseku.
+Kandidát `r1-20261107-121500z-t18-C001`, běh
+[`20261107T123924222920Z-86e76db35419`](../runs/20261107T123924222920Z-86e76db35419/outcome.json).
+Celých 2 646 627 train eventů, runtime 30.777 s. [Srovnání T17](compare-t17-train.json)
+ověřilo shodný dataset/split/engine/environment/account: delta PnL **+2836**.
+Cash 22942, terminal sweep markout −20106, pozice −2, penalty 0.
+17 572 unikátních filled order ID i fill events/lots; quantity=1.
+Vzorkovaný drawdown 532; abs inventory q95=19, maximum rekonstruované z fillů=20.
+Koordinátor nezávisle rekonstruoval každý fill cash/inventory a ověřil SHA
+skutečného zmrazeného zdroje: [verification](coordinator-verification.json).
 
-Ekonomický výsledek **not run**. Žádné PnL, fill markout, terminal Round 1
-inventory nebo srovnání T17 nebylo měřeno; požadovaná ekonomická evidence
-z backlogu proto zůstává otevřená. Žádná změna hypotézy, registrace kandidáta,
-TRAIN replay, validation/test, submission ani síťové sdílení. Finite fixtures
-nejsou formální důkaz a deployed sandbox nebyl ověřen. Při řídkém public
-feedu se refresh i replacement prodlouží; quote může při 5ms latenci dojet
-na mezitím křížící cenu. Toto odpovídá frozen enginu, nikoli garantované
-post-only exekuci. Přesný čas na trhu vyžaduje pozdější ledger diagnostiku.
-
-Další test: koordinátor zaregistruje přesné standalone bytes/parametry a
-povolí TRAIN replay proti T17 se stejným účtem; zkontroluje účet, penalty,
-fill markout, terminal inventory a výsledek podle původní hypotézy.
+PnL SE 957.28 není interval významnosti; 455 návratů/přechodů přes nulu není
+455 nezávislých obchodů. Sekundové vzorky mohou minout intrasekundový propad.
+Výsledek podporuje základní maker na train, nikoli unseen/private profitabilitu.
+Validation ani test nebyly použity. Další test: R29/R30 nad stejným skutečným
+ledgerem, continuous příspěvky tří pevných 40min bloků, expozice a fee stress;
+navazující skutečné fill markouty 0.1/1/5s po přidělení event-stream slotu.
+Žádný identický baseline replay se neopakuje.

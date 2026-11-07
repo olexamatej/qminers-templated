@@ -19,3 +19,14 @@ planned; not run. Implementace, přesné parametry a ověření budou připojeny
 ## 3. Výsledky a rozhodnutí
 
 not run / pending. Zdrojové request/outcome zůstanou v trackeru, analytické malé výstupy v tomto reportu. Žádné tvrzení o unseen výhodě.
+
+### TRAIN measurement checkpoint
+
+[Skutečné výsledky](results.measure.json), [handoff](handoff.measure.json).
+2 646 627 eventů; median interarrival 1794 us; 350 420 sub-5ms burstů,
+97.50 % eventů; 416 469 mezer >=5ms. Hypotetické odeslání v každém eventu:
+median čekání od ready do dalšího public callbacku 1908 us, p99 14580 us,
+2 pravostranně cenzorované hodnoty. Nejde o měření skutečné aktivace;
+bez private action párování zůstává tento díl hypotézy inconclusive.
+Koordinátor přečetl source a znovu spustil 17 syntetických testů: PASS.
+Další test: skutečné submission/private activation/public callback podle ID.

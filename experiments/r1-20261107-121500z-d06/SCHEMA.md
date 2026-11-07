@@ -1,10 +1,18 @@
 # D06 causal-grid diagnostic schema
 
-`analysis.py` consumes an iterable of row mappings projected from the immutable
-D02 train grid. It performs no tape loading, resampling, forward filling, fitting,
-or economic measurement. D02's concrete file serialization is a prerequisite for
-the later measure phase; adapt only the file-to-row boundary if its container
-differs from this projection.
+`analysis.py` consumes an iterable of canonical row mappings projected by
+`measure.py` from the immutable D02 TRAIN `grid_100ms.csv`. The adapter verifies
+the artifact SHA-256 and exact 22-column header before analysis. It performs no
+tape loading, resampling, forward filling, fitting, or trading/PnL measurement.
+
+The explicit timestamp mapping is `timestamp_us` → `grid_time_us` and
+`source_timestamp_us` → `source_time_us`. Feature mappings are identity for
+`mid`, `bid`, `ask`, `bid_qty`, `ask_qty`, `bid_depth_1..5`, and `ask_depth_1..5`;
+`ofi_cumulative` → `event_ofi_cum`; and `signed_volume_cumulative` →
+`market_signed_trade_volume_cum`. Empty numeric cells become `None`; non-finite
+or malformed values fail. `bid_missing` and `ask_missing` must be `0`/`1` and
+agree with their respective quote cells. Per-feature missingness is derived from
+the value itself. Other D02 columns are schema-checked and unused.
 
 ## Input row
 
@@ -49,7 +57,10 @@ value is filled or inferred.
 
 ## Output
 
-`analyze_grid()` returns a JSON-compatible mapping with schema version `1`:
+`analyze_grid()` returns a JSON-compatible mapping with schema version `1`;
+`measure.py` saves the compact measurement to `train-analysis.json`, with input
+path/hash/interval, code commit and hashes, Python/thread environment, settings,
+and these analysis fields:
 
 - top-level `train_interval_us`, `grid_interval_us`, `grid_rows`, source rule,
   horizons, return definition, ACF definition, bucket edges and `annualized`;
