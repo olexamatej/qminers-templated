@@ -1,0 +1,11 @@
+{
+  "based_on_runs": [],
+  "change_reason": null,
+  "claim": "Withdrawing or shifting the passive quote on the side a large aggressive sweep heads into improves volatility-gated HB5.",
+  "created_utc": "2026-11-07T21:14:45.434552+00:00",
+  "id": "r2-20261107-211300z-sweep-continuation",
+  "parent": null,
+  "rationale": "Prefix-only calibration: ungated sweeps >=600 lots continue +0.87 ticks within 0.5 s while the vol gate rarely fires.",
+  "revision": 1,
+  "success_criterion": "Aggregate >= max(1.05*baseline,baseline+1000), >=3 paired fold wins, >=4 positive folds, penalty <= baseline+500, max sampled fold drawdown <=1.10*baseline; exact selected repeat. Stage 1 54 + 2 controls; stage 2 <= 18."
+}
