@@ -1,6 +1,6 @@
 {
  "schema": "r2-information-first-graph-v1",
- "updated_utc": "2026-11-07T20:20:00Z",
+ "updated_utc": "2026-11-07T20:22:00Z",
  "legend": {
   "kind": "hypothesis | measurement | idea | debug",
   "status": "open | running | supported | refuted | inconclusive | done",
@@ -245,6 +245,16 @@
     "../../research/r2_information_first_20261107/verify_volflag.json"
    ],
    "next": "Opus A falsifikace; Sol2 out-of-discovery F4/F5 premisa; Sol3 random-widening kontrola; Sol5 VOL_SIDE"
+  },
+  {
+   "id": "V2",
+   "kind": "measurement",
+   "title": "Náhodné rozšíření se stejnou duty a objemem (RAND20, refit)",
+   "status": "done: generické rozšíření vyvráceno",
+   "observation": "RAND20 24497.44 (−7000 vs TSL0); VOL21 lepší 5/5 foldů [+1764,+24392,+15466,+3401,+5750] při stejném objemu.",
+   "evidence": [
+    "../runs/20261107T201938388318Z-a4d861aef464"
+   ]
   }
  ],
  "edges": [
@@ -335,6 +345,26 @@
   [
    "V1",
    "R1"
+  ],
+  [
+   "V1",
+   "V2"
   ]
- ]
+ ],
+ "benchmark": {
+  "protocol": "R2 train expanding WF, hb25-ols-v1 refit, 5 folds, init 0.375",
+  "HB5": [
+   "20261107T183344112005Z-a7af836057c5",
+   9994.64
+  ],
+  "TSL0": [
+   "20261107T200419379116Z-856547763c07",
+   31497.52
+  ],
+  "TSL0+VOL21": [
+   "20261107T200914766696Z-cacbe697918a",
+   75271.16
+  ],
+  "note": "fixed-R1 results are history only (user scope 20:25 UTC)"
+ }
 }
