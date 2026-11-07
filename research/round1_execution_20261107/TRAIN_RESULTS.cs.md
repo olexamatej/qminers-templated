@@ -18,7 +18,7 @@ Pouze skutečné tracker outcome; stejné prostředí/engine ověřit compare. V
 T20: risk tradeoff PnL1590/DD68. T21/T22: nižší PnL i vyšší DD, nepovýšit.
 R27quantity2: PnL4101/34190 lots=0.11995 tick/lot proti T18 2836/17572=0.16139; absolutní růst není proporcionální edge.
 R28cap10: PnL2041/DD174; explicitně menší risk. R26refresh500ms:2818/DD514, bez přesvědčivého přídavku.
-R31 seedy11/23/47 čekají na skutečnou T21 eligibility kalibraci; žádný výběr seedu podle výsledku.
+R31: seed11 PnL−325/DD833, seed23 PnL722/DD788; seed47 neproveden podle konvergenční priority. Žádný výběr seedu podle výsledku.
 Audit inventory maker starší běhy Python3.13.9 jsou nesrovnatelné s touto cohort3.13.15. C004 překlene prostředí při cap20; není duplicitní stejná baseline.
 Nový native engine z main je zachován v Git HEAD; pracovní source pinned na cohort pro srovnání (cohort-source-pin.json), tyto4dočasné změny necommitovat.
 R33/T34 odloženy dle přímé priority uživatele; žádný dispatch.
@@ -43,3 +43,5 @@ po uživatelově konvergenční prioritě. Netvrdit dokončení3seedkontroly.
 T21/T22 mimo shortlist, další vývoj a R33/T34 odloženy. Před rozhodnutím již
 žádný další TRAIN běh není potřeba; čeká actualrisk/blockgate a3validation
 běhy z frozen protokolu. Test explicitně zavřený, final se nespouští.
+
+Kampaň uzavřena: [skutečné validation výsledky a zmrazený výběr](FINAL.cs.md). Test zůstává zavřený.

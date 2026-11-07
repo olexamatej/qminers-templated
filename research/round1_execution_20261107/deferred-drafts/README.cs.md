@@ -1,0 +1,1 @@
+Tyto dříve vytvořené drafty R33/T34 byly odloženy přímým pokynem uživatele. Nejsou registrované, kandidáti nebyli publikováni a nic se neměřilo. Uchovány pro původ a historii, nikoli jako aktivní experimenty.
