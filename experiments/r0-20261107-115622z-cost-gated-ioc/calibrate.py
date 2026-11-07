@@ -150,7 +150,7 @@ def main():
             Path('/home/metju/qminers-templated/docs/deep-research-report.md'),
             Path('/home/metju/qminers-templated/docs/gemini-strat.md'))},
         parameters='registered README protocol; no threshold sweep',
-        command=[sys.executable,str(run/'calibrate.py'),run_id])
+        command=[sys.executable,str(HERE/'calibrate.py'),run_id])
     harness.dump(run/'provenance.json',provenance)
     (run/'command.txt').write_text(f'PYTHONPATH={ROOT} {sys.executable} {HERE / "calibrate.py"} {run_id}\n')
     (run/'provenance.md').write_text('Train-only observer replay; exact hashes/settings/parameters in provenance.json. Source snapshot preserved before execution.\n')

@@ -132,6 +132,17 @@ class EngineContracts(unittest.TestCase):
         self.assertEqual(s.stats['exit_sends'],1)
         self.assertIsNone(s.opened_us)
 
+    def test_failed_exit_retries_without_new_speculation(self):
+        def configure(s):
+            s.enabled=True
+            s.mapping=(None,None,None,None,(10,0,2,100))
+        s,e,r,trace=replay('0,Insert,b,B,20,100,G\n0.001,Insert,a,A,1,102,G\n0.010,Cancel,x,,,,\n0.300,Cancel,x,,,,\n0.301,Cancel,b,,,,\n0.302,Insert,lower,B,20,99,G\n0.310,Cancel,x,,,,\n',configure=configure)
+        self.assertEqual((r.inventory,r.cash),(0,-3))
+        self.assertEqual(s.stats['entry_sends'],1)
+        self.assertEqual(s.stats['exit_sends'],2)
+        self.assertEqual(s.stats['canceled'],1)
+        self.assertFalse(s.orders)
+
     def test_sell_accounting_and_capacity(self):
         def script(s,e,b):
             if b.timestamp_us==1000:
