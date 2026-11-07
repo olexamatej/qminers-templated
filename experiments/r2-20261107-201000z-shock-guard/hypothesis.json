@@ -1,0 +1,7 @@
+{
+  "claim": "On top of the Round-2 volatility-gated HB5 (hybrid_mm_hb5_r2vol + EDGE2 1.0), a causal directional shock guard that keeps quotes off the book side the tape just ran over for a 2 s cooldown raises the expanding walk-forward PnL above 103573.",
+  "id": "r2-20261107-201000z-shock-guard",
+  "rationale": "Realized-volatility gating (VG_*) is direction-blind: it pulls both sides only while trailing 10 s vol is already high, so it reacts late and gives up calm-regime quotes. A jump detector on the 1 s midpoint change fires immediately at the move itself and can keep quoting the side the move favours. Round 2 holds most of its squared return in >5 tick moves where passive fills are adversely selected, so removing only the run-over side should cost less spread than pulling everything.",
+  "revision": 1,
+  "success_criterion": "Remote expanding walk-forward (5 folds, Round 2 train, per-fold HB25 refit) aggregate above the 103573 reference (r2vol + EDGE2 1.0) with 5/5 positive folds and penalty within +2000 of it; params {SG_TICKS: 0} reproduces the 97133 parent fold for fold; selected point stable over SG_TICKS +-0.5 and cooldown x0.75-x1.5 neighbours. Validation and test are not opened."
+}

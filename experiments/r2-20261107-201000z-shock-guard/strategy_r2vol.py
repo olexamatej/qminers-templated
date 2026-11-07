@@ -64,7 +64,7 @@ class HybridTakeReplace(BaseStrategy):
     ORDER_SIZE = 200
     MAX_ORDERS = 5
     EDGE = 0.15
-    EDGE2 = 0.5
+    EDGE2 = 1.0
     QI_SCALE = 1.0
     MAX_IMPROVE = 1
     MAX_DEPTH = 2
@@ -163,16 +163,18 @@ class HybridTakeReplace(BaseStrategy):
     VS_REF = 0.0              # continuous: per-side limit *= min(1, VS_REF / vol); 0 = off
     VE_K = 0.0                # continuous: edges += VE_K * max(0, vol - VE_REF); 0 = off
     VE_REF = 2.0
-    # ---- r2-shock-guard overlay (all off -> identical to hybrid_mm_hb5_r2vol) ----
+    # ---- r2-shock-guard overlay (SG_TICKS = 0.0 -> identical to hybrid_mm_hb5_r2vol) ----
+# Frozen winner (remote walk-forward 111129 vs 103573 for the r2vol + EDGE2 1.0 parent): set
+# SG_TICKS = 0.0 to disable the guard again when stacking other mechanisms on top.
     # Unlike VG_PULL_ALL (which pulls both sides on realized vol), this blocks only the side the tape
     # just ran over, for a cooldown after a directional jump or a one-sided sweep.
-    SG_TICKS = 0.0            # |mid change over SG_WIN_US| >= this (ticks) -> shock (0 = off)
+    SG_TICKS = 4.0            # |mid change over SG_WIN_US| >= this (ticks) -> shock (0 = off)
     SG_WIN_US = 1_000_000     # causal jump window
     SG_STEP_US = 50_000       # sample the mid at most every this many us for the jump reference
     SG_LVLS = 0               # one callback's trades across >= this many prices on one side -> shock (0 = off)
     SG_LOTS = 0               # ... or >= this many lots on one side (0 = off)
-    SG_COOL_US = 5_000_000    # block the run-over side (or both) for this long after a shock
-    SG_BOTH = 0               # 1 = block both sides during cooldown, 0 = only the side run over
+    SG_COOL_US = 2_000_000    # block the run-over side (or both) for this long after a shock
+    SG_BOTH = 1               # 1 = block both sides during cooldown, 0 = only the side run over
     SG_FLAT = 0.0             # cover this fraction of inventory held against the shock with an IOC at the touch
     SG_FLAT_MIN = 0           # ... only when the adverse inventory is at least this many lots
 
