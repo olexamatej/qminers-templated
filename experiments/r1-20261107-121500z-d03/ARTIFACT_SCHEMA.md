@@ -54,3 +54,29 @@ grid as raw event timestamps. The actual immutable D02 artifact and any adapter
 to its schema are prerequisites for a later train-only measurement; neither is
 present in this preparation. The functions here do not establish measured
 interarrival, intensity, activation, callback, or economic results.
+
+## TRAIN measurement adapter
+
+`measure.py` consumes only the immutable D02 TRAIN `events.csv.gz` artifact. It
+reads the compressed file once, verifies its SHA-256 and exact ordered event
+schema, then extracts `timestamp_us` from every row without sorting or
+deduplicating. It rejects malformed rows, timestamps outside `[8661,7200000000)`
+us, decreasing timestamps, or a row count other than 2,646,627.
+
+The committed result is `results.measure.json` with schema
+`d03-timing-measure-v1`. `event_timing` retains the full interarrival, burst and
+long-gap summaries from `event_timing_diagnostics`. Its `intensity_1s` stores
+all exact per-second event counts in `event_count_by_bin`; index `i` denotes
+`[anchor_us + i * window_us, anchor_us + (i + 1) * window_us)`. This is a
+lossless compact encoding of the prior `bins` array.
+
+`activation_timing.theoretical_internal_ready_timestamp` records the frozen
+5,000 us rule as `submitted_us + 5000`. This is not an empirical action log.
+The separately named `derived_public_callback_wait` assumes one hypothetical
+submission at every observed TRAIN event timestamp and measures the time from
+the theoretical ready timestamp to the first TRAIN event at or after it. The
+public callback follows that event row. Cases with no later TRAIN row are
+right-censored at the interval end; no suffix event is read. This quantity is
+not an empirical activation measurement. The D08 real-engine fixture
+references are included in the result provenance for the internal timing
+contract.
