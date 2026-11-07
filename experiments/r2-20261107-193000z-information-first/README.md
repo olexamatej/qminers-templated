@@ -77,3 +77,25 @@ Stejný kandidát `…-tsl0-cal0` se spustí s `--fit hb25-ols-v1` (refit HB25 n
 Výsledek (20:10 UTC): TSL0+CAL0 refit `20261107T200311672107Z-2b87775cc9c5` 17418.72 vs 9994.64, folds [18704, −16037, −5070, 6587, 13235] vs [18840, −32968, −8679, 13766, 19036], 2/5 výher, penalta 1401.28 > 1009.36 → **přenos nepodporován**; zlepšení jen ve ztrátových foldech 2–3.
 
 Rozlišující test před během (20:11 UTC): TSL0 a CAL0 samostatně s `--fit hb25-ols-v1` proti stejné refit baseline a stejnému kritériu. Otázka: je na vahách závislá CAL (bez kalibrace prahu refit váhy dávají jiný tail), nebo TSL?
+
+## 3a. Výsledky po cyklech (stav 2026-11-07 20:13 UTC)
+
+Všechny běhy: R2 train, expanding WF 5 foldů, init 0.375, native, `--fit fixed --model-available-us 67` (historické R1 váhy), pokud není uvedeno `refit` (= `hb25-ols-v1`). Matched baseline HB5 fixed `20261107T193230405380Z-56e89ae94031` = 14498.87; HB5 refit `20261107T183344112005Z-a7af836057c5` = 9994.64. Pět foldů není statistická významnost; jde o vývojovou selekci na exponovaném R2 train (≈20 variant na stejných foldech, multiple comparisons).
+
+| Varianta | Run | Total | Δ vs ref. | Párové výhry | Nejhorší fold | Penalta | Rozhodnutí |
+| --- | --- | ---: | ---: | --- | ---: | ---: | --- |
+| HB8 R-only / U-only / U+R .85 / shipped .9 | `…2219743f3fc6` / `…b22c6cc70358` / `…08cd319b1d46` / `…a74229826d35` | 14498.87 / 13495.87 / 8903.87 / 9324.23 | 0 / −1003 / −5595 / −5175 vs HB5 | –/3/2/2 | | | archive (R2 bez přínosu) |
+| TSL0 | `…b97c04caa0f2` | 27052.35 | +12553 vs HB5 | 3/5 | −20412 | 372 | **kandidát (robustní jádro)** |
+| CAL0 | `…949dfb2f93e2` | 25447.87 | +10949 | 4/5 | −27092 | 695 | archive (refit −5060, závislé na vahách) |
+| OPPQ0 | `…9c3748aa9b77` | 14103.87 | −395 | 1/5 | | 595 | archive |
+| EDGE_RED 0 | `…cfb76df3ec60` | 14718.87 | +220 | 3/5 | −27774 | 545 | archive |
+| zero forecast / no skew | `…23b03c962304` / `…aca7ee7d5ea0` | −27842.10 / −21242.16 | −42341 / −35741 | 0/5 | | 840 / 2068 | forecast-závislé chování má velkou hodnotu |
+| TSL0+CAL0 | `…b38a80e7a648` | 39882.35 | +25383 vs HB5, +12830 vs TSL0 | 5/5 | −20412 | 522 | splnil kritéria na fixed vahách; CAL část není robustní |
+| gates0 / G fixed | `…19ced110392f` / `…7942d7b11774` | 38815.97 / 36278.97 | | | | 735 / 685 | reference; V gates na R2 škodí |
+| TC depth1 / depth0 | `…bfbd6d936858` / `…c07f08dd9953` | 39693.35 / 27333.35 | −189 / −12549 vs TC | 0/5 | | | archive |
+| TC refit | `…2b87775cc9c5` | 17418.72 | +7424 vs HB5 refit | 2/5 | −16037 | 1401 | přenos nepodporován |
+| TSL0 refit / CAL0 refit | `…856547763c07` / `…36bbfc3af02b` | 31497.52 / 4934.47 | +21503 / −5060 vs HB5 refit | 2/5, 1/5 | | 1125 / 1341 | TSL0 zisk drží, CAL0 ne |
+| TSL0 + ORDER_SIZE 100 | `…28eccd0cbf74` | 25871.35 | −1181 vs TSL0 | 1/5 | −19287 | 372 | archive |
+| TSL0 + SIZE_K 1 / MIN .5 | `…5aceeae7d5c8` | 28027.06 | +975 vs TSL0 | 3/5 | −18122 | 675 | nejisté (penalta) |
+
+Diagnostika (`logs/r2if/`, lokální; souhrny v `research/r2_information_first_20261107/`): instrumentace neutrální; PnL = edge při fillu + okamžitý posun midu do dalšího callbacku + inventory MTM + terminal − penalta, nevysvětleno 0.0. Ztrátový fold 2 vs ziskový 1: edge +66k/+57k, MTM −73.5k/−28.1k, okamžitý posun −20.0k/−12.4k; pasivní 1s markout −0.30 vs +0.08; take markout +1.02/+2.02 (1/5 s). Epizody na ±100 krátké (medián 0.43 s), 562 přeskoků znaménka. `tools/markouts.py` a FIFO analyzér to nezávisle potvrzují. Test A: přírůstkové takes TSL0+CAL0 jsou převážně flipy s kladným markoutem (smíšený směr/unwind). Test B: ve ztrátových foldech mají pasivní flipy proti forecastu 1s markout −1.0..−1.6, ve ziskovém foldu ne. Opravy interpretace: markouty nejsou realizovaný PnL; nulová ablace neříká, že špatné predikce nezpůsobují část ztrát; TSL0 je efekt celé politiky.

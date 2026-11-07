@@ -1,6 +1,6 @@
 {
  "schema": "r2-information-first-graph-v1",
- "updated_utc": "2026-11-07T20:08:00Z",
+ "updated_utc": "2026-11-07T20:13:00Z",
  "legend": {
   "kind": "hypothesis | measurement | idea | debug",
   "status": "open | running | supported | refuted | inconclusive | done",
@@ -197,9 +197,36 @@
    "id": "R1",
    "kind": "hypothesis",
    "title": "Zisk TSL0+CAL0 přenese i na R2 refit váhy",
-   "status": "running",
+   "status": "partly supported",
    "test": "tsl0-cal0 --fit hb25-ols-v1 vs HB5 refit 9994.64",
-   "cost": "1 WF"
+   "cost": "1 WF",
+   "observation": "TC refit +7424 (2/5, penalta 1401) nepřenáší; TSL0 refit +21503 drží, CAL0 refit −5060 ne → CAL0 závislé na vahách.",
+   "evidence": [
+    "../runs/20261107T200311672107Z-2b87775cc9c5",
+    "../runs/20261107T200419379116Z-856547763c07",
+    "../runs/20261107T200419369590Z-36bbfc3af02b"
+   ]
+  },
+  {
+   "id": "B1",
+   "kind": "measurement",
+   "title": "Pasivní flipy proti forecastu jsou ve ztrátových foldech adverse",
+   "status": "done",
+   "observation": "1s markout −1.0..−1.6 při s·pred<0 (F2/F3), F1 ne",
+   "evidence": [
+    "../../research/r2_information_first_20261107/tests_A_B.txt"
+   ]
+  },
+  {
+   "id": "Z1",
+   "kind": "hypothesis",
+   "title": "Zabránit adverse pasivním flipům",
+   "status": "inconclusive",
+   "observation": "ORDER_SIZE 100 −1181; SIZE_K 1/MIN .5 +975, 3/5, penalta 675 > 545",
+   "evidence": [
+    "../runs/20261107T200543671846Z-28eccd0cbf74",
+    "../runs/20261107T200543668713Z-5aceeae7d5c8"
+   ]
   }
  ],
  "edges": [
@@ -270,6 +297,18 @@
   [
    "I1",
    "E1"
+  ],
+  [
+   "A1",
+   "B1"
+  ],
+  [
+   "B1",
+   "Z1"
+  ],
+  [
+   "R1",
+   "Z1"
   ]
  ]
 }
