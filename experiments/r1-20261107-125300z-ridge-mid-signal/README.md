@@ -4,11 +4,11 @@
 | --- | --- |
 | ID / kolo / autor | r1-20261107-125300z-ridge-mid-signal / Round 1 / Matyas + Claude agent |
 | Vetva | `experiments/r1-20261107-125300z-ridge-mid-signal` |
-| Stav / rozhodnutie | `planned` / `pending` |
-| Vytvorené / aktualizované | 2026-11-07 12:53 UTC |
+| Stav / rozhodnutie | `completed` / `archive` (signál podpořen; nejde o strategii – koeficienty předány do alpha-mm-combos) |
+| Vytvorené / aktualizované | 2026-11-07 12:53 UTC / 13:05 UTC |
 | Parent a zdroje | Kampaň S09 (QI touch), S10 (více cen), S11 (event OFI), S12 (agresivní objem), S13/S14 (momentum/návrat) – zde jako jeden společný lineární model, ne jejich samostatné scany. Vstupy pro [alpha-mm-combos](../r1-20261107-125300z-alpha-mm-combos/README.md). |
 | Baseline | Nulový prediktor; jednorozměrné OLS jen na `qi1` (fit na stejném fit bloku) |
-| Experimentálny / povýšený kód | `record.py`, `fit.py` na větvi / none |
+| Experimentálny / povýšený kód | [features.py](features.py), [record.py](record.py), [fit.py](fit.py), [test_features.py](test_features.py) / none |
 
 ## 1. Hypotéza
 
@@ -21,8 +21,27 @@
 
 ## 2. Čo funguje a ako to funguje
 
-planned; not run.
+- `features.py`: `FeatureState.update(ts, snapshot, trades)` po každém public callbacku, O(1); `vector(ts)` vrátí příznaky as-of `ts` s rozpadem toků bez mutace. Stejná třída se vkládá doslova do strategie (parita offline/online). Vlastní ordery se vylučují z knihy i toku.
+- [test_features.py](test_features.py): 4 testy – agregace po cenách a vyloučení `user`, všech 6 OFI případů podle Cont, znaménko toku (ask maker = buy), poločas rozpadu. PASS.
+- `record.py` přehraje train enginem (kniha z prefixu, `end_us` = konec train, žádné příkazy) a vzorkuje mřížku 100 ms: bod g dostane stav po posledním eventu s časem ≤ g. 71 999 bodů, 34 s.
+- `fit.py`: purge fit řádků s labelem přes hranici 80 min, standardizace a ridge jen na fit bloku, export koeficientů v surových jednotkách (`pred = intercept + Σ coef·x`).
+- Struktura trhu z train mřížky: spread 1 tick v 93.0 %, 2 ticky 6.9 %, ≥3 jen 0.07 % → jednotickové zlepšení C001 se téměř neuplatní; C001 v praxi kotuje na touch ve frontě. Mid 9 997.5–10 094.5.
 
 ## 3. Výsledky po spustení
 
-not run
+Vstup: zamknutý dataset `362e8208…` (snapshot ověřený runnerem), pouze train. Kód commit `86674ea`. Vzorky `samples-train.npz` (ignorovaný, SHA-256 `0daa40a4…a3640dcc`, reprodukce `python record.py <csv> <out>`). Úplný výstup [fit-report.json](fit-report.json).
+
+| h | n fit / test | std y (ticky) / podíl 0 | Ridge OOS R² | Ridge corr | OLS-qi1 R² / corr | Nulový R² | Znaménko trefa (y≠0) |
+| --- | --- | --- | ---: | ---: | --- | ---: | ---: |
+| 0.2 s | 47 998 / 23 997 | 0.415 / 0.77 | **0.178** | 0.422 | 0.137 / 0.371 | −0.000 | 0.835 |
+| **1 s** | 47 990 / 23 989 | 0.925 / 0.42 | **0.096** | **0.311** | 0.058 / 0.243 | −0.000 | 0.665 |
+| 5 s | 47 950 / 23 949 | 2.070 / 0.16 | **0.016** | 0.143 | 0.009 / 0.114 | −0.000 | 0.554 |
+
+Standardizované β pro 1 s: `flow` +0.31, `qi1` +0.28, `dev1` −0.13, `dev5` −0.10, `micro` −0.10, `qi3` −0.04, `ofi` +0.03, `spread` −0.00. Fit R² 0.104 ≈ OOS 0.096 → bez známek přeučení. Kvantily predikce na test bloku (1 s) 1/10/50/90/99 %: −0.65 / −0.35 / 0.02 / 0.39 / 0.70 ticku; |pred| > 0.5 v 7.2 % času.
+
+### Záver a rozhodnutie
+
+- Podpořeno: pro h = 1 s OOS R² 0.096 > 0 a corr 0.311 > 0.243 (qi1). Kritérium splněno; platí i pro 0.2 s a 5 s.
+- Pozorování: nejsilnější je znaménkový market–market tok (krátkodobé pokračování) a L1 imbalance; odchylky od EMA mid mají záporné β (krátký návrat). OFI po kontrole toku a qi1 přidává málo.
+- Nevíme: zda se přesnost převede na PnL – predikovaný pohyb (p90 0.39 ticku) je menší než jeden tick spreadu, takže čistý taker na tom nevydělá; využití je pro maker (výběr strany/stažení). Hodnoticí blok je stále uvnitř train.
+- Rozhodnutí: `archive` jako analytický experiment (není strategie); koeficienty 1 s z `fit-report.json` jsou zmrazený vstup pro [alpha-mm-combos](../r1-20261107-125300z-alpha-mm-combos/README.md).
