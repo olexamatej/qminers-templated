@@ -1,7 +1,8 @@
 """IFJ: insert-price fair-value maker-taker with volatility / jump protection.
 
 Experiment r2-20261107-213500z-intensity-gate port: adds a causal aggressive-trade
-intensity gate behind default-off TI_* constants (TI_MODE 0 = byte-equivalent IFJ).
+intensity gate behind TI_* class constants. ARCHIVED: default TI_MODE 0 reproduces IFJ
+exactly (remote 173027); the tested gated option is documented in the constants block.
 
 Experiment r2-20261107-205200z-insert-fair-jump-mm (LufyCZ / claude-opus-5-5 / xhigh).
 
@@ -100,10 +101,11 @@ class InsertFairMM(BaseStrategy):
     VG_WIN_US = 2_000_000
     VG_TH = 1.5
     VG_HOLD_US = 0
-    # ---- trade-intensity gate (frozen best of sweep r2-20261107-213500z-intensity-gate: remote 173238,
-    # fold run 20261107T215444784913Z-1efc578960b1; TI_MODE 0 restores byte-equivalent IFJ = 173027) ----
+    # ---- trade-intensity gate (ARCHIVED r2-20261107-213500z-intensity-gate: best 173238 vs 173027 but only
+    # 3/5 folds strictly above the registered criterion's 4/5 -> not promoted; TI_MODE 0 = byte-equivalent IFJ).
+    # Tested option via runner params: TI_MODE 2, TI_TH 16, TI_IMB 0.8 (win 0.5 s, slow 30 s, hold 0).
     # Fast window of market-aggressor lots vs the EWMA of the same rate; burst-relative, not raw flow.
-    TI_MODE = 2               # 0 off; 1 pull both sides; 2 pull only the side being hit
+    TI_MODE = 0               # 0 off; 1 pull both sides; 2 pull only the side being hit
     TI_WIN_US = 500_000       # trailing window for aggressive lots (fast leg of the ratio)
     TI_SLOW_US = 30_000_000   # half-life of the slow trailing rate (EWMA of lots/us)
     TI_TH = 16.0              # trigger while fast_rate / slow_rate > this
