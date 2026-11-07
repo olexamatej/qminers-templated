@@ -261,6 +261,7 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [C: Signal-conditioned IOC timing](r2-20261107-213200z-ifj-signal-timing/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
 | [Huber loss for the existing expert gate](r2-20261107-214320z-zx9-huber-gate/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 2 |
 | [saturate passive forecast shift only](r2-20261107-215627z-zx10-passive-saturation/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 2 |
+| [seven online tail-calibration buckets](r2-20261107-220727z-zx11-tail-buckets/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [provenance bridge](upload/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 1 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->
