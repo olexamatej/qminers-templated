@@ -5,6 +5,8 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
+Kdo / model / reasoning effort: neuvedeno.
+
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
 V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
@@ -31,3 +33,7 @@ NOT RUN. Technical tests and actual-engine synthetic smoke pending. Economic new
 Standalone repaired `strategy.py`, own OFI-off/fixed-arrival `control.py`, and `simple.py` (one-lot H20 maker). Generic comparison CLI is `python -m finalization_tools.compare`. All use identical data/time/engine settings and cap20/qty1. Ladder/queue rules differ from simple maker, so its delta belongs to the whole candidate. Synthetic CLI simple/control/candidate PnL1/11/11, zero penalties. Full log role counts and endpoint observer parity retained. New-data economic comparison NOT RUN.
 
 Evidence: [integration technical04](../r0-20261107-123500z-integration-artifacts/evidence/technical-04/summary.json). Economic results on forthcoming user data: **NOT RUN**. No promotion.
+
+## Round 1 retest 2026-11-07
+
+Aktuálne merania, kontroly a obmedzenia: [prevzatie plánov 01–12](../r1-20261107-133000z-plans-evaluation/README.md), [úplná train tabuľka](../r1-20261107-133000z-plans-evaluation/results.md). Pôvodná evidencia vyššie zostáva historická; žiadna nová promotion tohto artefaktu.

@@ -5,6 +5,8 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
+Kdo / model / reasoning effort: neuvedeno.
+
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
 V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
@@ -31,3 +33,7 @@ NOT RUN. Technical tests and actual-engine synthetic smoke pending. Economic new
 Original `strategies/glft_ofi.py` is unchanged; exact hash in `original-sha256.txt`, original source history in handoff. This is an AS/GLFT-style approximation, not the full GLFT ODE system. Four regression tests fail on preserved original and pass on repaired source: multiple orders at best aggregation, serial ladder cap, failed modify through the actual engine, and bounded distance state (41 half-tick bins0–20). Rejected accepted-order actions retain live residual and clear retiring state; late failed cancel after terminal fill cannot resurrect it. Serial sends check current same-side reservations including retiring quotes; occupied pending/retiring slots block replacement. OFI decay uses real seconds, volatility uses squared movement/actual positive dt and time-dependent decay; dt0 is not a fake1ms. ACCEPTED does not start exposure: only observed visible resting state does. Exposure before first public confirmation and invisible intervals is censored, not reconstructed. Fixed k1.5 fallback and online_fit_enabled=False; this audit establishes no new intensity calibration. Public trade observations distinguish maker/taker quantities and match counts; private per-match quantities alone update ledger and partial-match count. Runtime role counters omit EOF matches with no subsequent public callback: use full CLI trades diagnostics for complete maker/taker totals including EOF. Distances are static quote buckets, not a claim of unbiased exposure-calibration data. No full ODE, queue hazard fit or online fit value claim.
 
 Evidence: [integration technical04](../r0-20261107-123500z-integration-artifacts/evidence/technical-04/summary.json). Economic results on forthcoming user data: **NOT RUN**. No promotion.
+
+## Round 1 retest 2026-11-07
+
+Aktuálne merania, kontroly a obmedzenia: [prevzatie plánov 01–12](../r1-20261107-133000z-plans-evaluation/README.md), [úplná train tabuľka](../r1-20261107-133000z-plans-evaluation/results.md). Pôvodná evidencia vyššie zostáva historická; žiadna nová promotion tohto artefaktu.

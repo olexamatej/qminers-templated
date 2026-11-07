@@ -1,0 +1,71 @@
+{
+  "ready": true,
+  "checks": [
+    {
+      "name": "python",
+      "ok": true,
+      "detail": "3.13.6"
+    },
+    {
+      "name": "pydantic",
+      "ok": true,
+      "detail": "2.14.3; expected >=2.8.0"
+    },
+    {
+      "name": "numpy",
+      "ok": true,
+      "detail": "2.5.4; expected ==2.5.4"
+    },
+    {
+      "name": "pandas",
+      "ok": true,
+      "detail": "3.0.6; expected ==3.0.6"
+    },
+    {
+      "name": "scipy",
+      "ok": true,
+      "detail": "1.18.1; expected ==1.18.1"
+    },
+    {
+      "name": "scikit-learn",
+      "ok": true,
+      "detail": "1.9.1; expected ==1.9.1"
+    },
+    {
+      "name": "dash",
+      "ok": true,
+      "detail": "4.5.0; expected >=4.3.0"
+    },
+    {
+      "name": "plotly",
+      "ok": true,
+      "detail": "6.9.0; expected >=6.8.0"
+    },
+    {
+      "name": "plotly-resampler",
+      "ok": true,
+      "detail": "0.11.1; expected >=0.11.0"
+    },
+    {
+      "name": "pytz",
+      "ok": true,
+      "detail": "2026.6; expected >=2026.3.post1"
+    },
+    {
+      "name": "dataset:362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+      "ok": true,
+      "detail": "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/data/snapshots/362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940.csv"
+    },
+    {
+      "name": "dataset:dd4e00e281abe50c9a19e16c147ccbc0b5b69835fee567f00136402ef1e01d08",
+      "ok": true,
+      "detail": "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/data/snapshots/dd4e00e281abe50c9a19e16c147ccbc0b5b69835fee567f00136402ef1e01d08.csv"
+    }
+  ],
+  "git": {
+    "root": "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans",
+    "head": "1351d7e20373dcf776805a349bd161d54f572adb",
+    "branch": "experiments/r1-20261107-133000z-plans-evaluation",
+    "tracked_changes": "M experiments/README.md\n M experiments/ROUND1_SPLITS.cs.md\n M experiments/attribution.json\n M experiments/r0-20261107-114016z-order-lifecycle/README.md\n M experiments/r0-20261107-114016z-validation-harness/README.md\n M experiments/r0-20261107-114338z-l1-ofi/README.md\n M experiments/r0-20261107-114338z-market-trade-flow/README.md\n M experiments/r0-20261107-114338z-one-lot-passive/README.md\n M experiments/r0-20261107-114338z-passive-inventory-skew/README.md\n M experiments/r0-20261107-114338z-qi-withdrawal/README.md\n M experiments/r0-20261107-114421z-queue-conditioned-cancel/README.md\n M experiments/r0-20261107-114421z-queue-persistence/README.md\n M experiments/r0-20261107-115523z-inventory-participation/README.md\n M experiments/r0-20261107-115523z-inventory-price-skew/README.md\n M experiments/r0-20261107-115523z-risk-ioc-valve/README.md\n M experiments/r0-20261107-115523z-size-robustness/README.md\n M experiments/r0-20261107-115622z-cost-gated-ioc/README.md\n M experiments/r0-20261107-120000z-deeplob-lite/README.md\n M experiments/r0-20261107-120000z-glft-event-ofi/README.md\n M experiments/r0-20261107-120000z-offline-basket/README.md\n M experiments/r0-20261107-121533z-glft-correctness-audit/README.md\n M experiments/r0-20261107-121533z-glft-passive-comparison/README.md\n M experiments/r0-20261107-121533z-linear-l1-alpha/README.md\n M experiments/r0-20261107-121533z-mlofi-increment/README.md\n M experiments/r0-20261107-121533z-qas-alpha-price/README.md\n M experiments/r0-20261107-121533z-qas-inventory-price/README.md\n M experiments/r0-20261107-123500z-glft-correctness-audit/README.md\n M experiments/r0-20261107-123500z-glft-passive-comparison/README.md\n M experiments/r0-20261107-123500z-integration-artifacts/README.md\n M experiments/r0-20261107-123500z-linear-l1-alpha/README.md\n M experiments/r0-20261107-123500z-mlofi-increment/README.md\n M experiments/r0-20261107-123500z-qas-alpha-price/README.md\n M experiments/r0-20261107-123500z-qas-inventory-price/README.md\n M experiments/r1-20261107-121554z-pnl-bound/README.md\n M experiments/r1-20261107-122133z-executable-hindsight/README.md\n M experiments/r1-20261107-132026z-maker-replay/README.md\n M experiments/r1-20261107-133000z-plans-evaluation/README.md\n M tests/test_dashboard_app.py"
+  }
+}

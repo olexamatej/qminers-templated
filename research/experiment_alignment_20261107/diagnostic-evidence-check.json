@@ -1,0 +1,18 @@
+{
+  "all_passed": true,
+  "analytical_receipts_current_source": [
+    "s16",
+    "s10",
+    "s15",
+    "s14",
+    "d07",
+    "s12"
+  ],
+  "native_d04_all_market_matches_reconciled": true,
+  "d04_full_archive_roundtrip_hash_verified": true,
+  "fee_diagnostics_reconciled": 25,
+  "continuous_block_contributions_reconciled": 25,
+  "markout_diagnostics_completed": 6,
+  "markouts_not_measured": 19,
+  "source_sensitivity": "new synthetic regressions cover nominal block/fit horizon crossing and latest missing midpoint; adapter depth and equal-time ordering tests pass"
+}

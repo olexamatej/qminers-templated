@@ -1,0 +1,45 @@
+{
+  "baseline_pnl": "178899",
+  "engine_explicit_fee_per_lot": "0",
+  "filled_lots_by_side": {
+    "buy": 442593,
+    "sell": 442593
+  },
+  "match_count": 18197,
+  "provenance": {
+    "analysis_sha256": "a9db47eb6b3bb9f3d6f798a3c7bf9458ef7c7fcaf49b1c1c8a36f284168a99d8",
+    "fills_sha256": "f5e4423e4b6d2e7c744d65dcb976bd5891f884daa7d80ecf0381635cc20a60a8",
+    "input_schema": [
+      "side",
+      "quantity"
+    ],
+    "outcome_sha256": "b1feddd1b1e3e4a4c7ef78c87f76ec99ab7d0ad5c838208ccdc14f3df8b16685",
+    "run_id": "20261107T132937288320Z-c3c5b3f016b0",
+    "tracker_side_mapping": {
+      "A": "sell",
+      "B": "buy"
+    }
+  },
+  "scenarios": [
+    {
+      "additional_fees": "0",
+      "delta_from_baseline": "0",
+      "hypothetical_fee_per_lot": "0",
+      "stressed_pnl": "178899"
+    },
+    {
+      "additional_fees": "88518.6",
+      "delta_from_baseline": "-88518.6",
+      "hypothetical_fee_per_lot": "0.1",
+      "stressed_pnl": "90380.4"
+    },
+    {
+      "additional_fees": "442593",
+      "delta_from_baseline": "-442593",
+      "hypothetical_fee_per_lot": "0.5",
+      "stressed_pnl": "-263694"
+    }
+  ],
+  "schema_version": 1,
+  "total_filled_lots": 885186
+}

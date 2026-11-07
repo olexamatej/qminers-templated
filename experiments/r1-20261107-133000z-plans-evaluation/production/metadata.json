@@ -1,0 +1,10 @@
+{
+  "trader": "lufy",
+  "trader_class": "InventoryMarketMaker",
+  "data_file": "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/data/snapshots/362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940.csv",
+  "latency": 0.005,
+  "position_limit": 100,
+  "max_potential_position": 1000,
+  "position_breach_penalty_per_second": 10000.0,
+  "run_timestamp": "2026-11-07T13:43:54.349425"
+}

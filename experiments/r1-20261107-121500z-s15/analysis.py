@@ -222,6 +222,7 @@ def _sample(
     return {
         "time_us": int(time_us),
         "label_source_us": int(label_source),
+        "label_target_us": int(time_us) + horizon_us,
         "target": _number(forward_mid, forward_mid_key) - mid,
         "touch_imbalance": (bid_qty - ask_qty) / total_qty,
         "cancel_imbalance": cancel_signal,
@@ -267,7 +268,8 @@ def paired_predictive_comparison(
 
     The first warmup_fraction of grid rows initializes the first model. Later
     blocks are predicted chronologically with expanding history. A training
-    label is admitted only when its source time is known by the block start.
+    label is admitted only when its source and nominal target are strictly
+    before the block start.
     """
     if evaluation_blocks < 1:
         raise ValueError("evaluation_blocks must be positive")
@@ -326,7 +328,8 @@ def paired_predictive_comparison(
             training = [
                 parsed[index]
                 for index in range(start)
-                if parsed[index] is not None and parsed[index]["label_source_us"] <= block_start_us
+                if parsed[index] is not None and parsed[index]["label_source_us"] < block_start_us
+                and parsed[index]["label_target_us"] < block_start_us
             ]
             testing = [row for row in parsed[start:end] if row is not None]
             result: dict[str, Any] = {

@@ -1,0 +1,30 @@
+{
+  "dataset": "dd4e00e281abe50c9a19e16c147ccbc0b5b69835fee567f00136402ef1e01d08",
+  "dataset_name": "replacement-tape-20261107",
+  "through_segment": "check",
+  "end_us": 5749896406,
+  "points": 5749,
+  "columns": [
+    "t_s",
+    "mid",
+    "bid",
+    "ask",
+    "spread",
+    "bid_q",
+    "ask_q",
+    "bid_visible",
+    "ask_visible",
+    "imbalance",
+    "trades",
+    "volume",
+    "signed_volume",
+    "ofi"
+  ],
+  "sampling": "stav po posledním eventu <= t_s; trades/volume/signed_volume/ofi za (t-1 s, t]",
+  "source_sha256": {
+    "dashboard/build_market.py": "84a01007b8bec5e0f71cf4ca930e7ad783c77674f53035391712dcddfa8f4ff3",
+    "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+    "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d"
+  },
+  "grid_sha256": "62de735591cbd66020cf9242d6179ee880939756d3513500e9b8d5381d9a7c54"
+}

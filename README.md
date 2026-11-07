@@ -168,6 +168,25 @@ uv run --no-sync backtest-explorer --log-dir logs/experiments/<run-id>  # http:/
 
 A Dash app over a full-logs run (not `--no-logs`): best bid/ask with your fills marked, your PnL over time, the reconstructed order book at any clicked time, and the event log.
 
+## Research dashboard
+
+```bash
+uv run --no-sync research-dashboard  # http://127.0.0.1:8051
+# Run logs from another checkout/worktree:
+uv run --no-sync research-dashboard --logs-root /path/to/other-checkout/logs
+```
+
+A read-only view over registered experiment runs, with four tabs:
+
+- **Trh × PnL**: the market mid, the PnL and position of up to eight selected runs, and one per-block micro metric (flow, OFI, imbalance, spread or volume), all on one zoomable time axis. Shaded blocks are moves of at least 2σ. Below 30 minutes of zoom, the first run's fills appear on the price.
+- **Bloky**: 1, 5 or 15 minute blocks with Δmid, momentum (the previous block's Δmid), range, volatility, spread, imbalance, flow, OFI and volume, plus each run's block PnL, fills and position. A scatter of Δmid against block PnL shows directional exposure.
+- **Srovnání**: all metrics side by side, with Δ against the first selected run, comparability checks and only the parameters that differ.
+- **Hypotézy**: experiments and their reports.
+
+Market data comes from a precomputed, hash-pinned 1 s grid, never from the raw tape at request time. Rebuild it with `uv run python -m dashboard.build_market --dataset <sha> --through train`, then register the printed hash in `dashboard/market.py`. Round 1 rules allow charts on train only, so its grid stops at the end of train. The test split is never sampled.
+
+The UI is React + shadcn/ui + ECharts in `dashboard/web`. The built bundle in `dashboard/static` is committed, so Node is needed only to change the UI: `cd dashboard/web && pnpm install && pnpm build`. Use `pnpm dev` for hot reload against a running dashboard.
+
 ## How the exchange works
 
 **One instrument, replayed.** Each CSV row is a market participant's action:

@@ -9,6 +9,7 @@ from analysis import (
     SPREAD_GROUPS,
     analyze_momentum,
     prepare_momentum_rows,
+    project_d02_grid,
 )
 
 
@@ -185,6 +186,46 @@ class MomentumPreparationTests(unittest.TestCase):
         grid.loc[5, "source_time_us"] = np.nan
         with self.assertRaisesRegex(ValueError, "required for every observed market row"):
             prepare_momentum_rows(grid)
+
+
+class D02ProjectionTests(unittest.TestCase):
+    def make_d02_grid(self) -> pd.DataFrame:
+        return pd.DataFrame(
+            {
+                "timestamp_us": [100_000, 200_000, 300_000],
+                "source_timestamp_us": [90_000, 190_000, 290_000],
+                "mid": [10.5, np.nan, 11.0],
+                "bid": [10.0, np.nan, 10.0],
+                "ask": [11.0, 11.0, 12.0],
+                "bid_missing": [0, 1, 0],
+                "ask_missing": [0, 0, 0],
+            }
+        )
+
+    def test_projects_physical_columns_and_preserves_missingness(self) -> None:
+        source = self.make_d02_grid()
+        projected = project_d02_grid(source)
+
+        self.assertEqual(
+            list(projected.columns),
+            ["time_us", "source_time_us", "mid", "bid", "ask"],
+        )
+        np.testing.assert_array_equal(projected["time_us"], source["timestamp_us"])
+        np.testing.assert_array_equal(
+            projected["source_time_us"], source["source_timestamp_us"]
+        )
+        for name in ("mid", "bid", "ask"):
+            np.testing.assert_allclose(
+                projected[name], source[name], equal_nan=True
+            )
+        self.assertTrue(np.isnan(projected.loc[1, "mid"]))
+        self.assertTrue(np.isnan(projected.loc[1, "bid"]))
+
+    def test_projection_rejects_missingness_flags_that_disagree_with_values(self) -> None:
+        source = self.make_d02_grid()
+        source.loc[1, "bid_missing"] = 0
+        with self.assertRaisesRegex(ValueError, "bid_missing flag"):
+            project_d02_grid(source)
 
 
 if __name__ == "__main__":

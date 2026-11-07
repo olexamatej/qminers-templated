@@ -1,0 +1,16 @@
+{
+  "scope": "synthetic technical smoke only",
+  "status": "PASS",
+  "economic_new_data": "NOT RUN",
+  "production_resources": "UNVERIFIED",
+  "server_sandbox": "UNVERIFIED",
+  "settings": {
+    "public_depth": 20,
+    "order_accept_delay_ms": 5,
+    "max_position": 100,
+    "max_potential_position": 1000,
+    "position_breach_penalty_per_second": 10000
+  },
+  "source_commit": "bcce9ca91a2168cf83c7c443c7e68e72317ec370",
+  "lock_sha256": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0"
+}

@@ -1,0 +1,25 @@
+test_aggregation_ignores_user_orders_and_deeper_market_levels (test_strategy.TouchImbalanceChecks.test_aggregation_ignores_user_orders_and_deeper_market_levels) ... ok
+test_cancel_due_same_timestamp_precedes_market_fill (test_strategy.TouchImbalanceChecks.test_cancel_due_same_timestamp_precedes_market_fill) ... ok
+test_cancel_rejection_does_not_release_live_order_or_risk (test_strategy.TouchImbalanceChecks.test_cancel_rejection_does_not_release_live_order_or_risk) ... ok
+test_cap_twenty_blocks_new_buy_after_full_inventory (test_strategy.TouchImbalanceChecks.test_cap_twenty_blocks_new_buy_after_full_inventory) ... ok
+test_counter_shape_and_saturation_without_quote_time_claim (test_strategy.TouchImbalanceChecks.test_counter_shape_and_saturation_without_quote_time_claim) ... ok
+test_disallowed_full_fill_beats_cancel_late_rejection_is_nonterminal (test_strategy.TouchImbalanceChecks.test_disallowed_full_fill_beats_cancel_late_rejection_is_nonterminal) ... ok
+test_disallowed_partial_fill_during_cancel_reserves_residual_until_eof (test_strategy.TouchImbalanceChecks.test_disallowed_partial_fill_during_cancel_reserves_residual_until_eof) ... ok
+test_every_callback_refresh_still_waits_for_pending_cancel_terminal (test_strategy.TouchImbalanceChecks.test_every_callback_refresh_still_waits_for_pending_cancel_terminal) ... ok
+test_exact_core_standalone_imports_and_defaults (test_strategy.TouchImbalanceChecks.test_exact_core_standalone_imports_and_defaults) ... ok
+test_invalid_risk_and_refresh_parameters (test_strategy.TouchImbalanceChecks.test_invalid_risk_and_refresh_parameters) ... ok
+test_missing_market_side_disables_both_even_with_user_liquidity (test_strategy.TouchImbalanceChecks.test_missing_market_side_disables_both_even_with_user_liquidity) ... ok
+test_missing_side_cancels_both_before_acceptance_once (test_strategy.TouchImbalanceChecks.test_missing_side_cancels_both_before_acceptance_once) ... ok
+test_pending_cancel_blocks_same_side_send_when_other_side_absent (test_strategy.TouchImbalanceChecks.test_pending_cancel_blocks_same_side_send_when_other_side_absent) ... ok
+test_positive_negative_and_ties_at_fixed_zero (test_strategy.TouchImbalanceChecks.test_positive_negative_and_ties_at_fixed_zero) ... ok
+test_refresh_price_change_cancels_then_replaces_after_confirmation (test_strategy.TouchImbalanceChecks.test_refresh_price_change_cancels_then_replaces_after_confirmation) ... ok
+test_scale_swap_and_permutation_relationships (test_strategy.TouchImbalanceChecks.test_scale_swap_and_permutation_relationships) ... ok
+test_seeded_engine_histories_reconcile_ledger_and_risk (test_strategy.TouchImbalanceChecks.test_seeded_engine_histories_reconcile_ledger_and_risk) ... ok
+test_sell_fill_sign_and_symmetric_cap (test_strategy.TouchImbalanceChecks.test_sell_fill_sign_and_symmetric_cap) ... ok
+test_sign_flip_and_recovery_never_replaces_pending_cancel (test_strategy.TouchImbalanceChecks.test_sign_flip_and_recovery_never_replaces_pending_cancel) ... ok
+test_unchanged_ties_retain_fifo_no_churn (test_strategy.TouchImbalanceChecks.test_unchanged_ties_retain_fifo_no_churn) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.061s
+
+OK

@@ -1,0 +1,12 @@
+test_emits_every_predeclared_cell_and_reports_small_samples (test_analysis.AnalyzeGridTests.test_emits_every_predeclared_cell_and_reports_small_samples) ... ok
+test_empty_grid_still_returns_all_groups_as_small_n (test_analysis.AnalyzeGridTests.test_empty_grid_still_returns_all_groups_as_small_n) ... ok
+test_horizon_tail_is_missing_instead_of_reading_past_input (test_analysis.AnalyzeGridTests.test_horizon_tail_is_missing_instead_of_reading_past_input) ... ok
+test_invalid_spreads_are_counted_as_unassigned (test_analysis.AnalyzeGridTests.test_invalid_spreads_are_counted_as_unassigned) ... ok
+test_momentum_and_reversion_metrics_are_opposites_on_the_same_rows (test_analysis.AnalyzeGridTests.test_momentum_and_reversion_metrics_are_opposites_on_the_same_rows) ... ok
+test_rejects_grid_rows_outside_train_and_future_asof_sources (test_analysis.AnalyzeGridTests.test_rejects_grid_rows_outside_train_and_future_asof_sources) ... ok
+test_touch_imbalance_is_invariant_to_positive_size_scaling (test_analysis.AnalyzeGridTests.test_touch_imbalance_is_invariant_to_positive_size_scaling) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.026s
+
+OK

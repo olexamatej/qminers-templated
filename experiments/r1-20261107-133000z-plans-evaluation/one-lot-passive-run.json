@@ -1,0 +1,28 @@
+{
+  "method": "one-lot-passive",
+  "run": "experiments/r1-20261107-133000z-plans-evaluation/runs/20261107T133328-57bae1f2f3",
+  "source": "experiments/r0-20261107-114338z-one-lot-passive/strategy.py",
+  "source_sha256": "f024068be460063d3a53580167afaf24ff606a5f80512de42398f7dbaf7785a9",
+  "exit_code": 0,
+  "metrics": {
+    "fills": 22264,
+    "traded_volume": 22264,
+    "inventory": 64,
+    "cash": -636499.0,
+    "mark_price": 10052.0,
+    "breach_penalty": 0.0,
+    "pnl": 6829.0,
+    "pnl_se": 3856.954419630825,
+    "abs_inventory_q50": 40,
+    "abs_inventory_q68": 53,
+    "abs_inventory_q95": 85,
+    "abs_inventory_q997": 90,
+    "runtime_s": 32.62306688912213,
+    "sampled_max_drawdown": 3608.0,
+    "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+    "sample_intervals_s": [
+      0.98858,
+      1.0
+    ]
+  }
+}

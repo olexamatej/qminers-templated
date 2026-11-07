@@ -5,6 +5,8 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
+Kdo / model / reasoning effort: neuvedeno.
+
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
 V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
@@ -31,3 +33,7 @@ NOT RUN. Technical tests and actual-engine synthetic smoke pending. Economic new
 Working candidate: inventory-only QAS (`candidate.py`), fallback frozen soft25 (`fallback.py`). Selection is provisional engineering readiness, not promotion or a final submission selection. Candidate source SHA256 2a0502c723ec278fe17f1fce97f5fb9310574ac9c3326b226b7891be520c3b3a; fallback b61ef37ac768bb4a4e4e4cd2c51446f488b6faa7782c64a927ce891ecb8faec7. Both byte-identical to tested sources. Shortlist with full source hashes: `shortlist.json`. 86 existing tests PASS after portable integration fixes. New suites:4 learning +17QAS inventory +17QAS alpha +4GLFT PASS; two unsafe-cap skips. Fifteen actual official CLI runs in final technical04 (6 learned,2inventory,2alpha,3GLFT,2integration), with original result/metadata, immutable strategies, provenance/settings/hash/source commit, stdout/stderr/runtime, comparison and endpoint parity. Synthetic penalties0. New-data CLI prepare including gzip/archive identity and validation-score paths PASS. Test runs technical01–04 retained, including entry-point correction history; original-audit01 retains the four expected original failures. The first unarchived learning unit invocation had a wrong staleness expectation (5ms is valid under10ms), corrected before final evidence. Existing-suite-before retains the missing accelerator-import and dashboard EOF failures; existing-suite-after is86PASS. Source engine is unchanged. No production resource test or server sandbox acceptance; no live submission/API/token/final-selection work. Read NEW-DATA.md for commands.
 
 Evidence: [integration technical04](../r0-20261107-123500z-integration-artifacts/evidence/technical-04/summary.json). Economic results on forthcoming user data: **NOT RUN**. No promotion.
+
+## Round 1 retest 2026-11-07
+
+Aktuálne merania, kontroly a obmedzenia: [prevzatie plánov 01–12](../r1-20261107-133000z-plans-evaluation/README.md), [úplná train tabuľka](../r1-20261107-133000z-plans-evaluation/results.md). Pôvodná evidencia vyššie zostáva historická; žiadna nová promotion tohto artefaktu.

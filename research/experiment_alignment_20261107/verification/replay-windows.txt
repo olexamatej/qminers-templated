@@ -1,0 +1,14 @@
+test_cold_start_reconstructs_book_and_clears_past_trades (test_replay_windows.ReplayWindows.test_cold_start_reconstructs_book_and_clears_past_trades) ... ok
+test_empty_window_and_invalid_bounds_are_rejected (test_replay_windows.ReplayWindows.test_empty_window_and_invalid_bounds_are_rejected) ... ok
+test_fill_can_beat_a_delayed_cancel (test_replay_windows.ReplayWindows.test_fill_can_beat_a_delayed_cancel) ... ok
+test_full_window_matches_ordinary_replay_and_endpoint_ties_stay_out (test_replay_windows.ReplayWindows.test_full_window_matches_ordinary_replay_and_endpoint_ties_stay_out) ... ok
+test_future_suffix_does_not_affect_window_including_malformed_excluded_row (test_replay_windows.ReplayWindows.test_future_suffix_does_not_affect_window_including_malformed_excluded_row) ... ok
+test_partial_ioc_and_terminal_loss (test_replay_windows.ReplayWindows.test_partial_ioc_and_terminal_loss) ... ok
+test_penalty_is_accrued_over_actual_exposure_time (test_replay_windows.ReplayWindows.test_penalty_is_accrued_over_actual_exposure_time) ... ok
+test_pending_orders_drain_past_last_market_event (test_replay_windows.ReplayWindows.test_pending_orders_drain_past_last_market_event) ... ok
+test_strategy_parameters_are_explicit_constructor_arguments (test_replay_windows.ReplayWindows.test_strategy_parameters_are_explicit_constructor_arguments) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.005s
+
+OK

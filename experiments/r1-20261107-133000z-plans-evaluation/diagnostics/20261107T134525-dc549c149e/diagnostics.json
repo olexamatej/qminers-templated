@@ -1,0 +1,57 @@
+{
+  "matches": {
+    "maker": 680
+  },
+  "volume": {
+    "maker": 680
+  },
+  "lifecycle": {
+    "accepted": 1109,
+    "canceled": 427,
+    "filled": 680
+  },
+  "user_operations": {
+    "add_sent": 1109,
+    "add": 1109,
+    "cancel_sent": 427,
+    "cancel": 427
+  },
+  "fill_wait_us": [],
+  "markouts": [
+    {
+      "horizon_us": 5000,
+      "reference": "public midpoint diagnostic, per match unweighted",
+      "covered": 678,
+      "total": 680,
+      "censored": 2,
+      "mean_ticks": 0.5206489675516224,
+      "max_observation_delay_us": 20432
+    },
+    {
+      "horizon_us": 50000,
+      "reference": "public midpoint diagnostic, per match unweighted",
+      "covered": 680,
+      "total": 680,
+      "censored": 0,
+      "mean_ticks": 0.42573529411764705,
+      "max_observation_delay_us": 23198
+    },
+    {
+      "horizon_us": 250000,
+      "reference": "public midpoint diagnostic, per match unweighted",
+      "covered": 680,
+      "total": 680,
+      "censored": 0,
+      "mean_ticks": 0.36617647058823527,
+      "max_observation_delay_us": 17156
+    }
+  ],
+  "endpoint_requested_us": 599999999,
+  "last_logged_internal_us": 599996945,
+  "eof_matches": 0,
+  "eof_volume": 0,
+  "actual_final_internal_us": "not observed; last_logged_internal_us is a lower bound",
+  "queue_ahead": "not implemented",
+  "executable_sweep_markout": "not implemented",
+  "eof_pnl_contribution": "not implemented; requires observer before drain"
+}

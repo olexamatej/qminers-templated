@@ -5,6 +5,8 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
+Kdo / model / reasoning effort: neuvedeno.
+
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
 V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
@@ -112,3 +114,7 @@ Engine behavior/source references: simulator/simulator.py `OrderBook.insert`, `v
 | contracts-01 | finální snapshoty, testy včetně warmup a skutečný výstup uložen; žádné ekonomické tvrzení |
 
 Finální strategy SHA-256: `e90bcb4ee3a3c897c01ff39889067997d55563422995f237aa38d24a4316a63c` (byte-identická s `runs/smoke-02-keep/strategy.py`).
+
+## Round 1 retest 2026-11-07
+
+Aktuálne merania, kontroly a obmedzenia: [prevzatie plánov 01–12](../r1-20261107-133000z-plans-evaluation/README.md), [úplná train tabuľka](../r1-20261107-133000z-plans-evaluation/results.md). Pôvodná evidencia vyššie zostáva historická; žiadna nová promotion tohto artefaktu.

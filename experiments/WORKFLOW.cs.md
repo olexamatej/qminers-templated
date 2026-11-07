@@ -19,6 +19,22 @@ uv sync --frozen
 
 Runner zapisuje skutečně instalované verze všech distribucí. `--from` při jiném prostředí zaznamená chybu; prostředí sám neobnovuje. Původní smoke běhy z 11:33 UTC vznikly v menším prostředí s pydantic 2.14.1; jejich záznamy zůstaly beze změny. Číst a porovnávat je lze i nyní, opakovat přes `--from` pouze v původním prostředí. Nové kandidáty registruj a spouštěj v nynějším prostředí.
 
+## Kdo a jakým modelem
+
+`new`, `run`, `final` a `note` zaznamenají **člena týmu, model a reasoning effort** do `request.json` (mimo zmrazený bundle, takže `--from` je může mít jiné), do poznámek a do hlavičky reportu; `list` a `history` je vypíší u každého běhu. Zjištěné hodnoty příkaz vypíše na stderr (`attribution: …`).
+
+Agent nemusí nic nastavovat. Pořadí pro každou hodnotu ([`attribution.py`](../experiment_tools/attribution.py)):
+
+1. flagy `--member`, `--model`, `--effort`;
+2. proměnné `QMINERS_MEMBER`, `QMINERS_MODEL`, `QMINERS_REASONING_EFFORT`;
+3. živá session volajícího agenta: Claude Code (model a effort poslední odpovědi v transkriptu `CLAUDE_CODE_SESSION_ID`, jinak `CLAUDE_EFFORT`), Codex (model a effort posledního tahu v rollout souboru `CODEX_THREAD_ID`);
+4. výchozí nastavení téhož agenta: `~/.claude/settings.json` (`model`, `effortLevel`), `~/.codex/config.toml` (`model`, `model_reasoning_effort`);
+5. člen týmu nakonec z Git `user.name`.
+
+Konfigurace agenta se čte jen uvnitř jeho session, takže ruční běh z terminálu bez flagů skončí chybou a nic nezapíše. Člověk bez AI asistenta uvede `none`, nejpohodlněji jednou v profilu shellu (`export QMINERS_MODEL=none QMINERS_REASONING_EFFORT=none`). Jiný nástroj nebo neodhalený model nastaví hodnoty flagy či proměnnými. Starší záznamy se nepřepisují.
+
+`catalog --write` zobrazí hodnoty v přehledu i v reportech, u běhů i souhrnně. Pokusy z doby před tímto záznamem mají hodnoty zpětně odvozené z commitů, delegací kampaně a lokálních session logů v [`attribution.json`](attribution.json); `confidence: guess` označuje odhad (v přehledu „odhad“). Opravu odhadu zapiš přímo tam a spusť `catalog --write`.
+
 ## Rychlé založení a porovnání
 
 ```bash

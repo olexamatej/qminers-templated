@@ -13,11 +13,19 @@ The caller supplies:
   `sell` and `filled_lots` set to a positive integer. The quantity is summed
   on both sides; multi-lot matches count once per lot.
 - `baseline_pnl`: the existing run's account PnL before any hypothetical fee.
-- `engine_explicit_fee_per_lot`: explicit metadata from that run. The function
-  rejects anything except zero.
+- `engine_explicit_fee_per_lot`: explicit input supplied by the caller. The
+  function rejects anything except zero.
 
-The actual shared T18 ledger is not present yet. Adapt its column names and side
-labels at the eventual call site; do not weaken these semantic checks.
+The helper's canonical ledger representation is intentionally separate from
+the tracker CSV schema.
+
+For the T18 tracker ledger, `analysis.py` now provides that adapter: `side=B/A`
+maps to `buy/sell`, and `quantity` maps to `filled_lots`. Its command requires an
+explicit `--engine-explicit-fee-per-lot` value, verifies ledger row count against
+`outcome.metrics.own_fill_events` and total lots against
+`outcome.metrics.traded_volume`, and records the fills/outcome/analyzer hashes.
+The T18 task freeze supplies the zero engine fee; the serialized outcome does
+not itself contain a fee field.
 
 ## Output
 

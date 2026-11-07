@@ -1,4 +1,5 @@
 """Offline train-only QI falsification; no strategy sees these future observations."""
+import argparse
 import bisect
 import hashlib
 import importlib.util
@@ -7,9 +8,11 @@ from array import array
 from datetime import datetime, timezone
 from pathlib import Path
 import shutil
+import shlex
 import subprocess
 import sys
 import time
+import tempfile
 
 from simulator.simulator import ExchangeSimulator, SimulationConfig
 from simulator.strategy import BaseStrategy
@@ -123,20 +126,27 @@ def summarize(observer, start, end):
 
 
 def main():
-    run_id = sys.argv[1] if len(sys.argv)>1 else 'train-calibration-01'
-    run = HERE/'runs'/run_id
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('run_id', nargs='?', default='train-calibration-01')
+    parser.add_argument('--plan', type=Path, default=HERE/'split-plan.json')
+    parser.add_argument('--output', type=Path)
+    args = parser.parse_args()
+    run_id = args.run_id
+    run = args.output if args.output is not None else HERE/'runs'/run_id
     run.mkdir(parents=True, exist_ok=False)
     began = time.monotonic()
-    plan = json.loads((HERE/'split-plan.json').read_text())
+    plan = json.loads(args.plan.read_text())
     window = plan['windows']['train']
     data = Path(plan['data']['path'])
     if harness.sha(data) != plan['data']['csv_sha256']:
         raise ValueError('Input identity differs from preregistered plan')
-    logs = ROOT/'logs'/HERE.name/run_id
-    logs.mkdir(parents=True, exist_ok=False)
+    log_root = ROOT/'logs'/HERE.name
+    log_root.mkdir(parents=True, exist_ok=True)
+    logs = Path(tempfile.mkdtemp(prefix=run.name+'-', dir=log_root))
     prefix = logs/'train.csv'
     info = harness.prefix(data, window['end_us'], prefix)
-    for name in ('strategy.py','calibrate.py','split-plan.json'):
+    shutil.copyfile(args.plan, run/'split-plan.json')
+    for name in ('strategy.py','calibrate.py'):
         shutil.copyfile(HERE/name, run/name)
     provenance = dict(utc=datetime.now(timezone.utc).isoformat(),
         commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
@@ -146,13 +156,11 @@ def main():
         engine_sha256=harness.sha(ROOT/'simulator/simulator.py'),
         harness_sha256=harness.sha(Path(harness.__file__)),
         source_references={str(p):harness.sha(p) for p in (
-            Path('/home/metju/qminers-templated/olexa-plan/08-cost-gated-ioc.md'),
-            Path('/home/metju/qminers-templated/docs/deep-research-report.md'),
-            Path('/home/metju/qminers-templated/docs/gemini-strat.md'))},
+            ROOT/'docs/deep-research-report.md', ROOT/'docs/gemini-strat.md')},
         parameters='registered README protocol; no threshold sweep',
-        command=[sys.executable,str(HERE/'calibrate.py'),run_id])
+        command=[sys.executable,str(HERE/'calibrate.py'),run_id,'--plan',str(args.plan),'--output',str(run)])
     harness.dump(run/'provenance.json',provenance)
-    (run/'command.txt').write_text(f'PYTHONPATH={ROOT} {sys.executable} {HERE / "calibrate.py"} {run_id}\n')
+    (run/'command.txt').write_text(shlex.join(provenance['command'])+'\n')
     (run/'provenance.md').write_text('Train-only observer replay; exact hashes/settings/parameters in provenance.json. Source snapshot preserved before execution.\n')
     try:
         observer = TapeObserver()

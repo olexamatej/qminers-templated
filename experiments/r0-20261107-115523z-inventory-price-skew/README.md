@@ -5,6 +5,8 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
+Kdo / model / reasoning effort: neuvedeno.
+
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
 V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
@@ -73,3 +75,7 @@ Runners refuse to overwrite run directories; use new IDs. Direct test writes eng
 - [sources.json](sources.json) pins original hypothesis documents and reference implementation; organizer/API behavior is distinguished from proposed economics.
 - train-fitted median/selected soft, economic drawdown, IOC benefit, replay-size effect, validation deltas and private robustness: **not run / unknown**. Technical scripts and policy controls are ready; no profitable contribution claimed.
 - No promotion, push, submission or final selection. Private repo/antoninkriz Read access remains unverified.
+
+## Round 1 retest 2026-11-07
+
+Aktuálne merania, kontroly a obmedzenia: [prevzatie plánov 01–12](../r1-20261107-133000z-plans-evaluation/README.md), [úplná train tabuľka](../r1-20261107-133000z-plans-evaluation/results.md). Pôvodná evidencia vyššie zostáva historická; žiadna nová promotion tohto artefaktu.
