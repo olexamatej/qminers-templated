@@ -46,3 +46,21 @@ potvrzení mapování jeho schématu a párování se S09. Koordinátor také vl
 přijetí návazné evidence D04/D05/D06 a autorizaci S11.measure. Následující test:
 po dodání D02 porovnat jeho kumulativní OFI s touto referencí na řízeném fixture,
 včetně zpřesnění ceny a následného návratu uvnitř jednoho grid intervalu.
+
+## S11.adapter checkpoint (after prepare, before economic measurement)
+
+Verified D02 provenance is now available in D02's `summary.json` and
+`coordinator-verification.json`. The original prepare handoff and verification
+remain immutable history. The new [adapter contract](ADAPTER_CONTRACT.md)
+reconciles D02's consecutive-two-sided convention with the preserved empty-side
+reference via an explicit policy. [d02_adapter.py](d02_adapter.py) verifies the
+published hashes and complete 71,999-row epoch grid, maps missing cells and
+cumulative OFI, and uses supplemental event sequence/time to exclude windows
+containing omitted transitions. Quiet windows remain measured zero.
+
+S09 imbalance is recomputed on the identical S11 mask and target. Synthetic
+producer fixtures verify the `100@10 -> 101@7 -> 100@20` reversal, initialization,
+intra-window empty sides, timestamp ties and exact block-end label purge.
+The current checkpoint is [handoff.adapter.json](handoff.adapter.json).
+Economic measurement remains **not run**. No original tape or real artifact
+payload was read; the coordinator must reserve a slot and dispatch S11.measure.

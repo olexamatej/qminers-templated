@@ -64,6 +64,8 @@ class GridPoint:
     bid_qty: int
     ask_qty: int
     event_ofi_cumulative: int
+    ofi_valid_transitions: int | None = None
+    event_count: int | None = None
 
 
 def causal_grid(events: Iterable[tuple[int, BBO]], grid_us: Iterable[int]) -> list[GridPoint]:
