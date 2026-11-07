@@ -177,6 +177,67 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [kompaktný execution observer](r2-20261107-202539z-zx2-observer/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 3 |
 | [safe reservation bez zmeny HB8 alpha](r2-20261107-203925z-zx3-safe-reservation/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Volatility gate on HB8 vs HB5](r2-20261107-204500z-hb8-vol-gate/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Yx1: audit — nepotvrdené](r2-20261107-204823z-yx1-audit/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx10: logistic-takes — nepotvrdené](r2-20261107-204823z-yx10-logistic-takes/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx11: quantile-takes — nepotvrdené](r2-20261107-204823z-yx11-quantile-takes/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx12: distribution-table — nepotvrdené](r2-20261107-204823z-yx12-distribution-table/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx13: edge-sizing — nepotvrdené](r2-20261107-204823z-yx13-edge-sizing/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx14: confidence-sizing — nepotvrdené](r2-20261107-204823z-yx14-confidence-sizing/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx15: deep-ioc — nepotvrdené](r2-20261107-204823z-yx15-deep-ioc/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx16: persistence-cooldown — nepotvrdené](r2-20261107-204823z-yx16-persistence-cooldown/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx17: freshness — nepotvrdené](r2-20261107-204823z-yx17-freshness/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx18: pending-risk — nepotvrdené](r2-20261107-204823z-yx18-pending-risk/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx19: feature-ablation — nepotvrdené](r2-20261107-204823z-yx19-feature-ablation/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx2: measurement-contract — nepotvrdené](r2-20261107-204823z-yx2-measurement-contract/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx20: fixed-u-mix — nepotvrdené](r2-20261107-204823z-yx20-fixed-u-mix/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx21: adaptive-blend — nepotvrdené](r2-20261107-204823z-yx21-adaptive-blend/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx22: skill-gain — nepotvrdené](r2-20261107-204823z-yx22-skill-gain/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx23: robust-gain — nepotvrdené](r2-20261107-204823z-yx23-robust-gain/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx24: three-experts — nepotvrdené](r2-20261107-204823z-yx24-three-experts/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx25: expert-warmup — nepotvrdené](r2-20261107-204823z-yx25-expert-warmup/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx26: robust-target — nepotvrdené](r2-20261107-204823z-yx26-robust-target/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx27: rolling-refit — nepotvrdené](r2-20261107-204823z-yx27-rolling-refit/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx28: recursive-fit — nepotvrdené](r2-20261107-204823z-yx28-recursive-fit/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx29: conditional-fair — nepotvrdené](r2-20261107-204823z-yx29-conditional-fair/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx3: early-crash — nepotvrdené](r2-20261107-204823z-yx3-early-crash/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx30: toxic-l2 — nepotvrdené](r2-20261107-204823z-yx30-toxic-l2/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx31: entry-interval — nepotvrdené](r2-20261107-204823z-yx31-entry-interval/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx32: entry-shift — nepotvrdené](r2-20261107-204823z-yx32-entry-shift/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx33: passive-ladder — nepotvrdené](r2-20261107-204823z-yx33-passive-ladder/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx34: asymmetric-ladder — nepotvrdené](r2-20261107-204823z-yx34-asymmetric-ladder/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx35: conditional-capacity — nepotvrdené](r2-20261107-204823z-yx35-conditional-capacity/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx36: inventory-target — nepotvrdené](r2-20261107-204823z-yx36-inventory-target/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx37: conditional-unwind — nepotvrdené](r2-20261107-204823z-yx37-conditional-unwind/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx38: online-hurdle — nepotvrdené](r2-20261107-204823z-yx38-online-hurdle/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx39: bandit — nepotvrdené](r2-20261107-204823z-yx39-bandit/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx4: regime-attribution — nepotvrdené](r2-20261107-204823z-yx4-regime-attribution/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx40: disagreement-gate — nepotvrdené](r2-20261107-204823z-yx40-disagreement-gate/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx41: uncertainty — nepotvrdené](r2-20261107-204823z-yx41-uncertainty/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx42: policy-scheduler — nepotvrdené](r2-20261107-204823z-yx42-policy-scheduler/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx43: snapshot-integrity — nepotvrdené](r2-20261107-204823z-yx43-snapshot-integrity/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx44: snapshot-augmentation — nepotvrdené](r2-20261107-204823z-yx44-snapshot-augmentation/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx45: volume-augmentation — nepotvrdené](r2-20261107-204823z-yx45-volume-augmentation/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx46: path-time-augmentation — nepotvrdené](r2-20261107-204823z-yx46-path-time-augmentation/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx47: event-tape-integrity — nepotvrdené](r2-20261107-204823z-yx47-event-tape-integrity/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx48: event-block-bootstrap — nepotvrdené](r2-20261107-204823z-yx48-event-block-bootstrap/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx49: queue-reactive-generator — nepotvrdené](r2-20261107-204823z-yx49-queue-reactive-generator/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx5: forecast-scale — nepotvrdené](r2-20261107-204823z-yx5-forecast-scale/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx50: directional-stresses — nepotvrdené](r2-20261107-204823z-yx50-directional-stresses/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx51: liquidity-stresses — nepotvrdené](r2-20261107-204823z-yx51-liquidity-stresses/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx52: regime-transitions — nepotvrdené](r2-20261107-204823z-yx52-regime-transitions/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx53: generator-fidelity — nepotvrdené](r2-20261107-204823z-yx53-generator-fidelity/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx54: synthetic-ranking — nepotvrdené](r2-20261107-204823z-yx54-synthetic-ranking/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx55: synthetic-training — nepotvrdené](r2-20261107-204823z-yx55-synthetic-training/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx56: synthetic-confirmation — nepotvrdené](r2-20261107-204823z-yx56-synthetic-confirmation/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx57: reactive-agents — nepotvrdené](r2-20261107-204823z-yx57-reactive-agents/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx58: synthetic-verdict — nepotvrdené](r2-20261107-204823z-yx58-synthetic-verdict/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx59: method-ranking — nepotvrdené](r2-20261107-204823z-yx59-method-ranking/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx6: execution-stress — nepotvrdené](r2-20261107-204823z-yx6-execution-stress/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx60: composition — nepotvrdené](r2-20261107-204823z-yx60-composition/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx61: frozen-artifact — nepotvrdené](r2-20261107-204823z-yx61-frozen-artifact/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx7: vol-hurdle — nepotvrdené](r2-20261107-204823z-yx7-vol-hurdle/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx8: forecast-hurdle — nepotvrdené](r2-20261107-204823z-yx8-forecast-hurdle/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx9: hybrid-hurdle — nepotvrdené](r2-20261107-204823z-yx9-hybrid-hurdle/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
 | [provenance bridge](upload/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 1 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->
