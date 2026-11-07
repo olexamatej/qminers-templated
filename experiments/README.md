@@ -283,6 +283,10 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [Trade-intensity gate as a leading stress indicator](r2-20261107-213500z-intensity-gate/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Top-of-book liquidity thinning as a leading jump indicator](r2-20261107-213500z-liquidity-thinning/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Two-tier volatility gate (reduce-only, then pull-all)](r2-20261107-214500z-gate-tiers/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Online fill-toxicity model gating passive quotes on IFJ](r2-20261107-215000z-ifj-fill-toxicity/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Forecast-confidence scaling of skew and takes on IFJ](r2-20261107-215000z-ifj-forecast-confidence/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Volatility-regime-conditioned quoting and take parameters on IFJ](r2-20261107-215000z-ifj-regime-params/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Forecast-scaled IOC take sizing and passive take exits on IFJ](r2-20261107-215000z-ifj-take-sizing/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [provenance bridge](upload/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 1 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->
