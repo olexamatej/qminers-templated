@@ -9,6 +9,7 @@ Prítomnosť v tomto adresári sama osebe neznamená overený prínos. Nové pov
 | Stratégia / kód | Pôvod a mechanizmus | Dôkazy / obmedzenia | Zdrojový experiment |
 | --- | --- | --- | --- |
 | [TemplateStrategy](../strategies/template_strategy.py) | Starter: prázdne callbacky, neposiela objednávky; možná kontrola bez obchodovania | Správanie overené čítaním zdroja, meraný výsledok tu nie je uložený | Starter, bez experimentu |
+| [GLFTOFIStrategy](../strategies/glft_ofi.py) | Expozíciou kalibrované GLFT + L1 OFI | Prototype; len unregistered smoke, žiadne povýšenie | `r0-20261107-120000z-glft-event-ofi` |
 | [TrendFollowerStrategy](../strategies/trend_follower.py) | Starter: čistý tok obchodov → jednolotový IOC v smere toku, striedanie strán | **Známa chyba:** po `CANCELED`/`REJECTED` neuvoľní príznak in-flight; [zdrojový rozpor s prezentáciou](../CORE_KNOWLEDGE.md). Bez uloženého merania v tomto archíve; nie overená stratégia | Starter, bez experimentu |
 
 Táto počiatočná inventúra pokrýva stratégie trackované na `d489cd6`. Cudzie necommitnuté súbory neboli prevzaté. Pri pridaní ďalšieho `strategies/*.py` doplň riadok, aj keď jeho dôkazy sú zatiaľ neznáme.
@@ -20,6 +21,9 @@ Registrované technické experimenty sú uvedené nižšie. Štartovacie príkla
 | ID / report | Metóda a parent / baseline | Vetva / kód | Stav / rozhodnutie | Výsledok a dôkazy | Povýšená stratégia |
 | --- | --- | --- | --- | --- | --- |
 | [r0-20261107-115622z-cost-gated-ioc](r0-20261107-115622z-cost-gated-ioc/README.md) | Plan08 cost-gated IOC; nový kód, QI timing/cost test; baseline no-trade | `experiments/r0-20261107-115622z-cost-gated-ioc` | planned / pending | not run | — |
+| [r0-20261107-120000z-glft-event-ofi](r0-20261107-120000z-glft-event-ofi/README.md) | Exposure-calibrated GLFT + event L1 OFI; parent AS; baseline matched OFI-off + no-trade | `experiments/r0-20261107-120000z-glft-event-ofi` | planned / pending | not run; disclosed unregistered prefix smoke only | — |
+| [r0-20261107-120000z-offline-basket](r0-20261107-120000z-offline-basket/README.md) | Native canonical per-leg basket; parent synthetic prototype; baseline no-trade + residual-only hedge fit | `experiments/r0-20261107-120000z-offline-basket` | planned / pending | not run; not an official single-instrument strategy | — |
+| [r0-20261107-120000z-deeplob-lite](r0-20261107-120000z-deeplob-lite/README.md) | Small spatial/temporal LOB model; parent DeepLOB/Inception; baseline no-trade + cleaned Deep MLOB | `experiments/r0-20261107-120000z-deeplob-lite` | planned / pending | not run | — |
 | [r0-20261107-114338z-one-lot-passive](r0-20261107-114338z-one-lot-passive/README.md) | One-lot passive; parent/baseline: report | `experiments/r0-20261107-114338z-one-lot-passive` | planned / pending | not run | — |
 | [r0-20261107-114338z-passive-inventory-skew](r0-20261107-114338z-passive-inventory-skew/README.md) | Inventory participation skew; parent/baseline: report | `experiments/r0-20261107-114338z-passive-inventory-skew` | planned / pending | not run | — |
 | [r0-20261107-114338z-qi-withdrawal](r0-20261107-114338z-qi-withdrawal/README.md) | QI filter; parent/baseline: report | `experiments/r0-20261107-114338z-qi-withdrawal` | planned / pending | not run | — |
