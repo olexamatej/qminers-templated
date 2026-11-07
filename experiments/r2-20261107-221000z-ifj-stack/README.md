@@ -1,0 +1,75 @@
+# r2-20261107-221000z-ifj-stack — IFJ jump-k2 + FAIR_K 0.7 + gated-take forecast confidence
+
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Kdo / model / reasoning effort: Padias · claude-opus-5-5 · high.
+
+Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
+
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T220727874394Z-ca79d090e285](../runs/20261107T220727874394Z-ca79d090e285/outcome.json) | r2-20261107-221000z-ifj-stack-jk2-fk07 | Padias · claude-opus-5-5 · high | 88ff641e / train / walk-forward | Dokončeno | 177456 | 3211 | 250 |
+| [20261107T220727913453Z-736a614e2f98](../runs/20261107T220727913453Z-736a614e2f98/outcome.json) | r2-20261107-221000z-ifj-stack-jk2 | Padias · claude-opus-5-5 · high | 88ff641e / train / walk-forward | Dokončeno | 175644 | 3311 | 200 |
+| [20261107T220727916844Z-7d4540870684](../runs/20261107T220727916844Z-7d4540870684/outcome.json) | r2-20261107-221000z-ifj-stack-jk2-fk07-cf | Padias · claude-opus-5-5 · high | 88ff641e / train / walk-forward | Dokončeno | 179431 | 3099 | 250 |
+| [20261107T220727918797Z-e72af52b3bf5](../runs/20261107T220727918797Z-e72af52b3bf5/outcome.json) | r2-20261107-221000z-ifj-stack-ifj | Padias · claude-opus-5-5 · high | 88ff641e / train / walk-forward | Dokončeno | 173027 | 3311 | 250 |
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
+
+| Field | Value |
+| --- | --- |
+| ID / round | r2-20261107-221000z-ifj-stack / 2 |
+| Team member / model / reasoning effort | Padias / claude-opus-5-5 / high (team lead session) |
+| Branch | `main` (no strategy development branch: the four uploads are frozen combinations of existing code) |
+| Created | 2026-11-07 22:10 UTC |
+| Parents | [insert-fair-jump-mm](../r2-20261107-205200z-insert-fair-jump-mm/README.md) (IFJ and LufyCZ's jump-k2 `final/ifj_jumpk2.py`, commit `b38b0bd`); [passive-calibration](../r2-20261107-201000z-passive-calibration/README.md) (FAIR_K map on IFJ, branch `experiments/r2-20261107-201000z-passive-calibration` @ `a0cbe15`); [ifj-forecast-confidence](../r2-20261107-215000z-ifj-forecast-confidence/README.md) (branch `experiments/r2-20261107-215000z-ifj-forecast-confidence` @ `d7e2770`) |
+| Baseline | IFJ `strategies/insert_fair_mm.py` SHA-256 `425774f3…7823` (= `final/ifj_selected.py`): remote walk-forward 173027 |
+| Experimental code | [uploads/](uploads/): `ifj.py`, `jk2.py`, `jk2-fk07.py`, `jk2-fk07-cf.py`; [manifest.json](manifest.json) with SHA-256 |
+| Decision | **candidate for team review, not promoted**: +6404 over IFJ and +1975 over jump-k2 + FAIR_K 0.7, but the registered "all 5 folds above IFJ" criterion misses by 94 in fold 5 |
+
+## 1. Hypothesis
+
+Registered after exploratory measurement (see below), so this record is a re-measurement of frozen files, not a pre-registered test.
+
+Three IFJ changes were each measured on IFJ alone on the remote walk-forward and act on different parts of the policy: LufyCZ's jump-k2 onset takes (175644), `FAIR_K` 0.6 → 0.7 for the passive fair-value skew (175129; neighbours 0.65 / 0.75 also above IFJ), and insert-count forecast confidence applied only to volatility-gated takes, `CF_MODE 1, CF_TAKE 1, CF_TAKE_G 1, CF_N 28, CF_MINC 0.2` (175006; CF_N 26 / 30 also above IFJ). **If** they are combined, **then** the walk-forward exceeds IFJ (173027) and jump-k2 + FAIR_K 0.7 (177456), with every fold above the IFJ folds and penalty ≤ 2250, because their gains are largely independent.
+
+- Prior exposure: the lead ran these combinations before registering (runs `20261107T215725971686Z-5d99cd4686b1` 177456, `20261107T220401596059Z-0345f5b2bdac` 179431, plus `FAIR_K` 0.65/0.75, `CF_N` 26/30 and fill-toxicity stacking probes; recorded only in the runner's job store). All component settings were selected on the same five folds, so the stacked gain is optimistic.
+- Protocol: remote upload runner, default expanding walk-forward (5 folds, initial fraction 0.375, Round 2 train only), forecast coefficients fixed literals fitted on [0, 1350) s. Validation and test not opened. No arena submission.
+
+## 2. Mechanism
+
+- `jk2.py`: LufyCZ's `final/ifj_jumpk2.py`, byte-identical to `origin/main` at `b38b0bd` (IMPJ_K 2, IMPJ_GAP 1, IMPJ_MAXD 1000, TAKE_SLIP_TH 1.5).
+- `jk2-fk07.py`: `jk2.py` with line 71 `FAIR_K = 0.6` → `FAIR_K = 0.7` (only diff).
+- `jk2-fk07-cf.py`: `jk2-fk07.py` plus the diff of `ifj-forecast-confidence`'s `strategy_ifj.py` against `strategies/insert_fair_mm.py` (6 hunks, applied cleanly). Defaults `CF_MODE 1, CF_SKEW 0, CF_TAKE 1, CF_TAKE_G 1, CF_N 28, CF_MINC 0.2, CF_TAKE_MIN 0`: while the 2 s volatility gate is on, the take margin is divided by c = max(min(1, inserts in the last 100 ms / 28), 0.2), so takes on thin insert flow need a stronger forecast. `CF_MODE 0` reproduces `jk2-fk07.py` exactly (177456).
+
+## 3. Results
+
+Remote walk-forward, frozen uploads, recorded by [remote_batch.py](remote_batch.py) as client receipts under `experiments/runs/` ([results.json](results.json)):
+
+| Upload | Run | Total | Folds | Penalty | Folds > IFJ | Fills |
+| --- | --- | ---: | --- | ---: | ---: | ---: |
+| ifj | [20261107T220727918797Z-e72af52b3bf5](../runs/20261107T220727918797Z-e72af52b3bf5/outcome.json) | 173027 | 31808 / 52505 / 40641 / 23242 / 24831 | 250 | — | 4852 |
+| jk2 | [20261107T220727913453Z-736a614e2f98](../runs/20261107T220727913453Z-736a614e2f98/outcome.json) | 175644 | 33510 / 52170 / 41886 / 23237 / 24841 | 200 | 3 | 4853 |
+| jk2-fk07 | [20261107T220727874394Z-ca79d090e285](../runs/20261107T220727874394Z-ca79d090e285/outcome.json) | 177456 | 34091 / 53013 / 41812 / 23765 / 24775 | 250 | 4 | 4493 |
+| **jk2-fk07-cf** | [20261107T220727916844Z-7d4540870684](../runs/20261107T220727916844Z-7d4540870684/outcome.json) | **179431** | 33970 / 54490 / 42430 / 23804 / 24737 | 250 | 4 | 4472 |
+
+All four reproduce the earlier exploratory runs exactly.
+
+Exploratory probes (lead, before registration; runner job store only): FAIR_K on jk2 0.65 → 176104, 0.75 → 176454; CF_N on jk2-fk07 26 → 178340, 30 → 178594; adding the fill-toxicity gate (`r2-20261107-215000z-ifj-fill-toxicity`, 0.2 s markout) to jk2-fk07 → 178023 (+567, 2/5 folds), so it was left out.
+
+### Conclusion and decision
+
+- Supported: the stack is the highest remote walk-forward measured so far, +6404 (+3.7 %) over IFJ and +1975 over jk2 + FAIR_K 0.7, with flat neighbourhoods for both added settings and lower sampled drawdown (3099 vs 3311).
+- Not met: "every fold above IFJ" fails in fold 5 (24737 vs 24831, −94). Fold 5 is also slightly below jk2 alone (24841).
+- Unknown: the component settings were selected on these folds; no untouched holdout exists for this combination. Full-tape and check-window behaviour were not measured here.
+- Decision: **candidate for team review** (LufyCZ owns jump-k2 and the IFJ line). Not copied into `strategies/` or `active.json`; no submission.
+
+## Progress
+
+| UTC | Member / model / effort | Attempt | Result |
+| --- | --- | --- | --- |
+| 2026-11-07 21:57–22:04 | Padias / claude-opus-5-5 / high | Exploratory stacking probes on the runner (jk2 × FAIR_K, + fill-toxicity, + confidence) | 177456 / 178023 / 179431 |
+| 2026-11-07 22:10 | Padias / claude-opus-5-5 / high | Register; frozen re-measurement of four uploads with receipts | exact reproduction; 179431; fold-5 criterion misses by 94; candidate for review |

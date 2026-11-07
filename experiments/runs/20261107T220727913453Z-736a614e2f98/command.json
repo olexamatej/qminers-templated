@@ -1,0 +1,14 @@
+{
+  "transport": "HTTPS",
+  "method": "POST",
+  "route": "/jobs",
+  "headers": {
+    "Content-Type": "text/x-python",
+    "X-Member": "Padias",
+    "X-Model": "claude-opus-5-5",
+    "X-Reasoning-Effort": "high",
+    "X-Hypothesis": "r2-20261107-221000z-ifj-stack: jk2; LufyCZ jump-k2 (final/ifj_jumpk2.py)"
+  },
+  "source_sha256": "d38d11fc48e483ea70411f1db7302f9972b82bdc6caf7ccddf1a22d45069df8d",
+  "secret_url": "intentionally omitted"
+}
