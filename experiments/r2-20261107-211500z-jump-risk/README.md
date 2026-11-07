@@ -175,6 +175,51 @@ vyšla, ale jde o vývojový výběr na stejných train datech. Robustnost není
 prokázaná a horší F5 i vyšší penalta zůstávají. Žádné srovnání s headline
 K1 ani tvrzení o jeho platném matchingu zde neprovádíme.
 
+### Dodatečný výslovný požadavek: full tape i měřený úsek
+
+Po původním train-only cyklu uživatel výslovně požaduje také souvislý replay
+**celé veřejné R2 pásky `[67,5999996014)` us**, vedle jednotlivých WF foldů
+a jejich součtu. [Výjimka v evidenci](../evidence/r2-jump-risk/full-tape-authorization.json)
+opravňuje tento veřejný replay a nemění expanding optimalizaci ani nedává
+souhlas ke competition submission. Celá páska je exponovaná vývojová evidence,
+nikoli nezávislý holdout. Starší věty o neotevírání validation/test výše popisují
+původní schválený rozsah před tímto novým pokynem.
+
+| Varianta | Souvislá celá R2 `[67,5999996014)` us | WF součet `[1350000041,3600000000)` us |
+| --- | --- | ---: |
+| TSL0 baseline | **unavailable** — remote API neumí souvislý/full replay | 31497.52 |
+| flow edge | **unavailable** — stejný blocker | 33448.52 |
+| random-side kontrola | **unavailable** — stejný blocker | 26496.36 |
+
+**Součet pěti resetovaných foldů není full-tape PnL.** Všechny uvedené foldy
+jsou samostatné replaye s novým účtem a vlastními objednávkami; jejich zisky
+nejsou rozdíly PnL z jednoho souvislého replaye. Přesné `[start,end)` us:
+F1 `[1350000041,1800000032)`, F2 `[1800000032,2250000024)`,
+F3 `[2250000024,2700000016)`, F4 `[2700000016,3150000008)`,
+F5 `[3150000008,3600000000)`. Každý používá kauzální prefix refit a tržní
+historii pro rekonstrukci knihy; hodnoty každého foldu jsou v tabulce výše.
+
+Nová kontrola runneru: `GET /health` HTTP 200, R2 hash, expanding5/.375,
+16/32 aktivních slotů. Ověřený `origin/main:runner/service.py` má pouze
+`POST /jobs`, `GET /jobs/<id>` a `GET /health`, přičemž worker vždy spouští
+train expanding `experiment.py run`. Není doložený header ani endpoint pro
+full/continuous režim. Další upload by proto pouze znovu spustil WF.
+Požadavek na skutečnou podporu byl předán koordinátorovi; žádný full replay
+se neobchází lokálním během nebo vložením vedlejší simulace do strategie.
+
+Předem zvolený požadovaný full protokol: zmrazit všechny tři politiky se
+stejným konečným `hb25-ols-v1` fitem pouze na R2 train `[67,3600000000)` us,
+potom jeden souvislý účet přes celou pásku při standardních engine settings.
+Fit část je v takovém full replayi in-sample. Je to jiná metrika než 5 refitů
+a resetů, baseline dostane identický fit/replay plán. Tento full fit ani
+replay zatím neproběhl; žádné historické full PnL s R1 vahami se nedosazuje.
+
+[Strojový ekonomický přehled](../evidence/r2-jump-risk/economic-summary-v2.json)
+obsahuje u každé varianty oba povinné údaje, přesné intervaly, reset/continuous
+režim, dataset SHA, identitu nahraného zdroje a porovnatelnou baseline.
+Klient `remote.py poll` nyní vždy vypisuje i ukládá oba bloky. Full PnL zůstává
+`null` s konkrétním důvodem; 3/3 testy nového reportingu prošly.
+
 ### Evidence, skutečné meze a reprodukce
 
 Ekonomika: pouze autorizovaný HTTP runner volající `experiment.py run`,

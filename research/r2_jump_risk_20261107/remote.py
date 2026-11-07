@@ -39,5 +39,16 @@ if args.action=='submit':
     (evidence/'receipt.json').write_text(json.dumps({'http_status':status,**body},indent=2))
 else:
     (evidence/'response.json').write_text(json.dumps(body,indent=2))
-print(json.dumps({'http_status':status,'job':body.get('job'),'outcome':body.get('outcome'),
-                  'top_keys':list(body)},ensure_ascii=False))
+summary=None
+if args.action=='poll' and body.get('outcome',{}).get('status')=='completed':
+    from report_economics import summarize
+    metadata=json.loads((evidence/'upload-metadata.json').read_text())
+    authorization=json.loads(Path('experiments/evidence/r2-jump-risk/full-tape-authorization.json').read_text())
+    manifest=json.loads(Path('experiments/datasets/'+authorization['dataset_sha256']+'.json').read_text())
+    summary=summarize(args.name,{'upload_sha256':metadata['upload_sha256'],'run':body['run']},
+                      body['outcome'],manifest,authorization)
+    (evidence/'economic-report-v2.json').write_text(json.dumps(summary,indent=2))
+print(json.dumps({'http_status':status,'job':body.get('job'),'run':body.get('run'),
+                  'status':body.get('outcome',{}).get('status'),'top_keys':list(body),
+                  'full_tape':summary['full_tape'] if summary else None,
+                  'measured_segment':summary['measured_segment'] if summary else None},ensure_ascii=False))
