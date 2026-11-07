@@ -203,3 +203,44 @@ On the user's explicit request ("run a submission with the Selected one"), [fina
 | UTC / attempt | Member / model / effort | Action | Result |
 | --- | --- | --- | --- |
 | 2026-11-07 22:51 / arena submission | LufyCZ / claude-opus-5-5 / xhigh | User-requested upload of regime_ifj_joint.py (80123c78…) | evaluationId 5f90fefc-fffb-4686-bb78-b3a47a86c2c9; outcome pending on dashboard |
+
+### Rounds 2–3 (user request 22:47 UTC: 10 more minutes, runner fine-tuning)
+
+Same pre-declared rule; parity and the round-1 winner were re-measured inside each grid, with identical results.
+- **Round 2** (36 configs; [cfg_joint2.json](results/cfg_joint2.json)): `TAKE_TH_G` {0.125, 0.15, 0.175, 0.2} × HB25 trigger {0.6, 0.8, 1.0} × time since mid change {50, 100, 200 ms}; cooldown 0, `VG_TH` 1.5. 29/36 are eligible, a broad plateau. The best min-gain is `TAKE_TH_G` 0.2, HB 1.0, 50 ms (+3089, vs +932 for round 1).
+- **Round 3** (18 configs past the grid edge; [cfg_joint3.json](results/cfg_joint3.json)): `TAKE_TH_G` 0.25–0.3 loses −5.7 to −7.4k on the late half, and HB 1.2/1.5 is worse. The round-2 winner stays best, so 0.2 is the upper edge of the good region. A more conservative plateau-centre neighbour is `TAKE_TH_G` 0.175 (min gain +2755, full 486256, WF 178807).
+
+| Config | dEarly | dLate | dWF | Full tape | WF (folds) | Penalty |
+| --- | ---: | ---: | ---: | ---: | --- | ---: |
+| IFJ parity | — | — | — | 480099 | 175644 | 917 |
+| round 1 (0.15, HB 0.8/100 ms) | +932 | +4116 | +3099 | 485147 | 178743 | 817 |
+| **round 2 selected (0.2, HB 1.0/50 ms)** | +3089 | +4092 | +3785 | **487280** | **179429** (34908, 53450, 44394, 22060, 24617) | 817 |
+
+Frozen [final/regime_ifj_joint2.py](final/regime_ifj_joint2.py), SHA-256 `f367bb37…cd83`, is byte-identical to runner upload `20261107T224912601164Z-afa8e6e5fa87`; standard CLI full tape 487280.05, penalty 816.95. Gain over IFJ: +1.5 % full tape, +2.2 % WF. Positive on early, late and WF, but all checks use the explored public tape. Not added to `active.json`; no submission.
+
+| UTC / attempt | Member / model / effort | Action | Result |
+| --- | --- | --- | --- |
+| 2026-11-07 22:48–22:55 / rounds 2–3 | LufyCZ / claude-opus-5-5 / xhigh | 36 + 18 configs on runner WF and full tape split early/late; same min-gain rule; freeze and CLI check | Selected 487280 full / 179429 WF; round-3 edge extension worse |
+
+### Round 4 (user request 22:56 UTC: 5 more minutes)
+
+18 knobs that had not been tried on top of the round-2 winner, plus parity ([cfg_joint4.json](results/cfg_joint4.json), [joint4_full.jsonl](results/joint4_full.jsonl), [joint4_runner.jsonl](results/joint4_runner.jsonl)). Same rule; a pick must also exceed the round-2 min-gain (+3089). The selection is a "wild" sub-state: above trailing vol 3, the take margin returns to 0.1 (0.2 otherwise while gated). It is consistent with its neighbour, vol 5 / 0.1 (min gain +3602). HB 0.9 and calm `TAKE_TH` 0.45 are also above round 2. Gate window 1.5 s and max spread 1 are worse.
+
+| Config | dEarly | dLate | dWF | Full tape | WF (folds) | Penalty |
+| --- | ---: | ---: | ---: | ---: | --- | ---: |
+| round 2 (re-measured) | +3089 | +4092 | +3785 | 487280 | 179429 | 817 |
+| **round 4 selected (+ wild vol > 3 → margin 0.1)** | +4126 | +6294 | +5129 | **490519** | **180773** (35353, 53924, 44341, 22456, 24699) | 817 |
+
+Frozen [final/regime_ifj_joint3.py](final/regime_ifj_joint3.py), SHA-256 `0e235ca3…9552`, is byte-identical to runner upload `20261107T225640657484Z-367d4d0d41f7`; standard CLI full tape 490519.05, penalty 816.95. Gain over IFJ: +2.2 % full tape, +2.9 % WF. Same caveat: every check uses the explored public tape. Not in `active.json`; no submission by this session.
+
+| UTC / attempt | Member / model / effort | Action | Result |
+| --- | --- | --- | --- |
+| 2026-11-07 22:56–22:59 / round 4 | LufyCZ / claude-opus-5-5 / xhigh | 19 configs on runner WF and full tape split early/late; freeze and CLI check | Selected 490519 full / 180773 WF |
+
+### Arena submission of the round-4 selection (user-requested, 2026-11-07 23:00 UTC)
+
+On the user's explicit request ("push it up and submit"), main was pushed to origin (fast-forward to `c89c13a9`). [final/regime_ifj_joint3.py](final/regime_ifj_joint3.py) (SHA-256 `0e235ca390a9158c265edf6cb92f148d47d8cf064093aba2a378fc5764059552`, verified immediately before upload) was then submitted with `submit_strategy.py`, using the token from the main checkout's gitignored `.env`, never printed. The arena returned evaluationId **`2eaaba8e-d42b-426c-938e-363dd5b80ed8`** at 23:00:40 UTC. Per dashboard rules, the latest successful submission becomes the default Round 2 final. The evaluation outcome and final selection must be checked on the dashboard; local success does not prove server sandbox acceptance. This follows the earlier round-1 submission `5f90fefc-fffb-4686-bb78-b3a47a86c2c9`.
+
+| UTC / attempt | Member / model / effort | Action | Result |
+| --- | --- | --- | --- |
+| 2026-11-07 23:00 / push + arena submission | LufyCZ / claude-opus-5-5 / xhigh | Push main; upload regime_ifj_joint3.py (0e235ca3…) | evaluationId 2eaaba8e-d42b-426c-938e-363dd5b80ed8; outcome pending on dashboard |
