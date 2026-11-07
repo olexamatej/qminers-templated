@@ -1,6 +1,8 @@
 # r2-20261107-201000z-slow-reversal: HB5-R2VOL + optional causal slow-reversal inventory target (REV_*).
 # Base: strategies/hybrid_mm_hb5_r2vol.py unchanged with REV_MODE = 0 (remote walk-forward 97133;
-# 103573 with EDGE2 1.0). The REV mechanism lives only in the quoting path; _features/FEATS untouched.
+# 103573 with EDGE2 1.0, which is frozen in below as this sweep's best measured config). The REV
+# mechanism (fair skew / cap lean / forecast term) lives only in the quoting path; _features/FEATS
+# untouched. Result: no REV variant beat plain EDGE2 1.0 on the remote walk-forward (see README).
 #
 # HB5-R2-VOL frozen candidate (r2-20261107-202500z-hb5-vol-extension): pull-all realized-volatility gate
 # (10 s window, 1.5 ticks/sqrt(s)), MAX_POS 100; HB25 forecast refit on Round 2 train [67, 3600 s).
@@ -68,7 +70,7 @@ class HybridTakeReplace(BaseStrategy):
     ORDER_SIZE = 200
     MAX_ORDERS = 5
     EDGE = 0.15
-    EDGE2 = 0.5
+    EDGE2 = 1.0             # frozen best (slow-reversal sweep): spread>=2 edge 1.0 (+6.4k on remote walk-forward)
     QI_SCALE = 1.0
     MAX_IMPROVE = 1
     MAX_DEPTH = 2
