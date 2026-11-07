@@ -17,14 +17,21 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
 
-def run_fold(strategy_path, data_path, params, seed, window):
+def run_fold(strategy_path, data_path, params, seed, window, setattr_mode=False):
     import numpy as np
     from simulator.main import load_strategy_from_file
     from simulator.simulator import ExchangeSimulator, SimulationConfig
     assert ExchangeSimulator.__module__ == 'simulator._engine_native', ExchangeSimulator.__module__
     random.seed(seed)
     np.random.seed(seed % 2**32)
-    strategy = load_strategy_from_file(strategy_path, parameters=params)
+    if setattr_mode:  # no-arg constructor, then override existing class constants on the instance
+        strategy = load_strategy_from_file(strategy_path)
+        for k, v in params.items():
+            if not hasattr(type(strategy), k):
+                raise KeyError(k)
+            setattr(strategy, k, v)
+    else:
+        strategy = load_strategy_from_file(strategy_path, parameters=params)
     config = SimulationConfig(public_depth=20, order_accept_delay_ms=5, max_position=100,
                               max_potential_position=1000, position_breach_penalty_per_second=10000.)
     engine = ExchangeSimulator(strategy, config)
@@ -44,6 +51,7 @@ def main():
     ap.add_argument('configs')
     ap.add_argument('out')
     ap.add_argument('--workers', type=int, default=16)
+    ap.add_argument('--setattr', action='store_true', help='override class constants after a no-arg constructor')
     a = ap.parse_args()
     request = json.loads(Path(a.request).read_text())
     plan = request['evaluation']
@@ -55,7 +63,7 @@ def main():
     done = set()
     if outp.exists():
         done = {json.loads(line)['name'] for line in outp.read_text().splitlines() if line.strip()}
-    meta = {'plan_sha256': plan['plan_sha256'], 'plan_source_run': request['id'],
+    meta = {'override_mode': 'setattr' if a.setattr else 'constructor', 'plan_sha256': plan['plan_sha256'], 'plan_source_run': request['id'],
             'strategy_sha256': hashlib.sha256(Path(a.strategy).read_bytes()).hexdigest(), 'windows': windows}
     with ProcessPoolExecutor(max_workers=a.workers) as ex, outp.open('a') as f:
         futs = {}
@@ -63,7 +71,7 @@ def main():
             if c['name'] in done:
                 continue
             for k, w in enumerate(windows):
-                futs[ex.submit(run_fold, a.strategy, a.data, c['params'], seed, w)] = (c['name'], k)
+                futs[ex.submit(run_fold, a.strategy, a.data, c['params'], seed, w, a.setattr)] = (c['name'], k)
         acc = {}
         for fu in as_completed(futs):
             name, k = futs[fu]
