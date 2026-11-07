@@ -20,3 +20,11 @@ No production engine edits or submission. Advanced diagnostics may be marked not
 
 ## 3. Výsledky
 not run
+
+### Priebežný pokus 2026-11-07 11:47 UTC
+Initial evidence collection failed at comparison: simulator_commit differed because harness
+commits were made while development replays were running. All six initial run directories
+are retained, including the intentional failing process. Individual zero no-trade results
+are observations, but the mismatched pair is not accepted as matched evidence. Re-run fixed
+controls after freezing HEAD. Initial contract tests: 5 passed; first run exposed unclosed
+CSV handles, corrected before evidence runs.
