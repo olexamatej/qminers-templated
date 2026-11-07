@@ -167,6 +167,12 @@ class Contracts(unittest.TestCase):
 
     def test_warmup_and_hard_bound_validation(self):
         s,req,*_=setup();s.on_warmup(book(),[]);self.assertFalse(req)
+        s.risk_ioc_enabled=False
+        for soft in (25,50,75):
+            s.soft_limit=soft
+            self.assertIsNotNone(s.send_reserved(Side.BUY,100,1,OrderType.LIMIT))
+        s.risk_ioc_enabled=True;s.soft_limit=s.panic_limit
+        with self.assertRaises(ValueError):s.send_reserved(Side.BUY,100,1,OrderType.LIMIT)
         s.hard_cap=101
         with self.assertRaises(ValueError):s.send_reserved(Side.BUY,100,1,OrderType.LIMIT)
 
