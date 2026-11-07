@@ -5,6 +5,8 @@ import tempfile
 import threading
 import time
 import unittest
+import shutil
+import subprocess
 from unittest.mock import patch
 from urllib.error import HTTPError
 from urllib.request import urlopen
@@ -15,6 +17,21 @@ spec.loader.exec_module(module)
 
 
 class DashboardTests(unittest.TestCase):
+    @unittest.skipUnless(shutil.which('node'), 'Node required for dashboard JavaScript checks')
+    def test_top_pnl_uses_only_complete_finite_five_fold_results(self):
+        html = (Path(__file__).parents[1] / 'runner/dashboard.html').read_text()
+        function = 'function topPnl' + html.split('function topPnl', 1)[1].split('function details', 1)[0]
+        checks = '''
+const assert=require('node:assert/strict');
+const job=(pnl,status='completed',folds=5)=>({status,folds,metrics:{pnl}});
+assert.equal(topPnl([]),null);
+assert.equal(topPnl([job(99,'running'),job(99,'failed'),job(99,'completed',4),job(NaN),job(Infinity),job(null)]),null);
+assert.equal(topPnl([job(-5),job(-2)]).metrics.pnl,-2);
+assert.equal(topPnl([job(-1),job(0)]).metrics.pnl,0);
+assert.equal(topPnl([job(8),job(20),job(10)]).metrics.pnl,20);
+'''
+        subprocess.run(['node', '-e', function + checks], check=True)
+
     def test_slow_archive_scan_does_not_block_status(self):
         release = threading.Event()
         with tempfile.TemporaryDirectory() as temporary:
