@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/home/lufy/hackathons/qminers/qminers-templated/.venv/bin/python",
+    "-m",
+    "finalization_tools.learn",
+    "export",
+    "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/fin-integration-artifacts/experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-04/plan.json",
+    "validation1",
+    "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/fin-integration-artifacts/experiments/r0-20261107-123500z-integration-artifacts/evidence/newdata-cli-01/validation1.csv",
+    "--levels",
+    "1"
+  ],
+  "exit_code": 0,
+  "runtime_s": 0.1635408652946353
+}

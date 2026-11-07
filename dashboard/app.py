@@ -169,12 +169,13 @@ def run_detail(sources, run, baseline, state, log_cache, dataset):
                f'penalizace {fmt(metrics.get("breach_penalty"))}.') if run.status == 'completed' else STATUS[run.status] + ': ' + (run.error or str(run.outcome.get('error', '')))
     content = [html.Div([html.H2('Detail běhu'), link('Zavřít · Esc', state, run=None)], className='section-heading'),
                html.Code(run.id), html.P(summary),
+               html.P(charts.EOF_TEXT, className='muted') if run.status == 'completed' else None,
                html.P('Bez obchodů; křivka PnL je konstantní 0.') if metrics.get('own_fill_events') == 0 else None]
     if run.split == 'test':
         content.append(notice('Výsledek testu už nelze použít k výběru.'))
     if logs['status'] == 'ověřeno':
         fig, message = charts.pnl_chart(logs, baseline_logs, bounds(state, dataset, sources) if 't0_us' in state else None)
-        content.extend([graph(fig, 'pnl-chart'), html.P(message), html.P(charts.EOF_TEXT, className='muted')])
+        content.extend([graph(fig, 'pnl-chart'), html.P(message)])
     else:
         content.append(notice('PnL křivka vyžaduje ověřené lokální logy: ' + logs['status']))
     content.append(html.H3('Srovnatelnost'))
