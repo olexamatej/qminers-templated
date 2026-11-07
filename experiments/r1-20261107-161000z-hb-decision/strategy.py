@@ -102,6 +102,20 @@ class HybridMarketMaker(BaseStrategy):
     AHEAD_TH = 200            # market lots ahead of our best order at the touch
     QA_PRED_TH = 0.0          # ... unless side * pred exceeds this
     USE_QMM_FAIR = True
+    # Decision model (hb-decision): per-side linear model of the counterfactual advantage of quoting
+    # the touch over one tick back, on z = (x[28], pred, pred**3). Spread 1 only.
+    #   DEC_MODE 0 off; 1 = the model decides touch vs one back (deeper HB3 targets are kept);
+    #   2 = additive fair shift (buy fair += DEC_K * db, sell fair -= DEC_K * da);
+    #   3 = step back only (HB3 touch -> back when the model says so); 4 = promote only (back -> touch).
+    DEC_MODE = 0
+    COEF_DB = None
+    INT_DB = 0.0
+    COEF_DA = None
+    INT_DA = 0.0
+    DEC_EXTRA = ()
+    DEC_K = 1.0
+    DEC_TH_INC = 0.0          # threshold for the side that grows |inventory|
+    DEC_TH_RED = 0.0          # threshold for the side that reduces |inventory|
 
     def __init__(self):
         super().__init__()
@@ -348,12 +362,35 @@ class HybridMarketMaker(BaseStrategy):
             red = self.EDGE2 if self.EDGE2_RED is None else self.EDGE2_RED
             eb = red if self.inv < 0 else inc
             es = red if self.inv > 0 else inc
+        dmode = self.DEC_MODE if spread == 1 else 0
+        if dmode:
+            z = self.x + (pred, pred * pred * pred)
+            db = self.INT_DB
+            for c, zi in zip(self.COEF_DB, z):
+                db += c * zi
+            da = self.INT_DA
+            for c, zi in zip(self.COEF_DA, z):
+                da += c * zi
+            if dmode == 2:
+                fb += self.DEC_K * db
+                fs -= self.DEC_K * da
         buy = min(a1 - 1, b1 + self.MAX_IMPROVE, floor(fb - eb))
         if buy < b1 - self.MAX_DEPTH:
             buy = 0
         sell = max(b1 + 1, a1 - self.MAX_IMPROVE, ceil(fs + es))
         if sell > a1 + self.MAX_DEPTH:
             sell = 0
+        if dmode == 1 or dmode == 3 or dmode == 4:
+            thb = self.DEC_TH_RED if self.inv < 0 else self.DEC_TH_INC
+            ths = self.DEC_TH_RED if self.inv > 0 else self.DEC_TH_INC
+            if buy == b1 and db < thb and dmode != 4:
+                buy = b1 - 1
+            elif buy == b1 - 1 and db >= thb and dmode != 3:
+                buy = b1
+            if sell == a1 and da < ths and dmode != 4:
+                sell = a1 + 1
+            elif sell == a1 + 1 and da >= ths and dmode != 3:
+                sell = a1
         if self.RET_H and spread == 1:
             hb = self.RET_H if (self.RET_H_RED is None or self.inv >= 0) else self.RET_H_RED
             hs = self.RET_H if (self.RET_H_RED is None or self.inv <= 0) else self.RET_H_RED
