@@ -1,0 +1,11 @@
+{
+  "based_on_runs": [],
+  "change_reason": null,
+  "claim": "Nedávný růst či pokles pokračuje i na nové pásce.",
+  "created_utc": "2026-11-07T12:15:56.314141+00:00",
+  "id": "r1-20261107-121500z-s13",
+  "parent": null,
+  "rationale": "Round 1 campaign S13: Momentum. Mechanism and dependencies: D06. Prior sample conclusions are not transferred.",
+  "revision": 1,
+  "success_criterion": "Podepsaný následný pohyb, závislost na spreadu, bez tvrzení o PnL. Trading: penalty=0, declared cap <=20 except explicit size/risk experiment; train PnL delta >0 versus corresponding baseline and no-trade for promotion, runtime <=900 s. Analytical: disclose all horizons/blocks and missingness; no trading PnL claim."
+}

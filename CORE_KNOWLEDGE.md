@@ -9,7 +9,8 @@ Standalone context for a person or research model: data, simulator, strategy API
 - Matyas supplied `~/Downloads/round1.csv` as the new Round 1 input. It is copied byte-for-byte to `data/round1.csv`; the download is preserved. Its dashboard origin has not been independently verified.
 - The versioned file is `data/round1.csv.gz` (36 332 583 bytes), SHA-256 `7546b737c03c858705c29e65e6c880c1f12fbe63ab65a46b3b0ee057d41d6b6d`. Decompress with `gzip -dk data/round1.csv.gz` to retain the archive.
 - Plain CSV: 161 219 988 bytes, 4 411 336 data rows, SHA-256 `362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940`. Header matches the Arena schema. The copied CSV and decompressed archive were verified against the download by SHA-256; no strategy evaluation or market analysis was performed during import.
-- Both previous `data/sample.csv` and `data/sample.csv.gz` were removed from the working tree. Their history and research records remain available. The sample statistics, old audit results and locked splits below describe the previous dataset, **not Round 1**; register Round 1 separately before research.
+- Both previous `data/sample.csv` and `data/sample.csv.gz` were removed from the working tree. Their history and research records remain available. The sample statistics, old audit results and locked splits below describe the previous dataset, **not Round 1**; use the separate Round 1 registration below.
+- **Round 1 now registered and locked:** [manifest](experiments/datasets/362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940.json), [rationale/access policy](experiments/ROUND1_SPLITS.cs.md). Train `[0.008661,7200)`, validation `[7200,9600)`, reserved test `[9600,11999.999026)` seconds. Selection used duration/metadata only, no economic evaluation. Use the runner; full-round CLI/analysis would expose the reserved test. Known access is metadata-only; team-wide exposure and non-overlap with other market data are not certified.
 
 ## Previous data — 7. 11. 2026, commit 13bf260
 
@@ -17,7 +18,7 @@ Standalone context for a person or research model: data, simulator, strategy API
 - Není to původní syntetický starter s 53 758 řádky. Zdroj stažení, round a reálný/generovaný původ nového souboru nejsou v commitu doložené; **neodvozovat je z názvu sample**. Starý README popis a staré audit/split manifesty platí pro původní hash.
 - [Recheck nových dat](research/data_recheck_20261107/REPORT.cs.md) a [HTML](research/data_recheck_20261107/overview.html) ověřují matching proti lokálnímu enginu. Pevná trendová sonda při 5 ms ztrácí ve všech časových blocích; výsledky původního starteru nelze přenášet. Jde o lokální výzkum, nikoli oficiální pravidla nebo private skóre.
 
-Current locked splits and immutable experiment records: [runner workflow](experiments/WORKFLOW.cs.md). The final block of this already explored tape is `check`, not unseen `test`.
+Historical sample splits and immutable experiment records: [runner workflow](experiments/WORKFLOW.cs.md). The last block of that already explored sample is `check`. Current Round 1 uses the separate reserved test above.
 
 ## 1. Context at a glance
 
@@ -76,17 +77,14 @@ with gzip.open('data/round1.csv.gz', 'rb') as source:
         shutil.copyfileobj(source, target)
 PY
 
-# No-trade accounting check; not a proposed competition strategy.
-uv run exchange-simulator --strategy strategies/template_strategy.py \
-  --backtest data/round1.csv --log-dir logs/no_trade_001 --no-logs --progress
-
-# Diagnostic run; account for the trend follower bug when interpreting results.
-uv run exchange-simulator --strategy strategies/trend_follower.py \
-  --backtest data/round1.csv --log-dir logs/trend_diagnostic_001 --progress
-uv run backtest-explorer --log-dir logs/trend_diagnostic_001
+# Register a hypothesis/candidate through the experiment workflow first.
+# Use the locked train segment; do not run the full Round 1 tape.
+uv run --no-sync python experiment.py run \
+  --config experiments/configs/<candidate-id>.json --split train
+uv run --no-sync backtest-explorer --log-dir logs/experiments/<run-id>
 ```
 
-These full backtests were not executed as part of this documentation update.
+No Round 1 strategy backtest was executed during import or split locking.
 
 **Direct engine use requires care:** `SimulationConfig()` defaults to 5 ms/20 ticks, but has no position limits or nonzero penalty configured. The CLI in `main.py` supplies 100/1000/10 000. A custom research harness must explicitly use those values to evaluate the same environment.
 

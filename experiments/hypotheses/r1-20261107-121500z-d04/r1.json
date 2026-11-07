@@ -1,0 +1,11 @@
+{
+  "based_on_runs": [],
+  "change_reason": null,
+  "claim": "Rozdělení typů, velikostí a životností popíše zdroje likvidity.",
+  "created_utc": "2026-11-07T12:15:54.092191+00:00",
+  "id": "r1-20261107-121500z-d04",
+  "parent": null,
+  "rationale": "Round 1 campaign D04: Insert cancel IOC. Mechanism and dependencies: D02. Prior sample conclusions are not transferred.",
+  "revision": 1,
+  "success_criterion": "Počty a objemy podle typu/strany, residual IOC, životnost včetně pravého cenzorování. Trading: penalty=0, declared cap <=20 except explicit size/risk experiment; train PnL delta >0 versus corresponding baseline and no-trade for promotion, runtime <=900 s. Analytical: disclose all horizons/blocks and missingness; no trading PnL claim."
+}

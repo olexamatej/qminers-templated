@@ -1,0 +1,501 @@
+{
+  "version": 1,
+  "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+  "base_commit": "6f1d726",
+  "experiment_ids": {
+    "D01": "r1-20261107-121500z-d01",
+    "D02": "r1-20261107-121500z-d02",
+    "D03": "r1-20261107-121500z-d03",
+    "D04": "r1-20261107-121500z-d04",
+    "D05": "r1-20261107-121500z-d05",
+    "D06": "r1-20261107-121500z-d06",
+    "D07": "r1-20261107-121500z-d07",
+    "D08": "r1-20261107-121500z-d08",
+    "S09": "r1-20261107-121500z-s09",
+    "S10": "r1-20261107-121500z-s10",
+    "S11": "r1-20261107-121500z-s11",
+    "S12": "r1-20261107-121500z-s12",
+    "S13": "r1-20261107-121500z-s13",
+    "S14": "r1-20261107-121500z-s14",
+    "S15": "r1-20261107-121500z-s15",
+    "S16": "r1-20261107-121500z-s16",
+    "T17": "r1-20261107-121500z-t17",
+    "T18": "r1-20261107-121500z-t18",
+    "T19": "r1-20261107-121500z-t19",
+    "T20": "r1-20261107-121500z-t20",
+    "T21": "r1-20261107-121500z-t21",
+    "T22": "r1-20261107-121500z-t22",
+    "T23": "r1-20261107-121500z-t23",
+    "T24": "r1-20261107-121500z-t24",
+    "R25": "r1-20261107-121500z-r25",
+    "R26": "r1-20261107-121500z-r26",
+    "R27": "r1-20261107-121500z-r27",
+    "R28": "r1-20261107-121500z-r28",
+    "R29": "r1-20261107-121500z-r29",
+    "R30": "r1-20261107-121500z-r30",
+    "R31": "r1-20261107-121500z-r31",
+    "R32": "r1-20261107-121500z-r32"
+  },
+  "limits": {
+    "luna": 40,
+    "sol_including_coordinator": 5,
+    "replays": 2,
+    "analyses": 2,
+    "validation": 12
+  },
+  "tasks": {},
+  "validation_cohort": null,
+  "nodes": {
+    "G00.contract": {
+      "state": "done",
+      "valid": true,
+      "evidence": "6f1d726:experiments/ROUND1_SPLITS.cs.md; inherited split handoff, not new measurement"
+    },
+    "D01.prepare": {
+      "state": "done",
+      "valid": true,
+      "evidence": "6f1d726:experiments/ROUND1_SPLITS.cs.md; inherited split handoff, not new measurement"
+    },
+    "D01.measure": {
+      "state": "done",
+      "valid": true,
+      "evidence": "6f1d726:experiments/ROUND1_SPLITS.cs.md; inherited split handoff, not new measurement"
+    },
+    "D01.evaluate": {
+      "state": "done",
+      "valid": true,
+      "evidence": "6f1d726:experiments/ROUND1_SPLITS.cs.md; inherited split handoff, not new measurement"
+    },
+    "D01.integrate": {
+      "state": "integrated",
+      "valid": true,
+      "evidence": "6f1d726:experiments/ROUND1_SPLITS.cs.md; inherited split handoff, not new measurement"
+    },
+    "D02.prepare": {
+      "state": "planned"
+    },
+    "D02.measure": {
+      "state": "planned"
+    },
+    "D02.evaluate": {
+      "state": "planned"
+    },
+    "D02.integrate": {
+      "state": "planned"
+    },
+    "D03.prepare": {
+      "state": "planned"
+    },
+    "D03.measure": {
+      "state": "planned"
+    },
+    "D03.evaluate": {
+      "state": "planned"
+    },
+    "D03.integrate": {
+      "state": "planned"
+    },
+    "D04.prepare": {
+      "state": "planned"
+    },
+    "D04.measure": {
+      "state": "planned"
+    },
+    "D04.evaluate": {
+      "state": "planned"
+    },
+    "D04.integrate": {
+      "state": "planned"
+    },
+    "D05.prepare": {
+      "state": "planned"
+    },
+    "D05.measure": {
+      "state": "planned"
+    },
+    "D05.evaluate": {
+      "state": "planned"
+    },
+    "D05.integrate": {
+      "state": "planned"
+    },
+    "D06.prepare": {
+      "state": "planned"
+    },
+    "D06.measure": {
+      "state": "planned"
+    },
+    "D06.evaluate": {
+      "state": "planned"
+    },
+    "D06.integrate": {
+      "state": "planned"
+    },
+    "D07.prepare": {
+      "state": "planned"
+    },
+    "D07.measure": {
+      "state": "planned"
+    },
+    "D07.evaluate": {
+      "state": "planned"
+    },
+    "D07.integrate": {
+      "state": "planned"
+    },
+    "D08.prepare": {
+      "state": "planned"
+    },
+    "D08.measure": {
+      "state": "planned"
+    },
+    "D08.evaluate": {
+      "state": "planned"
+    },
+    "D08.integrate": {
+      "state": "planned"
+    },
+    "S09.prepare": {
+      "state": "planned"
+    },
+    "S09.measure": {
+      "state": "planned"
+    },
+    "S09.evaluate": {
+      "state": "planned"
+    },
+    "S09.integrate": {
+      "state": "planned"
+    },
+    "S10.prepare": {
+      "state": "planned"
+    },
+    "S10.measure": {
+      "state": "planned"
+    },
+    "S10.evaluate": {
+      "state": "planned"
+    },
+    "S10.integrate": {
+      "state": "planned"
+    },
+    "S11.prepare": {
+      "state": "planned"
+    },
+    "S11.measure": {
+      "state": "planned"
+    },
+    "S11.evaluate": {
+      "state": "planned"
+    },
+    "S11.integrate": {
+      "state": "planned"
+    },
+    "S12.prepare": {
+      "state": "planned"
+    },
+    "S12.measure": {
+      "state": "planned"
+    },
+    "S12.evaluate": {
+      "state": "planned"
+    },
+    "S12.integrate": {
+      "state": "planned"
+    },
+    "S13.prepare": {
+      "state": "planned"
+    },
+    "S13.measure": {
+      "state": "planned"
+    },
+    "S13.evaluate": {
+      "state": "planned"
+    },
+    "S13.integrate": {
+      "state": "planned"
+    },
+    "S14.prepare": {
+      "state": "planned"
+    },
+    "S14.measure": {
+      "state": "planned"
+    },
+    "S14.evaluate": {
+      "state": "planned"
+    },
+    "S14.integrate": {
+      "state": "planned"
+    },
+    "S15.prepare": {
+      "state": "planned"
+    },
+    "S15.measure": {
+      "state": "planned"
+    },
+    "S15.evaluate": {
+      "state": "planned"
+    },
+    "S15.integrate": {
+      "state": "planned"
+    },
+    "S16.prepare": {
+      "state": "planned"
+    },
+    "S16.measure": {
+      "state": "planned"
+    },
+    "S16.evaluate": {
+      "state": "planned"
+    },
+    "S16.integrate": {
+      "state": "planned"
+    },
+    "T17.prepare": {
+      "state": "planned"
+    },
+    "T17.measure": {
+      "state": "planned"
+    },
+    "T17.evaluate": {
+      "state": "planned"
+    },
+    "T17.integrate": {
+      "state": "planned"
+    },
+    "T18.prepare": {
+      "state": "planned"
+    },
+    "T18.measure": {
+      "state": "planned"
+    },
+    "T18.evaluate": {
+      "state": "planned"
+    },
+    "T18.integrate": {
+      "state": "planned"
+    },
+    "T19.prepare": {
+      "state": "planned"
+    },
+    "T19.measure": {
+      "state": "planned"
+    },
+    "T19.evaluate": {
+      "state": "planned"
+    },
+    "T19.integrate": {
+      "state": "planned"
+    },
+    "T20.prepare": {
+      "state": "planned"
+    },
+    "T20.measure": {
+      "state": "planned"
+    },
+    "T20.evaluate": {
+      "state": "planned"
+    },
+    "T20.integrate": {
+      "state": "planned"
+    },
+    "T21.prepare": {
+      "state": "planned"
+    },
+    "T21.measure": {
+      "state": "planned"
+    },
+    "T21.evaluate": {
+      "state": "planned"
+    },
+    "T21.integrate": {
+      "state": "planned"
+    },
+    "T22.prepare": {
+      "state": "planned"
+    },
+    "T22.measure": {
+      "state": "planned"
+    },
+    "T22.evaluate": {
+      "state": "planned"
+    },
+    "T22.integrate": {
+      "state": "planned"
+    },
+    "T23.prepare": {
+      "state": "planned"
+    },
+    "T23.measure": {
+      "state": "planned"
+    },
+    "T23.evaluate": {
+      "state": "planned"
+    },
+    "T23.integrate": {
+      "state": "planned"
+    },
+    "T24.prepare": {
+      "state": "planned"
+    },
+    "T24.measure": {
+      "state": "planned"
+    },
+    "T24.evaluate": {
+      "state": "planned"
+    },
+    "T24.integrate": {
+      "state": "planned"
+    },
+    "R25.prepare": {
+      "state": "planned"
+    },
+    "R25.measure": {
+      "state": "planned"
+    },
+    "R25.evaluate": {
+      "state": "planned"
+    },
+    "R25.integrate": {
+      "state": "planned"
+    },
+    "R26.prepare": {
+      "state": "planned"
+    },
+    "R26.measure": {
+      "state": "planned"
+    },
+    "R26.evaluate": {
+      "state": "planned"
+    },
+    "R26.integrate": {
+      "state": "planned"
+    },
+    "R27.prepare": {
+      "state": "planned"
+    },
+    "R27.measure": {
+      "state": "planned"
+    },
+    "R27.evaluate": {
+      "state": "planned"
+    },
+    "R27.integrate": {
+      "state": "planned"
+    },
+    "R28.prepare": {
+      "state": "planned"
+    },
+    "R28.measure": {
+      "state": "planned"
+    },
+    "R28.evaluate": {
+      "state": "planned"
+    },
+    "R28.integrate": {
+      "state": "planned"
+    },
+    "R29.prepare": {
+      "state": "planned"
+    },
+    "R29.measure": {
+      "state": "planned"
+    },
+    "R29.evaluate": {
+      "state": "planned"
+    },
+    "R29.integrate": {
+      "state": "planned"
+    },
+    "R30.prepare": {
+      "state": "planned"
+    },
+    "R30.measure": {
+      "state": "planned"
+    },
+    "R30.evaluate": {
+      "state": "planned"
+    },
+    "R30.integrate": {
+      "state": "planned"
+    },
+    "R31.prepare": {
+      "state": "planned"
+    },
+    "R31.measure": {
+      "state": "planned"
+    },
+    "R31.evaluate": {
+      "state": "planned"
+    },
+    "R31.integrate": {
+      "state": "planned"
+    },
+    "R32.prepare": {
+      "state": "planned"
+    },
+    "R32.measure": {
+      "state": "planned"
+    },
+    "R32.evaluate": {
+      "state": "planned"
+    },
+    "R32.integrate": {
+      "state": "planned"
+    },
+    "G01.dataset": {
+      "state": "done",
+      "valid": true,
+      "evidence": "6f1d726:experiments/ROUND1_SPLITS.cs.md; inherited split handoff, not new measurement"
+    }
+  },
+  "environment": {
+    "python": "3.13.15",
+    "implementation": "CPython",
+    "packages": {
+      "annotated-types": "0.8.0",
+      "blinker": "1.9.0",
+      "certifi": "2026.10.23",
+      "charset-normalizer": "3.5.2",
+      "click": "8.5.0",
+      "cloudpickle": "3.1.2",
+      "comm": "0.2.3",
+      "dash": "4.5.0",
+      "flask": "3.1.3",
+      "idna": "3.20",
+      "importlib-metadata": "10.1.0",
+      "itsdangerous": "2.2.0",
+      "janus": "2.0.0",
+      "jinja2": "3.1.6",
+      "joblib": "1.6.0",
+      "markupsafe": "3.0.4",
+      "narwhals": "2.28.0",
+      "nest-asyncio": "1.6.0",
+      "numpy": "2.5.4",
+      "orjson": "3.13.0",
+      "packaging": "26.3",
+      "pandas": "3.0.6",
+      "plotly": "6.9.0",
+      "plotly-resampler": "0.11.1",
+      "pydantic": "2.14.3",
+      "pydantic-core": "2.50.4",
+      "pydantic_core": "2.50.4",
+      "python-dateutil": "4.0.0",
+      "pytz": "2026.6",
+      "qminers-algo-arena": "0.1.0",
+      "requests": "2.34.2",
+      "retrying": "1.4.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "setuptools": "84.2.1",
+      "threadpoolctl": "3.8.0",
+      "tsdownsample": "0.1.5.1",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.0",
+      "werkzeug": "3.1.9",
+      "zipp": "4.1.2"
+    }
+  }
+}
