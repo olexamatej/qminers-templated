@@ -32,7 +32,7 @@ _METADATA = _deployed._METADATA
 _MODEL = _deployed._MODEL
 _market_l2 = _deployed._market_l2
 _native_logits = _deployed._native_logits
-ARTIFACT_PATH = ROOT / "research" / "native_method_ports_20261107" / "original_sources" / "research" / "artifacts" / "deeplob_lite_model.json"
+ARTIFACT_PATH = ROOT / "research" / "native_method_ports_20261107" / "round1_training" / "deeplob_lite_model.json"
 
 
 class RecordingContext:
@@ -166,6 +166,14 @@ class ModelContractTests(unittest.TestCase):
 
 
 class CausalityTests(unittest.TestCase):
+    def test_round1_training_purges_timestamp_boundaries(self):
+        from research.native_method_ports_20261107.train_round1_deeplob import partition, FIT_END, END
+        fit = {'decision_timestamp_us': FIT_END - 200000, 'label_timestamp_us': FIT_END - 1}
+        crossed = {'decision_timestamp_us': FIT_END - 100000, 'label_timestamp_us': FIT_END}
+        diagnostic = {'decision_timestamp_us': FIT_END, 'label_timestamp_us': FIT_END + 100000}
+        suffix = {'decision_timestamp_us': END - 100000, 'label_timestamp_us': END}
+        self.assertEqual(partition([fit, crossed, diagnostic, suffix]), ([fit], [diagnostic]))
+
     def test_label_is_first_valid_mid_at_or_after_horizon(self):
         collector = ObservationCollector()
         for index in range(16):

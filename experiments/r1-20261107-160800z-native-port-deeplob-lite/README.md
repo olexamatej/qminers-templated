@@ -12,6 +12,7 @@ Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou
 | Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
 | --- | --- | --- | --- | --- | ---: | ---: | ---: |
 | [20261107T153727043088Z-3260a3619388](../runs/20261107T153727043088Z-3260a3619388/outcome.json) | r1-20261107-160800z-native-port-deeplob-lite-C001 | olexamatej · gpt-6.1-sol · medium | 362e8208 / train | Dokončeno | -35 | 48 | 0 |
+| [20261107T154310871029Z-91bd9380a205](../runs/20261107T154310871029Z-91bd9380a205/outcome.json) | r1-20261107-160800z-native-port-deeplob-lite-C001 | olexamatej · gpt-6.1-sol · medium | 362e8208 / validation | Dokončeno | -48 | 67 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -57,3 +58,20 @@ Not run at registration. Decision: `pending`. Runner-owned request/result/metada
 ### User-requested protocol amendment before measurement
 
 The user requested retraining after the import audit. Supersedes the planned old-weight replay: fit the same 2211-parameter architecture on Round 1 `[8661,4800000000)` us, internal diagnostic `[4800000000,7200000000)` us. Labels must resolve strictly inside each interval; history may include causal prefix observations. Fit normalization, deadband and class weights only on the fit prefix. Seed 1729, 60 fixed epochs, AdamW lr .003, batch 128, weight decay .0001, no checkpoint/parameter selection from the diagnostic. No refit after the diagnostic. Train PnL therefore mixes fit and internal diagnostic periods and is descriptive; runner validation `[7200,9600)` seconds scores the frozen model. Old weights/export and diagnostics stay preserved. Candidate C001 will contain the newly trained weights; none has been registered or measured yet.
+
+Round 1 refit completed: 3774 fit / 1612 internal diagnostic examples; accuracy .592432 versus majority .910670, return MSE .155287 versus mean .0683014. Weights `62d00ea315c63ed9dba4e0147954d900ee6ad62c3f5a3bce312f9af4cf2f4da4`. [Training metrics](../../research/native_method_ports_20261107/round1_training/metrics.json), [provenance](../../research/native_method_ports_20261107/round1_training/provenance.json). No changes selected from these diagnostics.
+
+### Completed native replay evidence
+
+Baseline train [`20261107T153445868475Z-9d0dd03500ea`](../runs/20261107T153445868475Z-9d0dd03500ea/outcome.json), validation [`20261107T153708407076Z-e271ab9c466a`](../runs/20261107T153708407076Z-e271ab9c466a/outcome.json): PnL, fills, penalty and inventory all zero. Runner `compare` accepted identical data/windows, engine, environment and execution settings. Full requests, captured source, result, metadata and outcome are in each linked run directory. Runtime includes captured native build and replay; parallel runs make runtime a wall-clock observation, not a speed benchmark.
+
+| Split / evidence | PnL = delta no-trade | DD sampled | Penalty | Fills / lots | Exact inventory min / max | Final I | Runtime s |
+| --- | ---: | ---: | ---: | --- | --- | ---: | ---: |
+| [train 20261107T153727043088Z-3260a3619388](../runs/20261107T153727043088Z-3260a3619388/outcome.json) | -35 | 48 | 0 | 90 / 90 | -2 / 2 | 0 | 195.30 |
+| [validation 20261107T154310871029Z-91bd9380a205](../runs/20261107T154310871029Z-91bd9380a205/outcome.json) | -48 | 67 | 0 | 40 / 40 | -2 / 2 | 2 | 96.77 |
+
+Decision: `archive`. Round 1 fitting and frozen execution are complete. Prediction diagnostics remain worse than majority/mean controls. Both trading splits are negative (train -35, validation -48), so the preregistered positive-PnL criterion is refuted. No further tuning on validation. Archive the frozen trained alternative; no promotion. Test was not opened and no submission was made.
+
+| UTC / run | Člen / model / effort | Actual result |
+| --- | --- | --- |
+| 2026-11-07 / 20261107T153727043088Z-3260a3619388 → 20261107T154310871029Z-91bd9380a205 | olexamatej / gpt-6.1-sol / medium | Frozen native train → validation completed; metrics and exact extrema above. |
