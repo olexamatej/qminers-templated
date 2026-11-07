@@ -42,8 +42,10 @@ class AppTests(Fixture):
         write(self.root / 'experiments/attribution.json', {experiment: [
             {'member': 'Karel', 'model': 'gpt-x', 'reasoning_effort': 'low', 'confidence': 'guess', 'source': 'test'}]})
         authors = {r['id']: r['author'] for r in self.get('/api/runs', dataset=self.dataset_id)['runs']}
-        self.assertEqual(authors['c'], {'member': 'Eva', 'model': 'claude-opus-5-5', 'reasoning_effort': 'high', 'estimated': False})
-        self.assertEqual(authors['a'], {'member': 'Karel', 'model': 'gpt-x', 'reasoning_effort': 'low', 'estimated': True})
+        self.assertEqual(authors['c'], {'member': 'Eva', 'model': 'claude-opus-5-5', 'reasoning_effort': 'high', 'estimated': False,
+                                      'credited': {'member': 'Karel', 'model': 'gpt-x', 'reasoning_effort': 'low', 'estimated': True}})
+        self.assertEqual(authors['a'], {'member': 'Karel', 'model': 'gpt-x', 'reasoning_effort': 'low', 'estimated': True,
+                                        'credited': None})
 
     def test_run_author_is_null_without_any_attribution(self):
         runs = self.get('/api/runs', dataset=self.dataset_id)['runs']
