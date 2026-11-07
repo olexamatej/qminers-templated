@@ -1,6 +1,6 @@
 {
  "schema": "r2-information-first-graph-v1",
- "updated_utc": "2026-11-07T20:37:00Z",
+ "updated_utc": "2026-11-07T20:45:00Z",
  "legend": {
   "kind": "hypothesis | measurement | idea | debug",
   "status": "open | running | supported | refuted | inconclusive | done",
@@ -313,6 +313,55 @@
    "evidence": [
     "../runs/20261107T203153618504Z-e8bc1853f0eb"
    ]
+  },
+  {
+   "id": "N1",
+   "kind": "hypothesis",
+   "title": "NOFLIP_HI: ve vysoké vol. redukční kotace max |inv| (bez flipu)",
+   "status": "expanding inconclusive; PK prefix positive",
+   "observation": "expanding 49032.95 (+17535; mezi FAIL/PASS); PK +24546, bloky 1/2 +7438/+1135",
+   "evidence": [
+    "../runs/20261107T203702510241Z-f76ae8ee306f",
+    "../runs/20261107T203702488759Z-2606e9e4d4b5",
+    "../../research/r2_noflip_hi_20261107/README.md",
+    "../../research/r2_opus_b_carry_20261107/README.md"
+   ]
+  },
+  {
+   "id": "M1",
+   "kind": "hypothesis",
+   "title": "MAX_IMPROVE 0: nezlepšovat dovnitř širokého spreadu",
+   "status": "supported (post-hoc): 4/5 expanding, 5/5 PK",
+   "observation": "expanding 56524.41 (+25027; F4/F5 +8197/+3674); PK +23826, 5/5 bloků",
+   "evidence": [
+    "../runs/20261107T203420243873Z-54d732f88709",
+    "../runs/20261107T203702487195Z-07a8e40ec06a"
+   ]
+  },
+  {
+   "id": "K1",
+   "kind": "hypothesis",
+   "title": "Kombinace MAX_IMPROVE 0 + NOFLIP",
+   "status": "passed pre-registered criterion (post-hoc mechanisms)",
+   "observation": "expanding 69160.35, všech 5 foldů kladných; PK 124420.84, 5/5 bloků > PK TSL0",
+   "evidence": [
+    "../runs/20261107T203857195521Z-9384d1d9921f",
+    "../runs/20261107T203857191109Z-b9b484338227"
+   ]
+  },
+  {
+   "id": "PK",
+   "kind": "measurement",
+   "title": "Purged K-fold prefixové bloky (mimo discovery)",
+   "status": "done",
+   "observation": "A, C, VOL21, TSL0: blok 1 +, blok 2 −; jen NOFLIP a MAX_IMPROVE 0 (a kombinace) kladné v obou",
+   "evidence": [
+    "../runs/20261107T203420218950Z-f2a5f31afd7b",
+    "../runs/20261107T203420219138Z-8a64a5153a93",
+    "../runs/20261107T203420278396Z-1ad9f4ac86ea",
+    "../runs/20261107T203420287788Z-d80db8b68069",
+    "../runs/20261107T203420301136Z-ee5998f6c1be"
+   ]
   }
  ],
  "edges": [
@@ -435,6 +484,34 @@
   [
    "V1",
    "T2"
+  ],
+  [
+   "V3",
+   "N1"
+  ],
+  [
+   "E2",
+   "M1"
+  ],
+  [
+   "N1",
+   "K1"
+  ],
+  [
+   "M1",
+   "K1"
+  ],
+  [
+   "PK",
+   "K1"
+  ],
+  [
+   "PK",
+   "E2"
+  ],
+  [
+   "PK",
+   "V1"
   ]
  ],
  "benchmark": {
@@ -459,6 +536,14 @@
   "TSL0+EDGE2 1.5+VOL21 (C)": [
    "20261107T202913449699Z-f4362ab1a83e",
    83142.0
+  ],
+  "TSL0+MAX_IMPROVE 0+NOFLIP": [
+   "20261107T203857195521Z-9384d1d9921f",
+   69160.35
+  ],
+  "TSL0+MAX_IMPROVE 0": [
+   "20261107T203420243873Z-54d732f88709",
+   56524.41
   ]
  }
 }

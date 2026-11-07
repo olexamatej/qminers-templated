@@ -193,3 +193,19 @@ MAX_IMPROVE 0 (expanding WF) `20261107T203420243873Z-54d732f88709`: 56524.41, tj
 | MAX_IMPROVE 0 (PK) | `20261107T203702487195Z-07a8e40ec06a` | 98944.76 | +23825.70 vs PK TSL0 | [+3398, +2967, +822, +16520, +119] | 1083.24 |
 
 NOFLIP podle kritéria Opus B: ΔB = +17535 leží mezi hranicemi FAIL (≤ +10797) a PASS (≥ +21596) a vyhrává ve 3/5 foldech, výsledek je tedy **nerozhodný**. Kontrola F4+F5 (−843 ≥ −2000) prošla. Zákaz flipu ve vysoké volatilitě vysvětluje asi polovinu zisku red-only (+35994); zbytek dělá rozšíření redukční strany i bez flipu. V purged K-fold jsou NOFLIP i MAX_IMPROVE 0 kladné v obou prefixových blocích 1–2. Jako jediné dvě politiky tak splnily předem dané čtení přenosu mimo discovery. MAX_IMPROVE 0 je kladný ve všech 5 PK blocích a ve 4/5 expanding foldech (včetně F4 a F5). Oba nápady ale vznikly až po prohlédnutí výsledků na stejném train.
+
+### Revize 13: MAX_IMPROVE 0 + NOFLIP_HI (výsledek 20:44 UTC, R2 refit)
+
+| Varianta | Run | Total | Δ vs ref. | Foldy / bloky | Penalta | Max fold DD |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| TSL0+MAX_IMPROVE 0+NOFLIP (expanding) | `20261107T203857195521Z-9384d1d9921f` | **69160.35** | +12635.94 vs MAX_IMPROVE 0; +37662.83 vs TSL0 | [12665, 662, 15570, 19756, 20508] | 996.65 | 13540 |
+| totéž (purged K-fold) | `20261107T203857191109Z-b9b484338227` | 124420.84 | +49301.78 vs PK TSL0 | [22065, 27420, 17350, 31268, 26318] | 1119.16 | 9585 |
+
+Předem dané kritérium **prošlo**:
+- total 69160 > max(56524, 49033);
+- proti MAX_IMPROVE 0 vyhrává 3/5 foldů (Δ [−3112, +12269, +3897, +113, −531]);
+- v PK je lepší než PK TSL0 v obou prefixových blocích (+8091, +2411), ve skutečnosti ve všech 5 blocích.
+
+Všech 5 expanding foldů je kladných (nejhorší +662). Proti TSL0 vyhrává 4/5 foldů (F1 −5565). Celkově je kombinace nižší než C (83142), ale C neprošlo kontrolami mimo discovery okna, kdežto tato kombinace ano.
+
+Omezení: oba mechanismy vznikly po prohlédnutí výsledků na stejném R2 train (celkem ~45 variant); PK je doplňková diagnostika s fitem z budoucích bloků. Vývojová selekce, ne potvrzení.
