@@ -21,7 +21,7 @@ Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky t
 | Branch | `experiments/r2-20261107-212100z-thin-book-pnl` |
 | Parent | [Thin-book diagnostic](../r2-20261107-210700z-prejump-thin-book/README.md), archived after its fixed J≥5 incremental-coverage criterion failed |
 | Baseline | Lufy's `hybrid_mm_hb5_r2vol.py`, SHA-256 `1c3f9358d1cbae937015b5cf5c00bb3c2b5fadb0d8b6409b8c53e89edd7caa2c`; remeasured through the same HTTP evaluator |
-| Decision | pending |
+| Decision | archive as a measured, unpromoted research alternative; the wider research task continues |
 
 ## 1. Hypothesis
 
@@ -62,3 +62,31 @@ All 11 uploads completed all five native folds. The literal baseline and disable
 The largest gain is in F4, which had no J≥5 side jumps in the parent diagnostic. Protecting large jumps therefore cannot by itself explain these gains. Changed low-liquidity fills and inventory paths are plausible, unverified alternatives.
 
 Run the budgeted controls on the provisional highest-PnL setting, without declaring it qualified: mode 1, D5=50, fixed seeds 20261107 and 73471, 20ms time buckets. Per-side duty rates are the parent's D5≤50 full-train rates rounded to parts per million. Both controls use the same action; no post-control tuning is authorized within this experiment. Attribution remains Dominik Huml / gpt-6.1-sol / high.
+
+### Completed economic comparison
+
+Decision: no promotion under the fixed criterion. The best observed setting improves total train WF by 7.51% and beats both random controls, but wins only two folds. Keep its standalone source as a reusable research alternative. Do not replace the active incumbent or open validation on this evidence.
+
+| Source / action | Total PnL | Delta vs baseline | Paired wins | Penalty |
+| --- | ---: | ---: | ---: | ---: |
+| [baseline](uploads/baseline.py) | 97133.00 | +0.00 | 0/5 | 250.00 |
+| [disabled_parity](uploads/disabled_parity.py) | 97133.00 | +0.00 | 0/5 | 250.00 |
+| [m1_d50](uploads/m1_d50.py) | 104427.00 | +7294.00 | 2/5 | 250.00 |
+| [m1_d100](uploads/m1_d100.py) | 102529.00 | +5396.00 | 2/5 | 250.00 |
+| [m1_d250](uploads/m1_d250.py) | 97932.00 | +799.00 | 2/5 | 250.00 |
+| [m2_d50](uploads/m2_d50.py) | 99729.00 | +2596.00 | 2/5 | 250.00 |
+| [m2_d100](uploads/m2_d100.py) | 97876.00 | +743.00 | 1/5 | 250.00 |
+| [m2_d250](uploads/m2_d250.py) | 91865.00 | -5268.00 | 1/5 | 250.00 |
+| [m3_d50](uploads/m3_d50.py) | 100114.00 | +2981.00 | 1/5 | 250.00 |
+| [m3_d100](uploads/m3_d100.py) | 98578.00 | +1445.00 | 1/5 | 250.00 |
+| [m3_d250](uploads/m3_d250.py) | 98816.00 | +1683.00 | 2/5 | 250.00 |
+| [random_m1_d50_s20261107](uploads/random_m1_d50_s20261107.py) | 93832.00 | -3301.00 | 1/5 | 250.00 |
+| [random_m1_d50_s73471](uploads/random_m1_d50_s73471.py) | 92071.00 | -5062.00 | 0/5 | 250.00 |
+
+Two random controls give 93832 and 92071, versus 104427 for the state-dependent withdrawal. These two realizations support studying the book information further. They do not establish statistical significance or guarantee transfer. Source selection and threshold development already consumed train.
+
+All 13 jobs use `simulator._engine_native`, the same five validation windows, and identical engine settings. Disabled parity is exact on every metric in every fold. [The comparison script](summarize.py) verifies these fields and all uploaded source hashes before calculating the paired deltas. [Machine summary](results/summary.json), per-job original API responses in `results/<name>.json`, and immediately persisted job IDs in `receipts/<name>.json` retain every attempt. No previous job was resubmitted when controls were added.
+
+Reproduction: `python3 client.py submit` reads the local ignored `.env` and refuses to repeat accepted, reserved or uncertain names. `python3 client.py poll` only collects accepted jobs. Run `python3 summarize.py` from the repository root using this file's full path. Sources were frozen in `da735be8`; controls in `fb29d004`. The API returns outcomes, not the complete remote request/source tree. Full fitted snapshots remain in the runner's original per-job records. The local snapshots identify the actual uploaded files, and the outcome records identify native execution, engine configuration and fold boundaries.
+
+Attribution for all 13 actual evaluations: Dominik Huml / gpt-6.1-sol / high. No validation/test/full-tape evaluation and no organizer submission occurred. The next separately registered hypothesis asks whether forecast-conditioned withdrawal avoids losing useful fills in F2/F3 while preserving the book-dependent benefit. That is a new measured attempt, not a revision of these results.
