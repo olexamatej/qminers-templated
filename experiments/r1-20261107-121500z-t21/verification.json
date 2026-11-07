@@ -1,0 +1,131 @@
+{
+  "base_commit": "06aebd1b7edfa1a7ff19e3f3c5af18b04a29334a",
+  "candidate_parameters": {
+    "position_limit": 20,
+    "quantity": 1,
+    "quote_offset": 0,
+    "refresh_us": 100000
+  },
+  "checks": [
+    {
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python -m unittest discover -s experiments/r1-20261107-121500z-t21 -p test_strategy.py -v",
+      "errors": 0,
+      "exit_code": 0,
+      "failures": 0,
+      "output": "experiments/r1-20261107-121500z-t21/verification.unit.txt",
+      "result": "OK",
+      "skipped": 0,
+      "tests_run": 20
+    },
+    {
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python experiments/r1-20261107-121500z-t21/verify_sensitivity.py",
+      "exit_code": 0,
+      "output": "experiments/r1-20261107-121500z-t21/verification.sensitivity.txt",
+      "result": "2/2 isolated faults detected; original/restored cases pass"
+    },
+    {
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python -m unittest discover -s tests -v",
+      "errors": 0,
+      "exit_code": 0,
+      "failures": 0,
+      "output": "experiments/r1-20261107-121500z-t21/verification.project.txt",
+      "reported_duration_seconds": 32.058,
+      "result": "OK",
+      "skipped": 0,
+      "tests_run": 37,
+      "warnings": [
+        "Existing Dash DataTable deprecation warnings"
+      ]
+    },
+    {
+      "command": "git diff --check HEAD",
+      "exit_code": 0,
+      "result": "no whitespace errors"
+    },
+    {
+      "command": "git diff 6f1d726 -- simulator experiment_tools experiment.py",
+      "exit_code": 0,
+      "result": "empty; frozen engine and runner unchanged"
+    }
+  ],
+  "copied_core": {
+    "path": "experiments/r1-20261107-121500z-d08/order_core.py",
+    "preservation": "exact byte prefix",
+    "sha256": "2a65166f0703b90020ad7c8f8e2b1c50159baf5b7f426c532357ff786878e735",
+    "source_commit": "a2e80cb036ebbfe071a8400187680461ce1785f2"
+  },
+  "engine_settings": {
+    "account_mode": "flat-cold-start-market-history-eof-drain-v1",
+    "fees": 0,
+    "matching": "price-time FIFO",
+    "max_position": 100,
+    "max_potential_position": 1000,
+    "order_accept_delay_ms": 5,
+    "position_breach_penalty_per_second": 10000,
+    "public_depth": 20
+  },
+  "experiment_id": "r1-20261107-121500z-t21",
+  "file_sha256": {
+    "experiments/r1-20261107-121500z-t21/README.md": "b148cf7f43436990fca227d4e5944ad0fc16ece6e772f8375112e1461874bbe2",
+    "experiments/r1-20261107-121500z-t21/candidate.json": "d46c93d31da503191c4b4cd6307e3a3a3f492a2227d9bc1a8dd5eba8be1f3950",
+    "experiments/r1-20261107-121500z-t21/hypothesis.json": "fe9dface33fe5a7ef090dcb3344ac8a0834be3a6e6bcac64244107a10c843adf",
+    "experiments/r1-20261107-121500z-t21/index-row.md": "6b852b8087f7bbf23a079c407021c615b58a00830631198647f91826f28482ca",
+    "experiments/r1-20261107-121500z-t21/strategy.py": "8e922472fe2321b30efcac673d1e51536cdccb2a3222dba2405d596dfae6021a",
+    "experiments/r1-20261107-121500z-t21/test_strategy.py": "2368ee4c87d5626a1f69dba38934cf544f4a7660d1295e33b55c957426f88da0",
+    "experiments/r1-20261107-121500z-t21/verification.project.txt": "64504b4ab7728ec82983e38c9501b796b9035fd50ad1a597160a099b73d2b2f7",
+    "experiments/r1-20261107-121500z-t21/verification.sensitivity.txt": "86d12950638f31e407906bd9b8137769e6ce2419d194501ae2934d503df7f7c3",
+    "experiments/r1-20261107-121500z-t21/verification.unit.txt": "07611c19f0780a5d2099117b938b969852d7e473ccfc64241b7aafa2506d54cc",
+    "experiments/r1-20261107-121500z-t21/verify_sensitivity.py": "fa6fd0a85ee92a54ad54f7988c1f8892ba2949bcd73fe82a6742aff9e95806d1"
+  },
+  "fixed_imbalance_threshold": 0,
+  "frozen_source_sha256": {
+    "experiment.py": "63c860c1931f0358fb7fa9b269e93453f840a8d1c356db543ae61cda32979409",
+    "experiment_tools/__init__.py": "f894e59a85654d2c402e141ad70fcbbff21863a72f8d5e6b01f37b2807bf413a",
+    "experiment_tools/models.py": "f0d1f9381f57f8556d2ac28d3f9cfc786317bb8bbf9b71d04a5192825a3c4716",
+    "experiment_tools/runner.py": "b58360db2ba55dc7232223e7a04d77f21bc0cc53b70d90c863860006767e8cf3",
+    "experiment_tools/store.py": "a289cf48c7ae8767aad7ca4ba0b9e2a0d5e0f178469e6310e7c5df2ba37ba618",
+    "experiment_tools/workflow.py": "4328ac2d834525458e3172c38c776f012538f36afc1ca5b1d27d5865943122d7",
+    "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+    "simulator/models.py": "d66d6155376fae92285dae5d749a5c0d58b94a8f1e5dc01a37da6d0ac6974f63",
+    "simulator/simulator.py": "2510c1df8577ec5207e74b9dd4e3f89edf7c42e951cf1cbff9f0af3b8e5da422",
+    "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5"
+  },
+  "limitations": [
+    "Finite synthetic histories, not a formal proof or economic evidence",
+    "Deployed sandbox not exercised",
+    "Counters describe eligibility decisions and action requests, not confirmed quote-time",
+    "No performance or PnL measurement; TRAIN/validation/test untouched"
+  ],
+  "method": {
+    "L0": "Directional/tie/missing market-touch and public consumer examples",
+    "L1": "Exhaustive 49 positive touch-size pairs; scale and side-swap relationships",
+    "L3": "Controlled actual-engine pending send/cancel/fill/EOF schedules; rejection injection; ledger reconciliation"
+  },
+  "node": "T21.prepare",
+  "output_normalization": "Stored test transcripts strip trailing whitespace only; assertions and results preserved",
+  "parent": {
+    "experiment_id": "r1-20261107-121500z-t18",
+    "path": "experiments/r1-20261107-121500z-t18/strategy.py",
+    "sha256": "dfb587c0b8068b6db20463c1c93cca06c12255bd21a8841dcfc69060dc6e0732",
+    "source_commit": "43532f0bdfd8b2ffdf3c98eaee08f519d9a07256"
+  },
+  "python": "3.13.15",
+  "schema_version": 1,
+  "scope": "Synthetic fixtures only; no Round1 tape/cache/economic artifacts or tracker registration",
+  "sensitivity": {
+    "detected": 2,
+    "faults": [
+      "buy tie excluded by strict >0",
+      "live pending cancel bypassed in policy"
+    ],
+    "initial_gap": "Two-sided pending history masked bypass via max_orders=2; added one-sided missing-touch recovery history that detects it",
+    "original_and_restored": "pass",
+    "total": 2
+  },
+  "source_sha256": "8e922472fe2321b30efcac673d1e51536cdccb2a3222dba2405d596dfae6021a",
+  "thread_environment": {
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  }
+}

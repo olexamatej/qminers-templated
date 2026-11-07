@@ -1,0 +1,9 @@
+{
+  "id": "r1-20261107-123500z-mm-capacity",
+  "revision": 2,
+  "parent": "r1-20261107-123500z-mm-capacity-r1",
+  "change_reason": "r1 was registered against a local split registration of 362e8208 (train [0,6000s), validation [6000,9000s)) made unaware of the team lock on main (train [0,7200s), validation [7200,9600s), test [9600s,end)). r2 restates the claim on the team train split only. Exposure before r2: train-split sweeps of ~100 market_maker configs over [0,6000s); 6 configs scored with tools/compare.py and 2 runner runs over [6000,9000s), which covers [7200,9000s) of the team validation block. Team test [9600s,end) never touched.",
+  "claim": "C004 (market_maker with quote_size 95, inventory_skew 0.01, levels 2, soft_limit 80) earns more than C003 (the previous market_maker defaults: quote_size 60, inventory_skew 0.05, levels 1, soft_limit 50) on the team Round 1 train split, with zero breach penalty. C005 (team InventoryMarketMaker, unchanged) is measured alongside as the strongest known reference.",
+  "rationale": "Spread is 1 tick ~93% of the time and passive fills earn ~0.2 ticks/lot after 1 s regardless of book imbalance, so PnL scales with filled volume; the binding constraint is the worst-case inventory cap. Post-hoc: chosen from sweeps on [0,6000s), which is inside the team train split, so this is in-sample development evidence only.",
+  "success_criterion": "Train PnL of C004 >= 1.3x C003, breach penalty 0 for both, and C004 PnL increase positive in at least 5 of 6 twenty-minute train blocks. Comparison with C005 is reported, not part of the criterion."
+}

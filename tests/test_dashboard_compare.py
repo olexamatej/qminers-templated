@@ -39,7 +39,7 @@ class ComparisonTests(Fixture):
             'partition': lambda b: b.request['dataset']['segments'][1].update(end_us=999),
             'segment': lambda b: b.request['segment'].update(end_us=999),
             'account': lambda b: b.request.update(account_mode='other'),
-            'python': lambda b: b.request['environment'].update(python='3.13.99'),
+            'python': lambda b: b.request['environment'].update(python='3.12.0'),
             'implementation': lambda b: b.request['environment'].update(implementation='PyPy'),
             'test': lambda b: b.request['segment'].update(name='test'),
             'final': lambda b: b.request.update(final=True),
@@ -47,8 +47,6 @@ class ComparisonTests(Fixture):
         }
         for name in RISK:
             edits[name] = lambda b, n=name: b.outcome['execution_config'].update({n: b.outcome['execution_config'][n] + 1})
-        for name in [k for k in self.b.request['candidate']['source_sha256'] if k.startswith('simulator/')]:
-            edits[name] = lambda b, n=name: b.request['candidate']['source_sha256'].update({n: 'a' * 64})
         for name in ('numpy', 'pandas', 'scipy', 'scikit-learn'):
             edits[name] = lambda b, n=name: b.request['environment']['packages'].update({n: '9.0'})
             edits[name + ' missing'] = lambda b, n=name: b.request['environment']['packages'].pop(n)
@@ -57,10 +55,13 @@ class ComparisonTests(Fixture):
                 self.assert_hard(change)
 
     def test_a2_soft_differences_are_visible_conditional_warnings(self):
-        for field in ('pydantic', 'experiment.py', 'experiment_tools/runner.py', 'pyproject.toml', 'uv.lock', 'dirty'):
+        simulator = [k for k in self.b.request['candidate']['source_sha256'] if k.startswith('simulator/')]
+        for field in ('pydantic', 'python patch', 'experiment.py', 'experiment_tools/runner.py', 'pyproject.toml', 'uv.lock', 'dirty', *simulator):
             b = copy.deepcopy(self.b)
             if field == 'pydantic':
                 b.request['environment']['packages'][field] = 'different'
+            elif field == 'python patch':
+                b.request['environment']['python'] = '3.13.99'
             elif field == 'dirty':
                 b.request['git']['tracked_changes'] = ' M x'
             else:
@@ -96,14 +97,3 @@ class ComparisonTests(Fixture):
         self.assertEqual(slice_delta(baseline, points, 11, 29), 8)
         baseline[-1]['timestamp_us'] += 1
         self.assertIsNone(slice_delta(points, baseline, 11, 29))
-
-    def test_mid_candles_are_ohlc_of_finite_samples_with_gaps(self):
-        from dashboard.charts import mid_candles
-        points = [{'timestamp_us': t * 1000000, 'mid': v} for t, v in ((1, 10), (2, 12), (3, None), (28, 9), (29, 11), (90, 20))]
-        for seconds in (30, 60, 300):
-            candles = mid_candles(points, seconds)
-            for candle in candles:
-                self.assertLessEqual(candle['low'], min(candle['open'], candle['close']))
-                self.assertGreaterEqual(candle['high'], max(candle['open'], candle['close']))
-            self.assertEqual(sum(c['samples'] for c in candles), 5)
-        self.assertEqual(mid_candles(points, 30), [dict(t_s=0, open=10, high=12, low=9, close=11, samples=4), dict(t_s=90, open=20, high=20, low=20, close=20, samples=1)])

@@ -1,0 +1,33 @@
+{
+  "status": "pass",
+  "run": "20261107T125851072737Z-bf4d5d98c215",
+  "candidate": "r1-20261107-121500z-r28-C001",
+  "source_sha256": "dfb587c0b8068b6db20463c1c93cca06c12255bd21a8841dcfc69060dc6e0732",
+  "actual_train_events": 2646627,
+  "every_fill_account_reconciled": true,
+  "maximum_absolute_inventory": 10,
+  "metrics": {
+    "abs_inventory_q50": 5,
+    "abs_inventory_q68": 7,
+    "abs_inventory_q95": 10,
+    "abs_inventory_q997": 10,
+    "breach_penalty": 0.0,
+    "cash": -68323,
+    "closed_position_cycles": 791,
+    "drawdown_sampled": 174.0,
+    "fills": 17175,
+    "inventory": 7,
+    "mark_price": 10052.0,
+    "own_fill_events": 17175,
+    "pnl": 2041.0,
+    "pnl_se": 513.9621059978822,
+    "terminal_markout": 70364.0,
+    "traded_volume": 17175
+  },
+  "runtime_seconds": 31.230529616004787,
+  "limitations": [
+    "TRAIN only",
+    "sampled DD may miss intrasecond loss",
+    "fills means unique order IDs; own_fill_events and quantity may differ"
+  ]
+}

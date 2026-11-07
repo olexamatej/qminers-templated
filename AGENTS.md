@@ -15,7 +15,11 @@
 
 Before prediction, signal, execution or risk work, read the [index](experiments/README.md), related reports and **load [market-experiment](skills/market-experiment/SKILL.md)** even if the client does not list it. Follow its registration, branch, validation, evidence and merge workflow.
 
-Every experiment records **hypothesis → mechanism → actual results**. Keep all attempts discoverable on `main`; promote only demonstrated contributions. Detailed procedures and the report template live with the skill/index.
+Every experiment records **hypothesis → mechanism → actual results** and **who ran it: team member, exact AI model ID and reasoning effort**. Keep all attempts discoverable on `main`; promote only demonstrated contributions. Detailed procedures and the report template live with the skill/index.
+
+| Rule | Enforcement |
+| --- | --- |
+| Edit campaign state in its existing `runtime.json`, keep results in runner records, and refresh generated views with `python experiment.py catalog --write`. Do not hand-edit status tables or create `index-row.md`. | `python experiment.py catalog --check`, run in the Experiment catalog CI job; regression checks in `tests/test_experiment_catalog.py`. |
 
 ## Always apply
 

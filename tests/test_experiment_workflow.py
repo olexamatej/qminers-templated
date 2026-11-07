@@ -1,5 +1,6 @@
 import copy
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -27,13 +28,16 @@ class Workflow(unittest.TestCase):
 
     def test_scaffold_does_not_register_or_overwrite_and_filled_drafts_can_run(self):
         self.register()
-        result = scaffold(self.store, 'new-hypothesis', self.dataset.id)
+        result = scaffold(self.store, 'new-hypothesis', self.dataset.id, fixtures.ATTRIBUTION)
         directory = Path(result['directory'])
         self.assertFalse(result['registered'])
+        self.assertFalse((directory / 'index-row.md').exists())
+        self.assertTrue(any('catalog --write' in step for step in result['next']))
         self.assertFalse((self.store.base / 'hypotheses/new-hypothesis').exists())
         original = (directory / 'README.md').read_bytes()
+        self.assertIn('| Člen tímu / model / reasoning effort | tester / `none` / `none` |', original.decode())
         with self.assertRaises(FileExistsError):
-            scaffold(self.store, 'new-hypothesis', self.dataset.id)
+            scaffold(self.store, 'new-hypothesis', self.dataset.id, fixtures.ATTRIBUTION)
         self.assertEqual(original, (directory / 'README.md').read_bytes())
         hypothesis = read_json(directory / 'hypothesis.json')
         with self.assertRaises(ValueError):
@@ -41,15 +45,32 @@ class Workflow(unittest.TestCase):
         hypothesis.update(claim='No trades means zero PnL', rationale='Smoke reference', success_criterion='PnL=0')
         self.store.add_hypothesis(hypothesis)
         self.store.add_candidate(read_json(directory / 'candidate.json'))
-        run = run_candidate(self.store, config=self.store.base / 'configs/new-hypothesis-C001.json')
+        run = run_candidate(self.store, attribution=fixtures.ATTRIBUTION, config=self.store.base / 'configs/new-hypothesis-C001.json')
         self.assertEqual(self.outcome(run)['status'], 'completed')
         self.assertEqual(self.outcome(run)['metrics']['pnl'], 0)
+
+    def test_cli_run_requires_model_and_effort_and_records_them(self):
+        self.register()
+        def run(*flags, **env):
+            environment = {k: v for k, v in os.environ.items() if not k.startswith(('QMINERS_', 'CLAUDE', 'CODEX_'))}
+            return subprocess.run([sys.executable, str(self.root / 'experiment.py'), '--root', str(self.root), 'run',
+                                   '--config', str(self.config), '--split', 'train', *flags],
+                                  capture_output=True, text=True, env={**environment, **env})
+        missing = run('--member', 'tester', '--model', 'claude-opus-5-5')
+        self.assertEqual(missing.returncode, 2)
+        self.assertIn('--effort', missing.stderr)
+        self.assertEqual(self.store.list_runs(), [])
+        completed = run('--member', 'tester', '--effort', 'high', QMINERS_MODEL='claude-opus-5-5')
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        request = self.store.request(json.loads(completed.stdout)['run'])
+        self.assertEqual(request['attribution'],
+                         {'member': 'tester', 'model': 'claude-opus-5-5', 'reasoning_effort': 'high'})
 
     def test_invalid_scaffold_and_unknown_baseline_leave_no_draft(self):
         self.register()
         for identifier, baseline in [('../escape', None), ('x' * 100, None), ('valid', 'absent')]:
             with self.subTest(identifier=identifier), self.assertRaises((ValueError, OSError)):
-                scaffold(self.store, identifier, self.dataset.id, baseline)
+                scaffold(self.store, identifier, self.dataset.id, fixtures.ATTRIBUTION, baseline)
         self.assertFalse((self.store.base / 'valid').exists())
 
     def test_doctor_checks_import_versions_and_the_actual_cached_bytes(self):
@@ -81,7 +102,7 @@ class Workflow(unittest.TestCase):
             '   self.send_order(OrderRequest(side=Side.BUY,price=101,quantity=2,order_type=OrderType.IOC))\n')
         self.store.add_candidate({'candidate':'C002', 'hypothesis_revision':'H001-r1',
                                  'dataset':self.dataset.id, 'strategy':'strategies/probe.py'})
-        candidate = run_candidate(self.store, config=self.store.base / 'configs/C002.json')
+        candidate = run_candidate(self.store, attribution=fixtures.ATTRIBUTION, config=self.store.base / 'configs/C002.json')
         comparison = compare(self.store, [candidate], baseline)
         self.assertEqual([r['delta_pnl'] for r in comparison['rows']], [0, -4])
         self.assertEqual(comparison['rows'][1]['metrics']['inventory'], 2)
@@ -96,13 +117,14 @@ class Workflow(unittest.TestCase):
         self.register()
         baseline = self.run_train()
         request, outcome = self.store.request(baseline), self.outcome(baseline)
-        for field in ('dataset', 'segment', 'environment', 'account_mode', 'execution_config',
+        for field in ('dataset', 'segment', 'environment', 'account_mode', 'backend', 'execution_config',
                       'execution_source', 'measured_events', 'last_market_event_us'):
             other_request, other_outcome = copy.deepcopy(request), copy.deepcopy(outcome)
             if field == 'dataset': other_request['dataset']['id'] = 'a' * 64
             elif field == 'segment': other_request['segment']['end_us'] += 1
             elif field == 'environment': other_request['environment']['python'] = '0.0.0'
             elif field == 'account_mode': other_request['account_mode'] = 'other'
+            elif field == 'backend': other_outcome['backend'] = 'simulator._engine_native'
             elif field == 'execution_config': other_outcome['execution_config']['max_position'] += 1
             elif field == 'execution_source': other_request['candidate']['source_sha256']['simulator/simulator.py'] = 'b' * 64
             else: other_outcome[field] += 1
@@ -122,7 +144,7 @@ class Workflow(unittest.TestCase):
     def test_comparison_refuses_failed_and_cross_split_runs(self):
         self.register()
         train = self.run_train()
-        validation = run_candidate(self.store, parent=train, split='validation')
+        validation = run_candidate(self.store, attribution=fixtures.ATTRIBUTION, parent=train, split='validation')
         with self.assertRaisesRegex(ValueError, 'segment'):
             compare(self.store, [validation], train)
         self.strategy.write_text('raise RuntimeError("changed")')

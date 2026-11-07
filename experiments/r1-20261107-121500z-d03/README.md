@@ -1,32 +1,62 @@
-# r1-20261107-121500z-d03 — Časování eventů
+# r1-20261107-121500z-d03 — Časování událostí
 
-## 1. Hypotéza
+Sjednoceno 7. 11. 2026. [Společný audit a protokol](../../research/experiment_alignment_20261107/REPORT.cs.md) · [nová společná evidence](../../research/experiment_alignment_20261107/results.json).
+Původní předregistrace, závěry a měření zůstávají beze změny v [archivu](archive/20261107-before-alignment.md).
+
+## Hypotéza
 
 Intenzita a mezery určují skutečné zpoždění příkazů.
 
-Mechanismus: Round 1 campaign D03: Časování eventů. Mechanism and dependencies: D02. Prior sample conclusions are not transferred.
+Přesné původní znění a kritérium úspěchu jsou v archivu; nové výsledky je zpětně nepřepisují.
 
-Kritérium před měřením: Kvantily interarrival, bursty, mezery a skutečná aktivace vůči požadované latenci. Trading: penalty=0, declared cap <=20 except explicit size/risk experiment; train PnL delta >0 versus corresponding baseline and no-trade for promotion, runtime <=900 s. Analytical: disclose all horizons/blocks and missingness; no trading PnL claim.
+## Mechanismus
 
-Dataset: [362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940](../datasets/362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940.json). Pouze train [8661,7200000000) us; prefix kauzální, pořadí zachovat. Validation/test nepovoleny workerům. Baseline: independent reconstruction / naive zero predictor as appropriate.
+Popis trhu. Přesný původní postup, zdroj a parametry jsou v archivu a zachycených zdrojích běhů. Chybějící doložená definice zůstává `unknown`.
 
-DAG: D03; tracking: external_analysis; parent: research/next_round_campaign_20261107. Jediný vlastník kódu, centrální katalog a registry spravuje koordinátor.
+## Podmínky a metriky
 
-## 2. Mechanismus a ověření
+| Pole | Pravidlo |
+| --- | --- |
+| Historická data | Round 1 `362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940`; podrobné původní hranice a prostředí jsou v archivu. |
+| Společný nový dataset a okno | Round 1 `362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940`, train `[8661,7200000000)` µs; validation/test se tímto auditem neotevírají. |
+| Podmínky | Původní engine, prostředí, risk, účet a hranice se nepovažují automaticky za shodné s novou kohortou. Novou společnou konfiguraci určuje audit a konkrétní request nového běhu. |
+| Metriky | Počet příkladů, missing/purge, pevné bloky a horizonty; signed target, korelace a nejistota podle typu analýzy. Tradingové PnL: nepoužitelné bez exekučního běhu. |
+| Srovnatelnost | Shodný dataset, interval, engine, účet a prostředí jsou nutné; risk/quantity a diagnostické definice musí být explicitní. Train není unseen evidence. |
 
-planned; not run. Implementace, přesné parametry a ověření budou připojeny před měřením. Engine 5 ms, FIFO, explicitní fees 0, public depth 20; flat-cold-start-market-history-eof-drain-v1. Pending cancel rezervuje kapacitu až do potvrzení.
+## Výsledky a závěr
 
-## 3. Výsledky a rozhodnutí
+Historické měření je doloženo v původní evidenci. Rozsah a omezení jsou uvedeny v archivu a generovaném přehledu; nové jednotné přeměření má vlastní záznam.
 
-not run / pending. Zdrojové request/outcome zůstanou v trackeru, analytické malé výstupy v tomto reportu. Žádné tvrzení o unseen výhodě.
+Nový výsledek lze tvrdit až podle dokončeného běhu ve společné evidenci. Zachování původního reportu není potvrzením jeho závěrů. Nezměřené nebo neaplikovatelné položky se nedoplňují odhadem.
 
-### TRAIN measurement checkpoint
+- Samostatný popis mechanismu v původním reportu chyběl; nelze jej nahrazovat generickou předregistrací.
 
-[Skutečné výsledky](results.measure.json), [handoff](handoff.measure.json).
-2 646 627 eventů; median interarrival 1794 us; 350 420 sub-5ms burstů,
-97.50 % eventů; 416 469 mezer >=5ms. Hypotetické odeslání v každém eventu:
-median čekání od ready do dalšího public callbacku 1908 us, p99 14580 us,
-2 pravostranně cenzorované hodnoty. Nejde o měření skutečné aktivace;
-bez private action párování zůstává tento díl hypotézy inconclusive.
-Koordinátor přečetl source a znovu spustil 17 syntetických testů: PASS.
-Další test: skutečné submission/private activation/public callback podle ID.
+## Historie a důkazy
+
+- [Původní report včetně původních tvrzení](archive/20261107-before-alignment.md).
+- SHA-256 archivovaných bajtů: `c5ee76a2e6d4ed7a408af24660de515141cd481f9252238a87a9df080cc3e807`.
+- Relativní odkazy uvnitř nezměněného archivu jsou původní a vyhodnocují se vůči původnímu adresáři experimentu, nikoli `archive/`.
+- Původní run records, hypotézy, kandidáti i implementace zůstávají na původních cestách.
+
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Kdo / model / reasoning effort: Dominik Huml · gpt-6-luna · xhigh. Zpětně doplněno v [attribution.json](../attribution.json): Codex delegates recorded in research/round1_execution_20261107/delegations.*.json.
+
+Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_20261107/runtime.json).
+
+| Fáze | Stav |
+| --- | --- |
+| Příprava | [Hotovo](handoff.json) |
+| Měření | [Hotovo](results.measure.json) |
+| Vyhodnocení | [Hotovo](results.measure.json) |
+| Začlenění | [Začleněno](results.measure.json) |
+
+Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
+
+V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->

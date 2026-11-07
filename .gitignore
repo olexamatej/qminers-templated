@@ -16,3 +16,6 @@ experiments/**/.publish-*
 *.so
 build/
 simulator/_native_manifest.py
+
+# Dashboard frontend dependencies (built bundle in dashboard/static is committed)
+dashboard/web/node_modules/

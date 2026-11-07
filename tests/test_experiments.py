@@ -11,6 +11,7 @@ from threading import Barrier
 import unittest
 from unittest.mock import patch
 
+from experiment_tools.models import Attribution
 from experiment_tools.runner import open_final, run_candidate
 from experiment_tools.store import Store, digest, json_bytes, publish, read_json
 
@@ -23,6 +24,7 @@ TAPE = ('Time,Operation,OrderId,Side,Volume,Price,Lifespan\n'
         '1.5,Insert,a2,A,10,102,G\n'
         '2,Insert,b3,B,10,97,G\n'
         '2.5,Insert,a3,A,10,103,G\n')
+ATTRIBUTION = Attribution(member='tester', model='none', reasoning_effort='none')
 NO_TRADE = 'from simulator.strategy import BaseStrategy\nclass Strategy(BaseStrategy):\n pass\n'
 
 
@@ -33,6 +35,7 @@ class Experiments(unittest.TestCase):
         self.root = Path(self.temporary.name)
         for folder in ('simulator', 'experiment_tools'):
             shutil.copytree(PROJECT / folder, self.root / folder, ignore=shutil.ignore_patterns('__pycache__'))
+        (self.root / 'simulator/_native_manifest.py').unlink(missing_ok=True)
         shutil.copy2(PROJECT / 'experiment.py', self.root / 'experiment.py')
         (self.root / 'strategies').mkdir()
         self.strategy = self.root / 'strategies' / 'probe.py'
@@ -56,10 +59,47 @@ class Experiments(unittest.TestCase):
         self.config = self.store.base / 'configs' / 'C001.json'
 
     def run_train(self):
-        return run_candidate(self.store, config=self.config, split='train')
+        return run_candidate(self.store, attribution=ATTRIBUTION, config=self.config, split='train')
 
     def outcome(self, run_id):
         return read_json(self.store.run_dir(run_id) / 'outcome.json')
+
+    def test_reference_snapshot_records_actual_backend(self):
+        self.register()
+        run = self.run_train()
+        self.assertEqual(self.outcome(run)['status'], 'completed')
+        self.assertEqual(self.outcome(run)['backend'], 'simulator.simulator')
+        self.assertEqual(self.store.request(run)['expected_backend'], 'simulator.simulator')
+
+    def test_native_snapshot_runs_frozen_backend_and_detects_binary_changes(self):
+        manifest = PROJECT / 'simulator/_native_manifest.py'
+        if not manifest.is_file():
+            self.skipTest('Native build is not present')
+        import ast
+        sources = ast.literal_eval(ast.parse(manifest.read_text()).body[0].value)
+        if any(not (PROJECT / name).is_file() or digest(PROJECT / name) != value
+               for name, value in sources.items()):
+            self.skipTest('Native build is stale')
+        for name in [*sources, 'simulator/_native_manifest.py']:
+            destination = self.root / name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(PROJECT / name, destination)
+        with patch.dict(os.environ, {'QMINERS_PYTHON': '0'}):
+            self.register()
+        binaries = [name for name in self.candidate.source_sha256 if name.endswith(('.so', '.pyd'))]
+        self.assertEqual(len(binaries), 4)
+        with patch.dict(os.environ, {'QMINERS_PYTHON': '1'}):
+            run = self.run_train()
+        self.assertEqual(self.outcome(run)['status'], 'completed', self.outcome(run))
+        self.assertEqual(self.outcome(run)['backend'], 'simulator._engine_native')
+        self.assertEqual(self.outcome(run)['metrics']['pnl'], 0)
+        saved = self.store.run_dir(run) / 'source'
+        self.assertTrue(all(digest(saved / name) == self.candidate.source_sha256[name] for name in binaries))
+        binary = self.root / binaries[0]
+        binary.write_bytes(binary.read_bytes() + b'changed')
+        failed = self.run_train()
+        self.assertEqual(self.outcome(failed)['status'], 'failed')
+        self.assertIn('Source changed', self.outcome(failed)['error']['message'])
 
     def test_one_partition_for_plain_csv_and_different_gzip_packaging(self):
         self.register()
@@ -99,16 +139,16 @@ class Experiments(unittest.TestCase):
     def test_different_frozen_candidate_cannot_replace_final_selection(self):
         self.register(reserved=True)
         train = self.run_train()
-        validation = run_candidate(self.store, parent=train, split='validation')
-        final = run_candidate(self.store, parent=validation, split='test', final=True)
+        validation = run_candidate(self.store, attribution=ATTRIBUTION, parent=train, split='validation')
+        final = run_candidate(self.store, attribution=ATTRIBUTION, parent=validation, split='test', final=True)
         self.assertEqual(self.outcome(final)['status'], 'completed')
         other_spec = {k: v for k, v in self.candidate.model_dump().items()
                       if k not in ('source_sha256', 'created_utc')}
         other_spec['candidate'] = 'C002'
         self.store.add_candidate(other_spec)
-        second_train = run_candidate(self.store, config=self.store.base / 'configs/C002.json')
-        second_validation = run_candidate(self.store, parent=second_train, split='validation')
-        denied = run_candidate(self.store, parent=second_validation, split='test', final=True)
+        second_train = run_candidate(self.store, attribution=ATTRIBUTION, config=self.store.base / 'configs/C002.json')
+        second_validation = run_candidate(self.store, attribution=ATTRIBUTION, parent=second_train, split='validation')
+        denied = run_candidate(self.store, attribution=ATTRIBUTION, parent=second_validation, split='test', final=True)
         self.assertEqual(self.outcome(denied)['status'], 'failed')
         self.assertFalse((self.store.run_dir(denied) / 'final_authorization.json').exists())
 
@@ -116,7 +156,7 @@ class Experiments(unittest.TestCase):
         self.register()
         first = self.run_train()
         original = (self.store.base / 'hypotheses/H001/r1.json').read_bytes()
-        self.store.add_note(first, text='Reference behaved as expected', conclusion='supported')
+        self.store.add_note(first, text='Reference behaved as expected', conclusion='supported', attribution=ATTRIBUTION)
         revision = {'id': 'H001', 'revision': 2, 'parent': 'H001-r1', 'change_reason': 'Probe another size',
                     'based_on_runs': [first], 'claim': 'Revised claim', 'rationale': 'Observed reference',
                     'success_criterion': 'Explicit next criterion'}
@@ -136,7 +176,7 @@ class Experiments(unittest.TestCase):
         self.assertEqual(self.outcome(first)['status'], 'completed')
         self.strategy.write_text('raise RuntimeError("working tree changed")\n')
         self.tape.write_text('replacement\n')
-        second = run_candidate(self.store, parent=first, split='train')
+        second = run_candidate(self.store, attribution=ATTRIBUTION, parent=first, split='train')
         self.assertEqual(self.outcome(first)['metrics'], self.outcome(second)['metrics'])
         self.assertEqual(self.outcome(second)['status'], 'completed')
         third = self.run_train()
@@ -147,8 +187,8 @@ class Experiments(unittest.TestCase):
     def test_train_validation_check_chain_has_fresh_accounts(self):
         self.register()
         train = self.run_train()
-        validation = run_candidate(self.store, parent=train, split='validation')
-        check = run_candidate(self.store, parent=validation, split='check')
+        validation = run_candidate(self.store, attribution=ATTRIBUTION, parent=train, split='validation')
+        check = run_candidate(self.store, attribution=ATTRIBUTION, parent=validation, split='check')
         for run_id in (train, validation, check):
             result = self.outcome(run_id)
             self.assertEqual(result['status'], 'completed')
@@ -156,7 +196,7 @@ class Experiments(unittest.TestCase):
             self.assertEqual(result['metrics']['inventory'], 0)
         self.assertEqual(self.store.request(check)['parent'], validation)
         with self.assertRaises(ValueError):
-            run_candidate(self.store, parent=train, split='check')
+            run_candidate(self.store, attribution=ATTRIBUTION, parent=train, split='check')
 
     def test_worker_fill_ledger_and_retained_original_results(self):
         self.strategy.write_text('from simulator.strategy import BaseStrategy\n'
@@ -182,7 +222,7 @@ class Experiments(unittest.TestCase):
         self.register()
         train = self.run_train()
         with patch('experiment_tools.runner.environment', return_value={'python': 'different'}):
-            denied = run_candidate(self.store, parent=train, split='validation')
+            denied = run_candidate(self.store, attribution=ATTRIBUTION, parent=train, split='validation')
         self.assertEqual(self.outcome(denied)['status'], 'failed')
         self.assertIn('Environment differs', self.outcome(denied)['error']['message'])
 
@@ -194,7 +234,7 @@ class Experiments(unittest.TestCase):
         stderr = self.root / 'logs/experiments' / failed / 'stderr.txt'
         self.assertIn('injected failure', stderr.read_text())
         with self.assertRaises(ValueError):
-            run_candidate(self.store, parent=failed, split='validation')
+            run_candidate(self.store, attribution=ATTRIBUTION, parent=failed, split='validation')
 
     def test_actual_timeout_kills_worker_and_preserves_attempt(self):
         self.strategy.write_text('from simulator.strategy import BaseStrategy\n'
@@ -203,7 +243,7 @@ class Experiments(unittest.TestCase):
             '  Path("entered.pid").write_text(str(os.getpid()))\n'
             '  while True: pass\n')
         self.register()
-        run_id = run_candidate(self.store, config=self.config, timeout=2)
+        run_id = run_candidate(self.store, attribution=ATTRIBUTION, config=self.config, timeout=2)
         self.assertEqual(self.outcome(run_id)['error']['type'], 'TimeoutExpired')
         pid = int((self.store.run_dir(run_id) / 'source/entered.pid').read_text())
         with self.assertRaises(ProcessLookupError):
@@ -218,7 +258,7 @@ class Experiments(unittest.TestCase):
                   'def stop(path,content):\n original(path,content)\n'
                   ' if Path(path).name=="request.json":\n  print("REQUEST_DURABLE",flush=True)\n  input()\n'
                   'runner.publish=stop\n'
-                  'runner.run_candidate(Store(sys.argv[1]),config=Path(sys.argv[2]))\n')
+                  'runner.run_candidate(Store(sys.argv[1]),attribution=runner.Attribution(member="t",model="none",reasoning_effort="none"),config=Path(sys.argv[2]))\n')
         with subprocess.Popen([sys.executable, '-c', script, str(self.root), str(self.config)],
                               cwd=PROJECT, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                               stderr=subprocess.PIPE, text=True) as process:
@@ -270,15 +310,15 @@ class Experiments(unittest.TestCase):
     def test_test_requires_final_and_second_candidate_cannot_use_it(self):
         self.register(reserved=True)
         train = self.run_train()
-        validation = run_candidate(self.store, parent=train, split='validation')
+        validation = run_candidate(self.store, attribution=ATTRIBUTION, parent=train, split='validation')
         with self.assertRaises(ValueError):
-            run_candidate(self.store, parent=validation, split='test')
-        final = run_candidate(self.store, parent=validation, split='test', final=True)
+            run_candidate(self.store, attribution=ATTRIBUTION, parent=validation, split='test')
+        final = run_candidate(self.store, attribution=ATTRIBUTION, parent=validation, split='test', final=True)
         self.assertEqual(self.outcome(final)['status'], 'completed')
-        duplicate = run_candidate(self.store, parent=validation, split='test', final=True)
+        duplicate = run_candidate(self.store, attribution=ATTRIBUTION, parent=validation, split='test', final=True)
         self.assertEqual(self.outcome(duplicate)['status'], 'failed')
         self.assertFalse((self.store.run_dir(duplicate) / 'final_authorization.json').exists())
-        rejected_retry = run_candidate(self.store, parent=validation, split='test', final=True, retry=duplicate)
+        rejected_retry = run_candidate(self.store, attribution=ATTRIBUTION, parent=validation, split='test', final=True, retry=duplicate)
         self.assertEqual(self.outcome(rejected_retry)['status'], 'failed')
 
     def test_failed_authorized_final_can_retry_once_without_changing_bundle(self):
@@ -287,14 +327,14 @@ class Experiments(unittest.TestCase):
             '  if snapshot.timestamp_us >= 2000000: raise RuntimeError("final execution failure")\n')
         self.register(reserved=True)
         train = self.run_train()
-        validation = run_candidate(self.store, parent=train, split='validation')
-        failed = run_candidate(self.store, parent=validation, split='test', final=True)
+        validation = run_candidate(self.store, attribution=ATTRIBUTION, parent=train, split='validation')
+        failed = run_candidate(self.store, attribution=ATTRIBUTION, parent=validation, split='test', final=True)
         self.assertEqual(self.outcome(failed)['status'], 'failed')
         self.assertTrue((self.store.run_dir(failed) / 'final_authorization.json').exists())
-        retry = run_candidate(self.store, parent=validation, split='test', final=True, retry=failed)
+        retry = run_candidate(self.store, attribution=ATTRIBUTION, parent=validation, split='test', final=True, retry=failed)
         self.assertEqual(self.outcome(retry)['status'], 'failed')
         self.assertTrue((self.store.run_dir(retry) / 'final_authorization.json').exists())
-        duplicate = run_candidate(self.store, parent=validation, split='test', final=True, retry=failed)
+        duplicate = run_candidate(self.store, attribution=ATTRIBUTION, parent=validation, split='test', final=True, retry=failed)
         self.assertFalse((self.store.run_dir(duplicate) / 'final_authorization.json').exists())
 
     def test_candidate_cannot_be_overwritten_and_missing_evidence_is_rejected(self):

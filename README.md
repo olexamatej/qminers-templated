@@ -6,6 +6,11 @@
 
 ```
 strategies/   standalone strategies and starter examples; see the index for evidence and known issues
+              market_maker.py, a passive quoter joining the touch, skewed by inventory
+              as_market_maker.py, Avellaneda-Stoikov quoting with online volatility and a markout-driven adverse-selection gate
+              signal_taker.py, cost-gated IOC taker on a mean-reversion / momentum / microprice forecast
+tools/        compare.py, backtests strategies x data files x parameter grids in parallel, ranked by pnl and pnl/se
+              markouts.py, what the mid did 0.1 s, 1 s, ... after each of your fills, from a full-logs run
 experiments/  central index, report template and reproducible archives of all attempts
 skills/       repository-local agent research workflow
 data/         round1.csv.gz and downloaded round inputs; confirm provenance in CORE_KNOWLEDGE.md
@@ -146,6 +151,15 @@ its complete public/private callback and trade trace also matched the reference.
 [Recorded timings, configuration, and input/source hashes](benchmarks/trend_follower.json)
 make the measurement reproducible; other strategies and logging modes can differ.
 
+To compare strategies or sweep a strategy's `params` dataclass over every data file at once:
+
+```bash
+uv run python tools/compare.py -s strategies/*.py -d data/*.csv
+uv run python tools/compare.py -s strategies/market_maker.py -d data/*.csv --set edge=1,2,3 --set flow_skew=0,0.5
+```
+
+For an out-of-sample check, tune on a prefix of the tape and add `--after SECONDS` on the full tape: it reports the PnL earned after that point only.
+
 ## Exploring a backtest
 
 ```bash
@@ -153,6 +167,25 @@ uv run --no-sync backtest-explorer --log-dir logs/experiments/<run-id>  # http:/
 ```
 
 A Dash app over a full-logs run (not `--no-logs`): best bid/ask with your fills marked, your PnL over time, the reconstructed order book at any clicked time, and the event log.
+
+## Research dashboard
+
+```bash
+uv run --no-sync research-dashboard  # http://127.0.0.1:8051
+# Run logs from another checkout/worktree:
+uv run --no-sync research-dashboard --logs-root /path/to/other-checkout/logs
+```
+
+A read-only view over registered experiment runs, with four tabs:
+
+- **Trh × PnL**: the market mid, the PnL and position of up to eight selected runs, and one per-block micro metric (flow, OFI, imbalance, spread or volume), all on one zoomable time axis. Shaded blocks are moves of at least 2σ. Below 30 minutes of zoom, the first run's fills appear on the price.
+- **Bloky**: 1, 5 or 15 minute blocks with Δmid, momentum (the previous block's Δmid), range, volatility, spread, imbalance, flow, OFI and volume, plus each run's block PnL, fills and position. A scatter of Δmid against block PnL shows directional exposure.
+- **Srovnání**: all metrics side by side, with Δ against the first selected run, comparability checks and only the parameters that differ.
+- **Hypotézy**: experiments and their reports.
+
+Market data comes from a precomputed, hash-pinned 1 s grid, never from the raw tape at request time. Rebuild it with `uv run python -m dashboard.build_market --dataset <sha> --through train`, then register the printed hash in `dashboard/market.py`. Round 1 rules allow charts on train only, so its grid stops at the end of train. The test split is never sampled.
+
+The UI is React + shadcn/ui + ECharts in `dashboard/web`. The built bundle in `dashboard/static` is committed, so Node is needed only to change the UI: `cd dashboard/web && pnpm install && pnpm build`. Use `pnpm dev` for hot reload against a running dashboard.
 
 ## How the exchange works
 

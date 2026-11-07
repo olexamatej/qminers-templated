@@ -1,66 +1,60 @@
-# r1-20261107-121500z-s11 — Event OFI
+# r1-20261107-121500z-s11 — Změny nabídky a poptávky v knize (OFI)
 
-## 1. Hypotéza
+Sjednoceno 7. 11. 2026. [Společný audit a protokol](../../research/experiment_alignment_20261107/REPORT.cs.md) · [nová společná evidence](../../research/experiment_alignment_20261107/results.json).
+Původní předregistrace, závěry a měření zůstávají beze změny v [archivu](archive/20261107-before-alignment.md).
+
+## Hypotéza
 
 Změna poptávky/nabídky nese více informace než její stav.
 
-Mechanismus: Round 1 campaign S11: Event OFI. Mechanism and dependencies: D04, D05, D06. Prior sample conclusions are not transferred.
+Přesné původní znění a kritérium úspěchu jsou v archivu; nové výsledky je zpětně nepřepisují.
 
-Kritérium před měřením: Přesně definovaný event OFI, kauzální agregace; srovnání se S09 na stejném targetu. Trading: penalty=0, declared cap <=20 except explicit size/risk experiment; train PnL delta >0 versus corresponding baseline and no-trade for promotion, runtime <=900 s. Analytical: disclose all horizons/blocks and missingness; no trading PnL claim.
+## Mechanismus
 
-Dataset: [362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940](../datasets/362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940.json). Pouze train [8661,7200000000) us; prefix kauzální, pořadí zachovat. Validation/test nepovoleny workerům. Baseline: independent reconstruction / naive zero predictor as appropriate.
+Analýza predikčního signálu. Přesný původní postup, zdroj a parametry jsou v archivu a zachycených zdrojích běhů. Chybějící doložená definice zůstává `unknown`.
 
-DAG: S11; tracking: external_analysis; parent: research/next_round_campaign_20261107. Jediný vlastník kódu, centrální katalog a registry spravuje koordinátor.
+## Podmínky a metriky
 
-## 2. Mechanismus a ověření
+| Pole | Pravidlo |
+| --- | --- |
+| Historická data | Round 1 `362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940`; podrobné původní hranice a prostředí jsou v archivu. |
+| Společný nový dataset a okno | Round 1 `362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940`, train `[8661,7200000000)` µs; validation/test se tímto auditem neotevírají. |
+| Podmínky | Původní engine, prostředí, risk, účet a hranice se nepovažují automaticky za shodné s novou kohortou. Novou společnou konfiguraci určuje audit a konkrétní request nového běhu. |
+| Metriky | Počet příkladů, missing/purge, pevné bloky a horizonty; signed target, korelace a nejistota podle typu analýzy. Tradingové PnL: nepoužitelné bez exekučního běhu. |
+| Srovnatelnost | Shodný dataset, interval, engine, účet a prostředí jsou nutné; risk/quantity a diagnostické definice musí být explicitní. Train není unseen evidence. |
 
-S11.prepare: implementované čisté funkce v [ofi.py](ofi.py) a analytický
-konzument v [consumer.py](consumer.py). Přesná event formule, prázdné strany,
-agregace jednotlivých příkazů na touch, očekávané D02 sloupce a společný mask/target
-pro S09 jsou v [ARTIFACT_CONTRACT.md](ARTIFACT_CONTRACT.md).
+## Výsledky a závěr
 
-Feature je kumulativní event OFI za `(t−100ms,t]`, ne OFI vypočtené pouze ze dvou
-vzorkovaných BBO. Hodnotíme horizonty 100ms/1s/5s na třech pevných 40min train
-blocích. Konzument vypočítá counts, mean signed target, korelaci a párové rozdíly
-proti touch imbalance na totožných příkladech. Bootstrap používá 60s časové bloky,
-2 000 replikací, seed 20261107, s purge labelů na každé hranici bloku.
+Historické měření je doloženo v původní evidenci. Rozsah a omezení jsou uvedeny v archivu a generovaném přehledu; nové jednotné přeměření má vlastní záznam.
 
-Ověření: syntetické příklady a generované vztahy proti indikátorové referenci,
-cenová reflexe, kauzalita a timestamp ties, rozdíl event/sample OFI, známé targety
-na celé syntetické mřížce, missingness a bootstrap proti přímému resamplování.
-Příkaz: `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python -m unittest discover -s experiments/r1-20261107-121500z-s11 -p 'test_*.py' -v`.
-Výsledek: **10/10 passed**; projektový `-m unittest discover -s tests -v`:
-**37/37 passed**. Přesné příkazy a omezení jsou ve [verification.json](verification.json).
+Nový výsledek lze tvrdit až podle dokončeného běhu ve společné evidenci. Zachování původního reportu není potvrzením jeho závěrů. Nezměřené nebo neaplikovatelné položky se nedoplňují odhadem.
 
-Engine ani runner se nemění: 5 ms, FIFO, fees 0, public depth 20;
-flat-cold-start-market-history-eof-drain-v1. Původní strategy.py je nedotčený
-starter, nikoli kandidát tohoto analytického experimentu.
+## Historie a důkazy
 
-## 3. Výsledky a rozhodnutí
+- [Původní report včetně původních tvrzení](archive/20261107-before-alignment.md).
+- SHA-256 archivovaných bajtů: `b6681b350b345e40ef664eb5c6b9b77fef339a8469c055dfa91ba4a77534951a`.
+- Relativní odkazy uvnitř nezměněného archivu jsou původní a vyhodnocují se vůči původnímu adresáři experimentu, nikoli `archive/`.
+- Původní run records, hypotézy, kandidáti i implementace zůstávají na původních cestách.
 
-Ekonomické měření: **not run / pending**. Dataset nebyl skenován; validation ani
-test nebyly otevřeny. Žádné PnL, kandidátní registrace ani falešné tracker běhy.
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
 
-Chybí ověřený train artefakt D02 s kumulativním event OFI a source/hash/provenance,
-potvrzení mapování jeho schématu a párování se S09. Koordinátor také vlastní
-přijetí návazné evidence D04/D05/D06 a autorizaci S11.measure. Následující test:
-po dodání D02 porovnat jeho kumulativní OFI s touto referencí na řízeném fixture,
-včetně zpřesnění ceny a následného návratu uvnitř jednoho grid intervalu.
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-## S11.adapter checkpoint (after prepare, before economic measurement)
+Kdo / model / reasoning effort: Dominik Huml · gpt-6-luna · xhigh; Dominik Huml · gpt-6.1-sol · high. Zpětně doplněno v [attribution.json](../attribution.json): Codex delegates recorded in research/round1_execution_20261107/delegations.*.json.
 
-Verified D02 provenance is now available in D02's `summary.json` and
-`coordinator-verification.json`. The original prepare handoff and verification
-remain immutable history. The new [adapter contract](ADAPTER_CONTRACT.md)
-reconciles D02's consecutive-two-sided convention with the preserved empty-side
-reference via an explicit policy. [d02_adapter.py](d02_adapter.py) verifies the
-published hashes and complete 71,999-row epoch grid, maps missing cells and
-cumulative OFI, and uses supplemental event sequence/time to exclude windows
-containing omitted transitions. Quiet windows remain measured zero.
+Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_20261107/runtime.json).
 
-S09 imbalance is recomputed on the identical S11 mask and target. Synthetic
-producer fixtures verify the `100@10 -> 101@7 -> 100@20` reversal, initialization,
-intra-window empty sides, timestamp ties and exact block-end label purge.
-The current checkpoint is [handoff.adapter.json](handoff.adapter.json).
-Economic measurement remains **not run**. No original tape or real artifact
-payload was read; the coordinator must reserve a slot and dispatch S11.measure.
+| Fáze | Stav |
+| --- | --- |
+| Příprava | [Hotovo](handoff.json) |
+| Měření | [Hotovo](analysis-d02-train-v1.json) |
+| Vyhodnocení | [Hotovo](analysis-d02-train-v1.json) |
+| Začlenění | [Začleněno](analysis-d02-train-v1.json) |
+
+Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
+
+V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->

@@ -44,7 +44,7 @@ def doctor(store, dataset_id=None):
     return {'ready': all(c['ok'] for c in checks), 'checks': checks, 'git': git_state(store.root)}
 
 
-def scaffold(store, identifier, dataset_id, baseline=None):
+def scaffold(store, identifier, dataset_id, attribution, baseline=None):
     identifier = checked_id(identifier)
     dataset = store.dataset(dataset_id)
     candidate = CandidateSpec(candidate=f'{identifier}-C001', hypothesis_revision=f'{identifier}-r1',
@@ -60,6 +60,9 @@ def scaffold(store, identifier, dataset_id, baseline=None):
         baseline_text = f'[baseline {baseline}](../runs/{baseline}/outcome.json)'
     report = (store.base / 'TEMPLATE.md').read_text().replace('<id>', identifier)
     report = report.replace('(WORKFLOW.cs.md)', '(../WORKFLOW.cs.md)')
+    # Fill the header row only; the progress-table placeholders stay for each later attempt.
+    report = report.replace('| <člen> / <model> / <effort> |',
+                            f'| {attribution.member} / `{attribution.model}` / `{attribution.reasoning_effort}` |', 1)
     report = report.replace('<súbor, commit/hash a parametre; žiadny tichý výber podľa výsledku>', baseline_text)
     report = report.replace('<pôvod, kolo, sample/public/private, časový rozsah, čo sme už videli>',
                             f'[locked dataset](../datasets/{dataset.id}.json); {dataset.provenance}')
@@ -67,15 +70,13 @@ def scaffold(store, identifier, dataset_id, baseline=None):
     directory = store.base / identifier
     directory.mkdir(exist_ok=False)
     hypothesis = {'id': identifier, 'revision': 1, 'claim': '', 'rationale': '', 'success_criterion': ''}
-    index_row = (f'| [{identifier}]({identifier}/README.md) | {baseline_text} | '
-                 f'`experiments/{identifier}` | planned / pending | not run | — |\n')
     for name, content in {'README.md': report.encode(), 'strategy.py': strategy,
-                          'hypothesis.json': json_bytes(hypothesis), 'candidate.json': json_bytes(candidate.model_dump()),
-                          'index-row.md': index_row.replace('(../runs/', '(runs/').encode()}.items():
+                          'hypothesis.json': json_bytes(hypothesis),
+                          'candidate.json': json_bytes(candidate.model_dump())}.items():
         publish(directory / name, content)
     return {'directory': str(directory), 'registered': False,
             'next': ['Fill hypothesis.json and the report; no runs or registry records were created.',
-                     'Add index-row.md to experiments/README.md; commit only report/index on main.',
+                     'Run python experiment.py catalog --write; commit report/index on main.',
                      'Develop strategy on experiments/<id>; then publish hypothesis and candidate with --file.',
                      'Start on train. Changing code/params needs a new candidate; keep all attempts.']}
 
@@ -87,6 +88,7 @@ def comparison_context(request, outcome):
               if k.startswith('simulator/') or k == 'experiment_tools/runner.py'}
     return {'dataset': request['dataset']['id'], 'segment': request['segment'],
             'account_mode': request['account_mode'], 'environment': request['environment'],
+            'backend': outcome.get('backend', 'unrecorded'),
             'execution_config': config, 'execution_source': source,
             'measured_events': outcome['measured_events'], 'last_market_event_us': outcome['last_market_event_us']}
 

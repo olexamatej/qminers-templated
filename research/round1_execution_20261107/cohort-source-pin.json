@@ -1,0 +1,25 @@
+{
+  "reason": "Concurrent main integration introduced native engine after cohort started. User requires frozen engine/comparable runs; temporary working copies pinned to T18 snapshot, native changes preserved in HEAD/main and /tmp backup; do not stage these four files. User session frozen-engine instructions override new default-native guidance.",
+  "files": [
+    {
+      "path": "simulator/models.py",
+      "cohort_sha256": "d66d6155376fae92285dae5d749a5c0d58b94a8f1e5dc01a37da6d0ac6974f63",
+      "newer_head_backup": "/tmp/qminers-native-head/simulator/models.py"
+    },
+    {
+      "path": "simulator/simulator.py",
+      "cohort_sha256": "2510c1df8577ec5207e74b9dd4e3f89edf7c42e951cf1cbff9f0af3b8e5da422",
+      "newer_head_backup": "/tmp/qminers-native-head/simulator/simulator.py"
+    },
+    {
+      "path": "pyproject.toml",
+      "cohort_sha256": "b033c20c7f6dd242dee77028c5c5e95bc55fec1e6f7dc5d4d027eac48ea01bbc",
+      "newer_head_backup": "/tmp/qminers-native-head/pyproject.toml"
+    },
+    {
+      "path": "uv.lock",
+      "cohort_sha256": "6f7803004c4c4fe5fbe354b88c4958593bb0673ebe73419aed9e2620d37d1ccc",
+      "newer_head_backup": "/tmp/qminers-native-head/uv.lock"
+    }
+  ]
+}
