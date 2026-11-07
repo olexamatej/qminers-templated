@@ -1,0 +1,11 @@
+{
+  "based_on_runs": [],
+  "change_reason": null,
+  "claim": "Evidence reuse prevents duplicate measurement.",
+  "created_utc": "2026-11-07T20:53:06.987999+00:00",
+  "id": "r2-20261107-204823z-yx1-audit",
+  "parent": null,
+  "rationale": "Audit reports, immutable hypotheses/configs, retained runs and all local refs. Missing Zx plan is not evidence of no work.",
+  "revision": 1,
+  "success_criterion": "Exact deterministic invariants and documented limits; no economic promotion."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "r2-20261107-204823z-yx25-expert-warmup",
+  "revision": 1,
+  "claim": "Warm-up and switching deadband alter expert selection early enough to improve execution.",
+  "rationale": "HB8 warm {15,60,180}s x deadband {.02,.05,.10}; existing (60,.05) control reused: eight new configs. No confidence-based extra variant in this tranche.",
+  "success_criterion": ">=1% aggregate PnL, >=4/5 paired gains, no higher penalty or worse worst-fold PnL vs preregistered parent; >5% drawdown deterioration is a risk tradeoff. Stress/crash are diagnostic, not promotion."
+}

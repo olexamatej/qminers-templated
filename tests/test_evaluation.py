@@ -194,14 +194,15 @@ class Evaluation(unittest.TestCase):
         run=self.evaluate()
         for field,identifier in (('experiment_tools/workflow.py','display-only'),
                                  ('experiment_tools/evaluation.py','execution-changed'),
-                                 ('experiment_tools/execution_observer.py','observer-changed')):
+                                 ('experiment_tools/execution_observer.py','observer-changed'),
+                                 ('experiment_tools/forecast_observer.py','forecast-changed')):
             request=copy.deepcopy(self.store.request(run))
             request['id']=identifier
             request['candidate']['source_sha256'][field]='a'*64
             publish(self.store.run_dir(identifier)/'request.json',json_bytes(request))
             publish(self.store.run_dir(identifier)/'outcome.json',json_bytes(self.outcome(run)))
         self.assertEqual(compare(self.store,['display-only'],run)['rows'][1]['delta_pnl'],0)
-        for identifier in ('execution-changed', 'observer-changed'):
+        for identifier in ('execution-changed', 'observer-changed', 'forecast-changed'):
             with self.assertRaisesRegex(ValueError,'execution_source'):
                 compare(self.store,[identifier],run)
 
@@ -316,6 +317,28 @@ class Evaluation(unittest.TestCase):
         target = self.store.run_dir(run) / 'folds/1/pnl.csv'
         target.write_bytes(target.read_bytes().replace(b',0.0', b',1.0'))
         self.assertNotEqual(sources.fold_curves(record)[0]['status'], 'ověřeno')
+
+    def test_complete_hb8_recipe_archives_all_experts_for_each_reset_fold(self):
+        source = (fixtures.PROJECT/'strategies/hybrid_mm_hb8.py').read_text()
+        self.strategy.write_text(source)
+        rows = ['Time,Operation,OrderId,Side,Volume,Price,Lifespan',
+                '0,Insert,b,B,200,99,G', '0.000067,Insert,a,A,150,100,G']
+        rows.extend(f'{i/10},Insert,b{i},B,10,98,G' for i in range(1,441))
+        self.tape.write_text('\n'.join(rows)+'\n')
+        self.segments = [dict(name=name,start_us=a,end_us=b,initial_exposure='explored')
+                         for name,a,b in [('train',0,40000000),('validation',40000000,42000000),
+                                          ('check',42000000,44000001)]]
+        self.register()
+        run = self.evaluate(spec=EvaluationSpec(fit='hb8-ols-v1'))
+        self.assertEqual(self.outcome(run)['status'], 'completed', self.outcome(run))
+        for number in range(1,6):
+            fitted = read_json(self.store.run_dir(run)/f'folds/{number}/fit.json')
+            self.assertEqual(fitted['mode'],'hb8-ols-v1')
+            self.assertEqual(len(fitted['weights']['U_ECOEF']),105)
+            self.assertLess(fitted['information_end_us'],fitted['fold']['validation'][0])
+            self.assertEqual(fitted['information_start_us'],0)
+        request = self.store.request(run)
+        self.assertIn('experiment_tools/hb8.py',request['candidate']['source_sha256'])
 
     def test_known_feature_recipe_and_changed_computation(self):
         source = (fixtures.PROJECT/'strategies/hybrid_mm_hb5.py').read_text()

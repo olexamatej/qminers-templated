@@ -1,0 +1,11 @@
+{
+  "based_on_runs": [],
+  "change_reason": null,
+  "claim": "Compact measurement preserves actions and PnL while separating order-type activity.",
+  "created_utc": "2026-11-07T20:53:07.058466+00:00",
+  "id": "r2-20261107-204823z-yx2-measurement-contract",
+  "parent": null,
+  "rationale": "Extend existing ExecutionObserver only; parity off/on and remote source/environment-compatible HB5, HB8 and isolated-carrier controls.",
+  "revision": 1,
+  "success_criterion": "Exact deterministic invariants and documented limits; no economic promotion."
+}

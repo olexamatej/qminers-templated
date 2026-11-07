@@ -14,6 +14,7 @@ export type SortKey = 'split' | 'whole'
 type Props = {
   runs: Run[]; split: string; selected: string[]; max: number; colors: Record<string, string>; rank: Record<string, number>
   query: string; onQuery: (q: string) => void; sort: SortKey; onSort: (k: SortKey) => void
+  walkForwardCount: number; onShowWalkForward: () => void
   onToggle: (id: string) => void; onClear: () => void; onOpen: (id: string) => void
 }
 
@@ -23,7 +24,7 @@ const value = (r: Run, key: SortKey) => (key === 'whole' ? r.whole_dataset?.pnl 
 const ROW = 'grid grid-cols-[1rem_minmax(0,1fr)_4.25rem_4.25rem_1.5rem] items-center gap-x-2'
 
 /** Searchable run list grouped by experiment; whole-tape and split PnL in two labelled, sortable columns. */
-export function RunList({ runs, split, selected, max, colors, rank, query, onQuery, sort, onSort, onToggle, onClear, onOpen }: Props) {
+export function RunList({ runs, split, selected, max, colors, rank, query, onQuery, sort, onSort, walkForwardCount, onShowWalkForward, onToggle, onClear, onOpen }: Props) {
   const groups = useMemo(() => {
     const q = query.trim().toLowerCase()
     const visible = runs.filter((r) => !q || `${r.candidate} ${r.experiment} ${r.claim}`.toLowerCase().includes(q))
@@ -109,7 +110,16 @@ export function RunList({ runs, split, selected, max, colors, rank, query, onQue
             </section>
           )
         })}
-        {!runs.length && <p className="text-muted-foreground px-2 py-6 text-sm">Pro split {split} zatím nejsou běhy.</p>}
+        {!runs.length && (
+          <div className="flex flex-col items-start gap-2 px-2 py-6">
+            <p className="text-muted-foreground text-sm">Pro split {split} zatím nejsou běhy.</p>
+            {walkForwardCount > 0 && (
+              <Button size="sm" variant="outline" onClick={onShowWalkForward}>
+                Zobrazit walk-forward ({walkForwardCount})
+              </Button>
+            )}
+          </div>
+        )}
         {runs.length > 0 && !shown && <p className="text-muted-foreground px-2 py-6 text-sm">Nic neodpovídá „{query}“.</p>}
       </div>
     </div>
