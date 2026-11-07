@@ -368,15 +368,22 @@
       "verification": "Coordinator reran 8 focused tests: PASS"
     },
     "D02.measure": {
-      "state": "verification",
-      "valid": false,
-      "evidence": "experiments/r1-20261107-121500z-d02/summary.json"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-d02/summary.json",
+      "verified_by": "coordinator actual source/tests; D02 shared artifact consumer pass"
     },
     "D02.evaluate": {
-      "state": "planned"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-d02/summary.json",
+      "verified_by": "coordinator actual source/tests; D02 shared artifact consumer pass"
     },
     "D02.integrate": {
-      "state": "planned"
+      "state": "integrated",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-d02/summary.json",
+      "verified_by": "coordinator actual source/tests; D02 shared artifact consumer pass"
     },
     "D03.prepare": {
       "state": "done",
@@ -386,7 +393,10 @@
       "verification": "Coordinator reran 10 focused tests: PASS"
     },
     "D03.measure": {
-      "state": "planned"
+      "state": "dispatching",
+      "reserved_slot": true,
+      "model": "gpt-6-luna",
+      "resource_reserved": "analysis"
     },
     "D03.evaluate": {
       "state": "planned"
@@ -433,7 +443,10 @@
       "verification": "Coordinator reran 6 focused tests: PASS"
     },
     "D06.measure": {
-      "state": "planned"
+      "state": "dispatching",
+      "reserved_slot": true,
+      "model": "gpt-6-luna",
+      "resource_reserved": "analysis"
     },
     "D06.evaluate": {
       "state": "planned"
@@ -467,16 +480,19 @@
       "state": "done",
       "valid": true,
       "evidence": "experiments/r1-20261107-121500z-d08/verification.json",
-      "verification": "Coordinator reran 20 actual-engine lifecycle checks; no economic scan"
+      "verified_by": "coordinator actual lifecycle engine tests pass"
     },
     "D08.evaluate": {
       "state": "done",
       "valid": true,
       "evidence": "experiments/r1-20261107-121500z-d08/verification.json",
-      "verification": "Coordinator reran 20 actual-engine lifecycle checks; no economic scan"
+      "verified_by": "coordinator actual lifecycle engine tests pass"
     },
     "D08.integrate": {
-      "state": "planned"
+      "state": "integrated",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-d08/verification.json",
+      "verified_by": "coordinator actual lifecycle engine tests pass"
     },
     "S09.prepare": {
       "state": "done",
@@ -518,7 +534,9 @@
       "verification": "Coordinator reran 10 focused synthetic tests: PASS; no economic measurement"
     },
     "S11.measure": {
-      "state": "planned"
+      "state": "dispatching",
+      "reserved_slot": true,
+      "model": "gpt-6.1-sol"
     },
     "S11.evaluate": {
       "state": "planned"
@@ -609,7 +627,10 @@
       "verification": "Coordinator reran actual engine fixtures: 2 tests PASS; template source hashes match"
     },
     "T17.measure": {
-      "state": "planned"
+      "state": "running",
+      "candidate": "r1-20261107-121500z-t17-C001",
+      "resource_reserved": "replay:1",
+      "coordinator_session": 92633
     },
     "T17.evaluate": {
       "state": "planned"
@@ -618,7 +639,9 @@
       "state": "planned"
     },
     "T18.prepare": {
-      "state": "planned"
+      "state": "dispatching",
+      "reserved_slot": true,
+      "model": "gpt-6.1-sol"
     },
     "T18.measure": {
       "state": "planned"
@@ -678,7 +701,9 @@
       "state": "planned"
     },
     "T23.prepare": {
-      "state": "planned"
+      "state": "dispatching",
+      "reserved_slot": true,
+      "model": "gpt-6.1-sol"
     },
     "T23.measure": {
       "state": "planned"
@@ -690,7 +715,9 @@
       "state": "planned"
     },
     "T24.prepare": {
-      "state": "planned"
+      "state": "dispatching",
+      "reserved_slot": true,
+      "model": "gpt-6.1-sol"
     },
     "T24.measure": {
       "state": "planned"
