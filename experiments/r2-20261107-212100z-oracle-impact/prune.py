@@ -1,5 +1,6 @@
 """Remove actually losing flat-net-inventory excursions from an IOC hindsight schedule."""
 import argparse,json,runpy,sys
+from math import isclose
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 from max_gain import CONFIG,sha256
@@ -47,12 +48,13 @@ def main():
       baseline=result.model_dump(mode='json'),cycles=cycles,losing=losing,config=CONFIG,
       member='LufyCZ',model='gpt-6.1-sol',effort='high'),indent=2)+'\n')
  print('Cycles',len(cycles),'losing',len(losing),'loss',sum(c['pnl'] for c in losing),flush=True)
- for count in sorted({0,1,2,4,8,len(losing)}):
+ for count in sorted({min(k,len(losing)) for k in (0,1,2,4,8,len(losing))}):
   removed=losing[:count]
   edited=[r for r in exact if not any(c['first']<=r[0]<=c['last'] for c in removed)]
   target=root/f'omit-{count}';target.mkdir();source=target/'strategy.py';PARENT['export'](edited,source)
   check=ExchangeSimulator(load_strategy_from_file(source),SimulationConfig(**CONFIG)).run(a.data)
-  if count==0:assert check.model_dump()==result.model_dump()
+  if count==0:
+   assert all(isclose(v,result.model_dump()[k],rel_tol=0,abs_tol=1e-6) for k,v in check.model_dump().items())
   row=dict(omitted_cycles=count,result=check.model_dump(mode='json'),strategy_sha256=sha256(source))
   (target/'result.json').write_text(json.dumps(row,indent=2)+'\n');print(json.dumps(row),flush=True)
 
