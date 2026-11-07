@@ -163,6 +163,12 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [R2: původ a život insertové informace](r2-20261107-222100z-insert-information/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [R2: zbývající cenový pohyb vůči insertové kotvě](r2-20261107-223000z-insert-anchor/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Four latest leading IFJ policies: full-history refit](r2-20261107-225000z-top-four-full-refit/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Agresivní LIMIT se zbytkem v knize](r2-20261107-225200z-niche-aggressor-residual/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Marginální hodnota IOC a inventáře](r2-20261107-225200z-niche-inventory-value/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Inverzní model rozdělení cen objednávek](r2-20261107-225200z-niche-latent-placement/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Opakující se hodiny obnovy kotací](r2-20261107-225200z-niche-refresh-clock/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Absorpce, vyčerpání a doplnění cenové hladiny](r2-20261107-225200z-niche-reload-hysteresis/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Nesoučasná aktualizace bid a ask](r2-20261107-225200z-niche-side-leader/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->
 
