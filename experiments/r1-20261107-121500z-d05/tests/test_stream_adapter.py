@@ -94,6 +94,15 @@ class EventScalarAdapterTests(unittest.TestCase):
         self.assertEqual(scalar["event_rows"], 4)
         self.assertEqual(scalar["same_timestamp_updates"], 1)
         self.assertEqual(scalar["price_level_profiles_available"], False)
+        self.assertEqual(
+            scalar["initial_state_before_first_train_event"],
+            {"status": "unknown", "duration_within_interval_us": 0},
+        )
+        self.assertEqual(
+            scalar["full_vs_public20"]["bid"]["full_minus_public_mean_lots"],
+            reference["full"]["bid"]["total_depth_lots"]
+            - reference["public20"]["bid"]["total_depth_lots"],
+        )
 
     def test_leading_unknown_and_empty_states_have_distinct_coverage(self):
         result = analyze_event_states(
@@ -130,6 +139,10 @@ class GridDepthAdapterTests(unittest.TestCase):
         self.assertEqual(result["grid_rows"], 2)
         self.assertEqual(result["coverage"]["unobserved_us"], 2)
         self.assertEqual(result["coverage"]["covered_us"], 8)
+        self.assertEqual(
+            result["initial_state_before_first_grid_sample"],
+            {"status": "unknown", "duration_within_interval_us": 2},
+        )
         self.assertEqual(result["coverage"]["empty_bid_us"], 5)
         averages = result["first5_public_occupied_level_quantities"][
             "average_lots_by_cumulative_level"

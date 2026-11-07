@@ -299,17 +299,38 @@ def analyze_event_states(
             for side in ("bid", "ask")
         }
 
+    full_view = finish_view("full_total")
+    public_view = finish_view("public_total")
+    depth_comparison = {
+        side: {
+            "full_minus_public_mean_lots": (
+                full_view[side]["total_depth_lots"] - public_view[side]["total_depth_lots"]
+                if covered_us else None
+            ),
+            "public_share_of_full": (
+                public_view[side]["total_depth_lots"] / full_view[side]["total_depth_lots"]
+                if full_view[side]["total_depth_lots"] else None
+            ),
+        }
+        for side in ("bid", "ask")
+    }
+
     return {
         "measurement_basis": "Exact post-event D02 scalar state, held until the next source timestamp; equal-time rows preserve input order and only the last state has positive duration.",
         "event_rows": event_rows,
         "same_timestamp_updates": same_timestamp_updates,
         "coverage": coverage,
+        "initial_state_before_first_train_event": {
+            "status": "unknown",
+            "duration_within_interval_us": coverage["unobserved_us"],
+        },
         "mean_spread_ticks": (
             spread_integral / spread_denominator if spread_denominator else None
         ),
         "spread_denominator_us": spread_denominator,
-        "full": finish_view("full_total"),
-        "public20": finish_view("public_total"),
+        "full": full_view,
+        "public20": public_view,
+        "full_vs_public20": depth_comparison,
         "price_level_profiles_available": False,
         "ownership_context": {
             "source": "D02 is a market-only reconstruction with no user actions or user orders.",
@@ -386,6 +407,10 @@ def analyze_grid_states(
         "sample_rows_with_positive_duration": sample_rows,
         "rows_with_source_state_and_positive_duration": source_rows,
         "coverage": coverage,
+        "initial_state_before_first_grid_sample": {
+            "status": "unknown",
+            "duration_within_interval_us": coverage["unobserved_us"],
+        },
         "first5_public_occupied_level_quantities": {
             "values_are_cumulative": True,
             "meaning": "bid_depth_k and ask_depth_k sum lots across the first k occupied public price levels; when fewer than k levels exist, the value saturates.",
