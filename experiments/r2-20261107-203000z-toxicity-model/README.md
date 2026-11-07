@@ -90,6 +90,22 @@ Souběžná kampaň (lead `research/r2-information-first` b3ffc1c) hlásí stati
 
 Referenční běhy souběžné kampaně (stejný plán `4f4e3444…`, refit `hb25-ols-v1`, záznamy v jejich worktree `experiments/runs/`, commit `e951a28`): MAX_IMPROVE 0 `20261107T203420243873Z-54d732f88709` 56524.41, foldy [15777, −11607, 11673, 19643, 21039], penalta 902.59 (post-hoc mechanismus test; `tsl0_noimp.py` sha256 `472b73fe…`); A `20261107T202913430924Z-283e0ac760ad` 54420.87; C `20261107T202913449699Z-f4362ab1a83e` 83142.00; NOFLIP_HI `20261107T203702510241Z-f76ae8ee306f` 49032.95. Purged-K-fold (jen doplněk): MAX_IMPROVE 0 `…07a8e40ec06a` 98944.76, 5/5 vs PK TSL0 `…d80db8b68069`.
 
+Další reference (20:43 UTC, od souběžné kampaně, commit `7074b9f`): TSL0+MAX_IMPROVE 0+NOFLIP_HI (NNF) expanding `20261107T203857195521Z-9384d1d9921f` 69160.35, foldy [12665, 662, 15570, 19756, 20508], penalta 996.65; prošlo jejich předem daným kritériem. Rozhodnutí leadu (před TOX/RIOC výsledky): TOX a RIOC běží podle registrace nad TSL0 / TSL0+VOL21. Port na základ NNF se zaregistruje jako samostatná revize **jen pokud** TOX-A/TOX-B nebo RIOC splní primární nebo sekundární kritérium — jinak by šlo o další srovnání na stejných foldech bez důvodu (multiple comparisons).
+
+### D1 vedlejší produkt — koeficienty toxicity po foldech (in-sample prefix, Sol-TOX `bc5b278`, `research/r2_toxicity_model_20261107/tox_fits.json`)
+
+Standardizované koeficienty (pořadí pv10, am10, sm10, ltc, fimb, spr, lq, s2); vážené R² 0.029–0.038, Spearman 0.12–0.15 in-sample, intercept +0.03..+0.10 tick/lot, τ 0.20–0.23, p_vol 0.22–0.28.
+
+| Fold fitu | pv10 | am10 | sm10 | ltc | fimb | spr | lq | s2 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | .175 | .007 | .058 | .027 | .158 | −.186 | −.117 | .190 |
+| 2 | .057 | .024 | .180 | −.003 | .133 | −.099 | −.155 | .106 |
+| 3 | .139 | .002 | .065 | −.014 | .134 | −.188 | −.171 | .221 |
+| 4 | .126 | .020 | .017 | −.016 | .144 | −.171 | −.168 | .197 |
+| 5 | .143 | −.001 | −.035 | −.012 | .148 | −.159 | −.163 | .182 |
+
+Měření (popisné, in-sample, proxy label, ne náš PnL): path-vol `pv10` má kladný koeficient ve všech prefixech, i když je v modelu |trend| (`am10`, ≈0) a orientovaný trend (`sm10`, nestabilní: +0.18 v prefixu do 1800 s, −0.04 do 3150 s). Stabilní jsou tok proti makerovi `fimb` (+0.13..+0.16), fronta na touchi `lq` (−) a spread (`s2` +, `spr` −; korelované, interpretovat společně). Hypotéza: na proxy labelu nese vol informaci nad |trend|; zda to platí pro naše skutečné fills, ověřuje Opus-A.
+
 ## 2. Mechanismus (navrženo, zatím neověřeno)
 
 Viz D1–D3. Tox fitter a strategie jsou kauzální: fit jen z prefixu před foldem, online rysy jen z minulých callbacků; strategie zůstává jeden soubor s numpy-free online výpočtem a koeficienty dodanými fit adapterem (pro submission by se koeficienty zafixovaly z celého R2 train).
