@@ -115,6 +115,9 @@ class HybridMarketMaker(BaseStrategy):
     ONL_SUB = 3                   # use every n-th callback as a training row
     ONL_MIN_W = 0.0               # keep the prior until this many rows have been seen
     ONL_INT_LAM = 1e-3            # intercept prior strength relative to ONL_LAM
+    # Activity scaling of the forecast shift: pred *= clip((mid changes/s over 60 s / VOL_REF)^VOL_ALPHA).
+    VOL_ALPHA = 0.0
+    VOL_REF = 2.6
 
     def __init__(self):
         super().__init__()
@@ -324,6 +327,10 @@ class HybridMarketMaker(BaseStrategy):
         pred, qi = self._features(now, b1, a1, bq, aq, bq2, aq2, nb, na, trades)
         if self.ONL:
             self._online(now, (a1 + b1) * 0.5)
+        if self.VOL_ALPHA:
+            rate = (len(self.m_t) - 1 - self.mp[4]) / 60.0
+            sc = (rate / self.VOL_REF + 1e-3) ** self.VOL_ALPHA
+            pred *= 0.5 if sc < 0.5 else (2.0 if sc > 2.0 else sc)
         self.pred = pred
         if self.rec is not None:
             rt, rm, ri, rx = self.rec
