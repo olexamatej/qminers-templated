@@ -62,22 +62,26 @@ class InsertFairMM(BaseStrategy):
     TYP_ALPHA = 0.0002
     PRED_CLIP = 6.0
     # ---- quoting
-    FAIR_K = 1.0
+    FAIR_K = 0.6
     EDGE1 = 0.15
     EDGE2 = 0.5
-    MAX_IMPROVE = 1
+    MAX_IMPROVE = 0
     MAX_DEPTH = 2
     KEEP_DEEP = 0
     PULL_TH = 0.6
     QUOTE = 1
+    THIN_D = 0                # pull passive quotes when visible market depth on a side < THIN_D (0 = off)
+    THIN_MODE = 2             # 1: pull the thin side only, 2: pull both sides
     # ---- takes
     TAKE_TH = 0.4
     TAKE_MAX = 200
-    TAKE_COOL_US = 100_000
+    TAKE_COOL_US = 50_000
     TAKE_MAX_SPREAD = 2
     OPPQ_LO = 1
+    COEF_T = None             # optional separate take forecast (same features)
+    INTERCEPT_T = 0.0
     # ---- volatility gate (passive quotes only)
-    VG_WIN_US = 10_000_000
+    VG_WIN_US = 2_000_000
     VG_TH = 1.5
     VG_HOLD_US = 0
     # ---- jump sniper / guard
@@ -148,12 +152,14 @@ class InsertFairMM(BaseStrategy):
         new = None
         b1 = a1 = 0
         bq = aq = bq2 = aq2 = 0
+        dbv = dav = 0
         for o in snapshot.bids:
             if o.owner != 'market':
                 continue
             oid = o.order_id
             ids.add(oid)
             p = o.price
+            dbv += o.quantity
             if b1 == 0:
                 b1 = p
             if p == b1:
@@ -170,6 +176,7 @@ class InsertFairMM(BaseStrategy):
             oid = o.order_id
             ids.add(oid)
             p = o.price
+            dav += o.quantity
             if a1 == 0:
                 a1 = p
             if p == a1:
@@ -224,6 +231,12 @@ class InsertFairMM(BaseStrategy):
         pc = self.PRED_CLIP
         pred = pc if p > pc else (-pc if p < -pc else p)
         self.pred = pred
+        if self.COEF_T is not None:
+            pt = self.INTERCEPT_T
+            for c, xi in zip(self.COEF_T, x):
+                pt += c * xi
+        else:
+            pt = pred
         self.last_mid = mid
         pb1 = self.b1
         pa1 = self.a1
@@ -248,9 +261,9 @@ class InsertFairMM(BaseStrategy):
         if self.TAKE_TH and self.unwind_id is None and spread <= self.TAKE_MAX_SPREAD \
                 and now - self.last_take >= self.TAKE_COOL_US:
             th = spread * 0.5 + self.TAKE_TH
-            if pred > th and aq >= self.OPPQ_LO:
+            if pt > th and aq >= self.OPPQ_LO:
                 self._take(1, a1, now)
-            elif pred < -th and bq >= self.OPPQ_LO:
+            elif pt < -th and bq >= self.OPPQ_LO:
                 self._take(-1, b1, now)
         # ---- passive quotes
         if not self.QUOTE or self.gated:
@@ -278,6 +291,15 @@ class InsertFairMM(BaseStrategy):
             buy = 0
         elif pred > self.PULL_TH:
             sell = 0
+        td = self.THIN_D
+        if td and (dbv < td or dav < td):
+            if self.THIN_MODE == 2:
+                buy = sell = 0
+            else:
+                if dbv < td:
+                    buy = 0
+                if dav < td:
+                    sell = 0
         self._side(1, buy)
         self._side(-1, sell)
 
