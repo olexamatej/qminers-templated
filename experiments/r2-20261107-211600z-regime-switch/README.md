@@ -236,3 +236,11 @@ Frozen [final/regime_ifj_joint3.py](final/regime_ifj_joint3.py), SHA-256 `0e235c
 | UTC / attempt | Member / model / effort | Action | Result |
 | --- | --- | --- | --- |
 | 2026-11-07 22:56–22:59 / round 4 | LufyCZ / claude-opus-5-5 / xhigh | 19 configs on runner WF and full tape split early/late; freeze and CLI check | Selected 490519 full / 180773 WF |
+
+### Arena submission of the round-4 selection (user-requested, 2026-11-07 23:00 UTC)
+
+On the user's explicit request ("push it up and submit"), main was pushed to origin (fast-forward to `c89c13a9`). [final/regime_ifj_joint3.py](final/regime_ifj_joint3.py) (SHA-256 `0e235ca390a9158c265edf6cb92f148d47d8cf064093aba2a378fc5764059552`, verified immediately before upload) was then submitted with `submit_strategy.py`, using the token from the main checkout's gitignored `.env`, never printed. The arena returned evaluationId **`2eaaba8e-d42b-426c-938e-363dd5b80ed8`** at 23:00:40 UTC. Per dashboard rules, the latest successful submission becomes the default Round 2 final. The evaluation outcome and final selection must be checked on the dashboard; local success does not prove server sandbox acceptance. This follows the earlier round-1 submission `5f90fefc-fffb-4686-bb78-b3a47a86c2c9`.
+
+| UTC / attempt | Member / model / effort | Action | Result |
+| --- | --- | --- | --- |
+| 2026-11-07 23:00 / push + arena submission | LufyCZ / claude-opus-5-5 / xhigh | Push main; upload regime_ifj_joint3.py (0e235ca3…) | evaluationId 2eaaba8e-d42b-426c-938e-363dd5b80ed8; outcome pending on dashboard |
