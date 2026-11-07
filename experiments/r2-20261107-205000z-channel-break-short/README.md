@@ -5,11 +5,16 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: Padi142 · gpt-6.1-sol · high.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T205035559040Z-2570e374d5ef](../runs/20261107T205035559040Z-2570e374d5ef/outcome.json) | r2-20261107-205000z-channel-break-short-baseline-hb5 | Padi142 · gpt-6.1-sol · high | 88ff641e / train / walk-forward | Dokončeno | 9994.64 | 45488 | 1009.36 |
+| [20261107T205035567126Z-1d96dd4da018](../runs/20261107T205035567126Z-1d96dd4da018/outcome.json) | r2-20261107-205000z-channel-break-short-disabled-parity | Padi142 · gpt-6.1-sol · high | 88ff641e / train / walk-forward | Dokončeno | 97133 | 4750 | 250 |
+| [20261107T205035573364Z-b8279ed5bf7f](../runs/20261107T205035573364Z-b8279ed5bf7f/outcome.json) | r2-20261107-205000z-channel-break-short-baseline-r2ref | Padi142 · gpt-6.1-sol · high | 88ff641e / train / walk-forward | Dokončeno | 27174 | 10738 | 100 |
+| [20261107T205035583684Z-0ca2ce7046fc](../runs/20261107T205035583684Z-0ca2ce7046fc/outcome.json) | r2-20261107-205000z-channel-break-short-baseline-vol | Padi142 · gpt-6.1-sol · high | 88ff641e / train / walk-forward | Dokončeno | 97133 | 4750 | 250 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -56,3 +61,9 @@ Not run at registration. Remote access was subsequently supplied through secure 
 | 2026-11-07 20:50 registration | Padi142 / gpt-6.1-sol / high | Freeze mechanism, 175-configuration budget, fit recipe, risk conditions and train-only plan | not run |
 
 | 2026-11-07 20:49–20:50 preparation repair | Padi142 / gpt-6.1-sol / high | Candidate registry rejected decimal points in generated IDs; use p separators and resume existing immutable controls | No strategies uploaded before repair; 9 unit checks pass; 175 sources/configurations now frozen |
+
+### Baseline checkpoint, 2026-11-07 20:52 UTC
+
+Remote native controls completed: volatility-gated HB5 97133, original HB5 9994.64, HB5-R2 27174. Disabled-overlay parity matches every exported fold metric. Baseline penalty 250, maximum sampled fold drawdown 4750. The user points to approximately 250k on the arena for this exact submitted strategy; the repo records its submission, but not that private result. Neither that reported arena score nor local continuous full-tape 232309 is mixed with the train-only five-fold totals. The 171-configuration grid starts only after this parity check. Local doctor passes after linking the preexisting hash-verified shared dataset into the isolated worktree; no local economic replay was run. GitHub CLI verification: repository private; antoninkriz currently has write access (includes read); no access changes made.
+
+| 2026-11-07 20:52 baselines | Padi142 / gpt-6.1-sol / high | Four remote controls, exact five-fold parity, native backend and engine risk settings verified | Baseline 97133; launch frozen 171-channel grid |

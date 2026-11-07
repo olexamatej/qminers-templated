@@ -177,7 +177,7 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [kompaktný execution observer](r2-20261107-202539z-zx2-observer/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 3 |
 | [safe reservation bez zmeny HB8 alpha](r2-20261107-203925z-zx3-safe-reservation/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Directional-efficiency inventory controller on the remote runner](r2-20261107-204000z-directional-efficiency/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
-| [Causal price-channel breaks with explicit short inventory](r2-20261107-205000z-channel-break-short/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Causal price-channel breaks with explicit short inventory](r2-20261107-205000z-channel-break-short/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padi142 · gpt-6.1-sol · high | 4 |
 | [Shock recovery hysteresis](r2-20261107-210000z-shock-recovery/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->

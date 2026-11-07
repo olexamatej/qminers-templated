@@ -1,0 +1,130 @@
+{
+  "baseline-r2ref": {
+    "job": "f989d6a3209444f79793dac7d8e23e93",
+    "status": "completed",
+    "created_utc": "2026-11-07T20:50:30.527394+00:00",
+    "source_sha256": "b48141d6853a25e3e6689d35f9ed4fd4e54f52a06fe3d103c32e7e28287d5d01",
+    "run": "20261107T205035573364Z-b8279ed5bf7f",
+    "finished_utc": "2026-11-07T20:51:01.654898+00:00"
+  },
+  "disabled-parity": {
+    "job": "87990f45ee5a488a8c20bdec45f434c1",
+    "status": "completed",
+    "created_utc": "2026-11-07T20:50:30.577160+00:00",
+    "source_sha256": "ff18f164ae397357fef6e31f3bf40fd2444168e8c26f2bcbd0db0f7268b79f96",
+    "run": "20261107T205035567126Z-1d96dd4da018",
+    "finished_utc": "2026-11-07T20:51:01.704761+00:00"
+  },
+  "baseline-hb5": {
+    "job": "0c65b830d9f148db9326e39042022e8f",
+    "status": "completed",
+    "created_utc": "2026-11-07T20:50:30.621466+00:00",
+    "source_sha256": "f2747b98c75305e9d73efcecb9fdb62bce862259ee73be3e5bfa43cc7609bd58",
+    "run": "20261107T205035559040Z-2570e374d5ef",
+    "finished_utc": "2026-11-07T20:51:01.973080+00:00"
+  },
+  "baseline-vol": {
+    "job": "532efdfb37324149b5402d94622e8fda",
+    "status": "completed",
+    "created_utc": "2026-11-07T20:50:30.638373+00:00",
+    "source_sha256": "1c3f9358d1cbae937015b5cf5c00bb3c2b5fadb0d8b6409b8c53e89edd7caa2c",
+    "run": "20261107T205035583684Z-0ca2ce7046fc",
+    "finished_utc": "2026-11-07T20:51:01.978720+00:00"
+  },
+  "s-w1-b0p5-h1-q75-a2": {
+    "job": "ed84df0849ba4a40a2dea4d8775d97c5",
+    "status": "running",
+    "created_utc": "2026-11-07T20:51:12.161474+00:00",
+    "source_sha256": "846eb89e8bda69028e9d7f4ff67db30a08e0a1c1925934e4cfdc55aa9b85a741"
+  },
+  "s-w1-b0p5-h1-q75-a3": {
+    "job": "7f08d0287e194a9fac0ec9fc361d3d73",
+    "status": "running",
+    "created_utc": "2026-11-07T20:51:12.187673+00:00",
+    "source_sha256": "4e97aa4e95a5282766062756d3ebb2c5e5aa1e1bce2c8646ad8bf88132734fe6"
+  },
+  "s-w1-b0p5-h0p25-q25-a2": {
+    "job": "b8dd21817b7c4722bb8252c7e708229e",
+    "status": "running",
+    "created_utc": "2026-11-07T20:51:12.256363+00:00",
+    "source_sha256": "036d7d0c027f7ae191069225e296ec7e89568e021e3439cb1a67ef014e30f82f"
+  },
+  "s-w1-b0p5-h0p25-q25-a3": {
+    "job": "750a492aaa1a48d19884bc25a6342354",
+    "status": "running",
+    "created_utc": "2026-11-07T20:51:12.294806+00:00",
+    "source_sha256": "8fb5bd5d4ba6d64e550d385d1ea933da507e7e2d0e0c31fb3608df3b60c12f70"
+  },
+  "s-w1-b0p5-h1-q25-a3": {
+    "job": "7cd735ad0a634e00b8ec58f72299d409",
+    "status": "running",
+    "created_utc": "2026-11-07T20:51:12.379785+00:00",
+    "source_sha256": "55478a3387406d94804e5091cfd52a369e596e8d081ba4c3b54ccc0aafd26251"
+  },
+  "s-w1-b0p5-h1-q25-a2": {
+    "job": "c2dc2adc91794975b172d2279a9bfad0",
+    "status": "running",
+    "created_utc": "2026-11-07T20:51:12.421579+00:00",
+    "source_sha256": "42bbabb90909246391c7695d865c8f2258bdf023f7121acf8a1042bc9281b3d6"
+  },
+  "s-w1-b0p5-h0p25-q75-a2": {
+    "job": "6e9bfff7b5cb4a77bae979e0132ddde8",
+    "status": "running",
+    "created_utc": "2026-11-07T20:51:12.506721+00:00",
+    "source_sha256": "8d5aef1a365c9291a8b6f54026045710644f5dbec0926937b078883dc0f1ae9c"
+  },
+  "s-w1-b0p5-h3-q25-a2": {
+    "job": "78c5e6a9ba3d488bb81b9b1e118779b2",
+    "status": "running",
+    "created_utc": "2026-11-07T20:51:12.511713+00:00",
+    "source_sha256": "5bff0ca2e198b15a08f234801c373b0fce291c667c4e1f62eeb6efa814ab33be"
+  },
+  "s-w1-b0p5-h3-q25-a3": {
+    "job": "531113669db14fc98903cf435938dc50",
+    "status": "running",
+    "created_utc": "2026-11-07T20:51:12.555225+00:00",
+    "source_sha256": "dafcd502daf0dcc7b15c0e3bd34ceb4158db3d46de9dedff6574f778aebf0f4f"
+  },
+  "s-w1-b0p5-h0p25-q75-a3": {
+    "job": "6c4b48f7b79c4bbd85f5b8895e39043b",
+    "status": "running",
+    "created_utc": "2026-11-07T20:51:12.559735+00:00",
+    "source_sha256": "9a92dc404cd5e89ce7036031c068a3e2c96271999396e759e0b22266a7378b63"
+  },
+  "s-w1-b1-h0p25-q25-a2": {
+    "job": "a57ec3ac1ee04ec09989296fd352ebab",
+    "status": "running",
+    "created_utc": "2026-11-07T20:51:12.569060+00:00",
+    "source_sha256": "bc5eee9b9c71f01761f2ba3028f2a2981d70505472980d8f9e3fefe99c30d797"
+  },
+  "s-w1-b1-h0p25-q75-a3": {
+    "job": "5e5e1d7d369b46839b0c8fc2fa529fd1",
+    "status": "running",
+    "created_utc": "2026-11-07T20:51:12.610452+00:00",
+    "source_sha256": "5c18c9d7b05108cfa111832edf37a36e5f436394d874ebd7306796d1d759f15f"
+  },
+  "s-w1-b0p5-h3-q75-a3": {
+    "job": "5390ac2b6c9f47ad8c33223dbbfdc8c9",
+    "status": "running",
+    "created_utc": "2026-11-07T20:51:12.613656+00:00",
+    "source_sha256": "8d851aaf47ccba0f9a590266d4a8afa85746f3efb3d51cf65d1f24075ee3220c"
+  },
+  "s-w1-b1-h0p25-q75-a2": {
+    "job": "34e756e9d7794cd3a3b431464fb95ed2",
+    "status": "running",
+    "created_utc": "2026-11-07T20:51:12.653145+00:00",
+    "source_sha256": "dd9e88c722f2bdad039f37603d4cc2da80db075efa469d500c0691ceb094d43a"
+  },
+  "s-w1-b1-h0p25-q25-a3": {
+    "job": "2201ba881a6e40818c30027dbeedbc5e",
+    "status": "running",
+    "created_utc": "2026-11-07T20:51:12.662067+00:00",
+    "source_sha256": "a87881910683cee2ed4a976e7fc90e03bdd5674dde510e6baac4f9342d89a83f"
+  },
+  "s-w1-b0p5-h3-q75-a2": {
+    "job": "037bd68933c84b9292415fe77bc4d1f7",
+    "status": "running",
+    "created_utc": "2026-11-07T20:51:12.663303+00:00",
+    "source_sha256": "b248fb607c8e8b6f38f371e68fafdc9f9f9b6cb2ec6dd7b72d9b7ec441e4e5d1"
+  }
+}
