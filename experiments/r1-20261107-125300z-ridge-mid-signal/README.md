@@ -24,6 +24,7 @@
 - `features.py`: `FeatureState.update(ts, snapshot, trades)` po každém public callbacku, O(1); `vector(ts)` vrátí příznaky as-of `ts` s rozpadem toků bez mutace. Stejná třída se vkládá doslova do strategie (parita offline/online). Vlastní ordery se vylučují z knihy i toku.
 - [test_features.py](test_features.py): 4 testy – agregace po cenách a vyloučení `user`, všech 6 OFI případů podle Cont, znaménko toku (ask maker = buy), poločas rozpadu. PASS.
 - `record.py` přehraje train enginem (kniha z prefixu, `end_us` = konec train, žádné příkazy) a vzorkuje mřížku 100 ms: bod g dostane stav po posledním eventu s časem ≤ g. 71 999 bodů, 34 s.
+- **Odchylka od registrace:** hypotéza uvádí `ret1`, `ret5` = mid(t) − mid(t−1 s / 5 s). Implementace místo toho používá `dev1`, `dev5` = mid(t) − časově vážená EMA mid (τ 1 s / 5 s), kvůli O(1) online výpočtu bez historie. Jde o jiný (vyhlazený) momentum příznak; změna proběhla před fitem a výsledky se vztahují k `dev1`/`dev5`.
 - `fit.py`: purge fit řádků s labelem přes hranici 80 min, standardizace a ridge jen na fit bloku, export koeficientů v surových jednotkách (`pred = intercept + Σ coef·x`).
 - Struktura trhu z train mřížky: spread 1 tick v 93.0 %, 2 ticky 6.9 %, ≥3 jen 0.07 % → jednotickové zlepšení C001 se téměř neuplatní; C001 v praxi kotuje na touch ve frontě. Mid 9 997.5–10 094.5.
 
