@@ -197,3 +197,7 @@ Sol-TOX2 (gpt-6.1-sol/low) dokončil v2 implementaci dřív, než dorazilo zruš
 ### D3 — historie flagů (Luna-D3 gpt-6-luna/xhigh, `b13b62a`, `research/r2_toxicity_model_20261107/d3_flags_history.md`)
 
 Zaznamenáno: na R1 train okně c (single window, pevný HB1 prediktor) kauzální FLIP 54 576, FLIP s deadbandem 107 168, LIM_K=1 105 684 vs HB1 117 003; i s orákulem (MIX=1) všechny pod HB1 (90 621 / 202 913 / 222 963 vs 234 481) — restriktivní politiky ztrácely snížením flip/spread-capture objemu. Žádný ze 44 R2 runner běhů tyto flagy nezapnul. Interpretace: R1 důkaz mluví proti oddělení směrové pozice od spread capture; na R2 netestováno. Návrh 0–1 nastavení dělá Opus-C.
+
+### D4 doplněk — purged-K-fold B vs A (souběžná kampaň, revize 14, na náš návrh; doplňková diagnostika, ne benchmark)
+
+B (`tsl0_e2_vol21s1`, A + VOL21 jen při spread 1) PK `20261107T205417000973Z-ff88833c3cf6` = 95922.48, bloky [28257, 14239, 26905, 9762, 16760]. B − A po blocích [+1674, −1034, +15233, +2302, −915]; mimo blok 3 (obsahuje F2 epizodu) součet +2027, kladné 2/4 → podle jejich předem daného pravidla **nejisté**. Purged K-fold trénuje i na budoucnosti a není OOS. Shrnutí D4: spread-1 volatilitní efekt (33 % zisku VOL21 nad TSL0) je převážně jedna epizoda; mimo ni malý a smíšený. Robustní část zisku VOL21 je statické rozšíření při spread ≥ 2.
