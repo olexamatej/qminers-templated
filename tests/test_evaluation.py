@@ -68,6 +68,36 @@ class Evaluation(unittest.TestCase):
     def evaluate(self, **kwargs):
         return run_evaluation(self.store, config=self.config, attribution=fixtures.ATTRIBUTION, **kwargs)
 
+    def test_execution_observer_keeps_fold_results_and_publishes_bound_sidecars(self):
+        from experiment_tools.store import digest
+        self.ready("from simulator.strategy import BaseStrategy\n"
+            "from simulator.models import OrderRequest, Side, OrderType\n"
+            "class Strategy(BaseStrategy):\n"
+            " def __init__(self):\n  super().__init__()\n  self.sent=False\n"
+            " def on_order_book_change(self,snapshot,trades):\n"
+            "  if snapshot.asks and not self.sent:\n"
+            "   self.sent=True\n"
+            "   self.send_order(OrderRequest(side=Side.BUY,price=101,quantity=2,order_type=OrderType.IOC))\n")
+        off = self.evaluate()
+        on = self.evaluate(spec=EvaluationSpec(observe_execution=True))
+        self.assertEqual(self.outcome(off)['status'], 'completed')
+        self.assertEqual(self.outcome(on)['status'], 'completed', self.outcome(on))
+        self.assertEqual(self.outcome(off)['metrics'], self.outcome(on)['metrics'])
+        for i in range(1, 6):
+            a, b = (self.store.run_dir(run) / 'folds' / str(i) for run in (off, on))
+            self.assertEqual(read_json(a / 'result.json'), read_json(b / 'result.json'))
+            self.assertEqual((a / 'pnl.csv').read_bytes(), (b / 'pnl.csv').read_bytes())
+            self.assertFalse((a / 'execution.json').exists())
+            observed = read_json(b / 'execution.json')
+            self.assertEqual((observed['run'], observed['fold']), (on, i))
+            self.assertEqual(observed['source_sha256'], self.candidate.source_sha256)
+            self.assertEqual(observed['actions'], {'submit': 1})
+            self.assertEqual(observed['filled_lots'], 2)
+            self.assertEqual(observed['fill_matches'], 1)
+            self.assertEqual(read_json(b / 'outcome.json')['output_sha256']['execution.json'],
+                             digest(b / 'execution.json'))
+        self.assertEqual(compare(self.store, [on], off)['rows'][1]['delta_pnl'], 0)
+
     def test_default_cli_runs_five_future_folds_and_keeps_reserves_closed(self):
         self.ready()
         proc = subprocess.run([sys.executable, str(fixtures.PROJECT / 'experiment.py'), '--root', str(self.root),
@@ -163,15 +193,17 @@ class Evaluation(unittest.TestCase):
         self.ready()
         run=self.evaluate()
         for field,identifier in (('experiment_tools/workflow.py','display-only'),
-                                 ('experiment_tools/evaluation.py','execution-changed')):
+                                 ('experiment_tools/evaluation.py','execution-changed'),
+                                 ('experiment_tools/execution_observer.py','observer-changed')):
             request=copy.deepcopy(self.store.request(run))
             request['id']=identifier
             request['candidate']['source_sha256'][field]='a'*64
             publish(self.store.run_dir(identifier)/'request.json',json_bytes(request))
             publish(self.store.run_dir(identifier)/'outcome.json',json_bytes(self.outcome(run)))
         self.assertEqual(compare(self.store,['display-only'],run)['rows'][1]['delta_pnl'],0)
-        with self.assertRaisesRegex(ValueError,'execution_source'):
-            compare(self.store,['execution-changed'],run)
+        for identifier in ('execution-changed', 'observer-changed'):
+            with self.assertRaisesRegex(ValueError,'execution_source'):
+                compare(self.store,[identifier],run)
 
     def test_parallel_folds_publish_the_same_records_as_sequential_folds(self):
         self.ready('from simulator.strategy import BaseStrategy\n'
@@ -191,6 +223,12 @@ class Evaluation(unittest.TestCase):
             profile = read_json(directory / 'performance.json')
             self.assertEqual(profile['fold_workers'], int(jobs))
             self.assertGreater(profile['seconds']['folds_wall'], 0)
+            for name in list(records[jobs]):
+                if name.endswith('/metadata.json'):
+                    metadata = json.loads(records[jobs][name])
+                    self.assertGreaterEqual(metadata.pop('runtime_seconds'), 0)
+                    self.assertGreater(metadata.pop('process_max_rss_kib'), 0)
+                    records[jobs][name] = metadata
             records[jobs]['evaluation_result.json'] = (directory / 'evaluation_result.json').read_bytes()
         self.assertEqual(records['1'], records['5'])
 
