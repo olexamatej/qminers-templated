@@ -1,0 +1,60 @@
+from pathlib import Path
+import unittest
+
+from experiment_tools.forecast_observer import ForecastObserver
+from simulator.main import load_strategy_from_file
+from simulator.models import BookOrderView, OrderBookSnapshot, Side
+
+PATH = Path(__file__).resolve().parents[1] / 'strategies/hybrid_mm_hb8.py'
+
+
+def features(s, now, bid):
+    book = OrderBookSnapshot(now, [BookOrderView('b', Side.BUY, bid, 200, 'market')],
+                             [BookOrderView('a', Side.SELL, bid + 1, 150, 'market')])
+    s.robust_values = s._robust(now, [])
+    s.ext = s._extra(book, [], bid, bid + 1, 200, 150, 1, 1)
+    return s._features(now, bid, bid + 1, 200, 150, 0, 0, 1, 1, [])
+
+
+class ForecastTests(unittest.TestCase):
+    def test_same_timestamp_endpoint_is_finalized_only_after_all_updates(self):
+        s = load_strategy_from_file(PATH)
+        observer = ForecastObserver(s, (0, 2000000))
+        for now, bid in [(0, 100), (5000, 110), (1005000, 120), (1005000, 121)]:
+            features(s, now, bid)
+        self.assertEqual(observer.result()['overall']['labels']['count'], 0)
+        features(s, 1006000, 130)
+        result = observer.result()
+        self.assertEqual(result['overall']['labels']['count'], 1)
+        self.assertEqual(result['overall']['labels']['mean_move'], 11)
+        self.assertEqual(result['unmatured_labels'], 1)
+        self.assertEqual(result['overall']['sample_count'], 2)
+
+    def test_instrumentation_and_future_perturbation_preserve_prior_predictions(self):
+        plain, observed, perturbed = (load_strategy_from_file(PATH) for _ in range(3))
+        observer = ForecastObserver(observed, (0, 2000000))
+        other = ForecastObserver(perturbed, (0, 2000000))
+        prefix = [(0, 100), (100000, 101), (200000, 99), (300000, 102)]
+        for now, bid in prefix:
+            expected = features(plain, now, bid)
+            self.assertEqual(features(observed, now, bid), expected)
+            self.assertEqual(features(perturbed, now, bid), expected)
+        before = observer.result()['overall']['moments']
+        self.assertEqual(before, other.result()['overall']['moments'])
+        features(perturbed, 400000, 200)
+        self.assertEqual(observer.result()['overall']['moments'], before)
+        self.assertEqual(observed.feature_x, plain.feature_x)
+        self.assertEqual(observed.transfer_pending, plain.transfer_pending)
+
+    def test_empty_and_unmatured_windows_have_no_fabricated_label_metrics(self):
+        s = load_strategy_from_file(PATH)
+        observer = ForecastObserver(s, (1350000041, 1800000032))
+        result = observer.result()
+        self.assertEqual(result['overall']['sample_count'], 0)
+        self.assertIsNone(result['overall']['labels']['mse'])
+        features(s, 1350000041, 100)
+        result = observer.result()
+        self.assertEqual(result['unmatured_labels'], 1)
+        self.assertEqual(result['overall']['tail']['count'], 0)
+        self.assertIsNone(result['overall']['tail']['mean_signed_move'])
+        self.assertEqual(result['blocks_300s']['4']['score_interval_us'], [1350000041, 1500000000])

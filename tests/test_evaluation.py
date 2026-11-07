@@ -194,14 +194,15 @@ class Evaluation(unittest.TestCase):
         run=self.evaluate()
         for field,identifier in (('experiment_tools/workflow.py','display-only'),
                                  ('experiment_tools/evaluation.py','execution-changed'),
-                                 ('experiment_tools/execution_observer.py','observer-changed')):
+                                 ('experiment_tools/execution_observer.py','observer-changed'),
+                                 ('experiment_tools/forecast_observer.py','forecast-changed')):
             request=copy.deepcopy(self.store.request(run))
             request['id']=identifier
             request['candidate']['source_sha256'][field]='a'*64
             publish(self.store.run_dir(identifier)/'request.json',json_bytes(request))
             publish(self.store.run_dir(identifier)/'outcome.json',json_bytes(self.outcome(run)))
         self.assertEqual(compare(self.store,['display-only'],run)['rows'][1]['delta_pnl'],0)
-        for identifier in ('execution-changed', 'observer-changed'):
+        for identifier in ('execution-changed', 'observer-changed', 'forecast-changed'):
             with self.assertRaisesRegex(ValueError,'execution_source'):
                 compare(self.store,[identifier],run)
 
