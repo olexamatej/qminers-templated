@@ -1,0 +1,41 @@
+# R2 hypothesis graph · offline dashboard
+
+Jeden HTML soubor zobrazuje graf hypotéz, rozhodovací tabulku osmi aktuálních R2-refit běhů, omezení interpretace a oddělenou historii s fixed R1 vahami.
+
+## Soubory
+
+- `graph.html` — samostatné HTML; CSS, JavaScript i SVG jsou vložené, bez CDN a bez síťového načítání.
+- `build_graph_html.py` — generátor z read-only zdrojového checkoutu.
+
+## Obnovení po nových výsledcích
+
+Ve výchozím nastavení skript čte zdroje z checkoutu `research-r2-information-first`. Spusť jej interpreterem z L:
+
+```bash
+/home/dev/.t3/worktrees/qminers-templated/research-r2-information-first/.venv/bin/python \
+  research/r2_graph_html_20261107/build_graph_html.py
+```
+
+Jiný zdrojový checkout lze zadat přes `--source-root`; výstup přes `--output`:
+
+```bash
+L=/absolute/path/to/research-r2-information-first
+"$L/.venv/bin/python" research/r2_graph_html_20261107/build_graph_html.py \
+  --source-root "$L" \
+  --output research/r2_graph_html_20261107/graph.html
+```
+
+Generátor načte `graph.json`, experimentální `README.md` a `experiments/runs/<id>/folds/<k>/outcome.json`. Aktuální HB5, TSL0 a TSL0+VOL21 odkazy bere z `graph.json`. RAND20 a side-only varianty vybírá z výsledkové části README po scope změně v 20:25 UTC. VOL18 a VOL36.5 mají své refit běhy zapsané v řádku citlivosti prahu před touto změnou; skript z dvojice fixed/refit záměrně vybere pouze `refit`. Před sestavením ověří, že každý aktuální běh má pět dokončených foldů a že součty HB5, TSL0 a TSL0+VOL21 souhlasí s benchmarkem v grafu.
+
+Nové varianty přidávej do `CURRENT_ORDER`, `get_current_run_refs` a `DECISION_NOTES` v generátoru, pokud se nedrží některého z již rozpoznávaných řádků reportu. Tím zůstávají popisky a rozhodovací výklad výslovné; PnL a foldy se vždy načítají z run záznamů. Historické fixed-R1 řádky jsou samostatně uvedené v `HISTORY_RUNS` a nikdy se nepřimíchávají do aktuální tabulky.
+
+## Interakce
+
+- Kliknutí na uzel otevře jeho pozorování, evidenční cesty a další krok.
+- Tvar značky odpovídá druhu uzlu; barva odpovídá sjednocenému statusu. Nejednoznačné zdrojové stavy (`mixed`, `refined` a volný text bez jednoznačného statusu) se zobrazují jako `inconclusive`, respektive `done` u `refined`.
+- Hledání a tlačítka filtrují uzly grafu. Přepínač mění světlé/tmavé téma.
+- Historie fixed R1 vah je v samostatné rozbalovací sekci.
+
+## Ověření vytvoření
+
+Při vytvoření byl generátor spuštěn interpreterem L. Běh ověřil 8 aktuálních runů, 29 uzlů a 6 historických fixed-R1 runů; výsledná čísla jsou sestavena z pěti foldových `outcome.json` souborů každého běhu. Attribution: **Dominik Huml / gpt-6-luna / xhigh**.
