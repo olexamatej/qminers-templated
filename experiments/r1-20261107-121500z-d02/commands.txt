@@ -8,5 +8,5 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/pe
 # Derived artifacts only; no second source scan.
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python -B experiments/r1-20261107-121500z-d02/verify_artifacts.py logs/campaign/d02/train-v1 > experiments/r1-20261107-121500z-d02/artifact-verification.json
 # Scope/integrity checks.
-git diff --check
+git -c core.whitespace=cr-at-eol diff --check c13159c HEAD -- . ':!experiments/r1-20261107-121500z-d02/project-verification.txt'
 git diff --exit-code c13159c -- simulator experiment.py experiments/datasets experiments/hypotheses experiments/configs

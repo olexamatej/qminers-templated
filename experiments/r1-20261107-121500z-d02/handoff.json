@@ -65,9 +65,9 @@
       }
     },
     {
-      "command": "git diff --check; git diff --exit-code c13159c -- simulator experiment.py experiments/datasets experiments/hypotheses experiments/configs",
+      "command": "git -c core.whitespace=cr-at-eol diff --check c13159c HEAD -- . ':!experiments/r1-20261107-121500z-d02/project-verification.txt'; git diff --exit-code c13159c HEAD -- simulator experiment.py experiments/datasets experiments/hypotheses experiments/configs",
       "exit_code": 0,
-      "result": "No whitespace errors; frozen paths unchanged"
+      "result": "Code/docs pass. Original CSV proofs retain standard CRLF. Raw project test transcript excluded from whitespace check because upstream Dash warning text contains trailing spaces. Default whole-diff whitespace check flags those original evidence bytes. Frozen paths unchanged."
     }
   ],
   "artifact_schema": {
