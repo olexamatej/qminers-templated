@@ -1,0 +1,159 @@
+[
+{
+"name": "e2_inc0.1_red0.4",
+"params": {
+"EDGE2": 1.0,
+"PULL_INC_TH": 0.1,
+"PULL_RED_TH": 0.4
+}
+},
+{
+"name": "e2_inc0.1_red0.5",
+"params": {
+"EDGE2": 1.0,
+"PULL_INC_TH": 0.1,
+"PULL_RED_TH": 0.5
+}
+},
+{
+"name": "e2_inc0.1_red0.6",
+"params": {
+"EDGE2": 1.0,
+"PULL_INC_TH": 0.1,
+"PULL_RED_TH": 0.6
+}
+},
+{
+"name": "e2_inc0.2_red0.4",
+"params": {
+"EDGE2": 1.0,
+"PULL_INC_TH": 0.2,
+"PULL_RED_TH": 0.4
+}
+},
+{
+"name": "e2_inc0.2_red0.5",
+"params": {
+"EDGE2": 1.0,
+"PULL_INC_TH": 0.2,
+"PULL_RED_TH": 0.5
+}
+},
+{
+"name": "e2_inc0.2_red0.6",
+"params": {
+"EDGE2": 1.0,
+"PULL_INC_TH": 0.2,
+"PULL_RED_TH": 0.6
+}
+},
+{
+"name": "e2_inc0.3_red0.4",
+"params": {
+"EDGE2": 1.0,
+"PULL_INC_TH": 0.3,
+"PULL_RED_TH": 0.4
+}
+},
+{
+"name": "e2_inc0.3_red0.5",
+"params": {
+"EDGE2": 1.0,
+"PULL_INC_TH": 0.3,
+"PULL_RED_TH": 0.5
+}
+},
+{
+"name": "e2_inc0.3_red0.6",
+"params": {
+"EDGE2": 1.0,
+"PULL_INC_TH": 0.3,
+"PULL_RED_TH": 0.6
+}
+},
+{
+"name": "e2_inc0.4_red0.4",
+"params": {
+"EDGE2": 1.0,
+"PULL_INC_TH": 0.4,
+"PULL_RED_TH": 0.4
+}
+},
+{
+"name": "e2_inc0.4_red0.5",
+"params": {
+"EDGE2": 1.0,
+"PULL_INC_TH": 0.4,
+"PULL_RED_TH": 0.5
+}
+},
+{
+"name": "e2_inc0.4_red0.6",
+"params": {
+"EDGE2": 1.0,
+"PULL_INC_TH": 0.4,
+"PULL_RED_TH": 0.6
+}
+},
+{
+"name": "e2_i20_r60_frac0.5",
+"params": {
+"EDGE2": 1.0,
+"PULL_INC_TH": 0.2,
+"PULL_RED_TH": 0.6,
+"INV_PULL_FRAC": 0.5
+}
+},
+{
+"name": "e2_i20_r60_frac0.8",
+"params": {
+"EDGE2": 1.0,
+"PULL_INC_TH": 0.2,
+"PULL_RED_TH": 0.6,
+"INV_PULL_FRAC": 0.8
+}
+},
+{
+"name": "e2_i20_r60_frac1.0",
+"params": {
+"EDGE2": 1.0,
+"PULL_INC_TH": 0.2,
+"PULL_RED_TH": 0.6,
+"INV_PULL_FRAC": 1.0
+}
+},
+{
+"name": "e2_i20_r60_imp0.2",
+"params": {
+"EDGE2": 1.0,
+"PULL_INC_TH": 0.2,
+"PULL_RED_TH": 0.6,
+"IMP_RED_TH": 0.2
+}
+},
+{
+"name": "e2_i20_r60_imp0.4",
+"params": {
+"EDGE2": 1.0,
+"PULL_INC_TH": 0.2,
+"PULL_RED_TH": 0.6,
+"IMP_RED_TH": 0.4
+}
+},
+{
+"name": "i20_r60_frac0.5",
+"params": {
+"PULL_INC_TH": 0.2,
+"PULL_RED_TH": 0.6,
+"INV_PULL_FRAC": 0.5
+}
+},
+{
+"name": "i20_r60_imp0.2",
+"params": {
+"PULL_INC_TH": 0.2,
+"PULL_RED_TH": 0.6,
+"IMP_RED_TH": 0.2
+}
+}
+]
