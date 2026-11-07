@@ -1,0 +1,30 @@
+{
+  "run": "20261107T132546744911Z-d11c187f0077",
+  "status": "PASS",
+  "cap": 20,
+  "checks": 13528,
+  "extrema": {
+    "buy_upper": 20,
+    "sell_lower": -20
+  },
+  "peak_abs_filled_inventory": 20,
+  "violations": [],
+  "cancel_counts": {
+    "cancel_failed": 52,
+    "cancel": 5975
+  },
+  "terminal_remaining": {
+    "B": 40,
+    "A": 0
+  },
+  "terminal_inventory": -20,
+  "terminal_cash": 230528,
+  "hashes": {
+    "run.jsonl": "3ff7bb9bddf4cb83088a734ab270193500c4913e99d83d038b6ad2126870c983",
+    "events.csv": "910f3d9af44d2a6768bb718176759d41efbb0dd307ea31349265a982f93d26ef",
+    "fills.csv": "20ae0687795f90e7c53cd178e2829499cb7411514635ab54f8641889a8868400",
+    "book_deltas.csv": "880b46ed781b26ea65d24b33efb8cd00426ea77d2b8057f49c0a5f84918e135d"
+  },
+  "rule": "Reserve at submission; fills transfer remaining to inventory; release cancels only on confirmed event; no release on cancel_failed. Verify at every send; other transitions cannot increase directional worst-case bounds.",
+  "same_timestamp": "Own fills follow run seq; confirmed cancels preceding add_sent in events row order apply before that submission. Cancel quantities reconcile exactly."
+}
