@@ -1,0 +1,66 @@
+{
+  "ready": true,
+  "checks": [
+    {
+      "name": "python",
+      "ok": true,
+      "detail": "3.13.15"
+    },
+    {
+      "name": "pydantic",
+      "ok": true,
+      "detail": "2.14.3; expected >=2.8.0"
+    },
+    {
+      "name": "numpy",
+      "ok": true,
+      "detail": "2.5.4; expected ==2.5.4"
+    },
+    {
+      "name": "pandas",
+      "ok": true,
+      "detail": "3.0.6; expected ==3.0.6"
+    },
+    {
+      "name": "scipy",
+      "ok": true,
+      "detail": "1.18.1; expected ==1.18.1"
+    },
+    {
+      "name": "scikit-learn",
+      "ok": true,
+      "detail": "1.9.1; expected ==1.9.1"
+    },
+    {
+      "name": "dash",
+      "ok": true,
+      "detail": "4.5.0; expected >=4.3.0"
+    },
+    {
+      "name": "plotly",
+      "ok": true,
+      "detail": "6.9.0; expected >=6.8.0"
+    },
+    {
+      "name": "plotly-resampler",
+      "ok": true,
+      "detail": "0.11.1; expected >=0.11.0"
+    },
+    {
+      "name": "pytz",
+      "ok": true,
+      "detail": "2026.6; expected >=2026.3.post1"
+    },
+    {
+      "name": "dataset:88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "ok": true,
+      "detail": "/home/dev/.t3/worktrees/qminers-templated/t3-3d27b1b7/data/snapshots/88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4.csv"
+    }
+  ],
+  "git": {
+    "root": "/home/dev/.t3/worktrees/qminers-templated/t3-3d27b1b7",
+    "head": "0449c50ca69433d4e902127be00166af366f612a",
+    "branch": "t3/ifj-ablation-attribution",
+    "tracked_changes": "M experiments/r2-20261107-230000z-gauntlet-ablations/README.md"
+  }
+}
