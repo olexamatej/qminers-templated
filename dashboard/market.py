@@ -8,6 +8,9 @@ from .sources import read_bytes, read_json, SERIES_LIMIT
 
 DATASET = 'dd4e00e281abe50c9a19e16c147ccbc0b5b69835fee567f00136402ef1e01d08'
 ROUND1 = '362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940'
+ROUND2 = '88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4'
+# The current round's tape; the dashboard lists it first and opens it by default.
+CURRENT = ROUND2
 # Pinned independently of the manifest: a rebuilt grid must be re-registered here.
 ARTIFACTS = {
     DATASET: {'directory': 'research/market_grid_20261107/replacement-tape-20261107',
@@ -17,6 +20,10 @@ ARTIFACTS = {
     ROUND1: {'directory': 'research/market_grid_20261107/round-1-public-20261107',
              'grid': 'cbbcd4fc6c0603fbeb33bebdedf9c5ab14e5212c9b65c460af46d43ea71ed80c',
              'points': 7199, 'end_us': 7200000000},
+    # Round 2 rules: charts on train only (first 3600 s).
+    ROUND2: {'directory': 'research/market_grid_20261107/round-2-public-20261107',
+             'grid': '0e8c2b3631b520bb0b018e937843ba79e4a9eb46a6196e821793479a9767921b',
+             'points': 3599, 'end_us': 3600000000},
 }
 FIELDS = ('mid', 'bid', 'ask', 'spread', 'bid_q', 'ask_q', 'bid_visible', 'ask_visible',
           'imbalance', 'trades', 'volume', 'signed_volume', 'ofi')

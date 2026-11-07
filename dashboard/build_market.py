@@ -4,7 +4,7 @@
 
 The grid is a descriptive view of the public book, not a signal. Every row is the
 state after the last event at or before `t_s`; per-second counters cover (t-1, t].
-Round 1 rules allow charts only on train, so `--through` defaults to train and the
+Round rules allow charts only on train, so `--through` defaults to train and the
 reserved test segment is always refused. Register the printed hash in market.py.
 """
 import argparse
