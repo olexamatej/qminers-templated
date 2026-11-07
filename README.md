@@ -157,6 +157,17 @@ Debug logging and wrapped callbacks retain the full public snapshot feed.
 
 Set `QMINERS_PYTHON=1` to run the Python reference. Changes to accelerator source
 files invalidate the build and select the reference until you rebuild.
+
+Compiled extensions are cached in `~/.cache/qminers-native/` (or
+`$XDG_CACHE_HOME`), keyed by the SHA-256 of every accelerator source plus the
+Python, Cython, NumPy, setuptools and compiler versions and flags. A rebuild with
+an unchanged key copies the cached binaries in about 0.3 s instead of recompiling
+for about 25 s. The runner rebuilds each captured run tree, so every runner
+run gets this saving. Parallel builds of the same key wait for a single compile.
+Any source or toolchain change produces a new key, which triggers a full
+compile. The cache keeps the 8 most recently used builds. Set
+`QMINERS_NATIVE_CACHE=<dir>` to move it, or `QMINERS_NATIVE_CACHE=off` to always
+compile.
 Measure replay time in separate processes and check matching results:
 
 ```bash

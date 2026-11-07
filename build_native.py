@@ -1,16 +1,25 @@
 """Build the optional local accelerator from the reference Python source."""
 
 import ast
+import contextlib
 import copy
 import hashlib
+import json
 from pathlib import Path
+import platform
 import re
 import os
+import shlex
 import shutil
+import subprocess
+import sys
+import sysconfig
 import tempfile
 
+import Cython
 import numpy as np
 from Cython.Build import cythonize
+import setuptools
 from setuptools import Extension, setup
 
 ROOT = Path(__file__).resolve().parent
@@ -19,6 +28,90 @@ SOURCES = ['build_native.py', 'simulator/models.py', 'simulator/simulator.py', '
            'simulator/_models_native.pxd', 'simulator/_engine_native.pxd',
            'simulator/_strategy_native.pyx', 'simulator/_trend_native.pyx',
            'simulator/_engine_native_helpers.pxi']
+MODULES = ('_models_native', '_engine_native', '_strategy_native', '_trend_native')
+CACHE_KEEP = 8
+
+
+def cache_root():
+    """Binary cache shared by checkouts, worktrees and captured run trees; 'off' disables it."""
+    configured = os.environ.get('QMINERS_NATIVE_CACHE')
+    if configured is not None:
+        return None if configured.strip().lower() in ('', '0', 'off') else Path(configured)
+    return Path(os.environ.get('XDG_CACHE_HOME') or Path.home() / '.cache') / 'qminers-native'
+
+
+def toolchain():
+    """Inputs other than the hashed sources that can change the compiled extensions."""
+    def version(command):
+        try:
+            return subprocess.run([shlex.split(command)[0], '--version'], capture_output=True,
+                                  text=True, timeout=60).stdout
+        except (IndexError, OSError, subprocess.SubprocessError):
+            return None
+    compilers = {name: os.environ.get(name) or sysconfig.get_config_var(name) or '' for name in ('CC', 'CXX')}
+    return {'python': sys.version, 'cache_tag': sys.implementation.cache_tag, 'machine': platform.machine(),
+            'platform': sysconfig.get_platform(), 'ext_suffix': sysconfig.get_config_var('EXT_SUFFIX'),
+            'cython': Cython.__version__, 'numpy': np.__version__, 'setuptools': setuptools.__version__,
+            'config': {name: sysconfig.get_config_var(name) for name in
+                       ('CC', 'CXX', 'CFLAGS', 'CCSHARED', 'LDSHARED', 'LDCXXSHARED', 'OPT')},
+            'environment': {name: os.environ.get(name) for name in
+                            ('CC', 'CXX', 'CFLAGS', 'CXXFLAGS', 'CPPFLAGS', 'LDFLAGS', 'LDSHARED',
+                             'ARCHFLAGS', 'CYTHON_FORCE_REGEN')},
+            'compiler_versions': {name: version(command) for name, command in compilers.items()}}
+
+
+@contextlib.contextmanager
+def locked(path):
+    """Serialize identical builds so parallel runs wait for one compile instead of repeating it."""
+    try:
+        import fcntl
+        handle = open(path, 'a')
+    except (ImportError, OSError):
+        yield
+        return
+    with handle:
+        fcntl.flock(handle, fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(handle, fcntl.LOCK_UN)
+
+
+def cached_binaries(entry):
+    """Return verified cached binaries, or None for a missing, partial or corrupted entry."""
+    try:
+        binaries = json.loads((entry / 'meta.json').read_text())['binaries']
+        if sorted(binaries) != sorted(MODULES):
+            return None
+        for filename, expected in binaries.values():
+            if Path(filename).name != filename or hashlib.sha256((entry / filename).read_bytes()).hexdigest() != expected:
+                return None
+        os.utime(entry / 'meta.json')
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    return {module: entry / filename for module, (filename, _) in binaries.items()}
+
+
+def store_binaries(root, key, inputs, built):
+    staging = Path(tempfile.mkdtemp(dir=root, prefix='.staging-'))
+    try:
+        binaries = {}
+        for module, path in built.items():
+            shutil.copyfile(path, staging / path.name)
+            binaries[module] = [path.name, hashlib.sha256((staging / path.name).read_bytes()).hexdigest()]
+        (staging / 'meta.json').write_text(json.dumps({'inputs': inputs, 'binaries': binaries}, indent=1))
+        shutil.rmtree(root / key, ignore_errors=True)
+        os.rename(staging, root / key)
+    finally:
+        shutil.rmtree(staging, ignore_errors=True)
+    # Prune only cache entries, never unrelated directories under a user-chosen cache path.
+    entries = sorted((path for path in root.iterdir()
+                      if path.is_dir() and re.fullmatch(r'[0-9a-f]{64}', path.name)),
+                     key=lambda path: (path / 'meta.json').stat().st_mtime if (path / 'meta.json').exists() else 0,
+                     reverse=True)
+    for stale in entries[CACHE_KEEP:]:
+        if stale.name != key:
+            shutil.rmtree(stale, ignore_errors=True)
 
 
 def specialize_core(source, declarations):
@@ -260,11 +353,7 @@ def prepare_sources():
     (GENERATED / '_models_native.pxd').write_bytes((ROOT / 'simulator' / '_models_native.pxd').read_bytes())
 
 
-if __name__ == '__main__':
-    manifest = ROOT / 'simulator' / '_native_manifest.py'
-    manifest.unlink(missing_ok=True)
-    fingerprints = {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in SOURCES}
-    prepare_sources()
+def compile_extensions():
     extensions = [Extension(f'simulator.{name}', [str(GENERATED / f'{name}.py')],
                             extra_compile_args=['-O3', '-ffp-contract=off'])
                   for name in ('_models_native', '_engine_native')]
@@ -278,19 +367,47 @@ if __name__ == '__main__':
                                compiler_directives={'language_level': 3, 'annotation_typing': False,
                                                     'infer_types': True}),
           script_args=['build_ext'])
-    if any(hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != digest
-           for name, digest in fingerprints.items()):
-        raise RuntimeError('Native sources changed during the build; run it again.')
     command = distribution.get_command_obj('build_ext')
-    for extension in extensions:
-        built = Path(command.get_ext_fullpath(extension.name))
-        with tempfile.NamedTemporaryFile(dir=ROOT / 'simulator', delete=False) as temporary:
-            destination = Path(temporary.name)
-        try:
-            shutil.copyfile(built, destination)
-            os.replace(destination, ROOT / 'simulator' / built.name)
-        finally:
-            destination.unlink(missing_ok=True)
+    return {extension.name.rpartition('.')[2]: Path(command.get_ext_fullpath(extension.name))
+            for extension in extensions}
+
+
+if __name__ == '__main__':
+    manifest = ROOT / 'simulator' / '_native_manifest.py'
+    manifest.unlink(missing_ok=True)
+    fingerprints = {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in SOURCES}
+    prepare_sources()
+    # Binaries are reused only for identical source hashes and toolchain; any change recompiles.
+    inputs = {'sources': fingerprints, 'toolchain': toolchain()}
+    key = hashlib.sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest()
+    cache = cache_root()
+    try:
+        if cache is not None:
+            cache.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        cache = None
+    with locked(cache / f'.{key}.lock') if cache is not None else contextlib.nullcontext():
+        binaries = cached_binaries(cache / key) if cache is not None else None
+        if binaries is None:
+            binaries = compile_extensions()
+            if cache is not None:
+                try:
+                    store_binaries(cache, key, inputs, binaries)
+                except OSError as error:
+                    print(f'warning: native binary cache not updated: {error}', file=sys.stderr)
+        else:
+            print(f'Native extensions restored from cache {cache / key}')
+        if any(hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != digest
+               for name, digest in fingerprints.items()):
+            raise RuntimeError('Native sources changed during the build; run it again.')
+        for built in binaries.values():
+            with tempfile.NamedTemporaryFile(dir=ROOT / 'simulator', delete=False) as temporary:
+                destination = Path(temporary.name)
+            try:
+                shutil.copyfile(built, destination)
+                os.replace(destination, ROOT / 'simulator' / built.name)
+            finally:
+                destination.unlink(missing_ok=True)
     with tempfile.NamedTemporaryFile(mode='w', dir=manifest.parent, delete=False) as temporary:
         temporary.write(f'SOURCES = {fingerprints!r}\n')
         destination = Path(temporary.name)
