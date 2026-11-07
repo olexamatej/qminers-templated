@@ -365,6 +365,17 @@ New team baseline `strategies/insert_fair_mm.py` (IFJ): remote walk-forward **17
 23242 / 24831, penalty 250, run `20261107T213727609488Z-e844eec82313`), which supersedes every HB5/r2vol number in this
 report as a target. Section 3 above stays as history.
 
+### r2vol wrap-up (history, one table)
+
+| Stage | Remote total | Record |
+| --- | ---: | --- |
+| `hybrid_mm_hb5_r2vol` unchanged (team baseline then) | 97133 | reproduced by this experiment (`r1_parity`, `r2_parity2`) |
+| + `EDGE2 1.0` | 103573 | `r1_e2` (team number reproduced exactly) |
+| + calibrated skew weight (`CAL2_MODE 1, SKEW_K 0.5, HL 600`) | 106060 | run `20261107T212523601372Z-24e4ee9fe143` |
+| + `FAIR_K_S2 0.75`, `CAL2_HL 1200` — final r2vol freeze | **107157** | run `20261107T213219606828Z-5f3db658e4c2` |
+
+No further r2vol work was started after the PIVOT 2 message; the lead's later 111129 supersedes these numbers.
+
 **Port (`strategy_ifj.py`).** The same `_cal2` estimator as in section 2, default `CAL2_MODE = 0`, wired into the two
 *passive* uses of `pred`: the `FAIR_K` fair-value skew (`fair = mid + FAIR_K * (1 - K + K * slope_hat) * pred`) and the
 `PULL_TH` quote-cancel test (`slope_hat * pred` against the threshold). Takes, the volatility gate and the snipe keep the
