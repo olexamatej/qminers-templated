@@ -435,5 +435,14 @@
       "confidence": "evidence",
       "source": "Detected from the Claude Code session by experiment_tools.attribution.claude_code"
     }
+  ],
+  "r1-20261107-165500z-hb5-cross-validation": [
+    {
+      "member": "olexamatej",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "medium",
+      "confidence": "evidence",
+      "source": "Manual CV run request.json files; experiment_tools.attribution.resolve_attribution live-session output before registration"
+    }
   ]
 }

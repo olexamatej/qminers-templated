@@ -5,7 +5,7 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: olexamatej · gpt-6.1-sol · medium. Zpětně doplněno v [attribution.json](../attribution.json): Manual CV run request.json files; experiment_tools.attribution.resolve_attribution live-session output before registration.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
@@ -37,4 +37,20 @@ Use the native simulator with CLI competition settings, its prefix reconstructio
 
 ## 3. Results after running
 
-Not run. Preserve all 15 attempts, training coefficients/masks, source/data identities, sampled curves, metrics, failures, environment and exact commands. Report per-fold/aggregate results and distinguish duration effects. No strategy promotion or competition submission.
+All **15/15 validation runs** completed, followed by one frozen final replay. See the [comparison report](COMPARISON.md) for every fold, aggregate tables, regime diagnostics, limitations and reproduction commands. [Selected configuration](selected_configuration.json): unchanged HB5 trading rules with its forecast refitted on eligible observations in [0,9600), using the winning expanding protocol. Final replay PnL: **135233.00**, penalty 50.00, sampled drawdown 502.00. No tuning after final.
+
+All folds were profitable. Expanding averaged 70389.28 per 1200 s versus rolling 69321.60 (four paired wins, one identical first-fold tie). Purged K-Fold averaged 110931.83 per 1920 s and remains supplementary future-training evidence. Forward folds cover [3600,9600), while purged folds cover [0,9600); raw means are not directly comparable. Peak observed development inventory was 200, beyond the ±100 penalty-free band; penalties are included. Official private scores are unavailable.
+
+Decision: **archive** as a completed robustness study; no strategy promotion or competition submission. Earlier policy/feature selection and HB5 whole-tape access prevent claims of a pristine OOS test. The prior exposure cannot be repaired by a new split of the same data.
+
+Validation: 12 native split/replay tests and 9 Python-reference replay tests passed; the final combined split/replay/catalog suite passed 23 tests, and `catalog --check` reported no stale views. Saved audits recompute all training masks, check zero forbidden information overlap, source identity, competition settings, native backend and validation endpoints. Identical first expanding/rolling folds reproduce exactly. The final mask independently excludes every information endpoint at/after 9600 s. Engine source/tests establish prefix replay without strategy callbacks, price-time/FIFO matching, 5 ms pending actions, private inventory accounting, sweep markout and EOF drain; no engine changes were made.
+
+Engine references: `simulator/simulator.py:753` (`run` prefix/window behavior), `OrderBook` and matching methods (FIFO), `_activate_pending_orders_up_to` (latency/action order), `_private_notify` / `_notify_fill` and fill accounting (callbacks/inventory), `_mark_out_value` / `_mark_to_market_pnl` (sweep PnL), and `tests/test_replay_windows.py`. Risk/latency settings are explicit in every `request.json`; the implementation commit and captured policy snapshot identify the measured code. The original registered CSV SHA-256 is unchanged. Feature extraction retained 3528402 valid two-sided callbacks from development only; invalid-book callbacks are excluded consistently with the parent fitter.
+
+Reusable [timestamp split utilities](../../experiment_tools/time_splits.py), [runner](run.py), [method configurations](configs/), [post-evaluation reporter](report.py), [preflight attempts](preflight.json), [extraction metadata](extraction.json), and [run records](runs/20261107T165947217769Z/) are retained. Bulk training arrays remain ignored under `logs/hb5-cv-features/`; regenerate them with the runner. Custom-window records use the skill's manual format because the standard runner deliberately enforces the old partition. The generated index consequently reports zero central-runner runs and points here for the manual records; the immutable original dataset/final records were not altered.
+
+| UTC / attempt | Member / model / effort | Work and result |
+| --- | --- | --- |
+| 2026-11-07 16:55 / preregistration | olexamatej / gpt-6.1-sol / medium | Registered hypothesis and selection rule before measurements; implementation commit `4c81344`. |
+| 2026-11-07 16:59 / development batch | olexamatej / gpt-6.1-sol / medium | 15 successful actual-data runs, all positive. Initial directory-path preflight failure and native build retry retained in `preflight.json`. |
+| 2026-11-07 / final replay and audit | olexamatej / gpt-6.1-sol / medium | Expanding selected before opening final; 135233.00 PnL. No subsequent tuning; all masks audited. |
