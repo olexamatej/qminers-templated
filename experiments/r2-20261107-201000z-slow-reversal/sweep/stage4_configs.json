@@ -1,0 +1,69 @@
+[
+ {
+  "name": "pu_h5_p02",
+  "params": {
+   "EDGE2": 1.0,
+   "REV_MODE": 1,
+   "REV_K": 3.0,
+   "REV_PU": -0.02,
+   "REV_TGT": 50,
+   "REV_HOLD_US": 5000000
+  }
+ },
+ {
+  "name": "pu_h5_p05",
+  "params": {
+   "EDGE2": 1.0,
+   "REV_MODE": 1,
+   "REV_K": 3.0,
+   "REV_PU": -0.05,
+   "REV_TGT": 50,
+   "REV_HOLD_US": 5000000
+  }
+ },
+ {
+  "name": "pu_h5_p10",
+  "params": {
+   "EDGE2": 1.0,
+   "REV_MODE": 1,
+   "REV_K": 3.0,
+   "REV_PU": -0.1,
+   "REV_TGT": 50,
+   "REV_HOLD_US": 5000000
+  }
+ },
+ {
+  "name": "pu_h15_p05",
+  "params": {
+   "EDGE2": 1.0,
+   "REV_MODE": 1,
+   "REV_K": 3.0,
+   "REV_PU": -0.05,
+   "REV_TGT": 50,
+   "REV_HOLD_US": 15000000
+  }
+ },
+ {
+  "name": "pu_h5_p05_min4",
+  "params": {
+   "EDGE2": 1.0,
+   "REV_MODE": 1,
+   "REV_K": 3.0,
+   "REV_PU": -0.05,
+   "REV_TGT": 50,
+   "REV_HOLD_US": 5000000,
+   "REV_MIN": 4.0
+  }
+ },
+ {
+  "name": "pu_h5_mom_p05",
+  "params": {
+   "EDGE2": 1.0,
+   "REV_MODE": 1,
+   "REV_K": 3.0,
+   "REV_PU": 0.05,
+   "REV_TGT": 50,
+   "REV_HOLD_US": 5000000
+  }
+ }
+]

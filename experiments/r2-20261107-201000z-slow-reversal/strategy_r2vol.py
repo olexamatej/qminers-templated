@@ -174,6 +174,7 @@ class HybridTakeReplace(BaseStrategy):
     REV_TGT = 50              # cap on |T| (lots)
     REV_SK = 0.0              # fair skew (ticks): fair += REV_SK * (T - inv) / MAX_POS
     REV_CAP = 0               # 1: additionally bias per-side caps toward T (cap_side = MAX_POS - max(0, +-T))
+    REV_PU = 0.0              # pred shift while active: pred += REV_PU * M (drives fair, PULL_TH and TAKE too)
     REV_HOLD_US = 15_000_000  # REV_MODE 1: keep the skew this long after the gate releases
     REV_MIN = 0.0             # only skew when |M| >= this many ticks
 
@@ -242,6 +243,7 @@ class HybridTakeReplace(BaseStrategy):
         self.rev_until = -1
         self.rev_on_mid = 0.0
         self.rev_T_cur = 0.0
+        self.rev_M_cur = 0.0
         self.n_rev = 0
 
     # ----------------------------------------------------------------- features
@@ -423,12 +425,13 @@ class HybridTakeReplace(BaseStrategy):
             fair += self.FAIR_KF * fast
         if self.INV_SKEW:
             fair -= self.INV_SKEW * self.inv
-        if self.REV_MODE and (self.REV_SK or self.REV_CAP) and self.REV_K:
+        if self.REV_MODE and (self.REV_SK or self.REV_CAP or self.REV_PU) and self.REV_K:
             # Causal slow-reversal inventory target: skew fair toward T = clip(-REV_K * M, +-REV_TGT)
             # where M is the move during the last volatility episode (mode 1, held REV_HOLD_US after
             # release) or the plain trailing REV_WIN_US mid move (mode 2).
             M = 0.0
             self.rev_T_cur = 0.0
+            self.rev_M_cur = 0.0
             if self.REV_MODE == 1:
                 if now < self.rev_until:
                     M = self.rev_M
@@ -449,6 +452,7 @@ class HybridTakeReplace(BaseStrategy):
                     self.rev_qi = 0
             aM = M if M > 0 else -M
             if aM > 0 and aM >= self.REV_MIN:
+                self.rev_M_cur = M
                 T = -self.REV_K * M
                 tg = float(self.REV_TGT)
                 if T > tg:
@@ -458,6 +462,9 @@ class HybridTakeReplace(BaseStrategy):
                 self.rev_T_cur = T
                 if self.REV_SK:
                     fair += self.REV_SK * (T - self.inv) / self.MAX_POS
+        if self.REV_MODE and self.REV_PU and self.rev_M_cur:
+            # Slow signal as an extra additive forecast term (affects fair, PULL_TH, ENTRY and takes).
+            pred += self.REV_PU * self.rev_M_cur
 
         edge = self.EDGE if spread == 1 else self.EDGE2
         eb = es = edge
@@ -560,7 +567,7 @@ class HybridTakeReplace(BaseStrategy):
                     buy = 0
                     sell = 0
             else:
-                if self.vg_on and self.REV_MODE == 1 and (self.REV_SK or self.REV_CAP) and self.REV_K:
+                if self.vg_on and self.REV_MODE == 1 and (self.REV_SK or self.REV_CAP or self.REV_PU) and self.REV_K:
                     self.rev_M = mid - self.rev_on_mid
                     self.rev_until = now + self.REV_HOLD_US
                     self.n_rev += 1
