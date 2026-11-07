@@ -26,4 +26,8 @@ Protocol: remote experiment.py default five expanding folds, initial train fract
 Proposed, unverified: trigger on existing realized volatility; latch until volatility stays below entry threshold times reopening ratio continuously for dwell time. No future information or new forecast fitting. Existing execution, outstanding-order accounting, and limits unchanged. Disabled overlay must reproduce baseline exactly. All generated sources and full HTTP result records retained.
 
 ## 3. Results
-Not run. Decision pending.
+Completed 67 remote evaluations (335 folds), all native and successful. Baseline 97133; original HB5 9994.64; disabled control 97133 with exact fold parity. Best recovery-53: 97282 (+149, +0.153%), penalty 250 (same as baseline), one improved fold and four ties. Parameters: reopening ratio 1.0, calm dwell 250000 us, entry threshold 1.5. Best folds: 29014, 25885, 13601, 13240, 15542. This is a dwell-only result; a distinct lower reopening threshold did not beat baseline.
+
+Decision: archive. Predeclared four-fold improvement criterion failed. Longer withdrawal plausibly sacrifices useful calm-market participation; this explanation is a hypothesis. No promotion or organizer submission. No validation/test runs. Two focused latch tests pass; disabled full remote evaluation establishes parity. All attempted parameter sets, hashes, runtime, penalties, fills, volume and inventory are retained in [results.jsonl](results.jsonl), exact uploads in sources/, full API responses in remote/. Native backend is recorded in every remote outcome. Remote request/fit artifacts remain on the service, not exposed by this result endpoint.
+
+Attribution for all 67 runs: Padi142 / gpt-6-astra / medium. Source committed before measurement at 095b980. User subsequently flagged a newer Lukas result around 250k: not found in origin/main f522b2d; remote status lookup timed out. Do not claim this sweep establishes superiority to that run.
