@@ -132,6 +132,7 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [GLFT/AS + OFI](r1-20261107-160800z-native-port-glft-ofi/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | olexamatej · gpt-6.1-sol · medium | 5 |
 | [Decision-targeted models for HB3's touch / step-back choice](r1-20261107-161000z-hb-decision/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [HB3 execution, queue position and inventory dynamics](r1-20261107-161000z-hb-execution/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [HB3 with an online-adaptive forecast, plus overlay ideas](r1-20261107-161000z-hb-online/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->
 
