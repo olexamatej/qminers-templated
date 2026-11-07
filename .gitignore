@@ -11,3 +11,5 @@ data/*
 # Simulator output
 logs/*
 !logs/.gitkeep
+# Local implementation briefs for delegated research
+/olexa-plan/
