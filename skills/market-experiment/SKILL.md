@@ -5,7 +5,7 @@ description: Design, run, compare, document and archive Qminers Arena market pre
 
 # Market experiment
 
-Read `CORE_KNOWLEDGE.md`, `AGENTS.md` and `experiments/README.md` from the repository root first. Follow the competition constraints there. This skill lives in the repository and is explicitly routed from `AGENTS.md`; no global skill installation is needed.
+Read `CORE-KNOWLEDGE-AGENTIC.md`, `AGENTS.md` and `experiments/README.md` from the repository root first. Load only task-relevant sections of `CORE_KNOWLEDGE.md` for deeper context or source references; do not load it all by default. Follow the competition constraints there. This skill lives in the repository and is explicitly routed from `AGENTS.md`; no global skill installation is needed.
 
 ## Find the previous evidence
 
@@ -16,6 +16,8 @@ If a strategy already exists without a report, register its provenance and evide
 ## Register, then isolate
 
 Choose an ID `r<round>-<UTC timestamp>-<method>`, for example `r1-20261107-130000z-order-flow-imbalance`; use `r0` for playground. Before measuring, register its index row and initial `experiments/<id>/README.md` on `main`, copied from `experiments/TEMPLATE.md`. Fill the hypothesis, causal mechanism, baseline, data windows and success criterion. Results remain `not run`.
+
+A materially different hypothesis gets a new ID linked to its parent; parameter sweeps for the same hypothesis may share a report with separate run IDs. Develop and run experiment code on `experiments/<id>`, with registration/report metadata going directly to `main`.
 
 Check the current branch, worktrees and status. In a clean main worktree, stage only the index and your initial report and commit them, for example `docs(research): register order-flow imbalance experiment`. If `main` is being used elsewhere, make the registration in a separate worktree/branch and merge that documentation with `--no-ff`; do not switch or reset someone else's checkout. Do not stash or commit their files.
 
@@ -53,7 +55,7 @@ Commit the implementation before measuring, or preserve an exact diff as well as
 4. For a successful run, copy the original `result.json` and `metadata.json` from `logs/<id>/<run-id>/` into the run directory. For failure, keep the error, exit status and attempt/outcome note; do not create a fake result. Keep bulk logs/data ignored. If a conclusion depends on a curve, markout or diagnostic, preserve the compact supporting evidence too. Explorer diagnostics require a separate run without `--no-logs`.
 5. Measure the baseline on identical data/settings and link its run ID. Existing evidence may be reused only if its hashes, source and settings establish an exact match. Report the candidate/baseline PnL and delta, penalty, fills/volume, inventory and runtime; add prediction metrics for a predictive model. Record all sweep outcomes, not just the winner. A synthetic smoke run checks integration only.
 
-Complete the report's three required sections. Keep intended mechanisms, observed measurements and proposed explanations distinct. A positive local PnL is development evidence; the `pnl_se` field does not establish significance, and public validation is not private competition scoring. Follow the 30-minute checkpoint rule in `AGENTS.md` even when the run fails or the method does not improve.
+Complete the report's three required sections: **(1) hypothesis**, written before seeing results, with a baseline and falsifiable success criterion; **(2) what works and how**, including parameters, execution/risk behavior, reusable parts and failure modes; **(3) results after running**, with evidence and a decision. Keep intended mechanisms, observed measurements and proposed explanations distinct. Until measured, write `not run`; papers or another simulator do not substitute for this run. A positive local PnL is development evidence; the `pnl_se` field does not establish significance, and public validation is not private competition scoring. Follow the 30-minute checkpoint rule in `AGENTS.md` even when the run fails or the method does not improve.
 
 ## Decide and bring the record back to main
 
