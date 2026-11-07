@@ -1,6 +1,6 @@
 # r0-20261107-123500z-qas-inventory-price
 
-Status: planned / pending. Registered on isolated local integration main before measurements.
+Status: completed / archive (functional prototype; economics pending). Registered on isolated local integration main before measurements.
 Parent: r0-20261107-121533z-qas-inventory-price (unimplemented handoff registration); integration parent: handoff 01–08.
 
 ## Hypothesis
@@ -13,3 +13,9 @@ All new-data runs require manifest, origin/archive+CSV hash, access disclosure, 
 
 ## Actual results
 NOT RUN. Technical tests and actual-engine synthetic smoke pending. Economic new-data comparison NOT RUN. Full production resource limits and server sandbox unverified. No submission or push authorized.
+
+## Implemented mechanism and actual technical results
+
+`strategy.py`: standalone inventory-only maker, H90/soft25/qty1, provisional piecewise .025/.120 slopes and .30 tick hysteresis; `control.py`: same execution with both skew slopes0. Keep within ±(1+hysteresis) of continuous target; an unsafe crossing overrides keep. Targets are positive integers with passive clamp; price changes retire and wait for confirmation before re-entry. Size reduction uses confirmed FIFO-preserving modify. New-order and existing-residual room are separate calculations. Side reservations include pending sends, cancels and modifies, never net opposite sides. One slot/side; queue unknown stays None. Flags for volatility, queue toxicity, risk/speculative IOC exist but reject enabling until their separately tested contributions are integrated. Parameters are explicit constructor attributes; modify a copy, hash it and preregister any new trial. 18 tests run:17PASS,1 intentionally unsafe-cap test skipped because conservative validation prevents that send. Actual-engine tests cover per-match accounting, partial cancel/modify races, equal timestamp ordering, cutoff visibility, pending slots, existing cap, empty recovery and hysteresis. Control/candidate synthetic CLI +1/+1 only.
+
+Evidence: [integration technical04](../r0-20261107-123500z-integration-artifacts/evidence/technical-04/summary.json). Economic results on forthcoming user data: **NOT RUN**. No promotion.

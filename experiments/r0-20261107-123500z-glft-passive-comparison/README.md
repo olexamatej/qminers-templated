@@ -1,6 +1,6 @@
 # r0-20261107-123500z-glft-passive-comparison
 
-Status: planned / pending. Registered on isolated local integration main before measurements.
+Status: completed / archive (functional prototype; economics pending). Registered on isolated local integration main before measurements.
 Parent: r0-20261107-121533z-glft-passive-comparison (unimplemented handoff registration); integration parent: handoff 01–08.
 
 ## Hypothesis
@@ -13,3 +13,9 @@ All new-data runs require manifest, origin/archive+CSV hash, access disclosure, 
 
 ## Actual results
 NOT RUN. Technical tests and actual-engine synthetic smoke pending. Economic new-data comparison NOT RUN. Full production resource limits and server sandbox unverified. No submission or push authorized.
+
+## Implemented mechanism and actual technical results
+
+Standalone repaired `strategy.py`, own OFI-off/fixed-arrival `control.py`, and `simple.py` (one-lot H20 maker). Generic comparison CLI is `python -m finalization_tools.compare`. All use identical data/time/engine settings and cap20/qty1. Ladder/queue rules differ from simple maker, so its delta belongs to the whole candidate. Synthetic CLI simple/control/candidate PnL1/11/11, zero penalties. Full log role counts and endpoint observer parity retained. New-data economic comparison NOT RUN.
+
+Evidence: [integration technical04](../r0-20261107-123500z-integration-artifacts/evidence/technical-04/summary.json). Economic results on forthcoming user data: **NOT RUN**. No promotion.

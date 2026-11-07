@@ -1,6 +1,6 @@
 # r0-20261107-123500z-linear-l1-alpha
 
-Status: planned / pending. Registered on isolated local integration main before measurements.
+Status: completed / archive (functional prototype; economics pending). Registered on isolated local integration main before measurements.
 Parent: r0-20261107-121533z-linear-l1-alpha (unimplemented handoff registration); integration parent: handoff 01–08.
 
 ## Hypothesis
@@ -13,3 +13,9 @@ All new-data runs require manifest, origin/archive+CSV hash, access disclosure, 
 
 ## Actual results
 NOT RUN. Technical tests and actual-engine synthetic smoke pending. Economic new-data comparison NOT RUN. Full production resource limits and server sandbox unverified. No submission or push authorized.
+
+## Implemented mechanism and actual technical results
+
+Code: [`finalization_tools/learn.py`](../../finalization_tools/learn.py), [`features.py`](../../finalization_tools/features.py), local standalone execution template `template.py`. QI plus correctly signed exponentially accumulated OFI and market–market signed flow, both decayed with real dt, tau250ms and normalized by current L1 mean depth. Empty/crossed books reset state; dt0 has decay1. Fixed alpha1 ridge and single-QI ridge control fit standardization/intercept on train only. No nonlinear model or grid. Target mid(t+55ms)-mid(t+5ms), last observation <=target including all rows at equal target time; max staleness10ms. Empty observations and target>=segment end censor. Features see causal prefixes; labels never cross splits. 4 learning tests PASS including offline matrix/scalar/runtime parity for levels1/3. Synthetic model JSON and standalone files live in integration evidence; they are engineering examples, not user-data weights. CLI supports prepare/export/fit/runtime/score and paired comparison.
+
+Evidence: [integration technical04](../r0-20261107-123500z-integration-artifacts/evidence/technical-04/summary.json). Economic results on forthcoming user data: **NOT RUN**. No promotion.

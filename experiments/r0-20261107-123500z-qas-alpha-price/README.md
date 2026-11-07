@@ -1,6 +1,6 @@
 # r0-20261107-123500z-qas-alpha-price
 
-Status: planned / pending. Registered on isolated local integration main before measurements.
+Status: completed / archive (functional prototype; economics pending). Registered on isolated local integration main before measurements.
 Parent: r0-20261107-121533z-qas-alpha-price (unimplemented handoff registration); integration parent: handoff 01–08.
 
 ## Hypothesis
@@ -13,3 +13,9 @@ All new-data runs require manifest, origin/archive+CSV hash, access disclosure, 
 
 ## Actual results
 NOT RUN. Technical tests and actual-engine synthetic smoke pending. Economic new-data comparison NOT RUN. Full production resource limits and server sandbox unverified. No submission or push authorized.
+
+## Implemented mechanism and actual technical results
+
+Standalone `strategy.py` is the same QAS execution/risk engine with alpha_weight=.65. Its `control.py` is inventory-only. Aggregated best market volumes give QI; shift=.65*spread*QI/2 clipped±2.5 ticks. No OFI/flow/volatility/toxicity/IOC combination. 18 tests run:17PASS,1 conservative-cap skip. Paired synthetic official CLI +1/+1; no alpha economic inference.
+
+Evidence: [integration technical04](../r0-20261107-123500z-integration-artifacts/evidence/technical-04/summary.json). Economic results on forthcoming user data: **NOT RUN**. No promotion.
