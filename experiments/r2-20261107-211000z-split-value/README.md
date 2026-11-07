@@ -5,11 +5,13 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: Dominik Huml · gpt-6.1-sol · medium.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T210658242607Z-c58d35f23a70](../runs/20261107T210658242607Z-c58d35f23a70/outcome.json) | r2-20261107-211000z-split-value-baseline | Dominik Huml · gpt-6.1-sol · medium | 88ff641e / train / walk-forward | Dokončeno | 9994.64 | 45488 | 1009.36 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -51,3 +53,61 @@ Not run. Report byl sepsán před měřením.
 | UTC / pokus | Člen / model / effort | Akce | Výsledek |
 | --- | --- | --- | --- |
 | 2026-11-07 / registrace | Dominik Huml / gpt-6.1-sol / medium | Pevný pětičlenný grid, dva vnější prefixy a shodné finální fity | not run |
+
+### Doplňková ablace množství fit dat, před outer výsledky
+
+Před přečtením výsledků prvního outer okna přidáváme dvě předem pevné kontroly k otázce „víc dat pro fit“: na [60,80) minutách baseline FAIR_K=.75 s fitem 22.5 min proti 60 min; na [80,100) s fitem 60 min proti 80 min. Policy i účet shodné, mění se pouze trénovací prefix. Jde o doplňkovou diagnostiku, nemění primární kritérium ani výběr variant. Finální 100min fit nemá další veřejné budoucí okno pro takovou kontrolu.
+
+### Limity identifikace
+
+FAIR_K mění jen pasivní fair-value posun při spreadu 1; FAIR_K_S2=.3, takes a další použití forecastu zůstávají aktivní i při FAIR_K=0. Není to ablace odstranění forecastu ani široká optimalizace celé policy. Resubstituce skóruje celý prefix s jedním účtem, walk-forward jeho posledních 62.5 % s resetovanými účty/refity. Srovnáváme tyto praktické výběrové postupy jako celek; neizolujeme jen efekt budoucích vah od délky a resetů. Dvě následující okna jednoho již prozkoumaného trhu nemohou určit statisticky spolehlivého vítěze pro private. Zpětný výsledek modelu fitnutého na všech 100 minutách přímo neověříme na budoucích veřejných datech, která nemáme.
+
+## Naměřený závěr (2026-11-07)
+
+**V tomto omezeném testu se přínos ladění na celém dostupném prefixu neprokázal. Walk-forward měl prakticky stejný výsledek; samotné prodloužení fitu zhoršilo obě následující okna. Ani fit na celém R2 nevytvořil ziskovou variantu.**
+
+### Výběr parametrů a následující PnL
+
+| Dostupný prefix | FAIR_K podle training PnL | Následující PnL | FAIR_K podle walk-forward | Následující PnL | WF minus training výběr |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 60 min | 0.75 | -90931.91 | 0.75 | -90931.91 | +0.00 |
+| 80 min | 0.75 | -26151.75 | 1.125 | -25768.00 | +383.75 |
+
+Součet dvou resetovaných navazujících účtů: training výběr **-117083.66**, walk-forward **-116699.91**, rozdíl **+383.75**. Pevná baseline .75 měla shodný výsledek jako training selektor. Hypotéza o výhře WF v obou oknech nebyla podpořena: první je shodné a druhé lepší jen o 383.75. Dvě pozorování nezakládají významnost ani ekvivalenci metod.
+
+### Samotné množství fit dat
+
+| Fit kratší → delší | Hodnocené okno | PnL kratšího fitu | PnL delšího fitu | Změna |
+| --- | --- | ---: | ---: | ---: |
+| 22.5 → 60 min | 60–80 min | -83527.67 | -90931.91 | -7404.24 |
+| 60.0 → 80 min | 80–100 min | -22874.54 | -26151.75 | -3277.21 |
+
+Delší historie zde nepomohla. To samo neidentifikuje příčinu (změna režimu, model, execution) ani nevyvrací přínos dat pro jiný model.
+
+### Fit a zpětný replay na všech 100 minutách
+
+| FAIR_K | In-sample continuous PnL | Penalty již odečtena | Fills | Loty | Sampled drawdown |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.0 | -176466.57 | 4045.57 | 19977 | 1880370 | 206717.74 |
+| 0.375 | -100635.35 | 2929.35 | 16653 | 1654059 | 159778.45 |
+| 0.75 | -78993.75 | 3124.75 | 14990 | 1526757 | 141670.24 |
+| 1.125 | -94167.87 | 3134.87 | 13249 | 1374563 | 146764.94 |
+| 1.5 | -106765.91 | 2586.91 | 11878 | 1236154 | 153772.98 |
+
+Nejlepší in-sample FAIR_K=.75: **−78993.75**. Všech pět variant ztrácí i na pásce použité k fitu. Toto číslo není out-of-sample a nesrovnává se jako stejný účet se součtem outer nebo inner oken.
+
+### Rozhodnutí a evidence
+
+Rozhodnutí: **archive** jako diagnostika; žádná strategie povýšena, žádný submission. Výsledek nepodporuje hypotézu, že zde hlavní překážkou jsou splity nebo nedostatek dat pro HB25 fit. Doporučení: používat veřejné R2 k výzkumu všech období s časovým ověřováním; tvrzení „finální fit na všech datech je automaticky lepší“ tento test nepodpořil. Globální train-only default se tím nemění. Změna výzkumného protokolu pro jiné kampaně je samostatný krok.
+
+- [Strojový souhrn](runs/nested-v1/summary.json), [množství dat](runs/nested-v1/more-data.json), [audit](runs/nested-v1/verification.json). Každý z 77 ručních replayů má request, fit identitu, parametry, výsledek, metadata, PnL křivku, runtime a exit status. Source snapshot a prostředí jsou ve společném request/source. Všech pět variant v každém porovnání zůstalo zachováno.
+
+- [Canonical run](../runs/20261107T210658242607Z-c58d35f23a70/outcome.json): pět foldů přes `experiment.py run --config experiments/configs/r2-20261107-211000z-split-value-baseline.json --model gpt-6.1-sol --effort medium`, bez `--split`. Všech pět kompletních result JSON i koeficienty souhlasí přesně. Trénovací masky mají shodné vybrané řádky; celé mask hash se liší pouze délkou nulového suffixu extraction array, což audit ověřuje normalizací na délku canonical extraction, nikoli ignorováním rozdílu. Celkem tedy 77 diagnostických a 5 kontrolních skórovaných replayů.
+
+- `verify.py 20261107T210658242607Z-c58d35f23a70`: PASS, 77/77 receipts, obě volby zapsané před outer requesty, přepočet výběru a součtů, accounting identity, source/data identity, prefix containment. Tři existující `test_time_splits.py` testy a `test_evaluation.FitCausality` prošly (4/4); mutation test ověřuje nezměněný fit po změně budoucích labelů. Doctor READY, native backend aktivní.
+
+- Pro reprodukci použij existující Python 3.13 venv, `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1`; sestav native a obnov cache původního manifestu. Spusť `measure.py`, `more_data.py`, pak `verify.py <canonical-run-id>`. Cache velkých arrays je v ignorovaných `logs/<id>/features`; výsledky jsou uložené v reportu.
+
+| UTC / pokus | Člen / model / effort | Akce | Výsledek |
+| --- | --- | --- | --- |
+| 2026-11-07 / nested-v1 | Dominik Huml / gpt-6.1-sol / medium | 75 nested/full replayů + 2 fit-length kontroly, 5 canonical foldů | Archive: WF +383.75 proti training výběru; delší fit horší 2/2; full fit nejlepší −78993.75 |

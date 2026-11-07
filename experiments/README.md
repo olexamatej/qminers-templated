@@ -152,7 +152,7 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [R2 market anatomy: train-only latency, liquidity and signal diagnostics](r2-20261107-202500z-market-anatomy/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Dominik Huml · gpt-6.1-sol · medium | 0 |
 | [R2 perfect-foresight capacity: executable oracle and certified ceiling](r2-20261107-204500z-oracle-capacity/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Dominik Huml · gpt-6.1-sol · medium | 0 |
 | [Pre-jump thin-book side gate on HB5-R2vol](r2-20261107-210700z-prejump-thin-book/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
-| [R2: vyplatí se splity, nebo ladění na celé pásce?](r2-20261107-211000z-split-value/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [R2: vyplatí se splity, nebo ladění na celé pásce?](r2-20261107-211000z-split-value/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Dominik Huml · gpt-6.1-sol · medium | 1 |
 | [Předstih varování před skokem](r2-20261107-211500z-jump-risk/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Economic ablation of thin-book protection](r2-20261107-212100z-thin-book-pnl/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
