@@ -3,7 +3,15 @@
   "candidate": "r1-20261107-121500z-r31-C001",
   "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
   "hypothesis_revision": "r1-20261107-121500z-r31-r1",
-  "params": {},
-  "seed": 0,
+  "params": {
+    "buy_probability": 0.5,
+    "position_limit": 20,
+    "quantity": 1,
+    "quote_offset": 0,
+    "refresh_us": 100000,
+    "seed": 11,
+    "sell_probability": 0.5
+  },
+  "seed": 11,
   "strategy": "experiments/r1-20261107-121500z-r31/strategy.py"
 }
