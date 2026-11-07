@@ -1,5 +1,7 @@
 # Qminers trading hackathon starter
 
+**Start with [CORE_KNOWLEDGE.md](CORE_KNOWLEDGE.md)** for essential competition rules, exchange mechanics, submission limits and known discrepancies.
+
 ```
 strategies/   template_strategy.py, an empty strategy to copy and fill in; trend_follower.py, a simple working one
 data/         sample.csv.gz, a synthetic hour of trending prices to start on; the rounds downloaded from the website go here too (git-ignored)
@@ -84,6 +86,21 @@ class MyStrategy(BaseStrategy):
 `Side.BUY` / `Side.SELL`, `OrderType.LIMIT` / `OrderType.IOC`; prices and quantities are positive integers (prices in ticks).
 
 Submissions run on Python 3.13 with numpy 2.5.4, pandas 3.0.6, scipy 1.18.1 and scikit-learn 1.9.1 available, and are statically checked first: besides the standard library and those packages, import only `simulator.models` and `simulator.strategy.BaseStrategy`. Modules giving system, network, file, threading or introspection access (`os`, `sys`, `io`, `socket`, `subprocess`, `threading`, `importlib`, `inspect`, `gc`, ...), builtins like `open`/`eval`/`exec`/`getattr`/`type`, dunder attributes and `str.format` are rejected.
+
+## Submitting a strategy
+
+```bash
+python3 submit_strategy.py strategies/trend_follower.py
+```
+
+Paste your arena bearer token at the hidden prompt, or set `QMINERS_TOKEN` in
+your environment for unattended use. Get the token from an authenticated arena
+request in your browser's developer tools; do not commit it to the repository.
+The script uses only the Python standard library. It requests a fresh upload
+URL, uploads the file, then queues an evaluation and prints the API response.
+This queues a normal evaluation; it does not mark it as your final submission.
+If a request fails or times out, check the arena dashboard before retrying to
+avoid queuing a duplicate evaluation.
 
 ## Running a backtest
 
