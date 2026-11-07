@@ -52,3 +52,12 @@ Not run at registration. Exact sources must be committed before uploads. Test ca
 | UTC / attempt | Member / model / effort | Action | Result |
 | --- | --- | --- | --- |
 | 2026-11-07 20:40 / registration | Padi142 / gpt-6.1-sol / high | Freeze hypothesis, budget, fit recipe, risk rule and remote-only protocol | not run |
+
+### Remote evidence boundary
+
+The upload API returns run IDs, aggregate/fold metrics, native backend, engine settings and PnL-curve SHA-256 values. It does **not** export original worker requests, environment/source manifests, fit/feature interval receipts or PnL CSV bytes. Central `experiments/runs/<remote-run>/request.json` files in this campaign are explicitly labelled **client receipts**, with `evidence_origin=remote-http-client-receipt-v1`; they are not fabricated original worker requests. `remote-response.json` and `outcome.json` preserve the original API response and outcome; `source/strategy.py` is the exact uploaded file. Local immutable candidate manifests describe local source identities only. Remote originals remain on the allocated node. Source/environment compatibility beyond exported fields is unverified; no active promotion is justified from these partial receipts. The standard compare command will be attempted and its provenance limitation retained, rather than populating missing fields with guesses.
+
+| UTC / attempt | Member / model / effort | Action | Result |
+| --- | --- | --- | --- |
+| 2026-11-07 20:43–20:44 / five controls | Padi142 / gpt-6.1-sol / high | Native remote default HB25 expanding fits | IOC-all 29032.03; reference 27174; original 9994.64; accounting-only 26399. Disabled copy matches every fold metric and all five curve hashes. |
+| 2026-11-07 20:44 / frozen search | Padi142 / gpt-6.1-sol / high | Dispatch remaining 84 policies, up to 24 concurrent uploads | running; no parameter changes after results |
