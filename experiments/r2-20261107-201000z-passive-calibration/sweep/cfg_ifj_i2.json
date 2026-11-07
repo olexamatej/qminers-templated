@@ -1,0 +1,41 @@
+[
+{
+"name": "i2_fk065",
+"params": {
+"FAIR_K": 0.65
+}
+},
+{
+"name": "i2_fk07",
+"params": {
+"FAIR_K": 0.7
+}
+},
+{
+"name": "i2_fk08",
+"params": {
+"FAIR_K": 0.8
+}
+},
+{
+"name": "i2_fk085",
+"params": {
+"FAIR_K": 0.85
+}
+},
+{
+"name": "i2_fk09",
+"params": {
+"FAIR_K": 0.9
+}
+},
+{
+"name": "i2_fk075_cal",
+"params": {
+"FAIR_K": 0.75,
+"CAL2_MODE": 1,
+"CAL2_SKEW_K": 0.5,
+"CAL2_HL": 120.0
+}
+}
+]
