@@ -59,3 +59,4 @@ Not run.
 | UTC / attempt | Member / model / effort | Action | Result |
 | --- | --- | --- | --- |
 | 2026-11-07 21:30 / registration | Padi142 / claude-opus-5-5 / high | Parent attribution diagnostics on WF windows; register TP hypothesis, grid, criterion | not run |
+| 2026-11-07 21:40 / implementation + smoke | Padi142 / claude-opus-5-5 / high | [strategy.py](strategy.py) TP flags on the [parent copy](parent_strategy.py); prefix [600, 900) s smoke ([parity_smoke.py](diagnostics/parity_smoke.py)); 27 candidates by [prepare.py](prepare.py). The baseline upload is named `baseline-vol` for shared tooling and is `ifj-best` | Disabled copy equals parent exactly (15032). Smoke, not the benchmark: k2/1 s 13226, k3/3 s 10052, k2/1 s all-scope 13167, again an early negative sign; suspected re-take churn after TP exits |
