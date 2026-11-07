@@ -33,3 +33,21 @@
 ---
 >     INTERCEPT = 0.0
 >     COEF = (0.0,) * 25
+== hb5_tsl0_cal0.py
+136c136
+<     TSL_MIN_US = 100_000      # track V: no take within this long after a mid change
+---
+>     TSL_MIN_US = 0      # track V: no take within this long after a mid change
+138c138
+<     CAL_MODE = 1              # track V: online tail calibration of the take threshold (0 = off)
+---
+>     CAL_MODE = 0              # track V: online tail calibration of the take threshold (0 = off)
+== hb5_gates0.py
+136,138c136,138
+<     TSL_MIN_US = 100_000      # track V: no take within this long after a mid change
+<     OPPQ_LO = 30              # track V: no take when the taken touch has fewer market lots
+<     CAL_MODE = 1              # track V: online tail calibration of the take threshold (0 = off)
+---
+>     TSL_MIN_US = 0      # track V: no take within this long after a mid change
+>     OPPQ_LO = 0              # track V: no take when the taken touch has fewer market lots
+>     CAL_MODE = 0              # track V: online tail calibration of the take threshold (0 = off)
