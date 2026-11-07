@@ -44,7 +44,7 @@ Aktuální data jsou **Round 2** (`data/round2.csv.gz`, 100 minut) s pevným roz
 | Ověřovací | 3 600 až 4 800 s | Ověření vybrané varianty podle pravidel |
 | Testovací | od 4 800 s | Rezervováno pro závěrečné vyhodnocení |
 
-Dokud je test uzavřený, nespouštěj cenovou analýzu ani strategii přes celý soubor. Podrobnosti jsou v [pravidlech rozdělení dat](ROUND2_SPLITS.cs.md) a [manifestu aktuálního datasetu](datasets/88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4.json).
+**Aktualizace 18:43 UTC:** uživatelem výslovně vyžádané [souvislé replaye HB5, V a G přes celý Round 2](r2-20261107-183000z-top-three/README.md#full-round-2-outcome-2026-11-07-1843-utc) jsou dokončené. Celá páska včetně původního testu je nyní prozkoumaná vývojová evidence; původní rozdělení a manifest zachováváme, žádná část již není neviděný holdout. Původní pravidlo před tímto otevřením: dokud je test uzavřený, nespouštět cenovou analýzu ani strategii přes celý soubor. Podrobnosti jsou v [pravidlech rozdělení dat](ROUND2_SPLITS.cs.md) a [manifestu aktuálního datasetu](datasets/88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4.json).
 
 **Round 1 je archivovaný** (`data/archive/round1_ARCHIVED_DO_NOT_USE.csv.gz`, [pravidla](ROUND1_SPLITS.cs.md)). Experimenty `r1-*` níže jsou historie na této pásce; jejich cesta `data/round1.csv` znamená archiv. Nový výzkum na něm nedělej, závěry z Round 1 ověř na Round 2 train. Starší dataset `dd4e00…` sloužil k vývoji a není to žádné kolo.
 

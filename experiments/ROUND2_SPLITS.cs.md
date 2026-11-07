@@ -1,5 +1,7 @@
 # Round 2: zamknuté časové splity
 
+**Current exposure, 18:43 UTC:** all three user-authorized full replays completed over every event. The whole tape is now explored development evidence; the original test is no longer untouched. [Full results and provenance](r2-20261107-183000z-top-three/README.md#full-round-2-outcome-2026-11-07-1843-utc). Original lock rules and the immutable manifest below record the initial partition.
+
 Zamknuto 7. 11. 2026 kolem 18:20 UTC před ekonomickou analýzou tohoto souboru. Autoritativní je neměnný [dataset manifest](datasets/88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4.json).
 
 | Část | Sekundy CSV `[od, do)` | Mikrosekundy `[od, do)` | Eventy | Použití |
@@ -42,3 +44,5 @@ Registrace je hotová; `dataset` znovu nevolej.
 ## User-authorized full replay, 2026-11-07 18:41 UTC
 
 The user explicitly requested the full Round 2 tape for HB5, V and G, superseding the reserved-test restriction for this comparison. The [registered follow-up](r2-20261107-183000z-top-three/README.md#authorized-full-round-2-replay--registered-before-measurement) uses unchanged source weights and one continuous account per strategy, without refitting. Runs were not yet started at registration. After they complete, all segments, including the originally reserved test, are exposed development evidence. The immutable manifest preserves the original partition and initial exposure; it does not establish current unseen status. This authorization does not permit a competition submission.
+
+Completed at 18:43 UTC: `full-20261107T184256Z-hb5`, `full-20261107T184256Z-v` and `full-20261107T184256Z-g`, each all 2193064 events on the native engine, original source coefficients, no resets. Original validation/test are economically exposed. The initial `uninspected` manifest fields describe registration time only.

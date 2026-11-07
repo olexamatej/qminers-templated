@@ -97,3 +97,21 @@ This is a descriptive fixed-strategy replay. Report total PnL after inventory pe
 Exposure consequence: these runs include the originally reserved validation and test portions for all three strategies, at the user's express request. Once completed, the whole Round 2 tape must be treated as explored development evidence; the last 20 minutes can no longer be described as an untouched holdout. The immutable original dataset manifest and earlier run records remain unchanged.
 
 Status at registration: not run.
+
+## Full Round 2 outcome, 2026-11-07 18:43 UTC
+
+All three unchanged-source continuous native runs completed. Each processed all 2193064 events; final progress is 100%, original result agrees with the final PnL sample, and frozen source hashes and identical engine risk settings were verified. All source weights were held fixed; there was no Round 2 fitting or tuning. These totals answer the user request and supersede the five-fold headline for that purpose.
+
+| Strategy / original result | Total PnL | Penalty (already deducted) | Sampled drawdown | Fills / volume | Final inventory | Runtime s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [HB5](runs/full-20261107T184256Z-hb5/result.json) | -57925.74 | 937.74 | 133520.39 | 13368 / 1310067 | -29 | 29.79 |
+| [V](runs/full-20261107T184256Z-v/result.json) | -64302.74 | 1087.74 | 138645.39 | 13787 / 1337458 | -46 | 29.34 |
+| [G](runs/full-20261107T184256Z-g/result.json) | -10336.10 | 2326.10 | 107409.95 | 14993 / 1426452 | -46 | 29.19 |
+
+All three full-tape totals are negative; G has the smallest loss in this fixed-policy comparison. Full-tape results use original carried-over coefficients and a continuous account; the earlier fold experiment used Round 2 prefix refits and account resets, so neither total is an extrapolation of the other. No strategy is promoted. Decision: archive the complete full-tape evidence. Validation and original test are now economically exposed; none of Round 2 may be claimed as an untouched holdout for these strategies.
+
+Each linked run directory retains request.json (full command, source/data/environment identity, authorization and settings), strategy.py, command.txt, provenance.md, original result.json/metadata.json/pnl.csv, outcome.json with runtime/exit status, progress.jsonl and verification.json. This manual path was used because the central runner intentionally does not offer a multi-strategy full-tape protocol. Earlier central records and the immutable dataset registration were preserved.
+
+| UTC / attempt | Member / model / effort | Action | Result |
+| --- | --- | --- | --- |
+| 2026-11-07 18:43 / full-20261107T184256Z-{hb5,v,g} | LufyCZ / gpt-6.1-sol / xhigh | User-authorized full Round 2, original weights, one continuous account per strategy | 3/3 completed; all 2193064 events each; archive evidence; no promotion/submission |
