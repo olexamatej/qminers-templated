@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "baseline_name": "baseline",
+  "parent_source_sha256": "03a46317e4158b23f84b2a0737db89d08252359d8e38191bdf4463c9ea6b0b0c",
+  "models_sha256": "bc54758fa1d106148d5cb91b4da5a1fdc4e4cfef7685a66e203bd353610d9a1d",
+  "variants": [
+    {
+      "name": "baseline",
+      "file": "baseline.py",
+      "sha256": "03a46317e4158b23f84b2a0737db89d08252359d8e38191bdf4463c9ea6b0b0c"
+    },
+    {
+      "name": "disabled",
+      "file": "disabled.py",
+      "sha256": "a16bc435fe6bdb78e792e0c34383d66cd88e5aaf866138c7815d43e0dfa2e142"
+    },
+    {
+      "name": "full",
+      "file": "full.py",
+      "sha256": "ca696d00865afebc8b60bacf073b8bd13e53c2ee3d13e40f2e10008b2085acd4"
+    },
+    {
+      "name": "a01_one_state",
+      "file": "a01_one_state.py",
+      "sha256": "3ddab52afc3d868d65346545db576694cfa88c2c645c42fa154b2f27f38ca3ca"
+    },
+    {
+      "name": "a02_iid",
+      "file": "a02_iid.py",
+      "sha256": "b2a1d765d2e0ced27566dd59e948822b86e70cd79b6680b15ae1548e8868e517"
+    },
+    {
+      "name": "a03_hard",
+      "file": "a03_hard.py",
+      "sha256": "3a6cbe7438d85ff9dd58ac65ceaae28813fa08f58b2b7f7eb7d52662f05de52f"
+    },
+    {
+      "name": "a04_no_intercept",
+      "file": "a04_no_intercept.py",
+      "sha256": "cd16bbf3bde5184b66e9bccfc19c1c31a58fb68c664355f6ba581705e68507ab"
+    },
+    {
+      "name": "a05_no_gain",
+      "file": "a05_no_gain.py",
+      "sha256": "01b292f77b7334ed18cea110c2744e296bfcf21781d10115848e68c1aae179c6"
+    },
+    {
+      "name": "a06_passive_only",
+      "file": "a06_passive_only.py",
+      "sha256": "824ff14248ccf5c0418c523b1b6bff2f02e4b7beff4a4027d6b59a2c8d9e18be"
+    },
+    {
+      "name": "a07_takes_only",
+      "file": "a07_takes_only.py",
+      "sha256": "affacd70cbf7d20e51c6c87aa8de0c74fc0a9532dde35dbec2f35b8391d9805d"
+    },
+    {
+      "name": "a08_no_price",
+      "file": "a08_no_price.py",
+      "sha256": "772edd15a3872b2f02bb857edec551a06b49a9bcecdb7468093422b577f588fc"
+    },
+    {
+      "name": "a09_no_flow_depth",
+      "file": "a09_no_flow_depth.py",
+      "sha256": "d0fafb71641472aa21df68773a554012c527a269714e687db9b3acf90483c35f"
+    },
+    {
+      "name": "a10_two_states",
+      "file": "a10_two_states.py",
+      "sha256": "6878ad8dab40abcfd761e7218f34769941523878eae85567cf098cc51815bfdd"
+    }
+  ]
+}

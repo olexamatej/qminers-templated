@@ -1,0 +1,12 @@
+{
+  "python": "3.13.15",
+  "numpy": "2.5.4",
+  "test_command": "/home/dev/projects/personal/qminers-templated/.venv/bin/python -m unittest discover -s tests -p test_hmm_training.py -v",
+  "tests_passed": 8,
+  "source_snapshot_hashes_verified": true,
+  "source_snapshot_matches_measured_implementation": true,
+  "temporary_model_copy_identical": true,
+  "test_source_sha256": "1ea6ef4e3108e73a22644af355e24fd5c99a16fc2b6414b170b9a61ba0fbb5c3",
+  "models_sha256": "bc54758fa1d106148d5cb91b4da5a1fdc4e4cfef7685a66e203bd353610d9a1d",
+  "economic_tests_run": false
+}
