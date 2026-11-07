@@ -9,7 +9,7 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { get, type Run, type Series, type State } from '@/lib/api'
-import { fmt, shortName, tone } from '@/lib/format'
+import { fmt, memberNames, shortName, tone } from '@/lib/format'
 import { seriesColor } from '@/lib/palette'
 import { readUrl, writeUrl, type UrlState, type View } from '@/lib/url'
 import { MarketView } from '@/views/MarketView'
@@ -126,8 +126,9 @@ export default function App() {
             <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-4">
               {groups.map(([experiment, items]) => (
                 <div key={experiment} className="mb-3">
-                  <div className="text-muted-foreground truncate px-2 py-1 text-[11px] font-medium tracking-wide uppercase" title={items[0].claim}>
-                    {experiment.replace(/^r\d-\d{8}-\d{6}z-/, '')}
+                  <div className="text-muted-foreground flex items-baseline justify-between gap-2 px-2 py-1 text-[11px]" title={items[0].claim}>
+                    <span className="truncate font-medium tracking-wide uppercase">{experiment.replace(/^r\d-\d{8}-\d{6}z-/, '')}</span>
+                    <span className="shrink-0 truncate">{memberNames(items)}</span>
                   </div>
                   {items.map((r) => {
                     const on = selected.some((s) => s.id === r.id)
