@@ -13,6 +13,8 @@ Read `CORE-KNOWLEDGE-AGENTIC.md`, `AGENTS.md` and `experiments/README.md` from t
 
 ## Find the previous evidence
 
+For fast local iteration, start with `python experiment.py focus` to find separate compatible train cohorts, then `focus --baseline <run-id>` for paired screening, risk and concentration reasons, repeats and excluded evidence. Use `idea <id> --baseline <run-id> --claim ... --mechanism ... --control ...` to copy the exact measured standalone parent and draft a short hypothesis with fixed criteria. See [the iteration guide](../../experiments/ITERATION.cs.md). These commands do not register, run, promote, open holdouts or change campaign state. A failed screen is a reason to stop expanding that parameter grid; a different mechanism needs its own hypothesis.
+
 Use the main index to find related reports, archived source, failed attempts and reusable mechanics. Read the relevant reports before implementing. Name the parent and explain what this experiment changes. For general research, the `my-quant` interface in the root README is optional background; its results do not establish an Arena edge.
 
 If a strategy already exists without a report, register its provenance and evidence as unknown, then measure it. Do not silently classify it as successful. Leave other agents' uncommitted work alone.

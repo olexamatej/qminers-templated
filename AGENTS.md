@@ -14,6 +14,8 @@
 
 ## Strategy research
 
+Start local iteration with `python experiment.py focus` and select a precise baseline within one compatible train cohort. Use `focus --baseline <run-id>` to separate promising variants, risk/concentration concerns, repeats and failed screens before widening a grid. Use `idea <id> --baseline <run-id> --claim ... --mechanism ... --control ...` to draft one mechanism from its exact measured parent. Fix screening budgets before measurement; `advance` is a development screen, not promotion. Read [the short iteration guide](experiments/ITERATION.cs.md). Campaign state and registration remain in the existing workflow.
+
 - **All new research uses expanding walk-forward inside the current round’s locked train segment**, through `python experiment.py run --config <candidate.json>` without `--split`. Use five folds and initial train fraction 0.375 unless a different forward-only plan is specified before measurement; remeasure the baseline on the identical plan. Round 2 is current; Round 1 is historical only.
 - Single-window train/check runs are historical reproduction only and require `--legacy-replay`. Rolling or purged K-fold are supplementary diagnostics, never replacements for the expanding benchmark. Validation and final/test remain separate frozen-candidate confirmations; walk-forward does not authorize opening them.
 

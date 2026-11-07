@@ -6,6 +6,8 @@ Nový výzkum: [key findings](experiments/KEY_FINDINGS.cs.md), [aktivní modely]
 
 **For strategy research, start with the [experiment and strategy index](experiments/README.md).** Every experiment has its own branch and a report with its hypothesis, mechanism and measured results. All attempts remain available on `main` under `experiments/`; demonstrated contributions also enter `strategies/`. Agents follow [AGENTS.md](AGENTS.md) and the local [market-experiment skill](skills/market-experiment/SKILL.md).
 
+For the local results-to-next-idea loop, run `uv run python experiment.py focus`. Select a compatible baseline, screen its variants, and draft one mechanism from the exact measured parent with `idea`. Follow the [short iteration guide](experiments/ITERATION.cs.md).
+
 ```
 strategies/   standalone strategies and starter examples; see the index for evidence and known issues
               market_maker.py, a passive quoter joining the touch, skewed by inventory
