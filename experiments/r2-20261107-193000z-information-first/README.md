@@ -183,3 +183,13 @@ MAX_IMPROVE 0 (expanding WF) `20261107T203420243873Z-54d732f88709`: 56524.41, tj
 4. Počet testovaných variant na stejném plánu je 36 registrovaných, s replay politikami Opus A asi 50 (dříve uvedeno ~20–40).
 5. Bloková analýza (60s bloky, autokorelace 0.40, intervaly optimistické): VOL21−TSL0 +43774, ale 63 % zisku tvoří dva sousední bloky ve F2 (~2040–2160 s); ve F4–F5 VOL21 −865 [−6.3k, +5.5k]. Bonferroni p ≈ 0.38 (VOL21−TSL0).
 6. Časová značka: změnu scope jsem v textu uvedl ve 20:25 UTC. Pokyn ve skutečnosti přišel před registrací RAND20, ta je z 20:19 UTC (`hypothesis-r7`, run 20:19:38). Platí časy v commitech a záznamech runů.
+
+### Revize 12: NOFLIP a purged K-fold (výsledek 20:46 UTC, R2 refit)
+
+| Varianta | Run | Total | Δ vs ref. | Δ po foldech/blocích | Penalta |
+| --- | --- | ---: | ---: | --- | ---: |
+| NOFLIP_HI (expanding) | `20261107T203702510241Z-f76ae8ee306f` | 49032.95 | +17535.43 vs TSL0 | [+2797, +9936, +5645, −626, −217] | 1316.05 |
+| NOFLIP_HI (PK) | `20261107T203702488759Z-2606e9e4d4b5` | 99665.06 | +24546.00 vs PK TSL0 | [+7438, +1135, +12881, +4270, −1178] | 2145.94 |
+| MAX_IMPROVE 0 (PK) | `20261107T203702487195Z-07a8e40ec06a` | 98944.76 | +23825.70 vs PK TSL0 | [+3398, +2967, +822, +16520, +119] | 1083.24 |
+
+NOFLIP podle kritéria Opus B: ΔB = +17535 leží mezi hranicemi FAIL (≤ +10797) a PASS (≥ +21596) a vyhrává ve 3/5 foldech, výsledek je tedy **nerozhodný**. Kontrola F4+F5 (−843 ≥ −2000) prošla. Zákaz flipu ve vysoké volatilitě vysvětluje asi polovinu zisku red-only (+35994); zbytek dělá rozšíření redukční strany i bez flipu. V purged K-fold jsou NOFLIP i MAX_IMPROVE 0 kladné v obou prefixových blocích 1–2. Jako jediné dvě politiky tak splnily předem dané čtení přenosu mimo discovery. MAX_IMPROVE 0 je kladný ve všech 5 PK blocích a ve 4/5 expanding foldech (včetně F4 a F5). Oba nápady ale vznikly až po prohlédnutí výsledků na stejném train.
