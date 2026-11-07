@@ -18,7 +18,7 @@ class UploadTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         root = Path(self.tmp.name)
-        self.server = service.Server(('127.0.0.1', 0), root, root, root, 'a' * 64)
+        self.server = service.Server(('127.0.0.1', 0), root, root, root, 'a' * 64, workers=2)
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
         self.thread.start()
         self.base = f'http://127.0.0.1:{self.server.server_port}/'
@@ -44,9 +44,12 @@ class UploadTests(unittest.TestCase):
         self.assertEqual(self.request(prefix + 'health')[1]['folds'], 5)
         self.assertEqual(self.request(prefix + 'jobs', b'pass')[0], 400)
         self.assertEqual(self.request(prefix + 'jobs', b'broken python!', self.headers)[0], 400)
-        self.assertEqual(self.request(prefix + 'jobs', b'x' * (service.MAX_UPLOAD + 1), self.headers)[0], 413)
+        oversized = {**self.headers, 'Content-Length': str(service.MAX_UPLOAD + 1)}
+        self.assertEqual(self.request(prefix + 'jobs', b'x', oversized)[0], 413)
+        self.server.busy.acquire()
         self.server.busy.acquire()
         self.assertEqual(self.request(prefix + 'jobs', b'pass', self.headers)[0], 409)
+        self.server.busy.release()
         self.server.busy.release()
         with patch.object(self.server, 'execute') as execute:
             code, result = self.request(prefix + 'jobs', b'pass', self.headers)
@@ -62,6 +65,48 @@ class UploadTests(unittest.TestCase):
         self.assertIn('--clearenv', command)
         self.assertNotIn('/home', command)
         self.assertNotIn('--ro-bind / /', ' '.join(command))
+
+    def test_two_uploads_execute_before_either_finishes(self):
+        release = threading.Event()
+        both_started = threading.Event()
+        started = []
+
+        def execute(directory):
+            started.append(threading.current_thread())
+            if len(started) == 2:
+                both_started.set()
+            try:
+                release.wait(5)
+            finally:
+                self.server.busy.release()
+
+        try:
+            with patch.object(self.server, 'execute', side_effect=execute):
+                first = self.request('a' * 64 + '/jobs', b'pass', self.headers)
+                second = self.request('a' * 64 + '/jobs', b'pass', self.headers)
+                self.assertEqual([first[0], second[0]], [202, 202])
+                self.assertTrue(both_started.wait(1))
+                self.assertEqual(len(started), 2)
+                health = self.request('a' * 64 + '/health')[1]
+                self.assertEqual(health['active_evaluations'], 2)
+                self.assertEqual(health['max_parallel_evaluations'], 2)
+                self.assertEqual(self.request('a' * 64 + '/jobs', b'pass', self.headers)[0], 409)
+        finally:
+            release.set()
+            for thread in started:
+                thread.join()
+
+    def test_failed_worker_releases_its_slot(self):
+        job = 'b' * 32
+        self.server.busy.acquire()
+        self.server.running.add(job)
+        self.server.execute(self.server.state / job)
+        self.assertEqual(self.request('a' * 64 + '/health')[1]['active_evaluations'], 0)
+        self.assertEqual(self.request('a' * 64 + '/jobs/' + job)[1]['outcome']['status'], 'failed')
+        self.assertTrue(self.server.busy.acquire(blocking=False))
+        self.assertTrue(self.server.busy.acquire(blocking=False))
+        self.server.busy.release()
+        self.server.busy.release()
 
 
 if __name__ == '__main__':

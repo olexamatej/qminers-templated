@@ -1,0 +1,17 @@
+{
+  "name": "ioc-all",
+  "candidate": "r2-20261107-201000z-ordinary-ablations-ioc-all",
+  "run": "20261107T201407761468Z-442edae6e6f8",
+  "baseline_run": "20261107T201253322077Z-916b8ea2e976",
+  "strategy": "experiments/r2-20261107-201000z-ordinary-ablations/strategy.py",
+  "params": {
+    "TSL_MIN_US": 0,
+    "OPPQ_LO": 0,
+    "CAL_MODE": 0
+  },
+  "fit": "fixed",
+  "model_available_us": 67,
+  "selection": "Passes all predeclared train-only criteria; highest aggregate among eligible variants.",
+  "decision": "archive completed suite; retain best candidate for future confirmation; no active promotion or submission",
+  "source_defaults": "Reference behavior; apply the recorded candidate params to reproduce this selection."
+}
