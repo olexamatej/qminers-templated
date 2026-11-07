@@ -1,0 +1,7 @@
+{
+  "id": "r2-20261107-204823z-yx13-edge-sizing",
+  "revision": 1,
+  "claim": "Edge-sensitive IOC size increases surplus against identical strict-capacity constant sizing.",
+  "rationale": "Linear or two-step piecewise ramp, cap {50,100,200}, width {.2,.4}: 12. Parent HB5 with OVERSUB=False, TAKE_OVERSUB=False, TAKE_CANCEL=True for every variant and its control. Gate/calibration fixed. Economic probe, not HB8 promotion.",
+  "success_criterion": ">=1% aggregate PnL, >=4/5 paired gains, no higher penalty or worse worst-fold PnL vs preregistered parent; >5% drawdown deterioration is a risk tradeoff. Stress/crash are diagnostic, not promotion."
+}
