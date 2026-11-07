@@ -1,5 +1,44 @@
 # r1-20261107-121500z-d01 — Původ a identita dat
 
+Sjednoceno 7. 11. 2026. [Společný audit a protokol](../../research/experiment_alignment_20261107/REPORT.cs.md) · [nová společná evidence](../../research/experiment_alignment_20261107/results.json).
+Původní předregistrace, závěry a měření zůstávají beze změny v [archivu](archive/20261107-before-alignment.md).
+
+## Hypotéza
+
+Ověřit zdroj, round, CSV hash, překryv a dosavadní přístupy.
+
+Přesné původní znění a kritérium úspěchu jsou v archivu; nové výsledky je zpětně nepřepisují.
+
+## Mechanismus
+
+Technická kontrola nebo kontrolní baseline. Přesný původní postup, zdroj a parametry jsou v archivu a zachycených zdrojích běhů. Chybějící doložená definice zůstává `unknown`.
+
+## Podmínky a metriky
+
+| Pole | Pravidlo |
+| --- | --- |
+| Historická data | Round 1 `362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940`; podrobné původní hranice a prostředí jsou v archivu. |
+| Společný nový dataset a okno | Round 1 `362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940`, train `[8661,7200000000)` µs; validation/test se tímto auditem neotevírají. |
+| Podmínky | Původní engine, prostředí, risk, účet a hranice se nepovažují automaticky za shodné s novou kohortou. Novou společnou konfiguraci určuje audit a konkrétní request nového běhu. |
+| Metriky | Výsledky řízených kontrol a účetních identit; u nulové baseline navíc nulový účet. Technický PASS není tradingová výhoda. |
+| Srovnatelnost | Shodný dataset, interval, engine, účet a prostředí jsou nutné; risk/quantity a diagnostické definice musí být explicitní. Train není unseen evidence. |
+
+## Výsledky a závěr
+
+Historické měření je doloženo v původní evidenci. Rozsah a omezení jsou uvedeny v archivu a generovaném přehledu; nové jednotné přeměření má vlastní záznam.
+
+Nový výsledek lze tvrdit až podle dokončeného běhu ve společné evidenci. Zachování původního reportu není potvrzením jeho závěrů. Nezměřené nebo neaplikovatelné položky se nedoplňují odhadem.
+
+- Původní report měl prázdnou výsledkovou sekci navzdory dokončené fázi katalogu; vyprávěný závěr proto chybí (unknown).
+- Samostatný popis mechanismu v původním reportu chyběl; nelze jej nahrazovat generickou předregistrací.
+
+## Historie a důkazy
+
+- [Původní report včetně původních tvrzení](archive/20261107-before-alignment.md).
+- SHA-256 archivovaných bajtů: `ddd5bb7437b5faa31e29aa332aecb3777f59501214fda5935fd30ffecbcf87ec`.
+- Relativní odkazy uvnitř nezměněného archivu jsou původní a vyhodnocují se vůči původnímu adresáři experimentu, nikoli `archive/`.
+- Původní run records, hypotézy, kandidáti i implementace zůstávají na původních cestách.
+
 <!-- experiment-catalog:begin -->
 ## Aktuální stav a uložené běhy
 
@@ -20,21 +59,3 @@ V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Ana
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
-
-## 1. Hypotéza
-
-Ověřit zdroj, round, CSV hash, překryv a dosavadní přístupy.
-
-Mechanismus: Round 1 campaign D01: Původ a identita. Mechanism and dependencies: . Prior sample conclusions are not transferred.
-
-Kritérium před měřením: Jedna registrace kanonického CSV; skutečné hranice train/validation/test nebo check; nejasný původ výslovně uveden. Trading: penalty=0, declared cap <=20 except explicit size/risk experiment; train PnL delta >0 versus corresponding baseline and no-trade for promotion, runtime <=900 s. Analytical: disclose all horizons/blocks and missingness; no trading PnL claim.
-
-Dataset: [362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940](../datasets/362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940.json). Pouze train [8661,7200000000) us; prefix kauzální, pořadí zachovat. Validation/test nepovoleny workerům. Baseline: independent reconstruction / naive zero predictor as appropriate.
-
-DAG: D01; tracking: metadata; parent: research/next_round_campaign_20261107. Jediný vlastník kódu, centrální katalog a registry spravuje koordinátor.
-
-## 2. Mechanismus a ověření
-
-
-
-## 3. Výsledky a rozhodnutí

@@ -85,6 +85,7 @@ def comparison_context(request, outcome):
               if k.startswith('simulator/') or k == 'experiment_tools/runner.py'}
     return {'dataset': request['dataset']['id'], 'segment': request['segment'],
             'account_mode': request['account_mode'], 'environment': request['environment'],
+            'backend': outcome.get('backend', 'unrecorded'),
             'execution_config': config, 'execution_source': source,
             'measured_events': outcome['measured_events'], 'last_market_event_us': outcome['last_market_event_us']}
 
