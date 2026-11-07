@@ -1,0 +1,11 @@
+{
+  "based_on_runs": [],
+  "change_reason": null,
+  "claim": "Splitting the forecast pull into separate inventory-increasing and inventory-reducing thresholds (pull the increasing side earlier at 0.5, keep the reducing side at the baseline 0.6, plus an unconditional increasing-side pull above 0.8*MAX_POS), combined with EDGE2 1.0, improves the Round 2 walk-forward PnL over the hb5_r2ref reference.",
+  "created_utc": "2026-11-07T20:45:19.535346+00:00",
+  "id": "r2-20261107-201000z-asym-pull",
+  "parent": null,
+  "rationale": "Round 2 fill attribution shows quotes against the forecast mark -0.057 ticks/lot while supportive quotes mark +0.332; adverse-selection damage concentrates on inventory-increasing fills. The symmetric PULL_TH 0.6 removes both sides, also blocking risk-reducing exits. An asymmetric pull keeps exits available while blocking increases sooner. Spread-improving the reducing side was tested and is clearly harmful at Round 2 volatility. Frozen Round 1 weights, fit fixed.",
+  "revision": 1,
+  "success_criterion": "Aggregate expanding walk-forward PnL above the 32702.87 baseline on the identical train plan, >=4/5 positive folds, total penalty <= baseline + 2000. All tested configurations reported, not only the best."
+}
