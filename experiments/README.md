@@ -177,7 +177,7 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [kompaktný execution observer](r2-20261107-202539z-zx2-observer/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 3 |
 | [safe reservation bez zmeny HB8 alpha](r2-20261107-203925z-zx3-safe-reservation/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Volatility gate on HB8 vs HB5](r2-20261107-204500z-hb8-vol-gate/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
-| [Yx1: audit — nepotvrdené](r2-20261107-204823z-yx1-audit/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx1: audit — nepotvrdené](r2-20261107-204823z-yx1-audit/README.md) | [Hotovo](../research/yx_20261107/audit.json) | [Hotovo](../research/yx_20261107/audit.json) | [Hotovo](../research/yx_20261107/audit.json) | Čeká | neuvedeno | 0 |
 | [Yx10: logistic-takes — nepotvrdené](r2-20261107-204823z-yx10-logistic-takes/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
 | [Yx11: quantile-takes — nepotvrdené](r2-20261107-204823z-yx11-quantile-takes/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
 | [Yx12: distribution-table — nepotvrdené](r2-20261107-204823z-yx12-distribution-table/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
@@ -185,7 +185,7 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [Yx14: confidence-sizing — nepotvrdené](r2-20261107-204823z-yx14-confidence-sizing/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
 | [Yx15: deep-ioc — nepotvrdené](r2-20261107-204823z-yx15-deep-ioc/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
 | [Yx16: persistence-cooldown — nepotvrdené](r2-20261107-204823z-yx16-persistence-cooldown/README.md) | [Hotovo](../research/yx_20261107/queue.json) | Čeká | Čeká | Čeká | neuvedeno | 0 |
-| [Yx17: freshness — nepotvrdené](r2-20261107-204823z-yx17-freshness/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx17: freshness — nepotvrdené](r2-20261107-204823z-yx17-freshness/README.md) | [Hotovo](r2-20261107-201000z-ordinary-ablations/README.md) | Čeká | Čeká | Čeká | neuvedeno | 0 |
 | [Yx18: pending-risk — nepotvrdené](r2-20261107-204823z-yx18-pending-risk/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
 | [Yx19: feature-ablation — nepotvrdené](r2-20261107-204823z-yx19-feature-ablation/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
 | [Yx2: measurement-contract — nepotvrdené](r2-20261107-204823z-yx2-measurement-contract/README.md) | [Hotovo](../research/yx_20261107/queue.json) | Čeká | Čeká | Čeká | neuvedeno | 0 |
@@ -214,11 +214,11 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [Yx40: disagreement-gate — nepotvrdené](r2-20261107-204823z-yx40-disagreement-gate/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
 | [Yx41: uncertainty — nepotvrdené](r2-20261107-204823z-yx41-uncertainty/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
 | [Yx42: policy-scheduler — nepotvrdené](r2-20261107-204823z-yx42-policy-scheduler/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
-| [Yx43: snapshot-integrity — nepotvrdené](r2-20261107-204823z-yx43-snapshot-integrity/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx43: snapshot-integrity — nepotvrdené](r2-20261107-204823z-yx43-snapshot-integrity/README.md) | [Hotovo](../research/yx_20261107/audit.json) | [Hotovo](../research/yx_20261107/audit.json) | [Hotovo](../research/yx_20261107/audit.json) | Čeká | neuvedeno | 0 |
 | [Yx44: snapshot-augmentation — nepotvrdené](r2-20261107-204823z-yx44-snapshot-augmentation/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
 | [Yx45: volume-augmentation — nepotvrdené](r2-20261107-204823z-yx45-volume-augmentation/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
 | [Yx46: path-time-augmentation — nepotvrdené](r2-20261107-204823z-yx46-path-time-augmentation/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
-| [Yx47: event-tape-integrity — nepotvrdené](r2-20261107-204823z-yx47-event-tape-integrity/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx47: event-tape-integrity — nepotvrdené](r2-20261107-204823z-yx47-event-tape-integrity/README.md) | [Hotovo](../research/yx_20261107/audit.json) | [Hotovo](../research/yx_20261107/audit.json) | [Hotovo](../research/yx_20261107/audit.json) | Čeká | neuvedeno | 0 |
 | [Yx48: event-block-bootstrap — nepotvrdené](r2-20261107-204823z-yx48-event-block-bootstrap/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
 | [Yx49: queue-reactive-generator — nepotvrdené](r2-20261107-204823z-yx49-queue-reactive-generator/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
 | [Yx5: forecast-scale — nepotvrdené](r2-20261107-204823z-yx5-forecast-scale/README.md) | [Hotovo](../research/yx_20261107/queue.json) | Čeká | Čeká | Čeká | neuvedeno | 0 |

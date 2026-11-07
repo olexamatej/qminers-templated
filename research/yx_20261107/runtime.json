@@ -72,13 +72,16 @@
   },
   "nodes": {
     "Yx1.prepare": {
-      "state": "planned"
+      "state": "done",
+      "evidence": "research/yx_20261107/audit.json"
     },
     "Yx1.measure": {
-      "state": "planned"
+      "state": "done",
+      "evidence": "research/yx_20261107/audit.json"
     },
     "Yx1.evaluate": {
-      "state": "planned"
+      "state": "done",
+      "evidence": "research/yx_20261107/audit.json"
     },
     "Yx1.integrate": {
       "state": "planned"
@@ -269,7 +272,8 @@
       "state": "planned"
     },
     "Yx17.prepare": {
-      "state": "planned"
+      "state": "done",
+      "evidence": "experiments/r2-20261107-201000z-ordinary-ablations/README.md"
     },
     "Yx17.measure": {
       "state": "planned"
@@ -586,13 +590,16 @@
       "state": "planned"
     },
     "Yx43.prepare": {
-      "state": "planned"
+      "state": "done",
+      "evidence": "research/yx_20261107/audit.json"
     },
     "Yx43.measure": {
-      "state": "planned"
+      "state": "done",
+      "evidence": "research/yx_20261107/audit.json"
     },
     "Yx43.evaluate": {
-      "state": "planned"
+      "state": "done",
+      "evidence": "research/yx_20261107/audit.json"
     },
     "Yx43.integrate": {
       "state": "planned"
@@ -634,13 +641,16 @@
       "state": "planned"
     },
     "Yx47.prepare": {
-      "state": "planned"
+      "state": "done",
+      "evidence": "research/yx_20261107/audit.json"
     },
     "Yx47.measure": {
-      "state": "planned"
+      "state": "done",
+      "evidence": "research/yx_20261107/audit.json"
     },
     "Yx47.evaluate": {
-      "state": "planned"
+      "state": "done",
+      "evidence": "research/yx_20261107/audit.json"
     },
     "Yx47.integrate": {
       "state": "planned"
