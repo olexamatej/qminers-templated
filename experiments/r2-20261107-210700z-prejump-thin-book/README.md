@@ -42,7 +42,7 @@ Navrhnutý, zatiaľ neoverený. Per-side thin test on every public callback from
 
 ## 3. Výsledky po spustení
 
-not run
+At registration: not run.
 
 ## Resume and fixed diagnostic specification (before measurement)
 
@@ -53,3 +53,64 @@ Stage 1 uses these fixed, non-fitted thresholds: touch quantity ≤ {5, 10, 25, 
 For each ask-up/bid-down jump, take the last completed market snapshot at or before `jump_time - 5000 us`. Skip missing-sided antecedents. The rule's participation is the duration-weighted share of valid two-sided time on each side and pooled across both sides. To avoid a pooled denominator hiding an overactive side, each side must meet the 10% ceiling. A capture requires the corresponding side's rule to be active. Overlap with the incumbent uses the exact event-midpoint variance formula over `(t - 10 s, t]`, carrying the last valid midpoint across one-sided snapshots, threshold >1.5; the analytical market-only gate can differ from a strategy-perturbed book. Report raw counts for J={3,5,10}, the complete train and the five scored walk-forward windows. Stage-1 selection follows the registered full-train J=5 criterion, with evaluation-window counts disclosed separately; these are development diagnostics, not independent confirmation or PnL.
 
 Verification rule / risk / method / observable result: future rows cannot affect past thin/volatility signals; 5ms lookup must not use a post-decision snapshot; time shares must use elapsed time. Exercise small hand-calculated event tapes, duplicate timestamps, missing sides and prefix invariance, and independently recompute the real artifact's counts. No trading benefit is claimed from diagnostic lift.
+
+### Rozhodnutí po diagnostice
+
+**Archive.** Žádné z 18 předem zapsaných pravidel nesplnilo rozhodovací kritérium pro skoky strany knihy ≥5 ticků. Obchodní fáze se proto nespouští. Nevznikla nová strategie ani tvrzení o lepším PnL. Baseline se znovu neměřila, protože diagnostika nepovolila přechod k párovému backtestu.
+
+Vstup obsahuje 1 313 720 řádků a končí v 3 599 997 532 µs, uvnitř zamknutého Round 2 trainu. SHA-256 odpovídá předem zapsané extrakci. Celý train obsahuje 73 ask-up nebo bid-down skoků ≥5 ticků, z toho 61 v pěti skórovaných walk-forward oknech. Tato definice se liší od rodičovské statistiky absolutního skoku midpointu.
+
+Tenká kniha před skokem existuje. Hloubka do 5 ticků ≤100 lotů zachytila 38/73 skoků, při aktivitě 0,545 % času na bid a 0,649 % na ask. Jen 8/38 zachycených skoků ale mělo v okamžiku rozhodnutí vypnutou Lufyho volatilitní brzdu. Podíl 21,1 % je pod předem stanovenými 30 %. U všech 18 pravidel byl tento podíl nižší než 30 %.
+
+V tabulce je časový podíl průměrem obou stran. Limit 10 % se vyhodnocoval také na každé straně samostatně. Poslední sloupec počítá události při vypnuté vol gate z počtu zachycených událostí. Všechny počty a dalších pět oken jsou v [původním výsledku](results/diagnostic-01.json).
+
+| Q | N | D5 | Zachyceno z 73 | Časový podíl | Zachyceno mimo vol gate |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 5 | 0 | 0 | 13 | 1.772 % | 3/13 |
+| 10 | 0 | 0 | 24 | 2.875 % | 5/24 |
+| 25 | 0 | 0 | 32 | 5.406 % | 5/32 |
+| 50 | 0 | 0 | 44 | 8.523 % | 7/44 |
+| 100 | 0 | 0 | 58 | 13.322 % | 9/58 |
+| 0 | 1 | 0 | 41 | 6.632 % | 6/41 |
+| 0 | 2 | 0 | 61 | 11.764 % | 10/61 |
+| 0 | 3 | 0 | 68 | 16.281 % | 11/68 |
+| 0 | 0 | 25 | 18 | 0.139 % | 4/18 |
+| 0 | 0 | 50 | 28 | 0.276 % | 6/28 |
+| 0 | 0 | 100 | 38 | 0.597 % | 8/38 |
+| 0 | 0 | 250 | 51 | 1.504 % | 8/51 |
+| 0 | 0 | 500 | 63 | 3.675 % | 10/63 |
+| 10 | 1 | 50 | 52 | 7.350 % | 8/52 |
+| 25 | 1 | 100 | 59 | 8.851 % | 9/59 |
+| 50 | 1 | 250 | 66 | 11.505 % | 9/66 |
+| 25 | 2 | 100 | 63 | 12.609 % | 10/63 |
+| 50 | 2 | 250 | 67 | 14.329 % | 10/67 |
+
+Pro D5≤100 je v pěti skórovaných oknech zachyceno 6/15, 13/25, 10/19, 0/0 a 2/2 skoků. Z těchto 31 zachycených skoků byly jen tři mimo vol gate. Celotrainová diagnostika používá train pro výběr prahu a není nezávislá validace ani měření obchodního PnL.
+
+U doplňkového prahu ≥10 ticků zachytilo D5≤100 deset z osmnácti skoků, z toho pět mimo vol gate. Tento řez splňuje stejné číselné podmínky, ale rozhodovací práh experimentu byl předem ≥5 ticků. Výsledek ponecháváme jako námět pro samostatnou hypotézu s malým počtem událostí. Nemění rozhodnutí tohoto pokusu.
+
+### Ověření a omezení
+
+Signál používá poslední veřejný stav nejpozději 5 ms před skokem. Časové podíly váží délku intervalu. Vol gate sčítá čtverce změn midpointu v posledních 10 sekundách a porovnává součet s 22,5 tick². Přes chybějící stranu uchovává poslední platný midpoint.
+
+Diagnostika neobsahuje vlastní objednávky, účinek rušení ani frontu. Vlastní kotace by změnily knihu a následné fills. Zachycení skoku proto nedokazuje zachráněný fill ani zisk. Opakované skoky mohou patřit do jedné epizody. Nebyla otevřena validation ani test a neproběhla soutěžní submission.
+
+Šest cílených testů prošlo. [Nezávislý kontrolní skript](verify.py) používá skalární hledání předchozího stavu a přímý součet změn v každém okně. Souhlasí všech 162 řádků pro všechny prahy a okna. [Kontrola artefaktu](results/verification-01.json) a [výstup testů](results/tests-01.txt) uchovávají výsledky. Také prošlo 12 testů projektového katalogu, viz [výstup](results/catalog-tests-01.txt).
+
+### Provoz a reprodukce
+
+Před restartem existoval pouze rozepsaný report. Tento experiment neměl lokální výsledky ani zaznamenané odeslané joby. Původní checkout a ostatní úlohy zůstaly zachované. Po obnovení fungovalo `/health` týmového runneru a hlásilo 17 aktivních evaluací z 32. `/status` vypršel po 8 sekundách. Na runner jsme neodeslali žádný job.
+
+Příkazy jsou v [command.txt](results/command.txt), verze a identity v [metadata.json](results/metadata.json). Diagnostický zdroj byl před měřením commitnutý jako `61a612dd767508a6c3f93336281a8139080dc64d`. Vstup lze znovu vytvořit podle rodičovského [návodu k extrakci](../../research/r2_market_anatomy_20261107/REPRODUCE.md). Výstupní soubor musí být nový, skript existující měření nepřepisuje. Doba původní diagnostiky nebyla zaznamenána, proto ji neuvádíme jako benchmark.
+
+### Průběžné pokusy
+
+| Pokus | Člen / model / effort | Výsledek |
+| --- | --- | --- |
+| Původní návrh a dostupnost runneru | Dominik Huml / claude-opus-5-5 / medium | Rozepsaná registrace, `/status` timeout, žádné měření této hypotézy. |
+| Obnovení, registrace a diagnostika | Dominik Huml / gpt-6.1-sol / high | 18 pravidel, 73 skoků ≥5 ticků, žádné pravidlo nesplnilo postupové kritérium. |
+| Cílené testy, nezávislý přepočet a katalog | Dominik Huml / gpt-6.1-sol / high | 6 testů a 12 testů katalogu prošlo, souhlas všech 162 řádků diagnostiky. |
+
+### Začlenění
+
+Původní experimentální větev vychází z novějšího `origin/main` než sdílený, rozpracovaný `main`. Integrační větev od aktuálního lokálního `main` převezme pouze commity tohoto pokusu a sloučí se přes `--no-ff`. Původní větev i její commity zůstanou zachované. Tím nepřeneseme nesouvisející změny z novějšího základu a zachováme cizí rozpracovanou práci.
