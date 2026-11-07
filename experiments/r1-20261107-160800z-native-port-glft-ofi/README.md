@@ -15,6 +15,7 @@ Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou
 | [20261107T153459949728Z-157a592631ca](../runs/20261107T153459949728Z-157a592631ca/request.json) | r1-20261107-160800z-native-port-glft-ofi-C001 | olexamatej · gpt-6.1-sol · medium | 362e8208 / train | Nedokončeno | — | — | — |
 | [20261107T153708407076Z-e271ab9c466a](../runs/20261107T153708407076Z-e271ab9c466a/outcome.json) | r1-20261107-160800z-native-port-glft-ofi-B000 | olexamatej · gpt-6.1-sol · medium | 362e8208 / validation | Dokončeno | 0 | 0 | 0 |
 | [20261107T153927078972Z-fdb1b42acc39](../runs/20261107T153927078972Z-fdb1b42acc39/outcome.json) | r1-20261107-160800z-native-port-glft-ofi-C002 | olexamatej · gpt-6.1-sol · medium | 362e8208 / train | Dokončeno | 1027 | 16 | 0 |
+| [20261107T154314605361Z-c95b05f915e8](../runs/20261107T154314605361Z-c95b05f915e8/outcome.json) | r1-20261107-160800z-native-port-glft-ofi-C002 | olexamatej · gpt-6.1-sol · medium | 362e8208 / validation | Dokončeno | 382 | 11 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -58,3 +59,18 @@ Not run at registration. Decision: `pending`. Runner-owned request/result/metada
 ### Corrective attempt C002
 
 C001 native train replay was interrupted after observing increasing fit cost: the arrival model assigned each continuous distance a new bin and rescanned its full history every second. Preserved incomplete interrupted runner attempt (process-group interruption left no outcome.json) `20261107T153459949728Z-157a592631ca`; no complete PnL claim. C002 uses fixed half-tick distance bins with a final >=40 tick bucket (81 maximum), shared by exposure and fills. This bounds memory/fit work. No PnL-based tuning. Same preregistered economic criterion; hypothesis revision 2 links the evidence.
+
+### Completed native replay evidence
+
+Baseline train [`20261107T153445868475Z-9d0dd03500ea`](../runs/20261107T153445868475Z-9d0dd03500ea/outcome.json), validation [`20261107T153708407076Z-e271ab9c466a`](../runs/20261107T153708407076Z-e271ab9c466a/outcome.json): PnL, fills, penalty and inventory all zero. Runner `compare` accepted identical data/windows, engine, environment and execution settings. Full requests, captured source, result, metadata and outcome are in each linked run directory. Runtime includes captured native build and replay; parallel runs make runtime a wall-clock observation, not a speed benchmark.
+
+| Split / evidence | PnL = delta no-trade | DD sampled | Penalty | Fills / lots | Exact inventory min / max | Final I | Runtime s |
+| --- | ---: | ---: | ---: | --- | --- | ---: | ---: |
+| [train 20261107T153927078972Z-fdb1b42acc39](../runs/20261107T153927078972Z-fdb1b42acc39/outcome.json) | 1027 | 16 | 0 | 4274 / 4274 | -4 / 4 | 0 | 178.07 |
+| [validation 20261107T154314605361Z-c95b05f915e8](../runs/20261107T154314605361Z-c95b05f915e8/outcome.json) | 382 | 11 | 0 | 1452 / 1452 | -3 / 3 | 0 | 100.55 |
+
+Decision: `archive`. C002 PnL +1027 train / +382 validation, zero penalty, meets the narrow predeclared positive-versus-no-trade criterion. The bounded C002 replay completes the corrected policy evaluation; C001 is preserved as an interrupted incomplete attempt. No-trade establishes total policy PnL only. Arrival intensity depends on observed execution and is not an independently validated fill model; no signal-off or established-maker comparison supports promotion. Archive as a reusable alternative. Test was not opened and no submission was made.
+
+| UTC / run | Člen / model / effort | Actual result |
+| --- | --- | --- |
+| 2026-11-07 / 20261107T153927078972Z-fdb1b42acc39 → 20261107T154314605361Z-c95b05f915e8 | olexamatej / gpt-6.1-sol / medium | Frozen native train → validation completed; metrics and exact extrema above. |
