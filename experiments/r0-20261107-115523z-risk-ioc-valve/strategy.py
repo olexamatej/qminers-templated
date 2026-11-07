@@ -54,8 +54,10 @@ class InventoryMaker(BaseStrategy):
             return None
         if not 0 < self.hard_cap <= 100:
             raise ValueError('hard_cap must be in (0,100]')
-        if not 0 < self.soft_limit < self.panic_limit < self.hard_cap:
-            raise ValueError('require soft < panic < hard_cap')
+        if not 0 < self.soft_limit < self.hard_cap:
+            raise ValueError('require soft < hard_cap')
+        if self.risk_ioc_enabled and not self.soft_limit < self.panic_limit < self.hard_cap:
+            raise ValueError('IOC requires soft < panic < hard_cap')
         quantity = int(min(quantity, self.capacity_for_new(side)))
         if quantity <= 0:
             return None
