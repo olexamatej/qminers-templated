@@ -1,5 +1,24 @@
-# HB5-R2 reference: strategies/hybrid_mm_hb5.py (f2747b98...) with MAX_POS 50 and PULL_TH 0.6 (selected on HB8 Round 2 walk-forward).
-"""push-1m HB5 = Track V candidate + track J/W ENTRY rule (ENTRY_U -0.2 on the reducing side while our best order
+# r2-20261107-201000z-spike-ladder: HB5-R2 reference + deep-ladder overshoot-capture overlay.
+"""Spike ladder = hb5_r2ref.py (unchaker maker, MAX_POS 50, PULL_TH 0.6) plus an optional passive
+overshoot-capture ladder (LADDER_ON) and a maker-off switch (NO_MAKER) to measure the ladder alone.
+
+Ladder mechanism (all causal, no state across folds):
+  * Rest one passive order LADDER_SIZE lots deep in the book at market_touch -+ LADDER_DEPTH ticks on
+    both sides. Deep resting orders keep queue priority; they are only filled when a sweep runs through.
+  * Each ladder fill immediately gets an exit LIMIT at entry -+ EXIT_TICKS toward the pre-sweep mid.
+    After EXIT_S seconds the exit is cancelled and replaced by a marketable IOC at the touch; a residual
+    rule keeps re-sending IOCs at the touch (rate-limited) until the ladder position is flat.
+  * Optional vol gate: entries only while the trailing EWMA of |1 s mid change| >= LADDER_VOL_TH
+    (0 = always on). Exits are managed regardless of the gate.
+  * The ladder keeps its own inventory budget LADDER_BUDGET (max net exposure per side) so maker (<= MAX_POS)
+    + ladder (<= LADDER_BUDGET) stays within the penalty-free +-100 band; UNWIND_RESERVE raises the maker
+    unwind trigger so ladder fills do not trigger maker unwinds. NO_MAKER=1 runs the ladder standalone.
+
+With LADDER_ON = 0 and NO_MAKER = 0 the file is behaviourally identical to hb5_r2ref.py
+(walk-forward total 32702.87 on the R2 train plan).
+
+--- original hb5_r2ref header ---
+push-1m HB5 = Track V candidate + track J/W ENTRY rule (ENTRY_U -0.2 on the reducing side while our best order
 there is not at the touch and side*pred in [-0.6, -0.1)).
 
 Track V candidate = HB4-take (track G) + two causal take gates + online forecast-tail calibration.
@@ -52,6 +71,8 @@ _CANCELED = OrderStatus.CANCELED
 _REJECTED = OrderStatus.REJECTED
 _UNWIND = 9
 _TAKE = 8
+_LADDER = 11   # deep passive ladder entry order
+_LEXIT = 13    # ladder exit order (limit, timed-out IOC or residual IOC)
 
 
 
@@ -145,6 +166,18 @@ class HybridTakeReplace(BaseStrategy):
     K_REF = 0.9
     CAL_RMIN = 0.3
     FAIR_KF = 0.0             # fair += FAIR_KF * fast
+    # ---- spike-ladder overlay (defaults off -> identical to hb5_r2ref) ----
+    LADDER_ON = 0             # 1 = enable the deep overshoot ladder
+    NO_MAKER = 0              # 1 = disable the HB maker entirely (ladder alone)
+    LADDER_DEPTH = 5          # ticks behind the market touch where ladder orders rest
+    LADDER_SIZE = 25          # lots per ladder order
+    LADDER_BUDGET = 50        # max ladder lots per side (entries + open position), maker cap covers the rest
+    EXIT_TICKS = 1            # exit limit this many ticks from entry toward the pre-sweep mid
+    EXIT_S_US = 2_000_000     # time stop for a resting ladder exit before it becomes an IOC
+    LADDER_VOL_TH = 0.0       # entries need trailing |1 s move| EWMA >= this (0 = always)
+    LADDER_TAU_US = 20_000_000  # EWMA time constant of the trailing vol estimate
+    LADDER_SAMPLE_US = 100_000  # vol / residual-action sampling period
+    UNWIND_RESERVE = 0        # maker unwind triggers at MAX_POS + UNWIND_RESERVE (set to LADDER_BUDGET)
 
     def __init__(self):
         super().__init__()
@@ -192,6 +225,17 @@ class HybridTakeReplace(BaseStrategy):
         self.cal_sxy = self.CAL_PRIOR_N * self.K_REF * 0.5625
         self.cal_sxx = self.CAL_PRIOR_N * 0.5625
         self.cal_r = 1.0
+        # ladder state
+        self.l_inv = 0             # net ladder inventory (entry fills +, exit fills -)
+        self.lq = {}               # exit order id -> [entry_sign, placed_us]
+        self.l_vol = 0.0           # EWMA of |1 s mid change| (ticks)
+        self.l_vol_t = 0           # last vol update time
+        self.l_s_t = []            # sampled (ts, mid) history for the 1 s lag
+        self.l_s_v = []
+        self.l_s_p = 0             # lag pointer into l_s_*
+        self.l_last_act = -10**18  # last residual exit action time
+        self.n_ladder = 0          # diagnostics
+        self.n_lexit = 0
 
     # ----------------------------------------------------------------- features
     def _features(self, now, b1, a1, bq, aq, bq2, aq2, nb, na, trades):
@@ -329,7 +373,12 @@ class HybridTakeReplace(BaseStrategy):
                     else:
                         ahead[o.order_id] = run
         if b1 == 0 or a1 == 0 or a1 <= b1:
+            if self.NO_MAKER:
+                return
             self._cancel_all()
+            return
+        if self.NO_MAKER:
+            self._ladder(now, b1, a1)
             return
 
         pred, qi = self._features(now, b1, a1, bq, aq, bq2, aq2, nb, na, trades)
@@ -448,7 +497,8 @@ class HybridTakeReplace(BaseStrategy):
         self.lim = (lb, ls)
         self.b1 = b1
         self.a1 = a1
-        if self.inv > self.MAX_POS or -self.inv > self.MAX_POS:
+        mp = self.MAX_POS + self.UNWIND_RESERVE
+        if self.inv > mp or -self.inv > mp:
             self._unwind()
         if self.TAKE_SLOW_TH and self.unwind_id is None:
             if slow > self.TAKE_SLOW_TH and lb - self.inv >= self.TAKE_SLOW_GAP:
@@ -483,11 +533,15 @@ class HybridTakeReplace(BaseStrategy):
             self._side(-1, sell, a1, lo, sell + kd)
         else:
             self._side(-1, 0, a1, 1, 0)
+        if self.LADDER_ON:
+            self._ladder(now, b1, a1)
 
     def _best(self, sign):
         bp = None
         for o in self.orders.values():
             if o[0] != sign or o[3] == 2 or o[4] == _UNWIND or o[4] == _TAKE:
+                continue
+            if o[4] == _LADDER or o[4] == _LEXIT:
                 continue
             if bp is None or sign * (o[1] - bp) > 0:
                 bp = o[1]
@@ -540,6 +594,8 @@ class HybridTakeReplace(BaseStrategy):
         for oid, o in self.orders.items():
             if o[0] != sign:
                 continue
+            if o[4] == _LADDER or o[4] == _LEXIT:
+                continue
             if o[4] == _TAKE:
                 pending_take = True
             expo += o[2]
@@ -553,7 +609,7 @@ class HybridTakeReplace(BaseStrategy):
                     continue
                 if o[4] == _UNWIND or o[4] == _TAKE:
                     expo += o[2]
-                elif o[3] != 2:
+                elif o[3] != 2 and o[4] != _LADDER and o[4] != _LEXIT:
                     self.cancel_order(oid)
                     o[3] = 2
                     self.n_cancel += 1
@@ -584,6 +640,8 @@ class HybridTakeReplace(BaseStrategy):
         over = sign * self.inv >= lim
         for oid, o in self.orders.items():
             if o[0] != sign:
+                continue
+            if o[4] == _LADDER or o[4] == _LEXIT:
                 continue
             if o[4] == _UNWIND or o[4] == _TAKE:
                 expo += o[2]
@@ -624,6 +682,8 @@ class HybridTakeReplace(BaseStrategy):
         for oid, o in self.orders.items():
             if o[0] != sign or o[3] == 2 or o[4] == _UNWIND:
                 continue
+            if o[4] == _LADDER or o[4] == _LEXIT:
+                continue
             expo += o[2]
             if o[4] != _TAKE:
                 live.append((oid, o))
@@ -636,7 +696,7 @@ class HybridTakeReplace(BaseStrategy):
 
     def _cancel_all(self):
         for oid, o in self.orders.items():
-            if o[3] != 2 and o[4] != _UNWIND and o[4] != _TAKE:
+            if o[3] != 2 and o[4] != _UNWIND and o[4] != _TAKE and o[4] != _LADDER and o[4] != _LEXIT:
                 self.cancel_order(oid)
                 o[3] = 2
                 self.n_cancel += 1
@@ -644,7 +704,7 @@ class HybridTakeReplace(BaseStrategy):
     def _unwind(self):
         if self.unwind_id is not None or not self.b1:
             return
-        excess = (self.inv if self.inv > 0 else -self.inv) - self.MAX_POS
+        excess = (self.inv if self.inv > 0 else -self.inv) - (self.MAX_POS + self.UNWIND_RESERVE)
         if excess <= 0:
             return
         if self.inv > 0:
@@ -673,14 +733,22 @@ class HybridTakeReplace(BaseStrategy):
             self.inv += o[0] * event.filled_quantity
             if o[4] == _TAKE:
                 self.take_vol += event.filled_quantity
+            if o[4] == _LADDER:
+                self._ladder_exit(event, o[0])
+            elif o[4] == _LEXIT:
+                meta = self.lq.get(oid)
+                if meta is not None:
+                    self.l_inv -= meta[0] * event.filled_quantity
             o[2] = event.remaining_quantity
             if status is _FILLED:
                 del self.orders[oid]
+                self.lq.pop(oid, None)
                 if oid == self.unwind_id:
                     self.unwind_id = None
-            if self.inv > self.MAX_POS or -self.inv > self.MAX_POS:
+            mp = self.MAX_POS + self.UNWIND_RESERVE
+            if self.inv > mp or -self.inv > mp:
                 self._unwind()
-            if self.FILL_GUARD:
+            if self.FILL_GUARD and o[4] != _LADDER and o[4] != _LEXIT:
                 self._guard(o[0])
         elif status is _ACCEPTED:
             if o[3] == 0:
@@ -690,15 +758,121 @@ class HybridTakeReplace(BaseStrategy):
                 o[4] = 0
         elif status is _CANCELED:
             del self.orders[oid]
+            self.lq.pop(oid, None)
             if oid == self.unwind_id:
                 self.unwind_id = None
         elif status is _REJECTED:
             if o[3] != 1:
                 del self.orders[oid]
+                self.lq.pop(oid, None)
                 if oid == self.unwind_id:
                     self.unwind_id = None
+
+    # ----------------------------------------------------------------- ladder
+    def _ladder(self, now, b1, a1):
+        """Overshoot-capture ladder: manage open exits, then place deep entries if the gate allows.
+
+        Exits are always managed (even when the vol gate is off); entries need LADDER_VOL_TH met or 0.
+        Per-side ladder exposure (open position + resting entries) stays <= LADDER_BUDGET so the maker's
+        MAX_POS band plus the ladder band never exceeds the penalty-free +-100 inventory range.
+        """
+        mid = (a1 + b1) * 0.5
+        gated = self.LADDER_VOL_TH > 0
+        if gated and now - self.l_vol_t >= self.LADDER_SAMPLE_US:
+            dt = now - self.l_vol_t
+            self.l_vol_t = now
+            st = self.l_s_t
+            sv = self.l_s_v
+            st.append(now)
+            sv.append(mid)
+            p = self.l_s_p
+            cut = now - 1_000_000
+            while p + 1 < len(st) and st[p + 1] <= cut:
+                p += 1
+            self.l_s_p = p
+            move = mid - sv[p]
+            if move < 0:
+                move = -move
+            a = dt / (dt + self.LADDER_TAU_US)
+            self.l_vol += a * (move - self.l_vol)
+            if p > 5000:
+                del st[:p]
+                del sv[:p]
+                self.l_s_p = 0
+        # timed-out exits -> cancel + marketable IOC at the touch
+        lq = self.lq
+        for oid in list(lq):
+            o = self.orders.get(oid)
+            if o is None:
+                del lq[oid]
+                continue
+            if o[3] == 2:
+                continue
+            esign = lq[oid][0]
+            if now - lq[oid][1] >= self.EXIT_S_US:
+                self.cancel_order(oid)
+                o[3] = 2
+                qty = o[2]
+                if qty > 0:
+                    self._lexit(esign, b1 if esign > 0 else a1, qty, now)
+                    self.l_last_act = now
+        # residual exits: net ladder position with no exit order in flight -> IOC at the touch
+        if self.l_inv and now - self.l_last_act >= self.LADDER_SAMPLE_US:
+            esign = 1 if self.l_inv > 0 else -1
+            active = False
+            for meta in lq.values():
+                if meta[0] == esign:
+                    active = True
+                    break
+            if not active:
+                qty = self.l_inv if self.l_inv > 0 else -self.l_inv
+                self._lexit(esign, b1 if esign > 0 else a1, qty, now)
+                self.l_last_act = now
+        # entries
+        if gated and self.l_vol < self.LADDER_VOL_TH:
+            return
+        for sign in (1, -1):
+            used = sign * self.l_inv if sign * self.l_inv > 0 else 0
+            resting = False
+            for o in self.orders.values():
+                if o[0] == sign and o[4] == _LADDER:
+                    resting = True
+                    if o[3] != 2:
+                        used += o[2]
+            if resting or used + self.LADDER_SIZE > self.LADDER_BUDGET:
+                continue
+            price = b1 - self.LADDER_DEPTH if sign > 0 else a1 + self.LADDER_DEPTH
+            if price <= 0:
+                continue
+            oid = self.send_order(OrderRequest(side=_BUY if sign > 0 else _SELL, price=price,
+                                               quantity=self.LADDER_SIZE, order_type=_LIMIT))
+            self.orders[oid] = [sign, price, self.LADDER_SIZE, 0, _LADDER]
+            self.n_ladder += 1
+
+    def _ladder_exit(self, event, entry_sign):
+        """A ladder entry filled: rest an exit limit EXIT_TICKS from entry toward the pre-sweep mid."""
+        price = event.fill_price + entry_sign * self.EXIT_TICKS
+        if price <= 0:
+            return
+        self.l_inv += entry_sign * event.filled_quantity
+        oid = self.send_order(OrderRequest(side=_SELL if entry_sign > 0 else _BUY, price=price,
+                                           quantity=event.filled_quantity, order_type=_LIMIT))
+        self.orders[oid] = [-entry_sign, price, event.filled_quantity, 0, _LEXIT]
+        self.lq[oid] = [entry_sign, event.timestamp_us]
+        self.n_lexit += 1
+
+    def _lexit(self, entry_sign, price, qty, now):
+        """Marketable IOC reducing the ladder position taken by an entry on `entry_sign` side."""
+        if price <= 0:
+            return
+        oid = self.send_order(OrderRequest(side=_SELL if entry_sign > 0 else _BUY, price=price,
+                                           quantity=qty, order_type=_IOC))
+        self.orders[oid] = [-entry_sign, price, qty, 0, _LEXIT]
+        self.lq[oid] = [entry_sign, now]
+        self.n_lexit += 1
 
     def stats(self):
         return {'sent': self.n_sent, 'cancels': self.n_cancel, 'unwinds': self.n_unwind,
                 'takes': self.n_take, 'take_vol': self.take_vol,
-                'open_orders': len(self.orders), 'inventory': self.inv, 'cal_r': round(self.cal_r, 3)}
+                'open_orders': len(self.orders), 'inventory': self.inv, 'cal_r': round(self.cal_r, 3),
+                'ladder': self.n_ladder, 'lexit': self.n_lexit, 'l_inv': self.l_inv}

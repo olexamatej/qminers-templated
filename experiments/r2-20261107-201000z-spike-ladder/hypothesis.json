@@ -1,0 +1,7 @@
+{
+  "claim": "A deep passive ladder (orders resting 3-8 ticks behind the touch on both sides, exited passively 1-2 ticks from entry with a 0.5-5 s time stop into IOC) captures sweep overshoots that revert, adding PnL on top of the HB5-R2 reference when given its own 50-lot inventory budget, or standalone in high-volatility regimes.",
+  "id": "r2-20261107-201000z-spike-ladder",
+  "rationale": "Round 2 shows frequent large sweeps and a stronger 30 s reversal than Round 1; deep orders keep queue priority and are filled exactly when a sweep runs through them. The HB maker keeps quoting with MAX_POS 50; the ladder uses a separate 50-lot per-side budget so total |inventory| stays inside the penalty-free band. Frozen HB5 weights (fitted before Round 2), fit fixed; ladder is rule-based and causal.",
+  "revision": 1,
+  "success_criterion": "Walk-forward aggregate PnL above the hb5_r2ref baseline 32702.87 on the identical train plan with >=4/5 positive folds and total penalty <= baseline + 2000. Defaults (LADDER_ON 0, NO_MAKER 0) with params {} must reproduce the baseline fold for fold."
+}
