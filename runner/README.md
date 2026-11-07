@@ -28,6 +28,11 @@ its metadata, live fold progress, metrics, errors and available timing profiles.
 Pause stops refreshes while inspecting a row. CPU and memory describe the whole
 allocated node, including compilation and preparation, rather than one strategy.
 `GET /status` provides the same authenticated telemetry as JSON.
+Telemetry collection runs in the background and reuses unchanged completed-job
+metadata. After a dashboard restart, a loading count appears while the archive
+cache warms; subsequent requests return the latest snapshot immediately. Browser
+requests never overlap and time out after 15 seconds so connection failures are
+visible rather than leaving the page at Connecting.
 
 The dashboard is a gateway on compute-node loopback port 8767. It proxies the
 unchanged upload/result API to the evaluator; deploying it does not restart jobs.

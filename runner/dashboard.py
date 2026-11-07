@@ -19,6 +19,25 @@ class Dashboard(ThreadingHTTPServer):
         self.state, self.secret, self.upstream = state, secret, upstream
         self.previous = {}
         self.sample_lock = threading.Lock()
+        self.archive_lock = threading.Lock()
+        self.cached = None
+        self.updated = 0
+        self.jobs = {}
+
+    def telemetry(self):
+        if time.monotonic() - self.updated >= 2 and self.archive_lock.acquire(blocking=False):
+            threading.Thread(target=self.collect, daemon=True).start()
+        return self.cached or {'loading': True, 'jobs_loaded': len(self.jobs)}
+
+    def collect(self):
+        try:
+            self.cached = self.snapshot()
+        except (OSError, ValueError) as error:
+            if self.cached is None:
+                self.cached = {'loading': True, 'error': str(error)}
+        finally:
+            self.updated = time.monotonic()
+            self.archive_lock.release()
 
     def snapshot(self):
         cores = []
@@ -37,18 +56,27 @@ class Dashboard(ThreadingHTTPServer):
         jobs = []
         for path in self.state.glob('*.json'):
             try:
+                signature = (path.stat().st_mtime_ns, path.stat().st_size)
+                previous = self.jobs.get(path.stem)
+                if previous and previous[0] == signature and previous[1]['status'] != 'running':
+                    jobs.append(previous[1])
+                    continue
                 result = json.loads(path.read_text())
                 directory = self.state / path.stem
                 meta_path = directory / 'upload.json'
                 meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
                 outcome = result.get('outcome', {})
-                folds = outcome.get('completed_folds', len(list((directory / 'experiments/runs').glob('*/folds/*/outcome.json'))))
-                jobs.append({'job': path.stem, 'status': outcome.get('status', 'unknown'),
+                folds = outcome.get('completed_folds')
+                if folds is None:
+                    folds = len(list((directory / 'experiments/runs').glob('*/folds/*/outcome.json')))
+                row = {'job': path.stem, 'status': outcome.get('status', 'unknown'),
                              'created': meta_path.stat().st_mtime if meta_path.exists() else path.stat().st_mtime,
                              'folds': folds, 'member': meta.get('member', ''), 'model': meta.get('model', ''),
                              'hypothesis': meta.get('hypothesis', ''), 'run': result.get('run'),
                              'runtime_seconds': outcome.get('runtime_seconds'), 'metrics': outcome.get('metrics', {}),
-                             'error': outcome.get('error'), 'performance': outcome.get('performance')})
+                             'error': outcome.get('error'), 'performance': outcome.get('performance')}
+                self.jobs[path.stem] = (signature, row)
+                jobs.append(row)
             except (OSError, ValueError):
                 continue  # A concurrent upload may still be creating its metadata.
         return {'time': time.time(), 'node': socket.gethostname(), 'cpus': cores,
@@ -72,7 +100,10 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Referrer-Policy', 'no-referrer')
         self.send_header('Connection', 'close')
         self.end_headers()
-        self.wfile.write(content)
+        try:
+            self.wfile.write(content)
+        except (BrokenPipeError, ConnectionResetError):
+            pass  # A closed browser does not invalidate the cached telemetry.
         self.close_connection = True
 
     def do_GET(self):
@@ -83,7 +114,7 @@ class Handler(BaseHTTPRequestHandler):
         if route in ('', 'dashboard'):
             return self.send(200, Path(__file__).with_name('dashboard.html').read_bytes(), 'text/html; charset=utf-8')
         if route == 'status':
-            return self.send(200, json.dumps(self.server.snapshot()).encode(), 'application/json')
+            return self.send(200, json.dumps(self.server.telemetry()).encode(), 'application/json')
         self.proxy()
 
     def do_POST(self):
