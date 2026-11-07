@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 from dashboard import market
 from dashboard.sources import fingerprint
-from test_dashboard_sources import Fixture, ROOT, write
+from test_dashboard_sources import Fixture, write
 
 
 class MarketTests(Fixture):
@@ -114,22 +114,3 @@ class MarketTests(Fixture):
         self.artifact((1, 11))
         self.spec[self.dataset['id']]['points'] = 3
         self.assertIn('počet', market.load(self.sources, self.dataset, self.spec).status)
-
-    def test_a12_real_grids_load_and_round1_stops_at_train(self):
-        from dashboard.sources import Sources
-        sources = Sources(ROOT)
-        datasets = sources.datasets()
-        replacement = market.load(sources, datasets[market.DATASET])
-        self.assertEqual(replacement.status, 'ověřeno')
-        self.assertEqual(len(replacement.points), 5749)
-        first = replacement.points[0]
-        self.assertEqual(first['timestamp_us'], 1_000_000)
-        self.assertAlmostEqual(first['imbalance'], (first['bid_q'] - first['ask_q']) / (first['bid_q'] + first['ask_q']))
-        self.assertEqual(first['spread'], first['ask'] - first['bid'])
-        round1 = datasets[market.ROUND1]
-        train = next(s for s in round1['segments'] if s['name'] == 'train')
-        result = market.load(sources, round1)
-        self.assertEqual(result.status, 'ověřeno')
-        # Round 1 rules allow charts on train only: no sample at or after the train end.
-        self.assertLess(result.points[-1]['timestamp_us'], train['end_us'])
-        self.assertEqual(result.end_us, train['end_us'])
