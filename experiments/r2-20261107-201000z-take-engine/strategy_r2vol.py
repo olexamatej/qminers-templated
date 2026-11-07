@@ -1,4 +1,9 @@
-# r2-20261107-201000z-take-engine port onto the R2-VOL baseline: take-cap decoupling overlays.
+# r2-20261107-201000z-take-engine port onto the R2-VOL baseline: take-engine tuning overlays, FROZEN BEST
+# (remote walk-forward 105983, folds 29226/25103/15201/17349/19104, penalty 550):
+#   EDGE2 1.0, TAKE_TH_INC 0.45, OPPQ_LO 50, TAKE_COOLDOWN_US 50_000, K_REF 0.8.
+# Take-engine overlays on the R2-VOL baseline (which is already 103573 with EDGE2 1.0 alone):
+# higher non-reducing-side take threshold, larger taken-touch size floor, faster take cadence,
+# looser calibration prior. TAKE_CAP/UNWIND_LEVEL below stay 0 (passive cap already = full band here).
 # Added constants (defaults = unchanged baseline, remote walk-forward 97133):
 #   TAKE_CAP      worst-case inventory ceiling used to size IOC takes (0 = MAX_POS).
 #   UNWIND_LEVEL  |inventory| level above which the unwind IOC fires and trims back to (0 = MAX_POS).
@@ -69,7 +74,7 @@ class HybridTakeReplace(BaseStrategy):
     ORDER_SIZE = 200
     MAX_ORDERS = 5
     EDGE = 0.15
-    EDGE2 = 0.5
+    EDGE2 = 1.0               # frozen best (remote sweep): wider spread>=2 quote edge (baseline 0.5)
     QI_SCALE = 1.0
     MAX_IMPROVE = 1
     MAX_DEPTH = 2
@@ -96,7 +101,7 @@ class HybridTakeReplace(BaseStrategy):
 
     TAKE_TH = 0.85
     TAKE_MAX = 200
-    TAKE_COOLDOWN_US = 200_000
+    TAKE_COOLDOWN_US = 50_000  # frozen best: more frequent takes (baseline 200_000; 25k/50k/75k plateau)
     TAKE_CANCEL = False      # cancel same-side resting quotes to free band for the take
     TAKE_LIMIT = False        # marketable LIMIT instead of IOC: remainder rests at the old touch
     TAKE_REDUCE_ONLY = False  # only take when it moves inventory toward zero
@@ -139,21 +144,21 @@ class HybridTakeReplace(BaseStrategy):
     TAKE_CAP = 0              # worst-case inventory ceiling for IOC takes (0 = MAX_POS); decouples take room from passive cap
     UNWIND_LEVEL = 0          # unwind fires above this |inventory| and trims back to it (0 = MAX_POS)
     TAKE_OVERSUB = True      # take: cancel same-side passive quotes and size the IOC ignoring them (replace)
-    TAKE_TH_INC = 0.0         # extra threshold when the take does not reduce |inventory| (sign*inv >= 0)
+    TAKE_TH_INC = 0.45        # frozen best: extra threshold when the take does not reduce |inventory| (baseline 0; 0.15..0.6 plateau)
     TAKE_S1 = True           # take only when spread == 1
     TAKE_SLIP = 0             # take: IOC limit this many ticks through the touch
     ENTRY_U = -0.2            # track J/W: fair shift on the reducing side while our best order there is not at the touch
     ENTRY_ZLO = -0.6
     ENTRY_ZHI = -0.1
     TSL_MIN_US = 100_000      # track V: no take within this long after a mid change
-    OPPQ_LO = 30              # track V: no take when the taken touch has fewer market lots
+    OPPQ_LO = 50              # frozen best: take only when the taken touch holds >= this many lots (baseline 30)
     CAL_MODE = 1              # track V: online tail calibration of the take threshold (0 = off)
     CAL_LO = 0.6
     CAL_GAP_US = 100_000
     CAL_H_US = 1_000_000
     CAL_N = 300
     CAL_PRIOR_N = 300
-    K_REF = 0.9
+    K_REF = 0.8               # frozen best: calibration prior slope, looser take threshold early on (baseline 0.9)
     CAL_RMIN = 0.3
     FAIR_KF = 0.0             # fair += FAIR_KF * fast
     # ---- R2 volatility regime controls (all 0/False -> HB5-R2 unchanged) ----
