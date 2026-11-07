@@ -1,0 +1,13 @@
+{
+  "candidate": "r2-20261107-200000z-hb8-timing-terminal",
+  "hypothesis_revision": "r2-20261107-200000z-hb8-timing-r1",
+  "dataset": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+  "strategy": "experiments/r2-20261107-200000z-hb8-execution/strategy.py",
+  "params": {
+    "terminal_end_us": 3600000000
+  },
+  "seed": 0,
+  "artifacts": [
+    "experiment_tools/execution_metrics.py"
+  ]
+}

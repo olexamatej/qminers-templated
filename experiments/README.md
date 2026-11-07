@@ -175,7 +175,28 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [HB8 on Round 2 and parameter-only retune](r2-20261107-191000z-hb8-params/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · xhigh | 8 |
 | [proč HB5 na Round 2 ztrácí: graf hypotéz a rychlé rozlišující testy](r2-20261107-193000z-information-first/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Dominik Huml · claude-opus-5-5 · high; Dominik Huml · claude-opus-5-5 · xhigh | 60 |
 | [Round 2 ordinary volatility and execution capture](r2-20261107-193300z-noncrash-volatility/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [A — dynamic IOC sizing](r2-20261107-200000z-hb8-execution/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [C — inventory budgets](r2-20261107-200000z-hb8-inventory/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [B — queue-aware take versus keep](r2-20261107-200000z-hb8-queue/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [E — execution timing and terminal inventory](r2-20261107-200000z-hb8-timing/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [D — wide-spread quoting](r2-20261107-200000z-hb8-wide/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Avellaneda-Stoikov maker with online volatility and intensity (new strategy)](r2-20261107-201000z-adaptive-as-mm/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Asymmetric forecast pull](r2-20261107-201000z-asym-pull/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Deep-book imbalance inventory target (new strategy)](r2-20261107-201000z-deep-book-target/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Inventory-aware quote sizing](r2-20261107-201000z-inv-sizing/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Inventory stop-loss and time stop](r2-20261107-201000z-inv-stop/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Market-by-order signals from individual order IDs (new strategy)](r2-20261107-201000z-mbo-order-signals/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Online recursive least squares forecast (new strategy)](r2-20261107-201000z-online-rls-forecast/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Ordinary-volatility execution ablations on Round 2](r2-20261107-201000z-ordinary-ablations/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · xhigh | 11 |
+| [Online forecast calibration for passive skew](r2-20261107-201000z-passive-calibration/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Queue-position expected-value maker (new strategy)](r2-20261107-201000z-queue-value-mm/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Jump and sweep shock guard](r2-20261107-201000z-shock-guard/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Slow 30 s reversal as inventory target](r2-20261107-201000z-slow-reversal/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Deep ladder that catches overshoots (new strategy)](r2-20261107-201000z-spike-ladder/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Sweep continuation taker (new strategy)](r2-20261107-201000z-sweep-follow/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [G-style take volume on the R2 reference maker](r2-20261107-201000z-take-engine/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Causal volatility gate on passive quoting](r2-20261107-201000z-vol-gate/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Volatility-regime momentum taker (new strategy)](r2-20261107-201000z-vol-momentum-taker/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [reprodukovateľné fixed HB8/HB5 kontroly](r2-20261107-202011z-zx1-baseline-audit/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 2 |
 | [Volatility-aware HB5 for Round 2](r2-20261107-202500z-hb5-vol-extension/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [kompaktný execution observer](r2-20261107-202539z-zx2-observer/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 3 |
@@ -256,20 +277,43 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [complete Round2 HB8 prefix refit](r2-20261107-211218z-zx6-hb8-refit/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 3 |
 | [Sweep-continuation quote withdrawal above the volatility gate](r2-20261107-211300z-sweep-continuation/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padi142 · claude-opus-5-5 · high | 56 |
 | [Předstih varování před skokem](r2-20261107-211500z-jump-risk/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Dominik Huml · gpt-6.1-sol · xhigh | 3 |
+| [Stack the winning mechanisms on the volatility-gated HB5](r2-20261107-211500z-mechanism-stack/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [bounded-preserving flow scale EWMA](r2-20261107-211854z-zx7-flow-ewma/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 3 |
 | [target 1.3 million](r2-20261107-212100z-oracle-impact/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Causal MBO insert-price innovation and cancel-cascade guard on volatility-gated HB5](r2-20261107-212200z-mbo-event-flow/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Pause a side after an adverse own passive fill](r2-20261107-212500z-fill-pause/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Insert-fair maker-taker (SLIP1.5), local re-measurement](r2-20261107-212730z-insert-fair-slip15-remeasure/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · xhigh; Padi142 · claude-sonnet-5-5 · high | 2 |
 | [winsorized fit target on original HB8 features](r2-20261107-212912z-zx8-winsor-target/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 4 |
+| [Gradual re-entry after the volatility gate releases](r2-20261107-213000z-gate-ramp/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Calm-regime take-profit exits for the insert-fair maker-taker](r2-20261107-213000z-ifj-calm-take-profit/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padi142 · claude-opus-5-5 · high | 27 |
+| [Forecast-conditioned inventory reload, latency-aligned MBO forecast, and execution refinements on InsertFairMM](r2-20261107-213100z-ifj-reload-and-mbo-v2/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [B: Causal realized-edge calibration](r2-20261107-213200z-ifj-online-margin/README.md) | [Hotovo](r2-20261107-213200z-ifj-online-margin/IMPLEMENTATION.md) | [Hotovo](../research/ifj_astra_20261107/RESULTS.md) | [Hotovo](r2-20261107-213200z-ifj-online-margin/WAVE2.md) | [Začleněno](../research/ifj_astra_20261107/README.md) | Dominik Huml · gpt-6-astra · high | 0 |
 | [A: Depth-priced reachable IOC edge](r2-20261107-213200z-ifj-reachable-edge/README.md) | [Hotovo](r2-20261107-213200z-ifj-reachable-edge/IMPLEMENTATION.md) | [Hotovo](../research/ifj_astra_20261107/RESULTS.md) | [Hotovo](r2-20261107-213200z-ifj-reachable-edge/RESULTS.md) | [Začleněno](../research/ifj_astra_20261107/README.md) | Dominik Huml · gpt-6-astra · high | 0 |
 | [C: Signal-conditioned IOC timing](r2-20261107-213200z-ifj-signal-timing/README.md) | [Hotovo](r2-20261107-213200z-ifj-signal-timing/IMPLEMENTATION.md) | [Hotovo](../research/ifj_astra_20261107/RESULTS.md) | [Hotovo](r2-20261107-213200z-ifj-signal-timing/RESULTS.md) | [Začleněno](../research/ifj_astra_20261107/README.md) | Dominik Huml · gpt-6-astra · high | 0 |
+| [Trade-intensity gate as a leading stress indicator](r2-20261107-213500z-intensity-gate/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Top-of-book liquidity thinning as a leading jump indicator](r2-20261107-213500z-liquidity-thinning/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Podmíněné ponechání vlastní FIFO fronty](r2-20261107-214000z-ifj-fifo/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Dominik Huml · gpt-6.1-sol · xhigh | 0 |
 | [Huber loss for the existing expert gate](r2-20261107-214320z-zx9-huber-gate/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 2 |
+| [Two-tier volatility gate (reduce-only, then pull-all)](r2-20261107-214500z-gate-tiers/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Expanding per-fold refit of the insert-fair forecast](r2-20261107-214500z-ifj-expanding-refit/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Online fill-toxicity model gating passive quotes on IFJ](r2-20261107-215000z-ifj-fill-toxicity/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Forecast-confidence scaling of skew and takes on IFJ](r2-20261107-215000z-ifj-forecast-confidence/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Volatility-regime-conditioned quoting and take parameters on IFJ](r2-20261107-215000z-ifj-regime-params/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Forecast-scaled IOC take sizing and passive take exits on IFJ](r2-20261107-215000z-ifj-take-sizing/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [6701: IFJm6701: Forecast-target inventory skew, with optional IOC reserve](r2-20261107-215000z-ifjm6701-inventory/README.md) | [Hotovo](../research/ifjm67xx_20261107/checks.json) | [Hotovo](../research/ifjm67xx_20261107/summary.json) | [Hotovo](../research/ifjm67xx_20261107/README.md) | [Začleněno](r2-20261107-215000z-ifjm6701-inventory/final/IFJm6701.py) | olexamatej · gpt-6.1-sol · medium | 3 |
+| [6702: IFJm6702: Side-specific adverse-selection shield](r2-20261107-215000z-ifjm6702-toxicity/README.md) | [Hotovo](../research/ifjm67xx_20261107/checks.json) | [Hotovo](../research/ifjm67xx_20261107/summary.json) | [Hotovo](../research/ifjm67xx_20261107/README.md) | [Začleněno](r2-20261107-215000z-ifjm6702-toxicity/final/IFJm6702.py) | olexamatej · gpt-6.1-sol · medium | 1 |
+| [6703: IFJm6703: Multi-horizon insert momentum and reversal filter](r2-20261107-215000z-ifjm6703-momentum/README.md) | [Hotovo](../research/ifjm67xx_20261107/checks.json) | [Hotovo](../research/ifjm67xx_20261107/summary.json) | [Hotovo](../research/ifjm67xx_20261107/README.md) | [Začleněno](r2-20261107-215000z-ifjm6703-momentum/final/IFJm6703.py) | olexamatej · gpt-6.1-sol · medium | 1 |
 | [saturate passive forecast shift only](r2-20261107-215627z-zx10-passive-saturation/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 2 |
 | [seven online tail-calibration buckets](r2-20261107-220727z-zx11-tail-buckets/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 2 |
+| [IFJ jumpk2 with FAIR_K 0.7, local re-measurement and full tape](r2-20261107-220800z-ifj-jumpk2-fk07-remeasure/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padias · claude-opus-5-5 · unknown; LufyCZ · claude-opus-5-5 · xhigh; Padi142 · claude-sonnet-5-5 · high | 1 |
+| [IFJ jump-k2 + FAIR_K 0.7 + gated-take forecast confidence](r2-20261107-221000z-ifj-stack/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padias · claude-opus-5-5 · high | 5 |
+| [New information sources for the insert-fair forecast](r2-20261107-221200z-ifj-info-sources/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [causal drift surcharge on countertrend takes](r2-20261107-221349z-zx12-cascade-hurdle/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Bayesian optimisation of volatility gate and thin-book pull on the IFJ stack](r2-20261107-223000z-bo-gate/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Bayesian optimisation of joint search over the most influential constants of all groups on the IFJ stack](r2-20261107-223000z-bo-joint/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Bayesian optimisation of jump-onset (IMPJ) takes on the IFJ stack](r2-20261107-223000z-bo-jump/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Bayesian optimisation of passive quoting on the IFJ stack](r2-20261107-223000z-bo-quoting/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Bayesian optimisation of IOC takes and gated-take confidence on the IFJ stack](r2-20261107-223000z-bo-takes/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [provenance bridge](upload/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 1 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->

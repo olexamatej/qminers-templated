@@ -1,0 +1,137 @@
+{
+  "source_sha256": "bec8cdbfecb3112803daf4a03690d7b7965ec0ab36644631c4f0027470ef617a",
+  "dataset": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+  "backend": "simulator._engine_native",
+  "interval": [
+    null,
+    null
+  ],
+  "result": {
+    "fills": 13387,
+    "traded_volume": 1513259,
+    "inventory": -29,
+    "cash": 648455.0,
+    "mark_price": 9690.0,
+    "breach_penalty": 1242.6799999999996,
+    "pnl": 366202.32,
+    "pnl_se": 26144.735960234422,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 100
+  },
+  "sampled_drawdown": 9804.0,
+  "runtime_s": 135.15335341900004,
+  "groups": {
+    "maker/calm/spread1": {
+      "lots": 819854,
+      "matches": 13080,
+      "matured_lots": 819590,
+      "markout_sum": 35930.0,
+      "markout_1s_per_lot": 0.04383899266706524
+    },
+    "take/calm/spread1": {
+      "lots": 432539,
+      "matches": 9179,
+      "matured_lots": 432539,
+      "markout_sum": 101296.5,
+      "markout_1s_per_lot": 0.2341904429427173
+    },
+    "maker/calm/spread2": {
+      "lots": 39897,
+      "matches": 679,
+      "matured_lots": 39897,
+      "markout_sum": -2353.5,
+      "markout_1s_per_lot": -0.058989397699075116
+    },
+    "take/gated/spread1": {
+      "lots": 186763,
+      "matches": 3859,
+      "matured_lots": 186763,
+      "markout_sum": 207264.5,
+      "markout_1s_per_lot": 1.109772813672944
+    },
+    "take/gated/spread2": {
+      "lots": 26904,
+      "matches": 695,
+      "matured_lots": 26904,
+      "markout_sum": 10448.5,
+      "markout_1s_per_lot": 0.38836232530478737
+    },
+    "unwind/calm/spread1": {
+      "lots": 821,
+      "matches": 34,
+      "matured_lots": 821,
+      "markout_sum": -903.5,
+      "markout_1s_per_lot": -1.1004872107186359
+    },
+    "take/calm/spread2": {
+      "lots": 2167,
+      "matches": 52,
+      "matured_lots": 2167,
+      "markout_sum": 52.5,
+      "markout_1s_per_lot": 0.024227041993539457
+    },
+    "maker/calm/spread3": {
+      "lots": 1883,
+      "matches": 34,
+      "matured_lots": 1883,
+      "markout_sum": -4966.5,
+      "markout_1s_per_lot": -2.637546468401487
+    },
+    "take/gated/spread3": {
+      "lots": 2011,
+      "matches": 51,
+      "matured_lots": 2011,
+      "markout_sum": 169.0,
+      "markout_1s_per_lot": 0.08403779214321233
+    },
+    "unwind/calm/spread3": {
+      "lots": 59,
+      "matches": 9,
+      "matured_lots": 59,
+      "markout_sum": -89.5,
+      "markout_1s_per_lot": -1.5169491525423728
+    },
+    "maker/gated/spread2": {
+      "lots": 18,
+      "matches": 2,
+      "matured_lots": 18,
+      "markout_sum": -8.5,
+      "markout_1s_per_lot": -0.4722222222222222
+    },
+    "unwind/calm/spread2": {
+      "lots": 335,
+      "matches": 12,
+      "matured_lots": 335,
+      "markout_sum": -181.5,
+      "markout_1s_per_lot": -0.5417910447761194
+    },
+    "maker/gated/spread3": {
+      "lots": 8,
+      "matches": 1,
+      "matured_lots": 8,
+      "markout_sum": 0.0,
+      "markout_1s_per_lot": 0.0
+    }
+  },
+  "occupancy": {
+    "total_us": 5999995946,
+    "abs_ge_50_us": 4934108524,
+    "abs_ge_80_us": 4319755484,
+    "abs_ge_100_us": 3805359638
+  },
+  "take_signal_callbacks": 163132,
+  "no_inventory_room_callbacks": 145324,
+  "eof_unmatured_lots": 264,
+  "stats": {
+    "takes": 4575,
+    "unwinds": 23,
+    "snipes": 0,
+    "inv": -29,
+    "open": 2,
+    "typ_b": -1.061,
+    "typ_a": 1.048
+  },
+  "definitions": "1s marks use first subsequent public callback; last observed public regime/spread; excludes EOF-unmatured fills; callbacks are not unique opportunities"
+}

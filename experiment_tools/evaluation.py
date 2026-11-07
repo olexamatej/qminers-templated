@@ -272,6 +272,10 @@ def _run_fold(index):
         toxicity = (tox.fit_v2 if plan['fit'] == 'hb25-ols-v1+tox-v2' else tox.fit)(fold, context['cache'], target)
         for key in ('coef', 'intercept', 'mu', 'sd', 'tau'):
             setattr(strategy, 'TOX_' + key.upper(), toxicity[key])
+    metrics_observer = None
+    if 'experiment_tools/execution_metrics.py' in candidate.artifacts:
+        from .execution_metrics import ExecutionObserver
+        metrics_observer = ExecutionObserver(strategy)
     engine = ExchangeSimulator(strategy, config)
     fit_seconds = time.perf_counter() - started
     observer = None
@@ -290,6 +294,11 @@ def _run_fold(index):
     result = engine.run(context['data_path'], start_us=fold.validation[0], end_us=fold.validation[1])
     replay_seconds = time.perf_counter() - started
     runtime = replay_seconds
+    if metrics_observer is not None:
+        diagnostic = metrics_observer.finish(engine, result)
+        diagnostic['runtime_seconds'] = replay_seconds
+        diagnostic_name = 'execution_metrics.json' if observer is not None else 'execution.json'
+        publish(target / diagnostic_name, json_bytes(diagnostic))
     points = engine.pnl_curve(result.pnl)
     peak = dd = 0.
     for _, pnl in points:
