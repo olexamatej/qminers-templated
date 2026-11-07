@@ -170,7 +170,7 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [Round 2 loss diagnosis and HB5 parameter-only retune](r2-20261107-185500z-vol-regime-params/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [HB8 on Round 2 and parameter-only retune](r2-20261107-191000z-hb8-params/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · xhigh | 8 |
 | [Round 2 ordinary volatility and execution capture](r2-20261107-193300z-noncrash-volatility/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
-| [Ordinary-volatility execution ablations on Round 2](r2-20261107-201000z-ordinary-ablations/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Ordinary-volatility execution ablations on Round 2](r2-20261107-201000z-ordinary-ablations/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · xhigh | 11 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->
 

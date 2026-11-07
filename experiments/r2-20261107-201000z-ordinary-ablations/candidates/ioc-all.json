@@ -1,0 +1,13 @@
+{
+  "candidate": "r2-20261107-201000z-ordinary-ablations-ioc-all",
+  "hypothesis_revision": "r2-20261107-201000z-ordinary-ablations-r1",
+  "dataset": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+  "strategy": "experiments/r2-20261107-201000z-ordinary-ablations/strategy.py",
+  "params": {
+    "TSL_MIN_US": 0,
+    "OPPQ_LO": 0,
+    "CAL_MODE": 0
+  },
+  "seed": 0,
+  "artifacts": []
+}

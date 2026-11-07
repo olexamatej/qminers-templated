@@ -5,11 +5,23 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: LufyCZ · gpt-6.1-sol · xhigh.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T201251882888Z-798c9ba32465](../runs/20261107T201251882888Z-798c9ba32465/outcome.json) | r2-20261107-201000z-ordinary-ablations-parity | LufyCZ · gpt-6.1-sol · xhigh | 88ff641e / train / walk-forward | Dokončeno | 32702.9 | 15795 | 395.13 |
+| [20261107T201253322077Z-916b8ea2e976](../runs/20261107T201253322077Z-916b8ea2e976/outcome.json) | r2-20261107-201000z-ordinary-ablations-base | LufyCZ · gpt-6.1-sol · xhigh | 88ff641e / train / walk-forward | Dokončeno | 32702.9 | 15795 | 395.13 |
+| [20261107T201347932335Z-f6856cfc8493](../runs/20261107T201347932335Z-f6856cfc8493/outcome.json) | r2-20261107-201000z-ordinary-ablations-q10 | LufyCZ · gpt-6.1-sol · xhigh | 88ff641e / train / walk-forward | Dokončeno | 23898.9 | 11775 | 345.13 |
+| [20261107T201347932462Z-665b6ce80137](../runs/20261107T201347932462Z-665b6ce80137/outcome.json) | r2-20261107-201000z-ordinary-ablations-q20 | LufyCZ · gpt-6.1-sol · xhigh | 88ff641e / train / walk-forward | Dokončeno | 30340.9 | 10988 | 345.13 |
+| [20261107T201347937076Z-453b0c992d42](../runs/20261107T201347937076Z-453b0c992d42/outcome.json) | r2-20261107-201000z-ordinary-ablations-original | LufyCZ · gpt-6.1-sol · xhigh | 88ff641e / train / walk-forward | Dokončeno | 14498.9 | 42910 | 545.13 |
+| [20261107T201358899810Z-9281e33c6d2a](../runs/20261107T201358899810Z-9281e33c6d2a/outcome.json) | r2-20261107-201000z-ordinary-ablations-ioc-time | LufyCZ · gpt-6.1-sol · xhigh | 88ff641e / train / walk-forward | Dokončeno | 36922 | 13307 | 150 |
+| [20261107T201358951140Z-dba715a1b0f0](../runs/20261107T201358951140Z-dba715a1b0f0/outcome.json) | r2-20261107-201000z-ordinary-ablations-ioc-depth | LufyCZ · gpt-6.1-sol · xhigh | 88ff641e / train / walk-forward | Dokončeno | 32792.9 | 15789 | 395.13 |
+| [20261107T201359138329Z-bfcb7ad39a84](../runs/20261107T201359138329Z-bfcb7ad39a84/outcome.json) | r2-20261107-201000z-ordinary-ablations-ioc-cal | LufyCZ · gpt-6.1-sol · xhigh | 88ff641e / train / walk-forward | Dokončeno | 37736.9 | 15795 | 395.13 |
+| [20261107T201407761468Z-442edae6e6f8](../runs/20261107T201407761468Z-442edae6e6f8/outcome.json) | r2-20261107-201000z-ordinary-ablations-ioc-all | LufyCZ · gpt-6.1-sol · xhigh | 88ff641e / train / walk-forward | Dokončeno | 41820 | 13263 | 150 |
+| [20261107T201408532730Z-832e7a1ab4f9](../runs/20261107T201408532730Z-832e7a1ab4f9/outcome.json) | r2-20261107-201000z-ordinary-ablations-rev02 | LufyCZ · gpt-6.1-sol · xhigh | 88ff641e / train / walk-forward | Dokončeno | 26114.9 | 18225 | 395.13 |
+| [20261107T201409051654Z-8849e33ffc07](../runs/20261107T201409051654Z-8849e33ffc07/outcome.json) | r2-20261107-201000z-ordinary-ablations-rev05 | LufyCZ · gpt-6.1-sol · xhigh | 88ff641e / train / walk-forward | Dokončeno | 21624.9 | 18291 | 395.13 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -68,3 +80,14 @@ Not run at registration.
 | UTC / attempt | Member / model / effort | Action | Result |
 | --- | --- | --- | --- |
 | 2026-11-07 20:10 / registration | LufyCZ / gpt-6.1-sol / xhigh | Lock reference, fit recipe, suite, budget and risk/selection rule | not run |
+
+Implementation check: the first unit pass found that a direct _side fixture retained the initializer lim=(100,100), before the real public callback sets the strategy cap to 50. The fixture now reproduces that caller precondition. This was a fixture error before candidate publication/economic measurement, not a measured trading change.
+
+## Completed benchmark, 2026-11-07 20:16 UTC
+
+[All results, exact paired folds and limitations](RESULTS.md). All 11 configurations/55 folds completed. Default-copy parity matched every original result field in all folds; eight unit tests passed. IOC-all is best at 41820.00, versus reference 32702.87 (+27.9%), wins 5/5 pairs, and reduces maximum sampled fold drawdown from 15795 to 13263. I-CAL also passes. Quote filters reduce risk but lose profit; both reversal strengths lose all five paired folds. Only the IOC family passes, so the predeclared cross-family combination is not run. Decision: archive the completed evidence; retain IOC-all for future confirmation, no active promotion/submission. No new validation/test/full-tape run.
+
+| UTC / attempt | Member / model / effort | Action | Result |
+| --- | --- | --- | --- |
+| 2026-11-07 20:12 / BASE and PARITY | LufyCZ / gpt-6.1-sol / xhigh | Native fixed-weight expanding walk-forward | 10/10 folds complete; every SimulationResult field matched |
+| 2026-11-07 20:13–20:14 / remaining nine configurations | LufyCZ / gpt-6.1-sol / xhigh | Locked original control, two quote filters, four IOC ablations, two reversal strengths | 45/45 folds complete; IOC-all 41820, +27.9%, 5/5 paired wins; archive evidence |
