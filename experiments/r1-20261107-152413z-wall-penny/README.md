@@ -1,0 +1,42 @@
+# r1-20261107-152413z-wall-penny — Wall pennying: quote in front of large visible resting orders
+
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Kdo / model / reasoning effort: neuvedeno.
+
+Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
+
+V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
+
+| Field | Value |
+| --- | --- |
+| ID / round | r1-20261107-152413z-wall-penny / Round 1 |
+| Member / model / reasoning effort | Padias / `claude-opus-5-5` / `low` |
+| Branch | `experiments/r1-20261107-152413z-wall-penny` |
+| Created / updated | 2026-11-07 15:24 UTC |
+| Parent and sources | none — new standalone method, not derived from HB1. User asked for "totally different approaches". |
+| Baseline | HB1 hybrid maker, recorded runs: train 336 372, validation 114 846; also no-trade (0). |
+| Experimental / promoted code | `strategy.py` on the experiment branch / none |
+
+## 1. Hypothesis
+
+Written before any measurement: **If we quote one tick in front of a single large market order (a wall, >= WALL_MIN lots, within MAX_LEVEL ticks of the touch) and exit at +TP ticks, or by IOC as soon as the wall shrinks below half / vanishes / MAX_HOLD passes, then fills earn positive average markout, because walls act as short-term support: price rarely trades through them while they stand and our loss is capped at about one tick when we exit on their cancellation.**
+
+- Target / horizon: no prediction model; rule-based execution.
+- Success criterion: positive train PnL with penalty < 0.5 % of PnL on at least one of ≤4 pre-listed settings, and the best train setting positive on validation. Beating HB1 is not expected; a positive, low-correlated standalone edge is the bar (could later be layered on HB1).
+- Data and access: Round 1 hash `362e8208…`, locked train/validation splits; test reserve not opened. Prior full-tape access exists, so validation is not a clean holdout.
+- Settings to test: W150 (WALL_MIN 150, TP 1), W300 (300, TP 1), W150T2 (150, TP 2), W80 (80, TP 1); SIZE 20, MAX_HOLD 5 s.
+
+## 2. Mechanism
+
+Proposed, not yet verified. Snapshots expose individual orders; we track the wall by order ID. One entry order at a time; position <= 20 lots; exit order resting at avg+TP; kill-switch IOC at the touch on wall shrink/cancel or timeout.
+
+## 3. Results
+
+Pending.
