@@ -5,11 +5,14 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: LufyCZ · gpt-6-astra · xhigh.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T202313047998Z-d693bc2476ba](../runs/20261107T202313047998Z-d693bc2476ba/outcome.json) | r2-20261107-202011z-zx1-baseline-audit-Zx1-hb8-fixed | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 9324.23 | 41813 | 437.77 |
+| [20261107T202324265195Z-a5b69ec7272a](../runs/20261107T202324265195Z-a5b69ec7272a/outcome.json) | r2-20261107-202011z-zx1-baseline-audit-Zx1-hb5-fixed | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 14498.9 | 42910 | 545.13 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -44,7 +47,7 @@ Remote: Barbora2 job 50934 RUNNING, HTTPS health OK a voľný. Nasadené API nem
 
 ## 3. Výsledky po spustení
 
-**NEPOTVRDENÉ / not run.** Registrácia pred meraním. Runner vlastní request/source/outcome/folds. Úspech vytvorí baseline odkazy, nie promotion. Markout a callback timing: unavailable.
+**Zx1 dokončené: kontroly reprodukované.** Registrácia bola commitnutá na main pred meraním. Runner vlastní request/source/outcome/folds. Úspech vytvorí baseline odkazy, nie promotion. Markout a callback timing: unavailable.
 
 ### Reprodukcia a dôkazy
 
@@ -52,10 +55,20 @@ Drafty `hypothesis.json`, `candidate.json`, `candidate-hb5.json`; publikované k
 
 ### Záver a rozhodnutie
 
-Pending. Ďalší krok: Zx2, samostatný evaluator observer s deterministickou kontrolou orders/fills/PnL a overheadom; zatiaľ not run.
+Rozhodnutie: archive ako dokončenú kontrolnú evidenciu, bez promotion. Ďalší krok: Zx2, samostatný evaluator observer s deterministickou kontrolou orders/fills/PnL a overheadom; zatiaľ not run.
 
 ### Priebežné pokusy
 
 | UTC / run / commit | Člen / model / effort | Čo sme skúsili | Výsledok / poučenie |
 | --- | --- | --- | --- |
 | 2026-11-07 20:20:11 / registrácia | LufyCZ / gpt-6-astra / xhigh | Audit kontrol, R/U kontraktu a remote API | Nové batche not run; U má 105 extra features |
+
+### Výsledok auditu (2026-11-07 20:24 UTC)
+
+Nové native runy: [HB8](../runs/20261107T202313047998Z-d693bc2476ba/outcome.json), [HB5](../runs/20261107T202324265195Z-a5b69ec7272a/outcome.json). [Kompatibilné porovnanie](comparison.json); [audit zhody](audit.json). Celé per-fold `result.json` sa rovnajú historickým kontrolám vo všetkých 10 účtoch. HB8 súčet PnL 9324.23, penalty 437.77, najhorší fold −25763, max fold drawdown 41813; HB5 14498.87, penalty 545.13, najhorší fold −27092, drawdown 42910. HB8 zaostáva o 5174.64; to nevolí nový model. Oba majú 3/5 kladných foldov.
+
+Doctor ready (Python 3.13.6, data SHA overený), native build obnovený cez existujúci source-hash cache a backend assert prešiel. Riadený feature check vytvoril knihu 100/101 s 200/150 lotmi: skutočne 25 základných + 52 extra + 18 EMA + 35 robust = 130 U vstupov, 105 extra váh bez truncation. Žiadna engine/evaluator zmena. Oba plan-only výstupy byte-identické; presné okná sú v [pláne](plan.json), score začína 1350000041 µs. Native/Python parity suite sa nemenila ani znovu nespúšťala, pretože engine kód sa nemenil. Nové modely/refity/telemetria neboli predmetom Zx1.
+
+| UTC / run / commit | Člen / model / effort | Čo sme skúsili | Výsledok / poučenie |
+| --- | --- | --- | --- |
+| 2026-11-07 20:23 / oba runy vyššie | LufyCZ / gpt-6-astra / xhigh | Dva fixed native batche, spolu 10 foldov | Všetky výsledky presne reprodukované; rozpočet 2/2, bez retry |
