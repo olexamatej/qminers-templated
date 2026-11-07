@@ -27,3 +27,6 @@ class CalibrationCLI(unittest.TestCase):
             self.assertEqual(measured['no_trade_result']['pnl'], 0)
             self.assertFalse(measured['pass_train_gate'])
             self.assertEqual(json.loads((output/'provenance.json').read_text())['command'], command)
+            command[-1] = str(directory/'second-output')
+            again = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
+            self.assertEqual(again.returncode, 0, again.stderr)

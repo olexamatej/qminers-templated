@@ -12,6 +12,7 @@ import shlex
 import subprocess
 import sys
 import time
+import tempfile
 
 from simulator.simulator import ExchangeSimulator, SimulationConfig
 from simulator.strategy import BaseStrategy
@@ -139,8 +140,9 @@ def main():
     data = Path(plan['data']['path'])
     if harness.sha(data) != plan['data']['csv_sha256']:
         raise ValueError('Input identity differs from preregistered plan')
-    logs = ROOT/'logs'/HERE.name/run_id
-    logs.mkdir(parents=True, exist_ok=False)
+    log_root = ROOT/'logs'/HERE.name
+    log_root.mkdir(parents=True, exist_ok=True)
+    logs = Path(tempfile.mkdtemp(prefix=run.name+'-', dir=log_root))
     prefix = logs/'train.csv'
     info = harness.prefix(data, window['end_us'], prefix)
     shutil.copyfile(args.plan, run/'split-plan.json')
