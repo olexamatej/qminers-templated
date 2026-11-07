@@ -32,7 +32,7 @@ ID odkazuje na celý report. „Připraveno“ znamená, že existuje kód nebo 
 
 | Report | Co zkoušíme | Stav | Dosavadní výsledek |
 | --- | --- | --- | --- |
-| [Opakování makeru podle standardního protokolu](r1-20261107-132026z-maker-replay/README.md) | Stejná strategie z celosouborového výsledku 422 391, nyní běžný Round 1 train a nulová baseline přes runner | Naplánováno | Zatím nespuštěno; očekává se reprodukce 245 851, bez ladění |
+| [Opakování makeru podle standardního protokolu](r1-20261107-132026z-maker-replay/README.md) | Stejná strategie z celosouborového výsledku 422 391, nyní běžný Round 1 train a nulová baseline přes runner | Dokončeno, archivováno | Train **245 851** versus 0, pokuty 0, koncová pozice 49; [srovnání](r1-20261107-132026z-maker-replay/compare-train.md). Přesná reprodukce bez ladění; 422 391 patří celému souboru. |
 | [D01](r1-20261107-121500z-d01/README.md) | Původ a identita dat | Připraveno, čeká na měření | Kontroly přípravy prošly; výsledek na tržních datech zatím nezměřen |
 | [D02](r1-20261107-121500z-d02/README.md) | Rekonstrukce knihy a bilance objemu | Připraveno, čeká na měření | Kontroly přípravy prošly; výsledek na tržních datech zatím nezměřen |
 | [D03](r1-20261107-121500z-d03/README.md) | Časování událostí | Změřeno, aktivace příkazů zůstává nejasná | Časování na trénovacích datech; 17 kontrol prošlo |
