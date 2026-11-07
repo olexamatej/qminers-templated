@@ -84,6 +84,8 @@ def main():
             print(receipt['name'], receipt['state'], receipt.get('job'), flush=True)
     else:
         poll(ROOT, base)
+        from reporting import report
+        report(ROOT)
 
 
 if __name__ == '__main__':

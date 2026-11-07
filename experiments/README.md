@@ -154,9 +154,10 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [Pre-jump thin-book side gate on HB5-R2vol](r2-20261107-210700z-prejump-thin-book/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [R2: vyplatí se splity, nebo ladění na celé pásce?](r2-20261107-211000z-split-value/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Dominik Huml · gpt-6.1-sol · medium | 1 |
 | [Předstih varování před skokem](r2-20261107-211500z-jump-risk/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Economic ablation of thin-book protection](r2-20261107-212100z-thin-book-pnl/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [R2: audit výsledků, srovnatelnosti a priorit](r2-20261107-212200z-results-audit/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Dominik Huml · gpt-6-astra · high | 0 |
 | [Forecast-conditioned thin-book withdrawal](r2-20261107-213100z-thin-forecast/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
-| [Economic ablation of thin-book protection](r2-20261107-212100z-thin-book-pnl/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->
 
 </details>
