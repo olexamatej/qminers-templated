@@ -12,7 +12,7 @@ from simulator.models import (
 )
 from simulator.simulator import ExchangeSimulator, SimulationConfig
 from simulator.strategy import StrategyContext
-from strategies.glft_ofi import GLFTOFIStrategy, _ArrivalFit, _Quote
+from strategies.archive.round1.glft_ofi import GLFTOFIStrategy, _ArrivalFit, _Quote
 
 
 def snapshot(timestamp, bids=((100, 10),), asks=((103, 12),), owner='market'):
@@ -162,7 +162,7 @@ class StrategyTests(unittest.TestCase):
 
     def test_no_dependency_on_original_lab(self):
         # Actual official dynamic loader, with no strategy arguments.
-        strategy = load_strategy_from_file(Path(__file__).parents[1] / 'strategies/glft_ofi.py')
+        strategy = load_strategy_from_file(Path(__file__).parents[1] / 'strategies/archive/round1/glft_ofi.py')
         self.assertEqual(type(strategy).__name__, 'GLFTOFIStrategy')
 
 

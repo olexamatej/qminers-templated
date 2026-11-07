@@ -276,7 +276,7 @@ class NativeCallbackTests(unittest.TestCase):
 @unittest.skipIf(TrendCallbacks is None, 'native trend callback is not built')
 class NativeTrendTests(unittest.TestCase):
     def make_strategies(self):
-        path = Path(__file__).resolve().parents[1] / 'strategies' / 'trend_follower.py'
+        path = Path(__file__).resolve().parents[1] / 'strategies' / 'archive' / 'round1' / 'trend_follower.py'
         original, accelerated = load_strategy_from_file(path), load_strategy_from_file(path)
         orders = [[], []]
         for item, sent in zip((original, accelerated), orders):

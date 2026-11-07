@@ -10,10 +10,10 @@ Generováno z `strategies/active.json`; modely jsou reference, nikoli nové tvrz
 | Model | Role | Použití |
 | --- | --- | --- |
 | [hb5](../strategies/hybrid_mm_hb5.py) | baseline | Odeslaný incumbent, nezměněná obchodní politika. |
-| [v](r1-20261107-175800z-walk-forward-baselines/v.py) | ablation | HB5 bez ENTRY; odděluje pojistky od ENTRY. |
-| [g](r1-20261107-151500z-take-replace/strategy.py) | ablation | Základní take-replace. |
+| [v](../strategies/hybrid_mm_v.py) | ablation | HB5 bez ENTRY; odděluje pojistky od ENTRY. |
+| [g](../strategies/hybrid_mm_g.py) | ablation | Základní take-replace. |
 | [hb1](../strategies/hybrid_market_maker.py) | control | Pasivní forecast kontrola. |
-| [queue-mm](r1-20261107-130600z-queue-mm/strategy.py) | fallback | Maker bez HB forecastu. |
+| [queue-mm](../strategies/queue_market_maker.py) | fallback | Maker bez HB forecastu. |
 <!-- active-models:end -->
 
 <!-- canonical-train-eval:pointer -->
@@ -162,19 +162,19 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | Kód | Co dělá | Co je ověřené |
 | --- | --- | --- |
 | [TemplateStrategy](../strategies/template_strategy.py) | Neposílá objednávky. Slouží jako srovnání s nulovým obchodováním. | [Kontrola infrastruktury](r0-20261107-112900z-tracker-smoke/README.md): na třech tehdejších blocích byly hotovost, pozice, zisk, pokuty a počet vyplněných objednávek nulové. Jde o starší dataset. |
-| [TrendFollowerStrategy](../strategies/trend_follower.py) | Posílá okamžité jednolotové příkazy podle směru toku obchodů a střídá strany. | Má známou chybu: po `CANCELED` nebo `REJECTED` neuvolní příznak čekající objednávky. V archivu nemá uložené měření. [Podrobnosti](../CORE_KNOWLEDGE.md). |
-| [InventoryMarketMaker](../strategies/inventory_market_maker.py) | Kotuje na nejlepších cenách. Při rozpětí alespoň 3 ticků nabídne o tick lepší cenu. Hlídá pozici ±100 včetně čekajících příkazů. | [Audit na trénovacích datech Round 1](r1-20261107-123100z-inventory-mm-audit/README.md): zisk +245 851 proti nulové strategii, bez pokut. [Ověření přes runner](r1-20261107-131000z-maker-validation-pair/README.md): validation **88 384**, bez pokut; varianta se stažením strany podle predikce 88 123, proto zůstává tato jednodušší verze. [Formálny frozen native final aj celý produkčný replay](r1-20261107-133000z-plans-evaluation/README.md) boli následne overené: test 88 060, celý replay 422 391, penalty 0; rezerva už bola tímovo preskúmaná. [Bez zlepšení ceny o tick](r1-20261107-131000z-improve-ablation/README.md) o 0,78 % méně. Původní týmová verze: LufyCZ, `d8f7e02`. |
+| [TrendFollowerStrategy](../strategies/archive/round1/trend_follower.py) | Posílá okamžité jednolotové příkazy podle směru toku obchodů a střídá strany. | Má známou chybu: po `CANCELED` nebo `REJECTED` neuvolní příznak čekající objednávky. V archivu nemá uložené měření. [Podrobnosti](../CORE_KNOWLEDGE.md). |
+| [InventoryMarketMaker](../strategies/archive/round1/inventory_market_maker.py) | Kotuje na nejlepších cenách. Při rozpětí alespoň 3 ticků nabídne o tick lepší cenu. Hlídá pozici ±100 včetně čekajících příkazů. | [Audit na trénovacích datech Round 1](r1-20261107-123100z-inventory-mm-audit/README.md): zisk +245 851 proti nulové strategii, bez pokut. [Ověření přes runner](r1-20261107-131000z-maker-validation-pair/README.md): validation **88 384**, bez pokut; varianta se stažením strany podle predikce 88 123, proto zůstává tato jednodušší verze. [Formálny frozen native final aj celý produkčný replay](r1-20261107-133000z-plans-evaluation/README.md) boli následne overené: test 88 060, celý replay 422 391, penalty 0; rezerva už bola tímovo preskúmaná. [Bez zlepšení ceny o tick](r1-20261107-131000z-improve-ablation/README.md) o 0,78 % méně. Původní týmová verze: LufyCZ, `d8f7e02`. |
 
-| [GLFTOFIStrategy](../strategies/glft_ofi.py) | Importovaný GLFT/AS+OFI port s L2 agregáciou a ohraničeným online fitom intenzity; cap 20. | [Native port a merania](r1-20261107-160800z-native-port-glft-ofi/README.md). Výskumná alternatíva bez promotion; pôvodná verzia je zachovaná v [archíve](../research/native_method_ports_20261107/original_sources/glft_ofi_before_port.py). |
-| [NoTradeStrategy](../strategies/no_trade.py) | Samostatná nulová kontrola. | Infraštruktúrna baseline; neposiela objednávky, ekonomický edge sa nepredpokladá. |
-| [MarketMaker](../strategies/market_maker.py) | Existujúci parameterizovaný pasívny maker z main. | [Merania kapacity a prístupy k dátam](r1-20261107-123500z-mm-capacity/README.md); v prevzatí 01–12 sa znovu neladil. |
-| [AS market maker](../strategies/as_market_maker.py) | Existujúca Avellaneda–Stoikov alternatíva z main. | Mimo plány01–12; v tomto prevzatí nemá nové meranie ani promotion. |
-| [Signal taker](../strategies/signal_taker.py) | Existujúci taker s cost gate z main. | Mimo plány01–12; nezamieňať s osobitným cost-gated-ioc experimentom08. Nové meranie ani promotion tu neprebehli. |
+| [GLFTOFIStrategy](../strategies/archive/round1/glft_ofi.py) | Importovaný GLFT/AS+OFI port s L2 agregáciou a ohraničeným online fitom intenzity; cap 20. | [Native port a merania](r1-20261107-160800z-native-port-glft-ofi/README.md). Výskumná alternatíva bez promotion; pôvodná verzia je zachovaná v [archíve](../research/native_method_ports_20261107/original_sources/glft_ofi_before_port.py). |
+| [NoTradeStrategy](../strategies/archive/round1/no_trade.py) | Samostatná nulová kontrola. | Infraštruktúrna baseline; neposiela objednávky, ekonomický edge sa nepredpokladá. |
+| [MarketMaker](../strategies/archive/round1/market_maker.py) | Existujúci parameterizovaný pasívny maker z main. | [Merania kapacity a prístupy k dátam](r1-20261107-123500z-mm-capacity/README.md); v prevzatí 01–12 sa znovu neladil. |
+| [AS market maker](../strategies/archive/round1/as_market_maker.py) | Existujúca Avellaneda–Stoikov alternatíva z main. | Mimo plány01–12; v tomto prevzatí nemá nové meranie ani promotion. |
+| [Signal taker](../strategies/archive/round1/signal_taker.py) | Existujúci taker s cost gate z main. | Mimo plány01–12; nezamieňať s osobitným cost-gated-ioc experimentom08. Nové meranie ani promotion tu neprebehli. |
 
 | [HybridMarketMaker](../strategies/hybrid_market_maker.py) | queue_mm maker (celé pásmo ±100, stojící kotace, `OVERSUB`) + kauzální lineární predikce midu za 1 s (nerovnováha počtu i objemu objednávek na touch, agresivní tok, poslední pohyby). Predikce posouvá férovou cenu, takže ohrožená kotace ustoupí o tick a zařadí se do fronty další úrovně dřív. | [hybrid-mm](r1-20261107-135000z-hybrid-mm/README.md): train **336 372** (queue_mm 274 691, C001 245 851), validation přes runner **114 846** (queue_mm 91 022, C001 88 384), pokuta 50, všechny 10min bloky validation lepší. Test neotevřen (již použit pro C001). Bajtově shodný s validovaným snapshotem. |
 
-| [DeepLOBLiteStrategy](../strategies/deeplob_lite.py) | Model 4×16×3, 2211 parametrov; pretrénovaný na Round 1 train prefixe, pasívne príkazy, cap 8. | [Tréning a frozen replay](r1-20261107-160800z-native-port-deeplob-lite/README.md); bez promotion. Pôvodné váhy aj zdroje zachované. |
-| [OfflineBasketStrategy](../strategies/offline_basket.py) | One-book pasívna execution kontrola, cap 12; nejde o multi-instrument basket model. | [Native train a validation](r1-20261107-160800z-native-port-basket-execution/README.md); bez promotion pôvodnej basket hypotézy. |
+| [DeepLOBLiteStrategy](../strategies/archive/round1/deeplob_lite.py) | Model 4×16×3, 2211 parametrov; pretrénovaný na Round 1 train prefixe, pasívne príkazy, cap 8. | [Tréning a frozen replay](r1-20261107-160800z-native-port-deeplob-lite/README.md); bez promotion. Pôvodné váhy aj zdroje zachované. |
+| [OfflineBasketStrategy](../strategies/archive/round1/offline_basket.py) | One-book pasívna execution kontrola, cap 12; nejde o multi-instrument basket model. | [Native train a validation](r1-20261107-160800z-native-port-basket-execution/README.md); bez promotion pôvodnej basket hypotézy. |
 
 Samotné umístění v `strategies/` neznamená prokázaný přínos. Při přidání strategie doplň odkaz na experiment a měření.
 

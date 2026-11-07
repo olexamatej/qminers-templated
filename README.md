@@ -1,6 +1,6 @@
 # Qminers trading hackathon starter
 
-Nový výzkum: [key findings](experiments/KEY_FINDINGS.cs.md), [aktivní modely](experiments/README.md#aktivní-modely) a [výchozí walk-forward evaluátor](experiments/WALK_FORWARD.cs.md). Historické experimenty zůstávají v archivu katalogu.
+Nový výzkum: [key findings](experiments/KEY_FINDINGS.cs.md), [aktivní modely](experiments/README.md#aktivní-modely) a [výchozí walk-forward evaluátor](experiments/WALK_FORWARD.cs.md). Historické experimenty zůstávají v archivu katalogu. [Co bylo fyzicky uklizeno a jak obnovit archiv](docs/ROUND1_ARCHIVE.cs.md).
 
 **Start with [CORE_KNOWLEDGE.md](CORE_KNOWLEDGE.md)** for essential competition rules, exchange mechanics, submission limits and known discrepancies.
 
@@ -30,7 +30,7 @@ uv sync                                        # Python 3.13 and everything else
 gzip -dk data/round1.csv.gz                     # retain the archive; simulator reads plain CSV
 ```
 
-The current input is `data/round1.csv.gz`, supplied by Matyas as `~/Downloads/round1.csv` on November 7, 2026. It replaces the previous sample files. **[Round 1 splits are locked](experiments/ROUND1_SPLITS.cs.md): train before 7200 s, validation 7200–9600 s, test from 9600 s. Use the experiment runner; do not inspect/backtest the full tape while the test is reserved.** See [CORE_KNOWLEDGE.md](CORE_KNOWLEDGE.md) for file hashes and historical dataset details. `strategies/trend_follower.py` is a simple trend-following example with a known order-lifecycle issue documented in the core knowledge; it is not a validated baseline. Official rounds use recorded market data.
+The current input is `data/round1.csv.gz`, supplied by Matyas as `~/Downloads/round1.csv` on November 7, 2026. It replaces the previous sample files. **[Round 1 splits are locked](experiments/ROUND1_SPLITS.cs.md): train before 7200 s, validation 7200–9600 s, test from 9600 s. Use the experiment runner; do not inspect/backtest the full tape while the test is reserved.** See [CORE_KNOWLEDGE.md](CORE_KNOWLEDGE.md) for file hashes and historical dataset details. `strategies/archive/round1/trend_follower.py` is a simple trend-following example with a known order-lifecycle issue documented in the core knowledge; it is not a validated baseline. Official rounds use recorded market data.
 
 ## Generating training snapshots
 
@@ -109,7 +109,7 @@ Submissions run on Python 3.13 with numpy 2.5.4, pandas 3.0.6, scipy 1.18.1 and 
 ## Submitting a strategy
 
 ```bash
-python3 submit_strategy.py strategies/trend_follower.py
+python3 submit_strategy.py strategies/hybrid_mm_hb5.py
 ```
 
 Paste your arena bearer token at the hidden prompt, or set `QMINERS_TOKEN` in
@@ -165,7 +165,7 @@ To compare strategies or sweep a strategy's `params` dataclass over every data f
 
 ```bash
 uv run python tools/compare.py -s strategies/*.py -d data/*.csv
-uv run python tools/compare.py -s strategies/market_maker.py -d data/*.csv --set edge=1,2,3 --set flow_skew=0,0.5
+uv run python tools/compare.py -s strategies/archive/round1/market_maker.py -d data/*.csv --set edge=1,2,3 --set flow_skew=0,0.5
 ```
 
 For an out-of-sample check, tune on a prefix of the tape and add `--after SECONDS` on the full tape: it reports the PnL earned after that point only.

@@ -1,6 +1,6 @@
 """Post-fill markouts of a full-logs backtest: what the mid did after each of your fills.
 
-    uv run exchange-simulator --strategy strategies/market_maker.py --backtest data/sample.csv --log-dir logs/mm
+    uv run exchange-simulator --strategy strategies/archive/round1/market_maker.py --backtest data/sample.csv --log-dir logs/mm
     uv run python tools/markouts.py logs/mm --horizons 0.1 1 5 30
 
 For a fill of direction d (+1 buy, -1 sell) at price p and time t, with market mid m:

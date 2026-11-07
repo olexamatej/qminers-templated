@@ -1,6 +1,6 @@
 # Historical sample market-maker research
 
-These files preserve the development of the current [inventory market maker](../strategies/inventory_market_maker.py). They were recovered from the local pre-pull stash `2dbb650` / untracked snapshot `48b59e3`, authored under LufyCZ at 2026-11-07 12:07:48 UTC. Before the data-path adjustment below, every file exactly matched that snapshot. This identifies checkout provenance, not whether a person or assistant wrote each line.
+These files preserve the development of the current [inventory market maker](../strategies/archive/round1/inventory_market_maker.py). They were recovered from the local pre-pull stash `2dbb650` / untracked snapshot `48b59e3`, authored under LufyCZ at 2026-11-07 12:07:48 UTC. Before the data-path adjustment below, every file exactly matched that snapshot. This identifies checkout provenance, not whether a person or assistant wrote each line.
 
 **The recorded results concern the old sample, not current Round 1.** The original research used dataset `dd4e00e281abe50c9a19e16c147ccbc0b5b69835fee567f00136402ef1e01d08`, historical windows ending at 5750 seconds, and already observed holdouts. The current [Round 1 comparison](../experiments/r1-20261107-125907z-legacy-mm/README.md) separately reproduced +154944 PnL for the original policy and +245851 for the current policy on train only. Validation and reserved test remain closed.
 

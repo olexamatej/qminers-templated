@@ -21,6 +21,8 @@ Default briefing for agents. Read only task-relevant sections of [CORE_KNOWLEDGE
 
 ## Run and validate
 
+- Active standalone models live directly in `strategies/`; older models are byte-preserved in [the Round 1 archive](strategies/archive/round1/README.md). Historical original paths are available at tag `round1-before-cleanup-20261107`.
+
 - New experiments default to [expanding walk-forward](experiments/WALK_FORWARD.cs.md): `uv run python experiment.py run --config <published candidate>`. Read [key findings](experiments/KEY_FINDINGS.cs.md) and `strategies/active.json` first. Explicit `--split` is legacy reproduction/confirmation. Historical full/split/CV PnL is not comparable to the new protocol.
 
 ```bash

@@ -10,14 +10,14 @@
     },
     {
       "id": "v",
-      "strategy": "experiments/r1-20261107-175800z-walk-forward-baselines/v.py",
+      "strategy": "strategies/hybrid_mm_v.py",
       "sha256": "b13304c7cc0637cb35f8f2b87a3aa138025b04658826483c5bbf106c1f3cc078",
       "role": "ablation",
       "purpose": "HB5 bez ENTRY; odděluje pojistky od ENTRY."
     },
     {
       "id": "g",
-      "strategy": "experiments/r1-20261107-151500z-take-replace/strategy.py",
+      "strategy": "strategies/hybrid_mm_g.py",
       "sha256": "789af5578a7263c87ea8512d464797de083825e2d17347ae8a1eb5aeee5cd85d",
       "role": "ablation",
       "purpose": "Základní take-replace."
@@ -31,7 +31,7 @@
     },
     {
       "id": "queue-mm",
-      "strategy": "experiments/r1-20261107-130600z-queue-mm/strategy.py",
+      "strategy": "strategies/queue_market_maker.py",
       "sha256": "ecc3087c6b9841e1ea6b4eefa577628ab1f152413f3ee6c7b85e3072a7ad1e84",
       "role": "fallback",
       "purpose": "Maker bez HB forecastu."
