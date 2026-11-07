@@ -65,7 +65,33 @@ All 5 VOL_TH × 3 VOL_WIN × {cap, pull, pull-flat, both} combinations are recor
 
 ### Remote sweep vs the team best (103573 target)
 
-pending
+Stage 2 ([sweep/stage2_remote.jsonl](sweep/stage2_remote.jsonl), 28 configs, official runner, refit protocol). Parity configs reproduced the team numbers exactly: `params {}` → **97133** (folds 29014 / 25885 / 13601 / 13091 / 15542) and `EDGE2 1.0` → **103573** (29510 / 24763 / 13214 / 17586 / 18500), so the port is faithful and the comparisons below are apples-to-apples.
+
+| Group | Best config | Total | vs 97133 (base) | Verdict |
+| --- | --- | ---: | ---: | --- |
+| A — my gate replaces pull-all (`VG_TH 0`, cap/side-pull, WIN 10/15/30 × TH 1.5/2.0/2.5, 20 cfg) | `A_m3_t2.0_w10` | 63805 | −33328 | clear loss; side-pull alone (`A_m2`) 37723 with two negative folds |
+| B — my soft cap layered under their pull-all (3 cfg) | `B_cap40_t1.5` | 95438 | −1695 | still a loss (extra cancel/re-quote churn without extra protection) |
+| C — pull-all threshold raised, side-pull fills the gap (3 cfg) | `C_vg2.0_sp1.5` | 89846 | −7287 | loss |
+
+Consistent pattern: under the refit protocol with MAX_POS 100, the teammate's tick-wise 10 s pull-all at 1.5 dominates every variant of my 1 s-sampled side-pull/cap gate; no config beat 97133, let alone 103573. My local +13320 was specific to the frozen-weights hb5_r2ref (MAX_POS 50) environment where no gate existed at all.
+
+Stage 3 confirmation round ([sweep/stage3_remote.jsonl](sweep/stage3_remote.jsonl), 9 configs, all on top of the EDGE2 1.0 / pull-all reference):
+
+| Config | Total | vs 103573 | Note |
+| --- | ---: | ---: | --- |
+| `D_e2_Bcap60_t2.0` (loose cap gate above their 1.5) | 103225 | −348 | closest miss, still a loss |
+| `D_e2_Bcap40_t1.5` | 101727 | −1846 | |
+| `D_e2_Bcap40_t1.25` | 100375 | −3198 | |
+| `D_e2_vg1.25` / `D_vg1.25` (threshold tune only) | 96383 | −7190 / −750 | 1.5 is their optimum, both directions worse |
+| `D_e2_vg1.75` / `D_vg1.75` | 95171 | −8402 / −1962 | |
+| `D_e2_vg2.0_sp1.5` | 92843 | −10730 | |
+| `D_e2_A_m1_t2.0_w10` | 76730 | −26843 | |
+
+Diagnostic for the team: the `D_e2_vg*` and plain `D_vg*` duplicate pairs returned **identical** totals (e.g. both 96383), confirming `EDGE2` is inert on Round 2 under the refit protocol (spread ≥ 2 rare) — the reported “103573 with EDGE2 1.0” equals 97133 plus spread-1 path perturbation, not a real second lever.
+
+## 4. Verdict / summary
+
+**Local hypothesis confirmed, remote extension rejected.** The trailing-vol gate on passive quoting is a real mechanism: on hb5_r2ref it lifted the local walk-forward from 32702.87 to 46023 with 5/5 positive folds ([stage1_grid.jsonl](sweep/stage1_grid.jsonl)), and the direction survived remote refit (39238 vs 27174, [remote/midway-1.json](remote/midway-1.json)). But it does **not** beat the teammate's pull-all gate: ported onto `hybrid_mm_hb5_r2vol` as default-off `G_*` overlays (parity exact at 97133 / 103573), all 37 remote configs ≤ 103573, best 103225. Once a strong gate exists at MAX_POS 100, side-selectivity and softer caps only add churn — the crash protection is already captured, and pulling only the increasing side leaves the decreasing-risk adverse-selection on the other side. Frozen candidate: `strategy_r2vol.py` with all `G_*` off (identical to team best); nothing to promote. Total remote sweep budget used: 37 configs (28 + 9), inside the ≤ 40 cap; the teammate's earlier 345-config study is separate.
 
 ## Progress
 
@@ -74,4 +100,5 @@ pending
 | 2026-11-07 20:10 | Padias / claude-opus-5-5 / high | Registration | not run |
 | 2026-11-07 20:15–20:35 | Padias / metacentrum/nvidia/Qwen3.8-Flash-Next-NVFP4 / medium | Parity check + stage 1 local grid (60 cfg) on hb5_r2ref | best cap20+side-pull WIN15 TH2.0 = 46023 (+13320 vs 32702.87), 5/5 folds positive |
 | 2026-11-07 20:36 | Padias / metacentrum/nvidia/Qwen3.8-Flash-Next-NVFP4 / medium | Remote mid-way single submission of the 46023 freeze | remote 39238 vs 27174 remote ref (job 21ddbd3f48ff…) |
-| 2026-11-07 20:55–… | Padias / metacentrum/nvidia/Qwen3.8-Flash-Next-NVFP4 / medium | Pivot: port side-pull/cap gate onto r2vol as G_* overlays, remote sweep stage 2 (28 cfg) vs 103573 | running |
+| 2026-11-07 20:55–21:20 | Padias / metacentrum/nvidia/Qwen3.8-Flash-Next-NVFP4 / medium | Pivot: port side-pull/cap gate onto r2vol as G_* overlays, remote sweep stage 2 (28 cfg) vs 103573 | parity exact (97133 / 103573); best port variant 63805 — clear loss |
+| 2026-11-07 21:20–21:35 | Padias / metacentrum/nvidia/Qwen3.8-Flash-Next-NVFP4 / medium | Remote sweep stage 3 confirmation (9 cfg on top of pull-all + EDGE2) | best 103225 < 103573; negative result, nothing promoted |
