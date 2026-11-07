@@ -151,6 +151,7 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [Společné walk-forward baseline po migraci evaluátoru](r1-20261107-175800z-walk-forward-baselines/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Dominik Huml · gpt-6.1-sol · low | 5 |
 | [Round 2: top three carried-over strategies](r2-20261107-183000z-top-three/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · xhigh | 3 |
 | [R2 market anatomy: train-only latency, liquidity and signal diagnostics](r2-20261107-202500z-market-anatomy/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Dominik Huml · gpt-6.1-sol · medium | 0 |
+| [R2 perfect-foresight capacity: executable oracle and certified ceiling](r2-20261107-204500z-oracle-capacity/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->
 
