@@ -1,0 +1,172 @@
+{
+  "backend": "simulator._engine_native",
+  "completed_folds": 5,
+  "execution_config": {
+    "book_delta_log_path": null,
+    "event_log_path": null,
+    "max_position": 100,
+    "max_potential_position": 1000,
+    "min_log_level": "INFO",
+    "order_accept_delay_ms": 5,
+    "position_breach_penalty_per_second": 10000.0,
+    "progress_fd": 2,
+    "public_depth": 20,
+    "run_log_path": null,
+    "show_progress": false,
+    "trade_log_path": null
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "metrics": {
+        "abs_inventory_q50": 50,
+        "abs_inventory_q68": 50,
+        "abs_inventory_q95": 50,
+        "abs_inventory_q997": 50,
+        "breach_penalty": 50.00000000000001,
+        "cash": -484585.0,
+        "drawdown_sampled": 2136.0,
+        "fills": 712,
+        "inventory": 50,
+        "mark_price": 9912.0,
+        "pnl": 10965.0,
+        "pnl_se": 3751.426432491571,
+        "traded_volume": 47032
+      },
+      "output_sha256": {
+        "execution.json": "1886b1b4be6a2b4aab2271710a59dfb2e1a4fbd1c9e6101ad131619b66eb7625",
+        "pnl.csv": "1a450e8b632f47b6acaa3d00deb485efe6084e6a89a8eae2122930ee7cc1eb53"
+      },
+      "pnl_per_second": 24.36666715400001,
+      "validation": [
+        1350000041,
+        1800000032
+      ],
+      "validation_seconds": 449.999991
+    },
+    {
+      "fold": 2,
+      "metrics": {
+        "abs_inventory_q50": 50,
+        "abs_inventory_q68": 50,
+        "abs_inventory_q95": 50,
+        "abs_inventory_q997": 50,
+        "breach_penalty": 0.0,
+        "cash": 490947.0,
+        "drawdown_sampled": 15795.0,
+        "fills": 885,
+        "inventory": -50,
+        "mark_price": 9941.0,
+        "pnl": -6103.0,
+        "pnl_se": 3838.283433292246,
+        "traded_volume": 57340
+      },
+      "output_sha256": {
+        "execution.json": "0987ebd1af93badb5776438fc136ee3c4c2b32c6844f0be34207b06629ff6cd2",
+        "pnl.csv": "18a21c145bbbe73774c8e493edd9e046d072feeb517d28dd29a7b3ffa80501ff"
+      },
+      "pnl_per_second": -13.562222463328398,
+      "validation": [
+        1800000032,
+        2250000024
+      ],
+      "validation_seconds": 449.999992
+    },
+    {
+      "fold": 3,
+      "metrics": {
+        "abs_inventory_q50": 50,
+        "abs_inventory_q68": 50,
+        "abs_inventory_q95": 50,
+        "abs_inventory_q997": 50,
+        "breach_penalty": 245.13,
+        "cash": 501744.0,
+        "drawdown_sampled": 3323.13,
+        "fills": 790,
+        "inventory": -50,
+        "mark_price": 9969.0,
+        "pnl": 3048.87,
+        "pnl_se": 3325.7275957377788,
+        "traded_volume": 50408
+      },
+      "output_sha256": {
+        "execution.json": "020db30ba48a2dae250d2b527016c983784bf8e066f26354c3f09469f363af9b",
+        "pnl.csv": "8a563dbcb2407bbf5ed1d14a342f7645fb0b861bf2ee73cd29a7f3e9c950b5a3"
+      },
+      "pnl_per_second": 6.775266787115854,
+      "validation": [
+        2250000024,
+        2700000016
+      ],
+      "validation_seconds": 449.999992
+    },
+    {
+      "fold": 4,
+      "metrics": {
+        "abs_inventory_q50": 50,
+        "abs_inventory_q68": 50,
+        "abs_inventory_q95": 50,
+        "abs_inventory_q997": 50,
+        "breach_penalty": 100.00000000000001,
+        "cash": 269818.0,
+        "drawdown_sampled": 1150.0,
+        "fills": 666,
+        "inventory": -26,
+        "mark_price": 9951.0,
+        "pnl": 10992.0,
+        "pnl_se": 1860.4680178749954,
+        "traded_volume": 43932
+      },
+      "output_sha256": {
+        "execution.json": "af33241a6cb61f1fbb21a3a708975c5d51d14eaa0fd945b801facf58204a03c7",
+        "pnl.csv": "a7325eee47d426c56e37365fd0f8e063fd56c5e0ee2fc8fff905e52f6a5bae4d"
+      },
+      "pnl_per_second": 24.426667100918525,
+      "validation": [
+        2700000016,
+        3150000008
+      ],
+      "validation_seconds": 449.999992
+    },
+    {
+      "fold": 5,
+      "metrics": {
+        "abs_inventory_q50": 50,
+        "abs_inventory_q68": 50,
+        "abs_inventory_q95": 50,
+        "abs_inventory_q997": 50,
+        "breach_penalty": 0.0,
+        "cash": -483450.0,
+        "drawdown_sampled": 1400.0,
+        "fills": 643,
+        "inventory": 50,
+        "mark_price": 9945.0,
+        "pnl": 13800.0,
+        "pnl_se": 3447.000477900004,
+        "traded_volume": 44324
+      },
+      "output_sha256": {
+        "execution.json": "b0627faf1444a0bca255d53bbd09b6814ec3a9f52a0da32174d46ce483b4a9bc",
+        "pnl.csv": "7ea59742ecf9b19efa0cc530d83221021c04ee7dce3b7e40e6b807bb9fe3df99"
+      },
+      "pnl_per_second": 30.66666721185186,
+      "validation": [
+        3150000008,
+        3600000000
+      ],
+      "validation_seconds": 449.999992
+    }
+  ],
+  "metrics": {
+    "breach_penalty": 395.13,
+    "drawdown_sampled": 15795.0,
+    "fills": 3696,
+    "pnl": 32702.87,
+    "pnl_per_second": 14.534609153741766,
+    "traded_volume": 243036,
+    "worst_fold_pnl": -6103.0
+  },
+  "planned_folds": 5,
+  "status": "completed",
+  "validation_seconds": 2249.999959
+}
