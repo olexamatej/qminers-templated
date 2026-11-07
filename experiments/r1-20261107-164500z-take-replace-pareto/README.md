@@ -12,7 +12,6 @@ Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou
 | Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
 | --- | --- | --- | --- | --- | ---: | ---: | ---: |
 | [20261107T164233728085Z-2a537b6b75a5](../runs/20261107T164233728085Z-2a537b6b75a5/outcome.json) | r1-20261107-164500z-take-replace-pareto-GCALM | Dominik Huml · claude-opus-5-5 · high | 362e8208 / train | Dokončeno | 397646 | 685 | 524.3 |
-| [20261107T164351616755Z-e9319b59f15d](../runs/20261107T164351616755Z-e9319b59f15d/request.json) | r1-20261107-164500z-take-replace-pareto-GCALM | Dominik Huml · claude-opus-5-5 · high | 362e8208 / validation | Nedokončeno | — | — | — |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
