@@ -1,0 +1,7 @@
+{
+  "build_command": "UV_CACHE_DIR=/tmp/ifj-ablation-uv UV_PROJECT_ENVIRONMENT=/home/dev/projects/personal/qminers-templated/.venv OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 uv run --no-sync --extra native python build_native.py",
+  "build_exit_code": 0,
+  "cache_initial_failure": "Round2 registered manifest absent from checkout; restored byte-identical source-repo existing manifest; then experiment.py cache succeeded",
+  "native_module": "simulator._engine_native",
+  "baseline_source_sha256": "e20f087109b8fc9ef5e838a53705512c8c706fa824fd5cdde3c2534dce4b704e"
+}

@@ -1,0 +1,11 @@
+--- baseline.py
++++ take-only.py
+@@ -75,7 +75,7 @@
+     MAX_DEPTH = 2
+     KEEP_DEEP = 0
+     PULL_TH = 0.6
+-    QUOTE = 1
++    QUOTE = 0 
+     INV_SKEW = 0.0            # fair -= INV_SKEW * inventory (ticks per lot)
+     EDGE_RED = None           # edge for the side that reduces |inventory| (None = same as EDGE1/EDGE2)
+     VG_RED = 0                # while gated: keep reduce-only passive quotes instead of pulling all
