@@ -21,7 +21,7 @@ Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky t
 | Parent coordinator | Dominik Huml / gpt-6.1-sol / xhigh |
 | Registrace | 2026-11-07, před novým měřením této vlny |
 | Baseline | research/ifj_niche_wave_20261107/baseline_181377.py SHA256 e20f087109b8fc9ef5e838a53705512c8c706fa824fd5cdde3c2534dce4b704e |
-| Branch | `t3/1740d14e`, HEAD při startu `c9e03b8c834c69179d5002e200b9ee8f3311f8e8` |
+| Branch | aktuálně `t3/latent-placement-value`; při startu `t3/1740d14e`, HEAD při startu `c9e03b8c834c69179d5002e200b9ee8f3311f8e8` |
 
 ## 1. Hypotéza
 
@@ -55,7 +55,7 @@ Výsledek omezuje tuto konkrétní robustní L1 statistiku a lineární reziduá
 
 Reusable lever: [diagnose.py](diagnose.py) a [test_diagnostic.py](test_diagnostic.py). Přesná evidence: [diagnostic.json](evidence/diagnostic.json), [commands.json](evidence/commands.json), [tests.txt](evidence/tests.txt), [sourcehashes.json](evidence/sourcehashes.json), [frozen parent](evidence/source/baseline_181377.py). Žádný token ani runner URL nebyl uložen. Žádné vzdálené responses nevznikly. API neexportuje kompletní backend/evaluator identity; zde nebylo ani voláno.
 
-Atribuce všech nových měření: **Dominik Huml / gpt-6-astra / high**, větev `t3/1740d14e`. Integraci no-ff a refresh společného katalogu provede parent; tento pracovník nemění sdílené indexy, neposílá submission, nepushuje ani nemerguje.
+Atribuce všech nových měření: **Dominik Huml / gpt-6-astra / high**, větev při předání `t3/latent-placement-value` (při startu `t3/1740d14e`, název se během práce změnil mimo tento skript). Integraci no-ff a refresh společného katalogu provede parent; tento pracovník nemění sdílené indexy, neposílá submission, nepushuje ani nemerguje.
 
 ## Předregistrace konkrétního testu (před novými mírami)
 
@@ -66,3 +66,5 @@ Label `mid(t+500ms)-mid(t)`. Vlastní korekce ridge0.001 po rezidualizaci vůči
 Ověření L0: syntetické stejné počty/průměry ale různé mediány; oddělení stran/oken; no-action recorder odmítá send/cancel/modify a vypíná QUOTE/TAKE/SNIPE/IMPJ. Native prefix pouze do1350s. Negativní kontrola přidá jen intenzitu/confidence, robustní korekce musí být ortogonální těmto kontrolám na fit části. Přínos je proti15features+intenzita, nikoli pouze proti nedostatečnému benchmarku.
 
 Novelty: coverage235reportů a přímo insert-information report zkontrolovány; lifecycle/origin/linear anchor ani dva memoryless R1 kernely neopakujeme. Robustní order statistic závisí na celém krátkém empirickém rozdělení, nikoli dalším průměrném anchoru.
+
+Předání: výzkumný commit `0996a328254322ee6a6dca28b8a92e7c3025eef6`. Závěrečný workspace preflight potvrdil stejný přidělený Git root, čistý stav a větev `t3/latent-placement-value`; žádný další checkout nevznikl.
