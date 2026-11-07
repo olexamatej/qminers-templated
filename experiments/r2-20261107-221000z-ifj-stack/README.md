@@ -118,3 +118,7 @@ Local native replay after user switched from unavailable remote full-tape mode: 
 | jk2 | 480099.05 | +9640.00 | 916.95 |
 | jk2-fk07 | 481670.05 | +11211.00 | 666.95 |
 | jk2-fk07-cf | 468065.05 | -2394.00 | 666.95 |
+
+## Synthetic L2 oracle diagnostic
+
+User requested `synthetic-data.csv`: [conditional snapshot oracle](synthetic-l2-oracle/README.md) gives711828 at+/-100, or850240 net at+/-1000 after450000 penalty. Original IFJ PnL is not identifiable from these aggregated L2 snapshots, so no strategy-capture ratio is claimed.
