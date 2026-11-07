@@ -14,7 +14,7 @@ Stav práce přebíráme z [evidence kampaně](../../research/yx_20261107/runtim
 | Příprava | [Hotovo](../../research/yx_20261107/tranche2-queue.json) |
 | Měření | [Hotovo](README.md) |
 | Vyhodnocení | [Hotovo](README.md) |
-| Začlenění | [Hotovo](../../research/yx_20261107/tranche2-ranking.json) |
+| Začlenění | [Začleněno](../../research/yx_20261107/tranche2-ranking.json) |
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
