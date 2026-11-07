@@ -1,0 +1,397 @@
+{
+  "blocks_300s": {
+    "6": {
+      "gate_region_transitions": 0,
+      "gate_weight_updates": 0,
+      "labels": {
+        "count": 5660,
+        "mean_move": 0.05653710247349823,
+        "mse": 13.449475487729694,
+        "predictor_losses": {
+          "r_alt": {
+            "huber2_delta1_5": 4.548151971950213,
+            "squared": 13.559676557110569
+          },
+          "selected": {
+            "huber2_delta1_5": 4.335008529901884,
+            "squared": 13.449475487729694
+          },
+          "u_calibrated": {
+            "huber2_delta1_5": 4.335008529901885,
+            "squared": 13.449475487729694
+          }
+        },
+        "slope_through_origin": 0.702819747639736
+      },
+      "moments": {
+        "base": {
+          "mean": 0.0018718815051376443,
+          "p95_abs": 0.8495605216796667,
+          "p99_abs": 1.2781311280604133,
+          "sd": 0.44580219363907253
+        },
+        "base_bounded_nonflow": {
+          "mean": -0.005962349470632668,
+          "p95_abs": 0.37767654821625357,
+          "p99_abs": 0.46965714574425094,
+          "sd": 0.21510431214568718
+        },
+        "base_flow": {
+          "mean": -0.014297347403660524,
+          "p95_abs": 0.5843652106211057,
+          "p99_abs": 0.7038461305246007,
+          "sd": 0.2791846333022506
+        },
+        "base_unbounded_nonflow": {
+          "mean": 0.07092757837943083,
+          "p95_abs": 0.8618058541390563,
+          "p99_abs": 1.5960388611268046,
+          "sd": 0.3732674622309065
+        },
+        "prediction": {
+          "mean": -0.00808931370229353,
+          "p95_abs": 1.1963203042666455,
+          "p99_abs": 2.0928557984130167,
+          "sd": 0.5959163707554747
+        },
+        "r_alt": {
+          "mean": 0.03467339204034784,
+          "p95_abs": 1.2093096920202513,
+          "p99_abs": 2.1544198617234107,
+          "sd": 0.6611682048151021
+        },
+        "u_blend": {
+          "mean": -0.008089313702293521,
+          "p95_abs": 1.1963203042666455,
+          "p99_abs": 2.0928557984130163,
+          "sd": 0.5959163707554747
+        },
+        "u_richer": {
+          "mean": -0.016436692929318514,
+          "p95_abs": 1.7797648329108544,
+          "p99_abs": 3.185738884786807,
+          "sd": 0.8133654745824654
+        }
+      },
+      "sample_count": 5660,
+      "score_interval_us": [
+        1800000032,
+        2100000000
+      ],
+      "score_seconds": 299.999968,
+      "tail": {
+        "count": 509,
+        "mean_abs_prediction": 1.4376382793179563,
+        "mean_signed_move": 0.7946954813359528,
+        "predictor_losses": {
+          "r_alt": {
+            "huber2_delta1_5": 14.801078476149346,
+            "squared": 55.94846929963971
+          },
+          "selected": {
+            "huber2_delta1_5": 14.572945794100468,
+            "squared": 55.28426489995858
+          },
+          "u_calibrated": {
+            "huber2_delta1_5": 14.572945794100468,
+            "squared": 55.28426489995858
+          }
+        }
+      },
+      "take_requests": 35,
+      "takes_per_hour": 420.00004480000473
+    },
+    "7": {
+      "gate_region_transitions": 0,
+      "gate_weight_updates": 0,
+      "labels": {
+        "count": 2814,
+        "mean_move": 0.057391613361762614,
+        "mse": 13.13066222251514,
+        "predictor_losses": {
+          "r_alt": {
+            "huber2_delta1_5": 4.715767604962081,
+            "squared": 13.375561902184481
+          },
+          "selected": {
+            "huber2_delta1_5": 4.582438692632559,
+            "squared": 13.13066222251514
+          },
+          "u_calibrated": {
+            "huber2_delta1_5": 4.58243869263256,
+            "squared": 13.13066222251514
+          }
+        },
+        "slope_through_origin": 0.7882226520305612
+      },
+      "moments": {
+        "base": {
+          "mean": -0.05158965527427656,
+          "p95_abs": 0.8557680434421769,
+          "p99_abs": 1.1895126652891879,
+          "sd": 0.427549309555205
+        },
+        "base_bounded_nonflow": {
+          "mean": -0.0017926646950050635,
+          "p95_abs": 0.3753500975992577,
+          "p99_abs": 0.46299289026090784,
+          "sd": 0.20463930855140064
+        },
+        "base_flow": {
+          "mean": -0.020369171485628702,
+          "p95_abs": 0.5498539793110749,
+          "p99_abs": 0.695054918232153,
+          "sd": 0.2601019200188526
+        },
+        "base_unbounded_nonflow": {
+          "mean": 0.01936818090635719,
+          "p95_abs": 0.8221698453550546,
+          "p99_abs": 1.4038129323514383,
+          "sd": 0.3638553382627964
+        },
+        "prediction": {
+          "mean": -0.09741533588644812,
+          "p95_abs": 1.1394964949719497,
+          "p99_abs": 2.0483247461808727,
+          "sd": 0.573027048340916
+        },
+        "r_alt": {
+          "mean": -0.04406988786787932,
+          "p95_abs": 1.203093810493189,
+          "p99_abs": 2.5001297956877,
+          "sd": 0.6727123963770171
+        },
+        "u_blend": {
+          "mean": -0.09741533588644812,
+          "p95_abs": 1.13949649497195,
+          "p99_abs": 2.0483247461808727,
+          "sd": 0.5730270483409159
+        },
+        "u_richer": {
+          "mean": -0.10163691709186898,
+          "p95_abs": 1.5694698234569804,
+          "p99_abs": 3.081255106541221,
+          "sd": 0.7946466175033564
+        }
+      },
+      "sample_count": 2833,
+      "score_interval_us": [
+        2100000000,
+        2250000024
+      ],
+      "score_seconds": 150.000024,
+      "tail": {
+        "count": 235,
+        "mean_abs_prediction": 1.4113550252169698,
+        "mean_signed_move": 1.5936170212765957,
+        "predictor_losses": {
+          "r_alt": {
+            "huber2_delta1_5": 9.101534004405384,
+            "squared": 25.257798013112996
+          },
+          "selected": {
+            "huber2_delta1_5": 7.19090784715332,
+            "squared": 19.61728704093083
+          },
+          "u_calibrated": {
+            "huber2_delta1_5": 7.190907847153321,
+            "squared": 19.61728704093083
+          }
+        }
+      },
+      "take_requests": 0,
+      "takes_per_hour": 0.0
+    }
+  },
+  "definitions": {
+    "blocks": "Absolute 300s tape blocks clipped to the score window; labels grouped by prediction time.",
+    "contribution_scope": "Disjoint HB25 base terms. Flow may already be bounded by tanh; U/R outputs recorded separately.",
+    "contributions": {
+      "bounded_nonflow_indices": [
+        0,
+        1,
+        2,
+        3,
+        10,
+        11,
+        12,
+        17,
+        18,
+        19,
+        20
+      ],
+      "flow_indices": [
+        4,
+        5,
+        6,
+        13,
+        14,
+        15
+      ],
+      "intercept": -0.048796,
+      "unbounded_nonflow_indices": [
+        7,
+        8,
+        9,
+        16,
+        21,
+        22,
+        23,
+        24
+      ]
+    },
+    "gate": "Weight updates count any change; region transitions count changes among exactly 0 / between 0 and 1 / exactly 1.",
+    "label": "Last valid market-only mid at t+1005000 minus at t+5000; mature strictly after endpoint.",
+    "losses": "Sampled raw-label squared/2xHuber(delta1.5) losses for selected prediction, calibrated U and R; tail selected by abs(final prediction)>=.9. These are not the exact 100ms expert EWMA. Actual final expert losses follow the strategy loss flag.",
+    "missing": "EOF labels are excluded and counted, never carried into another fold.",
+    "sampling": "First valid callback at least 50000us after previous sample; no backward filling.",
+    "tail": "abs(final prediction)>=0.9; signed move is sign(prediction)*label, not fill markout.",
+    "takes": "Successful _take send count, not fills; denominator is score-window duration."
+  },
+  "final_expert_losses": [
+    13.0308978764689,
+    13.199555175659714
+  ],
+  "fold": 2,
+  "overall": {
+    "gate_region_transitions": 0,
+    "gate_weight_updates": 0,
+    "labels": {
+      "count": 8474,
+      "mean_move": 0.05682086381873967,
+      "mse": 13.343605706243528,
+      "predictor_losses": {
+        "r_alt": {
+          "huber2_delta1_5": 4.603812863063665,
+          "squared": 13.49853676020686
+        },
+        "selected": {
+          "huber2_delta1_5": 4.41717379753513,
+          "squared": 13.343605706243528
+        },
+        "u_calibrated": {
+          "huber2_delta1_5": 4.41717379753513,
+          "squared": 13.343605706243528
+        }
+      },
+      "slope_through_origin": 0.7302754360738718
+    },
+    "moments": {
+      "base": {
+        "mean": -0.01596122030765883,
+        "p95_abs": 0.8520988601202799,
+        "p99_abs": 1.263799391741611,
+        "sd": 0.440519556303592
+      },
+      "base_bounded_nonflow": {
+        "mean": -0.004571472634490786,
+        "p95_abs": 0.3774598746491818,
+        "p99_abs": 0.4669581912321312,
+        "sd": 0.21168015851203295
+      },
+      "base_flow": {
+        "mean": -0.016322718606323408,
+        "p95_abs": 0.5722228390110699,
+        "p99_abs": 0.7027216463676224,
+        "sd": 0.27298256610437344
+      },
+      "base_unbounded_nonflow": {
+        "mean": 0.05372897093315535,
+        "p95_abs": 0.8422762331529208,
+        "p99_abs": 1.5176351575142826,
+        "sd": 0.37095187277651365
+      },
+      "prediction": {
+        "mean": -0.03788568964103248,
+        "p95_abs": 1.1769252427865213,
+        "p99_abs": 2.0740399394140314,
+        "sd": 0.5898855936460267
+      },
+      "r_alt": {
+        "mean": 0.00840708896958279,
+        "p95_abs": 1.2068702476656725,
+        "p99_abs": 2.2721077443649182,
+        "sd": 0.6660767637015961
+      },
+      "u_blend": {
+        "mean": -0.037885689641032484,
+        "p95_abs": 1.1769252427865213,
+        "p99_abs": 2.074039939414031,
+        "sd": 0.5898855936460266
+      },
+      "u_richer": {
+        "mean": -0.04485683128472949,
+        "p95_abs": 1.7021358981426526,
+        "p99_abs": 3.1656503872840296,
+        "sd": 0.8081686841665958
+      }
+    },
+    "sample_count": 8493,
+    "score_seconds": 449.999992,
+    "tail": {
+      "count": 744,
+      "mean_abs_prediction": 1.429336445025306,
+      "mean_signed_move": 1.0470430107526882,
+      "predictor_losses": {
+        "r_alt": {
+          "huber2_delta1_5": 13.00081913359581,
+          "squared": 46.25450726693302
+        },
+        "selected": {
+          "huber2_delta1_5": 12.241253700642702,
+          "squared": 44.01848560308826
+        },
+        "u_calibrated": {
+          "huber2_delta1_5": 12.241253700642702,
+          "squared": 44.01848560308826
+        }
+      }
+    },
+    "take_requests": 35,
+    "takes_per_hour": 280.00000497777785
+  },
+  "run": "20261107T221044117454Z-7c52e55eac2f",
+  "schema_version": 3,
+  "score_interval_us": [
+    1800000032,
+    2250000024
+  ],
+  "source_sha256": {
+    "build_native.py": "ec30d473878208719b91cee904950be3961db71e40aa954fd93269411cfe32f6",
+    "experiment.py": "38a8a3b0cadcd369393f34c1b9dae6fbc01143394ed99e14d27d2b87edab6999",
+    "experiment_tools/__init__.py": "f894e59a85654d2c402e141ad70fcbbff21863a72f8d5e6b01f37b2807bf413a",
+    "experiment_tools/attribution.py": "bf3ff060688428f2354251de20c7527d69099fc77d320d4624d770c75f85ae06",
+    "experiment_tools/batch.py": "0ec115da18cc4b5ab907b86f9eae5ff07ad8b34cdb1b84683f97c306687352b7",
+    "experiment_tools/cache.py": "ebb69a9322c7da2a92ea1a1a816c95091381c6fefde5e323e08c181f7d8c3aee",
+    "experiment_tools/catalog.py": "145a8444cc6d0c8b3d24294fff6b93f5a9c799ec21c6b0323096e55b8c089894",
+    "experiment_tools/evaluation.py": "771b31d32d0446f466b0fe2872aaf43c57f919a39efa6c6a0cd9566ffc0d438e",
+    "experiment_tools/execution_observer.py": "3d7bcc1473eb242525ed5068e2152f2211a7f7cde2adc38ecf6bda81b6570839",
+    "experiment_tools/forecast_observer.py": "2a5d4506d7828dcab7144093bf20fe5b59b169fdafd01bc9d29ebc5a2cfba96d",
+    "experiment_tools/hb25.py": "e79435d4388a159596f19ae049ed3199d953e0eead2daef99b72e70495b9f873",
+    "experiment_tools/hb8.py": "df0847495171eb8756d26115dd0da6bfc0de93a36b3eea0618641d10befcda00",
+    "experiment_tools/models.py": "8ec8a115cbcbe339ad55d61042e6e096cf620c81ba972e113331683e17a71b3e",
+    "experiment_tools/runner.py": "7eea37eaf300d0687d171ecfb9d42722934b773b5f6290bd6d34bdb725e36255",
+    "experiment_tools/signal_observer.py": "e1976d3032ca06ef916dfdf5408621e6699e619377fba166af970b84f6241e93",
+    "experiment_tools/store.py": "0273cf5b40f4010f939234af79033f490bd7fc0995a394b3f8c816ea0976f424",
+    "experiment_tools/time_splits.py": "9f9ba2c840e5597439890f56727f778994372f424fcd5f7825dd0936e2e361a9",
+    "experiment_tools/tox.py": "1026581214d0306475e2aebd9d4f3296c771d812d8e25ab7ff38bad81a1f4016",
+    "experiment_tools/workflow.py": "75128a509b8c25f4ad45f351808b98df9c701c450e83d4806ddc240c1df73cea",
+    "experiment_tools/yx_models.py": "d5c7034a70e893bde11d2b1bc0a383854ceb40302dd0fbef9c5fd71874547238",
+    "experiment_tools/yx_policy.py": "3bbcbedde8d9548e9c0a5af1a3ba07b11016e59f69c9381f192a87739040d61c",
+    "experiments/r2-20261107-220727z-zx11-tail-buckets/strategy.py": "da1342e79cb941d456a9e0b20317813919ae2c3cd7b9a71f49c01f1ebc57a861",
+    "pyproject.toml": "cfddf512b55bb61536b4419e59540f9aa3d51f9faeb1b84caa05e3454982fd2b",
+    "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+    "simulator/_engine_native.pxd": "524c7b522cf3689102997ba358b81210df1c58cccacd25cc2a40d53bfc061cbf",
+    "simulator/_engine_native_helpers.pxi": "f343bc86b2b1861be1484033a422cb71ab7f1ea6263275c558a05c9b4fec64f8",
+    "simulator/_models_native.pxd": "3f31d27a5304bf2e83c48e41376ccede014c7c7273e180b2998d048508d100aa",
+    "simulator/_strategy_native.pyx": "8b7513fc82d17d6175853e4a8431fe7f74dc7def85e05ce56630d6b57e04c3e6",
+    "simulator/_trend_native.pyx": "27e255e81c360be22eddbf877508c9b2c0958e9a48ebbc31bd1c08e22ee5272f",
+    "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+    "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+    "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+    "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+    "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+    "uv.lock": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0"
+  },
+  "unmatured_labels": 19
+}

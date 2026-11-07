@@ -5,11 +5,14 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: LufyCZ · gpt-6-astra · xhigh.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T221024249272Z-6b9b043aabd7](../runs/20261107T221024249272Z-6b9b043aabd7/outcome.json) | r2-20261107-220727z-zx11-tail-buckets-Zx11-hb8 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 9324.23 | 41813 | 437.77 |
+| [20261107T221044117454Z-7c52e55eac2f](../runs/20261107T221044117454Z-7c52e55eac2f/outcome.json) | r2-20261107-220727z-zx11-tail-buckets-Zx11-buckets | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 10017 | 42094 | 250 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -40,8 +43,42 @@ Proposed PIECEWISE_CAL flag, exact original scalar fallback and original behavio
 
 ## 3. Actual results
 
-**NEPOTVRDENÉ / not run.** Registration prepared on an isolated branch while another agent owns a main merge; must be merged to main before implementation branch and measurement.
+**Archive: registered take-quality and risk/consistency gates failed.** Registration was merged to main before implementation branch and measurement.
 
 | UTC | Member / model / effort | Attempt | Result |
 | --- | --- | --- | --- |
 | 2026-11-07T22:07:27.291118+00:00 | LufyCZ / gpt-6-astra / xhigh | Preregistration | not run |
+
+### Complete remote evidence
+
+[Both complete five-fold runs](remote-runs.json), [comparison](compare.json), [remote provenance](remote-provenance.json). Exactly two economic batches, no failures/retries/sweeps. The unchanged observers were already verified in Zx10; all five fresh baseline result.json/pnl.csv files match that control despite the concurrent addition of another explicit fit recipe. No incompatible historical control was used for the comparison.
+
+| Fold | Original PnL | Buckets PnL | Delta |
+| --- | ---: | ---: | ---: |
+| 1 | 11353.00 | 11213.00 | -140.00 |
+| 2 | -25763.00 | -26440.00 | -677.00 |
+| 3 | -8962.77 | -9548.00 | -585.23 |
+| 4 | 11867.00 | 13962.00 | +2095.00 |
+| 5 | 20830.00 | 20830.00 | +0.00 |
+
+Aggregate10017 vs9324.23 (+7.43%), penalty250 vs437.77, worst fold-26440 vs-25763; max sampled fold drawdown42094 vs41813 (+0.67%). Only1/5 positive deltas,3 negative and1 equal. Net IOC1s VW markout drops0.935122->0.866054 tick (18003/16473 matured lots,306/266 matches). Adequate aggregate take counts; mechanism quality gate fails.
+
+| Fold | Counts, bins0–6 | Final robust means, ticks | Active/fallback callbacks | EOF pending labels |
+| --- | --- | --- | ---: | ---: |
+| 1 | [42, 255, 1924, 3759, 1634, 92, 30] | [0.9841, -0.3955, -0.388, -0.0386, 0.3464, 0.8375, 0.8387] | 157610/5874 | 18 |
+| 2 | [71, 171, 1550, 3417, 1483, 128, 28] | [-0.8744, -0.8563, -0.4031, -0.0172, 0.4402, 0.7222, 0.4619] | 157938/6484 | 18 |
+| 3 | [63, 235, 1895, 3693, 1558, 147, 31] | [-0.1783, -0.5573, -0.292, -0.0154, 0.4114, 1.0505, 1.1553] | 158955/5691 | 19 |
+| 4 | [21, 142, 1830, 4059, 1694, 179, 62] | [0.1098, -1.2134, -0.3338, -0.002, 0.4106, 0.6835, 0.9027] | 159619/5130 | 19 |
+| 5 | [29, 157, 1827, 3879, 1841, 182, 80] | [0.2449, -0.7571, -0.3862, 0.0644, 0.4354, 0.5792, 0.22] | 159107/4779 | 19 |
+
+Some extreme bins remain below30 even at EOF and correctly retain scalar fallback. Callback counts are not independent observations or executed orders.300s calibration history/raw prequential label error stays in each runner execution sidecar through strategy_stats; it is not duplicated here. All state and pending labels reset per fold.
+
+Archive the mechanism; lower penalty and higher aggregate alone do not satisfy the predefined worst-fold,4/5 and net-take-markout gates. No sweep. Original HB8 remains the independent parent for Zx12 causal drift hurdle.
+
+Checks:3 bucket tests native and3 Python reference, including disabled full order/trade replay equality; evaluator21. An initial extra check of a concurrently merged pytest-based fit adapter could not import pytest in the shared environment. Its failure log is preserved; an isolated uv pytest overlay then passed5 tests with2 existing opt-in tests skipped. No economic batch was repeated or selected after that tooling issue. New code does not invoke that adapter.
+
+Batch wall times: hb8=18.28s, buckets=18.42s. No independent-market/private-profit claim, no active change or submission. T1 not evaluated.
+
+| UTC | Member / model / effort | Attempt | Result |
+| --- | --- | --- | --- |
+| 2026-11-07T22:12:36.118701+00:00 | LufyCZ / gpt-6-astra / xhigh | Two complete remote batches | Archive; take quality and worst-fold/consistency gates failed |
