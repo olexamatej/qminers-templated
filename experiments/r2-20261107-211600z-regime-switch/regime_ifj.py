@@ -131,6 +131,19 @@ class InsertFairMM(BaseStrategy):
     VX_TH = 0.0               # "wild" sub-state: vol above this (0 = off) ...
     VX_TH_G = None            # ... uses this take margin
     VX_COOL_US = None         # ... and this cooldown
+    # ---- volatile-state second model: HB25 forecast (r2-pnlmax literals) as an extra take trigger while gated
+    HB_ON = 0                 # 1: compute the HB25 forecast every callback and use it while gated
+    HB_TH = 0.8               # take when |p_hb| > HB_TH (spread 1) when the IFJ take forecast does not fire ...
+    HB_TSL_US = 100_000       # ... within this long after the last mid change
+    HB_AGREE = 0              # 1: also require the IFJ take forecast to have the same sign
+    COEF_HB = (-0.4969608196657444, -0.027917168554150287, -0.09084097578997984, -0.11517430299487381,
+               0.43562153012697463, 0.027968895359879217, -0.03477709884534332, -0.026156633141905822,
+               0.013292012059221764, -0.004085914299221711, 0.023077924356528747, 0.010240556737941466,
+               0.626835054663015, 0.41328340384310325, -0.04115717650323185, 0.006036818504825168,
+               -0.009208442191697553, 0.02886173131199633, 0.5136937536321259, 0.03605437259061423,
+               0.014984617138151858, 0.07217377186639358, -0.07558992574138662, 0.01439093740018231,
+               0.006655522161163602)
+    INTERCEPT_HB = 0.03422616134086689
 
     def __init__(self):
         super().__init__()
@@ -185,6 +198,21 @@ class InsertFairMM(BaseStrategy):
         self.last_impj = -10**18
         self.n_impj = 0
         self.t_max = self.TAKE_MAX
+        # HB25 state (separate names from the IFJ feature state)
+        self.hb_ev_t = [-1]
+        self.hb_ev_f = [0]
+        self.hb_ev_v = [0]
+        self.hb_cf = 0
+        self.hb_cv = 0
+        self.hb_fp = [1, 1, 1, 1, 1]
+        self.hb_m_t = []
+        self.hb_m_v = []
+        self.hb_mp = [0, 0, 0, 0, 0]
+        self.hb_last_mid = 0.0
+        self.hb_last_chg = 0
+        self.hb_last_dir = 0.0
+        self.p_hb = 0.0
+        self.n_hb = 0
         nw = len(self.INS_WINS)
         self.wp = [0] * nw
         self.ws = [[0.0, 0.0] for _ in range(nw)]   # per window: [sum bid rel, sum ask rel]
@@ -207,6 +235,7 @@ class InsertFairMM(BaseStrategy):
         b1 = a1 = 0
         bq = aq = bq2 = aq2 = 0
         dbv = dav = 0
+        nb = na = 0
         for o in snapshot.bids:
             if o.owner != 'market':
                 continue
@@ -218,6 +247,7 @@ class InsertFairMM(BaseStrategy):
                 b1 = p
             if p == b1:
                 bq += o.quantity
+                nb += 1
             elif p == b1 - 1:
                 bq2 += o.quantity
             if oid not in prev:
@@ -235,6 +265,7 @@ class InsertFairMM(BaseStrategy):
                 a1 = p
             if p == a1:
                 aq += o.quantity
+                na += 1
             elif p == a1 + 1:
                 aq2 += o.quantity
             if oid not in prev:
@@ -318,6 +349,8 @@ class InsertFairMM(BaseStrategy):
                 self.rec_last = now
                 self.rec.append((now, mid, a1 - b1, bq, aq) + tuple(x))
         self._vol(now, mid)
+        if self.HB_ON:
+            self.p_hb = self._hb(now, b1, a1, bq, aq, bq2, aq2, nb, na, trades)
         spread = a1 - b1
         self.now_cb = now
         if jcand is not None and now - self.last_impj >= self.IMPJ_COOL_US:
@@ -371,6 +404,14 @@ class InsertFairMM(BaseStrategy):
                 self._take(1, a1 + (1 if sl and pt > sl else 0), now)
             elif pt < -ths and bq >= self.OPPQ_LO:
                 self._take(-1, b1 - (1 if sl and -pt > sl else 0), now)
+            elif gtd and self.HB_ON and spread == 1 and now - self.hb_last_chg < self.HB_TSL_US:
+                ph = self.p_hb
+                if ph > self.HB_TH and aq >= self.OPPQ_LO and (not self.HB_AGREE or pt > 0):
+                    self.n_hb += 1
+                    self._take(1, a1, now)
+                elif ph < -self.HB_TH and bq >= self.OPPQ_LO and (not self.HB_AGREE or pt < 0):
+                    self.n_hb += 1
+                    self._take(-1, b1, now)
         # ---- passive quotes
         red_only = False
         if self.gated and self.VG_WIDE and self.QUOTE:
@@ -668,6 +709,89 @@ class InsertFairMM(BaseStrategy):
                     log1p(bq), log1p(aq)))
         return out
 
+    def _hb(self, now, b1, a1, bq, aq, bq2, aq2, nb, na, trades):
+        """HB25 1 s forecast (feature code of strategies/hybrid_mm_r2_pnlmax.py, own state)."""
+        f = 0
+        v = 0
+        for t in trades:
+            if t.taker_owner == 'market':
+                v += t.quantity
+                f += t.quantity if t.book_side == 'ask' else -t.quantity
+        ev_t = self.hb_ev_t
+        ev_f = self.hb_ev_f
+        ev_v = self.hb_ev_v
+        if v:
+            self.hb_cf += f
+            self.hb_cv += v
+            ev_t.append(now)
+            ev_f.append(self.hb_cf)
+            ev_v.append(self.hb_cv)
+        fp = self.hb_fp
+        n = len(ev_t)
+        fsum = [0, 0, 0, 0, 0]
+        for k, w in enumerate((100_000, 300_000, 1_000_000, 3_000_000, 10_000_000)):
+            cut = now - w
+            i = fp[k]
+            while i < n and ev_t[i] <= cut:
+                i += 1
+            fp[k] = i
+            fsum[k] = self.hb_cf - ev_f[i - 1]
+        vol1s = self.hb_cv - ev_v[fp[2] - 1]
+        if fp[0] > 50_000:
+            cut = fp[4] - 1
+            del ev_t[1:cut]
+            del ev_f[1:cut]
+            del ev_v[1:cut]
+            ev_f[0] = ev_f[1] if len(ev_f) > 1 else self.hb_cf
+            ev_v[0] = ev_v[1] if len(ev_v) > 1 else self.hb_cv
+            for k in range(5):
+                fp[k] -= cut - 1
+        mid = (a1 + b1) * 0.5
+        m_t = self.hb_m_t
+        m_v = self.hb_m_v
+        if mid != self.hb_last_mid or not m_t:
+            if m_t:
+                self.hb_last_dir = 1.0 if mid > self.hb_last_mid else -1.0
+            self.hb_last_chg = now
+            m_t.append(now)
+            m_v.append(mid)
+            self.hb_last_mid = mid
+        mp = self.hb_mp
+        n = len(m_t)
+        lags = [0.0, 0.0, 0.0, 0.0, 0.0]
+        for k, w in enumerate((100_000, 300_000, 1_000_000, 10_000_000, 60_000_000)):
+            cut = now - w
+            i = mp[k]
+            while i + 1 < n and m_t[i + 1] <= cut:
+                i += 1
+            mp[k] = i
+            lags[k] = mid - m_v[i]
+        if mp[0] > 20_000:
+            cut = mp[4]
+            del m_t[:cut]
+            del m_v[:cut]
+            for k in range(5):
+                mp[k] -= cut
+        spread = a1 - b1
+        qi = (bq - aq) / (bq + aq)
+        qi2 = (bq2 - aq2) / (bq2 + aq2 + 1)
+        qid = (bq + bq2 - aq - aq2) / (bq + bq2 + aq + aq2)
+        ni = (nb - na) / (nb + na)
+        sq = 1.0 if qi > 0 else (-1.0 if qi < 0 else 0.0)
+        half = sq if spread % 2 == 1 else 0.0
+        f1s = tanh(fsum[2] / 1000.0)
+        tsl = log1p((now - self.hb_last_chg) / 1000.0)
+        ld = self.hb_last_dir
+        x = (qi, qi * qi * qi, qi if spread > 1 else 0.0, qi2, tanh(fsum[0] / 300.0), f1s,
+             tanh(fsum[4] / 3000.0), lags[2], lags[3], lags[4], half,
+             qid, ni, tanh(fsum[1] / 500.0), tanh(fsum[3] / 2000.0), log1p(vol1s), tsl,
+             ld, ld / (1.0 + tsl), qi * f1s, 1.0 if spread > 1 else 0.0,
+             log1p(bq), log1p(aq), lags[0], lags[1])
+        p = self.INTERCEPT_HB
+        for c, xi in zip(self.COEF_HB, x):
+            p += c * xi
+        return p
+
     def _vol(self, now, mid):
         vm = self.vmid
         if vm and mid != vm:
@@ -902,5 +1026,5 @@ class InsertFairMM(BaseStrategy):
         self._rec_lastmid = None
 
     def stats(self):
-        return {'takes': self.n_take, 'unwinds': self.n_unwind, 'snipes': self.n_snipe, 'impj': self.n_impj, 'inv': self.inv,
+        return {'hb_takes': self.n_hb, 'takes': self.n_take, 'unwinds': self.n_unwind, 'snipes': self.n_snipe, 'impj': self.n_impj, 'inv': self.inv,
                 'open': len(self.orders), 'typ_b': round(self.typ_b, 3), 'typ_a': round(self.typ_a, 3)}
