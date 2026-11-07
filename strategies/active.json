@@ -60,9 +60,9 @@
     {
       "id": "round2-hindsight-ioc",
       "strategy": "strategies/round2_hindsight_ioc.py",
-      "sha256": "5d6ca9774ea768843db82698347e19673877fb49db7f45959210ae1c06c32f01",
+      "sha256": "64a4e7e6a6791ba23b7a9c915b009de9e6d9ce0eea98428a6821c01b4deb481d",
       "role": "oracle-reference",
-      "purpose": "Full Round 2 tape schedule; IOC only; 1137360.42 net PnL. Future information intentionally embedded; not a private-data model. See experiments/r2-20261107-210700z-oracle-ioc/README.md."
+      "purpose": "Full Round 2 IOC-only hindsight schedule; 1502597.57 net PnL, flat ending. Future information intentionally embedded; no private-data claim. See experiments/r2-20261107-212100z-oracle-impact/README.md."
     }
   ]
 }

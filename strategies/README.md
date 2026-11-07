@@ -8,4 +8,4 @@ Začni [key findings](../experiments/KEY_FINDINGS.cs.md), [společnými baseline
 
 [Round 2 PnL maximizer](hybrid_mm_r2_pnlmax.py): highest aggregate PnL among 47 train expanding-WF settings, 107900 vs 97133 baseline. [Evidence and selection limits](../experiments/r2-20261107-210000z-pnl-max/README.md). Public-data overfitting accepted; private performance unmeasured.
 
-[Round 2 hindsight IOC oracle](round2_hindsight_ioc.py): 1,137,360.42 net PnL on the exact full public tape, ending flat. Only IOC trades; future knowledge embedded as a callback-index schedule. [Evidence and limits](../experiments/r2-20261107-210700z-oracle-ioc/README.md). This is a tape-specific oracle reference.
+[Round 2 hindsight IOC oracle](round2_hindsight_ioc.py): 1,502,597.57 net PnL on the exact full public tape, ending flat. Only IOC trades; future knowledge embedded as a callback-index schedule. [Evidence and limits](../experiments/r2-20261107-212100z-oracle-impact/README.md). This is a tape-specific oracle reference.
