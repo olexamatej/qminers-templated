@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "kind": "technical-controlled-verification",
+  "experiment_id": "r1-20261107-121500z-t23",
+  "node": "T23.prepare",
+  "python": "3.13.15",
+  "economic_data_used": false,
+  "verification": [
+    {
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python -m unittest discover -s experiments/r1-20261107-121500z-t23 -p test_strategy.py -v",
+      "exit_code": 0,
+      "tests_run": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "result": "OK"
+    },
+    {
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python -m unittest discover -s experiments/r1-20261107-121500z-d08 -p test_order_core.py -v",
+      "exit_code": 0,
+      "tests_run": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "result": "OK"
+    },
+    {
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python -m unittest discover -s tests -p test_replay_windows.py -v",
+      "exit_code": 0,
+      "tests_run": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "result": "OK"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "result": "no whitespace errors"
+    },
+    {
+      "command": "git diff b1048b1 -- simulator experiment_tools experiment.py",
+      "exit_code": 0,
+      "result": "empty diff; engine/runner unchanged"
+    }
+  ],
+  "source_sha256": {
+    "experiments/r1-20261107-121500z-t23/strategy.py": "022d468dc744d1a72585f611228efe6164b36454acbdff83a6a9ab8de6f9716d",
+    "experiments/r1-20261107-121500z-t23/test_strategy.py": "462872c6942c8394343e65c3a605aa4aa39778a794623e49d0d3e8ac0ed18fc0"
+  },
+  "core_source_commit": "a2e80cb036ebbfe071a8400187680461ce1785f2",
+  "core_sha256": "2a65166f0703b90020ad7c8f8e2b1c50159baf5b7f426c532357ff786878e735",
+  "engine_base": "b1048b19e0809ad0ec93e942fa0bb2bcaeaa0ec6",
+  "methods": [
+    "L2 finite engine lifecycle histories",
+    "L3 controlled delayed activation and liquidity withdrawal",
+    "synthetic prefix/suffix causality and sampled-window boundary examples"
+  ],
+  "limitations": [
+    "No economic tape or D02 bulk artifacts read; S12/S13 not measured here",
+    "No train replay, validation, final, tracker run or candidate registration",
+    "One injected risk rejection; natural engine rejection separately checked by D08",
+    "Quantity 3 and 20 used only for synthetic partial-fill/cap stress; default probe quantity remains 1",
+    "Finite deterministic examples; deployed sandbox and economic edge unverified",
+    "EOF may retain inventory without a subsequent public callback"
+  ]
+}

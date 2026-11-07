@@ -138,6 +138,46 @@ def event_timing_diagnostics(event_times_us: Iterable[int]) -> dict[str, object]
     }
 
 
+def hypothetical_callback_delay_summary(
+    event_times_us: Iterable[int], *, latency_us: int = LATENCY_US
+) -> dict[str, object]:
+    """Measure callback wait after hypothetical submissions at every event row.
+
+    For each row timestamp, this assumes a hypothetical submission at that time,
+    then finds the first market row at or after its ready timestamp. The public
+    callback follows that row. This is a market-schedule diagnostic, not an
+    observation of real user-order activation or callback logs.
+    """
+    times = _ordered_times(event_times_us)
+    latency = _integer(latency_us, "latency_us")
+    if latency <= 0:
+        raise ValueError("latency_us must be positive")
+
+    delays: list[int] = []
+    next_callback_index = 0
+    right_censored_count = 0
+    for submitted_us in times:
+        ready_us = submitted_us + latency
+        while (
+            next_callback_index < len(times)
+            and times[next_callback_index] < ready_us
+        ):
+            next_callback_index += 1
+        if next_callback_index == len(times):
+            right_censored_count += 1
+        else:
+            delays.append(times[next_callback_index] - ready_us)
+
+    return {
+        "latency_us": latency,
+        "submission_basis": "one hypothetical submission at every market-event row timestamp",
+        "submission_count": len(times),
+        "callback_observed_within_interval_count": len(delays),
+        "right_censored_at_interval_end_count": right_censored_count,
+        "delay_after_ready_us": _summary(delays),
+    }
+
+
 def required_ready_us(submitted_us: int, latency_us: int = LATENCY_US) -> int:
     submitted = _integer(submitted_us, "submitted_us")
     latency = _integer(latency_us, "latency_us")

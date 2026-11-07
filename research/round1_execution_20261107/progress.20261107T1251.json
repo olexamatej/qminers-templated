@@ -1,0 +1,26 @@
+{
+  "states": {
+    "done": 40,
+    "integrated": 8,
+    "planned": 69,
+    "result_available": 5,
+    "running": 8
+  },
+  "ready": [
+    "D04.measure",
+    "D07.measure",
+    "S10.measure",
+    "S12.measure",
+    "S14.measure",
+    "S15.measure",
+    "R25.prepare"
+  ],
+  "active_workers": {
+    "gpt-6.1-sol": 4,
+    "gpt-6-luna": 2
+  },
+  "sol_including_coordinator": 5,
+  "validation_used": 0,
+  "test": "closed",
+  "note": "result_available is not accepted evidence; R29/R30 share one task/resource"
+}
