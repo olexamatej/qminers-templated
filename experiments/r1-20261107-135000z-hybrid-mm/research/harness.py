@@ -39,6 +39,13 @@ WINDOWS = {
     'ab': (0, 4_800_000_000),
     'smoke': (0, 300_000_000),
 }
+# Full public tape (opened 2026-11-07 14:28 UTC on user request; test no longer unseen).
+# 5 chronological folds of 40 min for cross-validation; only used with FULL_OK.
+FULL_END_US = 12_000_000_000
+for _k in range(5):
+    WINDOWS[f'f{_k}'] = (_k * 2_400_000_000, (_k + 1) * 2_400_000_000)
+WINDOWS['full'] = (0, FULL_END_US)
+FULL_OK = True
 BLOCK_US = 1_200_000_000  # 20 min
 
 
@@ -48,7 +55,7 @@ def run_job(job: dict) -> dict:
 
     started = time.time()
     start_us, end_us = WINDOWS[job['window']] if isinstance(job['window'], str) else job['window']
-    assert end_us <= TRAIN_END_US, 'train only'
+    assert end_us <= TRAIN_END_US or FULL_OK, 'train only'
     out = {'strategy': job['strategy'], 'params': job.get('params', {}), 'window': job['window'],
            'tag': job.get('tag', '')}
     try:
