@@ -13,7 +13,7 @@ Stav práce přebíráme z [evidence kampaně](../../research/r2_toxicity_model_
 | --- | --- |
 | Příprava | [Běží](README.md) |
 | Měření | [Běží](../../research/r2_toxicity_model_20261107/cycle1_results.json) |
-| Vyhodnocení | [Běží](hypothesis-r4.json) |
+| Vyhodnocení | [Hotovo](../../research/r2_toxicity_model_20261107/tox_gate.md) |
 | Začlenění | Čeká |
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
@@ -175,3 +175,19 @@ VOL21 − TSL0 (+43.8k) = **A − TSL0 +22.9k (52 %, statické EDGE2, bez vol in
 ### Revize 4 — offline brána před dalším TOX WF ([hypothesis-r4.json](hypothesis-r4.json), zapsáno před výsledky TOX-v2)
 
 TOX-v2 WF poběží **jen pokud** v2 model (label touch-proxy nebo adverse-move `s·(mid(t+1s) − mid_{k−1})` fitovaný jen na spread==1) projde offline bránou: rozdíl Spearman(model) − Spearman(pv10) na spread==1 at-touch pasivních fillech TSL0 i VOL21 refit, 90% blokový bootstrap CI > 0 ve F4 **a** F5 zvlášť. Pokud projde: jeden kandidát na základu A (TSL0+EDGE2 1.5), τ per strana srovnaný podle časového podílu, kritérium vs B a C. Jinak D1 končí „řazení toxicity neprokázáno“.
+| 2026-11-07 21:00 | Dominik Huml / claude-opus-5-5 / xhigh (gate Opus-A claude-opus-5-5/xhigh `a76b258`) | Revize 4 offline brána | **neprošla → D1 uzavřen** |
+
+### Revize 4 — výsledek offline brány (`research/r2_toxicity_model_20261107/tox_gate.md`, `tox_gate.json`)
+
+Statistika Spearman(model, realizovaná 1 s ztráta fillu) − Spearman(pv10, totéž) na spread==1 at-touch pasivních fillech TSL0 (902 / 988) a VOL21 (774 / 889) refit ve F4 / F5; 90% blokový bootstrap (60 s, 2000×); fity jen z proxy eventů končících před začátkem hodnoceného foldu.
+
+| Rameno | TSL0 F4 | TSL0 F5 | VOL21 F4 | VOL21 F5 | Projde |
+| --- | --- | --- | --- | --- | --- |
+| L1 (touch proxy) v1 | +0.019 [−0.064, +0.124] | −0.005 [−0.084, +0.090] | +0.029 [−0.057, +0.143] | +0.018 [−0.068, +0.118] | ne |
+| L1 v2 | +0.030 [−0.048, +0.124] | −0.027 [−0.089, +0.059] | +0.042 [−0.039, +0.148] | −0.027 [−0.105, +0.066] | ne |
+| L2 (adverse move, spread 1) v1 | +0.035 [−0.058, +0.148] | +0.002 [−0.082, +0.106] | +0.038 [−0.055, +0.160] | +0.023 [−0.074, +0.129] | ne |
+| L2 v2 | +0.045 [−0.049, +0.165] | −0.015 [−0.085, +0.086] | +0.054 [−0.042, +0.180] | −0.017 [−0.102, +0.098] | ne |
+
+Všechny CI obsahují 0, v2 bodové odhady jsou ve F5 záporné; všechny |ρ| ≤ 0.056. Nezávislá v1 implementace Opus-A se shoduje s `experiment_tools/tox.build` na nulu a reprodukuje `tox_fits.json`. **Rozhodnutí podle registrace: žádný TOX-v2 WF běh; D1 uzavřen jako „řazení toxicity našich fillů neprokázáno“.** Sol-TOX2 (implementace v2) zrušen; v1 fitter (`experiment_tools/tox.py`, recipe `hb25-ols-v1+tox-v1`) a strategie `tsl0_tox*.py` zůstávají jako znovupoužitelný mechanismus. Popisně (mimo bránu): redukční/flip filly ztrácejí méně než navyšující (lotově vážená 1 s ztráta −0.20..−0.26 vs −0.05..−0.11; CI obsahují 0).
+
+Souhrnná interpretace D1 (hypotéza, ne měření): na R2 train je z market-only stavu predikovatelná toxicita kotace na touchi, ale ne toxicita **našich** fillů — politika už se predikovatelné toxicitě vyhýbá (selekce) a zbylá ztráta pochází hlavně z inside-spread fillů při spread ≥ 2 a z jedné epizody F2, kterou lépe pokrývá statické EDGE2 a symetrický vol flag.
