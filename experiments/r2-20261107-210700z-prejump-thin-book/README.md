@@ -113,4 +113,6 @@ Příkazy jsou v [command.txt](results/command.txt), verze a identity v [metadat
 
 ### Začlenění
 
-Původní experimentální větev vychází z novějšího `origin/main` než sdílený, rozpracovaný `main`. Integrační větev od aktuálního lokálního `main` převezme pouze commity tohoto pokusu a sloučí se přes `--no-ff`. Původní větev i její commity zůstanou zachované. Tím nepřeneseme nesouvisející změny z novějšího základu a zachováme cizí rozpracovanou práci.
+Původní experimentální větev vychází z novějšího `origin/main` než sdílený, rozpracovaný `main`. Integrační větev od aktuálního lokálního `main` převzala pouze commity tohoto pokusu. Merge `61448238aa34e4dbbb86b3473d2802e577b83795` ji sloučil přes `--no-ff`. Původní větev i její commity zůstanou zachované. Tím nepřeneseme nesouvisející změny z novějšího základu a zachováme cizí rozpracovanou práci.
+
+Po merge souhlasí hashe diagnostického zdroje, kontrolního skriptu i výsledku s ověřenou evidencí. Ověřené soubory cizí rozpracované práce se nezměnily. Původní experimentální větev zůstává na `f49af726c07fa8e12db75a92a37a048d6d2a65f0`.
