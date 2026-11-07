@@ -15,6 +15,8 @@ Standalone context for a person or research model: data, simulator, strategy API
 
 - **Later access disclosure, found in the 7 November experiment review:** archived branch `origin/experiments/finalization-09-12-20261107` at `b4bddcb49484a7be420e79ad054beb7d9eeb32d6` reports whole-tape economic inspection of this exact Round 1 CSV hash. The [executable hindsight report, measured-result and decision sections](https://github.com/olexamatej/qminers-templated/blob/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r1-20261107-122133z-executable-hindsight/README.md) uses future quotes through 11999.999025 s; the [static bound report, mechanism/results sections](https://github.com/olexamatej/qminers-templated/blob/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r1-20261107-121554z-pnl-bound/README.md) also explicitly inspects the full tape. This supersedes metadata-only access as a description of all known workflows. The locked boundaries and original manifest stay unchanged, but team-wide unseen validation/test status cannot be certified. Information sharing between researchers remains unknown; this does not prove the train strategies used future information. See the [evaluation and source inventory](research/experiment_evaluation_20261107/REPORT.md). This review read existing reports only and did not execute the oracle or replay the suffix.
 
+- **Public artifact exposure, 7 November 2026:** the user-requested [Round 1 Live Screen](https://claude.ai/artifact/BsvMM3h2WtDUmcDYNRjUi8) publishes a full-duration sampled price path and whole-tape statistics. Its 4,411,336 events and 12,000-second duration are consistent with this input, but no CSV hash is supplied. Reading the artifact exposed its path in this review; no local suffix replay or fitting followed. Preserve the locked boundaries and existing exposure disclosures. See the [archived source and assessment](research/published_round1_20261107/README.md).
+
 ## Previous data — 7. 11. 2026, commit 13bf260
 
 - Týmový commit `13bf260` **nahradil** `data/sample.csv.gz`: nyní 2 000 000 eventů, čas 0,027441–5749,896405 s, gzip SHA-256 `adc91a0e8d02003c421f26b215069a7893f355d5ffc37a408ee6fcee31688b7f`.
@@ -46,6 +48,7 @@ Historical sample splits and immutable experiment records: [runner workflow](exp
 | [models.py](simulator/models.py), [strategy.py](simulator/strategy.py), [main.py](simulator/main.py) | Data types, public API, loader, and CLI configuration | Sources reviewed |
 | [Strategies](strategies/), [explorer loader](explorer/data/loader.py), [submission CLI](submit_strategy.py) | Baselines, outputs, and submission | Sources reviewed; trend follower bug confirmed with a probe |
 | [Dashboard Info](https://arena.qminers.com/dashboard/info) | History requirements, limits, scoring, and schedule | Carried over from the previous CORE KNOWLEDGE: full text supplied by the user on November 7, 2026; the authenticated page was not independently verified here |
+| [Round 1 Live Screen](https://claude.ai/artifact/BsvMM3h2WtDUmcDYNRjUi8) | Public market summaries and dated score snapshot | Served source reviewed and [archived](research/published_round1_20261107/source.html) on November 7, 2026; branded Qminers/Matfyz, but authorship, dataset hash and calculation pipeline are not independently verified. See section 16 |
 | [my-quant wiki](https://github.com/olexamatej/my-quant/wiki) | General quantitative research and methodology | Online wiki could not be loaded; local `wiki/index.md`, `agent-interface`, `arena-technical-rules`, `data-and-simulator-selection`, and the Arena entity page were read through `kb.py` |
 
 PDF SHA-256: `e0c145376b08d27b3185b406d3d6014bd433d3c8aeb73e918b525ec7743634d8`.
@@ -436,3 +439,14 @@ Times are transcribed from the source; **the supplied text did not specify a tim
 | Sunday | 06–07 | Breakfast |
 | Sunday | **07–12** | **Round 4** |
 | Sunday | 12–13 / 13–14 | Lunch / closing announcement |
+
+## 16. Published Round 1 screen — November 7, 2026
+
+Source: [artifact](https://claude.ai/artifact/BsvMM3h2WtDUmcDYNRjUi8), [preserved HTML and review](research/published_round1_20261107/README.md), fetched around 14:45–14:46 UTC. These are **published claims**, not newly reproduced simulator measurements. Source anchors are the status-report slide, `DATA.stats`, `DATA.books`, `PNL.summary`, and `tick()` in the archived HTML.
+
+- Market summary: 12,000 seconds, 4,411,336 events, 375,234 trades, 13,446,993 lots, one-tick spread reported for 93% of time. It includes 2,401 five-second mid samples and three selected book snapshots. Event-count/duration consistency does not establish CSV identity or matching aggregation definitions.
+- Public-score snapshot: 34 teams, best-per-team mean 344,195, median 363,894, SD 142,817, leader 650,611. Status slide publication is 15:31; the last embedded score point is 15:27:15 Prague time. The slide says seven lead changes, 22/34 teams above half the leader and top five within about 25%; individual histories are not included to independently verify these claims.
+- The mean/SD curve has a changing team cohort. Its band represents cross-team dispersion, not an individual strategy confidence interval. Private backtests decide final ranking; published scores cannot be directly compared with our shorter local replay windows.
+- The screen contains static embedded market/score data. Its countdown computes 18:00 on the viewer's current local date/timezone, rather than an explicit Prague deadline; the decorative hero book uses random animation. Neither is a live market signal.
+
+Research implication (hypothesis only): investigate FIFO execution quality and safe inventory turnover on the existing capacity-sized maker. Detailed [implementation opportunities](research/published_round1_20261107/implementation-notes.md) distinguish existing mechanisms, failed variants, disabled-mechanism replays and proposed controlled experiments. No new strategy improvement, fitting, replay, promotion or submission resulted from this source review.
