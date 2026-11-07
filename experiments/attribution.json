@@ -444,5 +444,14 @@
       "confidence": "evidence",
       "source": "Manual CV run request.json files; experiment_tools.attribution.resolve_attribution live-session output before registration"
     }
+  ],
+  "r2-20261107-212730z-insert-fair-slip15-remeasure": [
+    {
+      "member": "LufyCZ",
+      "model": "claude-opus-5-5",
+      "reasoning_effort": "xhigh",
+      "confidence": "evidence",
+      "source": "Strategy author and original remote measurement (r2-20261107-205200z-insert-fair-jump-mm, runner job eeddc2f196d34189869b30bec8ba9033); this run is a local re-measurement by Padi142"
+    }
   ]
 }
