@@ -1,0 +1,11 @@
+{
+  "based_on_runs": [],
+  "change_reason": null,
+  "claim": "Conditional timing or a passive terminal target improves execution without forced liquidation.",
+  "created_utc": "2026-11-07T19:47:15.223758+00:00",
+  "id": "r2-20261107-200000z-hb8-timing",
+  "parent": null,
+  "rationale": "Only after A-D, test cooldown 100/400ms with 200 control; freshness 150ms with 100 control, conditional strong forecast timing and a passive last-60s inventory schedule.",
+  "revision": 1,
+  "success_criterion": "At least +1% aggregate train expanding PnL, wins in at least 4/5 paired folds, no higher penalty, <=900s and <=2GB. Reject components losing multiple folds or independent-tape transfer. Smaller gains are inconclusive."
+}

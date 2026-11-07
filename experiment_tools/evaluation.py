@@ -193,8 +193,18 @@ def worker(request_path, data_path, logs):
         else:
             publish(target / 'fit.json', json_bytes({'mode': 'fixed',
                     'model_available_us': plan['model_available_us'], 'coefficient_oos_claim': False}))
+        observer = None
+        if 'experiment_tools/execution_metrics.py' in candidate.artifacts:
+            from .execution_metrics import ExecutionObserver
+            observer = ExecutionObserver(strategy)
         engine = ExchangeSimulator(strategy, config)
+        fold_started = time.monotonic()
         result = engine.run(Path(data_path), start_us=fold.validation[0], end_us=fold.validation[1])
+        fold_runtime = time.monotonic() - fold_started
+        if observer is not None:
+            diagnostic = observer.finish(engine, result)
+            diagnostic['runtime_seconds'] = fold_runtime
+            publish(target / 'execution.json', json_bytes(diagnostic))
         points = engine.pnl_curve(result.pnl)
         peak = dd = 0.
         for _, pnl in points:
