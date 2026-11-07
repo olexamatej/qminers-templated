@@ -275,6 +275,7 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [Gradual re-entry after the volatility gate releases](r2-20261107-213000z-gate-ramp/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Trade-intensity gate as a leading stress indicator](r2-20261107-213500z-intensity-gate/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Top-of-book liquidity thinning as a leading jump indicator](r2-20261107-213500z-liquidity-thinning/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Two-tier volatility gate (reduce-only, then pull-all)](r2-20261107-214500z-gate-tiers/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [provenance bridge](upload/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 1 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->
