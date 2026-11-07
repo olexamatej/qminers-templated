@@ -1,0 +1,49 @@
+{
+  "frozen_protocol_sha256": "58a4144a1da07802761a4cbedca6fc30faba0cd76da7bcf766aa0cfc946a099a",
+  "created_before_economic_validation": true,
+  "prior_failed_attempt": "20261107T132352431286Z-14cf355357cc",
+  "failure_no_worker_started": true,
+  "reason": "Tracker forbids --config on validation without train run. Route to original measured C001 snapshots; C002 only added unused native.py. No code, parameter, account, risk, selection or cohort economic change. Exact original environment restored in isolated venv without newly installed Cython. Strict cross-candidate compare may reject extra unused module; do not claim it passed.",
+  "environment": "/tmp/qminers-round1-frozen-31315",
+  "cohort": [
+    {
+      "frozen_config_candidate": "r1-20261107-123100z-inventory-mm-audit-C004",
+      "effective_candidate": "r1-20261107-123100z-inventory-mm-audit-C004",
+      "parent_train_run": "20261107T130321897144Z-618a74af9460",
+      "strategy_sha256": "1b1fbfda3ed7c1e5c6f224258e82425960d818a0d76893c7c7f6f7c87d27fe6e",
+      "params": {
+        "edge": 0.5,
+        "improve": 1,
+        "lot_size": 20,
+        "max_orders": 3,
+        "max_position": 20,
+        "skew": 0.0
+      },
+      "engine_hashes_identical_excluding_unused_native_module": true
+    },
+    {
+      "frozen_config_candidate": "r1-20261107-121500z-t20-C002",
+      "effective_candidate": "r1-20261107-121500z-t20-C001",
+      "parent_train_run": "20261107T125519628183Z-ea8aed8cea8e",
+      "strategy_sha256": "a788119444739762ea7d6ae6a5b7ac58844ba56fa12c840099144c0e8b511a55",
+      "params": {
+        "position_limit": 20,
+        "quantity": 1,
+        "quote_offset": 0,
+        "refresh_us": 100000
+      },
+      "engine_hashes_identical_excluding_unused_native_module": true
+    },
+    {
+      "frozen_config_candidate": "r1-20261107-121500z-t17-C002",
+      "effective_candidate": "r1-20261107-121500z-t17-C001",
+      "parent_train_run": "20261107T122828140921Z-bffc725b80ee",
+      "strategy_sha256": "f6513d77cd9d83a6e5f8ab817ea196aa678b5ec6431f287872724da76ed9d2f3",
+      "params": {},
+      "engine_hashes_identical_excluding_unused_native_module": true
+    }
+  ],
+  "unique_economic_configs": 3,
+  "limit": 12,
+  "test_closed": true
+}
