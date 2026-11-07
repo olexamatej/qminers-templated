@@ -630,9 +630,57 @@
           "value": "default"
         }
       ]
+    },
+    "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A259c6876-ae59-44c0-b14b-5bb345c60b29": {
+      "experiment": "R31cal",
+      "status": "completed",
+      "model": "gpt-6-luna",
+      "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A259c6876-ae59-44c0-b14b-5bb345c60b29",
+      "options": [
+        {
+          "id": "reasoningEffort",
+          "value": "xhigh"
+        },
+        {
+          "id": "serviceTier",
+          "value": "priority"
+        }
+      ]
+    },
+    "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Aab9f9a41-422b-4459-9911-d6876ddb7177": {
+      "experiment": "R30M",
+      "status": "running",
+      "model": "gpt-6-luna",
+      "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Aab9f9a41-422b-4459-9911-d6876ddb7177",
+      "options": [
+        {
+          "id": "reasoningEffort",
+          "value": "xhigh"
+        },
+        {
+          "id": "serviceTier",
+          "value": "priority"
+        }
+      ]
+    },
+    "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Af95f6683-d2b1-4a4d-a23e-89f85888223c": {
+      "experiment": "decision-gate",
+      "status": "running",
+      "model": "gpt-6-luna",
+      "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Af95f6683-d2b1-4a4d-a23e-89f85888223c",
+      "options": [
+        {
+          "id": "reasoningEffort",
+          "value": "xhigh"
+        },
+        {
+          "id": "serviceTier",
+          "value": "priority"
+        }
+      ]
     }
   },
-  "validation_cohort": null,
+  "validation_cohort": "research/round1_execution_20261107/validation.frozen.json",
   "nodes": {
     "G00.contract": {
       "state": "done",
@@ -1147,13 +1195,18 @@
       "state": "planned"
     },
     "R26.prepare": {
-      "state": "running",
-      "model": "gpt-6.1-sol",
-      "reserved_slot": true,
-      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Aa9755daa-cbe9-41ac-9d37-e1dc16c88be0"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/configs/r1-20261107-121500z-r26-C001.json",
+      "verification": "Exact verified T18 source, fixed supported refresh500000; no test repetition"
     },
     "R26.measure": {
-      "state": "planned"
+      "state": "done",
+      "valid": true,
+      "run": "20261107T130012496288Z-d48249baba1e",
+      "candidate": "r1-20261107-121500z-r26-C001",
+      "evidence": "experiments/runs/20261107T130012496288Z-d48249baba1e/outcome.json",
+      "resource_reserved": null
     },
     "R26.evaluate": {
       "state": "planned"
@@ -1250,7 +1303,14 @@
       "sha256": "62e2c0c3311cb343b0c9bcb665ca61ca375ee67ba85c843afaff460543eb7590"
     },
     "R31.measure": {
-      "state": "planned"
+      "state": "partial",
+      "valid": false,
+      "measured_seeds": [
+        11,
+        23
+      ],
+      "unrun_seed": 47,
+      "reason": "User convergence priority; T21 filter excluded shortlist; no complete3seed-control claim"
     },
     "R31.evaluate": {
       "state": "planned"
@@ -1276,7 +1336,9 @@
       "evidence": "6f1d726:experiments/ROUND1_SPLITS.cs.md; inherited split handoff, not new measurement"
     },
     "R30M.prepare": {
-      "state": "planned"
+      "state": "running",
+      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Aab9f9a41-422b-4459-9911-d6876ddb7177",
+      "resource_reserved": "event_stream2"
     },
     "R30M.measure": {
       "state": "planned"
@@ -1341,6 +1403,8 @@
   "resource_policy_note": "2026-11-07: allow two additional bounded 8.9MB grid consumers; retain max2 event-stream scans and max2 replay processes. Host reports 43.5GB available RAM and58GB free disk; ps namespace is not a host CPU audit. All compute threads1.",
   "maker_train_run": "20261107T123924222920Z-86e76db35419",
   "overview_alignment": "research/round1_execution_20261107/OVERVIEW_ALIGNMENT.cs.md",
-  "user_priority": "measure ready frozen strategies first; no repeated tests; R33/T34 postponed; ledger diagnostics parallel",
-  "dag_revision": "research/round1_execution_20261107/dag.revision2.json"
+  "user_priority": "converge on C004/T20 shortlist; no more train candidates or broad DAG completion",
+  "dag_revision": "research/round1_execution_20261107/dag.revision2.json",
+  "convergence_gate": "actual C004 pending-risk and3-block diagnostic, task7 gate",
+  "test": "closed by latest user instruction; no final"
 }

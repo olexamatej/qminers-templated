@@ -19,3 +19,10 @@ planned; not run. Implementace, přesné parametry a ověření budou připojeny
 ## 3. Výsledky a rozhodnutí
 
 not run / pending. Zdrojové request/outcome zůstanou v trackeru, analytické malé výstupy v tomto reportu. Žádné tvrzení o unseen výhodě.
+
+### Skutečný TRAIN výsledek
+
+Kandidát r1-20261107-121500z-r27-C001, run 20261107T125806381402Z-d078c1701bb1.
+{"abs_inventory_q50": 10, "abs_inventory_q68": 14, "abs_inventory_q95": 19, "abs_inventory_q997": 20, "breach_penalty": 0.0, "cash": -116523, "closed_position_cycles": 829, "drawdown_sampled": 331.0, "fills": 17119, "inventory": 12, "mark_price": 10052.0, "own_fill_events": 17318, "pnl": 4101.0, "pnl_se": 997.9304324935148, "terminal_markout": 120624.0, "traded_volume": 34190}
+Runtime 30.642623022955377s; source/účet/cap nezávisle ověřeny v coordinator-verification.json.
+Delta proti T18 1265.0. Žádný validation/test. Baseline se neopakovala.

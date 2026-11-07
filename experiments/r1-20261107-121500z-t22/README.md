@@ -75,3 +75,10 @@ same-timestamp rows are never used by the current callback.
 Next test: coordinator freezes these committed bytes and explicitly authorizes
 TRAIN comparison against T18/T21 under identical settings, including penalty,
 terminal inventory, fill markout and runtime.
+
+### Skutečný TRAIN výsledek
+
+Kandidát r1-20261107-121500z-t22-C001, run 20261107T125627781749Z-74ceb63b207e.
+{"abs_inventory_q50": 11, "abs_inventory_q68": 14, "abs_inventory_q95": 20, "abs_inventory_q997": 20, "breach_penalty": 0.0, "cash": -19877, "closed_position_cycles": 34, "drawdown_sampled": 892.0, "fills": 2120, "inventory": 2, "mark_price": 10052.0, "own_fill_events": 2120, "pnl": 227.0, "pnl_se": 984.9236485627674, "terminal_markout": 20104.0, "traded_volume": 2120}
+Runtime 35.544024495000485s; source/účet/cap nezávisle ověřeny v coordinator-verification.json.
+Delta proti T18 -2609.0. Žádný validation/test. Baseline se neopakovala.

@@ -1,9 +1,10 @@
 {
   "status": "pass",
   "run": "20261107T125519628183Z-ea8aed8cea8e",
+  "candidate": "r1-20261107-121500z-t20-C001",
   "source_sha256": "a788119444739762ea7d6ae6a5b7ac58844ba56fa12c840099144c0e8b511a55",
   "actual_train_events": 2646627,
-  "all_fill_accounts_reconciled": true,
+  "every_fill_account_reconciled": true,
   "maximum_absolute_inventory": 9,
   "metrics": {
     "abs_inventory_q50": 3,
@@ -27,6 +28,6 @@
   "limitations": [
     "TRAIN only",
     "sampled DD may miss intrasecond loss",
-    "no independence/significance claim"
+    "fills means unique order IDs; own_fill_events and quantity may differ"
   ]
 }

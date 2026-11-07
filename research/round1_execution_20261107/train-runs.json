@@ -190,5 +190,53 @@
       "traded_volume": 17175
     },
     "runtime": 31.230529616004787
+  },
+  {
+    "candidate": "r1-20261107-121500z-r26-C001",
+    "run": "20261107T130012496288Z-d48249baba1e",
+    "status": "completed",
+    "metrics": {
+      "abs_inventory_q50": 9,
+      "abs_inventory_q68": 13,
+      "abs_inventory_q95": 19,
+      "abs_inventory_q997": 20,
+      "breach_penalty": 0.0,
+      "cash": -117806,
+      "closed_position_cycles": 347,
+      "drawdown_sampled": 514.0,
+      "fills": 11138,
+      "inventory": 12,
+      "mark_price": 10052.0,
+      "own_fill_events": 11138,
+      "pnl": 2818.0,
+      "pnl_se": 908.7946072864003,
+      "terminal_markout": 120624.0,
+      "traded_volume": 11138
+    },
+    "runtime": 30.971243580046576
+  },
+  {
+    "candidate": "r1-20261107-123100z-inventory-mm-audit-C004",
+    "run": "20261107T130321897144Z-618a74af9460",
+    "status": "completed",
+    "metrics": {
+      "abs_inventory_q50": 20,
+      "abs_inventory_q68": 20,
+      "abs_inventory_q95": 20,
+      "abs_inventory_q997": 20,
+      "breach_penalty": 0.0,
+      "cash": -113134,
+      "closed_position_cycles": 10069,
+      "drawdown_sampled": 107.0,
+      "fills": 23200,
+      "inventory": 20,
+      "mark_price": 10052.0,
+      "own_fill_events": 26382,
+      "pnl": 87906.0,
+      "pnl_se": 1854.816481876115,
+      "terminal_markout": 201040.0,
+      "traded_volume": 400634
+    },
+    "runtime": 22.10417566000251
   }
 ]
