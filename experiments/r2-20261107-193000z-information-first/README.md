@@ -173,7 +173,7 @@ Purged K-fold je doplňková diagnostika (fit používá i budoucí bloky), srov
 
 Rozdíly v blocích 1 / 2: A−TSL0 +12608 / −9736; C−A +5684 / −820; VOL21−TSL0 +15552 / −2237; TSL0−HB5 +8283 / −6386. Podle předem daného čtení (kladné v obou blocích) **se přenos mimo discovery okna neprokázal pro žádnou z politik**. Blok 1 je pro všechny výrazně kladný, blok 2 pro všechny záporný. V součtech přes všechny bloky pořadí VOL21 > C > A > TSL0 > HB5 drží.
 
-MAX_IMPROVE 0 (expanding WF) `20261107T203420243873Z-54d732f88709`: 56524.41, tj. +25026.89 vs TSL0; foldy [17... viz run], Δ po foldech [−2454, +4483, +11126, +8197, +3674]; penalta 902.59. Kritérium (≥ 50 % zisku A) **prošlo**: zisk EDGE2 vysvětluje především to, že kotace nezlepšujeme dovnitř širokého spreadu. Na rozdíl od EDGE2 1.5 pomáhá i ve F4 a F5. Jde o post-hoc test mechanismu, ne o předem vybraného kandidáta.
+MAX_IMPROVE 0 (expanding WF) `20261107T203420243873Z-54d732f88709`: 56524.41, tj. +25026.89 vs TSL0; foldy [15777, −11607, 11673, 19643, 21039], Δ po foldech [−2454, +4483, +11126, +8197, +3674]; penalta 902.59. Kritérium (≥ 50 % zisku A) **prošlo**: zisk EDGE2 vysvětluje především to, že kotace nezlepšujeme dovnitř širokého spreadu. Na rozdíl od EDGE2 1.5 pomáhá i ve F4 a F5. Jde o post-hoc test mechanismu, ne o předem vybraného kandidáta.
 
 ### Opravy reportu podle Opus C (audit `research/r2_opus_c_evidence_20261107/`, worker b1d96234), 20:41 UTC
 
