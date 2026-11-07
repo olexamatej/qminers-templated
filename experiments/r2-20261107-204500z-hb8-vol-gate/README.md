@@ -86,5 +86,4 @@ The selection rule ([selection.json](results/selection.json)) picks **pull-all g
 | UTC / attempt | Member / model / effort | Action | Result |
 | --- | --- | --- | --- |
 | 2026-11-07 20:45 / registration | LufyCZ / claude-opus-5-5 / xhigh | Register HB8 volatility-gate comparison | not run |
-
 | 2026-11-07 20:46–21:00 / implementation, parity, grids, check | LufyCZ / claude-opus-5-5 / xhigh | hb8_vol with exact HB8 parity; 53-config walk-forward grid on HB8 and HB5 (local harness, fixed plan); check of HB8 selected/runner-up plus HB5 pairings | Gate transfers to HB8 (70371 WF, check +20420, full +132055), but HB5 wins in every pairing; archive |
