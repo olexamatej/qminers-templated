@@ -19,7 +19,7 @@ Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky t
 | ID / round | r1-20261107-153700z-hybrid-ladder / Round 1 |
 | Member / model / reasoning effort | Padias (Matyas) / `claude-opus-5-5` / `high` |
 | Branch | `experiments/r1-20261107-153700z-hybrid-ladder` |
-| Created / updated | 2026-11-07 15:37 UTC / 2026-11-07 17:10 UTC |
+| Created / updated | 2026-11-07 15:37 UTC / 2026-11-07 16:05 UTC |
 | Parent and sources | [hybrid-mm](../r1-20261107-135000z-hybrid-mm/README.md) HB3 [`hybrid_mm_hb3.py`](../r1-20261107-135000z-hybrid-mm/hybrid_mm_hb3.py) (full-tape 5-fold CV 578 080, commit `684dbf8`). Related: alpha-mm-combos (ladder without forecast failed), sweep-fade (depth ≥3 sweeps rare). |
 | Baseline | HB3 with identical code path: all new flags off reproduces `hybrid_mm_hb3.py`, scored with the parent's LOFO v3 coefficients (`research/cv/v3_coef_cv_f{k}.json`). |
 | Experimental / promoted code | `strategy.py` on the branch / none |
