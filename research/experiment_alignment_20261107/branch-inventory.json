@@ -11,7 +11,7 @@
   "missing_from_current_main": 38,
   "missing_from_initial_main": 38,
   "union_current_main_and_cached_refs": 78,
-  "completeness_limit": "All49local branch tips plus10locally cached remote-ref tips were enumerated; remote freshness was not checked. Existing audit measured main cohort only;38additional reports discovered in cached remote-tracking refs were indexed, not integrated or rerun because user requested finalization only. No unreachable/deleted-ref history exhaustive search was performed.",
+  "completeness_limit": "All 48 local branch tips plus 10 locally cached remote-ref tips were enumerated; remote freshness was not checked. Existing audit measured main cohort only;38additional reports discovered in cached remote-tracking refs were indexed, not integrated or rerun because user requested finalization only. No unreachable/deleted-ref history exhaustive search was performed.",
   "ref_heads": {
     "refs/heads/docs/next-round-campaign-20261107": "6bf5db4440e30730dac582c9c778bdad9453c896",
     "refs/heads/docs/parallel-experiment-dag-20261107": "e4a7b45a9273914094fb107f50846491263c8c68",

@@ -1,6 +1,6 @@
 # Rozsah evidence v dalších větvích
 
-Původní main obsahoval 39 experimentových reportů; nynější main má 40 včetně nového společného auditu. Prohlédnutí metadat všech49 lokálních větví našlo0 dalších ID. Doplnění10 lokálně uložených remote refs odhalilo dalších 38 ID (30playground,8Round1), která na main nejsou. Celkem je ve sjednocení současného main a těchto refs 78 reportových ID.
+Původní main obsahoval 39 experimentových reportů; nynější main má 40 včetně nového společného auditu. Prohlédnutí metadat všech 48 lokálních větví našlo0 dalších ID. Doplnění 10 lokálně uložených remote refs odhalilo dalších 38 ID (30 playground,8 Round1), která na main nejsou. Celkem je ve sjednocení současného main a těchto refs 78 reportových ID.
 
 Přesné vlastnící refs, commitové tipy, reportové Git blob ID a SHA256 i zdrojové blob identity jsou v [branch-inventory.json](branch-inventory.json). Jde o metadata archiv: obsahy ekonomických výsledků nebyly zobrazeny, data se neotevřela a síťový fetch neproběhl. Dostupné remote refs nemusí být aktuální.
 

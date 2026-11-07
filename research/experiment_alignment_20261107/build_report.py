@@ -151,6 +151,8 @@ def build():
 
 Hlavní zjištění: původní výsledky nebyly jednou srovnatelnou sadou. Nyní má každá existující obchodní konfigurace nový společný replay a explicitní risk; chybějící analytické pokusy mají vlastní receipts. R31 je dokončen pro všechny tři seedy. Rezervované části nebyly tímto přeměřením otevřeny a žádná strategie se tímto auditem nepromuje.
 
+Rozsah sjednocení je původních 39 reportů na main (nyní 40 včetně tohoto auditu). Závěrečná [inventura větví](BRANCH_INVENTORY.cs.md) našla v lokálně uložených remote refs dalších 38 historických ID; [index](branch-inventory.json) zachovává refs, commity a hashe zdrojů. Tyto další pokusy byly pouze zaindexovány, nikoli přeměřeny nebo sjednoceny. Synchronizaci a push řeší jiné vlákno; tento audit neprovádí fetch ani nové běhy z těchto refs.
+
 ## Společné podmínky
 
 Dataset `{DATASET}`, pouze TRAIN `[8661,7200000000)` µs, vždy 2 646 627 eventů. Backend `simulator._engine_native` byl ověřen ve workeru i výsledku každého běhu. Stejné execution zdroje, nativní binární hash, Python 3.13.15 a závislosti; detailní strict context je v `results.json`.
