@@ -173,11 +173,11 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [Round 2 loss diagnosis and HB5 parameter-only retune](r2-20261107-185500z-vol-regime-params/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [HB8 on Round 2 and parameter-only retune](r2-20261107-191000z-hb8-params/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · xhigh | 8 |
 | [Round 2 ordinary volatility and execution capture](r2-20261107-193300z-noncrash-volatility/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
-| [ZB8x — execution, queue and inventory research](r2-20261107-200000z-hb8-execution/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | olexamatej · gpt-6.1-sol · medium | 4 |
-| [C — inventory budgets](r2-20261107-200000z-hb8-inventory/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | olexamatej · gpt-6.1-sol · medium | 1 |
-| [B — queue-aware take versus keep](r2-20261107-200000z-hb8-queue/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | olexamatej · gpt-6.1-sol · medium | 1 |
+| [A — dynamic IOC sizing](r2-20261107-200000z-hb8-execution/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [C — inventory budgets](r2-20261107-200000z-hb8-inventory/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [B — queue-aware take versus keep](r2-20261107-200000z-hb8-queue/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [E — execution timing and terminal inventory](r2-20261107-200000z-hb8-timing/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
-| [D — wide-spread quoting](r2-20261107-200000z-hb8-wide/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | olexamatej · gpt-6.1-sol · medium | 2 |
+| [D — wide-spread quoting](r2-20261107-200000z-hb8-wide/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Ordinary-volatility execution ablations on Round 2](r2-20261107-201000z-ordinary-ablations/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · xhigh | 11 |
 | [reprodukovateľné fixed HB8/HB5 kontroly](r2-20261107-202011z-zx1-baseline-audit/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 2 |
 | [Volatility-aware HB5 for Round 2](r2-20261107-202500z-hb5-vol-extension/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
@@ -262,6 +262,9 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [B: Causal realized-edge calibration](r2-20261107-213200z-ifj-online-margin/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
 | [A: Depth-priced reachable IOC edge](r2-20261107-213200z-ifj-reachable-edge/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
 | [C: Signal-conditioned IOC timing](r2-20261107-213200z-ifj-signal-timing/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [6701: IFJm6701: Forecast-target inventory skew, with optional IOC reserve](r2-20261107-215000z-ifjm6701-inventory/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [6702: IFJm6702: Side-specific adverse-selection shield](r2-20261107-215000z-ifjm6702-toxicity/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [6703: IFJm6703: Multi-horizon insert momentum and reversal filter](r2-20261107-215000z-ifjm6703-momentum/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
 | [provenance bridge](upload/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 1 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->
