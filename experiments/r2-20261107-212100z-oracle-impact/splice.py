@@ -97,10 +97,15 @@ def main():
  with Path('/tmp/r2-oracle-dense-v1.pkl').open('rb') as f:times=pickle.load(f)['T']
  experts=[]
  validated={}
- for f in (root.parent/'splicing-1').glob('expert-*.json'):
+ for f in sorted(root.parent.glob('splicing-*/expert-*.json')):
   d=json.loads(f.read_text());validated[d['sha256']]=d
  for i,reference in enumerate(a.references):
-  expert=capture(reference,a.data);experts.append(expert)
+  prior=validated.get(sha256(reference))
+  if prior is not None and 'targets' in prior:
+   expert=(prior['targets'],prior['curve'],prior['result'])
+  else:
+   expert=capture(reference,a.data)
+  experts.append(expert)
   # Single-expert control checks exact target conversion before mixing anything.
   known=validated.get(sha256(reference))
   if known is None:
