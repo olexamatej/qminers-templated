@@ -49,6 +49,13 @@
       "sha256": "1c3f9358d1cbae937015b5cf5c00bb3c2b5fadb0d8b6409b8c53e89edd7caa2c",
       "role": "candidate",
       "purpose": "HB5-R2 + pull-all realized-volatility gate (10 s, 1.5 ticks/sqrt(s)), MAX_POS 100, HB25 refit on R2 train; R2 WF 97133 vs HB5-R2 27174. See experiments/r2-20261107-202500z-hb5-vol-extension/README.md."
+    },
+    {
+      "id": "r2-pnlmax",
+      "strategy": "strategies/hybrid_mm_r2_pnlmax.py",
+      "sha256": "944fe1eb6d7f70ae79b70aef619bf1c57c63676fa18e18178751c6f5bf63a3a4",
+      "role": "candidate",
+      "purpose": "Maximum of 47 R2 train expanding-WF settings: 107900 vs 97133; deliberately selected on development PnL. See experiments/r2-20261107-210000z-pnl-max/README.md."
     }
   ]
 }

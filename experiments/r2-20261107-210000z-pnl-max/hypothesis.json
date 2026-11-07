@@ -1,0 +1,7 @@
+{
+  "claim": "Tuning the existing R2 volatility-gated maker execution constants can increase aggregate train expanding-walk-forward PnL.",
+  "id": "r2-20261107-210000z-pnl-max",
+  "rationale": "The volatility gate removes adverse passive fills; changing fair-value response, quoting edges and IOC aggressiveness may extract more of the remaining calm-regime spread.",
+  "revision": 1,
+  "success_criterion": "Maximum aggregate PnL exceeds a newly measured byte-identical HB5-R2VOL baseline; no robustness filter, user explicitly accepts overfitting. Preserve all losses and penalties."
+}
