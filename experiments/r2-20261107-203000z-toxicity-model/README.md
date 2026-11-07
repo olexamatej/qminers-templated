@@ -88,6 +88,8 @@ Souběžná kampaň (lead `research/r2-information-first` b3ffc1c) hlásí stati
 - Primární kritérium beze změny (vs TSL0+VOL21). Sekundární, jen interpretace: TOX nese informaci nad statický spread efekt jen pokud TOX-A > max(A, MAX_IMPROVE 0) a ≥3/5 párových výher vs MAX_IMPROVE 0. Všechny běhy se reportují i vs TSL0 a C.
 - D4: blokovou robustnost už úplněji provedl Opus C souběžné kampaně (`research/r2_opus_c_evidence_20261107/` v jejich větvi; autokorelace 60 s bloků 0.40, Bonferroni, F4–F5 VOL21−TSL0 −865 [−6.3k, +5.5k]). Moje čísla výše s nimi souhlasí v totalech a foldech; dále je nepočítám a odkazuji na ně. Navíc přidávám jen 30 s variantu a „bez top-5 bloků“.
 
+Referenční běhy souběžné kampaně (stejný plán `4f4e3444…`, refit `hb25-ols-v1`, záznamy v jejich worktree `experiments/runs/`, commit `e951a28`): MAX_IMPROVE 0 `20261107T203420243873Z-54d732f88709` 56524.41, foldy [15777, −11607, 11673, 19643, 21039], penalta 902.59 (post-hoc mechanismus test; `tsl0_noimp.py` sha256 `472b73fe…`); A `20261107T202913430924Z-283e0ac760ad` 54420.87; C `20261107T202913449699Z-f4362ab1a83e` 83142.00; NOFLIP_HI `20261107T203702510241Z-f76ae8ee306f` 49032.95. Purged-K-fold (jen doplněk): MAX_IMPROVE 0 `…07a8e40ec06a` 98944.76, 5/5 vs PK TSL0 `…d80db8b68069`.
+
 ## 2. Mechanismus (navrženo, zatím neověřeno)
 
 Viz D1–D3. Tox fitter a strategie jsou kauzální: fit jen z prefixu před foldem, online rysy jen z minulých callbacků; strategie zůstává jeden soubor s numpy-free online výpočtem a koeficienty dodanými fit adapterem (pro submission by se koeficienty zafixovaly z celého R2 train).
