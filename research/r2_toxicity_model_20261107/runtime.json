@@ -7,23 +7,26 @@
     "TOX": "r2-20261107-203000z-toxicity-model"
   },
   "limits": {
-    "heavy_processes_both_campaigns": 12
+    "heavy_processes_both_campaigns": 12,
+    "new_economic_jobs": "remote-upload-runner-only"
   },
   "nodes": {
     "TOX.prepare": {
-      "state": "running",
+      "state": "done",
       "evidence": "experiments/r2-20261107-203000z-toxicity-model/README.md"
     },
     "TOX.measure": {
-      "state": "running",
-      "evidence": "research/r2_toxicity_model_20261107/cycle1_results.json"
+      "state": "done",
+      "evidence": "experiments/runs/20261107T210603263159Z-40ccb508c35c/outcome.json"
     },
     "TOX.evaluate": {
       "state": "done",
-      "evidence": "research/r2_toxicity_model_20261107/tox_gate.md"
+      "evidence": "research/r2_toxicity_model_20261107/cycle3_results.json"
     },
     "TOX.integrate": {
-      "state": "planned"
+      "state": "planned",
+      "evidence": "experiments/r2-20261107-203000z-toxicity-model/README.md",
+      "reason": "Campaign archive checkpoint awaiting integration into main by coordinating lead."
     }
   },
   "workers": {
@@ -75,14 +78,22 @@
       "model": "gpt-6.1-sol",
       "effort": "low",
       "owns": "TOX-v2 features, recipe hb25-ols-v1+tox-v2, tsl0_tox2_b.py, tests",
-      "status": "cancelled 21:00: revision-4 gate failed, v2 not needed"
+      "status": "completed ee00528 (merged); completion preceded cancellation; WF not run because revision-4 gate failed"
     },
     "Opus-C": {
       "task": "node:delegated-task:command%3Amcp%3Adedb9f01-d702-4b8d-aedf-45d34b7fdf00%3Adelegate-task%3Ad4e74985-beac-40a3-8f2d-fdec8120cedf",
       "model": "claude-opus-5-5",
       "effort": "xhigh",
       "owns": "D3 design memo (1-2 settings, criteria)",
-      "status": "running"
+      "status": "completed a938b653 (merged); task_status confirmed completed on recovery"
     }
+  },
+  "recovery": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "decision": "archive; no candidate promoted",
+    "new_economic_jobs": 0,
+    "active_workers": 0,
+    "remote_runner_policy": "All future suitable economic WF jobs use authorized remote upload runner; existing jobs preserved."
   }
 }

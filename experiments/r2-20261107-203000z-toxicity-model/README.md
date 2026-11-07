@@ -11,10 +11,10 @@ Stav práce přebíráme z [evidence kampaně](../../research/r2_toxicity_model_
 
 | Fáze | Stav |
 | --- | --- |
-| Příprava | [Běží](README.md) |
-| Měření | [Běží](../../research/r2_toxicity_model_20261107/cycle1_results.json) |
-| Vyhodnocení | [Hotovo](../../research/r2_toxicity_model_20261107/tox_gate.md) |
-| Začlenění | Čeká |
+| Příprava | [Hotovo](README.md) |
+| Měření | [Hotovo](../runs/20261107T210603263159Z-40ccb508c35c/outcome.json) |
+| Vyhodnocení | [Hotovo](../../research/r2_toxicity_model_20261107/cycle3_results.json) |
+| Začlenění | [Čeká](README.md) |
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
@@ -26,6 +26,7 @@ Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 | [20261107T204228432051Z-2806feeafdab](../runs/20261107T204228432051Z-2806feeafdab/outcome.json) | r2-20261107-203000z-toxicity-model-tox-b | Dominik Huml · claude-opus-5-5 · xhigh | 88ff641e / train / walk-forward | Dokončeno | 69590.5 | 4320 | 302.5 |
 | [20261107T204845536728Z-2360bd4ce1a8](../runs/20261107T204845536728Z-2360bd4ce1a8/outcome.json) | r2-20261107-203000z-toxicity-model-qi0 | Dominik Huml · claude-opus-5-5 · xhigh | 88ff641e / train / walk-forward | Dokončeno | 65038.8 | 8187.08 | 753.21 |
 | [20261107T204845539244Z-103d50fb8b09](../runs/20261107T204845539244Z-103d50fb8b09/outcome.json) | r2-20261107-203000z-toxicity-model-nimp | Dominik Huml · claude-opus-5-5 · xhigh | 88ff641e / train / walk-forward | Dokončeno | 65547.6 | 8870.08 | 1019.41 |
+| [20261107T210603263159Z-40ccb508c35c](../runs/20261107T210603263159Z-40ccb508c35c/outcome.json) | r2-20261107-203000z-toxicity-model-d3lim | Dominik Huml · claude-opus-5-5 · xhigh | 88ff641e / train / walk-forward | Dokončeno | 79466.2 | 4513 | 543.84 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -201,3 +202,55 @@ Zaznamenáno: na R1 train okně c (single window, pevný HB1 prediktor) kauzáln
 ### D4 doplněk — purged-K-fold B vs A (souběžná kampaň, revize 14, na náš návrh; doplňková diagnostika, ne benchmark)
 
 B (`tsl0_e2_vol21s1`, A + VOL21 jen při spread 1) PK `20261107T205417000973Z-ff88833c3cf6` = 95922.48, bloky [28257, 14239, 26905, 9762, 16760]. B − A po blocích [+1674, −1034, +15233, +2302, −915]; mimo blok 3 (obsahuje F2 epizodu) součet +2027, kladné 2/4 → podle jejich předem daného pravidla **nejisté**. Purged K-fold trénuje i na budoucnosti a není OOS. Shrnutí D4: spread-1 volatilitní efekt (33 % zisku VOL21 nad TSL0) je převážně jedna epizoda; mimo ni malý a smíšený. Robustní část zisku VOL21 je statické rozšíření při spread ≥ 2.
+
+### Revize 5 — D3-1: výsledek a uzavření kampaně
+
+Registrace [hypothesis-r5.json](hypothesis-r5.json) a kandidáta předcházela měření
+(`6b2575ff`). Běh [`20261107T210603263159Z-40ccb508c35c`](../runs/20261107T210603263159Z-40ccb508c35c/outcome.json)
+začal 21:06:03 UTC a skončil 21:06:57 UTC, před doručením pokynu o vzdáleném
+runneru. Zachován původní běh i jeho atribuce: Dominik Huml / claude-opus-5-5 / xhigh.
+Audit, interpretaci a uzavření po obnovení provedl Dominik Huml / gpt-6.1-sol / high.
+
+| Varianta | Total | Foldy | Nejhorší fold | Penalta | Rozhodnutí |
+| --- | ---: | --- | ---: | ---: | --- |
+| D3-1: EMA 10 s, LIM_K 20, LIM0 4, LIM_LO 0 | 79466.16 | 22492.16 / 17300 / 12752 / 8711 / 18211 | 8711 | 543.84 | **archive** |
+
+**Předem stanovené kritérium neprošlo:** nejhorší fold 8711 je pod absolutním
+minimem 9823. D3-1R proto podle registrace nepoběží. Kandidát se nepromuje.
+
+Historický rozdíl proti VOL21 je +4195, párově +585 / +5804 / −1170 / −1112 / +88
+(3/5 výher). F1+F4+F5 dohromady dávají −439; součet mimo F2 je −1609. Rozdíl
+proti referenci C je −3675. Tyto rozdíly jsou **popisné srovnání historie**:
+`experiment.py compare` odmítá `execution_source`, protože mezi referencí a D3
+přibyly TOX recepty v evaluátoru. Dataset, plán, nastavení, native engine a všech
+pět HB25 fit receipts se shodují; přesto není splněna striktní shoda zdrojů.
+Matched baseline se znovu neměří, protože D3 již nesplnil vlastní absolutní
+podmínku a další měření by nezměnilo rozhodnutí o podmíněné ablaci.
+
+Audit lze zopakovat bez replaye a bez čtení validation/test dat:
+
+```bash
+PYTHONPATH=. .venv/bin/python research/r2_toxicity_model_20261107/audit_d3.py
+```
+
+Výstup je uložen v `research/r2_toxicity_model_20261107/cycle3_results.json`.
+Ověřuje 27 hashů zmrazeného zdroje, identitu všech fitů a přesnou obnovu bajtů
+rodiče po vrácení čtyř změněných konstant. Původní probe Opus-C ověřil EMA proti
+offline výpočtu na 491954 callbacks a limity bez rozdílu; na prefixu zaznamenal
+19 fillů za zmenšeným limitem (1.8k lotů). Celofoldový flag-off replay a audit
+těchto fillů na hodnocených foldech nebyly provedeny. Tyto mezery omezují
+mechanistickou interpretaci; výsledek není důkaz směrové predikční výhody.
+
+Kontrola při obnovení: `tests/test_tox.py`, `tests/test_tox2.py`,
+`tests/test_rioc.py` a `tests/test_evaluation.py` prošly, celkem 31 testů.
+Katalogový test nejprve zachytil neobnovené pohledy po dokončení D3. Po
+`experiment.py catalog --write` prošlo všech 12 testů
+`tests/test_experiment_catalog.py` a `catalog --check` hlásí `stale: []`.
+Zůstal jeden deprekační warning z pytest pluginu Dash.
+
+Kampaň uzavírá D1 (TOX a offline brána), D2 (RIOC), D3 a microprice varianty jako
+negativní podle jejich kritérií. D4 ponechává přínos volatility mimo hlavní
+epizodu nejistý. Pět opakovaně používaných foldů neposkytuje nové nezávislé
+potvrzení. Implementace a neúspěšné pokusy zůstávají zachované. Žádné nové
+ekonomické joby se při obnově nespouštěly; budoucí vhodné WF joby patří na
+autorizovaný vzdálený runner. Validation/test ani submission se neotevírají.
