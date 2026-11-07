@@ -124,6 +124,7 @@ class InsertFairMM(BaseStrategy):
     RLS_TOPK = 0              # adapt only the K largest-|prior| weights (0 = adapt all)
     RLS_GATE = 0.0            # engage the blend only while online slope >= GATE * literal slope (0 = always)
     RLS_MIN_N = 300           # ... and only after this many matured labels
+    RLS_MODE = 0              # 0: blend feeds quotes and takes; 1: only takes (pt); 2: only quotes
 
     def __init__(self):
         super().__init__()
@@ -296,14 +297,21 @@ class InsertFairMM(BaseStrategy):
         for c, xi in zip(self.COEF, x):
             p += c * xi
         pc = self.PRED_CLIP
-        pred = pc if p > pc else (-pc if p < -pc else p)
+        pred = literal = pc if p > pc else (-pc if p < -pc else p)
+        blend = literal
         if self.RLS_ON:
-            pred = self._rls(now, mid, pred, x)
+            blend = self._rls(now, mid, literal, x)
+            if self.RLS_MODE != 1:
+                pred = blend
         self.pred = pred
         if self.COEF_T is not None:
             pt = self.INTERCEPT_T
             for c, xi in zip(self.COEF_T, x):
                 pt += c * xi
+        elif self.RLS_ON and self.RLS_MODE == 1:
+            pt = blend      # takes follow the online forecast, quotes keep the literal one
+        elif self.RLS_ON and self.RLS_MODE == 2:
+            pt = literal    # quotes follow the online forecast, takes keep the literal one
         else:
             pt = pred
         self.last_mid = mid

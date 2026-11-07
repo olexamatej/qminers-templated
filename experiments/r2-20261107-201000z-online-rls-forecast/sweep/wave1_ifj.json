@@ -1,0 +1,14 @@
+[
+ {"name": "parity_rls_off", "params": {"RLS_ON": 0}},
+ {"name": "rls_on_blend0", "params": {"RLS_ON": 1, "RLS_BLEND": 0.0}},
+ {"name": "rls_b0.25_lam0.9995", "params": {"RLS_ON": 1, "RLS_BLEND": 0.25, "RLS_LAM": 0.9995}},
+ {"name": "rls_b0.5_lam0.9995", "params": {"RLS_ON": 1, "RLS_BLEND": 0.5, "RLS_LAM": 0.9995}},
+ {"name": "rls_b1_lam0.9995", "params": {"RLS_ON": 1, "RLS_BLEND": 1.0, "RLS_LAM": 0.9995}},
+ {"name": "rls_b1_lam0.9999", "params": {"RLS_ON": 1, "RLS_BLEND": 1.0, "RLS_LAM": 0.9999}},
+ {"name": "rls_b1_lam0.999", "params": {"RLS_ON": 1, "RLS_BLEND": 1.0, "RLS_LAM": 0.999}},
+ {"name": "b1_wd1e-2_lam1", "params": {"RLS_ON": 1, "RLS_BLEND": 1.0, "RLS_LAM": 1.0, "RLS_WD": 0.01}},
+ {"name": "b1_wd1e-3_lam1", "params": {"RLS_ON": 1, "RLS_BLEND": 1.0, "RLS_LAM": 1.0, "RLS_WD": 0.001}},
+ {"name": "b1_topk6_lam0.9995", "params": {"RLS_ON": 1, "RLS_BLEND": 1.0, "RLS_LAM": 0.9995, "RLS_TOPK": 6}},
+ {"name": "b1_topk3_wd1e-3_lam1", "params": {"RLS_ON": 1, "RLS_BLEND": 1.0, "RLS_LAM": 1.0, "RLS_TOPK": 3, "RLS_WD": 0.001}},
+ {"name": "b1_lam0.9995_step250k", "params": {"RLS_ON": 1, "RLS_BLEND": 1.0, "RLS_LAM": 0.9995, "RLS_STEP_US": 250000}}
+]
