@@ -79,7 +79,7 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [Ověření C001 a A2 na validation](r1-20261107-131000z-maker-validation-pair/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padias · claude-opus-5-5 · high | 0 |
 | [Stažení ohrožené strany zmenšením objednávky místo zrušení](r1-20261107-131000z-modify-shrink-pull/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padias · claude-opus-5-5 · high | 4 |
 | [Jednotná reprodukce a audit experimentů](r1-20261107-132300z-alignment/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
-| [Hybrid maker: queue-aware quoting plus a 1 s flow/imbalance forecast](r1-20261107-135000z-hybrid-mm/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · xhigh | 2 |
+| [Hybrid maker: queue-aware quoting plus a 1 s flow/imbalance forecast](r1-20261107-135000z-hybrid-mm/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · xhigh | 4 |
 <!-- experiment-catalog:end -->
 
 ## Strategie v repozitáři
@@ -89,6 +89,8 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [TemplateStrategy](../strategies/template_strategy.py) | Neposílá objednávky. Slouží jako srovnání s nulovým obchodováním. | [Kontrola infrastruktury](r0-20261107-112900z-tracker-smoke/README.md): na třech tehdejších blocích byly hotovost, pozice, zisk, pokuty a počet vyplněných objednávek nulové. Jde o starší dataset. |
 | [TrendFollowerStrategy](../strategies/trend_follower.py) | Posílá okamžité jednolotové příkazy podle směru toku obchodů a střídá strany. | Má známou chybu: po `CANCELED` nebo `REJECTED` neuvolní příznak čekající objednávky. V archivu nemá uložené měření. [Podrobnosti](../CORE_KNOWLEDGE.md). |
 | [InventoryMarketMaker](../strategies/inventory_market_maker.py) | Kotuje na nejlepších cenách. Při rozpětí alespoň 3 ticků nabídne o tick lepší cenu. Hlídá pozici ±100 včetně čekajících příkazů. | [Audit na trénovacích datech Round 1](r1-20261107-123100z-inventory-mm-audit/README.md): zisk +245 851 proti nulové strategii, bez pokut. [Ověření přes runner](r1-20261107-131000z-maker-validation-pair/README.md): validation **88 384**, bez pokut; varianta se stažením strany podle predikce 88 123, proto zůstává tato jednodušší verze. Test byl spuštěn jen mimo runner v pokusu queue-mm (viz upozornění výše). [Bez zlepšení ceny o tick](r1-20261107-131000z-improve-ablation/README.md) o 0,78 % méně. Původní týmová verze: LufyCZ, `d8f7e02`. |
+
+| [HybridMarketMaker](../strategies/hybrid_market_maker.py) | queue_mm maker (celé pásmo ±100, stojící kotace, `OVERSUB`) + kauzální lineární predikce midu za 1 s (nerovnováha počtu i objemu objednávek na touch, agresivní tok, poslední pohyby). Predikce posouvá férovou cenu, takže ohrožená kotace ustoupí o tick a zařadí se do fronty další úrovně dřív. | [hybrid-mm](r1-20261107-135000z-hybrid-mm/README.md): train **336 372** (queue_mm 274 691, C001 245 851), validation přes runner **114 846** (queue_mm 91 022, C001 88 384), pokuta 50, všechny 10min bloky validation lepší. Test neotevřen (již použit pro C001). Bajtově shodný s validovaným snapshotem. |
 
 Samotné umístění v `strategies/` neznamená prokázaný přínos. Při přidání strategie doplň odkaz na experiment a měření.
 

@@ -13,6 +13,8 @@ Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou
 | --- | --- | --- | --- | --- | ---: | ---: | ---: |
 | [20261107T142403953122Z-d32531a7d8ae](../runs/20261107T142403953122Z-d32531a7d8ae/outcome.json) | r1-20261107-135000z-hybrid-mm-HB1 | LufyCZ · claude-opus-5-5 · xhigh | 362e8208 / train | Dokončeno | 336372 | 773 | 50 |
 | [20261107T142403963157Z-c74d48c7e1f4](../runs/20261107T142403963157Z-c74d48c7e1f4/outcome.json) | r1-20261107-135000z-hybrid-mm-QMM | LufyCZ · claude-opus-5-5 · xhigh | 362e8208 / train | Dokončeno | 274691 | 832 | 50 |
+| [20261107T142514032633Z-9c5402b9a684](../runs/20261107T142514032633Z-9c5402b9a684/outcome.json) | r1-20261107-135000z-hybrid-mm-HB1 | LufyCZ · claude-opus-5-5 · xhigh | 362e8208 / validation | Dokončeno | 114846 | 567 | 50 |
+| [20261107T142514038653Z-b909db7a5140](../runs/20261107T142514038653Z-b909db7a5140/outcome.json) | r1-20261107-135000z-hybrid-mm-QMM | LufyCZ · claude-opus-5-5 · xhigh | 362e8208 / validation | Dokončeno | 91022.2 | 597 | 208.77 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -22,10 +24,10 @@ Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky t
 | ID / round | r1-20261107-135000z-hybrid-mm / Round 1 |
 | Member / model / reasoning effort | LufyCZ / `claude-opus-5-5` / `xhigh` |
 | Branch | `experimne` (user-created worktree branch; acts as this experiment's branch) |
-| Created / updated | 2026-11-07 13:50 UTC / 2026-11-07 14:15 UTC |
+| Created / updated | 2026-11-07 13:50 UTC / 2026-11-07 14:35 UTC |
 | Parent and sources | [queue-mm](../r1-20261107-130600z-queue-mm/README.md) `strategy.py` (SHA-256 `ecc3087c…`), the best measured Round 1 train maker (274 691). Related: [inventory-mm-audit](../r1-20261107-123100z-inventory-mm-audit/README.md) (C001, 245 851), [alpha-mm-combos](../r1-20261107-125300z-alpha-mm-combos/README.md) (ridge pull A2 +1 %, skew/ladder/taker-exit failed), [modify-shrink-pull](../r1-20261107-131000z-modify-shrink-pull/README.md), wiki `analyses/arena-queue-market-maker.md`. |
 | Baseline | queue_mm with identical code path: `strategy.py` with every overlay off reproduces queue_mm exactly (train 274 691, penalty 50). |
-| Experimental / promoted code | [strategy.py](strategy.py) / none yet |
+| Experimental / promoted code | [strategy.py](strategy.py) (research, all flags, queue_mm-parity defaults) and [hybrid_mm_hb1.py](hybrid_mm_hb1.py) (frozen HB1) / [`strategies/hybrid_market_maker.py`](../../strategies/hybrid_market_maker.py), byte-identical to HB1, SHA-256 `02e34839cabde43c5d5984b17df5c84852a47a79201d1c01a8bf8018313d951e` |
 
 ## 1. Hypothesis
 
@@ -41,11 +43,23 @@ Written before any overlay was measured.
 
 ## 2. What works and how
 
-Proposed, not yet verified:
+Proposed before measurement (kept for the record):
 
 - Inputs → features → forecast → orders: market-only L1/L2 queues, signed aggressive volume over 100 ms / 1 s / 10 s (`tanh`-scaled), mid change over 1 s / 10 s / 60 s → linear forecast (coefficients in [research/coef_fit0-4740s.json](research/coef_fit0-4740s.json), intercept dropped) → overlays above on top of queue_mm quoting.
 - Causality: features use only snapshots/trades already delivered; coefficients fitted on earlier train only.
 - Execution and risk: takes are IOC at the touch, sized so that inventory + same-side resting/pending + take ≤ 100; existing queue_mm unwind IOC and fill guard retained.
+
+Verified after measurement:
+
+- **What carries the gain is the forecast-shifted fair value, not taking or pulling.** `fair = mid + queue_mm imbalance tilt + FAIR_K * pred`. The quote rule is unchanged (`buy = min(ask-1, bid+1, floor(fair - edge))`), so a forecast against a side moves that quote one tick behind the touch. The quote is not cancelled outright. It joins the next level's queue early, before that level becomes the touch. Plain pulls (cancel the threatened side) lost 1–19 % (`PULL_TH` 0.3–0.8), matching the earlier A2/S0 findings. IOC takes lost at low thresholds and added at most ~2 % at high ones, and nothing once the stronger forecast drove quoting. Marketable-LIMIT takes behaved the same as IOC.
+- **Forecast quality matters, horizon ~1 s.** v1 (11 features, R² 0.12 OOS) gave +13 % on `c`/`ab`. v2 (25 features, R² 0.159 OOS) gave +20 %/+22 %. The decisive addition is order-count imbalance at the touch (`ni`, coefficient 0.54), with flow at 100/300 ms and the last-move direction decayed by time since it happened. Horizons 100–500 ms have higher R² but trade worse; 2 s and 5 s, alone or blended, are not better. Boosted trees (R² 0.138) were below the linear model; OFI and further nonlinear terms add ≤ 0.003 R².
+- **Asymmetric edge by inventory direction:** stricter on the side that grows |inventory| (0.2), looser on the side that shrinks it (0.1). This adds 0–2 %, consistent with fill markouts (shrinking side 0.27/lot, growing side 0.11–0.17/lot).
+- **Did not help (kept as flags, off):** inventory price skew (`INV_SKEW`), queue-position-aware step-back (`QAWARE`, −4 to −20 %: "lots ahead at fill" measures the size of the aggressor, not a controllable state), order-size/count variants, spread-2 asymmetric edges, dropping or raising the queue_mm tilt. `OVERSUB` off costs ~5 %.
+- **Execution and risk:** unchanged from queue_mm. Each side quotes `100 - side*inv` lots, the fill guard and unwind IOC are kept, and the hard limit and penalty are never approached except in rare replacement races (penalty 50 on train/validation).
+- **Latency stress on window `c`:** 3 ms gives 118 978, 10 ms gives 112 798 (penalty 400), 20 ms gives 102 429 (penalty 1 800). queue_mm gives 98 508 / 94 022 / 80 685. The advantage persists. If the deployed latency were well above 10 ms, re-tune or set `OVERSUB=False`.
+- **Engine equivalence:** HB1 on window `c` gives 117 003 on both the native engine and the Python reference engine (`QMINERS_PYTHON=1`).
+- **Reusable:** [research/harness.py](research/harness.py) (parallel native train-window sweeps), [research/observe.py](research/observe.py) (no-trade L1/flow tape), [research/features2.py](research/features2.py) / [research/fit_v2.py](research/fit_v2.py) (causal features and purged fit), [research/diag_fills.py](research/diag_fills.py) (per-fill queue/forecast diagnostics). The full sweep ledger is in [research/ledger/](research/ledger/).
+- **Limits:** one tape. The forecast is linear with fixed coefficients and does not adapt online. The replay does not let other traders react to us.
 
 Measured microstructure facts (train, no-trade observer, [research/observe.py](research/observe.py)): spread 1 tick 93 % of time; aggressive volume ~1 125 lots/s in ~7.9 trade events/s (median 60 lots); median touch queue ~900 lots / 16 orders; ~2.6 mid changes/s, almost all half-tick. queue_mm fills: edge vs pre-fill mid 0.556/lot, 1 s markout 0.219/lot; fills with imbalance in our favour earn ~0.5/lot, against us 0.02–0.1/lot (all buckets positive at 5 s).
 
@@ -59,9 +73,38 @@ Measured microstructure facts (train, no-trade observer, [research/observe.py](r
 - Selection rule: promote HB1 if validation PnL > queue_mm validation PnL on the identical runner path, penalty < 0.5 % of PnL, and sampled drawdown ≤ D_max = 2 000. Otherwise archive. No parameter change after reading validation.
 - Test: the team's one-shot test was already opened for frozen C001 (`20261107T134208326360Z-143ed56ad966`); this experiment does not run on test.
 
+### Measured results (runner records)
+
+Dataset `362e8208…`, flat cold start, book rebuilt from the prefix, EOF drain, CLI competition settings (5 ms, depth 20, ±100, 1 000, 10 000/s). Native engine, Python 3.13.6.
+
+| Split | Run | Candidate | PnL | Δ vs queue_mm | DD sampled | Penalty | Volume | Blocks |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| train | [`…c74d48c7e1f4`](../runs/20261107T142403963157Z-c74d48c7e1f4/outcome.json) | QMM (baseline) | 274 691 | — | 832 | 50 | 1 300 763 | 20 min: 45 083 · 40 323 · 48 195 · 43 553 · 46 590 · 50 947 |
+| train | [`…d32531a7d8ae`](../runs/20261107T142403953122Z-d32531a7d8ae/outcome.json) | **HB1** | **336 372** | **+61 681 (+22.5 %)** | 773 | 50 | 1 330 367 | 20 min: 52 830 · 53 276 · 56 459 · 56 671 · 58 573 · 58 563 |
+| validation | [`…b909db7a5140`](../runs/20261107T142514038653Z-b909db7a5140/outcome.json) | QMM (baseline) | 91 022 | — | 597 | 209 | 435 564 | 10 min: 20 444 · 23 775 · 22 587 · 24 216 |
+| validation | [`…9c5402b9a684`](../runs/20261107T142514032633Z-9c5402b9a684/outcome.json) | **HB1** | **114 846** | **+23 824 (+26.2 %)** | 567 | 50 | 448 648 | 10 min: 26 628 · 29 544 · 29 256 · 29 418 |
+
+For reference, C001 (`strategies/inventory_market_maker.py`, the team's frozen selection) scored 245 851 on train and 88 384 on validation. HB1 is +36.8 % and +29.9 % above it. The train run contains the forecast's fit window `[0, 4740 s)`. The clean development comparisons were window `c` (+20.1 %) and window `ab` (+23.8 %); validation is the first look at those 40 minutes for this experiment.
+
+### Conclusion and decision
+
+- **Supported.** Window `c` gave 117 003 ≥ 1.05 × 97 453, penalty 0. Full train is +22.5 %. Validation is +26.2 % with penalty 50 (0.04 %) and DD 567 ≤ 2 000, and HB1 wins every 10-min block. The pre-registered selection rule is met.
+- **The mechanism differs from the one hypothesized.** Takes and pulls (the hypothesized channels) did not carry the gain. The forecast-shifted fair value, i.e. stepping a threatened quote one tick back, did.
+- **Unknown:** private-round performance. One public tape cannot establish a robust edge. Test is not available to this experiment (already opened for C001).
+- **Decision: `promote`** for Round 1 development and validation scope. [`strategies/hybrid_market_maker.py`](../../strategies/hybrid_market_maker.py) is byte-identical to the validated source snapshot. No submission was made.
+- **Next:** refit the forecast on all of train (needs a validation slot to confirm); an online-adaptive forecast for regime shifts; per-feature forecast checks on the next round's data.
+
 
 ### Interim attempts
 
 | UTC / run / commit | Member / model / effort | What we tried | Result / lesson |
 | --- | --- | --- | --- |
 | 14:05 / harness / — | LufyCZ / claude-opus-5-5 / xhigh | Parity: overlays off vs queue_mm on full train | Identical: 274 691, penalty 50, volume 1 300 763 |
+| 14:08 / harness / `41dccbd` | same | v1 forecast: TAKE_TH 0.4–1.0, PULL_TH 0.3–0.8, FAIR_K 0.1–1.0 on `c` | Takes −46 % … +1 %; pulls −19 % … +0 %; FAIR_K 0.25 +8.7 % |
+| 14:12 / harness | same | FAIR_K × EDGE × QI_SCALE grid on `c`,`ab` | FAIR_K 0.3, EDGE 0.15: +13.3 % / +12.6 %; QI_SCALE 1.0 needed |
+| 14:16 / harness | same | EDGE2, MAX_DEPTH, high take thresholds; horizons 0.1–2 s | EDGE2 0.5 small gain; 1–2 s horizons best |
+| 14:20 / harness | same | reduce-only takes; inventory skew; marketable-LIMIT takes | reduce-only TH 0.8 +2 %; skew neutral/negative; LIMIT = IOC |
+| 14:22 / harness / `aa96…` | same | v2 25-feature forecast, K 0.2–0.6 | K 0.45: +19.9 % / +21.0 % |
+| 14:24 / harness | same | queue-aware step-back (AHEAD_TH 100–800) | −4 … −20 %, rejected |
+| 14:26 / harness | same | EDGE_INC/RED, order size/count, OVERSUB off, 2 s/5 s blends, EDGE2 asym, QI_SCALE | EDGE_INC 0.2/RED 0.1 +0–2 %; others ≤ 0 |
+| 14:28 / runner | same | HB1 and QMM on train, then validation | see table above |
