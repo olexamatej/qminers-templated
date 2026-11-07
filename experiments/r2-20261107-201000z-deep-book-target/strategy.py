@@ -167,6 +167,9 @@ class HybridTakeReplace(BaseStrategy):
     DEEP_TGT = 40             # cap on |inventory target| in lots
     DEEP_SK = 0.0             # ticks of fair value added when (target - inventory) == MAX_POS
     DEEP_LIM = 0              # 1 = shift the inventory band instead of the quote price: lim_long = MAX_POS + T
+    DEEP_CAP = 0.0            # asymmetric cap (sign: deeper bid side -> smaller long cap): lim_long = MAX_POS*clip(1 - DEEP_CAP*imb, DEEP_CLO, 1)
+    DEEP_CLO = 0.4            # lower bound of that cap multiplier
+    DEEP_PULL = 0.0           # |depth imbalance| beyond this -> stop quoting the side it opposes (0 = off)
     DEEP_PRED = 0.0           # ticks/1 s added to the forecast per unit of depth imbalance
 
     def __init__(self):
@@ -364,7 +367,7 @@ class HybridTakeReplace(BaseStrategy):
             self._cancel_all()
             return
 
-        if self.DEEP_K or self.DEEP_PRED:
+        if self.DEEP_K or self.DEEP_PRED or self.DEEP_PULL or self.DEEP_CAP:
             self._deep_update(now, snapshot, b1, a1)
         pred, qi = self._features(now, b1, a1, bq, aq, bq2, aq2, nb, na, trades)
         if self.DEEP_PRED:
@@ -442,6 +445,11 @@ class HybridTakeReplace(BaseStrategy):
                 buy = 0
             elif pred > self.PULL_TH:
                 sell = 0
+        if self.DEEP_PULL:
+            if self.deep_imb > self.DEEP_PULL:
+                buy = 0
+            elif self.deep_imb < -self.DEEP_PULL:
+                sell = 0
         if self.QAWARE:
             if buy == b1 and pred < self.QA_PRED_TH and self._ahead(1, b1, bq) > self.AHEAD_TH:
                 buy = b1 - 1
@@ -497,6 +505,22 @@ class HybridTakeReplace(BaseStrategy):
             ti = int(t)
             lb += ti
             ls -= ti
+            if lb < 1:
+                lb = 1
+            if ls < 1:
+                ls = 1
+        if self.DEEP_CAP:
+            # Asymmetric exposure only: never raise a cap above MAX_POS, so the MAX_POS unwind stays consistent.
+            # DEEP_CAP > 0 shrinks the cap on the side with the deeper book (the side expected to be sold into).
+            k = -self.DEEP_CAP * self.deep_imb
+            hi = 1.0
+            lo = self.DEEP_CLO
+            fb = 1.0 + k
+            fs = 1.0 - k
+            fb = hi if fb > hi else (lo if fb < lo else fb)
+            fs = hi if fs > hi else (lo if fs < lo else fs)
+            lb = int(mp * fb)
+            ls = int(mp * fs)
             if lb < 1:
                 lb = 1
             if ls < 1:
