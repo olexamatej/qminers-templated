@@ -104,7 +104,7 @@ For reference, C001 (`strategies/inventory_market_maker.py`, the team's frozen s
 | 14:12 / harness | same | FAIR_K × EDGE × QI_SCALE grid on `c`,`ab` | FAIR_K 0.3, EDGE 0.15: +13.3 % / +12.6 %; QI_SCALE 1.0 needed |
 | 14:16 / harness | same | EDGE2, MAX_DEPTH, high take thresholds; horizons 0.1–2 s | EDGE2 0.5 small gain; 1–2 s horizons best |
 | 14:20 / harness | same | reduce-only takes; inventory skew; marketable-LIMIT takes | reduce-only TH 0.8 +2 %; skew neutral/negative; LIMIT = IOC |
-| 14:22 / harness / `aa96…` | same | v2 25-feature forecast, K 0.2–0.6 | K 0.45: +19.9 % / +21.0 % |
+| 14:22 / harness / `67172a4` | same | v2 25-feature forecast, K 0.2–0.6 | K 0.45: +19.9 % / +21.0 % |
 | 14:24 / harness | same | queue-aware step-back (AHEAD_TH 100–800) | −4 … −20 %, rejected |
 | 14:26 / harness | same | EDGE_INC/RED, order size/count, OVERSUB off, 2 s/5 s blends, EDGE2 asym, QI_SCALE | EDGE_INC 0.2/RED 0.1 +0–2 %; others ≤ 0 |
 | 14:28 / runner | same | HB1 and QMM on train, then validation | see table above |
