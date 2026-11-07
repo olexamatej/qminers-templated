@@ -177,9 +177,10 @@ def diagnostic(rows):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--extract', action='store_true')
+    p.add_argument('--out', default='experiments/evidence/r2-jump-risk/market-diagnostic')
     args = p.parse_args()
     cache = Path('logs/r2_jump_risk/market_train.npz')
-    evidence = Path('experiments/runs/jump-diagnostic-20261107')
+    evidence = Path(args.out)
     evidence.mkdir(parents=True, exist_ok=True)
     if args.extract:
         metadata = extract(cache)
