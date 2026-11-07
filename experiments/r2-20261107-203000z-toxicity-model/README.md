@@ -24,8 +24,8 @@ Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 | [20261107T204123271365Z-e837ea93c40b](../runs/20261107T204123271365Z-e837ea93c40b/outcome.json) | r2-20261107-203000z-toxicity-model-rioc-v2 | Dominik Huml · claude-opus-5-5 · xhigh | 88ff641e / train / walk-forward | Dokončeno | 61880.2 | 7626 | 543.84 |
 | [20261107T204228425481Z-b72670738fca](../runs/20261107T204228425481Z-b72670738fca/outcome.json) | r2-20261107-203000z-toxicity-model-tox-a | Dominik Huml · claude-opus-5-5 · xhigh | 88ff641e / train / walk-forward | Dokončeno | 45939.6 | 12916 | 427.36 |
 | [20261107T204228432051Z-2806feeafdab](../runs/20261107T204228432051Z-2806feeafdab/outcome.json) | r2-20261107-203000z-toxicity-model-tox-b | Dominik Huml · claude-opus-5-5 · xhigh | 88ff641e / train / walk-forward | Dokončeno | 69590.5 | 4320 | 302.5 |
-| [20261107T204845536728Z-2360bd4ce1a8](../runs/20261107T204845536728Z-2360bd4ce1a8/request.json) | r2-20261107-203000z-toxicity-model-qi0 | Dominik Huml · claude-opus-5-5 · xhigh | 88ff641e / train / walk-forward | Nedokončeno | — | — | — |
-| [20261107T204845539244Z-103d50fb8b09](../runs/20261107T204845539244Z-103d50fb8b09/request.json) | r2-20261107-203000z-toxicity-model-nimp | Dominik Huml · claude-opus-5-5 · xhigh | 88ff641e / train / walk-forward | Nedokončeno | — | — | — |
+| [20261107T204845536728Z-2360bd4ce1a8](../runs/20261107T204845536728Z-2360bd4ce1a8/outcome.json) | r2-20261107-203000z-toxicity-model-qi0 | Dominik Huml · claude-opus-5-5 · xhigh | 88ff641e / train / walk-forward | Dokončeno | 65038.8 | 8187.08 | 753.21 |
+| [20261107T204845539244Z-103d50fb8b09](../runs/20261107T204845539244Z-103d50fb8b09/outcome.json) | r2-20261107-203000z-toxicity-model-nimp | Dominik Huml · claude-opus-5-5 · xhigh | 88ff641e / train / walk-forward | Dokončeno | 65547.6 | 8870.08 | 1019.41 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -153,3 +153,25 @@ Měření: model-řazená per-stranová toxicita (TOX-A) prohrála s binárním 
 ### TOX-v2 — rysy zapsané předem (20:50 UTC, před implementací i měřením; na žádost rootu po `research/r2_market_anatomy_20261107`)
 
 v1 rysy + (s = strana makera, qi = objemová, ni = počtová nerovnováha na touchi): 9 `sqi` = s·qi; 10 `nqd` = 1[ni·qi < 0]; 11 `sqi_nqd` = sqi·nqd; 12 `ljmp` = log1p(min(s od posledního |Δmid| ≥ 5 ticků, 60)); 13 `ldep` = log1p(bq+aq+bq2+aq2); 14 `dlq` = změna log fronty na straně makera za 1 s. Stejný label/ridge/τ. Jediné nastavení k měření: TOX-B politika s v2 modelem (`tsl0_tox2_b.py`, recipe `hb25-ols-v1+tox-v2`); kandidát a kritérium (stejné primární) se zaregistrují před během. Implementace Sol-TOX2.
+| 2026-11-07 20:52 | Dominik Huml / claude-opus-5-5 / xhigh | Revize 3 výsledky; integrace Opus-A (claude-opus-5-5/xhigh, `6b1e345`) a Opus-B (claude-opus-5-5/xhigh, `d1805b8`); registrace offline brány revize 4 | viz níže |
+
+### Revize 3 — výsledky (refit, `cycle2_results.json`)
+
+| Varianta | Run | Total | Foldy | Penalta | Δ vs VOL21 (výhry) | Δ vs TSL0 | Rozhodnutí |
+| --- | --- | ---: | --- | ---: | --- | ---: | --- |
+| QI0 (QI_SCALE 0) | `20261107T204845536728Z-2360bd4ce1a8` | 65038.79 | 20932 / 8693 / 9118 / 11478 / 14818 | 753 | −10232 (1/5) | +33541 | **archive** |
+| NIMP (microprice z NI) | `20261107T204845539244Z-103d50fb8b09` | 65547.59 | 20279 / 8745 / 11820 / 10142 / 14562 | 1019 | −9724 (1/5) | +34050 | **archive** |
+
+Měření: odstranění ani přepnutí objemové microprice korekce na počet orderů nezlepšilo TSL0+VOL21; obě prohrávají 4/5 foldů. NIMP > QI0 o 509 při 2/5 párových výhrách → podle předem daného pravidla nerozhodnuto, NI nenese prokazatelně lepší fair informaci. Nepodmíněný rozpor NI/QI z market anatomy se tedy přes fair korekci nepřenesl do PnL.
+
+### Opus-A — validace proxy labelu (`research/r2_toxicity_model_20261107/proxy_label_validation.md`)
+
+Verdikt: **částečně platný**. Proxy label sedí na markout našich fillů na řádku (Pearson 0.995, 92.9 % pasivních lotů se plní na předchozím touchi), ale D1 model **neřadí toxicitu našich skutečných fillů** ve F4–F5 lépe než pv10 (Spearman +0.002..+0.040; 90% CI rozdílu vždy obsahuje 0, u inside-spread fillů je model horší). Nejvážnější vada designu: label oceňuje fill na touchi, takže zahrnuje polovinu spreadu → rysy spreadu/fronty se učí „spread capture“, a nejtoxičtější populace (inside-spread fills při spread ≥ 2: +0.98 / +0.72 tick/lot) dostává nízké skóre. TOX-A v čase F4–F5: per stranu aktivní ~18.5 %, obě strany jen 2.4 % (VOL21 13 % obě) → ~93 % jednostranné, tj. směrový skew, ne srovnání řazení. Role fillu (navyšující +0.159 vs redukční/flip −0.200) dělí toxicitu víc než kterýkoli rys. Selekční efekt: skill na proxy eventech (0.100) pochází hlavně z eventů, kde jsme filled nebyli.
+
+### Opus-B — spread vs toxicita (`research/r2_toxicity_model_20261107/spread_vs_toxicity_confound.md`)
+
+VOL21 − TSL0 (+43.8k) = **A − TSL0 +22.9k (52 %, statické EDGE2, bez vol informace)** + **B − A +14.2k (33 %, vol flag jen při spread 1; 81 % z F2, F4/F5 mírně záporné)** + VOL21 − B +6.6k (15 %). V epizodě F2 2040–2160 s: TSL0 −23.1k, MAX_IMPROVE 0 −18.3k, A −7.5k, B = VOL21 +4.5k, C +11.1k; výhoda VOL21 je v pohybu inventory proti midu (+29k), ne v lepších cenách fillů (−5.9k); TSL0 měnil znaménko inventory 294× vs 123×. Není to efekt zlepšování uvnitř spreadu. Kontrola D4: moje čísla přepočtena z raw identicky; ořez top-5 i bottom-5 bloků ponechá +6.0k (60 s) / +14.9k (30 s); 10/40 bloků je přesně 0 (politiky shodné při vypnutém flagu). Závěr pro kampaň: baseline pro toxicitu má být A nebo B, ne TSL0.
+
+### Revize 4 — offline brána před dalším TOX WF ([hypothesis-r4.json](hypothesis-r4.json), zapsáno před výsledky TOX-v2)
+
+TOX-v2 WF poběží **jen pokud** v2 model (label touch-proxy nebo adverse-move `s·(mid(t+1s) − mid_{k−1})` fitovaný jen na spread==1) projde offline bránou: rozdíl Spearman(model) − Spearman(pv10) na spread==1 at-touch pasivních fillech TSL0 i VOL21 refit, 90% blokový bootstrap CI > 0 ve F4 **a** F5 zvlášť. Pokud projde: jeden kandidát na základu A (TSL0+EDGE2 1.5), τ per strana srovnaný podle časového podílu, kritérium vs B a C. Jinak D1 končí „řazení toxicity neprokázáno“.
