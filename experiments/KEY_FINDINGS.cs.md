@@ -34,4 +34,6 @@ Pro nové experimenty použít [výchozí walk-forward](WALK_FORWARD.cs.md). Má
 
 Souvislý full replay, resetované bloky a předpovědi fitované na budoucích foldech odpovídají na různé otázky. Původní výsledky zůstávají dohledatelné; společný nový baseline bridge nahrazuje jejich míchání v jednom žebříčku. PnL/s pomáhá se srovnáním délek, ale neopraví různé trhy ani rozdílné časové pokrytí.
 
+Staré modely jsou fyzicky přesunuté do [archivu Round 1](../strategies/archive/round1/README.md), bez změny kódu. Ve `strategies/` zůstávají pouze aktivní modely a template.
+
 Aktivní modely a jejich přesné zdroje určuje [active.json](../strategies/active.json). Všechny původní reporty, zdroje a runner records zůstávají v rozbalovacím historickém katalogu. [Podrobný audit](../research/round2_preparation_20261107/README.cs.md) obsahuje historii a omezení evidence.

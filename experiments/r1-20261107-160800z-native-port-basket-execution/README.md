@@ -23,7 +23,7 @@ Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky t
 | Člen tímu / model / reasoning effort | olexamatej / `kimi-k3` / `off` (initial import) |
 | Vetva | `experiments/r1-20261107-160800z-native-port-basket-execution` |
 | Parent | [r0-20261107-120000z-offline-basket](../r0-20261107-120000z-offline-basket/README.md) |
-| Baseline | [no-trade](../../strategies/no_trade.py), same frozen engine/settings/data and seed 0 |
+| Baseline | [no-trade](../../strategies/archive/round1/no_trade.py), same frozen engine/settings/data and seed 0 |
 | Experimentálny kód | [strategy.py](strategy.py); root port retained as user-requested research alternative, no promotion implied |
 
 ## 1. Hypotéza

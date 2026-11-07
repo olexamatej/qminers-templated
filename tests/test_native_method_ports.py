@@ -8,8 +8,8 @@ from simulator.models import (
 )
 from simulator.strategy import StrategyContext
 from simulator.simulator import ExchangeSimulator, SimulationConfig
-from strategies.glft_ofi import GLFTOFIStrategy, _ArrivalFit
-from strategies.offline_basket import OfflineBasketStrategy
+from strategies.archive.round1.glft_ofi import GLFTOFIStrategy, _ArrivalFit
+from strategies.archive.round1.offline_basket import OfflineBasketStrategy
 
 
 class Recorder:
@@ -55,7 +55,7 @@ def fill(oid, side_price=0, t=1, filled=1, remaining=0):
 
 class BasketAdapterTest(unittest.TestCase):
     def test_load_and_passive_one_book(self):
-        s = load_strategy_from_file("strategies/offline_basket.py")
+        s = load_strategy_from_file("strategies/archive/round1/offline_basket.py")
         c = attach(s)
         s.on_order_book_change(book(), [])
         self.assertEqual([r.quantity for r in c.sent], [1, 1])

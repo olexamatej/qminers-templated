@@ -33,7 +33,7 @@ class NativeLoadingTests(unittest.TestCase):
             load.assert_called_once_with('_strategy_native')
 
     def test_trend_template_is_eligible_and_keeps_private_callback(self):
-        item = load_strategy_from_file(Path(__file__).resolve().parents[1] / 'strategies' / 'trend_follower.py')
+        item = load_strategy_from_file(Path(__file__).resolve().parents[1] / 'strategies' / 'archive' / 'round1' / 'trend_follower.py')
         private = item.on_private_order_update
         callbacks = SimpleNamespace(on_order_book_change=lambda *_: None)
         backend = SimpleNamespace(TrendCallbacks=lambda *_: callbacks)
@@ -50,7 +50,7 @@ class NativeLoadingTests(unittest.TestCase):
 
     def test_trend_modified_sum_and_class_wrappers_are_not_fused(self):
         for custom_sum in (False, True):
-            item = load_strategy_from_file(Path(__file__).resolve().parents[1] / 'strategies' / 'trend_follower.py')
+            item = load_strategy_from_file(Path(__file__).resolve().parents[1] / 'strategies' / 'archive' / 'round1' / 'trend_follower.py')
             callback = type(item).on_order_book_change
             if custom_sum:
                 callback.__globals__['sum'] = lambda _: 0

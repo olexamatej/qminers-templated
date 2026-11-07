@@ -64,7 +64,7 @@ Lot10 zachoval 81.27% PnL lot20. PnL kleslo o16 467 (18.73%), objem o12.40%; sam
 
 ## 4. Dodaný soubor a ověření
 
-- [Standalone lot20/cap20](../../strategies/inventory_market_maker_cap20.py) — jedna třída, volání konstruktoru bez argumentů, přesná byte-kopie skutečně změřeného snapshotu C001.
+- [Standalone lot20/cap20](../../strategies/archive/round1/inventory_market_maker_cap20.py) — jedna třída, volání konstruktoru bez argumentů, přesná byte-kopie skutečně změřeného snapshotu C001.
 - SHA-256 `ab0441c64f70784de35f579dd338d77ec738a36a605dd844f674e3b8996d8f26`.
 - [Strojové shrnutí](summary.json), [pending risk C001](risk-C001.json), [pending risk C002](risk-C002.json), [continuous bloky C001](blocks-C001.json), [continuous bloky C002](blocks-C002.json).
 - Ověření: AST shoda policy kromě dvou defaultů; import a no-arg konstrukce; dva skutečné nativní TRAIN replaye; strict compare s přesným kontextem; account/fill/cancel/remaining reconciliation a audit každého sendu. Široké starší testy nebyly opakovány.

@@ -18,12 +18,12 @@ from simulator.simulator import ExchangeSimulator, SimulationConfig
 from simulator.strategy import StrategyContext
 
 # The offline helper prepends its immutable archive to sys.path.  Explicitly
-# load the deployed root file here so source recovered under a similar name
+# load the frozen archived standalone file here so source recovered under a similar name
 # cannot accidentally substitute untrained parameters for the tested artifact.
 import importlib.util
 
 ROOT = Path(__file__).resolve().parents[1]
-STRATEGY_PATH = ROOT / "strategies" / "deeplob_lite.py"
+STRATEGY_PATH = ROOT / "strategies" / "archive" / "round1" / "deeplob_lite.py"
 _spec = importlib.util.spec_from_file_location("_test_deployed_deeplob", STRATEGY_PATH)
 _deployed = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_deployed)

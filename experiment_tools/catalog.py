@@ -50,6 +50,12 @@ def active_models(root, parent):
     manifest = read(path)
     if manifest['schema_version'] != 1:
         raise ValueError('Unsupported active model registry version')
+    allowed = {root / model['strategy'] for model in manifest['models']}
+    allowed.add(root / 'strategies/template_strategy.py')
+    unexpected = set((root / 'strategies').glob('*.py')) - allowed
+    if unexpected:
+        raise ValueError('Non-active models in strategies/: ' + ', '.join(sorted(p.name for p in unexpected)) +
+                         '; keep candidates in experiments/ and archived models in strategies/archive/')
     lines = ['<!-- active-models:begin -->', '## Aktivní modely', '',
              'Generováno z `strategies/active.json`; modely jsou reference, nikoli nové tvrzení o vítězi.', '',
              '| Model | Role | Použití |', '| --- | --- | --- |']
