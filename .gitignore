@@ -16,3 +16,6 @@ experiments/**/.publish-*
 *.so
 build/
 simulator/_native_manifest.py
+
+# Local implementation briefs for delegated research
+/olexa-plan/

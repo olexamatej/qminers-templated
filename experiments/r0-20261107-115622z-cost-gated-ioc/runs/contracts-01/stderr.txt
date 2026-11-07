@@ -1,0 +1,17 @@
+test_labels_purge_missing_and_no_future_mid (__main__.CalibrationContracts.test_labels_purge_missing_and_no_future_mid) ... ok
+test_submission_shape_and_allowed_imports (__main__.CalibrationContracts.test_submission_shape_and_allowed_imports) ... ok
+test_tick_units_and_spread_cost_counted_once (__main__.CalibrationContracts.test_tick_units_and_spread_cost_counted_once) ... ok
+test_empty_book_abstains_and_default_disabled (__main__.EngineContracts.test_empty_book_abstains_and_default_disabled) ... ok
+test_failed_exit_retries_without_new_speculation (__main__.EngineContracts.test_failed_exit_retries_without_new_speculation) ... ok
+test_fixed_horizon_exit_first_available_callback (__main__.EngineContracts.test_fixed_horizon_exit_first_available_callback) ... ok
+test_own_opposite_is_skipped (__main__.EngineContracts.test_own_opposite_is_skipped) ... ok
+test_partial_cancel_residual_then_new_order_no_deadlock (__main__.EngineContracts.test_partial_cancel_residual_then_new_order_no_deadlock) ... ok
+test_price_drift_during_latency_no_assumed_fill (__main__.EngineContracts.test_price_drift_during_latency_no_assumed_fill) ... ok
+test_sell_accounting_and_capacity (__main__.EngineContracts.test_sell_accounting_and_capacity) ... ok
+test_sparse_callbacks_fill_before_public_and_eof_drain (__main__.EngineContracts.test_sparse_callbacks_fill_before_public_and_eof_drain) ... ok
+test_unfilled_and_rejected_release_reservations (__main__.EngineContracts.test_unfilled_and_rejected_release_reservations) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.030s
+
+OK

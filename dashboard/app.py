@@ -178,6 +178,7 @@ def run_detail(sources, run, baseline, state, log_cache, dataset):
                   html.P(charts.EOF_TEXT), html.P(charts.SLICE_TEXT)]
     content = [html.Div([html.Div([html.Small('Detail běhu'), html.H2(run_name(run))]),
                          link('Zpět na výsledky · Esc', state, run=None)], className='section-heading'),
+               html.P(charts.EOF_TEXT, className='muted') if run.status == 'completed' else None,
                html.P([html.Strong('PnL ' + fmt(metrics.get('pnl'))), ' tick·lot',
                        ' · Δ baseline ' + fmt(comparison.delta, True) if comparable else '']),
                notice('Podmíněné srovnání: uložená prostředí se liší. Viz Podrobnosti.') if comparison and comparison.level == 'warning' else None,

@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/home/lufy/hackathons/qminers/qminers-templated/.venv/bin/python",
+    "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/fin-integration-artifacts/experiments/r0-20261107-123500z-glft-correctness-audit/test_audit.py"
+  ],
+  "env": {
+    "AUDIT_ORIGINAL": "1"
+  },
+  "exit_code": 1,
+  "runtime_s": 0.12098465207964182,
+  "expected": "four regression failures on preserved original"
+}

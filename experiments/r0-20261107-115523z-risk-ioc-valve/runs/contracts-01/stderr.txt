@@ -1,0 +1,32 @@
+test_new_vs_existing_capacity_and_modify_latency (__main__.Contracts.test_new_vs_existing_capacity_and_modify_latency) ... ok
+test_partial_ioc_residual_and_pending_cancel_with_sparse_public (__main__.Contracts.test_partial_ioc_residual_and_pending_cancel_with_sparse_public) ... ok
+test_participation_discrete_side_off_and_existing_keep (__main__.Contracts.test_participation_discrete_side_off_and_existing_keep) ... ok
+test_pending_sides_never_net_and_zero_never_sent (__main__.Contracts.test_pending_sides_never_net_and_zero_never_sent) ... ok
+test_price_skew_piecewise_pending_and_ablation (__main__.Contracts.test_price_skew_piecewise_pending_and_ablation) ... ok
+test_real_engine_eof_ioc_fill_and_ledger_parity (__main__.Contracts.test_real_engine_eof_ioc_fill_and_ledger_parity) ... ERROR
+test_reducing_residual_prevents_overshoot_and_empty_wide_cost_gate (__main__.Contracts.test_reducing_residual_prevents_overshoot_and_empty_wide_cost_gate) ... ok
+test_valve_cancels_first_reserves_before_maker_and_blocks_duplicates (__main__.Contracts.test_valve_cancels_first_reserves_before_maker_and_blocks_duplicates) ... ok
+test_warmup_and_hard_bound_validation (__main__.Contracts.test_warmup_and_hard_bound_validation) ... ok
+
+======================================================================
+ERROR: test_real_engine_eof_ioc_fill_and_ledger_parity (__main__.Contracts.test_real_engine_eof_ioc_fill_and_ledger_parity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/qminers-r0-20261107-115523z-risk-ioc-valve/experiments/r0-20261107-115523z-risk-ioc-valve/runs/contracts-01/test_strategy.py", line 151, in test_real_engine_eof_ioc_fill_and_ledger_parity
+    tape=Path(tmp)/'tape.csv';tape.write_text(rows);result=engine.run(tape)
+                                                           ~~~~~~~~~~^^^^^^
+  File "/tmp/qminers-r0-20261107-115523z-risk-ioc-valve/simulator/simulator.py", line 787, in run
+    self._emit_public_snapshot()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/qminers-r0-20261107-115523z-risk-ioc-valve/simulator/simulator.py", line 1259, in _emit_public_snapshot
+    self.strategy.on_order_book_change(snapshot, trades)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/tmp/qminers-r0-20261107-115523z-risk-ioc-valve/experiments/r0-20261107-115523z-risk-ioc-valve/runs/contracts-01/test_strategy.py", line 134, in public
+    self.assertEqual(s.inventory,engine.inventory)
+                                 ^^^^^^^^^^^^^^^^
+AttributeError: 'ExchangeSimulator' object has no attribute 'inventory'
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.004s
+
+FAILED (errors=1)
