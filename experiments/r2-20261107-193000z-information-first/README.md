@@ -347,3 +347,14 @@ Audit při integraci znovu prošel: 24/24 referenčních PnL shodných na halé�
 A1 zůstalo na 100/150 kalibračních foldech; testovací seedy 21–30 se nespustily. Dispečer 196648 zastaven, osm aktivních workerů doběhlo (`results/dispatch_stop.json`). Potvrzení této skutečnosti dorazilo v dokončeném reportu; původní otevřená koordinační mezera je uzavřena. Nové lokální ekonomické běhy nepřidány. Remote API neposkytuje potřebné M2/MV buckety ani PK; dokončení A1 vyžaduje podporovaný způsob získání bucketů a ověření evaluatoru s matched server baseline. A1 tímto nedostává verdikt a žádný nový remote job není vydáván za dokončený.
 
 **Aktuální rozhodnutí:** K1 není prokázaný nástupce. Nejsilnější podpora konkrétního execution mechanismu je nyní pro nezlepšování kotací dovnitř širokého spreadu (`MAX_IMPROVE 0`). Připravené rozšíření K1 o spread≥3 EDGE2 a post-take guard zůstává nespuštěné. Žádná promotion, submission ani nové otevření validation/test. Paralelní jump-risk diagnostika má registraci v lokálním main `12807501`, report shodný s `81ae4908`; cizí dirty práce zachována.
+
+
+### Full-tape a segment reporting: explicitní uživatelská výjimka
+
+Nový výslovný pokyn uživatele otevírá celou veřejnou R2 `[67,5999996014)` µs pro jeden souvislý replay a vyžaduje vedle něj každý resetovaný WF fold i jeho agregaci. Optimalizace dál používá původní expanding train-only protokol; tato výjimka nepovoluje submission a veřejná páska není nezávislý holdout.
+
+[Generovaný PnL view](../../research/r2_information_first_20261107/pnl-views.json) pokrývá všech 63 záznamů vlastního ledgeru. Obsahuje přesnou identitu zdroje a dat, foldová okna, reset režim, baseline odkazy a oddělené `full_tape`/`measured_segment`. Generátor odmítá nesoulad foldového součtu s outcome; foldový součet nikdy nevyplní full-tape PnL. U dvou historických fixed-source případů (HB5, G) znovu používá skutečný continuous replay až po shodě strategie, datasetu, engine source hashes a execution nastavení. Tyto výsledky nejsou R2 refit výsledky. Ostatní full údaje jsou `pnl=null`, `status=unavailable`: autorizovaný remote API zatím nemá dokumentovaný continuous mód. Žádný nový lokální backtest ani náhradní WF nebyl spuštěn.
+
+Návrh budoucího continuous benchmarku pro R2-refit kohortu: stejný HB25 fit na celém train `[67,3600000000)` pro kandidáta i baseline, poté souvislý účet přes celou pásku. Fit prefix bude in-sample; budoucí OOS fold váhy se do něj nepřenášejí. Toto je plán, nikoli provedené měření. Konkrétní požadavek vlastníkovi runneru je [issue #2](https://github.com/olexamatej/qminers-templated/issues/2); koordinaci následné podpory přebírá jeden infrastrukturní vlastník.
+
+Aktuální integrace uchovává celé information-first i jump-risk historie přes `--no-ff`; vlastní původní větve jsou také uložené na remote. Nová implementační práce IFJ fit adaptéru bude oddělená a žádné staré výsledky zde nepřeznačí na IFJ benchmark.
