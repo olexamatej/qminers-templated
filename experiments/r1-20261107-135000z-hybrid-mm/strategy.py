@@ -71,6 +71,11 @@ class HybridMarketMaker(BaseStrategy):
     FAIR_K = 0.0
     INV_SKEW = 0.0            # fair -= INV_SKEW * inventory (ticks per lot)
     TRACK_AHEAD = False
+    EDGE_INC = None           # spread-1 edge for the side that increases |inventory| (None = EDGE)
+    EDGE_RED = None           # spread-1 edge for the side that reduces |inventory| (None = EDGE)
+    QAWARE = False            # step back a touch quote that sits deep in the queue without forecast support
+    AHEAD_TH = 200            # market lots ahead of our best order at the touch
+    QA_PRED_TH = 0.0          # ... unless side * pred exceeds this
     USE_QMM_FAIR = True
 
     def __init__(self):
@@ -223,7 +228,7 @@ class HybridMarketMaker(BaseStrategy):
                     aq2 += o.quantity
                 else:
                     break
-        if self.TRACK_AHEAD:
+        if self.TRACK_AHEAD or self.QAWARE:
             ahead = self.ahead
             ahead.clear()
             for book in (snapshot.bids, snapshot.asks):
@@ -260,10 +265,16 @@ class HybridMarketMaker(BaseStrategy):
             fair -= self.INV_SKEW * self.inv
 
         edge = self.EDGE if spread == 1 else self.EDGE2
-        buy = min(a1 - 1, b1 + self.MAX_IMPROVE, floor(fair - edge))
+        eb = es = edge
+        if spread == 1 and (self.EDGE_INC is not None or self.EDGE_RED is not None):
+            inc = self.EDGE if self.EDGE_INC is None else self.EDGE_INC
+            red = self.EDGE if self.EDGE_RED is None else self.EDGE_RED
+            eb = red if self.inv < 0 else inc
+            es = red if self.inv > 0 else inc
+        buy = min(a1 - 1, b1 + self.MAX_IMPROVE, floor(fair - eb))
         if buy < b1 - self.MAX_DEPTH:
             buy = 0
-        sell = max(b1 + 1, a1 - self.MAX_IMPROVE, ceil(fair + edge))
+        sell = max(b1 + 1, a1 - self.MAX_IMPROVE, ceil(fair + es))
         if sell > a1 + self.MAX_DEPTH:
             sell = 0
         if self.PULL_TH:
@@ -271,6 +282,11 @@ class HybridMarketMaker(BaseStrategy):
                 buy = 0
             elif pred > self.PULL_TH:
                 sell = 0
+        if self.QAWARE:
+            if buy == b1 and pred < self.QA_PRED_TH and self._ahead(1, b1, bq) > self.AHEAD_TH:
+                buy = b1 - 1
+            if sell == a1 and -pred < self.QA_PRED_TH and self._ahead(-1, a1, aq) > self.AHEAD_TH:
+                sell = a1 + 1
         self.b1 = b1
         self.a1 = a1
         if self.inv > self.MAX_POS or -self.inv > self.MAX_POS:
@@ -284,6 +300,17 @@ class HybridMarketMaker(BaseStrategy):
                 self._take(-1, b1, now)
         self._side(1, buy, b1)
         self._side(-1, sell, a1)
+
+    def _ahead(self, sign, price, queue):
+        """Market quantity ahead of our best-placed order at `price`, or the whole queue for a new order."""
+        best = queue
+        ahead = self.ahead
+        for oid, o in self.orders.items():
+            if o[0] == sign and o[1] == price and o[3] != 2:
+                a = ahead.get(oid)
+                if a is not None and a < best:
+                    best = a
+        return best
 
     def _take(self, sign, price, now):
         """IOC toward the forecast, sized so worst-case inventory stays within the band."""
