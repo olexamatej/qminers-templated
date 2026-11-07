@@ -40,15 +40,17 @@ _REJECTED = OrderStatus.REJECTED
 
 class VolMomentumTaker(BaseStrategy):
     # --- tunables (class constants; overridden per sweep config) ---
-    VOL_ON = 2.0          # trailing RMS of 1 s mid changes (ticks) to arm momentum
+    VOL_ON = 2.5          # trailing RMS of 1 s mid changes (ticks) to arm momentum
     VOL_WIN_S = 30        # trailing vol window, seconds
-    MOM_WIN_S = 5         # momentum / flow measurement window, seconds
-    ENTRY_TICKS = 2       # |mid change over MOM_WIN_S| to enter, ticks
+    MOM_WIN_S = 10        # momentum / flow measurement window, seconds
+    ENTRY_TICKS = 6       # |mid change over MOM_WIN_S| to enter, ticks
     FLOW_MIN = 50         # signed aggressive market lots required in the same direction
     POS = 60              # absolute position target (<= 100)
-    QUI = 30              # max lots per entry IOC
-    TRAIL = 2             # trailing stop distance from best exit-side touch, ticks
-    HOLD_S = 30           # max hold time before a flat exit, seconds
+    QUI = 60              # max lots per entry IOC
+    TRAIL = 0             # trailing stop distance from best exit-side touch, ticks (0 = off)
+    HOLD_S = 60           # max hold time before a flat exit, seconds
+    TP = 0                # take-profit ticks above the entry mark (0 = off)
+    DIR = 0               # 0 = both directions, 1 = long only, -1 = short only
 
     def __init__(self):
         super().__init__()
@@ -58,6 +60,7 @@ class VolMomentumTaker(BaseStrategy):
         self.pend = [0, 0]            # in-flight remaining lots: index 0 buy, 1 sell
         self.exit_pending = 0         # sign of an exit IOC in flight (0 = none)
         self.entry_start = -1         # us when the current position's entry began
+        self.cost = 0                 # signed notional of open fills (avg entry mark proxy)
         self.peak = None              # best exit-side touch seen since entry
         # 1 s mid samples: (s_t seconds, s_m mid), pointer for the momentum base
         self.sec = -1
@@ -171,25 +174,31 @@ class VolMomentumTaker(BaseStrategy):
         # momentum signal (0 = none)
         sig = 0
         if vol >= self.VOL_ON:
-            if mom >= self.ENTRY_TICKS and 0 < flow and flow >= self.FLOW_MIN:
+            if (mom >= self.ENTRY_TICKS and 0 < flow and flow >= self.FLOW_MIN
+                    and self.DIR >= 0):
                 sig = 1
-            elif mom <= -self.ENTRY_TICKS and 0 > flow and flow <= -self.FLOW_MIN:
+            elif (mom <= -self.ENTRY_TICKS and 0 > flow and flow <= -self.FLOW_MIN
+                    and self.DIR <= 0):
                 sig = -1
 
-        # exits first
+        # exits first; entry mark = average fill price of the open position
         if self.inv > 0 and b1:
             if self.peak is None or b1 > self.peak:
                 self.peak = b1
+            entry = self.cost / self.inv
             if (self.exit_pending == 0
-                    and (self.peak - b1 >= self.TRAIL
+                    and ((self.TRAIL and self.peak - b1 >= self.TRAIL)
+                         or (self.TP and b1 - entry >= self.TP)
                          or (self.entry_start >= 0 and now - self.entry_start >= self.HOLD_S * 1_000_000)
                          or sig == -1)):
                 self._send(-1, b1, self.inv, True, now)
         elif self.inv < 0 and a1:
             if self.peak is None or a1 < self.peak:
                 self.peak = a1
+            entry = self.cost / -self.inv
             if (self.exit_pending == 0
-                    and (a1 - self.peak >= self.TRAIL
+                    and ((self.TRAIL and a1 - self.peak >= self.TRAIL)
+                         or (self.TP and entry - a1 >= self.TP)
                          or (self.entry_start >= 0 and now - self.entry_start >= self.HOLD_S * 1_000_000)
                          or sig == 1)):
                 self._send(1, a1, -self.inv, True, now)
@@ -214,6 +223,7 @@ class VolMomentumTaker(BaseStrategy):
         if self.inv == 0 and not self.orders and self.exit_pending == 0:
             self.entry_start = -1
             self.peak = None
+            self.cost = 0
 
     def _send(self, sign, price, qty, is_exit, now):
         if qty < 1 or price <= 0:
@@ -238,6 +248,7 @@ class VolMomentumTaker(BaseStrategy):
             self.pend[idx] -= (remaining - new_rem)
             o[1] = new_rem
             self.inv += sign * event.filled_quantity
+            self.cost += sign * event.filled_quantity * (event.fill_price or 0)
             if status is _FILLED:
                 self.pend[idx] -= new_rem
                 del self.orders[event.order_id]
