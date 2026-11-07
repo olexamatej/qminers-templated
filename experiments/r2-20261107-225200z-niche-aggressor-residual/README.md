@@ -21,7 +21,7 @@ Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky t
 | Parent coordinator | Dominik Huml / gpt-6.1-sol / xhigh |
 | Registrace | 2026-11-07, před novým měřením této vlny |
 | Baseline | research/ifj_niche_wave_20261107/baseline_181377.py SHA256 e20f087109b8fc9ef5e838a53705512c8c706fa824fd5cdde3c2534dce4b704e |
-| Branch | Tool-managed experiment worktree; actual branch recorded by worker |
+| Branch | `t3/aggressor-residual-signal` |
 
 ## 1. Hypotéza
 
@@ -33,8 +33,42 @@ Nejdřív jeden konkrétní veřejně kauzální mechanismus a negativní kontro
 
 ## 2. Mechanismus a ověření
 
-Navržený, neověřený. První praktický důkaz má přednost před širokým čtením. Pracovník zachová model/source/data identity, přesné atributy gpt-6-astra/high, všechny neúspěchy, source snapshots a skutečné výsledky. No-action recorder musí vypnout všechny akční větve včetně IMPJ a odmítat send/cancel/modify. Změna execution vyžaduje ověření pending/latency/FIFO, nikoli pouze lepší proxy label.
+Veřejný join ověřen synteticky; na market-only prefixu nemá podporu. První praktický důkaz měl přednost před širokým čtením. Pracovník zachová model/source/data identity, přesné atributy gpt-6-astra/high, všechny neúspěchy, source snapshots a skutečné výsledky. No-action recorder musí vypnout všechny akční větve včetně IMPJ a odmítat send/cancel/modify. Změna execution vyžaduje ověření pending/latency/FIFO, nikoli pouze lepší proxy label.
 
 ## 3. Výsledky
 
-Not run. WF a full reportovat odděleně. Full zatím unavailable; součet foldů jej nenahrazuje. Rozhodnutí pending.
+**Rozhodnutí: STOP / archive pro tento předregistrovaný mechanismus.** První diskriminační prefix test nalezl0 událostí; následný audit potvrzuje0 joins v celých492207 callbackech. Není to odhad z malého vzorku matched událostí — v prefixu žádné nejsou.
+
+| Důkaz | Výsledek |
+| --- | ---: |
+| Market trade matches / unikátní taker ID | 42217 /10913 |
+| Veřejný taker ID současně resting v snapshotu, všechny callbacky | **0** |
+| CSV G inserty / F inserty před1350s | 240461 /11371 |
+| Obchodující taker ID podle původního CSV | **10913 F, 0 G** |
+| Čerstvé pasivní inserty s platným5–500ms labelem po60s warm-up | 229474 |
+| Low-ID nově viditelné kontroly, potenciální depth reveal | 8 |
+| Sweep-and-rest matched počty v blocích0–450/450–900/900–1350s | 0 /0 /0 |
+| Podmíněný efekt a5ms dosažitelnost této feature | nelze odhadnout, žádné události |
+| Native syntetické testy | **3/3 PASS** |
+
+CSV lifespan sloužil až následnému auditu, není vstupem runtime feature. API pole i pořadí matching→rest→callback jsou skutečné: syntetický buy LIMIT25 proti ask10 vytvořil Trade taker ID4 a ve stejném callbacku resting ID4 quantity15. Druhý případ oddělil IOC, passive a reveal. Třetí test navíc ukazuje významný limit závěru: **naše vlastní ask kotace může vytvořit match+rest u G příkazu, který by proti čistě market knize neobchodoval**. Market-only nula proto neprokazuje nulu při aktivní strategii. Takový znak by byl podmíněný na naše vlastní plnění, blízký fill-toxicity oblasti; zde není nově ekonomicky měřen ani vydáván za exogenní orderflow.
+
+Předregistrovaný minimum-count gate>=200 selhal. Žádná enabled varianta, žádný forecast coefficient ani následný threshold search. Použitelný lever: `probe.py::detect` veřejný join, `probe.py` prefix-only recorder/audit a `test_probe.py` tři kauzální/native příklady. Originální baseline snapshot, zdrojové hashe, skutečný native module hash, commands, stdout a test výstup jsou v `evidence/`.
+
+**WF:** baseline fresh ani candidate neprovedeny, foldy a aggregate unavailable; ekonomický gate se po prefix stopu neaktivoval.181377 je pouze rodičem dodaná reference, zde nereprodukovaná, žádný candidate gain netvrdíme. **Full:** unavailable; žádný nový full replay nebyl povolen, vzdálené API dle dodaného kontraktu full nepodporuje. Žádná extrapolace WF/full. Remote backend/evaluator hash API kompletně neexportuje; v tomto pokusu však žádný remote job ani request nevznikl.
+
+No-action native prefix končí před1350s, fills=volume=PnL=0; to je invariant recorderu, nikoli ekonomický výsledek. Prefix array zůstává `/tmp/aggressor-residual-prefix.npz`, lze reprodukovat skriptem. Pro výpočet kontrol byly použity parent fixed1350weights, takže ani nenulový proxy efekt by nebyl nezávislý benchmark. Závěr nevyžaduje žádný odhad organizátorského generátoru.
+
+Attribution všech nových pokusů: Dominik Huml / gpt-6-astra / high. Integraci no-ff a refresh centrálního katalogu ponechávám parentovi podle zadání; žádný push, merge, PR, holdout ani submission.
+
+### Předregistrace konkrétního testu, 2026-11-07 22:57 UTC
+
+Skutečná branch `t3/aggressor-residual-signal`, base `c9e03b8c`; autor Dominik Huml / gpt-6-astra / high. Git author i committer ověřeny proti existující konfiguraci.
+
+Feature: veřejný market taker ID z trades v aktuálním callbacku shodný s novým market resting ID. Směr z book_side; resting limit a zbytek množství jsou pozorované, ne odhad IOC residualu. Kontrola: nový pasivní insert bez shodného trade ID; depth reveal oddělen jako znovu viditelné ID pod dosavadním maximem. ID slouží jen k joinu/čerstvosti, nikdy participant identitě. Sweep zde znamená agresivní match+rest, nikoli nutně více cenových úrovní.
+
+Label: signed mid(t+500ms)-mid(t+5ms), oba stavy as-of, všechny labely končí před1350s. Podmínění kontrol na signed baseline pred v půltickových binech a přesný spread. Četnost, 5ms dosažitelnost (zbývající pohyb po latenci) a matched rozdíl jsou prefix diagnostika, nikoli PnL. Parent weights jsou fitované na celém1350prefixu, tudíž nejde o nezávislý benchmark.
+
+Stop rule před novou mírou: >=200 sweep-and-rest událostí, >=100 matched událostí; průměrný signed rozdíl proti pasivním insertům >=0.10 tick po5ms a kladný ve>=2/3 časových blocích450s včetně posledního. Jinak STOP bez ekonomické varianty. Pokud projde, nejvýše jedna enabled forecast overlay se směrovou korekcí drženou100ms, velikost odhadnutá pouze z prefixu a cap0.5tick; baseline kontrola musí reprodukovat181377. Contribution gate uveden výše zůstává v platnosti.
+
+L0 verification: syntetická veřejná callback sekvence musí rozlišit match+rest, čistý passive, IOC bez resting zbytku a depth reveal; no-action recorder zakáže send/cancel/modify a IMPJ. Zdroj simulator/models.py:201 a simulator/simulator.py:1185,1275 potvrzuje veřejné join fields a callback po matchingu. Novelty: coverage obsahuje generic sweep follow/continuation; related r2-20261107-211300z-sweep-continuation měl0/54 zlepšení, ale nepodmiňoval na residual join.
