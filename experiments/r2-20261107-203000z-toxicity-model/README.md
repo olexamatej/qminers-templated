@@ -13,7 +13,7 @@ Stav práce přebíráme z [evidence kampaně](../../research/r2_toxicity_model_
 | --- | --- |
 | Příprava | [Běží](README.md) |
 | Měření | [Běží](../../research/r2_toxicity_model_20261107/cycle1_results.json) |
-| Vyhodnocení | Čeká |
+| Vyhodnocení | [Běží](hypothesis-r4.json) |
 | Začlenění | Čeká |
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
