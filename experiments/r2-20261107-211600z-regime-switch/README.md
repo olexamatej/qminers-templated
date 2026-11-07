@@ -221,3 +221,18 @@ Frozen [final/regime_ifj_joint2.py](final/regime_ifj_joint2.py), SHA-256 `f367bb
 | UTC / attempt | Member / model / effort | Action | Result |
 | --- | --- | --- | --- |
 | 2026-11-07 22:48–22:55 / rounds 2–3 | LufyCZ / claude-opus-5-5 / xhigh | 36 + 18 configs on runner WF and full tape split early/late; same min-gain rule; freeze and CLI check | Selected 487280 full / 179429 WF; round-3 edge extension worse |
+
+### Round 4 (user request 22:56 UTC: 5 more minutes)
+
+18 knobs that had not been tried on top of the round-2 winner, plus parity ([cfg_joint4.json](results/cfg_joint4.json), [joint4_full.jsonl](results/joint4_full.jsonl), [joint4_runner.jsonl](results/joint4_runner.jsonl)). Same rule; a pick must also exceed the round-2 min-gain (+3089). The selection is a "wild" sub-state: above trailing vol 3, the take margin returns to 0.1 (0.2 otherwise while gated). It is consistent with its neighbour, vol 5 / 0.1 (min gain +3602). HB 0.9 and calm `TAKE_TH` 0.45 are also above round 2. Gate window 1.5 s and max spread 1 are worse.
+
+| Config | dEarly | dLate | dWF | Full tape | WF (folds) | Penalty |
+| --- | ---: | ---: | ---: | ---: | --- | ---: |
+| round 2 (re-measured) | +3089 | +4092 | +3785 | 487280 | 179429 | 817 |
+| **round 4 selected (+ wild vol > 3 → margin 0.1)** | +4126 | +6294 | +5129 | **490519** | **180773** (35353, 53924, 44341, 22456, 24699) | 817 |
+
+Frozen [final/regime_ifj_joint3.py](final/regime_ifj_joint3.py), SHA-256 `0e235ca3…9552`, is byte-identical to runner upload `20261107T225640657484Z-367d4d0d41f7`; standard CLI full tape 490519.05, penalty 816.95. Gain over IFJ: +2.2 % full tape, +2.9 % WF. Same caveat: every check uses the explored public tape. Not in `active.json`; no submission by this session.
+
+| UTC / attempt | Member / model / effort | Action | Result |
+| --- | --- | --- | --- |
+| 2026-11-07 22:56–22:59 / round 4 | LufyCZ / claude-opus-5-5 / xhigh | 19 configs on runner WF and full tape split early/late; freeze and CLI check | Selected 490519 full / 180773 WF |
