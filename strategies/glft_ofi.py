@@ -11,7 +11,7 @@ liquidation or out-of-sample-performance claim.
 import dataclasses
 import math
 from simulator.models import (
-    OrderBookSnapshot, OrderRequest, OrderStatus, OrderType,
+    BookOrderView, OrderBookSnapshot, OrderRequest, OrderStatus, OrderType,
     PrivateOrderEvent, Side, Trade,
 )
 from simulator.strategy import BaseStrategy
@@ -109,9 +109,17 @@ class GLFTOFIStrategy(BaseStrategy):
 
     @staticmethod
     def _book(snapshot, owner='market'):
-        bids = [o for o in snapshot.bids if o.owner == owner]
-        asks = [o for o in snapshot.asks if o.owner == owner]
-        return bids, asks
+        levels = []
+        for orders, side in ((snapshot.bids, Side.BUY), (snapshot.asks, Side.SELL)):
+            volumes = {}
+            for order in orders:
+                if order.owner == owner and order.quantity > 0:
+                    volumes[order.price] = volumes.get(order.price, 0) + order.quantity
+            levels.append([
+                BookOrderView('level', side, price, volumes[price], owner)
+                for price in sorted(volumes, reverse=side is Side.BUY)
+            ])
+        return levels[0], levels[1]
 
     @staticmethod
     def _top(orders):
@@ -194,7 +202,7 @@ class GLFTOFIStrategy(BaseStrategy):
             self._requote(now)
 
     def _working(self, side):
-        return sum(q.remaining for q in self._orders.values() if q.side is side)
+        return sum(q.remaining for q in self._orders.values() if q.side == side)
 
     def _requote(self, now):
         if self._last_book is None or self._ctx is None:
@@ -212,13 +220,17 @@ class GLFTOFIStrategy(BaseStrategy):
         reservation = mid - self._position * variance_skew
         reservation += max(-1.0, min(1.0, self.ofi_weight * self._of))
         desired = {}
+        buy_budget = max(0, self.inventory_cap - self._position - self._working(Side.BUY))
+        sell_budget = max(0, self.inventory_cap + self._position - self._working(Side.SELL))
         for level in range(3):
             bid = min(bids[0].price, math.floor(reservation - half - level))
             ask = max(asks[0].price, math.ceil(reservation + half + level))
-            if bid > 0 and self._position + self._working(Side.BUY) < self.inventory_cap:
+            if bid > 0 and buy_budget > 0:
                 desired[(Side.BUY, level)] = (bid, reservation - bid)
-            if self._position - self._working(Side.SELL) > -self.inventory_cap:
+                buy_budget -= 1
+            if sell_budget > 0:
                 desired[(Side.SELL, level)] = (ask, ask - reservation)
+                sell_budget -= 1
         matched = set()
         for oid, q in list(self._orders.items()):
             key = (q.side, q.slot)
