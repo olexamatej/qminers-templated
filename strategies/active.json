@@ -56,6 +56,13 @@
       "sha256": "944fe1eb6d7f70ae79b70aef619bf1c57c63676fa18e18178751c6f5bf63a3a4",
       "role": "candidate",
       "purpose": "Maximum of 47 R2 train expanding-WF settings: 107900 vs 97133; deliberately selected on development PnL. See experiments/r2-20261107-210000z-pnl-max/README.md."
+    },
+    {
+      "id": "round2-hindsight-ioc",
+      "strategy": "strategies/round2_hindsight_ioc.py",
+      "sha256": "5d6ca9774ea768843db82698347e19673877fb49db7f45959210ae1c06c32f01",
+      "role": "oracle-reference",
+      "purpose": "Full Round 2 tape schedule; IOC only; 1137360.42 net PnL. Future information intentionally embedded; not a private-data model. See experiments/r2-20261107-210700z-oracle-ioc/README.md."
     }
   ]
 }
