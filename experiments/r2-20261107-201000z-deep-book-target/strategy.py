@@ -166,6 +166,7 @@ class HybridTakeReplace(BaseStrategy):
     DEEP_K = 0.0              # inventory target gain, lots per unit of depth imbalance (0 = target off)
     DEEP_TGT = 40             # cap on |inventory target| in lots
     DEEP_SK = 0.0             # ticks of fair value added when (target - inventory) == MAX_POS
+    DEEP_LIM = 0              # 1 = shift the inventory band instead of the quote price: lim_long = MAX_POS + T
     DEEP_PRED = 0.0           # ticks/1 s added to the forecast per unit of depth imbalance
 
     def __init__(self):
@@ -486,6 +487,20 @@ class HybridTakeReplace(BaseStrategy):
             ls = int(mp * fs)
         else:
             lb = ls = mp
+        if self.DEEP_LIM and self.DEEP_K:
+            # Shift the whole penalty-free inventory band toward the deep-book signal instead of moving
+            # the quote price: long cap MAX_POS + T, short cap MAX_POS - T (total width unchanged).
+            tg = self.DEEP_TGT
+            t = self.DEEP_K * self.deep_imb
+            t = tg if t > tg else (-tg if t < -tg else t)
+            self.deep_tgt = t
+            ti = int(t)
+            lb += ti
+            ls -= ti
+            if lb < 1:
+                lb = 1
+            if ls < 1:
+                ls = 1
         self.lim = (lb, ls)
         self.b1 = b1
         self.a1 = a1

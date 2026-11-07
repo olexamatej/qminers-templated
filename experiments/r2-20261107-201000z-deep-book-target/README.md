@@ -17,7 +17,7 @@ Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky t
 | Field | Value |
 | --- | --- |
 | ID / round | r2-20261107-201000z-deep-book-target / 2 |
-| Team member / model / reasoning effort | Padias / metacentrum/nvidia/Qwen3.8-Flash-Next-NVFP4 / medium (pi subagent); registered by claude-opus-5-5 / high |
+| Team member / model / reasoning effort | Padias / cerit/qwen3.8-flash-next / medium (implementation agent; registered by claude-opus-5-5 / high) |
 | Branch | `experiments/r2-20261107-201000z-deep-book-target` |
 | Created | 2026-11-07 20:10 UTC |
 | Parent | [HB8 parameter retune / R2 reference](../r2-20261107-191000z-hb8-params/README.md); [volatility diagnosis](../r2-20261107-185500z-vol-regime-params/README.md); [ordinary volatility](../r2-20261107-193300z-noncrash-volatility/REPORT.md) |
@@ -49,3 +49,5 @@ not run
 | UTC | Member / model / effort | Attempt | Result |
 | --- | --- | --- | --- |
 | 2026-11-07 20:10 | Padias / claude-opus-5-5 / high | Registration | not run |
+| 2026-11-07 20:2x | Padias / cerit/qwen3.8-flash-next / medium | Setup (native build, dataset cache) + baseline parity check `hb5_r2ref.py` params `{}` | 32702.87 (folds 10965 / −6103 / 3049 / 10992 / 13800), exact baseline match |
+| 2026-11-07 20:3x | Padias / cerit/qwen3.8-flash-next / medium | Step 1 exploration on train [0,1350) s: 20-tick book sampled at 250 ms, depth-imbalance / wall features vs future 5 s and 30 s mid change | levels 2–20 weighted imbalance is negatively related to the next 10–30 s move (−0.015 / −0.05 Pearson, stable sign across thirds), incremental R² over the L1 block +2.0e-3; EMA-smoothed depth imbalance is regime-unstable → use the instantaneous signal ([diagnostic](diagnostics/explore_0_1350.txt)) |
