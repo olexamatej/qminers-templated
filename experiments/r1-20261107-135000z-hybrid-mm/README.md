@@ -121,6 +121,18 @@ External consultations (advisory only, every claim re-tested here): Codex `gpt-6
 
 Full tape: HB2 567 498 and HB3 576 872 (all-data coefficients, so in-sample). Both are identical on the native and Python reference engines. HB3 runs in 72 s on 1 CPU with 59 MB. Files: [hybrid_mm_hb2.py](hybrid_mm_hb2.py), [hybrid_mm_hb3.py](hybrid_mm_hb3.py).
 
+### Phase 3: ideas taken from the team's other experiments (15:36–15:52 UTC)
+
+A read-only survey covered all 78 experiment ids plus `research/` and `strategies/`. It found no unmerged branches. Seven candidate ideas came back; the two cheap ones were tested on HB3 with the same 5-fold CV:
+
+- **5 ms latency-drift term** (`g5` = E[mid at landing − mid(t)], added as `FAIR_K2·g5`): OOS R² 0.02, prediction std 0.008 tick. CV −0.5 % (λ=0.5), −1.2 % (λ=1). Rejected.
+- **Clipped-size touch imbalance** (each order capped at 20/50/100/200 lots): forecast R² +0.000…+0.001 over v3. Not traded. Rejected.
+- Not tested for time or evidence reasons: order-age-split counts (+0.004 R², costs per callback), learning the step-back decision directly (high effort), queue-position-dependent edge (contradicted by the keep-front result), burst excursions past ±100.
+
+**`strategies/round1_oracle_replay.py`** (on main, 09ff685) replays 49 714 actions recorded by a perfect-foresight oracle on this public tape (2 044 545). Its own docstring says it has no edge elsewhere, and it stops trading on the first fingerprint mismatch. It is not a candidate for the private round.
+
+HB3 remains the best candidate (CV 578 080; full tape 576 872).
+
 ### Conclusion and decision
 
 - **Supported.** Window `c` gave 117 003 ≥ 1.05 × 97 453, penalty 0. Full train is +22.5 %. Validation is +26.2 % with penalty 50 (0.04 %) and DD 567 ≤ 2 000, and HB1 wins every 10-min block. The pre-registered selection rule is met.
