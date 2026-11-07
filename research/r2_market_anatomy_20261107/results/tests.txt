@@ -1,0 +1,12 @@
+test_asof_generated_duplicate_boundaries (test_analyze.Contracts.test_asof_generated_duplicate_boundaries) ... ok
+test_cutoff_does_not_parse_suffix_economic_fields (test_analyze.Contracts.test_cutoff_does_not_parse_suffix_economic_fields) ... ok
+test_independent_audit_volume_cancel_after_fill_and_crossing_limit (test_analyze.Contracts.test_independent_audit_volume_cancel_after_fill_and_crossing_limit) ... ok
+test_labels_latency_tail_and_last_duplicate (test_analyze.Contracts.test_labels_latency_tail_and_last_duplicate) ... ok
+test_native_vs_reference_first_5000_r2_rows (test_analyze.Contracts.test_native_vs_reference_first_5000_r2_rows) ... ok
+test_native_vs_reference_synthetic (test_analyze.Contracts.test_native_vs_reference_synthetic) ... ok
+test_ofi_known_values_and_empty (test_analyze.Contracts.test_ofi_known_values_and_empty) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.454s
+
+OK
