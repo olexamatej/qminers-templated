@@ -1,0 +1,565 @@
+{
+  "baseline": "20261107T201253322077Z-916b8ea2e976",
+  "context": {
+    "protocol": "expanding-walk-forward-v1",
+    "dataset": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+    "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+    "account_mode": "flat-cold-start-market-history-eof-drain-v1",
+    "environment": {
+      "implementation": "CPython",
+      "packages": {
+        "annotated-types": "0.8.0",
+        "blinker": "1.9.0",
+        "certifi": "2026.10.23",
+        "charset-normalizer": "3.5.2",
+        "click": "8.5.0",
+        "cloudpickle": "3.1.2",
+        "comm": "0.2.3",
+        "cython": "3.3.1",
+        "dash": "4.5.0",
+        "flask": "3.1.3",
+        "idna": "3.20",
+        "importlib-metadata": "10.1.0",
+        "itsdangerous": "2.2.0",
+        "janus": "2.0.0",
+        "jinja2": "3.1.6",
+        "joblib": "1.6.0",
+        "markupsafe": "3.0.4",
+        "narwhals": "2.28.0",
+        "nest-asyncio": "1.6.0",
+        "numpy": "2.5.4",
+        "orjson": "3.13.0",
+        "packaging": "26.3",
+        "pandas": "3.0.6",
+        "plotly": "6.9.0",
+        "plotly-resampler": "0.11.1",
+        "pydantic": "2.14.3",
+        "pydantic-core": "2.50.4",
+        "pydantic_core": "2.50.4",
+        "python-dateutil": "4.0.0",
+        "pytz": "2026.6",
+        "qminers-algo-arena": "0.1.0",
+        "requests": "2.34.2",
+        "retrying": "1.4.2",
+        "scikit-learn": "1.9.1",
+        "scipy": "1.18.1",
+        "setuptools": "84.2.1",
+        "threadpoolctl": "3.8.0",
+        "tsdownsample": "0.1.5.1",
+        "typing-extensions": "4.16.0",
+        "typing-inspection": "0.4.5",
+        "tzdata": "2026.6",
+        "urllib3": "2.8.0",
+        "werkzeug": "3.1.9",
+        "zipp": "4.1.2"
+      },
+      "python": "3.13.6"
+    },
+    "backend": "simulator._engine_native",
+    "execution_config": {
+      "book_delta_log_path": null,
+      "event_log_path": null,
+      "max_position": 100,
+      "max_potential_position": 1000,
+      "min_log_level": "INFO",
+      "order_accept_delay_ms": 5,
+      "position_breach_penalty_per_second": 10000.0,
+      "progress_fd": 2,
+      "public_depth": 20,
+      "run_log_path": null,
+      "show_progress": false,
+      "trade_log_path": null
+    },
+    "execution_source": {
+      "build_native.py": "ec30d473878208719b91cee904950be3961db71e40aa954fd93269411cfe32f6",
+      "experiment.py": "e564cf7ac93e3a789fea97fc28862aa31305f27f69619ad85a9b2646e7243efc",
+      "experiment_tools/evaluation.py": "ff6488cee2b7b16a7e84766309fbbe6ce3ffd36032cf7d324fa15c8f127428c0",
+      "experiment_tools/hb25.py": "e79435d4388a159596f19ae049ed3199d953e0eead2daef99b72e70495b9f873",
+      "experiment_tools/runner.py": "7eea37eaf300d0687d171ecfb9d42722934b773b5f6290bd6d34bdb725e36255",
+      "experiment_tools/time_splits.py": "9f9ba2c840e5597439890f56727f778994372f424fcd5f7825dd0936e2e361a9",
+      "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+      "simulator/_engine_native.pxd": "524c7b522cf3689102997ba358b81210df1c58cccacd25cc2a40d53bfc061cbf",
+      "simulator/_engine_native_helpers.pxi": "f343bc86b2b1861be1484033a422cb71ab7f1ea6263275c558a05c9b4fec64f8",
+      "simulator/_models_native.pxd": "3f31d27a5304bf2e83c48e41376ccede014c7c7273e180b2998d048508d100aa",
+      "simulator/_strategy_native.pyx": "8b7513fc82d17d6175853e4a8431fe7f74dc7def85e05ce56630d6b57e04c3e6",
+      "simulator/_trend_native.pyx": "27e255e81c360be22eddbf877508c9b2c0958e9a48ebbc31bd1c08e22ee5272f",
+      "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+      "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+      "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+      "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+      "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5"
+    }
+  },
+  "rows": [
+    {
+      "run": "20261107T201253322077Z-916b8ea2e976",
+      "candidate": "r2-20261107-201000z-ordinary-ablations-base",
+      "params": {},
+      "metrics": {
+        "breach_penalty": 395.13,
+        "drawdown_sampled": 15795.0,
+        "fills": 3696,
+        "pnl": 32702.87,
+        "pnl_per_second": 14.534609153741766,
+        "traded_volume": 243036,
+        "worst_fold_pnl": -6103.0
+      },
+      "delta_pnl": 0.0,
+      "runtime_seconds": 4.645778681151569,
+      "actual_end_us": null,
+      "fit": "fixed",
+      "folds": [
+        {
+          "fold": 1,
+          "pnl": 10965.0,
+          "delta_pnl": 0.0
+        },
+        {
+          "fold": 2,
+          "pnl": -6103.0,
+          "delta_pnl": 0.0
+        },
+        {
+          "fold": 3,
+          "pnl": 3048.87,
+          "delta_pnl": 0.0
+        },
+        {
+          "fold": 4,
+          "pnl": 10992.0,
+          "delta_pnl": 0.0
+        },
+        {
+          "fold": 5,
+          "pnl": 13800.0,
+          "delta_pnl": 0.0
+        }
+      ]
+    },
+    {
+      "run": "20261107T201347932462Z-665b6ce80137",
+      "candidate": "r2-20261107-201000z-ordinary-ablations-q20",
+      "params": {
+        "ADD_QUOTE_TH": 0.2,
+        "PULL_TH": 0.0
+      },
+      "metrics": {
+        "breach_penalty": 345.13,
+        "drawdown_sampled": 10988.0,
+        "fills": 3983,
+        "pnl": 30340.87,
+        "pnl_per_second": 13.484831356834704,
+        "traded_volume": 209581,
+        "worst_fold_pnl": -2134.0
+      },
+      "delta_pnl": -2362.0,
+      "runtime_seconds": 10.104079124517739,
+      "actual_end_us": null,
+      "fit": "fixed",
+      "folds": [
+        {
+          "fold": 1,
+          "pnl": 10188.0,
+          "delta_pnl": -777.0
+        },
+        {
+          "fold": 2,
+          "pnl": -2134.0,
+          "delta_pnl": 3969.0
+        },
+        {
+          "fold": 3,
+          "pnl": 1098.87,
+          "delta_pnl": -1950.0
+        },
+        {
+          "fold": 4,
+          "pnl": 8790.0,
+          "delta_pnl": -2202.0
+        },
+        {
+          "fold": 5,
+          "pnl": 12398.0,
+          "delta_pnl": -1402.0
+        }
+      ]
+    },
+    {
+      "run": "20261107T201347937076Z-453b0c992d42",
+      "candidate": "r2-20261107-201000z-ordinary-ablations-original",
+      "params": {},
+      "metrics": {
+        "breach_penalty": 545.13,
+        "drawdown_sampled": 42910.0,
+        "fills": 4654,
+        "pnl": 14498.87,
+        "pnl_per_second": 6.443942339645171,
+        "traded_volume": 464402,
+        "worst_fold_pnl": -27092.0
+      },
+      "delta_pnl": -18204.0,
+      "runtime_seconds": 10.153466601856053,
+      "actual_end_us": null,
+      "fit": "fixed",
+      "folds": [
+        {
+          "fold": 1,
+          "pnl": 16207.0,
+          "delta_pnl": 5242.0
+        },
+        {
+          "fold": 2,
+          "pnl": -27092.0,
+          "delta_pnl": -20989.0
+        },
+        {
+          "fold": 3,
+          "pnl": -10118.13,
+          "delta_pnl": -13167.0
+        },
+        {
+          "fold": 4,
+          "pnl": 13082.0,
+          "delta_pnl": 2090.0
+        },
+        {
+          "fold": 5,
+          "pnl": 22420.0,
+          "delta_pnl": 8620.0
+        }
+      ]
+    },
+    {
+      "run": "20261107T201347932335Z-f6856cfc8493",
+      "candidate": "r2-20261107-201000z-ordinary-ablations-q10",
+      "params": {
+        "ADD_QUOTE_TH": 0.1,
+        "PULL_TH": 0.0
+      },
+      "metrics": {
+        "breach_penalty": 345.13,
+        "drawdown_sampled": 11775.0,
+        "fills": 3788,
+        "pnl": 23898.87,
+        "pnl_per_second": 10.621720193551344,
+        "traded_volume": 187663,
+        "worst_fold_pnl": -3666.0
+      },
+      "delta_pnl": -8804.0,
+      "runtime_seconds": 10.304251786321402,
+      "actual_end_us": null,
+      "fit": "fixed",
+      "folds": [
+        {
+          "fold": 1,
+          "pnl": 10780.0,
+          "delta_pnl": -185.0
+        },
+        {
+          "fold": 2,
+          "pnl": -3666.0,
+          "delta_pnl": 2437.0
+        },
+        {
+          "fold": 3,
+          "pnl": 1485.87,
+          "delta_pnl": -1563.0
+        },
+        {
+          "fold": 4,
+          "pnl": 9945.0,
+          "delta_pnl": -1047.0
+        },
+        {
+          "fold": 5,
+          "pnl": 5354.0,
+          "delta_pnl": -8446.0
+        }
+      ]
+    },
+    {
+      "run": "20261107T201358899810Z-9281e33c6d2a",
+      "candidate": "r2-20261107-201000z-ordinary-ablations-ioc-time",
+      "params": {
+        "TSL_MIN_US": 0
+      },
+      "metrics": {
+        "breach_penalty": 150.0,
+        "drawdown_sampled": 13307.0,
+        "fills": 3748,
+        "pnl": 36922.0,
+        "pnl_per_second": 16.4097780768004,
+        "traded_volume": 245976,
+        "worst_fold_pnl": -3378.0
+      },
+      "delta_pnl": 4219.130000000001,
+      "runtime_seconds": 8.577837871387601,
+      "actual_end_us": null,
+      "fit": "fixed",
+      "folds": [
+        {
+          "fold": 1,
+          "pnl": 10749.0,
+          "delta_pnl": -216.0
+        },
+        {
+          "fold": 2,
+          "pnl": -3378.0,
+          "delta_pnl": 2725.0
+        },
+        {
+          "fold": 3,
+          "pnl": 5061.0,
+          "delta_pnl": 2012.13
+        },
+        {
+          "fold": 4,
+          "pnl": 10872.0,
+          "delta_pnl": -120.0
+        },
+        {
+          "fold": 5,
+          "pnl": 13618.0,
+          "delta_pnl": -182.0
+        }
+      ]
+    },
+    {
+      "run": "20261107T201358951140Z-dba715a1b0f0",
+      "candidate": "r2-20261107-201000z-ordinary-ablations-ioc-depth",
+      "params": {
+        "OPPQ_LO": 0
+      },
+      "metrics": {
+        "breach_penalty": 395.13,
+        "drawdown_sampled": 15789.0,
+        "fills": 3755,
+        "pnl": 32792.87,
+        "pnl_per_second": 14.574609154470656,
+        "traded_volume": 243398,
+        "worst_fold_pnl": -6101.0
+      },
+      "delta_pnl": 90.00000000000364,
+      "runtime_seconds": 9.313184681348503,
+      "actual_end_us": null,
+      "fit": "fixed",
+      "folds": [
+        {
+          "fold": 1,
+          "pnl": 11063.0,
+          "delta_pnl": 98.0
+        },
+        {
+          "fold": 2,
+          "pnl": -6101.0,
+          "delta_pnl": 2.0
+        },
+        {
+          "fold": 3,
+          "pnl": 3060.87,
+          "delta_pnl": 12.0
+        },
+        {
+          "fold": 4,
+          "pnl": 10980.0,
+          "delta_pnl": -12.0
+        },
+        {
+          "fold": 5,
+          "pnl": 13790.0,
+          "delta_pnl": -10.0
+        }
+      ]
+    },
+    {
+      "run": "20261107T201359138329Z-bfcb7ad39a84",
+      "candidate": "r2-20261107-201000z-ordinary-ablations-ioc-cal",
+      "params": {
+        "CAL_MODE": 0
+      },
+      "metrics": {
+        "breach_penalty": 395.13,
+        "drawdown_sampled": 15795.0,
+        "fills": 3793,
+        "pnl": 37736.87,
+        "pnl_per_second": 16.771942527844285,
+        "traded_volume": 256464,
+        "worst_fold_pnl": -6103.0
+      },
+      "delta_pnl": 5034.000000000004,
+      "runtime_seconds": 9.655568500980735,
+      "actual_end_us": null,
+      "fit": "fixed",
+      "folds": [
+        {
+          "fold": 1,
+          "pnl": 11467.0,
+          "delta_pnl": 502.0
+        },
+        {
+          "fold": 2,
+          "pnl": -6103.0,
+          "delta_pnl": 0.0
+        },
+        {
+          "fold": 3,
+          "pnl": 4223.87,
+          "delta_pnl": 1175.0
+        },
+        {
+          "fold": 4,
+          "pnl": 11837.0,
+          "delta_pnl": 845.0
+        },
+        {
+          "fold": 5,
+          "pnl": 16312.0,
+          "delta_pnl": 2512.0
+        }
+      ]
+    },
+    {
+      "run": "20261107T201407761468Z-442edae6e6f8",
+      "candidate": "r2-20261107-201000z-ordinary-ablations-ioc-all",
+      "params": {
+        "CAL_MODE": 0,
+        "OPPQ_LO": 0,
+        "TSL_MIN_US": 0
+      },
+      "metrics": {
+        "breach_penalty": 150.0,
+        "drawdown_sampled": 13263.0,
+        "fills": 3959,
+        "pnl": 41820.0,
+        "pnl_per_second": 18.586667005357043,
+        "traded_volume": 259334,
+        "worst_fold_pnl": -3403.0
+      },
+      "delta_pnl": 9117.130000000001,
+      "runtime_seconds": 8.413078571669757,
+      "actual_end_us": null,
+      "fit": "fixed",
+      "folds": [
+        {
+          "fold": 1,
+          "pnl": 11288.0,
+          "delta_pnl": 323.0
+        },
+        {
+          "fold": 2,
+          "pnl": -3403.0,
+          "delta_pnl": 2700.0
+        },
+        {
+          "fold": 3,
+          "pnl": 5755.0,
+          "delta_pnl": 2706.13
+        },
+        {
+          "fold": 4,
+          "pnl": 11967.0,
+          "delta_pnl": 975.0
+        },
+        {
+          "fold": 5,
+          "pnl": 16213.0,
+          "delta_pnl": 2413.0
+        }
+      ]
+    },
+    {
+      "run": "20261107T201408532730Z-832e7a1ab4f9",
+      "candidate": "r2-20261107-201000z-ordinary-ablations-rev02",
+      "params": {
+        "REVERT_K": 0.02
+      },
+      "metrics": {
+        "breach_penalty": 395.13,
+        "drawdown_sampled": 18225.0,
+        "fills": 3528,
+        "pnl": 26114.87,
+        "pnl_per_second": 11.606609100387098,
+        "traded_volume": 229409,
+        "worst_fold_pnl": -9265.0
+      },
+      "delta_pnl": -6588.0,
+      "runtime_seconds": 8.500588242895901,
+      "actual_end_us": null,
+      "fit": "fixed",
+      "folds": [
+        {
+          "fold": 1,
+          "pnl": 9957.0,
+          "delta_pnl": -1008.0
+        },
+        {
+          "fold": 2,
+          "pnl": -9265.0,
+          "delta_pnl": -3162.0
+        },
+        {
+          "fold": 3,
+          "pnl": 2923.87,
+          "delta_pnl": -125.0
+        },
+        {
+          "fold": 4,
+          "pnl": 9891.0,
+          "delta_pnl": -1101.0
+        },
+        {
+          "fold": 5,
+          "pnl": 12608.0,
+          "delta_pnl": -1192.0
+        }
+      ]
+    },
+    {
+      "run": "20261107T201409051654Z-8849e33ffc07",
+      "candidate": "r2-20261107-201000z-ordinary-ablations-rev05",
+      "params": {
+        "REVERT_K": 0.05
+      },
+      "metrics": {
+        "breach_penalty": 395.13,
+        "drawdown_sampled": 18291.0,
+        "fills": 3352,
+        "pnl": 21624.87,
+        "pnl_per_second": 9.611053508468085,
+        "traded_volume": 220387,
+        "worst_fold_pnl": -10140.0
+      },
+      "delta_pnl": -11078.0,
+      "runtime_seconds": 8.74703266005963,
+      "actual_end_us": null,
+      "fit": "fixed",
+      "folds": [
+        {
+          "fold": 1,
+          "pnl": 10192.0,
+          "delta_pnl": -773.0
+        },
+        {
+          "fold": 2,
+          "pnl": -10140.0,
+          "delta_pnl": -4037.0
+        },
+        {
+          "fold": 3,
+          "pnl": 2129.87,
+          "delta_pnl": -919.0
+        },
+        {
+          "fold": 4,
+          "pnl": 9062.0,
+          "delta_pnl": -1930.0
+        },
+        {
+          "fold": 5,
+          "pnl": 10381.0,
+          "delta_pnl": -3419.0
+        }
+      ]
+    }
+  ]
+}
