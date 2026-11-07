@@ -33,3 +33,7 @@ Proposed, not measured. Worker fills concrete hypothesis and predeclares alterna
 ## 3. Actual results
 
 Not run. Decision pending. Worker owns this report and experiment directory on isolated branch; main catalog integrated by parent. Exact model/effort and outcomes recorded per attempt.
+
+## Premeasurement commitment (2026-11-07, worker)
+
+Dominik Huml / gpt-6-astra / high. Test exactly one alternative: TAKE_TH_E=0.6 versus frozen baseline TAKE_TH_E=None (effective 0.4). All learned features and literals remain unchanged. Hypothesis: a 0.2 tick elevated-volatility cushion removes marginal aggressive adverse-selection losses. Success uses the registration gates above. No full-history weights, no coefficient OOS refit claim; original extraction/fit provenance remains unresolved. Fresh same-protocol baseline first; historical 181377 is not assumed comparable. Inspect one-second fold curves for concentration and sampled drawdown. Standard runner curves do not contain book depth or realized volatility; direct regime attribution requires separately observed regime state and will not be inferred from PnL volatility.

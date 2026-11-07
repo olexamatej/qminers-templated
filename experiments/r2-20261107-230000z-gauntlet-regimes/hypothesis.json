@@ -1,0 +1,7 @@
+{
+  "id": "r2-20261107-230000z-gauntlet-regimes",
+  "revision": 1,
+  "claim": "Raising only elevated-regime take margin from 0.4 to 0.6 reduces marginal aggressive losses and sampled drawdown.",
+  "rationale": "Fast-gated confidence already adjusts takes; elevated slow volatility with fast gate off still uses the calm 0.4 margin. A 0.2 tick cushion may improve adverse-selection tradeoff without changing forecast or inventory logic.",
+  "success_criterion": "Positive paired total delta; >=4/5 winning folds; no higher penalty; maximum sampled fold drawdown <=1.10 baseline."
+}
