@@ -121,7 +121,7 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [F35: standalone C004 a sizing kontrola](r1-20261107-135748z-c004-standalone/README.md) | [Hotovo](r1-20261107-135748z-c004-standalone/summary.json) | [Hotovo](r1-20261107-135748z-c004-standalone/summary.json) | [Hotovo](r1-20261107-135748z-c004-standalone/summary.json) | [Začleněno](r1-20261107-135748z-c004-standalone/summary.json) | neuvedeno | 4 |
 | [Maximum Round 1 gain: perfect-foresight oracle executed by the real simulator](r1-20261107-140335z-oracle-max-gain/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · xhigh | 0 |
 | [Short-biased HB1 maker (persistent short inventory target)](r1-20261107-151317z-short-bias/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padias · claude-opus-5-5 · low | 25 |
-| [Conditional short-only 1 s forecast taker](r1-20261107-151839z-short-flow-taker/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Conditional short-only 1 s forecast taker](r1-20261107-151839z-short-flow-taker/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padias · kimi · max | 4 |
 | [Subtractive ablation of the HB1 forecast](r1-20261107-152300z-hybrid-ablation/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Sweep fade: deep resting orders that catch and fade multi-level sweeps](r1-20261107-152413z-sweep-fade/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padias · claude-opus-5-5 · low | 5 |
 | [Wall pennying: quote in front of large visible resting orders](r1-20261107-152413z-wall-penny/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padias · claude-opus-5-5 · low | 4 |

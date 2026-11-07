@@ -1,0 +1,7 @@
+{
+  "claim": "When the existing causal v1 one-second mid forecast is below -1.0 tick, a one-lot short IOC at a one-tick-spread bid followed by an IOC cover after one second earns positive Round 1 train PnL versus no-trade.",
+  "id": "r1-20261107-151839z-short-flow-taker",
+  "rationale": "The rejected short-bias maker experiment explicitly identifies conditional shorting as the next hypothesis. Hybrid-mm's train-fitted forecast estimates movement over the execution horizon; restricting entries to strong negative predictions tests whether short exposure is profitable only when its expected fall covers both spread crossings. The forecast is reused without fitting and this experiment measures execution, not new forecast skill.",
+  "revision": 1,
+  "success_criterion": "Primary C001 (threshold 1.0) on locked Round 1 train only: PnL > identical no-trade baseline, penalty 0, sampled drawdown <= 5000, >=10 flat-to-flat position cycles, inventory within [-1,0] throughout, runtime <900 s. C002 threshold 0.8 and C003 threshold 0.6 are fixed sensitivity checks and cannot redefine primary success. No validation or test run and no promotion from train-only sensitivity selection."
+}
