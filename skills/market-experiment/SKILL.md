@@ -19,7 +19,7 @@ Every experiment records the **team member**, the exact **AI model ID** and the 
 
 ## Register, then isolate
 
-Choose an ID `r<round>-<UTC timestamp>-<method>`, for example `r1-20261107-130000z-order-flow-imbalance`; use `r0` for playground. Before measuring, register its initial `experiments/<id>/README.md` on `main`, copied from `experiments/TEMPLATE.md`. Fill the hypothesis, causal mechanism, baseline, data windows and success criterion. Run `python experiment.py catalog --write` to include the report in the generated index. Do not hand-write live status fields.
+Choose an ID `r<round>-<UTC timestamp>-<method>`, for example `r2-20261107-190000z-order-flow-imbalance` (current round is 2); use `r0` for playground. Before measuring, register its initial `experiments/<id>/README.md` on `main`, copied from `experiments/TEMPLATE.md`. Fill the hypothesis, causal mechanism, baseline, data windows and success criterion. Run `python experiment.py catalog --write` to include the report in the generated index. Do not hand-write live status fields.
 
 Use `python experiment.py doctor` to check environment/data, then `new <id> --dataset <hash> [--baseline <run-id>]` to generate editable drafts. `new` does not register claims, update the catalog, create branches or run anything. Fill the empty hypothesis fields, run `python experiment.py catalog --write`, commit report/index on main, develop the strategy on its experiment branch, then publish hypothesis/candidate drafts. Use `compare <candidate-run-id> --baseline <baseline-run-id> [--json]` for a table or machine-readable comparison of completed development runs; incompatible conditions and final/test runs are rejected. Keep strategy-level risk changes explicit even when engine settings match.
 

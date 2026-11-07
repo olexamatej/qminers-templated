@@ -16,19 +16,19 @@ Před srovnáváním použij `experiment.py compare`: různé limity pozice, vel
 
 ## Která data smíme použít
 
-Round 1 má pevně rozdělená data:
+Aktuální data jsou **Round 2** (`data/round2.csv.gz`, 100 minut) s pevným rozdělením:
 
 | Část | Čas v záznamu | Použití |
 | --- | --- | --- |
-| Trénovací | od začátku do 7 200 s | Vývoj a ladění |
-| Ověřovací | 7 200 až 9 600 s | Ověření vybrané varianty podle pravidel |
-| Testovací | od 9 600 s | Rezervováno pro závěrečné vyhodnocení |
+| Trénovací | od začátku do 3 600 s | Vývoj a ladění |
+| Ověřovací | 3 600 až 4 800 s | Ověření vybrané varianty podle pravidel |
+| Testovací | od 4 800 s | Rezervováno pro závěrečné vyhodnocení |
 
-Dokud je test uzavřený, nespouštěj cenovou analýzu ani strategii přes celý soubor. Podrobnosti jsou v [pravidlech rozdělení dat](ROUND1_SPLITS.cs.md) a [manifestu aktuálního datasetu](datasets/362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940.json). Starší dataset `dd4e00…` sloužil k vývoji a není to Round 1.
+Dokud je test uzavřený, nespouštěj cenovou analýzu ani strategii přes celý soubor. Podrobnosti jsou v [pravidlech rozdělení dat](ROUND2_SPLITS.cs.md) a [manifestu aktuálního datasetu](datasets/88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4.json).
 
-[Dosavadní přehled trhu a kontrola rozdělení 120/40/40 minut](r1-20261107-122600z-overview-splits/README.md) doporučují rozdělení ponechat. Analýza neotevřela rezervované části dat.
+**Round 1 je archivovaný** (`data/archive/round1_ARCHIVED_DO_NOT_USE.csv.gz`, [pravidla](ROUND1_SPLITS.cs.md)). Experimenty `r1-*` níže jsou historie na této pásce; jejich cesta `data/round1.csv` znamená archiv. Nový výzkum na něm nedělej, závěry z Round 1 ověř na Round 2 train. Starší dataset `dd4e00…` sloužil k vývoji a není to žádné kolo.
 
-**Upozornění na otevřenou rezervu:** pokus [queue-mm](r1-20261107-130600z-queue-mm/README.md) vznikl mimo tento workflow. Spustil své varianty, původní i současný `InventoryMarketMaker` a no-trade na ověřovací i testovací části Round 1 a čtyřikrát přes celý soubor (12:31–13:00 UTC, mimo runner). Pro tyto strategie test už není neviděný. Podrobný seznam běhů je v reportu.
+**Upozornění na otevřenou rezervu Round 1:** pokus [queue-mm](r1-20261107-130600z-queue-mm/README.md) vznikl mimo tento workflow. Spustil své varianty, původní i současný `InventoryMarketMaker` a no-trade na ověřovací i testovací části Round 1 a čtyřikrát přes celý soubor (12:31–13:00 UTC, mimo runner). Pro tyto strategie test už není neviděný. Podrobný seznam běhů je v reportu.
 
 <!-- experiment-catalog:begin -->
 ## Přehled experimentů
