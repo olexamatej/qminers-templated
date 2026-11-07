@@ -1,0 +1,44 @@
+[
+{
+"name": "r6_gap50",
+"params": {
+"CAL2_GAP_US": 50000
+}
+},
+{
+"name": "r6_gap200",
+"params": {
+"CAL2_GAP_US": 200000
+}
+},
+{
+"name": "r6_h05s",
+"params": {
+"CAL2_H_US": 500000
+}
+},
+{
+"name": "r6_h2s",
+"params": {
+"CAL2_H_US": 2000000
+}
+},
+{
+"name": "r6_s2low",
+"params": {
+"FAIR_K_S2": 0.15
+}
+},
+{
+"name": "r6_s2high",
+"params": {
+"FAIR_K_S2": 0.45
+}
+},
+{
+"name": "r6_hi12",
+"params": {
+"CAL2_HI": 1.2
+}
+}
+]
