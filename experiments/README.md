@@ -19,6 +19,11 @@ Registrované technické experimenty sú uvedené nižšie. Štartovacie príkla
 
 | ID / report | Metóda a parent / baseline | Vetva / kód | Stav / rozhodnutie | Výsledok a dôkazy | Povýšená stratégia |
 | --- | --- | --- | --- | --- | --- |
+| [r0-20261107-114338z-one-lot-passive](r0-20261107-114338z-one-lot-passive/README.md) | One-lot passive; parent/baseline: report | `experiments/r0-20261107-114338z-one-lot-passive` | planned / pending | not run | — |
+| [r0-20261107-114338z-passive-inventory-skew](r0-20261107-114338z-passive-inventory-skew/README.md) | Inventory participation skew; parent/baseline: report | `experiments/r0-20261107-114338z-passive-inventory-skew` | planned / pending | not run | — |
+| [r0-20261107-114338z-qi-withdrawal](r0-20261107-114338z-qi-withdrawal/README.md) | QI filter; parent/baseline: report | `experiments/r0-20261107-114338z-qi-withdrawal` | planned / pending | not run | — |
+| [r0-20261107-114338z-l1-ofi](r0-20261107-114338z-l1-ofi/README.md) | Standard L1 OFI; parent/baseline: report | `experiments/r0-20261107-114338z-l1-ofi` | planned / pending | not run | — |
+| [r0-20261107-114338z-market-trade-flow](r0-20261107-114338z-market-trade-flow/README.md) | Market-market signed flow; parent/baseline: report | `experiments/r0-20261107-114338z-market-trade-flow` | planned / pending | not run | — |
 | [r0-20261107-114016z-order-lifecycle](r0-20261107-114016z-order-lifecycle/README.md) | Lifecycle kontrakt; parent: nový kód; baseline: engine + očekávané stavy | `experiments/r0-20261107-114016z-order-lifecycle` | planned / pending | not run | — |
 | [r0-20261107-114016z-validation-harness](r0-20261107-114016z-validation-harness/README.md) | Validation harness; baseline: template 02a8a82 | experiments/r0-20261107-114016z-validation-harness | planned / pending | not run | — |
 
