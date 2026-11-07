@@ -14,6 +14,7 @@ Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou
 | [20261107T153445868475Z-9d0dd03500ea](../runs/20261107T153445868475Z-9d0dd03500ea/outcome.json) | r1-20261107-160800z-native-port-glft-ofi-B000 | olexamatej · gpt-6.1-sol · medium | 362e8208 / train | Dokončeno | 0 | 0 | 0 |
 | [20261107T153459949728Z-157a592631ca](../runs/20261107T153459949728Z-157a592631ca/request.json) | r1-20261107-160800z-native-port-glft-ofi-C001 | olexamatej · gpt-6.1-sol · medium | 362e8208 / train | Nedokončeno | — | — | — |
 | [20261107T153708407076Z-e271ab9c466a](../runs/20261107T153708407076Z-e271ab9c466a/outcome.json) | r1-20261107-160800z-native-port-glft-ofi-B000 | olexamatej · gpt-6.1-sol · medium | 362e8208 / validation | Dokončeno | 0 | 0 | 0 |
+| [20261107T153927078972Z-fdb1b42acc39](../runs/20261107T153927078972Z-fdb1b42acc39/request.json) | r1-20261107-160800z-native-port-glft-ofi-C002 | olexamatej · gpt-6.1-sol · medium | 362e8208 / train | Nedokončeno | — | — | — |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
