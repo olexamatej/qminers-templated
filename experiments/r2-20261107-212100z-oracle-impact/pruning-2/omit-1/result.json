@@ -1,0 +1,18 @@
+{
+  "omitted_cycles": 1,
+  "result": {
+    "fills": 4310,
+    "traded_volume": 385264,
+    "inventory": 0,
+    "cash": 1622763.0,
+    "mark_price": 9689.0,
+    "breach_penalty": 280028.14,
+    "pnl": 1342734.8599999999,
+    "pnl_se": 166527.68872853814,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 575
+  },
+  "strategy_sha256": "ad41edb3ac13844e1931f57a6c7e35a654a03c94eedc292dbf7bc924d41741e8"
+}

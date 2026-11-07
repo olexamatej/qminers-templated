@@ -1,5 +1,6 @@
 """IOC-only full-tape hindsight replanning on actual conditional books."""
 import argparse
+import gc
 import hashlib
 import json
 import pickle
@@ -84,6 +85,7 @@ def main():
     parser.add_argument('--reference',type=Path,required=True)
     parser.add_argument('--data',type=Path,required=True)
     parser.add_argument('--round',required=True)
+    parser.add_argument('--serial',action='store_true')
     parser.add_argument('--grid-us',type=int,default=0)
     parser.add_argument('--weights',type=float,nargs='+',default=[1.,1.5,2.,3.])
     args=parser.parse_args();self_check()
@@ -98,15 +100,27 @@ def main():
     print('Collecting conditional books',str(args.reference),flush=True)
     ops,final,baseline=conditional_books(args.reference,tape,args.data)
     metadata=dict(reference=str(args.reference),reference_sha256=sha256(args.reference),baseline=baseline,
-                  slots=len(ops),grid_us=args.grid_us,command=sys.argv,config=CONFIG,data_sha256=sha256(args.data),
+                  slots=len(ops),grid_us=args.grid_us,serial=args.serial,command=sys.argv,config=CONFIG,data_sha256=sha256(args.data),
                   script_sha256=sha256(Path(__file__)),member='LufyCZ',model='gpt-6.1-sol',effort='high')
     (out/'reference.json').write_text(json.dumps(metadata,indent=2)+'\n')
     print('Reference',baseline['pnl'],len(ops),'slots',flush=True)
     for weight in args.weights:
+        gc.collect()
         start=time.monotonic();target=out/f'p{weight:g}';target.mkdir()
         store=PARENT['backward_ioc'](ops,final,tape['T'],1000,penalty_multiplier=weight)
         plan,alts=forward_plan(ops,store,1000)
-        policy=PARENT['RecordedOracle'](ops,store,tape['T'],1000,plan,alts)
+        policy_class=PARENT['RecordedOracle']
+        if args.serial:
+            class SerialOracle(policy_class):
+                def _predict(self,key,j,exclude=None):
+                    return self.inv
+                def on_order_book_change(self,snapshot,trades):
+                    if self.orders:
+                        self.idx+=1
+                        return
+                    super().on_order_book_change(snapshot,trades)
+            policy_class=SerialOracle
+        policy=policy_class(ops,store,tape['T'],1000,plan,alts)
         result=ExchangeSimulator(policy,SimulationConfig(**CONFIG)).run(args.data)
         assert result.inventory==policy.inv
         source=target/'strategy.py';PARENT['export'](policy.schedule,source)
@@ -116,6 +130,8 @@ def main():
                  schedule_orders=len(policy.schedule),strategy_sha256=sha256(source),standalone_exact_parity=True,
                  elapsed_seconds=time.monotonic()-start,reference_sha256=metadata['reference_sha256'])
         (target/'result.json').write_text(json.dumps(row,indent=2)+'\n');print(json.dumps(row),flush=True)
+        policy._ctx=None
         del store,policy
+        gc.collect()
 
 if __name__=='__main__':main()
