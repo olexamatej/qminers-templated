@@ -322,7 +322,8 @@ class Sources:
                     raise ValueError('Fill účetnictví nesouhlasí')
                 result.update(status='ověřeno', pnl=pnl, fills=fills)
                 return result
-            except FileNotFoundError:
+            except (FileNotFoundError, NotADirectoryError):
+                # A worker path from another machine (e.g. /home/... on macOS) is simply absent here.
                 continue
             except (ValueError, OSError, KeyError, TypeError, UnicodeError) as error:
                 result['status'] = str(error)
@@ -357,6 +358,21 @@ class Sources:
             previous = timestamp
             result.append(value)
         return result
+
+    def pinned_baselines(self):
+        """Team-declared reference run per dataset and split: {dataset: {split: run_id}}.
+
+        The dashboard shows it as the default baseline; a missing file means no default.
+        """
+        try:
+            value = read_json(self.base / 'baselines.json')
+            return {dataset: {split: checked_id(run) for split, run in splits.items()}
+                    for dataset, splits in value.items() if isinstance(splits, dict)}
+        except FileNotFoundError:
+            return {}
+        except (ValueError, OSError, AttributeError) as error:
+            self.errors.append(f'baselines.json nelze načíst: {error}')
+            return {}
 
     def hypotheses(self):
         result = []

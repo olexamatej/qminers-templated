@@ -103,8 +103,10 @@ def hypothesis_tree(sources, runs, state):
 def baseline_message(baseline, state):
     if state['split'] == 'test':
         return 'Výsledek testu už nelze použít k výběru. Final nemá Δ ani pořadí.'
+    if state.get('ref') == 'off':
+        return 'Baseline je vypnutá.'
     if not baseline:
-        return 'Vyber baseline běh — Δ se bez ní nepočítá. Baseline není vybrána automaticky.'
+        return 'Pro tento split není připnutá baseline. Vyber běh — Δ se bez ní nepočítá.'
     if baseline.status != 'completed':
         return 'Baseline není dokončená — Δ se nepočítá.'
     if baseline.split != state['split']:
@@ -136,14 +138,15 @@ def run_table(sources, runs, state, baseline, log_cache):
                 status += ' · podmíněné Δ'
             if run.status == 'completed' and log_cache[run.id]['status'] != 'ověřeno':
                 status += ' · bez křivky'
+            is_baseline = baseline and baseline.id == run.id
             cells = [html.Td([link(run_name(run), state, run=run.id),
-                             html.Small('Baseline') if baseline and baseline.id == run.id else None]),
+                             html.Small('Baseline', className='baseline-tag') if is_baseline else None]),
                      html.Td(fmt(run.metrics.get('pnl')), className='number', **{'data-label': 'PnL'})]
             if active:
                 cells.append(html.Td(fmt(comparison.delta, True) if comparison else '—', className='number', **{'data-label': 'Δ baseline'}))
             cells += [html.Td(status, **{'data-label': 'Stav'}),
                       html.Td(fmt(run.metrics.get('breach_penalty')), className='number', **{'data-label': 'Penalizace'})]
-            row = html.Tr(cells, **{'data-run': run.id})
+            row = html.Tr(cells, className='baseline-row' if is_baseline else None, **{'data-run': run.id})
             (primary if run.status == 'completed' else archive).append(row)
     def table(rows):
         return html.Div(html.Table([html.Thead(html.Tr([html.Th(h) for h in heads])), html.Tbody(rows)], className='runs'), className='table-scroll')
@@ -184,9 +187,15 @@ def run_detail(sources, run, baseline, state, log_cache, dataset):
                notice('S baseline nelze srovnat. Viz Podrobnosti.') if comparison and comparison.level == 'incompatible' else None,
                notice('Penalizace ' + fmt(metrics['breach_penalty']) + ' tick·lot', True) if metrics.get('breach_penalty') else None,
                notice(STATUS[run.status] + ': ' + str(run.error or run.outcome.get('error', '')), True) if run.status != 'completed' else None]
+    # The curve is a visual reference on the same tape window; Δ above stays gated by `compare`.
+    same_window = baseline and baseline.id != run.id and (baseline.dataset, baseline.split) == (run.dataset, run.split)
+    baseline_logs = log_cache.get(baseline.id) if same_window else None
+    if baseline_logs and baseline_logs['status'] != 'ověřeno':
+        content.append(notice('Křivka baseline není dostupná: ' + baseline_logs['status']))
     if logs['status'] == 'ověřeno':
-        fig, _ = charts.pnl_chart(logs, log_cache.get(baseline.id) if comparable else None,
-                                  bounds(state, dataset, sources) if 't0_us' in state else None)
+        name = 'Baseline · ' + run_name(baseline) + ('' if comparable else ' · nesrovnatelná') if baseline else 'Baseline'
+        fig, _ = charts.pnl_chart(logs, baseline_logs, bounds(state, dataset, sources) if 't0_us' in state else None,
+                                  baseline_name=name)
         content.append(graph(fig, 'pnl-chart'))
     elif run.status == 'completed':
         content.append(notice('PnL křivka není dostupná: ' + logs['status']))
@@ -194,7 +203,7 @@ def run_detail(sources, run, baseline, state, log_cache, dataset):
                 html.P('Bez obchodů; PnL je konstantní 0.' if metrics.get('own_fill_events') == 0 else 'Závěr zatím nebyl zaznamenán.', className='muted'),
                 html.Nav([link('Obchody na trhu →', state, tab='trh', overlay=run.id, t0_us=run.request.get('segment', {}).get('start_us'),
                                t1_us=run.request.get('segment', {}).get('end_us')) if run.status == 'completed' else None,
-                          link('Použít jako baseline', state, baseline=run.id) if run.status == 'completed' and run.split != 'test' else None]),
+                          link('Použít jako baseline', state, baseline=run.id, ref=None) if run.status == 'completed' and run.split != 'test' and not (baseline and baseline.id == run.id) else None]),
                 html.Details([html.Summary('Podrobnosti běhu'), *technical])]
     return html.Section(content, className='detail panel', **{'aria-label': 'Detail běhu'})
 
@@ -263,7 +272,9 @@ def create_app(root=None, logs_roots=(), baseline=None):
         html.Div([
             html.Label(['Dataset', dcc.Dropdown(id='dataset', clearable=False)]),
             html.Label(['Split', dcc.RadioItems(id='split', inline=True)]),
-            html.Label(['Baseline', dcc.Dropdown(id='baseline', placeholder='Vyber explicitní baseline')], id='baseline-control')
+            html.Div([html.Label(['Baseline', dcc.Dropdown(id='baseline', placeholder='Připnutá baseline splitu')]),
+                      dcc.Checklist(id='ref', options=[{'label': 'Zobrazit', 'value': 'on'}], value=['on'], className='baseline-switch')],
+                     id='baseline-control', className='baseline-control')
         ], className='controls primary-controls'),
         html.Div([
             html.Label(['Zobrazení', dcc.RadioItems(id='price-mode', options=[{'label': 'Svíčky', 'value': 'candles'}, {'label': 'Linie', 'value': 'line'}], value='candles', inline=True)]),
@@ -280,7 +291,7 @@ def create_app(root=None, logs_roots=(), baseline=None):
         dcc.Loading(html.Main(id='content'), type='dot', delay_show=250),
         html.Footer('Pouze čtení · lokální evidence · žádné spouštění, zápisy ani submission')
     ])
-    control_ids = ['tab', 'dataset', 'split', 'baseline', 'run', 'overlay', 't0_us', 't1_us']
+    control_ids = ['tab', 'dataset', 'split', 'baseline', 'ref', 'run', 'overlay', 't0_us', 't1_us']
     outputs = [Output('url', 'search'), Output('content', 'children'), Output('context-line', 'children')]
     outputs += [Output(name, 'value') for name in control_ids]
     outputs += [Output(name, 'options') for name in ('dataset', 'split', 'baseline', 'run', 'overlay')]
@@ -290,6 +301,8 @@ def create_app(root=None, logs_roots=(), baseline=None):
     @app.callback(outputs, inputs)
     def update(search, *values):
         control_values = dict(zip(control_ids, values[:len(control_ids)]))
+        # The checklist holds ['on'] or []; the URL only records the off state.
+        control_values['ref'] = None if 'on' in (control_values['ref'] or []) else 'off'
         candle = (values[-1] if values[-1] in ('30', '60', '300') else '60') if values[-2] != 'line' else None
         datasets = sources.datasets()
         runs = sources.runs(datasets)
@@ -311,6 +324,8 @@ def create_app(root=None, logs_roots=(), baseline=None):
                     return tuple([no_update] * len(outputs))
             else:
                 previous[trigger] = control_values[trigger]
+                if trigger == 'baseline' and control_values['baseline']:
+                    previous.pop('ref', None)
                 if trigger == 'split':
                     previous.pop('t0_us', None)
                     previous.pop('t1_us', None)
@@ -337,7 +352,8 @@ def create_app(root=None, logs_roots=(), baseline=None):
         market_tab = state['tab'] == 'trh'
         show = lambda yes: {} if yes else {'display': 'none'}
         line = ('Test zamčen' if dataset and any(s['name'] == 'test' for s in dataset['segments']) and not sources.opening(dataset) else '')
-        return tuple([encode(state), content, line] + [state.get(name) for name in control_ids] +
+        shown = state | {'ref': [] if state.get('ref') == 'off' else ['on']}
+        return tuple([encode(state), content, line] + [shown.get(name) for name in control_ids] +
                      [[{'label': d['name'].replace('replacement-tape-20261107', 'Vývojová páska · 7. 11.').replace('round-1-public-20261107', 'Round 1 · 7. 11.'), 'value': key} for key, d in datasets.items()], split_options,
                       options([r for r in completed if r.split == state.get('split') and r.split != 'test']), options(visible), options([r for r in completed if r.split == state.get('split')])] +
                      [show(not market_tab), show(market_tab), show(candle is not None), show(not market_tab), show(market_tab)])
