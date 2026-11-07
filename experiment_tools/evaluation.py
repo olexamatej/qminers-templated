@@ -34,7 +34,7 @@ class EvaluationSpec(Record):
     initial_train_fraction: float = Field(default=0.375, gt=0, lt=1)
     training_window_us: int | None = Field(default=None, gt=0)
     embargo_us: int = Field(default=0, ge=0)
-    fit: Literal['auto', 'fixed', 'hb25-ols-v1', 'hb8-ols-v1', 'hb8-flow-ewma-v1', 'hb8-winsor-v1', 'yx-policy-v1', 'yx-model-v1'] = 'auto'
+    fit: Literal['auto', 'fixed', 'hb25-ols-v1', 'hb8-ols-v1', 'hb8-flow-ewma-v1', 'hb8-winsor-v1', 'yx-policy-v1', 'yx-model-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2'] = 'auto'
     observe_execution: bool = False
     observe_forecast: bool = False
     # Required for explicitly frozen learned models; no coefficient-OOS claim.
@@ -85,7 +85,7 @@ def resolve_fit(source, spec):
     if spec.fit != 'auto':
         if spec.fit == 'fixed' and declared is not None and not spec.model_available_us:
             raise ValueError('A fixed learned model needs --model-available-us provenance')
-        if spec.fit == 'hb25-ols-v1' and tuple(declared or ()) != FEATURES:
+        if spec.fit in ('hb25-ols-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2') and tuple(declared or ()) != FEATURES:
             raise ValueError('HB25 fitter requires the exact supported 25-feature contract')
         if spec.fit == 'fixed':
             return spec.fit
@@ -96,7 +96,7 @@ def resolve_fit(source, spec):
     expected = '620bbb2752228f7b03c64c9d2fda6878b9c01de52d7749df03badff790e5e06f'
     if features_method is None or hashlib.sha256(ast.dump(features_method, include_attributes=False).encode()).hexdigest() != expected:
         raise ValueError('HB25 feature computation changed; update and verify its training adapter')
-    return 'hb25-ols-v1'
+    return spec.fit if spec.fit in ('hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2') else 'hb25-ols-v1'
 
 
 def run_evaluation(store, *, config, attribution, spec=None, timeout=900, fold_workers=None):
@@ -109,7 +109,7 @@ def run_evaluation(store, *, config, attribution, spec=None, timeout=900, fold_w
     dataset = store.dataset(candidate.dataset)
     folds = make_plan(dataset, spec)
     fit = resolve_fit(relative_file(store.root, candidate.strategy).read_text(), spec)
-    if fit == 'hb25-ols-v1' and any(k in candidate.params for k in ('COEF', 'INTERCEPT', 'COEF2')):
+    if fit in ('hb25-ols-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2') and any(k in candidate.params for k in ('COEF', 'INTERCEPT', 'COEF2')):
         raise ValueError('HB25 fitting conflicts with explicit coefficient overrides')
     if fit == 'yx-model-v1' and any(k in candidate.params for k in ('MODEL_ARTIFACT','COEF','INTERCEPT','COEF2')):
         raise ValueError('Take model fitting conflicts with learned or historical overrides')
@@ -227,7 +227,7 @@ def _run_fold(index):
     strategy = load_strategy_from_file(candidate.strategy, parameters=candidate.params)
     started = time.perf_counter()
     fit_cache = {'status': 'not-required'}
-    if plan['fit'] == 'hb25-ols-v1':
+    if plan['fit'] in ('hb25-ols-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2'):
         if tuple(strategy.FEATS) != hb25.FEATURES or getattr(strategy, 'COEF2', None) is not None:
             raise ValueError('HB25 fitting requires unchanged feature order and no second forecast')
         fitted_path, fit_cache = materialize('hb25-fit',
@@ -267,6 +267,11 @@ def _run_fold(index):
     else:
         publish(target / 'fit.json', json_bytes({'mode': 'fixed',
                 'model_available_us': plan['model_available_us'], 'coefficient_oos_claim': False}))
+    if plan['fit'] in ('hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2'):
+        from . import tox
+        toxicity = (tox.fit_v2 if plan['fit'] == 'hb25-ols-v1+tox-v2' else tox.fit)(fold, context['cache'], target)
+        for key in ('coef', 'intercept', 'mu', 'sd', 'tau'):
+            setattr(strategy, 'TOX_' + key.upper(), toxicity[key])
     engine = ExchangeSimulator(strategy, config)
     fit_seconds = time.perf_counter() - started
     observer = None
@@ -341,7 +346,7 @@ def worker(request_path, data_path, logs):
     cache = Path(logs) / 'training'
     caches = {'native': {'status': 'managed-by-build-native'}}
     training_inputs = None
-    if plan['fit'] in ('hb25-ols-v1', 'yx-policy-v1', 'yx-model-v1'):
+    if plan['fit'] in ('hb25-ols-v1', 'yx-policy-v1', 'yx-model-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2'):
         end_us = max(hi for f in folds for lo, hi in f.training)
         toolchain_inputs = None
         if 'build_native.py' in candidate.source_sha256:

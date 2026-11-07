@@ -1,0 +1,17 @@
+{
+  "based_on_runs": [
+    "20261107T202913430924Z-283e0ac760ad",
+    "20261107T202913449699Z-f4362ab1a83e",
+    "20261107T200914766696Z-cacbe697918a",
+    "20261107T200419379116Z-856547763c07",
+    "20261107T183344112005Z-a7af836057c5"
+  ],
+  "change_reason": "All policy findings so far come from the five expanding-WF windows [1350,3600) s; the train prefix [67,1350) s has never been scored for these variants (only market statistics used for VOL thresholds). Purged K-fold scores 720 s blocks over the whole train, giving out-of-discovery blocks 1-2 (block 2 overlaps F1 by 90 s). Also a mechanism test for EDGE2: does the gain come from not improving inside a wide spread?",
+  "claim": "(1) On purged-K-fold blocks 1 and 2, A (TSL0+EDGE2 1.5) and C (A+VOL21) beat TSL0, and C vs A shows whether vol gating adds outside discovery windows. (2) MAX_IMPROVE 0 on TSL0 reproduces most of the EDGE2 gain.",
+  "created_utc": "2026-11-07T20:34:19.806748+00:00",
+  "id": "r2-20261107-193000z-information-first",
+  "parent": "r2-20261107-193000z-information-first-r10",
+  "rationale": "Purged K-fold is a supplementary diagnostic (fits use future blocks; not deployment); comparisons are paired at the identical per-block HB25 fit. Expanding WF remains the benchmark. MAX_IMPROVE 0 is a one-constant variant of hb5_tsl0.",
+  "revision": 11,
+  "success_criterion": "(1) Descriptive with pre-stated reading: EDGE2 transfers outside discovery if A - TSL0 > 0 on both blocks 1 and 2; vol gating adds outside discovery if C - A > 0 on both blocks 1 and 2. (2) Expanding WF refit: MAX_IMPROVE 0 explains the EDGE2 mechanism if its gain over TSL0 >= 50% of A gain (>= 11461.68)."
+}

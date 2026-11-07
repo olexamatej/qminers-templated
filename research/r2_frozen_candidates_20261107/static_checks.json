@@ -1,0 +1,46 @@
+{
+  "hb5_frozen.py": {
+    "bytes": 29672,
+    "imports": [
+      "math",
+      "simulator.models",
+      "simulator.strategy"
+    ],
+    "pass": true,
+    "violations": [],
+    "within_1_MiB": true
+  },
+  "k1_frozen.py": {
+    "bytes": 32315,
+    "imports": [
+      "math",
+      "simulator.models",
+      "simulator.strategy"
+    ],
+    "pass": true,
+    "violations": [],
+    "within_1_MiB": true
+  },
+  "tsl0_frozen.py": {
+    "bytes": 29666,
+    "imports": [
+      "math",
+      "simulator.models",
+      "simulator.strategy"
+    ],
+    "pass": true,
+    "violations": [],
+    "within_1_MiB": true
+  },
+  "vol21_frozen.py": {
+    "bytes": 30706,
+    "imports": [
+      "math",
+      "simulator.models",
+      "simulator.strategy"
+    ],
+    "pass": true,
+    "violations": [],
+    "within_1_MiB": true
+  }
+}

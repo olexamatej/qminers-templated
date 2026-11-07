@@ -1,0 +1,596 @@
+{
+ "schema": "r2-information-first-graph-v1",
+ "updated_utc": "2026-11-07T21:19:34.680049+00:00",
+ "legend": {
+  "kind": "hypothesis | measurement | idea | debug",
+  "status": "open | running | supported | refuted | inconclusive | done",
+  "cost": "approximate wall-clock of the cheapest discriminating test"
+ },
+ "nodes": [
+  {
+   "id": "M0",
+   "kind": "measurement",
+   "title": "Ztrátová okna v train jsou stejná pro staré váhy (kontinuálně) i refit (WF)",
+   "status": "done",
+   "evidence": [
+    "../r2-20261107-183000z-top-three/runs/full-20261107T184256Z-hb5/pnl.csv",
+    "../runs/20261107T183344112005Z-a7af836057c5/outcome.json"
+   ],
+   "observation": "full fixed: [16214,-27405,-8395,15321,22691]; WF refit: [18840,-32968,-8679,13766,19036]; G full: [16407,-20332,-1414,14445,27386]",
+   "next": "F1, A1, I1 v oknech [1800,2700)"
+  },
+  {
+   "id": "S1",
+   "kind": "debug",
+   "title": "Chyba simulátoru/API/accountingu",
+   "mechanism": "Fill accounting nebo valuace neodpovídá cash+inv*mark",
+   "test": "Instrumentovaný == neinstrumentovaný PnL; rozklad PnL sečte na výsledek",
+   "cost": "1 train replay ~20 s",
+   "status": "done",
+   "evidence": [
+    "../../logs/r2if (lokální)",
+    "../../research/r2_information_first_20261107/instr_hb5.json"
+   ],
+   "next": "",
+   "observation": "Instrumentace neutrální 5/5 foldů (PnL = plain = WF). Rozklad PnL = edge + jump(fill→next callback mid) + inventory MTM + terminal − penalty, nevysvětleno 0.0 (F1, F2)."
+  },
+  {
+   "id": "F1",
+   "kind": "hypothesis",
+   "title": "Forecast na R2 špatně kalibrovaný nebo bez informace",
+   "mechanism": "FAIR_K*pred posouvá pasivní kotace; takes podle pred",
+   "test": "Offline OOS corr/sklon/R2 starých vah vs fold refit vs nula na WF oknech",
+   "cost": "market-only extrakce ~1 min + numpy",
+   "status": "forecast má ekonomickou hodnotu; chyby forecastu jako částečný zdroj ztrát nevyloučeny",
+   "evidence": [
+    "../runs/20261107T195721509522Z-23b03c962304",
+    "../runs/20261107T195721517284Z-aca7ee7d5ea0",
+    "../../research/r2_information_first_20261107/hb8_expert_stats.json"
+   ],
+   "next": "",
+   "observation": "R2 OOS R² HB25-R1: −0.8..+2.7 %, nejvyšší ve ztrátových foldech. Zero forecast −27842 (−42341 vs HB5, 5/5), bez skew −21242 (−35741, 5/5). Pozn.: nevylučuje, že část ztrát způsobují špatné predikce. Korekce 20:20: nulová ablace měří marginální hodnotu forecast-závislého chování, nevylučuje, že chybné predikce část ztrát způsobují."
+  },
+  {
+   "id": "A1",
+   "kind": "hypothesis",
+   "title": "Pasivní adverse selection v ztrátových oknech",
+   "mechanism": "Informovaný tok plní naše kotace před pohybem",
+   "test": "Markouty 0.1/1/5 s pasivních fills podle okna, increase/reduce",
+   "cost": "1 instrumentovaný replay",
+   "status": "supported (fold 2 vs 1)",
+   "evidence": [
+    "../../logs/r2if/hb5-f2/summary.json"
+   ],
+   "next": "",
+   "observation": "Pasivní markout 1 s: F2 −0.30 (at touch), −1.16 (behind); F1 +0.08. Inventory MTM F2 −73.5k vs F1 −28.1k; edge podobný (+66k/+57k). Same-event jump F2 −20.0k / F1 −12.4k."
+  },
+  {
+   "id": "I1",
+   "kind": "hypothesis",
+   "title": "Ztráta z inventory MTM v trendu, ne ze spread capture",
+   "mechanism": "Pozice drží ±100 během trendu; kotace přeskakují mezi hranami",
+   "test": "Rozklad PnL edge vs ∫inv dmid; epizody |inv|>=95",
+   "cost": "1 instrumentovaný replay",
+   "status": "refined",
+   "evidence": [],
+   "next": "",
+   "observation": "Ztráta je MTM, ale ne dlouhé držení: epizody |I|=100 medián 0.43 s, max 4 s; 562 přeskoků znaménka za 450 s; čas na limitu F2 58 % vs F1 55 %."
+  },
+  {
+   "id": "T1",
+   "kind": "hypothesis",
+   "title": "Takes (a gates TSL/OPPQ/CAL) ztrácejí",
+   "mechanism": "IOC podle pred; gates blokují/posouvají takes",
+   "test": "Take markouty; samostatné ablace gates",
+   "cost": "1 replay + 3 WF",
+   "status": "refuted; opak",
+   "evidence": [
+    "../runs/20261107T200006509819Z-b38a80e7a648",
+    "../runs/20261107T195628249786Z-b97c04caa0f2",
+    "../runs/20261107T195628230357Z-949dfb2f93e2",
+    "../../research/r2_take_gates_20261107/README.md"
+   ],
+   "next": "",
+   "observation": "Takes mají kladné markouty (F2 +1.02/+2.02 tick/lot 1/5 s). TSL0 +12553 (splnil kritérium), CAL0 +10949 (penalta +150), OPPQ0 −395. TSL0+CAL0 39882.35 (+25383, 5/5, splnil i interakční kritérium vs TSL0). Instrumentace: MTM lepší ve 5/5 foldech, take lots 1.5–15×."
+  },
+  {
+   "id": "Q1",
+   "kind": "hypothesis",
+   "title": "Queue priority / cancel churn",
+   "mechanism": "Re-quote ztrácí pozici ve frontě",
+   "test": "top-of-book presence, cancel/send rate, ahead při fillu",
+   "cost": "1 instrumentovaný replay",
+   "status": "open",
+   "evidence": [],
+   "next": "",
+   "observation": "Top-of-book presence ~57-59 % na stranu v F1 i F2; cancels 3673 / sends 4334 (F2). Bez rozlišujícího rozdílu mezi foldy."
+  },
+  {
+   "id": "H8",
+   "kind": "idea",
+   "title": "HB8 (R1 vítěz): využitelné na R2, nebo R1-specific?",
+   "status": "refuted (R2 bez přínosu)",
+   "mechanism": "HB5 + U blend 50/50 + R expert admission; Z_TAKE_TH 0.9",
+   "test": "WF fixed: HB5 / R-only / U-only / U+R při TAKE_TH .85 + shipped .9",
+   "cost": "5 WF běhů ~1-3 min každý",
+   "evidence": [
+    "../../research/hb8_import_20261107/README.cs.md"
+   ],
+   "next": "",
+   "observation": "HB5 fixed 14498.87; R-only identický; U-only 13495.87; U+R .85 8903.87; shipped .9 9324.23."
+  },
+  {
+   "id": "H8-U",
+   "kind": "hypothesis",
+   "title": "U blend přenáší informaci na R2",
+   "status": "refuted (R2 bez přínosu)",
+   "test": "U-only vs HB5 fixed, TAKE_TH .85",
+   "cost": "1 WF",
+   "evidence": [],
+   "next": ""
+  },
+  {
+   "id": "H8-R",
+   "kind": "hypothesis",
+   "title": "R admission přepne na ALT ve ztrátových oknech a sníží ztrátu",
+   "status": "refuted (R2 bez přínosu)",
+   "test": "R-only vs HB5 fixed; podíl času alt>0.5 po oknech",
+   "cost": "1 WF + instrumentace",
+   "evidence": [],
+   "next": ""
+  },
+  {
+   "id": "H8-T",
+   "kind": "hypothesis",
+   "title": "Rozdíl shipped HB8 vs HB5 je částečně jen threshold .9",
+   "status": "refuted (R2 bez přínosu)",
+   "test": "shipped (U+R .9) vs U+R .85",
+   "cost": "1 WF",
+   "evidence": [],
+   "next": ""
+  },
+  {
+   "id": "S2",
+   "kind": "debug",
+   "title": "HB8 flags-off parita s HB5 na R2",
+   "status": "done",
+   "test": "krátké okno, přesná shoda PnL",
+   "cost": "~10 s",
+   "evidence": [],
+   "next": "",
+   "observation": "HB8 flags-off == HB5, fold 2 PnL −27092."
+  },
+  {
+   "id": "E1",
+   "kind": "hypothesis",
+   "title": "EDGE_RED=0 sníží MTM",
+   "status": "refuted",
+   "observation": "14718.87 (+220), horší nejhorší fold; objem +4.6 %",
+   "evidence": [
+    "../runs/20261107T195721509694Z-cfb76df3ec60",
+    "../../research/r2_inventory_reduction_20261107/README.md"
+   ]
+  },
+  {
+   "id": "D1",
+   "kind": "hypothesis",
+   "title": "Kotace za touchem jsou adverse (MAX_DEPTH)",
+   "status": "refuted",
+   "observation": "Na bázi TSL0+CAL0: depth1 −189, depth0 −12549. Negativní markout fillů ≠ ztrátová komponenta politiky.",
+   "evidence": [
+    "../runs/20261107T200152542433Z-bfbd6d936858",
+    "../runs/20261107T200152543792Z-c07f08dd9953"
+   ]
+  },
+  {
+   "id": "G1",
+   "kind": "measurement",
+   "title": "Fixed G a všechny V gates off",
+   "status": "done",
+   "observation": "G fixed 36278.97; gates0 38815.97 (penalta 735). V gates jsou na R2 škodlivé.",
+   "evidence": [
+    "../runs/20261107T200006509977Z-7942d7b11774",
+    "../runs/20261107T200006541291Z-19ced110392f"
+   ]
+  },
+  {
+   "id": "R1",
+   "kind": "hypothesis",
+   "title": "Zisk TSL0+CAL0 přenese i na R2 refit váhy",
+   "status": "refuted",
+   "test": "tsl0-cal0 --fit hb25-ols-v1 vs HB5 refit 9994.64",
+   "cost": "1 WF",
+   "observation": "TC refit +7424: 2/5 výher, penalta 1401 > 1009.36; TSL0 refit +21503: 2/5 výher, penalta 1125 > 1009.36. Obě předem daná kritéria přenosu nesplněna; CAL0 refit −5060.",
+   "evidence": [
+    "../runs/20261107T200311672107Z-2b87775cc9c5",
+    "../runs/20261107T200419379116Z-856547763c07",
+    "../runs/20261107T200419369590Z-36bbfc3af02b"
+   ]
+  },
+  {
+   "id": "B1",
+   "kind": "measurement",
+   "title": "Pasivní flipy proti forecastu jsou ve ztrátových foldech adverse",
+   "status": "done",
+   "observation": "1s markout −1.0..−1.6 při s·pred<0 (F2/F3), F1 ne",
+   "evidence": [
+    "../../research/r2_information_first_20261107/tests_A_B.txt"
+   ]
+  },
+  {
+   "id": "Z1",
+   "kind": "hypothesis",
+   "title": "Zabránit adverse pasivním flipům",
+   "status": "inconclusive",
+   "observation": "ORDER_SIZE 100 −1181; SIZE_K 1/MIN .5 +975, 3/5, penalta 675 > 545",
+   "evidence": [
+    "../runs/20261107T200543671846Z-28eccd0cbf74",
+    "../runs/20261107T200543668713Z-5aceeae7d5c8"
+   ]
+  },
+  {
+   "id": "V1",
+   "kind": "hypothesis",
+   "title": "Pasivní edge +1 tick při vysoké 10s volatilitě (VOL21)",
+   "status": "partly: vol gating value concentrated in discovery folds F2/F3; static EDGE2 explains ~52%",
+   "observation": "TSL0+VOL21 fixed 49542.00 (+22490 vs TSL0, 4/5), refit 75271.16 (+43774, všech 5 foldů kladných). Citlivost: VOL18 44587/65181, VOL36.5 53932/75868. Δ soustředěná ve F2/F3 (discovery foldy); F4/F5 fixed +361/−2410, refit −1623/+758.",
+   "evidence": [
+    "../runs/20261107T200914760734Z-bfdb92a2692a",
+    "../runs/20261107T200914766696Z-cacbe697918a",
+    "../runs/20261107T201043729251Z-72e5c9f7b4e1",
+    "../runs/20261107T201043727753Z-2581dacea96a",
+    "../runs/20261107T201043729007Z-578727910e56",
+    "../runs/20261107T201043749903Z-575900e47ab0",
+    "../../research/r2_information_first_20261107/test_vol.txt",
+    "../../research/r2_information_first_20261107/verify_volflag.json"
+   ],
+   "next": "Opus A falsifikace; Sol2 out-of-discovery F4/F5 premisa; Sol3 random-widening kontrola; Sol5 VOL_SIDE"
+  },
+  {
+   "id": "V2",
+   "kind": "measurement",
+   "title": "Náhodné rozšíření se stejnou duty a objemem (RAND20, refit)",
+   "status": "done: generické rozšíření vyvráceno",
+   "observation": "RAND20 24497.44 (−7000 vs TSL0); VOL21 lepší 5/5 foldů [+1764,+24392,+15466,+3401,+5750] při stejném objemu.",
+   "evidence": [
+    "../runs/20261107T201938388318Z-a4d861aef464"
+   ]
+  },
+  {
+   "id": "V3",
+   "kind": "measurement",
+   "title": "Která strana nese VOL zisk (refit)",
+   "status": "done: reducing/flip side",
+   "observation": "red-only 67491.15 (+35994 vs TSL0, 82 %); inc-only 39552.99 (+8055); obě 75271.16",
+   "evidence": [
+    "../runs/20261107T202128285890Z-5d361cd5c752",
+    "../runs/20261107T202128294173Z-35f0d29c0168",
+    "../../research/r2_vol_side_20261107/README.md"
+   ]
+  },
+  {
+   "id": "V4",
+   "kind": "measurement",
+   "title": "Out-of-discovery premisa F4/F5 (refit, Sol2)",
+   "status": "mixed",
+   "observation": "F4 high-vol pasivní −0.31/−0.73 (pass); F5 +0.32/+0.51 na 4.7k lotech (fail)",
+   "evidence": [
+    "../../research/r2_vol_oos_20261107/RESULTS.md"
+   ]
+  },
+  {
+   "id": "S3",
+   "kind": "debug",
+   "title": "Lifecycle/ordering simulátoru (Sol4)",
+   "status": "done: 5/5 PASS",
+   "observation": "5 ms, pending cancel fill jednou, modify FIFO, IOC+cancel bez duplicit, private fill před public snapshotem",
+   "evidence": [
+    "../../research/r2_lifecycle_probe_20261107/README.md"
+   ]
+  },
+  {
+   "id": "E2",
+   "kind": "hypothesis",
+   "title": "Statické EDGE2 1.5 (o tick dál při spread>1) vs volatilitní gating",
+   "status": "A supported and robust (EDGE2 1.0/2.0, additive with TSL0); vol gating over A not demonstrated",
+   "observation": "A 54420.87; B (VOL jen s1) 68657.00; C (VOL všude) 83142.00. C−A [+1266,+23354,+5486,−516,−869]; kritérium (≥4/5 & ΣF1F4F5>0) neprošlo. Rev10: EDGE2 1.0 +16999 (5/5 folds up), 2.0 +23736; HB5+EDGE2 +20688 (additive with TSL0).",
+   "evidence": [
+    "../runs/20261107T202913430924Z-283e0ac760ad",
+    "../runs/20261107T202913449788Z-8c457a36963d",
+    "../runs/20261107T202913449699Z-f4362ab1a83e",
+    "../../research/r2_opus_a_falsify_20261107/FINDINGS.md",
+    "../runs/20261107T203153574355Z-022cc5b6d2f3",
+    "../runs/20261107T203153591851Z-d4a9dd8c5bf4",
+    "../runs/20261107T203153598964Z-69663c116eac"
+   ]
+  },
+  {
+   "id": "T2",
+   "kind": "measurement",
+   "title": "Trend flag |net10s|>6 (WF)",
+   "status": "done",
+   "observation": "58628.03, +27131 vs TSL0 = Opus A replay; méně než VOL21 (+43774)",
+   "evidence": [
+    "../runs/20261107T203153618504Z-e8bc1853f0eb"
+   ]
+  },
+  {
+   "id": "N1",
+   "kind": "hypothesis",
+   "title": "NOFLIP_HI: ve vysoké vol. redukční kotace max |inv| (bez flipu)",
+   "status": "expanding inconclusive; PK prefix positive",
+   "observation": "expanding 49032.95 (+17535; mezi FAIL/PASS); PK +24546, bloky 1/2 +7438/+1135; E flip placebo MATCHING_INVALID: objem +10.43 % nad cílem; přínos výběru nepotvrzen",
+   "evidence": [
+    "../runs/20261107T203702510241Z-f76ae8ee306f",
+    "../runs/20261107T203702488759Z-2606e9e4d4b5",
+    "../../research/r2_noflip_hi_20261107/README.md",
+    "../../research/r2_opus_b_carry_20261107/README.md",
+    "../../research/r2_opus_e_k1_20261107/README.md"
+   ]
+  },
+  {
+   "id": "M1",
+   "kind": "hypothesis",
+   "title": "MAX_IMPROVE 0: nezlepšovat dovnitř širokého spreadu",
+   "status": "supported (post-hoc): 4/5 expanding, 5/5 PK",
+   "observation": "expanding 56524.41 (+25027; F4/F5 +8197/+3674); PK +23826, 5/5 bloků; E improve placebo PASS: Δ +25026.89 vs medián +4264 a max +16944.47, aggregate objem +1.43 %",
+   "evidence": [
+    "../runs/20261107T203420243873Z-54d732f88709",
+    "../runs/20261107T203702487195Z-07a8e40ec06a",
+    "../../research/r2_opus_e_k1_20261107/README.md"
+   ]
+  },
+  {
+   "id": "K1",
+   "kind": "hypothesis",
+   "title": "Kombinace MAX_IMPROVE 0 + NOFLIP",
+   "status": "inconclusive: placebo MATCHING_INVALID",
+   "observation": "Expanding 69160.35; revize 13 prošla svým vývojovým kritériem. Rozhodující placebo E: MATCHING_INVALID (redukční objem +13.07 % nad cílem); K1 není potvrzené ani vyvrácené. 97 % náskoku v pěti 60s blocích; prefix PK ovlivnil výběr.",
+   "evidence": [
+    "../runs/20261107T203857195521Z-9384d1d9921f",
+    "../runs/20261107T203857191109Z-b9b484338227",
+    "../../research/r2_opus_f_protocol_20261107/PROTOCOL.md",
+    "../../research/r2_opus_e_k1_20261107/README.md"
+   ],
+   "next": "Nepovyšovat K1; A1 testovací seedy neběžely. Dokončení vyžaduje povolené remote získání bucketů a matched baseline."
+  },
+  {
+   "id": "PK",
+   "kind": "measurement",
+   "title": "Purged K-fold prefix: doplňková diagnostika",
+   "status": "done",
+   "observation": "A, C, VOL21, TSL0: blok 1 +, blok 2 −; jen NOFLIP a MAX_IMPROVE 0 (a kombinace) kladné v obou; výběr K1 použil tyto bloky, proto nejde o nezávislé potvrzení K1",
+   "evidence": [
+    "../runs/20261107T203420218950Z-f2a5f31afd7b",
+    "../runs/20261107T203420219138Z-8a64a5153a93",
+    "../runs/20261107T203420278396Z-1ad9f4ac86ea",
+    "../runs/20261107T203420287788Z-d80db8b68069",
+    "../runs/20261107T203420301136Z-ee5998f6c1be"
+   ]
+  },
+  {
+   "id": "V14",
+   "kind": "measurement",
+   "title": "Spread-1 VOL mimo epizodu F2",
+   "status": "inconclusive",
+   "observation": "B−A mimo PK blok 3: +2027, kladné 2/4 bloků; většina efektu v bloku s epizodou F2. Doplňkový PK, nikoli nový expanding benchmark.",
+   "evidence": [
+    "../runs/20261107T205417000973Z-ff88833c3cf6",
+    "../../research/r2_report_qa_20261107/README.md"
+   ],
+   "next": "Nerozšiřovat tuning; dokončit již rozpracovanou falsifikaci K1."
+  },
+  {
+   "id": "K1-P",
+   "kind": "measurement",
+   "title": "K1 placebo: kontrola objemu neprošla",
+   "status": "inconclusive",
+   "observation": "10 skutečně různých seedů; 24/24 referenčních PnL shodných. MAX_IMPROVE PASS vůči aggregate placebu; K1 a NOFLIP MATCHING_INVALID. A1 100/150 kalibračních foldů, testovací seedy 0.",
+   "cost": "Dokončeno bez dalších ekonomických běhů; chybí remote buckety pro A1.",
+   "evidence": [
+    "../../research/r2_opus_e_k1_20261107/results/verification.json",
+    "../../research/r2_opus_e_k1_20261107/results/dispatch_stop.json",
+    "../../research/r2_opus_e_k1_20261107/README.md"
+   ],
+   "next": "Samostatný MAX_IMPROVE je lépe podložený mechanismus; žádná promotion ani holdout confirmation."
+  }
+ ],
+ "edges": [
+  [
+   "M0",
+   "F1"
+  ],
+  [
+   "M0",
+   "A1"
+  ],
+  [
+   "M0",
+   "I1"
+  ],
+  [
+   "M0",
+   "T1"
+  ],
+  [
+   "S1",
+   "A1"
+  ],
+  [
+   "S1",
+   "I1"
+  ],
+  [
+   "H8",
+   "H8-U"
+  ],
+  [
+   "H8",
+   "H8-R"
+  ],
+  [
+   "H8",
+   "H8-T"
+  ],
+  [
+   "S2",
+   "H8"
+  ],
+  [
+   "F1",
+   "H8-R"
+  ],
+  [
+   "F1",
+   "H8-U"
+  ],
+  [
+   "T1",
+   "D1"
+  ],
+  [
+   "A1",
+   "D1"
+  ],
+  [
+   "T1",
+   "R1"
+  ],
+  [
+   "T1",
+   "G1"
+  ],
+  [
+   "I1",
+   "E1"
+  ],
+  [
+   "A1",
+   "B1"
+  ],
+  [
+   "B1",
+   "Z1"
+  ],
+  [
+   "R1",
+   "Z1"
+  ],
+  [
+   "A1",
+   "V1"
+  ],
+  [
+   "V1",
+   "R1"
+  ],
+  [
+   "V1",
+   "V2"
+  ],
+  [
+   "V2",
+   "V3"
+  ],
+  [
+   "V1",
+   "V4"
+  ],
+  [
+   "S3",
+   "S1"
+  ],
+  [
+   "B1",
+   "V3"
+  ],
+  [
+   "V1",
+   "E2"
+  ],
+  [
+   "V2",
+   "E2"
+  ],
+  [
+   "V1",
+   "T2"
+  ],
+  [
+   "V3",
+   "N1"
+  ],
+  [
+   "E2",
+   "M1"
+  ],
+  [
+   "N1",
+   "K1"
+  ],
+  [
+   "M1",
+   "K1"
+  ],
+  [
+   "PK",
+   "K1"
+  ],
+  [
+   "PK",
+   "E2"
+  ],
+  [
+   "PK",
+   "V1"
+  ],
+  [
+   "V1",
+   "V14"
+  ],
+  [
+   "K1",
+   "K1-P"
+  ],
+  [
+   "M1",
+   "K1-P"
+  ],
+  [
+   "N1",
+   "K1-P"
+  ]
+ ],
+ "benchmark": {
+  "protocol": "R2 train expanding WF, hb25-ols-v1 refit, 5 folds, init 0.375",
+  "HB5": [
+   "20261107T183344112005Z-a7af836057c5",
+   9994.64
+  ],
+  "TSL0": [
+   "20261107T200419379116Z-856547763c07",
+   31497.52
+  ],
+  "TSL0+VOL21": [
+   "20261107T200914766696Z-cacbe697918a",
+   75271.16
+  ],
+  "note": "fixed-R1 results are history only (user scope 20:25 UTC)",
+  "TSL0+EDGE2 1.5 (A)": [
+   "20261107T202913430924Z-283e0ac760ad",
+   54420.87
+  ],
+  "TSL0+EDGE2 1.5+VOL21 (C)": [
+   "20261107T202913449699Z-f4362ab1a83e",
+   83142.0
+  ],
+  "TSL0+MAX_IMPROVE 0+NOFLIP": [
+   "20261107T203857195521Z-9384d1d9921f",
+   69160.35
+  ],
+  "TSL0+MAX_IMPROVE 0": [
+   "20261107T203420243873Z-54d732f88709",
+   56524.41
+  ]
+ }
+}

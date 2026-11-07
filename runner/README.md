@@ -25,6 +25,8 @@ Open `RUNNER_URL` in a browser for the live dashboard. It refreshes every two
 seconds with node CPU usage, per-thread activity, memory, load and saved jobs.
 The table scrolls within the screen; search or filter it, then select a job for
 its metadata, live fold progress, metrics, errors and available timing profiles.
+The Top PnL card shows the highest finite aggregate PnL among completed five-fold
+evaluations across all jobs, regardless of table filters. Select it for that job's details.
 Pause stops refreshes while inspecting a row. CPU and memory describe the whole
 allocated node, including compilation and preparation, rather than one strategy.
 `GET /status` provides the same authenticated telemetry as JSON.

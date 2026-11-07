@@ -1,0 +1,18 @@
+{
+  "fit": "hb25-ols-v1",
+  "fold": {
+    "fold": 1,
+    "method": "purged_kfold",
+    "training": [
+      [
+        720000053,
+        3600000000
+      ]
+    ],
+    "validation": [
+      67,
+      720000053
+    ]
+  },
+  "parent": "20261107T203420278396Z-1ad9f4ac86ea"
+}

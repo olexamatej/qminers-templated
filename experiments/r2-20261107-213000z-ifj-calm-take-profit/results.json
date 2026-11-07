@@ -1,0 +1,932 @@
+{
+  "summary": {
+    "baseline": {
+      "run": "20261107T213137426670Z-eed36d1c9e7e",
+      "pnl": 173027.0,
+      "penalty": 250.0,
+      "drawdown": 3311.0,
+      "folds": [
+        31808.0,
+        52505.0,
+        40641.0,
+        23242.0,
+        24831.0
+      ]
+    },
+    "parity_exact": true,
+    "completed": 27,
+    "total": 27,
+    "passed": [],
+    "beat_baseline": 0,
+    "grid": 26
+  },
+  "rows": [
+    {
+      "name": "baseline-vol",
+      "run": "20261107T213137426670Z-eed36d1c9e7e",
+      "params": {
+        "TAKE_SLIP_TH": 1.5
+      },
+      "status": "completed",
+      "pnl": 173027.0,
+      "delta": 0.0,
+      "fold_pnl": [
+        31808.0,
+        52505.0,
+        40641.0,
+        23242.0,
+        24831.0
+      ],
+      "fold_delta": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "paired_wins": 0,
+      "positive_folds": 5,
+      "penalty": 250.0,
+      "max_drawdown": 3311.0,
+      "fills": 4852,
+      "volume": 509513,
+      "passed": false
+    },
+    {
+      "name": "parent-plain",
+      "run": "20261107T213137429358Z-8fa4ae5135f0",
+      "params": {},
+      "status": "completed",
+      "pnl": 171682.0,
+      "delta": -1345.0,
+      "fold_pnl": [
+        31793.0,
+        51006.0,
+        40462.0,
+        23242.0,
+        25179.0
+      ],
+      "fold_delta": [
+        -15.0,
+        -1499.0,
+        -179.0,
+        0.0,
+        348.0
+      ],
+      "paired_wins": 1,
+      "positive_folds": 5,
+      "penalty": 250.0,
+      "max_drawdown": 3311.0,
+      "fills": 4856,
+      "volume": 509057,
+      "passed": false
+    },
+    {
+      "name": "disabled-parity",
+      "run": "20261107T213137519311Z-67bc74715108",
+      "params": {
+        "TAKE_SLIP_TH": 1.5
+      },
+      "status": "completed",
+      "pnl": 173027.0,
+      "delta": 0.0,
+      "fold_pnl": [
+        31808.0,
+        52505.0,
+        40641.0,
+        23242.0,
+        24831.0
+      ],
+      "fold_delta": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "paired_wins": 0,
+      "positive_folds": 5,
+      "penalty": 250.0,
+      "max_drawdown": 3311.0,
+      "fills": 4852,
+      "volume": 509513,
+      "passed": false
+    },
+    {
+      "name": "k1-t500-s0",
+      "run": "20261107T213137453253Z-88364fb96fff",
+      "params": {
+        "TAKE_SLIP_TH": 1.5,
+        "TP_K": 1,
+        "TP_US": 500000,
+        "TP_SCOPE": 0
+      },
+      "status": "completed",
+      "pnl": 159842.29,
+      "delta": -13184.71,
+      "fold_pnl": [
+        25328.29,
+        49282.0,
+        40077.0,
+        22215.0,
+        22940.0
+      ],
+      "fold_delta": [
+        -6479.709999999999,
+        -3223.0,
+        -564.0,
+        -1027.0,
+        -1891.0
+      ],
+      "paired_wins": 0,
+      "positive_folds": 5,
+      "penalty": 207.70999999999998,
+      "max_drawdown": 2991.0,
+      "fills": 5299,
+      "volume": 507706,
+      "passed": false
+    },
+    {
+      "name": "k1-t500-s1",
+      "run": "20261107T213137512334Z-f31d552edd70",
+      "params": {
+        "TAKE_SLIP_TH": 1.5,
+        "TP_K": 1,
+        "TP_US": 500000,
+        "TP_SCOPE": 1
+      },
+      "status": "completed",
+      "pnl": 99141.29000000001,
+      "delta": -73885.70999999999,
+      "fold_pnl": [
+        12599.29,
+        18047.0,
+        24778.0,
+        20525.0,
+        23192.0
+      ],
+      "fold_delta": [
+        -19208.71,
+        -34458.0,
+        -15863.0,
+        -2717.0,
+        -1639.0
+      ],
+      "paired_wins": 0,
+      "positive_folds": 5,
+      "penalty": 207.70999999999998,
+      "max_drawdown": 4925.000000000001,
+      "fills": 6475,
+      "volume": 564322,
+      "passed": false
+    },
+    {
+      "name": "k1-t1000-s0",
+      "run": "20261107T213137593724Z-496578d5e925",
+      "params": {
+        "TAKE_SLIP_TH": 1.5,
+        "TP_K": 1,
+        "TP_US": 1000000,
+        "TP_SCOPE": 0
+      },
+      "status": "completed",
+      "pnl": 158961.29,
+      "delta": -14065.71,
+      "fold_pnl": [
+        24135.29,
+        49462.0,
+        39792.0,
+        22817.0,
+        22755.0
+      ],
+      "fold_delta": [
+        -7672.709999999999,
+        -3043.0,
+        -849.0,
+        -425.0,
+        -2076.0
+      ],
+      "paired_wins": 0,
+      "positive_folds": 5,
+      "penalty": 257.71,
+      "max_drawdown": 2991.0,
+      "fills": 5561,
+      "volume": 510262,
+      "passed": false
+    },
+    {
+      "name": "k1-t1000-s1",
+      "run": "20261107T213137513322Z-f270b2ed6125",
+      "params": {
+        "TAKE_SLIP_TH": 1.5,
+        "TP_K": 1,
+        "TP_US": 1000000,
+        "TP_SCOPE": 1
+      },
+      "status": "completed",
+      "pnl": 93281.29000000001,
+      "delta": -79745.70999999999,
+      "fold_pnl": [
+        12019.29,
+        13077.0,
+        23031.0,
+        21631.0,
+        23523.0
+      ],
+      "fold_delta": [
+        -19788.71,
+        -39428.0,
+        -17610.0,
+        -1611.0,
+        -1308.0
+      ],
+      "paired_wins": 0,
+      "positive_folds": 5,
+      "penalty": 257.71,
+      "max_drawdown": 4320.0,
+      "fills": 6981,
+      "volume": 573732,
+      "passed": false
+    },
+    {
+      "name": "k1-t3000-s0",
+      "run": "20261107T213137475226Z-09044c49d904",
+      "params": {
+        "TAKE_SLIP_TH": 1.5,
+        "TP_K": 1,
+        "TP_US": 3000000,
+        "TP_SCOPE": 0
+      },
+      "status": "completed",
+      "pnl": 160806.29,
+      "delta": -12220.71,
+      "fold_pnl": [
+        25017.29,
+        48791.0,
+        41250.0,
+        23532.0,
+        22216.0
+      ],
+      "fold_delta": [
+        -6790.709999999999,
+        -3714.0,
+        609.0,
+        290.0,
+        -2615.0
+      ],
+      "paired_wins": 2,
+      "positive_folds": 5,
+      "penalty": 257.71,
+      "max_drawdown": 2991.0,
+      "fills": 5737,
+      "volume": 494830,
+      "passed": false
+    },
+    {
+      "name": "k1-t3000-s1",
+      "run": "20261107T213155947636Z-c413148bd9ee",
+      "params": {
+        "TAKE_SLIP_TH": 1.5,
+        "TP_K": 1,
+        "TP_US": 3000000,
+        "TP_SCOPE": 1
+      },
+      "status": "completed",
+      "pnl": 94927.29000000001,
+      "delta": -78099.70999999999,
+      "fold_pnl": [
+        12128.29,
+        13034.0,
+        24457.0,
+        22316.0,
+        22992.0
+      ],
+      "fold_delta": [
+        -19679.71,
+        -39471.0,
+        -16184.0,
+        -926.0,
+        -1839.0
+      ],
+      "paired_wins": 0,
+      "positive_folds": 5,
+      "penalty": 257.71,
+      "max_drawdown": 4320.0,
+      "fills": 7198,
+      "volume": 560240,
+      "passed": false
+    },
+    {
+      "name": "k1-t10000-s0",
+      "run": "20261107T213155940330Z-f2e12ef3ad06",
+      "params": {
+        "TAKE_SLIP_TH": 1.5,
+        "TP_K": 1,
+        "TP_US": 10000000,
+        "TP_SCOPE": 0
+      },
+      "status": "completed",
+      "pnl": 155754.29,
+      "delta": -17272.71,
+      "fold_pnl": [
+        24990.29,
+        48782.0,
+        40715.0,
+        23309.0,
+        17958.0
+      ],
+      "fold_delta": [
+        -6817.709999999999,
+        -3723.0,
+        74.0,
+        67.0,
+        -6873.0
+      ],
+      "paired_wins": 2,
+      "positive_folds": 5,
+      "penalty": 257.71,
+      "max_drawdown": 2811.0,
+      "fills": 5673,
+      "volume": 477442,
+      "passed": false
+    },
+    {
+      "name": "k1-t10000-s1",
+      "run": "20261107T213155960184Z-239dd088cfd9",
+      "params": {
+        "TAKE_SLIP_TH": 1.5,
+        "TP_K": 1,
+        "TP_US": 10000000,
+        "TP_SCOPE": 1
+      },
+      "status": "completed",
+      "pnl": 88486.29000000001,
+      "delta": -84540.70999999999,
+      "fold_pnl": [
+        12152.29,
+        13043.0,
+        23922.0,
+        22093.0,
+        17276.0
+      ],
+      "fold_delta": [
+        -19655.71,
+        -39462.0,
+        -16719.0,
+        -1149.0,
+        -7555.0
+      ],
+      "paired_wins": 0,
+      "positive_folds": 5,
+      "penalty": 257.71,
+      "max_drawdown": 4320.0,
+      "fills": 7126,
+      "volume": 541938,
+      "passed": false
+    },
+    {
+      "name": "k2-t500-s0",
+      "run": "20261107T213155941901Z-9a732c03e7bc",
+      "params": {
+        "TAKE_SLIP_TH": 1.5,
+        "TP_K": 2,
+        "TP_US": 500000,
+        "TP_SCOPE": 0
+      },
+      "status": "completed",
+      "pnl": 166273.0,
+      "delta": -6754.0,
+      "fold_pnl": [
+        26998.0,
+        50932.0,
+        40320.0,
+        23823.0,
+        24200.0
+      ],
+      "fold_delta": [
+        -4810.0,
+        -1573.0,
+        -321.0,
+        581.0,
+        -631.0
+      ],
+      "paired_wins": 1,
+      "positive_folds": 5,
+      "penalty": 200.0,
+      "max_drawdown": 2971.0,
+      "fills": 4888,
+      "volume": 482465,
+      "passed": false
+    },
+    {
+      "name": "k2-t500-s1",
+      "run": "20261107T213155944731Z-e1a8a1a94b1f",
+      "params": {
+        "TAKE_SLIP_TH": 1.5,
+        "TP_K": 2,
+        "TP_US": 500000,
+        "TP_SCOPE": 1
+      },
+      "status": "completed",
+      "pnl": 130671.0,
+      "delta": -42356.0,
+      "fold_pnl": [
+        17418.0,
+        32353.0,
+        32775.0,
+        23502.0,
+        24623.0
+      ],
+      "fold_delta": [
+        -14390.0,
+        -20152.0,
+        -7866.0,
+        260.0,
+        -208.0
+      ],
+      "paired_wins": 1,
+      "positive_folds": 5,
+      "penalty": 200.0,
+      "max_drawdown": 2971.0,
+      "fills": 5676,
+      "volume": 519527,
+      "passed": false
+    },
+    {
+      "name": "k2-t1000-s0",
+      "run": "20261107T213155942858Z-f5ce835bb730",
+      "params": {
+        "TAKE_SLIP_TH": 1.5,
+        "TP_K": 2,
+        "TP_US": 1000000,
+        "TP_SCOPE": 0
+      },
+      "status": "completed",
+      "pnl": 163941.0,
+      "delta": -9086.0,
+      "fold_pnl": [
+        27132.0,
+        50109.0,
+        40263.0,
+        24455.0,
+        21982.0
+      ],
+      "fold_delta": [
+        -4676.0,
+        -2396.0,
+        -378.0,
+        1213.0,
+        -2849.0
+      ],
+      "paired_wins": 1,
+      "positive_folds": 5,
+      "penalty": 200.0,
+      "max_drawdown": 2971.0,
+      "fills": 4794,
+      "volume": 460921,
+      "passed": false
+    },
+    {
+      "name": "k2-t1000-s1",
+      "run": "20261107T213155940710Z-24312e00fc2c",
+      "params": {
+        "TAKE_SLIP_TH": 1.5,
+        "TP_K": 2,
+        "TP_US": 1000000,
+        "TP_SCOPE": 1
+      },
+      "status": "completed",
+      "pnl": 123218.0,
+      "delta": -49809.0,
+      "fold_pnl": [
+        18302.0,
+        28281.0,
+        30790.0,
+        22900.0,
+        22945.0
+      ],
+      "fold_delta": [
+        -13506.0,
+        -24224.0,
+        -9851.0,
+        -342.0,
+        -1886.0
+      ],
+      "paired_wins": 0,
+      "positive_folds": 5,
+      "penalty": 200.0,
+      "max_drawdown": 2971.0,
+      "fills": 5780,
+      "volume": 503567,
+      "passed": false
+    },
+    {
+      "name": "k2-t3000-s0",
+      "run": "20261107T213155945905Z-664aa467a1e2",
+      "params": {
+        "TAKE_SLIP_TH": 1.5,
+        "TP_K": 2,
+        "TP_US": 3000000,
+        "TP_SCOPE": 0
+      },
+      "status": "completed",
+      "pnl": 161666.0,
+      "delta": -11361.0,
+      "fold_pnl": [
+        25526.0,
+        49102.0,
+        40264.0,
+        24396.0,
+        22378.0
+      ],
+      "fold_delta": [
+        -6282.0,
+        -3403.0,
+        -377.0,
+        1154.0,
+        -2453.0
+      ],
+      "paired_wins": 1,
+      "positive_folds": 5,
+      "penalty": 150.0,
+      "max_drawdown": 2971.0,
+      "fills": 4660,
+      "volume": 417681,
+      "passed": false
+    },
+    {
+      "name": "k2-t3000-s1",
+      "run": "20261107T213216662124Z-92c78cf2b0ae",
+      "params": {
+        "TAKE_SLIP_TH": 1.5,
+        "TP_K": 2,
+        "TP_US": 3000000,
+        "TP_SCOPE": 1
+      },
+      "status": "completed",
+      "pnl": 118232.0,
+      "delta": -54795.0,
+      "fold_pnl": [
+        17376.0,
+        24873.0,
+        29876.0,
+        22913.0,
+        23194.0
+      ],
+      "fold_delta": [
+        -14432.0,
+        -27632.0,
+        -10765.0,
+        -329.0,
+        -1637.0
+      ],
+      "paired_wins": 0,
+      "positive_folds": 5,
+      "penalty": 150.0,
+      "max_drawdown": 2971.0,
+      "fills": 5789,
+      "volume": 463681,
+      "passed": false
+    },
+    {
+      "name": "k2-t10000-s0",
+      "run": "20261107T213216654649Z-c6d43bd672e4",
+      "params": {
+        "TAKE_SLIP_TH": 1.5,
+        "TP_K": 2,
+        "TP_US": 10000000,
+        "TP_SCOPE": 0
+      },
+      "status": "completed",
+      "pnl": 149970.0,
+      "delta": -23057.0,
+      "fold_pnl": [
+        23897.0,
+        48263.0,
+        40152.0,
+        21771.0,
+        15887.0
+      ],
+      "fold_delta": [
+        -7911.0,
+        -4242.0,
+        -489.0,
+        -1471.0,
+        -8944.0
+      ],
+      "paired_wins": 0,
+      "positive_folds": 5,
+      "penalty": 150.0,
+      "max_drawdown": 3251.0,
+      "fills": 4318,
+      "volume": 372611,
+      "passed": false
+    },
+    {
+      "name": "k2-t10000-s1",
+      "run": "20261107T213216641258Z-855a24931850",
+      "params": {
+        "TAKE_SLIP_TH": 1.5,
+        "TP_K": 2,
+        "TP_US": 10000000,
+        "TP_SCOPE": 1
+      },
+      "status": "completed",
+      "pnl": 105495.0,
+      "delta": -67532.0,
+      "fold_pnl": [
+        15938.0,
+        23855.0,
+        29111.0,
+        19888.0,
+        16703.0
+      ],
+      "fold_delta": [
+        -15870.0,
+        -28650.0,
+        -11530.0,
+        -3354.0,
+        -8128.0
+      ],
+      "paired_wins": 0,
+      "positive_folds": 5,
+      "penalty": 150.0,
+      "max_drawdown": 3251.0,
+      "fills": 5434,
+      "volume": 418127,
+      "passed": false
+    },
+    {
+      "name": "k3-t500-s0",
+      "run": "20261107T213216661165Z-aed10c54faba",
+      "params": {
+        "TAKE_SLIP_TH": 1.5,
+        "TP_K": 3,
+        "TP_US": 500000,
+        "TP_SCOPE": 0
+      },
+      "status": "completed",
+      "pnl": 163921.0,
+      "delta": -9106.0,
+      "fold_pnl": [
+        27153.0,
+        50684.0,
+        40088.0,
+        22849.0,
+        23147.0
+      ],
+      "fold_delta": [
+        -4655.0,
+        -1821.0,
+        -553.0,
+        -393.0,
+        -1684.0
+      ],
+      "paired_wins": 0,
+      "positive_folds": 5,
+      "penalty": 200.0,
+      "max_drawdown": 3311.0,
+      "fills": 4689,
+      "volume": 470354,
+      "passed": false
+    },
+    {
+      "name": "k3-t500-s1",
+      "run": "20261107T213216770589Z-dc13a4526261",
+      "params": {
+        "TAKE_SLIP_TH": 1.5,
+        "TP_K": 3,
+        "TP_US": 500000,
+        "TP_SCOPE": 1
+      },
+      "status": "completed",
+      "pnl": 141221.0,
+      "delta": -31806.0,
+      "fold_pnl": [
+        24633.0,
+        36723.0,
+        34738.0,
+        22150.0,
+        22977.0
+      ],
+      "fold_delta": [
+        -7175.0,
+        -15782.0,
+        -5903.0,
+        -1092.0,
+        -1854.0
+      ],
+      "paired_wins": 0,
+      "positive_folds": 5,
+      "penalty": 200.0,
+      "max_drawdown": 3311.0,
+      "fills": 5187,
+      "volume": 495692,
+      "passed": false
+    },
+    {
+      "name": "k3-t1000-s0",
+      "run": "20261107T213216664323Z-d2fc6b8e9573",
+      "params": {
+        "TAKE_SLIP_TH": 1.5,
+        "TP_K": 3,
+        "TP_US": 1000000,
+        "TP_SCOPE": 0
+      },
+      "status": "completed",
+      "pnl": 158978.0,
+      "delta": -14049.0,
+      "fold_pnl": [
+        27219.0,
+        49478.0,
+        39021.0,
+        23098.0,
+        20162.0
+      ],
+      "fold_delta": [
+        -4589.0,
+        -3027.0,
+        -1620.0,
+        -144.0,
+        -4669.0
+      ],
+      "paired_wins": 0,
+      "positive_folds": 5,
+      "penalty": 200.0,
+      "max_drawdown": 3311.0,
+      "fills": 4397,
+      "volume": 434480,
+      "passed": false
+    },
+    {
+      "name": "k3-t1000-s1",
+      "run": "20261107T213216750989Z-ceb8739214e3",
+      "params": {
+        "TAKE_SLIP_TH": 1.5,
+        "TP_K": 3,
+        "TP_US": 1000000,
+        "TP_SCOPE": 1
+      },
+      "status": "completed",
+      "pnl": 128552.0,
+      "delta": -44475.0,
+      "fold_pnl": [
+        24063.0,
+        31030.0,
+        31753.0,
+        21544.0,
+        20162.0
+      ],
+      "fold_delta": [
+        -7745.0,
+        -21475.0,
+        -8888.0,
+        -1698.0,
+        -4669.0
+      ],
+      "paired_wins": 0,
+      "positive_folds": 5,
+      "penalty": 200.0,
+      "max_drawdown": 3311.0,
+      "fills": 5096,
+      "volume": 468410,
+      "passed": false
+    },
+    {
+      "name": "k3-t3000-s0",
+      "run": "20261107T213216770310Z-411a4ed8e722",
+      "params": {
+        "TAKE_SLIP_TH": 1.5,
+        "TP_K": 3,
+        "TP_US": 3000000,
+        "TP_SCOPE": 0
+      },
+      "status": "completed",
+      "pnl": 151584.0,
+      "delta": -21443.0,
+      "fold_pnl": [
+        23625.0,
+        48229.0,
+        38671.0,
+        21030.0,
+        20029.0
+      ],
+      "fold_delta": [
+        -8183.0,
+        -4276.0,
+        -1970.0,
+        -2212.0,
+        -4802.0
+      ],
+      "paired_wins": 0,
+      "positive_folds": 5,
+      "penalty": 50.0,
+      "max_drawdown": 3311.0,
+      "fills": 3985,
+      "volume": 364168,
+      "passed": false
+    },
+    {
+      "name": "k3-t3000-s1",
+      "run": "20261107T213236505993Z-f075882329ff",
+      "params": {
+        "TAKE_SLIP_TH": 1.5,
+        "TP_K": 3,
+        "TP_US": 3000000,
+        "TP_SCOPE": 1
+      },
+      "status": "completed",
+      "pnl": 116802.0,
+      "delta": -56225.0,
+      "fold_pnl": [
+        20492.0,
+        26851.0,
+        29810.0,
+        19444.0,
+        20205.0
+      ],
+      "fold_delta": [
+        -11316.0,
+        -25654.0,
+        -10831.0,
+        -3798.0,
+        -4626.0
+      ],
+      "paired_wins": 0,
+      "positive_folds": 5,
+      "penalty": 50.0,
+      "max_drawdown": 3311.0,
+      "fills": 4742,
+      "volume": 397812,
+      "passed": false
+    },
+    {
+      "name": "k3-t10000-s0",
+      "run": "20261107T213236488089Z-d75880778637",
+      "params": {
+        "TAKE_SLIP_TH": 1.5,
+        "TP_K": 3,
+        "TP_US": 10000000,
+        "TP_SCOPE": 0
+      },
+      "status": "completed",
+      "pnl": 129823.0,
+      "delta": -43204.0,
+      "fold_pnl": [
+        20538.0,
+        47336.0,
+        39887.0,
+        15988.0,
+        6074.0
+      ],
+      "fold_delta": [
+        -11270.0,
+        -5169.0,
+        -754.0,
+        -7254.0,
+        -18757.0
+      ],
+      "paired_wins": 0,
+      "positive_folds": 5,
+      "penalty": 100.0,
+      "max_drawdown": 3408.0,
+      "fills": 3532,
+      "volume": 297424,
+      "passed": false
+    },
+    {
+      "name": "k3-t10000-s1",
+      "run": "20261107T213236583770Z-8d665529284f",
+      "params": {
+        "TAKE_SLIP_TH": 1.5,
+        "TP_K": 3,
+        "TP_US": 10000000,
+        "TP_SCOPE": 1
+      },
+      "status": "completed",
+      "pnl": 86478.0,
+      "delta": -86549.0,
+      "fold_pnl": [
+        10163.0,
+        25316.0,
+        30185.0,
+        14564.0,
+        6250.0
+      ],
+      "fold_delta": [
+        -21645.0,
+        -27189.0,
+        -10456.0,
+        -8678.0,
+        -18581.0
+      ],
+      "paired_wins": 0,
+      "positive_folds": 5,
+      "penalty": 100.0,
+      "max_drawdown": 3408.0,
+      "fills": 4218,
+      "volume": 328542,
+      "passed": false
+    }
+  ]
+}

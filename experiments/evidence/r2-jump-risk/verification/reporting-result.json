@@ -1,0 +1,21 @@
+{
+  "member": "Dominik Huml",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "xhigh",
+  "unit_tests": {
+    "command": "PYTHONPATH=. .venv/bin/python -m unittest discover -s tests -p 'test_jump_risk_*.py' -v",
+    "tests": 9,
+    "exit_code": 0
+  },
+  "live_http_completed_job_reads": {
+    "count": 3,
+    "http_status": 200,
+    "new_jobs": 0,
+    "observed": "Each client poll persisted continuous full_tape unavailable/null and reset measured_segment with five folds and correct aggregate."
+  },
+  "source_sha256": {
+    "research/r2_jump_risk_20261107/report_economics.py": "d9299b71c312fbbce23cd8fc903406deda201e5d0216023954e205b1b3630f8d",
+    "research/r2_jump_risk_20261107/remote.py": "6280e75ead9103f429d2aa8741c733d0d80246991744bfe9ea72bd664e402ab3",
+    "tests/test_jump_risk_reporting.py": "2cb6107665530a1e7b6ea760e8b6d1d8f43ecea155476b8060ae35d709a00714"
+  }
+}

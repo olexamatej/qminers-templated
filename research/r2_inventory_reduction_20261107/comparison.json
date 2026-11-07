@@ -1,0 +1,103 @@
+{
+  "baseline": "/home/dev/.t3/worktrees/qminers-templated/research-r2-information-first/experiments/runs/20261107T193230405380Z-56e89ae94031",
+  "variant": "/home/dev/.t3/worktrees/qminers-templated/research-r2-information-first/experiments/runs/20261107T195721509694Z-cfb76df3ec60",
+  "source_and_protocol_match": true,
+  "strategy_sha256": "dc33044b9de28c30d41671b115d8463c51e429004d577fe2b5057b4c893b54a4",
+  "one_line_diff": [
+    "--- \n",
+    "+++ \n",
+    "@@ -96,7 +96,7 @@\n",
+    "     INV_SKEW = 0.0            # fair -= INV_SKEW * inventory (ticks per lot)",
+    "     TRACK_AHEAD = False",
+    "     EDGE_INC = 0.2            # spread-1 edge for the side that increases |inventory| (None = EDGE)",
+    "-    EDGE_RED = 0.1            # spread-1 edge for the side that reduces |inventory| (None = EDGE)",
+    "+    EDGE_RED = 0.0            # spread-1 edge for the side that reduces |inventory| (None = EDGE)",
+    "     EDGE2_INC = None          # same for spread >= 2 (None = EDGE2)",
+    "     EDGE2_RED = None",
+    "     QAWARE = False            # step back a touch quote that sits deep in the queue without forecast support"
+  ],
+  "status": "completed",
+  "folds": [
+    {
+      "pnl": 16820.0,
+      "traded_volume": 96132,
+      "breach_penalty": 199.99999999999997,
+      "fills": 978
+    },
+    {
+      "pnl": -27774.0,
+      "traded_volume": 115970,
+      "breach_penalty": 49.99999999999999,
+      "fills": 1181
+    },
+    {
+      "pnl": -8959.13,
+      "traded_volume": 100731,
+      "breach_penalty": 245.13,
+      "fills": 1065
+    },
+    {
+      "pnl": 13390.0,
+      "traded_volume": 86374,
+      "breach_penalty": 50.0,
+      "fills": 877
+    },
+    {
+      "pnl": 21242.0,
+      "traded_volume": 86646,
+      "breach_penalty": 0.0,
+      "fills": 848
+    }
+  ],
+  "baseline_folds": [
+    {
+      "pnl": 16207.0,
+      "traded_volume": 92904,
+      "breach_penalty": 199.99999999999997,
+      "fills": 918
+    },
+    {
+      "pnl": -27092.0,
+      "traded_volume": 110760,
+      "breach_penalty": 49.99999999999999,
+      "fills": 1120
+    },
+    {
+      "pnl": -10118.13,
+      "traded_volume": 95058,
+      "breach_penalty": 245.13,
+      "fills": 1001
+    },
+    {
+      "pnl": 13082.0,
+      "traded_volume": 83168,
+      "breach_penalty": 50.0,
+      "fills": 818
+    },
+    {
+      "pnl": 22420.0,
+      "traded_volume": 82512,
+      "breach_penalty": 0.0,
+      "fills": 797
+    }
+  ],
+  "totals": {
+    "pnl": 14718.87,
+    "traded_volume": 485853,
+    "breach_penalty": 545.13,
+    "fills": 4949
+  },
+  "baseline_totals": {
+    "pnl": 14498.87,
+    "traded_volume": 464402,
+    "breach_penalty": 545.13,
+    "fills": 4654
+  },
+  "delta": {
+    "pnl": 220.0,
+    "traded_volume": 21451,
+    "breach_penalty": 0.0,
+    "fills": 295
+  },
+  "fold_wins": 3
+}
