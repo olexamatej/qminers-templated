@@ -150,6 +150,11 @@ class HybridMarketMaker(BaseStrategy):
         self.take_vol = 0
         self.ahead = {}           # our order id -> market qty ahead of it at its price (last snapshot)
         self.diag = None          # research only: list of fill records when not None
+        # v4 features: newest market order id seen; touch-queue peaks since each price became the touch
+        self.maxid = 0
+        self.age = (0, 0)
+        self.pk_b = (0, 0)        # (price, peak qty)
+        self.pk_a = (0, 0)
 
     # ----------------------------------------------------------------- features
     def _features(self, now, b1, a1, bq, aq, bq2, aq2, nb, na, trades):
@@ -232,6 +237,22 @@ class HybridMarketMaker(BaseStrategy):
             nb2, nb3, na2, na3 = self.n23
             x = x + ((nb2 - na2) / (nb2 + na2 + 1), (nb3 - na3) / (nb3 + na3 + 1),
                      (nb + nb2 - na - na2) / (nb + nb2 + na + na2 + 1))
+        if len(self.COEF) > 28:
+            # v4: touch order-age imbalance, touch depletion vs peak, log order-count gap, ni cubed
+            pb, kb = self.pk_b
+            if pb != b1:
+                kb = bq
+            elif bq > kb:
+                kb = bq
+            self.pk_b = (b1, kb)
+            pa, ka = self.pk_a
+            if pa != a1:
+                ka = aq
+            elif aq > ka:
+                ka = aq
+            self.pk_a = (a1, ka)
+            ba, aa = self.age
+            x = x + (log1p(ba) - log1p(aa), bq / kb - aq / ka, log1p(nb) - log1p(na), ni * ni * ni)
         self.x = x
         p = self.INTERCEPT
         for c, xi in zip(self.COEF, x):
@@ -253,6 +274,17 @@ class HybridMarketMaker(BaseStrategy):
         nb = 0
         na = 0
         nb2 = nb3 = na2 = na3 = 0
+        v4 = len(self.COEF) > 28 and self.COEF[28] != 0.0
+        if v4:
+            mx = self.maxid
+            for book in (snapshot.bids, snapshot.asks):
+                for o in book:
+                    if o.owner == 'market':
+                        i = int(o.order_id)
+                        if i > mx:
+                            mx = i
+            self.maxid = mx
+            bage = aage = 0
         for o in snapshot.bids:
             if o.owner == 'market':
                 if b1 == 0:
@@ -260,6 +292,8 @@ class HybridMarketMaker(BaseStrategy):
                 if o.price == b1:
                     bq += o.quantity
                     nb += 1
+                    if v4:
+                        bage += (mx - int(o.order_id)) * o.quantity
                 elif o.price == b1 - 1:
                     bq2 += o.quantity
                     nb2 += 1
@@ -277,6 +311,8 @@ class HybridMarketMaker(BaseStrategy):
                 if o.price == a1:
                     aq += o.quantity
                     na += 1
+                    if v4:
+                        aage += (mx - int(o.order_id)) * o.quantity
                 elif o.price == a1 + 1:
                     aq2 += o.quantity
                     na2 += 1
@@ -303,6 +339,8 @@ class HybridMarketMaker(BaseStrategy):
             return
 
         self.n23 = (nb2, nb3, na2, na3)
+        if v4:
+            self.age = (bage // bq, aage // aq)
         pred, qi = self._features(now, b1, a1, bq, aq, bq2, aq2, nb, na, trades)
         self.pred = pred
         if self.rec is not None:

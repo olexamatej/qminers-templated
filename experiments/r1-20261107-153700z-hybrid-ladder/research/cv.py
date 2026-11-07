@@ -21,13 +21,15 @@ from harness import run_many  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 STRATEGY = str(HERE.parent / 'strategy.py')
-CV = [json.loads((PARENT / 'cv' / f'v3_coef_cv_f{k}.json').read_text()) for k in range(5)]
+CV = {'v3': [json.loads((PARENT / 'cv' / f'v3_coef_cv_f{k}.json').read_text()) for k in range(5)],
+      **{p.name.split('_coef_cv_f')[0]: [json.loads((HERE / 'cv' / p.name.replace('_f0.', f'_f{k}.')).read_text())
+                                          for k in range(5)] for p in (HERE / 'cv').glob('v4*_coef_cv_f0.json')}}
 
 
-def jobs_for(tag: str, params: dict, strategy: str = STRATEGY) -> list[dict]:
+def jobs_for(tag: str, params: dict, strategy: str = STRATEGY, coef: str = 'v3') -> list[dict]:
     out = []
     for k in range(5):
-        p = dict(params, COEF=tuple(CV[k]['coef']), INTERCEPT=CV[k]['intercept'])
+        p = dict(params, COEF=tuple(CV[coef][k]['coef']), INTERCEPT=CV[coef][k]['intercept'])
         out.append({'strategy': strategy, 'params': p, 'window': f'f{k}', 'tag': tag})
     return out
 
@@ -64,6 +66,7 @@ def main() -> None:
     ap.add_argument('--grid', default='{}')
     ap.add_argument('--params', default='{}')
     ap.add_argument('--base', action='store_true', help='also run the HB3 baseline (all new flags off)')
+    ap.add_argument('--coef', default='v3', choices=sorted(CV))
     ap.add_argument('--workers', type=int, default=10)
     ap.add_argument('--ledger', default=str(HERE / 'ledger' / 'cv.jsonl'))
     a = ap.parse_args()
@@ -75,7 +78,7 @@ def main() -> None:
     for combo in itertools.product(*(grid[k] for k in keys)):
         p = dict(fixed, **dict(zip(keys, combo)))
         label = ' '.join(f'{k}={v}' for k, v in p.items()) or 'cfg'
-        jobs += jobs_for(f'{a.tag} {label}'.strip(), p)
+        jobs += jobs_for(f'{a.tag} {label}'.strip(), p, coef=a.coef)
     results = run_many(jobs, a.workers)
     summarize(results, 'HB3', Path(a.ledger))
 
