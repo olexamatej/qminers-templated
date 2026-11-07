@@ -39,8 +39,18 @@ Archive complete learned weights/intercepts/blend, mask hash, counts, actual inf
 
 ## 3. Actual results
 
-**NEPOTVRDENÉ / not run.** Budget: synthetic/mechanical checks only, zero public data batches. Technical acceptance permits separate Zx6 registration; no promotion/submission or validation/test access.
+**Technical checks passed; adapter accepted, no PnL claim.** Budget: synthetic/mechanical checks only, zero public data batches. Technical acceptance permits separate Zx6 registration; no promotion/submission or validation/test access.
 
 | UTC | Member / model / effort | Attempt | Result |
 | --- | --- | --- | --- |
 | 2026-11-07T21:07:07.326947+00:00 | LufyCZ / gpt-6-astra / xhigh | Recipe preregistration | not run |
+
+### Completed technical evidence
+
+Five targeted fit tests pass on both native and Python reference. Twenty evaluator tests (including complete five-fold runner integration on a synthetic tape), seven workflow tests and twelve catalog tests pass. The native backend was explicitly asserted. Online 130-vector equality, same-timestamp endpoints, incomplete labels, future feature/label mutation outside the mask, whole-prefix history rejection, sparse R fallback, artifact dimensions and changed-source rejection are covered. Evidence in tests-*.txt and tests/test_hb8_fit.py; no Round2 economic batch ran. The recipe is explicit; auto remains unchanged.
+
+No claim of improved returns, callback performance or private-market generalization. Full public tape is already explored. Next: separately registered Zx6 remote fixed-HB8 vs complete-prefix-refit comparison, with a fresh same-source fixed control.
+
+| UTC | Member / model / effort | Attempt | Result |
+| --- | --- | --- | --- |
+| 2026-11-07T21:11:07+00:00 | LufyCZ / gpt-6-astra / xhigh | Synthetic fit/native/reference and runner tests | Passed; no economic measurement |
