@@ -668,7 +668,7 @@
     },
     "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Af95f6683-d2b1-4a4d-a23e-89f85888223c": {
       "experiment": "decision-gate",
-      "status": "running",
+      "status": "cancel_requested",
       "model": "gpt-6-luna",
       "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Af95f6683-d2b1-4a4d-a23e-89f85888223c",
       "options": [
@@ -680,7 +680,8 @@
           "id": "serviceTier",
           "value": "priority"
         }
-      ]
+      ],
+      "reason": "Coordinator directly completed narrowed C004 risk audit; block outputs accepted."
     }
   },
   "validation_cohort": "research/round1_execution_20261107/validation.frozen.json",
@@ -1445,11 +1446,32 @@
   "overview_alignment": "research/round1_execution_20261107/OVERVIEW_ALIGNMENT.cs.md",
   "user_priority": "converge on C004/T20 shortlist; no more train candidates or broad DAG completion",
   "dag_revision": "research/round1_execution_20261107/dag.revision2.json",
-  "convergence_gate": "actual C004 pending-risk and3-block diagnostic, task7 gate",
+  "convergence_gate": {
+    "state": "passed",
+    "evidence": "research/round1_execution_20261107/decision-gate/C004-risk.json",
+    "submission_checks": 40114,
+    "upper": 20,
+    "lower": -20,
+    "C004_blocks": [
+      28756,
+      29634,
+      29516
+    ]
+  },
   "test": "closed by latest user instruction; no final",
   "main_integration": {
     "full_campaign": "integrated by no-ff merge; no foreign dirty work present",
     "frozen_protocol": "selectively committed to main with threeconfigs and C004 run; no foreign file changed",
     "campaign_commit": "38dee63"
+  },
+  "validation_execution": {
+    "protocol": "research/round1_execution_20261107/validation.frozen.json",
+    "unique_configs_reserved": 3,
+    "global_limit": 12,
+    "status": "C004 and T20 launching; no-trade queued",
+    "replay_slots_reserved": 2,
+    "test": "closed",
+    "routing_amendment": "research/round1_execution_20261107/validation.routing.json",
+    "technical_failure": "environment mismatch before worker; retained failed attempt; no validation economics read"
   }
 }
