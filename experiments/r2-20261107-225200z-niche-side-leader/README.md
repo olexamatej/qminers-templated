@@ -21,7 +21,7 @@ Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky t
 | Parent coordinator | Dominik Huml / gpt-6.1-sol / xhigh |
 | Registrace | 2026-11-07, před novým měřením této vlny |
 | Baseline | research/ifj_niche_wave_20261107/baseline_181377.py SHA256 e20f087109b8fc9ef5e838a53705512c8c706fa824fd5cdde3c2534dce4b704e |
-| Branch | t3/c6f92c26; HEAD c9e03b8c834c69179d5002e200b9ee8f3311f8e8 |
+| Branch | t3/side-cohort-lead-lag (původní tool name t3/c6f92c26); start HEAD c9e03b8c834c69179d5002e200b9ee8f3311f8e8 |
 
 ## 1. Hypotéza
 
