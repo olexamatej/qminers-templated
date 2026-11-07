@@ -93,3 +93,12 @@ done
 The output path must not already exist. The builder applies pre-snapshot order updates that occurred after the snapshot's exchange timestamp, then reconstructs the book up to the window start. It represents observed trades as IOC orders when the indicated maker is known, and avoids replaying delayed aggressor order messages as new liquidity. Remaining source changes cancel and reinsert orders, losing queue priority; delayed aggressors with resting residuals are omitted. These approximations, rounded volume, exchange-feed timing, omitted market-order entries and skipped unknown makers make this a stress test, not a faithful fill or queue simulation.
 
 For these files, 112 of 119 BTC trades and all 42 ETH trades could be represented. In native no-trade replays, both best prices matched source-book checkpoints every ten seconds at 55/59 BTC checkpoints and 59/59 ETH checkpoints; prices **and sizes** matched at 42/59 and 56/59, respectively. These are sampled book checks, not a validation of historical execution. See `validation.json` and `manifest.json` for details. Full book snapshots may expose intermediate initialization states to strategy callbacks.
+
+To include both crypto tapes when comparing a strategy with the original ten:
+
+```bash
+.venv/bin/python tools/compare.py -s strategies/inventory_market_maker.py \
+  -d data/backtest_suite/*.csv data/crypto_backtest_suite/*.csv -j 1
+```
+
+Inspect each result independently; aggregated PnL mixes different tick and lot units.
