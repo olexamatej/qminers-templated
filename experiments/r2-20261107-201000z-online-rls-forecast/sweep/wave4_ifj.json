@@ -1,0 +1,5 @@
+[
+ {"name": "g1.5_all_lam.9995_b1", "params": {"RLS_ON": 1, "RLS_BLEND": 1.0, "RLS_LAM": 0.9995, "RLS_GATE": 1.5}},
+ {"name": "g1.45_all_lam.9995_b1", "params": {"RLS_ON": 1, "RLS_BLEND": 1.0, "RLS_LAM": 0.9995, "RLS_GATE": 1.45}},
+ {"name": "g1.35_all_lam.9995_b1", "params": {"RLS_ON": 1, "RLS_BLEND": 1.0, "RLS_LAM": 0.9995, "RLS_GATE": 1.35}}
+]
