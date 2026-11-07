@@ -22,11 +22,11 @@ export function FoldCurves({ series, runs, colors, dark }: Props) {
       const option: EChartsOption = {
         animation: false,
         tooltip: { trigger: 'axis' },
-        legend: { textStyle: { color: c.muted } },
+        legend: { top: 0, type: 'scroll', textStyle: { color: c.muted } },
         grid: { left: 70, right: 25, top: 40, bottom: 55 },
         xAxis: { type: 'value', min: Math.min(...bounds), max: Math.max(...bounds), axisLabel: { color: c.muted, formatter: clock }, splitLine: { show: false } },
         yAxis: { type: 'value', name: 'PnL', axisLabel: { color: c.muted }, splitLine: { lineStyle: { color: c.grid } } },
-        dataZoom: [{ type: 'inside' }, { type: 'slider', height: 18 }],
+        dataZoom: [{ type: 'inside' }, { type: 'slider', height: 18, bottom: 4 }],
         series: valid.map(({ run, curve }) => ({
           name: `${shortName(run.candidate)} · ${run.id}`, type: 'line', showSymbol: false,
           lineStyle: { color: colors[run.id], width: 1.5 }, itemStyle: { color: colors[run.id] },
