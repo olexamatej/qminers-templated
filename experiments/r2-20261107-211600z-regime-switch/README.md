@@ -262,3 +262,13 @@ Frozen [final/regime_ifj_joint5.py](final/regime_ifj_joint5.py) is byte-identica
 | UTC / attempt | Member / model / effort | Action | Result |
 | --- | --- | --- | --- |
 | 2026-11-07 23:00–23:04 / rounds 5–6 | LufyCZ / claude-opus-5-5 / xhigh | 18 + 4 configs on runner WF and full tape split early/late; freeze and CLI check | Selected 493118 full / 181306 WF |
+
+### Arena submission of the round-5/6 selection (user-requested, 2026-11-07 23:05 UTC)
+
+On the user's explicit request ("push it up and submit"), main was pushed to origin (fast-forward `c56823e4..c14dd8db`). [final/regime_ifj_joint5.py](final/regime_ifj_joint5.py) (SHA-256 `0ab937dde5557f2e2b65fb78608fcbda6aee7e6fbc9841266aaed54bece3b08e`, verified immediately before upload) was then submitted with `submit_strategy.py`, using the token from the main checkout's gitignored `.env`; the token was never printed. The arena returned `evaluationId` **`ce96df62-972f-4322-91f0-43b252baa001`** at 23:05 UTC.
+
+Pre-upload static scan: imports only `math`, `simulator.models` and `simulator.strategy`; no prohibited names or dunders except `__init__`; one class (`InsertFairMM`); 37832 bytes; the no-argument constructor loads with the selected constants. Local success does not prove server sandbox acceptance. Per the dashboard rules, the latest successful submission becomes the default Round 2 final. **The evaluation outcome and final selection must be checked on the dashboard.**
+
+| UTC / attempt | Member / model / effort | Action | Result |
+| --- | --- | --- | --- |
+| 2026-11-07 23:05 / push + arena submission | LufyCZ / claude-opus-5-5 / xhigh | Push main; upload regime_ifj_joint5.py (0ab937dd…) | evaluationId ce96df62-972f-4322-91f0-43b252baa001; outcome pending on dashboard |
