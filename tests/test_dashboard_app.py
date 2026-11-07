@@ -66,6 +66,12 @@ class AppTests(Fixture):
         self.assertNotIn('ref=', toggled['url']['search'])
         self.assertEqual(toggled['baseline']['value'], 'a')
 
+    def test_committed_baseline_curve_is_used_without_local_logs(self):
+        directory, request, outcome = self.make_run('pinned')
+        self.make_logs(directory, request, outcome, target=self.root / 'experiments/baseline-curves/pinned')
+        run = next(r for r in Sources(self.root).runs() if r.id == 'pinned')
+        self.assertEqual(Sources(self.root).logs(run)['status'], 'ověřeno')
+
     def test_baseline_curve_is_orange_under_the_candidate(self):
         from dashboard import charts
         logs = {'status': 'ověřeno', 'pnl': [{'timestamp_us': 0, 'pnl': 0}, {'timestamp_us': 10**6, 'pnl': 5}]}

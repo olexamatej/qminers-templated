@@ -287,7 +287,8 @@ class Sources:
         return result
 
     def log_paths(self, run):
-        paths = [self.root / 'logs' / 'experiments' / run.id]
+        # Committed curves (pnl.csv + fills.csv) of pinned baselines come first, so every checkout has them.
+        paths = [self.base / 'baseline-curves' / run.id, self.root / 'logs' / 'experiments' / run.id]
         command = run.request.get('worker_command', [])
         if isinstance(command, list) and command and isinstance(command[-1], str) and Path(command[-1]).is_absolute():
             path = Path(command[-1])
