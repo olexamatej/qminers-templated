@@ -10,6 +10,7 @@ import sys
 import time
 
 ROOT=Path.cwd()
+sys.path.insert(0, str(ROOT))
 CAMPAIGN=ROOT/'research/yx_20261107'
 ATTR=['--member','LufyCZ','--model','gpt-6-astra','--effort','xhigh']
 
@@ -69,7 +70,7 @@ def main():
     queue=json.loads((CAMPAIGN/'queue.json').read_text())
     assert len(queue)==65 and sum(r['stage']=='main' for r in queue)==45
     records=[]
-    for stage in ('controls','main','stress','crash'):
+    for stage in ('controls','stress','crash','main'):
         rows=[r for r in queue if r['stage']==stage]
         with ThreadPoolExecutor(max_workers=4) as pool:
             for future in as_completed([pool.submit(evaluate,row) for row in rows]):
