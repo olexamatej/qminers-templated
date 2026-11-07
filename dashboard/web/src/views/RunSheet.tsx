@@ -47,6 +47,10 @@ export function RunSheet({ dataset, id, metrics, definitions, eof, onClose }: Pr
               <p><span className="text-muted-foreground">Autor: </span>{run.author.member}
                 <span className="text-muted-foreground"> · {run.author.model} · {run.author.reasoning_effort}{run.author.estimated && ' (odhad)'}</span></p>
             )}
+            {run.author?.credited && (
+              <p><span className="text-muted-foreground">Původní autor: </span>{run.author.credited.member}
+                <span className="text-muted-foreground"> · {run.author.credited.model} · {run.author.credited.reasoning_effort}{run.author.credited.estimated && ' (odhad)'}</span></p>
+            )}
             {run.claim && <p><span className="text-muted-foreground">Hypotéza: </span>{run.claim}</p>}
             {run.error && <p className="text-destructive">{run.error}</p>}
             {run.warnings.map((w) => <p key={w} className="text-amber-600">{w}</p>)}

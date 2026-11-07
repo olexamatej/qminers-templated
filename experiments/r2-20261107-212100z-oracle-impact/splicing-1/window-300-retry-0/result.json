@@ -1,0 +1,42 @@
+{
+  "seconds": 300,
+  "retries": 0,
+  "chosen_experts": [
+    0,
+    4,
+    3,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    4,
+    4,
+    4,
+    4,
+    0,
+    2,
+    4,
+    4,
+    4,
+    4,
+    0
+  ],
+  "result": {
+    "fills": 5333,
+    "traded_volume": 519332,
+    "inventory": 0,
+    "cash": 2082441.0,
+    "mark_price": 9689.0,
+    "breach_penalty": 698797.6999999984,
+    "pnl": 1383643.3000000017,
+    "pnl_se": 174642.71721587473,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 1000
+  },
+  "strategy_sha256": "fdc105b0d55cdb334c51fab6c94dfd26318ebc8ef1f7acb093160fc4c1da69c4",
+  "standalone_exact_parity": true
+}

@@ -1,0 +1,808 @@
+{
+  "status": "completed",
+  "name": "hb5",
+  "original_result_exactly_matched": true,
+  "measured_events": 2193064,
+  "last_market_us": 5999996013,
+  "runtime_seconds": 29.41625405009836,
+  "result": {
+    "fills": 13368,
+    "traded_volume": 1310067,
+    "inventory": -29,
+    "cash": 224022.0,
+    "mark_price": 9690.0,
+    "breach_penalty": 937.7400000000001,
+    "pnl": -57925.74,
+    "pnl_se": 26385.916864485192,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 100
+  },
+  "strategy_stats": {
+    "sent": 49338,
+    "cancels": 40845,
+    "unwinds": 14,
+    "takes": 747,
+    "take_vol": 107360,
+    "open_orders": 2,
+    "inventory": -29,
+    "cal_r": 0.854
+  },
+  "midpoint_terminal_pnl": -57911.24,
+  "terminal_sweep_cost_vs_midpoint": 14.5,
+  "first_mid": 10000.0,
+  "last_mid": 9689.5,
+  "forecast": {
+    "samples": 57649,
+    "correlation": 0.07029484964609262,
+    "slope_through_origin": 0.5255954511926223,
+    "mean_prediction": -0.0008018643068672606,
+    "mean_target": -0.051536019705458895,
+    "mean_signed_move": 0.27020416659439017,
+    "calibration_ratio_median": 1.0,
+    "fraction_calibration_below_take_floor": 0.08865721868549324
+  },
+  "tail_forecast": {
+    "samples": 6679,
+    "correlation": 0.2648139326288132,
+    "slope_through_origin": 0.7255931932983627,
+    "mean_prediction": -0.009787515323500976,
+    "mean_target": -0.06587812546788441,
+    "mean_signed_move": 0.8302141039077706,
+    "calibration_ratio_median": 0.98311703786702,
+    "fraction_calibration_below_take_floor": 0.09642162000299447
+  },
+  "quote_markouts": [
+    {
+      "horizon_us": 100000,
+      "fill_events": 18976,
+      "quantity": 1202707,
+      "quantity_weighted_ticks": 0.2191294305263044
+    },
+    {
+      "horizon_us": 1000000,
+      "fill_events": 18969,
+      "quantity": 1202382,
+      "quantity_weighted_ticks": -0.12746947309590462
+    },
+    {
+      "horizon_us": 5000000,
+      "fill_events": 18966,
+      "quantity": 1202344,
+      "quantity_weighted_ticks": -0.09796780289168491
+    }
+  ],
+  "ioc_markouts": [
+    {
+      "horizon_us": 100000,
+      "fill_events": 1692,
+      "quantity": 107360,
+      "quantity_weighted_ticks": -0.14497485096870344
+    },
+    {
+      "horizon_us": 1000000,
+      "fill_events": 1692,
+      "quantity": 107360,
+      "quantity_weighted_ticks": 0.6668824515648286
+    },
+    {
+      "horizon_us": 5000000,
+      "fill_events": 1692,
+      "quantity": 107360,
+      "quantity_weighted_ticks": 0.7117222429210134
+    }
+  ],
+  "blocks": [
+    {
+      "minutes": [
+        0,
+        10
+      ],
+      "mid_change": -98.5,
+      "mean_inventory": 2.9746353855009513,
+      "mean_abs_inventory": 74.43409251847366,
+      "fraction_at_or_beyond_100": 0.5153685242161519,
+      "fraction_long": 0.5142667690931225,
+      "forecast": {
+        "samples": 5246,
+        "correlation": 0.13243643554669418,
+        "slope_through_origin": 0.7657309751434248,
+        "mean_prediction": -0.0009673345372512667,
+        "mean_target": -0.11904308044224171,
+        "mean_signed_move": 0.26448722836446814,
+        "calibration_ratio_median": 1.0,
+        "fraction_calibration_below_take_floor": 0.0
+      },
+      "tail_forecast": {
+        "samples": 566,
+        "correlation": 0.4804481693345082,
+        "slope_through_origin": 1.2237317370247571,
+        "mean_prediction": 0.008306843354024727,
+        "mean_target": -0.0008833922261484099,
+        "mean_signed_move": 0.9549469964664311,
+        "calibration_ratio_median": 1.0,
+        "fraction_calibration_below_take_floor": 0.0
+      },
+      "quote_markouts": [
+        {
+          "horizon_us": 100000,
+          "fill_events": 1870,
+          "quantity": 115581,
+          "quantity_weighted_ticks": 0.2176655332623874
+        },
+        {
+          "horizon_us": 1000000,
+          "fill_events": 1870,
+          "quantity": 115581,
+          "quantity_weighted_ticks": -0.06355283307810107
+        },
+        {
+          "horizon_us": 5000000,
+          "fill_events": 1870,
+          "quantity": 115581,
+          "quantity_weighted_ticks": 0.08331819243647312
+        }
+      ],
+      "ioc_markouts": [
+        {
+          "horizon_us": 100000,
+          "fill_events": 280,
+          "quantity": 17717,
+          "quantity_weighted_ticks": -0.1369024101145792
+        },
+        {
+          "horizon_us": 1000000,
+          "fill_events": 280,
+          "quantity": 17717,
+          "quantity_weighted_ticks": 0.6350962352542756
+        },
+        {
+          "horizon_us": 5000000,
+          "fill_events": 280,
+          "quantity": 17717,
+          "quantity_weighted_ticks": 0.03493819495399898
+        }
+      ]
+    },
+    {
+      "minutes": [
+        10,
+        20
+      ],
+      "mid_change": -26.5,
+      "mean_inventory": -0.8605911783333333,
+      "mean_abs_inventory": 77.73688779166666,
+      "fraction_at_or_beyond_100": 0.5443699416666666,
+      "fraction_long": 0.4943345433333333,
+      "forecast": {
+        "samples": 5823,
+        "correlation": 0.2646453409159606,
+        "slope_through_origin": 0.8672647487813011,
+        "mean_prediction": -0.0026760342180038132,
+        "mean_target": -0.039842005838914646,
+        "mean_signed_move": 0.26532715095311693,
+        "calibration_ratio_median": 1.0,
+        "fraction_calibration_below_take_floor": 0.0
+      },
+      "tail_forecast": {
+        "samples": 667,
+        "correlation": 0.5439122774166681,
+        "slope_through_origin": 0.9937414992393124,
+        "mean_prediction": 0.017229711902184808,
+        "mean_target": -0.010494752623688156,
+        "mean_signed_move": 0.7451274362818591,
+        "calibration_ratio_median": 1.0,
+        "fraction_calibration_below_take_floor": 0.0
+      },
+      "quote_markouts": [
+        {
+          "horizon_us": 100000,
+          "fill_events": 1476,
+          "quantity": 96044,
+          "quantity_weighted_ticks": 0.3975729873807838
+        },
+        {
+          "horizon_us": 1000000,
+          "fill_events": 1476,
+          "quantity": 96044,
+          "quantity_weighted_ticks": 0.2450543500895423
+        },
+        {
+          "horizon_us": 5000000,
+          "fill_events": 1476,
+          "quantity": 96044,
+          "quantity_weighted_ticks": 0.22135167215026447
+        }
+      ],
+      "ioc_markouts": [
+        {
+          "horizon_us": 100000,
+          "fill_events": 268,
+          "quantity": 17724,
+          "quantity_weighted_ticks": -0.19366395847438503
+        },
+        {
+          "horizon_us": 1000000,
+          "fill_events": 268,
+          "quantity": 17724,
+          "quantity_weighted_ticks": 0.5470266305574363
+        },
+        {
+          "horizon_us": 5000000,
+          "fill_events": 268,
+          "quantity": 17724,
+          "quantity_weighted_ticks": 0.4368652674339878
+        }
+      ]
+    },
+    {
+      "minutes": [
+        20,
+        30
+      ],
+      "mid_change": 37.5,
+      "mean_inventory": -3.585034665,
+      "mean_abs_inventory": 76.90754459833333,
+      "fraction_at_or_beyond_100": 0.5463311933333334,
+      "fraction_long": 0.4768206366666667,
+      "forecast": {
+        "samples": 5827,
+        "correlation": 0.06794957900841386,
+        "slope_through_origin": 0.416984928547696,
+        "mean_prediction": -0.026641561400829572,
+        "mean_target": 0.06950403295006007,
+        "mean_signed_move": 0.1563411704135919,
+        "calibration_ratio_median": 1.0,
+        "fraction_calibration_below_take_floor": 0.0
+      },
+      "tail_forecast": {
+        "samples": 698,
+        "correlation": 0.4183245327350724,
+        "slope_through_origin": 0.8454210799132418,
+        "mean_prediction": -0.07973963215155819,
+        "mean_target": 0.01862464183381089,
+        "mean_signed_move": 0.7951289398280802,
+        "calibration_ratio_median": 1.0,
+        "fraction_calibration_below_take_floor": 0.0
+      },
+      "quote_markouts": [
+        {
+          "horizon_us": 100000,
+          "fill_events": 1722,
+          "quantity": 108519,
+          "quantity_weighted_ticks": 0.3343239432726066
+        },
+        {
+          "horizon_us": 1000000,
+          "fill_events": 1722,
+          "quantity": 108519,
+          "quantity_weighted_ticks": 0.1805075608879551
+        },
+        {
+          "horizon_us": 5000000,
+          "fill_events": 1722,
+          "quantity": 108519,
+          "quantity_weighted_ticks": 0.23162303375445775
+        }
+      ],
+      "ioc_markouts": [
+        {
+          "horizon_us": 100000,
+          "fill_events": 217,
+          "quantity": 13903,
+          "quantity_weighted_ticks": -0.21916133208660002
+        },
+        {
+          "horizon_us": 1000000,
+          "fill_events": 217,
+          "quantity": 13903,
+          "quantity_weighted_ticks": 0.4757246637416385
+        },
+        {
+          "horizon_us": 5000000,
+          "fill_events": 217,
+          "quantity": 13903,
+          "quantity_weighted_ticks": 0.44727756599295115
+        }
+      ]
+    },
+    {
+      "minutes": [
+        30,
+        40
+      ],
+      "mid_change": -13.0,
+      "mean_inventory": 0.3101708633333333,
+      "mean_abs_inventory": 79.04837400666666,
+      "fraction_at_or_beyond_100": 0.5780442233333334,
+      "fraction_long": 0.49295288666666665,
+      "forecast": {
+        "samples": 5825,
+        "correlation": 0.13435557375977325,
+        "slope_through_origin": 1.0683080069628779,
+        "mean_prediction": -0.00021333343235045666,
+        "mean_target": -0.02763948497854077,
+        "mean_signed_move": 0.35948497854077255,
+        "calibration_ratio_median": 1.0,
+        "fraction_calibration_below_take_floor": 0.0
+      },
+      "tail_forecast": {
+        "samples": 602,
+        "correlation": 0.32740451163805995,
+        "slope_through_origin": 1.2642254507066981,
+        "mean_prediction": 0.026264869827293646,
+        "mean_target": 0.061461794019933555,
+        "mean_signed_move": 1.0730897009966778,
+        "calibration_ratio_median": 1.0,
+        "fraction_calibration_below_take_floor": 0.0
+      },
+      "quote_markouts": [
+        {
+          "horizon_us": 100000,
+          "fill_events": 1891,
+          "quantity": 124002,
+          "quantity_weighted_ticks": 0.15589264689279206
+        },
+        {
+          "horizon_us": 1000000,
+          "fill_events": 1891,
+          "quantity": 124002,
+          "quantity_weighted_ticks": -0.3161602232222061
+        },
+        {
+          "horizon_us": 5000000,
+          "fill_events": 1891,
+          "quantity": 124002,
+          "quantity_weighted_ticks": -0.43155352333026886
+        }
+      ],
+      "ioc_markouts": [
+        {
+          "horizon_us": 100000,
+          "fill_events": 268,
+          "quantity": 17096,
+          "quantity_weighted_ticks": -0.07867337388862893
+        },
+        {
+          "horizon_us": 1000000,
+          "fill_events": 268,
+          "quantity": 17096,
+          "quantity_weighted_ticks": 0.8846221338324755
+        },
+        {
+          "horizon_us": 5000000,
+          "fill_events": 268,
+          "quantity": 17096,
+          "quantity_weighted_ticks": 1.6572297613476836
+        }
+      ]
+    },
+    {
+      "minutes": [
+        40,
+        50
+      ],
+      "mid_change": 24.0,
+      "mean_inventory": -3.8668059066666665,
+      "mean_abs_inventory": 76.52971757,
+      "fraction_at_or_beyond_100": 0.53406168,
+      "fraction_long": 0.47482644166666665,
+      "forecast": {
+        "samples": 5821,
+        "correlation": 0.14392738040716344,
+        "slope_through_origin": 0.9551748885163344,
+        "mean_prediction": -0.015815225068642434,
+        "mean_target": 0.04131592509878028,
+        "mean_signed_move": 0.3215083319017351,
+        "calibration_ratio_median": 1.0,
+        "fraction_calibration_below_take_floor": 0.0
+      },
+      "tail_forecast": {
+        "samples": 719,
+        "correlation": 0.34589721285930547,
+        "slope_through_origin": 0.7803735404826715,
+        "mean_prediction": 0.006604801304991382,
+        "mean_target": 0.054242002781641166,
+        "mean_signed_move": 0.8553546592489569,
+        "calibration_ratio_median": 1.0,
+        "fraction_calibration_below_take_floor": 0.0
+      },
+      "quote_markouts": [
+        {
+          "horizon_us": 100000,
+          "fill_events": 1843,
+          "quantity": 114276,
+          "quantity_weighted_ticks": 0.26943102663726415
+        },
+        {
+          "horizon_us": 1000000,
+          "fill_events": 1843,
+          "quantity": 114276,
+          "quantity_weighted_ticks": -0.09021579334243411
+        },
+        {
+          "horizon_us": 5000000,
+          "fill_events": 1843,
+          "quantity": 114276,
+          "quantity_weighted_ticks": -0.1020380482340999
+        }
+      ],
+      "ioc_markouts": [
+        {
+          "horizon_us": 100000,
+          "fill_events": 186,
+          "quantity": 11940,
+          "quantity_weighted_ticks": -0.22449748743718592
+        },
+        {
+          "horizon_us": 1000000,
+          "fill_events": 186,
+          "quantity": 11940,
+          "quantity_weighted_ticks": 0.4847989949748744
+        },
+        {
+          "horizon_us": 5000000,
+          "fill_events": 186,
+          "quantity": 11940,
+          "quantity_weighted_ticks": 0.9581658291457287
+        }
+      ]
+    },
+    {
+      "minutes": [
+        50,
+        60
+      ],
+      "mid_change": 22.0,
+      "mean_inventory": 2.69357293,
+      "mean_abs_inventory": 76.95795530333334,
+      "fraction_at_or_beyond_100": 0.53122934,
+      "fraction_long": 0.5179994733333333,
+      "forecast": {
+        "samples": 5824,
+        "correlation": 0.08418849180678901,
+        "slope_through_origin": 0.5070272192958787,
+        "mean_prediction": 0.0018769385849557452,
+        "mean_target": 0.03502747252747253,
+        "mean_signed_move": 0.21651785714285715,
+        "calibration_ratio_median": 0.7067829335474313,
+        "fraction_calibration_below_take_floor": 0.06370192307692307
+      },
+      "tail_forecast": {
+        "samples": 754,
+        "correlation": 0.3142866694504193,
+        "slope_through_origin": 0.4398794584862512,
+        "mean_prediction": 0.006939801147300933,
+        "mean_target": 0.03779840848806366,
+        "mean_signed_move": 0.6730769230769231,
+        "calibration_ratio_median": 0.687586114570816,
+        "fraction_calibration_below_take_floor": 0.07294429708222812
+      },
+      "quote_markouts": [
+        {
+          "horizon_us": 100000,
+          "fill_events": 1687,
+          "quantity": 108848,
+          "quantity_weighted_ticks": 0.38682842128472733
+        },
+        {
+          "horizon_us": 1000000,
+          "fill_events": 1687,
+          "quantity": 108848,
+          "quantity_weighted_ticks": 0.15830332206379538
+        },
+        {
+          "horizon_us": 5000000,
+          "fill_events": 1687,
+          "quantity": 108848,
+          "quantity_weighted_ticks": 0.2572210789357636
+        }
+      ],
+      "ioc_markouts": [
+        {
+          "horizon_us": 100000,
+          "fill_events": 57,
+          "quantity": 3764,
+          "quantity_weighted_ticks": 0.15342720510095642
+        },
+        {
+          "horizon_us": 1000000,
+          "fill_events": 57,
+          "quantity": 3764,
+          "quantity_weighted_ticks": 1.0965727948990436
+        },
+        {
+          "horizon_us": 5000000,
+          "fill_events": 57,
+          "quantity": 3764,
+          "quantity_weighted_ticks": 0.7361849096705633
+        }
+      ]
+    },
+    {
+      "minutes": [
+        60,
+        70
+      ],
+      "mid_change": -363.0,
+      "mean_inventory": 7.340754125,
+      "mean_abs_inventory": 78.84133881166666,
+      "fraction_at_or_beyond_100": 0.564203645,
+      "fraction_long": 0.53194735,
+      "forecast": {
+        "samples": 5825,
+        "correlation": 0.0010892312922151641,
+        "slope_through_origin": -0.14292846230511344,
+        "mean_prediction": 0.10102235978705848,
+        "mean_target": -0.6177682403433477,
+        "mean_signed_move": 0.052103004291845494,
+        "calibration_ratio_median": 0.5355799653162379,
+        "fraction_calibration_below_take_floor": 0.3539914163090129
+      },
+      "tail_forecast": {
+        "samples": 696,
+        "correlation": 0.07562850339239964,
+        "slope_through_origin": 0.2942875727034862,
+        "mean_prediction": 0.2558075740779946,
+        "mean_target": -0.14583333333333334,
+        "mean_signed_move": 0.8584770114942529,
+        "calibration_ratio_median": 0.5082806778215961,
+        "fraction_calibration_below_take_floor": 0.3635057471264368
+      },
+      "quote_markouts": [
+        {
+          "horizon_us": 100000,
+          "fill_events": 2792,
+          "quantity": 174720,
+          "quantity_weighted_ticks": -0.03990670787545787
+        },
+        {
+          "horizon_us": 1000000,
+          "fill_events": 2792,
+          "quantity": 174720,
+          "quantity_weighted_ticks": -0.55581788003663
+        },
+        {
+          "horizon_us": 5000000,
+          "fill_events": 2792,
+          "quantity": 174720,
+          "quantity_weighted_ticks": -0.5583991529304029
+        }
+      ],
+      "ioc_markouts": [
+        {
+          "horizon_us": 100000,
+          "fill_events": 59,
+          "quantity": 3616,
+          "quantity_weighted_ticks": 0.06761615044247787
+        },
+        {
+          "horizon_us": 1000000,
+          "fill_events": 59,
+          "quantity": 3616,
+          "quantity_weighted_ticks": 1.1761615044247788
+        },
+        {
+          "horizon_us": 5000000,
+          "fill_events": 59,
+          "quantity": 3616,
+          "quantity_weighted_ticks": -0.09706858407079647
+        }
+      ]
+    },
+    {
+      "minutes": [
+        70,
+        80
+      ],
+      "mid_change": -103.0,
+      "mean_inventory": 5.315097888333334,
+      "mean_abs_inventory": 77.16015713833333,
+      "fraction_at_or_beyond_100": 0.535335035,
+      "fraction_long": 0.52516005,
+      "forecast": {
+        "samples": 5826,
+        "correlation": 0.1179956245773577,
+        "slope_through_origin": 0.7281926154151748,
+        "mean_prediction": 0.02554728700389639,
+        "mean_target": -0.17876759354617233,
+        "mean_signed_move": 0.2647614143494679,
+        "calibration_ratio_median": 1.0,
+        "fraction_calibration_below_take_floor": 0.08908341915550978
+      },
+      "tail_forecast": {
+        "samples": 655,
+        "correlation": 0.3611632915158693,
+        "slope_through_origin": 1.0126196038424984,
+        "mean_prediction": -0.03668124743049169,
+        "mean_target": -0.4687022900763359,
+        "mean_signed_move": 0.7908396946564885,
+        "calibration_ratio_median": 1.0,
+        "fraction_calibration_below_take_floor": 0.09923664122137404
+      },
+      "quote_markouts": [
+        {
+          "horizon_us": 100000,
+          "fill_events": 2023,
+          "quantity": 128433,
+          "quantity_weighted_ticks": 0.1973830713290198
+        },
+        {
+          "horizon_us": 1000000,
+          "fill_events": 2023,
+          "quantity": 128433,
+          "quantity_weighted_ticks": -0.057831709918790344
+        },
+        {
+          "horizon_us": 5000000,
+          "fill_events": 2023,
+          "quantity": 128433,
+          "quantity_weighted_ticks": -0.06316912320042356
+        }
+      ],
+      "ioc_markouts": [
+        {
+          "horizon_us": 100000,
+          "fill_events": 217,
+          "quantity": 12331,
+          "quantity_weighted_ticks": -0.1412294217824994
+        },
+        {
+          "horizon_us": 1000000,
+          "fill_events": 217,
+          "quantity": 12331,
+          "quantity_weighted_ticks": 0.8327791744384073
+        },
+        {
+          "horizon_us": 5000000,
+          "fill_events": 217,
+          "quantity": 12331,
+          "quantity_weighted_ticks": 1.086286594761171
+        }
+      ]
+    },
+    {
+      "minutes": [
+        80,
+        90
+      ],
+      "mid_change": 203.0,
+      "mean_inventory": 0.09694757333333333,
+      "mean_abs_inventory": 79.79222684,
+      "fraction_at_or_beyond_100": 0.57807549,
+      "fraction_long": 0.5101726366666667,
+      "forecast": {
+        "samples": 5824,
+        "correlation": 0.06279212140154883,
+        "slope_through_origin": 0.44568235488684743,
+        "mean_prediction": -0.0595476099840352,
+        "mean_target": 0.3119848901098901,
+        "mean_signed_move": 0.4100274725274725,
+        "calibration_ratio_median": 0.9341011328583707,
+        "fraction_calibration_below_take_floor": 0.00034340659340659343
+      },
+      "tail_forecast": {
+        "samples": 615,
+        "correlation": 0.211764563795897,
+        "slope_through_origin": 0.4257731158530002,
+        "mean_prediction": -0.20985463722625552,
+        "mean_target": -0.024390243902439025,
+        "mean_signed_move": 0.7837398373983739,
+        "calibration_ratio_median": 0.9211501735045826,
+        "fraction_calibration_below_take_floor": 0.0
+      },
+      "quote_markouts": [
+        {
+          "horizon_us": 100000,
+          "fill_events": 1586,
+          "quantity": 100725,
+          "quantity_weighted_ticks": 0.30460163812360386
+        },
+        {
+          "horizon_us": 1000000,
+          "fill_events": 1586,
+          "quantity": 100725,
+          "quantity_weighted_ticks": 0.10961528915363614
+        },
+        {
+          "horizon_us": 5000000,
+          "fill_events": 1586,
+          "quantity": 100725,
+          "quantity_weighted_ticks": 0.11007694216927277
+        }
+      ],
+      "ioc_markouts": [
+        {
+          "horizon_us": 100000,
+          "fill_events": 137,
+          "quantity": 9009,
+          "quantity_weighted_ticks": -0.1792096792096792
+        },
+        {
+          "horizon_us": 1000000,
+          "fill_events": 137,
+          "quantity": 9009,
+          "quantity_weighted_ticks": 0.4665889665889666
+        },
+        {
+          "horizon_us": 5000000,
+          "fill_events": 137,
+          "quantity": 9009,
+          "quantity_weighted_ticks": 0.6407481407481408
+        }
+      ]
+    },
+    {
+      "minutes": [
+        90,
+        100
+      ],
+      "mid_change": 7.0,
+      "mean_inventory": -1.668665596616223,
+      "mean_abs_inventory": 77.3245308365074,
+      "fraction_at_or_beyond_100": 0.5189317699682781,
+      "fraction_long": 0.4878585018197446,
+      "forecast": {
+        "samples": 5808,
+        "correlation": 0.06065423963983602,
+        "slope_through_origin": 0.5162941085851738,
+        "mean_prediction": -0.03072413398040092,
+        "mean_target": 0.003443526170798898,
+        "mean_signed_move": 0.39135674931129477,
+        "calibration_ratio_median": 0.4920016899404719,
+        "fraction_calibration_below_take_floor": 0.37138429752066116
+      },
+      "tail_forecast": {
+        "samples": 707,
+        "correlation": 0.26807450836753166,
+        "slope_through_origin": 0.7286405103347436,
+        "mean_prediction": -0.10842236098664808,
+        "mean_target": -0.1789250353606789,
+        "mean_signed_move": 0.8295615275813296,
+        "calibration_ratio_median": 0.5048983017081747,
+        "fraction_calibration_below_take_floor": 0.38330975954738333
+      },
+      "quote_markouts": [
+        {
+          "horizon_us": 100000,
+          "fill_events": 2086,
+          "quantity": 131559,
+          "quantity_weighted_ticks": 0.17209388943363815
+        },
+        {
+          "horizon_us": 1000000,
+          "fill_events": 2079,
+          "quantity": 131234,
+          "quantity_weighted_ticks": -0.48207019522379874
+        },
+        {
+          "horizon_us": 5000000,
+          "fill_events": 2076,
+          "quantity": 131196,
+          "quantity_weighted_ticks": -0.32052044269642366
+        }
+      ],
+      "ioc_markouts": [
+        {
+          "horizon_us": 100000,
+          "fill_events": 3,
+          "quantity": 260,
+          "quantity_weighted_ticks": -0.38461538461538464
+        },
+        {
+          "horizon_us": 1000000,
+          "fill_events": 3,
+          "quantity": 260,
+          "quantity_weighted_ticks": 1.0384615384615385
+        },
+        {
+          "horizon_us": 5000000,
+          "fill_events": 3,
+          "quantity": 260,
+          "quantity_weighted_ticks": 1.8076923076923077
+        }
+      ]
+    }
+  ]
+}

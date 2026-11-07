@@ -1,0 +1,13 @@
+{
+  "based_on_runs": [
+    "20261107T200006509819Z-b38a80e7a648"
+  ],
+  "change_reason": "TSL0+CAL0 passed both criteria and becomes the working base. R2 fold-2 diagnostics: passive fills placed behind the touch have the worst markouts (-1.16/-2.97 ticks/lot at 1/5 s on 13103 lots) versus -0.15 in profitable fold 1.",
+  "claim": "On the TSL0+CAL0 base, limiting passive quotes behind the touch (MAX_DEPTH 2->1 or 2->0) raises R2 train expanding-WF PnL by avoiding fills that occur only when price runs through.",
+  "created_utc": "2026-11-07T20:01:52.012187+00:00",
+  "id": "r2-20261107-193000z-information-first",
+  "parent": "r2-20261107-193000z-information-first-r3",
+  "rationale": "Behind-touch orders fill mostly when the touch is swept, an adverse-selection channel. Two one-constant variants; no other change.",
+  "revision": 4,
+  "success_criterion": "Versus TSL0+CAL0 run 20261107T200006509819Z-b38a80e7a648 (39882.35): higher total, >=3/5 paired wins, worst fold not below -20411.65, penalty <= 545.13 (HB5 risk ceiling). Otherwise archive. Development selection on exposed R2 train only."
+}

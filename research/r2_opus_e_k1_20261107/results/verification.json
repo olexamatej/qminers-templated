@@ -1,0 +1,214 @@
+{
+  "attribution": {
+    "member": "Dominik Huml",
+    "model": "gpt-6.1-sol",
+    "effort": "high"
+  },
+  "reference_pnl_equal": [
+    [
+      "tsl0",
+      "wf",
+      1,
+      18230.16
+    ],
+    [
+      "tsl0",
+      "wf",
+      2,
+      -16090.17
+    ],
+    [
+      "tsl0",
+      "wf",
+      3,
+      546.53
+    ],
+    [
+      "tsl0",
+      "wf",
+      4,
+      11446.0
+    ],
+    [
+      "tsl0",
+      "wf",
+      5,
+      17365.0
+    ],
+    [
+      "noimp",
+      "wf",
+      1,
+      15776.66
+    ],
+    [
+      "noimp",
+      "wf",
+      2,
+      -11607.17
+    ],
+    [
+      "noimp",
+      "wf",
+      3,
+      11673.0
+    ],
+    [
+      "noimp",
+      "wf",
+      4,
+      19642.92
+    ],
+    [
+      "noimp",
+      "wf",
+      5,
+      21039.0
+    ],
+    [
+      "noflip",
+      "wf",
+      1,
+      21027.16
+    ],
+    [
+      "noflip",
+      "wf",
+      2,
+      -6154.0
+    ],
+    [
+      "noflip",
+      "wf",
+      3,
+      6191.79
+    ],
+    [
+      "noflip",
+      "wf",
+      4,
+      10820.0
+    ],
+    [
+      "noflip",
+      "wf",
+      5,
+      17148.0
+    ],
+    [
+      "k1",
+      "wf",
+      1,
+      12664.66
+    ],
+    [
+      "k1",
+      "wf",
+      2,
+      661.79
+    ],
+    [
+      "k1",
+      "wf",
+      3,
+      15569.98
+    ],
+    [
+      "k1",
+      "wf",
+      4,
+      19755.92
+    ],
+    [
+      "k1",
+      "wf",
+      5,
+      20508.0
+    ],
+    [
+      "tsl0",
+      "pk",
+      1,
+      13974.58
+    ],
+    [
+      "tsl0",
+      "pk",
+      2,
+      25009.18
+    ],
+    [
+      "k1",
+      "pk",
+      1,
+      22065.43
+    ],
+    [
+      "k1",
+      "pk",
+      2,
+      27420.0
+    ]
+  ],
+  "reference_comparisons": 24,
+  "placebo_off_ast_equals_parent": true,
+  "source_sha256": {
+    "run.py": "279d0a5cbb75c2c8c02dea7eb8959bfa4a144ea1f9ce14cf774c013269037650",
+    "k1p.py": "7a6891cc2d88f3f71fe76ba11403f32c2724d7164afabb42498b4420853b7a35",
+    "batch.py": "830ddab679b2ad134b7f1b51263bdf3563ed07acade3027b583f64c044204d33",
+    "PREREG.md": "2678e872e4c457208eaf49775494f25c9921326c63c28f93428d719905dd945b",
+    "AMENDMENT_A1.md": "c2c5ebf57c6faf81119efd8ecf544476abdb2520002def23dc410a1a12db641b",
+    "original_k1_at_15334b52": "0c8f58b784d9a9cebfc4c5ec7969fed2c540abc1a4a2b2b78b0d4afa8b5291cd"
+  },
+  "randomization_masks_sha256": {
+    "20898": [
+      "f9d98f559a29c4f78a52064fdda5b66c265debdd5a08dd3886f4a56cffbb0a4d",
+      "12ec99c0a9f21189e33592d58b93d22a3af5e45b8d220dc88864ac612505a86c",
+      "5c9aa4ef0f761574185a116d49bda88e7744453db919080125c3731c0abb6877",
+      "f31544d22b08a9ecb24146daa25913ff27130c996e7dced4f76fceb40e7f20f4",
+      "93109cc1f4546213c7886493f335c76cc06e1da038913e533f3f1d7da03fca8a",
+      "94b033c8facaf6ee4134dcb65d8f89f4374f7532e4d0add4e19b59dafb47a050",
+      "22bb0af971faa9621394a9ff5c1cf3a636bbd24465ca8c57a61cb4907105f1ab",
+      "de267415288295b163c9df7f4f591acbd8f3a63efd8ef54421f87ae85a42afee",
+      "867565a1ed4601e17005ac9cb6c7cc27b0fbff837abd11457f694d21875dcf66",
+      "cbbbb1d04d0d1389f24386103267fdf2bb7e9d18f1f0da0210c9a3c60ed12f52"
+    ],
+    "32315": [
+      "fc329e38f4547277f4c9a9f5cce18741253c89531fde79035278282835b66396",
+      "3e5ddbc5455776d25a9ef2f36764130693e94cd12577342e2065aa96c3174200",
+      "6bd818cca6ddabd8850e789190442b38f3983bcd75f3e279dfe2a672bd09bb34",
+      "cd6127049e0231894bbc6fb3e7f4526b8fc3ea69d236db2b6eb9813be882452b",
+      "1f9d74c5f0d4f7b242b91dd80f003d2d84ed635ffa12504c029d1383d3fb4479",
+      "532040b327873c618532b1b59a4837588d8890f626c6175232a94a962737a10b",
+      "1e5f91a59b9085f4f2ebe9f7854ffe5b46e5dae49f800a3339583ed3d50d082b",
+      "179020c87eab6a54255114f86aeef79868230a268ef20018419cdbb892b571fe",
+      "756b4d593f384172268b987a9a05c531f34370a831c2a22c0eb3f8844dcf3277",
+      "0b0b174d55556581bb3e18a7c50e14143ce80586dc4ac53558325a4483ec35d6"
+    ]
+  },
+  "seed_evidence": {
+    "joint": {
+      "n": 10,
+      "unique_pnl_fingerprints": 10
+    },
+    "imp": {
+      "n": 10,
+      "unique_pnl_fingerprints": 10
+    },
+    "flip": {
+      "n": 10,
+      "unique_pnl_fingerprints": 10
+    }
+  },
+  "a1_calibration_completed": 100,
+  "a1_calibration_planned": 150,
+  "a1_test_seed_21_30_records": 0,
+  "a1_status": "INCOMPLETE; dispatcher stopped by instruction; no new local runs",
+  "limitations": [
+    "Matching is aggregate across folds, not per fold/state cell.",
+    "Order kind records placement relative to touch at submission, not at fill.",
+    "Markout horizons clip at the fold end.",
+    "Joint original WF matching invalid; secondary nominal verdicts are descriptive.",
+    "PK blocks 1-2 were used in candidate selection; not independent discovery holdout."
+  ]
+}

@@ -10,10 +10,16 @@
 - Before long runs, verify the optimized backend is active: `uv run python -c "from simulator.simulator import ExchangeSimulator; assert ExchangeSimulator.__module__ == 'simulator._engine_native'"`. A missing or stale build falls back to Python; rebuild before continuing.
 - Reserve `QMINERS_PYTHON=1` for reference/parity checks. Normal CLI commands and Python imports select the native engine automatically. Use `--no-logs` for searches; retain full logs when inspecting the explorer.
 - Preserve Python-reference equivalence, replay-window support and source-hash invalidation when optimizing. Build and benchmark details are in [the native-backtest instructions](README.md#optional-native-backtests).
+- Before using, deploying or troubleshooting the HTTP strategy upload runner, read [the runner guide](runner/README.md) for the API, required attribution, Round 2 evaluation protocol and Barbora2 lifecycle.
 
 ## Strategy research
 
+- **All new research uses expanding walk-forward inside the current round’s locked train segment**, through `python experiment.py run --config <candidate.json>` without `--split`. Use five folds and initial train fraction 0.375 unless a different forward-only plan is specified before measurement; remeasure the baseline on the identical plan. Round 2 is current; Round 1 is historical only.
+- Single-window train/check runs are historical reproduction only and require `--legacy-replay`. Rolling or purged K-fold are supplementary diagnostics, never replacements for the expanding benchmark. Validation and final/test remain separate frozen-candidate confirmations; walk-forward does not authorize opening them.
+
 Before prediction, signal, execution or risk work, read the [index](experiments/README.md), related reports and **load [market-experiment](skills/market-experiment/SKILL.md)** even if the client does not list it. Follow its registration, branch, validation, evidence and merge workflow.
+
+Choose the training/evaluation method before measuring; see [training protocols](experiments/TRAINING.cs.md). Use expanding walk-forward as the shared benchmark; a hypothesis may additionally request rolling recent history or purged K-fold diagnostics. Use `experiment.py run --training-method ... --plan-only` to inspect the locked train-only schedule without running. Record method, fit recipe, actual feature/label intervals, embargo and account resets. Purged K-fold permits future training; a full-tape replay including fit data is not OOS. Never infer a new tuning/holdout authorization from an optional method. Do not rerun historical experiments merely to change their labels.
 
 Every experiment records **hypothesis → mechanism → actual results** and **who ran it: team member, exact AI model ID and reasoning effort**. Keep all attempts discoverable on `main`; promote only demonstrated contributions. Detailed procedures and the report template live with the skill/index.
 

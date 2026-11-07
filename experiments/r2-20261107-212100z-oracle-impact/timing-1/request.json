@@ -1,0 +1,32 @@
+{
+  "command": [
+    "experiments/r2-20261107-212100z-oracle-impact/retime.py",
+    "--reference",
+    "experiments/r2-20261107-212100z-oracle-impact/iteration-1/p2/strategy.py",
+    "--data",
+    "/home/lufy/hackathons/qminers/qminers-templated/data/snapshots/88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4.csv",
+    "--label",
+    "timing-1",
+    "--offsets",
+    "-10000",
+    "-5000",
+    "-2000",
+    "-1000",
+    "1000",
+    "2000",
+    "5000"
+  ],
+  "reference_sha256": "b42ae872c00bc4a28f01dda01e180ca70f3ad6c075fb72d16e3c966db1694c8a",
+  "config": {
+    "order_accept_delay_ms": 5,
+    "public_depth": 20,
+    "max_position": 100,
+    "max_potential_position": 1000,
+    "position_breach_penalty_per_second": 10000
+  },
+  "data_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+  "script_sha256": "92cdf57bcf7af9410fb947e94f90f801f40c3ac64be547b20e617af86cc6116b",
+  "member": "LufyCZ",
+  "model": "gpt-6.1-sol",
+  "effort": "high"
+}

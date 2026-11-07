@@ -1,0 +1,26 @@
+{
+  "job": "b560dd3431684241b282922207b26498",
+  "leaderboard_rank": 4,
+  "source_sha256": "e74bddf8fc59ec93c5d2fa8aa9885e0c7ad30bf3617c1e217eba803a4fac50a8",
+  "leaderboard_pnl": 180964,
+  "hypothesis": "lead-stack-regime-addon stackrp_rv1p1: {\"RV_TH\": 1.1}",
+  "started_utc": "2026-11-07T22:27:59.790478+00:00",
+  "status": "completed",
+  "exit_code": 0,
+  "metrics": {
+    "fills": 11096,
+    "traded_volume": 1177314,
+    "inventory": -24,
+    "cash": 697296.0,
+    "mark_price": 9690.0,
+    "breach_penalty": 566.95,
+    "pnl": 464169.05,
+    "pnl_se": 27785.16240731596,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 100
+  },
+  "events": 2193064,
+  "runtime_seconds": 73.57546226214617
+}

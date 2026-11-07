@@ -1,9 +1,15 @@
-export type View = 'market' | 'blocks' | 'compare' | 'research'
+export type View = 'market' | 'blocks' | 'compare' | 'research' | 'round2'
 export type UrlState = { dataset?: string; split?: string; runs: string[]; block: number; view: View; t0?: number; t1?: number; micro: Micro }
 export type Micro = 'flow' | 'ofi' | 'imbalance' | 'spread' | 'volume'
 
-const VIEWS: View[] = ['market', 'blocks', 'compare', 'research']
+const VIEWS: View[] = ['market', 'blocks', 'compare', 'research', 'round2']
 const MICRO: Micro[] = ['flow', 'ofi', 'imbalance', 'spread', 'volume']
+
+export function resolveSplit(requested: string | undefined, segments: readonly { name: string }[]) {
+  return segments.find((segment) => segment.name === requested)?.name
+    ?? segments.find((segment) => segment.name === 'walk-forward')?.name
+    ?? segments[0]?.name
+}
 
 export function readUrl(): UrlState {
   const q = new URLSearchParams(location.search)

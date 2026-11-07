@@ -27,7 +27,7 @@ engine's own result, so it is achievable by construction.
    reruns. The best simulator PnL is the answer.
 
 Usage:
-    uv run python max_gain.py data/round1.csv --output /tmp/max_gain.json
+    uv run python max_gain.py data/archive/round1_ARCHIVED_DO_NOT_USE.csv --output /tmp/max_gain.json
 """
 
 from __future__ import annotations
@@ -60,7 +60,7 @@ TAKER, MAKER = 0, 1
 
 # --------------------------------------------------------------------------- tape
 
-def replay_tape(path: Path, depth_lots: int = 2000, max_levels: int = 12) -> dict:
+def replay_tape(path: Path, depth_lots: int = 2000, max_levels: int = 12, dense_windows=()) -> dict:
     """Market-only replay with the engine's price-time matching; returns DP opportunities.
 
     `taker_slots`: (event i, callback c, bids, asks). The book before event i is
@@ -114,17 +114,22 @@ def replay_tape(path: Path, depth_lots: int = 2000, max_levels: int = 12) -> dic
                 break
         return out
 
+    dense = np.zeros(n, dtype=bool)
+    for lo, hi in dense_windows:
+        dense[np.searchsorted(T, lo):np.searchsorted(T, hi, side="right")] = True
+    last_slot_us = -10**18
     group_start = np.r_[True, T[1:] != T[:-1]]
     taker_slots, maker_opps = [], []
     last_prices = None
     bb = ba = -1
     for i, row in enumerate(rows):
         t = int(T[i])
-        if group_start[i] and i > 0 and bb >= 0 and ba >= 0 and (bb, ba) != last_prices:
+        if group_start[i] and i > 0 and bb >= 0 and ba >= 0 and ((bb, ba) != last_prices or (dense[i] and t - last_slot_us >= LATENCY_US)):
             c = bisect_right(T, t - LATENCY_US) - 1
             if c >= 0 and T[c] > T[i - 1] - LATENCY_US:
                 taker_slots.append((i, c, depth(1), depth(-1)))
                 last_prices = (bb, ba)
+                last_slot_us = t
         if row[1] == 'Insert':
             oid, side, v, p = row[2], (1 if row[3] == 'B' else -1), int(row[4]), int(row[5]) - P0
             if row[3] not in 'AB' or row[6] not in ('G', 'F') or v <= 0:

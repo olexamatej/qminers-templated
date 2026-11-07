@@ -1,0 +1,61 @@
+{
+  "run": "20261107T210603263159Z-40ccb508c35c",
+  "baseline": "20261107T200914766696Z-cacbe697918a",
+  "audit_attribution": {
+    "member": "Dominik Huml",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "high"
+  },
+  "run_attribution_preserved": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "xhigh"
+  },
+  "source_snapshot_hashes_verified": 27,
+  "flag_off_restores_exact_parent_source": true,
+  "changed_constants": [
+    "SLOW_EMA_US",
+    "LIM_K",
+    "LIM0",
+    "LIM_LO"
+  ],
+  "hb25_fits_identical_all_folds": true,
+  "strict_comparison_compatible": false,
+  "comparison_context_differences": [
+    "execution_source"
+  ],
+  "comparison_limit": "Historical deltas are descriptive; compare rejects evaluator source drift.",
+  "total": 79466.16,
+  "folds": [
+    22492.16,
+    17300.0,
+    12752.0,
+    8711.0,
+    18211.0
+  ],
+  "penalty": 543.8400000000001,
+  "lots": 419113,
+  "worst": 8711.0,
+  "historical_fold_delta": [
+    585.0,
+    5804.0,
+    -1170.0,
+    -1112.0,
+    88.0
+  ],
+  "historical_total_delta": 4195.0,
+  "historical_paired_wins": 3,
+  "historical_f1_f4_f5_delta": -439.0,
+  "registered_checks": {
+    "total_gt_registered_75271_16": true,
+    "paired_wins_ge_3_descriptive": true,
+    "worst_ge_registered_9823": false,
+    "penalty_le_1009": true
+  },
+  "decision": "archive",
+  "reason": "Worst fold 8711 is below the preregistered absolute floor 9823.",
+  "d3_1r": "not run: prerequisite failed",
+  "verification_gaps": [
+    "No full-fold flag-off replay or fold-specific leak audit was run."
+  ]
+}

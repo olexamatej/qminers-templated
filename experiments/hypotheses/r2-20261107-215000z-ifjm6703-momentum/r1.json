@@ -1,0 +1,11 @@
+{
+  "based_on_runs": [],
+  "change_reason": null,
+  "claim": "Multi-horizon insert momentum and reversal filter improves IFJ on identical R2 expanding walk-forward.",
+  "created_utc": "2026-11-07T21:55:02.043916+00:00",
+  "id": "r2-20261107-215000z-ifjm6703-momentum",
+  "parent": null,
+  "rationale": "Preserve original forecast; add 50ms insert center versus 100/500ms centers and acceleration/disagreement controls. Optional lightweight OLS uses execution-aligned labels.",
+  "revision": 1,
+  "success_criterion": "PnL >=1.02 baseline; >=4/5 paired wins; 5/5 positive; penalty<=baseline+250; DD<=1.15 baseline"
+}

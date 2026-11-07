@@ -11,7 +11,7 @@ import re
 
 from flask import Flask, abort, jsonify, request, send_from_directory
 
-from . import analysis, market
+from . import analysis, market, transfer
 from .compare import compare
 from .sources import METRICS, Sources, checked_id
 
@@ -37,7 +37,8 @@ DEFINITIONS = {
 }
 EOF_TEXT = ('Poslední bod PnL na čase posledního market eventu obsahuje final_pnl včetně EOF doběhu; '
             'nejde o čistě kauzální stav v tomto čase.')
-LABELS = {'replacement-tape-20261107': 'Vývojová páska · 7. 11.', 'round-1-public-20261107': 'Round 1 · 7. 11.'}
+LABELS = {'replacement-tape-20261107': 'Vývojová páska · 7. 11.', 'round-1-public-20261107': 'Round 1 · archiv',
+          'round-2-public-20261107': 'Round 2 · 7. 11.'}
 
 
 def safe_markdown(text):
@@ -63,7 +64,7 @@ class Api:
         if not datasets:
             abort(404, 'V experiments/datasets/ není registrovaný dataset.')
         if dataset_id is None:
-            return datasets, next(iter(datasets.values()))
+            return datasets, datasets.get(market.CURRENT) or next(iter(datasets.values()))
         if dataset_id not in datasets:
             abort(404, 'Neznámý dataset')
         return datasets, datasets[dataset_id]
@@ -74,10 +75,10 @@ class Api:
 
     def view_segments(self, dataset):
         segments = list(dataset['segments'])
-        if any(r.request.get('evaluation') for r in self.sources.runs({dataset['id']: dataset})
-               if r.dataset == dataset['id']):
-            train = dataset['segments'][0]
-            segments.append({**train, 'name': 'walk-forward'})
+        labels = {r.split for r in self.sources.runs({dataset['id']: dataset})
+                  if r.dataset == dataset['id'] and r.request.get('evaluation')}
+        train = dataset['segments'][0]
+        segments.extend({**train, 'name': label} for label in sorted(labels))
         return segments
 
     def runs(self, datasets, dataset):
@@ -107,18 +108,26 @@ class Api:
 
     # -- views -----------------------------------------------------------------------
     def author(self, run):
-        """Who did the run: its own recorded attribution, else the experiment's backfilled entry (may be a guess)."""
+        """Who did the run: its own recorded attribution, else the experiment's backfilled entry (may be a guess).
+
+        `credited` is another member the experiment's backfilled entries name, e.g. the author of a strategy
+        that someone else re-measured; it is shown beside the runner, never in place of them."""
+        entries = self.sources.backfilled_attribution().get(run.request.get('hypothesis', {}).get('id'), [])
         recorded = run.request.get('attribution')
         if isinstance(recorded, dict):
             entry, estimated = recorded, False
+            credited = next((e for e in entries if e.get('member') != entry.get('member')), None)
         else:
-            entries = self.sources.backfilled_attribution().get(run.request.get('hypothesis', {}).get('id'))
             if not entries:
                 return None
             entry = entries[0]
             estimated = entry.get('confidence') == 'guess'
+            credited = None
         return {'member': entry.get('member'), 'model': entry.get('model'),
-                'reasoning_effort': entry.get('reasoning_effort'), 'estimated': estimated}
+                'reasoning_effort': entry.get('reasoning_effort'), 'estimated': estimated,
+                'credited': credited and {'member': credited.get('member'), 'model': credited.get('model'),
+                                          'reasoning_effort': credited.get('reasoning_effort'),
+                                          'estimated': credited.get('confidence') == 'guess'}}
 
     def summary(self, run, with_curve=True):
         candidate = run.request.get('candidate', {})
@@ -139,7 +148,8 @@ class Api:
     def state(self):
         datasets = self.sources.datasets()
         result = []
-        for dataset in datasets.values():
+        # Current round first: the frontend opens the first dataset when the URL names none.
+        for dataset in sorted(datasets.values(), key=lambda d: d['id'] != market.CURRENT):
             artifact = market.load(self.sources, dataset)
             locked = not self.sources.opening(dataset)
             result.append({
@@ -190,6 +200,8 @@ class Api:
             logs = self.logs(run) if run.status == 'completed' else {'status': 'běh nedokončen'}
             if logs['status'] != 'ověřeno':
                 curves[run.id] = {'status': logs['status']}
+                if run.request.get('evaluation'):
+                    curves[run.id]['folds'] = self.sources.fold_curves(run)
                 continue
             verified[run.id] = logs
             pnl = [p for p in logs['pnl'] if low <= p['timestamp_us'] <= high]
@@ -342,6 +354,13 @@ def create_app(root=None, logs_roots=()):
     @app.get('/api/report')
     def report():
         return jsonify(api.report(checked_id(request.args.get('id', ''))))
+
+    @app.get('/api/round2-transfer')
+    def round2_transfer():
+        try:
+            return jsonify(transfer.load_transfer(api.sources))
+        except FileNotFoundError:
+            abort(404, 'Uložené srovnání Round 2 v tomto checkoutu chybí.')
 
     @app.get('/static/<path:name>')
     def assets(name):

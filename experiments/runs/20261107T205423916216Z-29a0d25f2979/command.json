@@ -1,0 +1,14 @@
+{
+  "transport": "HTTPS",
+  "method": "POST",
+  "route": "/jobs",
+  "headers": {
+    "Content-Type": "text/x-python",
+    "X-Member": "Padi142",
+    "X-Model": "gpt-6.1-sol",
+    "X-Reasoning-Effort": "high",
+    "X-Hypothesis": "r2-20261107-205000z-fill-feedback: fill-h3000-n32000-g100-s1; frozen fill-feedback campaign"
+  },
+  "source_sha256": "8a2c671a3aa96f41c2a4574381a4061d1c7dddf7b05d906e637a6c3e45223513",
+  "secret_url": "intentionally omitted"
+}

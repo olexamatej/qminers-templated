@@ -445,6 +445,94 @@
       "source": "Manual CV run request.json files; experiment_tools.attribution.resolve_attribution live-session output before registration"
     }
   ],
+  "r2-20261107-212730z-insert-fair-slip15-remeasure": [
+    {
+      "member": "LufyCZ",
+      "model": "claude-opus-5-5",
+      "reasoning_effort": "xhigh",
+      "confidence": "evidence",
+      "source": "Strategy author and original remote measurement (r2-20261107-205200z-insert-fair-jump-mm, runner job eeddc2f196d34189869b30bec8ba9033); this run is a local re-measurement by Padi142"
+    }
+  ],
+  "r2-20261107-210707z-zx5-hb8-fit": [
+    {
+      "member": "LufyCZ",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "xhigh",
+      "confidence": "evidence",
+      "source": "Zx5 report progress rows and actual session attribution; technical synthetic checks only, no economic run."
+    }
+  ],
+  "r2-20261107-213200z-ifj-reachable-edge": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "research/ifj_astra_20261107/runner-records/ (explicit HTTP attribution headers and exact client receipts); see campaign README.md"
+    }
+  ],
+  "r2-20261107-213200z-ifj-online-margin": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "research/ifj_astra_20261107/runner-records/ (explicit HTTP attribution headers and exact client receipts); see campaign README.md"
+    }
+  ],
+  "r2-20261107-213200z-ifj-signal-timing": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "research/ifj_astra_20261107/runner-records/ (explicit HTTP attribution headers and exact client receipts); see campaign README.md"
+    }
+  ],
+  "r2-20261107-214000z-ifj-fifo": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "xhigh",
+      "confidence": "evidence",
+      "source": "experiments/r2-20261107-214000z-ifj-fifo/README.md and explicitly attributed HTTP client receipts"
+    }
+  ],
+  "r2-20261107-220800z-ifj-jumpk2-fk07-remeasure": [
+    {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "reasoning_effort": "unknown",
+      "confidence": "evidence",
+      "source": "Original remote measurement, runner job 2ee0a7a42db24ecf841f598e492a1ba4 (lead-ifj-jumpk2-fairk jk2_fk07); the runner records member and model but not effort. This run is a local re-measurement by Padi142"
+    },
+    {
+      "member": "LufyCZ",
+      "model": "claude-opus-5-5",
+      "reasoning_effort": "xhigh",
+      "confidence": "evidence",
+      "source": "Author of the base strategy final/ifj_jumpk2.py (r2-20261107-205200z-insert-fair-jump-mm)"
+    }
+  ],
+  "r2-20261107-211600z-regime-switch": [
+    {
+      "member": "LufyCZ",
+      "model": "claude-opus-5-5",
+      "reasoning_effort": "xhigh",
+      "confidence": "evidence",
+      "source": "Manual segment-suite runs and remote-runner uploads (headers recorded in results/wf1_runner.jsonl) without local central runner records; attribution resolved by experiment_tools.attribution for this Claude Code session"
+    }
+  ],
+  "r2-20261107-222600z-leaderboard-top100": [
+    {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "experiments/r2-20261107-222600z-leaderboard-top100/provenance.json"
+    }
+  ],
   "r2-20261107-202500z-market-anatomy": [
     {
       "member": "Dominik Huml",

@@ -1,0 +1,209 @@
+diff --git a/experiments/r2-20261107-193000z-information-first/variants/tsl0_vol21.py b/experiments/r2-20261107-203000z-toxicity-model/variants/tsl0_vol21_rioc.py
+index 01000641..db0a8e7e 100644
+--- a/experiments/r2-20261107-193000z-information-first/variants/tsl0_vol21.py
++++ b/experiments/r2-20261107-203000z-toxicity-model/variants/tsl0_vol21_rioc.py
+@@ -51,6 +51,7 @@ _CANCELED = OrderStatus.CANCELED
+ _REJECTED = OrderStatus.REJECTED
+ _UNWIND = 9
+ _TAKE = 8
++_RIOC = 10
+ 
+ 
+ 
+@@ -144,12 +145,23 @@ class HybridTakeReplace(BaseStrategy):
+     K_REF = 0.9
+     CAL_RMIN = 0.3
+     FAIR_KF = 0.0             # fair += FAIR_KF * fast
++    RIOC = 1
++    RIOC_MIN_INV = 50
++    RIOC_COOLDOWN_US = 1_000_000
++
+     VOL_HI = 21.0              # >0: widen passive edges by VOL_EDGE while the trailing VOL_WIN_US |dmid| path exceeds this
+     VOL_EDGE = 1.0
+     VOL_WIN_US = 10_000_000
+ 
+     def __init__(self):
+         super().__init__()
++        self.rioc_id = None
++        self.rioc_wait_sign = 0
++        self.last_rioc = -10**18
++        self.n_rioc = 0
++        self.rioc_fills = 0
++        self.rioc_lots = 0
++        self.rioc_filled = False
+         self.inv = 0
+         # order id -> [sign, price, remaining, state, kind]; state 0 sent, 1 resting, 2 cancel sent
+         self.orders = {}
+@@ -477,6 +489,8 @@ class HybridTakeReplace(BaseStrategy):
+         self.lim = (lb, ls)
+         self.b1 = b1
+         self.a1 = a1
++        if self.RIOC:
++            self._rioc(pred, bq, aq, now)
+         if self.inv > self.MAX_POS or -self.inv > self.MAX_POS:
+             self._unwind()
+         if self.TAKE_SLOW_TH and self.unwind_id is None:
+@@ -516,7 +530,7 @@ class HybridTakeReplace(BaseStrategy):
+     def _best(self, sign):
+         bp = None
+         for o in self.orders.values():
+-            if o[0] != sign or o[3] == 2 or o[4] == _UNWIND or o[4] == _TAKE:
++            if o[0] != sign or o[3] == 2 or o[4] == _UNWIND or o[4] in (_TAKE, _RIOC):
+                 continue
+             if bp is None or sign * (o[1] - bp) > 0:
+                 bp = o[1]
+@@ -562,14 +576,51 @@ class HybridTakeReplace(BaseStrategy):
+                     best = a
+         return best
+ 
++    def _rioc(self, pred, bq, aq, now):
++        self.rioc_wait_sign = 0
++        if self.rioc_id is not None or self.unwind_id is not None:
++            return
++        if self.vsum <= self.VOL_HI or abs(self.inv) < self.RIOC_MIN_INV \
++                or self.inv * pred >= 0 or now - self.last_rioc < self.RIOC_COOLDOWN_US:
++            return
++        for o in self.orders.values():
++            if o[4] in (_TAKE, _UNWIND, _RIOC):
++                return
++        sign = -1 if self.inv > 0 else 1
++        # Cancel and wait: reducing-side fills during send latency could otherwise flip us.
++        pending = False
++        for oid, o in self.orders.items():
++            if o[0] == sign:
++                pending = True
++                if o[3] != 2:
++                    self.cancel_order(oid)
++                    o[3] = 2
++                    self.n_cancel += 1
++        if pending:
++            self.rioc_wait_sign = sign
++            return
++        qty = min(abs(self.inv), bq if sign < 0 else aq)
++        if qty < 1:
++            return
++        price = self.b1 if sign < 0 else self.a1
++        oid = self.send_order(OrderRequest(side=_BUY if sign > 0 else _SELL, price=price,
++                                           quantity=qty, order_type=_IOC))
++        self.orders[oid] = [sign, price, qty, 0, _RIOC]
++        self.rioc_id = oid
++        self.rioc_filled = False
++        self.last_rioc = now
++        self.n_rioc += 1
++
+     def _take(self, sign, price, now):
+         """IOC toward the forecast, sized so worst-case inventory stays within the band."""
++        if self.rioc_id is not None or self.rioc_wait_sign:
++            return
+         expo = 0
+         pending_take = False
+         for oid, o in self.orders.items():
+             if o[0] != sign:
+                 continue
+-            if o[4] == _TAKE:
++            if o[4] in (_TAKE, _RIOC):
+                 pending_take = True
+             expo += o[2]
+         if pending_take:
+@@ -580,7 +631,7 @@ class HybridTakeReplace(BaseStrategy):
+             for oid, o in self.orders.items():
+                 if o[0] != sign:
+                     continue
+-                if o[4] == _UNWIND or o[4] == _TAKE:
++                if o[4] == _UNWIND or o[4] in (_TAKE, _RIOC):
+                     expo += o[2]
+                 elif o[3] != 2:
+                     self.cancel_order(oid)
+@@ -591,7 +642,7 @@ class HybridTakeReplace(BaseStrategy):
+         if self.TAKE_CANCEL and room < self.TAKE_MAX:
+             # Free the band held by passive quotes on this side; take next time.
+             for oid, o in self.orders.items():
+-                if o[0] == sign and o[3] != 2 and o[4] != _UNWIND and o[4] != _TAKE:
++                if o[0] == sign and o[3] != 2 and o[4] != _UNWIND and o[4] not in (_TAKE, _RIOC):
+                     self.cancel_order(oid)
+                     o[3] = 2
+                     self.n_cancel += 1
+@@ -607,6 +658,8 @@ class HybridTakeReplace(BaseStrategy):
+         self.n_take += 1
+ 
+     def _side(self, sign, target, touch, lo, hi):
++        if self.rioc_wait_sign == sign or (self.rioc_id is not None and self.orders[self.rioc_id][0] == sign):
++            return
+         active = 0
+         expo = 0
+         lim = self.lim[0] if sign > 0 else self.lim[1]
+@@ -614,7 +667,7 @@ class HybridTakeReplace(BaseStrategy):
+         for oid, o in self.orders.items():
+             if o[0] != sign:
+                 continue
+-            if o[4] == _UNWIND or o[4] == _TAKE:
++            if o[4] == _UNWIND or o[4] in (_TAKE, _RIOC):
+                 expo += o[2]
+                 continue
+             if o[3] == 2:
+@@ -654,7 +707,7 @@ class HybridTakeReplace(BaseStrategy):
+             if o[0] != sign or o[3] == 2 or o[4] == _UNWIND:
+                 continue
+             expo += o[2]
+-            if o[4] != _TAKE:
++            if o[4] not in (_TAKE, _RIOC):
+                 live.append((oid, o))
+         while expo > room and live:
+             oid, o = live.pop()
+@@ -665,13 +718,13 @@ class HybridTakeReplace(BaseStrategy):
+ 
+     def _cancel_all(self):
+         for oid, o in self.orders.items():
+-            if o[3] != 2 and o[4] != _UNWIND and o[4] != _TAKE:
++            if o[3] != 2 and o[4] != _UNWIND and o[4] not in (_TAKE, _RIOC):
+                 self.cancel_order(oid)
+                 o[3] = 2
+                 self.n_cancel += 1
+ 
+     def _unwind(self):
+-        if self.unwind_id is not None or not self.b1:
++        if self.rioc_id is not None or self.unwind_id is not None or not self.b1:
+             return
+         excess = (self.inv if self.inv > 0 else -self.inv) - self.MAX_POS
+         if excess <= 0:
+@@ -700,11 +753,18 @@ class HybridTakeReplace(BaseStrategy):
+                 self.diag.append((event.timestamp_us, o[0], event.fill_price, event.filled_quantity,
+                                   self.ahead.get(oid, -1), self.pred, self.inv, o[4], self.b1, self.a1))
+             self.inv += o[0] * event.filled_quantity
++            if o[4] == _RIOC:
++                self.rioc_lots += event.filled_quantity
++                if not self.rioc_filled:
++                    self.rioc_fills += 1
++                    self.rioc_filled = True
+             if o[4] == _TAKE:
+                 self.take_vol += event.filled_quantity
+             o[2] = event.remaining_quantity
+             if status is _FILLED:
+                 del self.orders[oid]
++                if oid == self.rioc_id:
++                    self.rioc_id = None
+                 if oid == self.unwind_id:
+                     self.unwind_id = None
+             if self.inv > self.MAX_POS or -self.inv > self.MAX_POS:
+@@ -719,15 +779,20 @@ class HybridTakeReplace(BaseStrategy):
+                 o[4] = 0
+         elif status is _CANCELED:
+             del self.orders[oid]
++            if oid == self.rioc_id:
++                self.rioc_id = None
+             if oid == self.unwind_id:
+                 self.unwind_id = None
+         elif status is _REJECTED:
+             if o[3] != 1:
+                 del self.orders[oid]
++                if oid == self.rioc_id:
++                    self.rioc_id = None
+                 if oid == self.unwind_id:
+                     self.unwind_id = None
+ 
+     def stats(self):
+-        return {'sent': self.n_sent, 'cancels': self.n_cancel, 'unwinds': self.n_unwind,
++        return {'rioc_sends': self.n_rioc, 'rioc_fills': self.rioc_fills, 'rioc_lots': self.rioc_lots,
++                'sent': self.n_sent, 'cancels': self.n_cancel, 'unwinds': self.n_unwind,
+                 'takes': self.n_take, 'take_vol': self.take_vol,
+                 'open_orders': len(self.orders), 'inventory': self.inv, 'cal_r': round(self.cal_r, 3)}

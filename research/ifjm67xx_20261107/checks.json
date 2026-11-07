@@ -1,0 +1,50 @@
+{
+  "backend": "simulator._engine_native",
+  "synthetic_reference": {
+    "fills": 249,
+    "traded_volume": 14900,
+    "inventory": -80,
+    "cash": 15490.0,
+    "mark_price": 101.0,
+    "breach_penalty": 0.0,
+    "pnl": 7410.0,
+    "pnl_se": 30.0,
+    "abs_inventory_q50": 20,
+    "abs_inventory_q68": 80,
+    "abs_inventory_q95": 80,
+    "abs_inventory_q997": 80
+  },
+  "disabled_parity": {
+    "IFJm6701-disabled": {
+      "result_equal": true,
+      "actions_equal": true,
+      "private_events_equal": true
+    },
+    "IFJm6702-disabled": {
+      "result_equal": true,
+      "actions_equal": true,
+      "private_events_equal": true
+    },
+    "IFJm6703-disabled": {
+      "result_equal": true,
+      "actions_equal": true,
+      "private_events_equal": true
+    }
+  },
+  "enabled_smoke": {
+    "IFJm6701-k0.5-s0.0015": {
+      "fills": 249,
+      "penalty": 0.0
+    },
+    "IFJm6702-rule-s0.25-m0.0": {
+      "fills": 249,
+      "penalty": 0.0
+    },
+    "IFJm6703-g0.0-gate0.25": {
+      "fills": 249,
+      "penalty": 0.0
+    }
+  },
+  "symmetry": true,
+  "prefix_complete_labels": true
+}

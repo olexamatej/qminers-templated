@@ -10,7 +10,8 @@ from experiment_tools.runner import run_candidate, worker
 from experiment_tools.store import Store, read_json
 from experiment_tools.workflow import compare, comparison_table, doctor, scaffold
 from experiment_tools.catalog import catalog
-from experiment_tools.evaluation import EvaluationSpec, run_evaluation
+from experiment_tools.evaluation import EvaluationSpec, run_evaluation, make_plan, PROTOCOL_METHODS
+from experiment_tools.batch import run_batch
 
 
 def main():
@@ -54,12 +55,25 @@ def main():
     source.add_argument('--from', dest='parent')
     run.add_argument('--split', choices=('train', 'validation', 'check'),
                      help='Explicit legacy single-window replay; omitted means walk-forward')
-    run.add_argument('--fit', choices=('auto', 'fixed', 'hb25-ols-v1'), default='auto')
+    run.add_argument('--legacy-replay', action='store_true',
+                     help='Acknowledge historical single-window train/check reproduction; new research uses walk-forward')
+    run.add_argument('--training-method', choices=('expanding', 'rolling', 'purged-kfold'), help='Default: expanding')
+    run.add_argument('--training-window-us', type=int, help='Fixed rolling training duration; default: first training window')
+    run.add_argument('--embargo-us', type=int, default=0, help='Extra gap beyond actual information-interval purging')
+    run.add_argument('--observe-forecast', action='store_true', help='Store causal HB8 forecast-scale diagnostics')
+    run.add_argument('--observe-execution', action='store_true', help='Store compact per-fold execution counts and digests')
+    run.add_argument('--plan-only', action='store_true', help='Print fold timestamps without fitting, replay or run records')
+    run.add_argument('--fit', choices=('auto', 'fixed', 'hb25-ols-v1', 'hb8-ols-v1', 'hb8-flow-ewma-v1', 'hb8-winsor-v1', 'yx-policy-v1', 'yx-model-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2', 'ifj-ols-v1'), default='auto')
     run.add_argument('--folds', type=int, default=5)
     run.add_argument('--initial-train-fraction', type=float, default=0.375)
     run.add_argument('--model-available-us', type=int, default=0,
                      help='Availability provenance for an explicitly frozen learned model')
     run.add_argument('--timeout', type=float, default=900)
+    batch = sub.add_parser('batch', parents=[attributed],
+                           help='Evaluate candidates concurrently with the default five-fold train-only plan')
+    batch.add_argument('--config', type=Path, nargs='+', required=True)
+    batch.add_argument('--workers', type=int, default=2)
+    batch.add_argument('--timeout', type=float, default=900, help='Timeout for each complete evaluation')
     final = sub.add_parser('final', parents=[attributed], help='Explicitly open a reserved test for a frozen validation candidate')
     final.add_argument('--from', dest='parent', required=True)
     final.add_argument('--retry', help='Failed final attempt to retry, once, with the identical bundle')
@@ -72,9 +86,15 @@ def main():
     history = sub.add_parser('history', help='Read hypothesis revisions, candidates, runs and interpretations')
     history.add_argument('hypothesis')
     args = parser.parse_args()
+    if args.command == 'run':
+        if args.split in ('train', 'check') and not args.legacy_replay:
+            parser.error('New research requires expanding walk-forward: omit --split. '
+                         'Historical train/check reproduction requires --legacy-replay.')
+        if args.legacy_replay and args.split not in ('train', 'check'):
+            parser.error('--legacy-replay requires --split train or --split check')
     store = Store(args.root)
     try:
-        if args.command in ('new', 'run', 'final', 'note'):
+        if args.command in ('new', 'run', 'batch', 'final', 'note'):
             attribution = resolve_attribution(store.root, member=args.member, model=args.model,
                                               reasoning_effort=args.reasoning_effort)
             print(f'attribution: {attribution.member} / {attribution.model} / {attribution.reasoning_effort}',
@@ -106,18 +126,36 @@ def main():
             result = store.add_hypothesis(read_json(args.file)).model_dump()
         elif args.command == 'candidate':
             result = store.add_candidate(read_json(args.file)).model_dump()
+        elif args.command == 'batch':
+            result = run_batch(store, configs=args.config, attribution=attribution,
+                               workers=args.workers, timeout=args.timeout)
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return 0 if result['failed'] == 0 else 1
         elif args.command in ('run', 'final'):
             if args.command == 'run' and args.split is None:
                 if args.parent:
                     raise ValueError('Walk-forward needs --config; --from requires an explicit legacy --split')
+                protocol = {method.replace('_', '-'): name for name, method in PROTOCOL_METHODS.items()}[args.training_method or 'expanding']
+                spec = EvaluationSpec(protocol=protocol, fit=args.fit, folds=args.folds,
+                            initial_train_fraction=args.initial_train_fraction,
+                            training_window_us=args.training_window_us, embargo_us=args.embargo_us,
+                            model_available_us=args.model_available_us, observe_execution=args.observe_execution, observe_forecast=args.observe_forecast)
+                if args.plan_only:
+                    candidate = read_json(args.config)
+                    dataset = store.dataset(candidate['dataset'])
+                    print(json.dumps({'protocol': spec.protocol, 'scope': 'train-only',
+                          'dataset': dataset.id, 'spec': spec.model_dump(),
+                          'folds': [f.to_dict() for f in make_plan(dataset, spec)]}, indent=2))
+                    return 0
                 run_id = run_evaluation(store, config=args.config, attribution=attribution,
-                            spec=EvaluationSpec(fit=args.fit, folds=args.folds,
-                                initial_train_fraction=args.initial_train_fraction,
-                                model_available_us=args.model_available_us), timeout=args.timeout)
+                                       spec=spec, timeout=args.timeout)
                 result = {'run': run_id, 'outcome': read_json(store.run_dir(run_id) / 'outcome.json')}
                 print(json.dumps(result, ensure_ascii=False, indent=2))
                 return 0 if result['outcome']['status'] == 'completed' else 1
             if args.command == 'run':
+                if (args.training_method is not None or args.training_window_us is not None
+                        or args.embargo_us or args.plan_only or args.observe_execution or args.observe_forecast):
+                    raise ValueError('Training-method options cannot be combined with legacy --split')
                 print('protocol: legacy-single-window-v1 (explicit --split); not comparable to walk-forward',
                       file=sys.stderr)
             run_id = run_candidate(store, attribution=attribution, config=getattr(args, 'config', None), parent=args.parent,
