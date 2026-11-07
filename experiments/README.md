@@ -158,6 +158,7 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [Economic ablation of thin-book protection](r2-20261107-212100z-thin-book-pnl/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [R2: audit výsledků, srovnatelnosti a priorit](r2-20261107-212200z-results-audit/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Dominik Huml · gpt-6-astra · high | 0 |
 | [Forecast-conditioned thin-book withdrawal](r2-20261107-213100z-thin-forecast/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [R2: původ a život insertové informace](r2-20261107-222100z-insert-information/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->
 
