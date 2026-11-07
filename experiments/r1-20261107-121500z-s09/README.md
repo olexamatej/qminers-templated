@@ -14,8 +14,34 @@ DAG: S09; tracking: external_analysis; parent: research/next_round_campaign_2026
 
 ## 2. Mechanismus a ověření
 
-planned; not run. Implementace, přesné parametry a ověření budou připojeny před měřením. Engine 5 ms, FIFO, explicitní fees 0, public depth 20; flat-cold-start-market-history-eof-drain-v1. Pending cancel rezervuje kapacitu až do potvrzení.
+S09.prepare implemented only: [analysis.py](analysis.py) provides pure touch-imbalance,
+as-of target, per-block summary and paired 60s block-bootstrap functions, with a
+CSV/NPZ CLI. [SCHEMA.md](SCHEMA.md) fixes the required fields, adaptable column
+mapping, all horizons/blocks, missingness, boundary purge and output schema.
+No model, fitted threshold, strategy or engine change. Engine remains 5 ms/FIFO,
+fees 0, public depth 20, account flat-cold-start-market-history-eof-drain-v1.
+
+Verification uses [controlled fixtures](test_analysis.py): observable numeric
+examples plus side-swap/scale invariance (seed 91, 1000 positive quantity pairs),
+causal suffix change, purge and missing endpoints, an independent expanded-cluster
+bootstrap oracle, and actual CLI CSV/NPZ consumer checks. Command:
+
+```bash
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+/home/dev/projects/personal/qminers-templated/.venv/bin/python -m unittest discover \
+  -s experiments/r1-20261107-121500z-s09 -p 'test_*.py' -v
+```
+
+Actual prepare result: **14 tests passed**, Python 3.13.15. These fixtures establish
+calculation/consumer behavior only. No real tape/cache scan, round-data measurement,
+tracker run, validation, final, submission or network sharing occurred.
 
 ## 3. Výsledky a rozhodnutí
 
-not run / pending. Zdrojové request/outcome zůstanou v trackeru, analytické malé výstupy v tomto reportu. Žádné tvrzení o unseen výhodě.
+Economic results: **not run / pending**. No measured signal strength or PnL claim.
+Prepare is ready for coordinator review; S09.measure still requires D02's
+train-only causal artifact, approved field map, dataset/source provenance and
+prefix/suffix-invariance evidence, plus explicit measurement authorization.
+See [handoff.json](handoff.json) for source commit, checks and next artifact needs.
+First next test: compatibility against D02's final schema on a controlled fixture.
+No validation allocation or promotion decision is requested by this phase.
