@@ -19,7 +19,7 @@ Registrované technické experimenty sú uvedené nižšie. Štartovacie príkla
 
 | ID / report | Metóda a parent / baseline | Vetva / kód | Stav / rozhodnutie | Výsledok a dôkazy | Povýšená stratégia |
 | --- | --- | --- | --- | --- | --- |
-| [r0-20261107-114016z-order-lifecycle](r0-20261107-114016z-order-lifecycle/README.md) | Lifecycle kontrakt; parent: nový kód; baseline: engine + očekávané stavy | `experiments/r0-20261107-114016z-order-lifecycle` | planned / pending | not run | — |
+| [r0-20261107-114016z-order-lifecycle](r0-20261107-114016z-order-lifecycle/README.md) | Lifecycle kontrakt; parent: nový kód; baseline: engine + očekávané stavy | `experiments/r0-20261107-114016z-order-lifecycle`; [kód](r0-20261107-114016z-order-lifecycle/strategy.py) | completed / archive (technický kontrakt přijat) | [16/16 tests](r0-20261107-114016z-order-lifecycle/runs/contract-03/stderr.txt), nulová penalty; syntetický smoke +2 vs 0, bez ekonomického závěru | — |
 | [r0-20261107-114016z-validation-harness](r0-20261107-114016z-validation-harness/README.md) | Validation harness; baseline: template 02a8a82 | experiments/r0-20261107-114016z-validation-harness | planned / pending | not run | — |
 
 Pre nový riadok použi tento formát a nahraď všetky zástupné hodnoty:
