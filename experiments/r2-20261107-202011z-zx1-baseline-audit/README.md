@@ -76,3 +76,10 @@ Doctor ready (Python 3.13.6, data SHA overený), native build obnovený cez exis
 ### Remote continuation registered 2026-11-07T20:35:14.649724+00:00
 
 User explicitly requests the deployed HTTP runner defaults and says not to block on local fixed-fit flags. New remote control budget: one HB8 and one HB5 upload, before any safe-reservation comparison. These are new environment/protocol controls, not replacements for immutable local evidence. Record actual returned fit recipe, source, environment and plan; do not silently compare incompatible runs. Every upload including pre-run validation failure is retained with its remote job ID. Attribution: LufyCZ / gpt-6-astra / xhigh. Existing report statements about HTTP flags explain the previous local decision; user now overrides that execution choice. No active strategy or submission changes.
+
+Remote HTTP outcomes: [HB8 failed receipt](remote-hb8-response.json), [HB5 receipt](remote-hb5-response.json), [complete remote HB5 record](../runs/20261107T203536990802Z-291173ca1b5b/request.json). HB8 upload failed before run allocation; its actual stderr is `HB25 feature computation changed; update and verify its training adapter`. The API parse error hid that cause. HB5 used `hb25-ols-v1` auto refit, Python 3.13.18, PnL 9994.64, penalty 1009.36. This is not comparable with the fixed local controls and is not selected as a replacement. Both uploads count as attempts. Following work uses the existing experiment.py directly in the remote runner allocation, within the same bwrap isolation; the shared HTTP service is untouched.
+
+| UTC / attempt | Member / model / effort | Action | Result |
+| --- | --- | --- | --- |
+| 2026-11-07 20:35 / e1bb44c45a6e454d9170b03e75ae13fe | LufyCZ / gpt-6-astra / xhigh | HTTP default HB8 | failed before replay; retained error |
+| 2026-11-07 20:35 / 104dd60b0385442b9df12c0cd5eb3c11 | LufyCZ / gpt-6-astra / xhigh | HTTP default HB5 | completed 5 folds with automatic refit; retained separately |
