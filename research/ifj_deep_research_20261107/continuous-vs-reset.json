@@ -1,0 +1,109 @@
+{
+  "source_ref": "d50735606bfafaca11ec7d223a358909db067e67",
+  "attribution": "Dominik Huml / gpt-6.1-sol / xhigh, analysis of existing receipts; original replay attribution retained in source README",
+  "rows": [
+    {
+      "name": "ifj",
+      "source_sha256": "425774f352041bdccbbad56e4ed122b02700483b8223ec4b03dc8d35bb097823",
+      "wf_reset_accounts": 173027,
+      "continuous_0_1350_sampled": 77399.86,
+      "continuous_1350_3600_sampled": 172914.0,
+      "continuous_3600_end_sampled": 220145.19,
+      "full": 470459.05,
+      "blocks_10min": [
+        41887.0,
+        27025.86,
+        40277.0,
+        64636.999999999985,
+        46043.0,
+        30444.0,
+        98976.0,
+        34422.19,
+        39899.0,
+        46848.0
+      ],
+      "window_boundary_note": "elapsed_s asof samples at nominal1350/3600, within one-second sample resolution; no resetting or liquidation"
+    },
+    {
+      "name": "jk2",
+      "source_sha256": "d38d11fc48e483ea70411f1db7302f9972b82bdc6caf7ccddf1a22d45069df8d",
+      "wf_reset_accounts": 175644,
+      "continuous_0_1350_sampled": 78351.86,
+      "continuous_1350_3600_sampled": 175298.0,
+      "continuous_3600_end_sampled": 226449.19,
+      "full": 480099.05,
+      "blocks_10min": [
+        42524.0,
+        27304.86,
+        41766.0,
+        64049.999999999985,
+        47551.0,
+        30454.0,
+        101235.0,
+        38013.19,
+        39894.0,
+        47307.0
+      ],
+      "window_boundary_note": "elapsed_s asof samples at nominal1350/3600, within one-second sample resolution; no resetting or liquidation"
+    },
+    {
+      "name": "jk2-fk07",
+      "source_sha256": "03a46317e4158b23f84b2a0737db89d08252359d8e38191bdf4463c9ea6b0b0c",
+      "wf_reset_accounts": 177456,
+      "continuous_0_1350_sampled": 76276.86,
+      "continuous_1350_3600_sampled": 176750.0,
+      "continuous_3600_end_sampled": 228643.19,
+      "full": 481670.05,
+      "blocks_10min": [
+        42770.0,
+        25751.86,
+        41710.0,
+        64937.999999999985,
+        47198.0,
+        30659.0,
+        101741.0,
+        39221.19,
+        40342.0,
+        47339.0
+      ],
+      "window_boundary_note": "elapsed_s asof samples at nominal1350/3600, within one-second sample resolution; no resetting or liquidation"
+    },
+    {
+      "name": "jk2-fk07-cf",
+      "source_sha256": "e565e9d8ccb16e92570a00191f70e2301bbae8c2a50e20b40652ef2eba538bd3",
+      "wf_reset_accounts": 179431,
+      "continuous_0_1350_sampled": 77020.86,
+      "continuous_1350_3600_sampled": 179009.0,
+      "continuous_3600_end_sampled": 212035.19,
+      "full": 468065.05,
+      "blocks_10min": [
+        43048.0,
+        26187.86,
+        41619.0,
+        66214.99999999999,
+        48156.0,
+        30804.0,
+        101102.0,
+        40404.19,
+        23478.0,
+        47051.0
+      ],
+      "window_boundary_note": "elapsed_s asof samples at nominal1350/3600, within one-second sample resolution; no resetting or liquidation"
+    }
+  ],
+  "confidence_increment_by_10min": [
+    278.0,
+    436.0,
+    -91.0,
+    1277.0,
+    958.0,
+    145.0,
+    -639.0,
+    1183.0,
+    -16864.0,
+    -288.0
+  ],
+  "confidence_full_delta": -13605.0,
+  "new_economic_replays": 0,
+  "original_replay_report": "experiments/r2-20261107-221000z-ifj-stack/full-native-124e92be/README.md"
+}

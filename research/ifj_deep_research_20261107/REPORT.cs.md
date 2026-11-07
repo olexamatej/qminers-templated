@@ -13,9 +13,13 @@ Tři nezávislé výzkumy `gpt-6-astra / high` jsou dokončené. Parent `gpt-6.1
 | Jump-k2 | 175644 | 480099.05 | Frozen source spojený s receipts |
 | Jump-k2 a FAIR_K0.7 | 177456 | 481670.05 | Novější main, stack report |
 | Totéž a gated-take confidence | 179431 | 468065.05 | Exact source `e565e9d8…`; WF reprodukováno v původní kampani |
-| Totéž a elevated-regime pull | 181165 | unavailable v tomto auditu | Přímý serverový snapshot parenta kolem22:26UTC; exact source nového overlaye zde nezachycen |
+| Totéž a elevated-regime pull | 181165 | 464028.05 | Serverový snapshot a mezitím dokončený full replay jiného vlákna; source `0ac4a414…` ověřen proti commitu44d60473 |
 
 Rozdíl posledních dvou identifikovaných variant je zásadní: confidence přidalo1975WF, ale ubralo13605full. Nejvyšší WF není automaticky nejlepší souvislá politika. Celá veřejná R2 je již exponovaná; ani jeden sloupec není nezávislý holdout.
+
+Z později publikovaných křivek jsme nově izolovali časové pokrytí a reset. Na stejné nominální části1350–3600s souvislého účtu je confidence179009 proti176750 bez confidence. Pořadí z WF tedy přetrvává i bez resetů. V části3600–konec ale confidence212035.19 proti228643.19 ztrácí16608. Z deseti blokových rozdílů připadá-16864 na80.–90.minutu, ostatní bloky dohromady přidávají3259. **Samotný účetní reset obrat pořadí nevysvětluje.** Tyto odhady hranic používají původní1s PnL vzorky; rozdílný rozsah a režim trhu nejsou totéž co chyba hodnoticího kódu. Neurčují konkrétní příčinu ztrátových rozhodnutí ani unseen výkon.
+
+[compare_continuous.py](compare_continuous.py) reprodukuje tento rozklad z připnutých existujících receipts; [continuous-vs-reset.json](continuous-vs-reset.json) zachovává všechny čtyři zdroje a dílčí hodnoty. [Nově dostupná full evidence181165](slow-regime-full-evidence.json) zachovává původní atribuci jiného vlákna a ověřený source hash. Tyto analýzy neprovedly nový ekonomický replay. Cizí nově vzniklé soubory zůstaly nestagované.
 
 Benchmark nadále používá R2train `[67,3600000000)`us, pět expanding foldů s initial0.375. Účty se resetují a kniha se rekonstruuje z prefixu. IFJ forecast má fixed koeficienty fitnuté před prvním scored oknem, nikoli automatický HB25 prefix refit. Součet foldů není full-tape účet.
 
