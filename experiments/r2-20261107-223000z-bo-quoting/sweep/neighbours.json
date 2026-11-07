@@ -1,0 +1,123 @@
+[
+ {
+  "name": "nb-bo0143-FAIR_K1",
+  "params": {
+   "FAIR_K": 1.0,
+   "EDGE1": 0.05,
+   "EDGE2": 0.4,
+   "PULL_TH": 0.6000000000000001,
+   "MAX_DEPTH": 2,
+   "INV_SKEW": 0.0
+  }
+ },
+ {
+  "name": "nb-bo0143-EDGE10",
+  "params": {
+   "FAIR_K": 0.9500000000000001,
+   "EDGE1": 0.0,
+   "EDGE2": 0.4,
+   "PULL_TH": 0.6000000000000001,
+   "MAX_DEPTH": 2,
+   "INV_SKEW": 0.0
+  }
+ },
+ {
+  "name": "nb-bo0143-EDGE10.1",
+  "params": {
+   "FAIR_K": 0.9500000000000001,
+   "EDGE1": 0.1,
+   "EDGE2": 0.4,
+   "PULL_TH": 0.6000000000000001,
+   "MAX_DEPTH": 2,
+   "INV_SKEW": 0.0
+  }
+ },
+ {
+  "name": "nb-bo0143-EDGE20.5",
+  "params": {
+   "FAIR_K": 0.9500000000000001,
+   "EDGE1": 0.05,
+   "EDGE2": 0.5,
+   "PULL_TH": 0.6000000000000001,
+   "MAX_DEPTH": 2,
+   "INV_SKEW": 0.0
+  }
+ },
+ {
+  "name": "nb-bo0112-FAIR_K0.9",
+  "params": {
+   "FAIR_K": 0.9,
+   "EDGE1": 0.05,
+   "EDGE2": 0.2,
+   "PULL_TH": 0.6000000000000001,
+   "MAX_DEPTH": 2,
+   "INV_SKEW": 0.0
+  }
+ },
+ {
+  "name": "nb-bo0112-FAIR_K1",
+  "params": {
+   "FAIR_K": 1.0,
+   "EDGE1": 0.05,
+   "EDGE2": 0.2,
+   "PULL_TH": 0.6000000000000001,
+   "MAX_DEPTH": 2,
+   "INV_SKEW": 0.0
+  }
+ },
+ {
+  "name": "nb-bo0112-EDGE10.1",
+  "params": {
+   "FAIR_K": 0.9500000000000001,
+   "EDGE1": 0.1,
+   "EDGE2": 0.2,
+   "PULL_TH": 0.6000000000000001,
+   "MAX_DEPTH": 2,
+   "INV_SKEW": 0.0
+  }
+ },
+ {
+  "name": "nb-bo0139-FAIR_K0.9",
+  "params": {
+   "FAIR_K": 0.9,
+   "EDGE1": 0.05,
+   "EDGE2": 0.30000000000000004,
+   "PULL_TH": 0.6000000000000001,
+   "MAX_DEPTH": 2,
+   "INV_SKEW": 0.0
+  }
+ },
+ {
+  "name": "nb-bo0139-FAIR_K1",
+  "params": {
+   "FAIR_K": 1.0,
+   "EDGE1": 0.05,
+   "EDGE2": 0.30000000000000004,
+   "PULL_TH": 0.6000000000000001,
+   "MAX_DEPTH": 2,
+   "INV_SKEW": 0.0
+  }
+ },
+ {
+  "name": "nb-bo0139-EDGE10",
+  "params": {
+   "FAIR_K": 0.9500000000000001,
+   "EDGE1": 0.0,
+   "EDGE2": 0.30000000000000004,
+   "PULL_TH": 0.6000000000000001,
+   "MAX_DEPTH": 2,
+   "INV_SKEW": 0.0
+  }
+ },
+ {
+  "name": "nb-bo0139-EDGE10.1",
+  "params": {
+   "FAIR_K": 0.9500000000000001,
+   "EDGE1": 0.1,
+   "EDGE2": 0.30000000000000004,
+   "PULL_TH": 0.6000000000000001,
+   "MAX_DEPTH": 2,
+   "INV_SKEW": 0.0
+  }
+ }
+]
