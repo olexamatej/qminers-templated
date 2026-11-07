@@ -120,4 +120,4 @@ Zástupné hodnoty nahraď skutočnými cestami. Nový výsledok zaznamenaj ako 
 | [r1-20261107-121500z-r31](r1-20261107-121500z-r31/README.md) | R31: Náhodný filtr; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
 | [r1-20261107-121500z-r32](r1-20261107-121500z-r32/README.md) | R32: Odebrání složek; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
 
-| [r1-20261107-122600z-overview-splits](r1-20261107-122600z-overview-splits/README.md) | Train overview a audit 120/40/40; parent D02, historický recheck | `experiments/r1-20261107-122600z-overview-splits` | planned / pending | not run; external analysis, rezervy zavřené | — |
+| [r1-20261107-122600z-overview-splits](r1-20261107-122600z-overview-splits/README.md) | Train overview a audit 120/40/40; parent D02, historický recheck | [kód](../research/round1_overview_20261107/analyze.py) | completed / archive | [report](../research/round1_overview_20261107/REPORT.cs.md): spread1,0699; imbalance5s +0,157/+0,198/+0,186;120/40/40 ponechat; rezervy neotevřeny | — |

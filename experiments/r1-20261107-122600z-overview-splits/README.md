@@ -1,6 +1,6 @@
 # Round 1: přehled train a posouzení splitů
 
-Stav: planned / pending; nejde o strategii ani PnL běh.
+Stav: completed / archive (diagnostická analýza dokončena; žádná strategie nepovýšena).
 
 ## 1. Otázka před měřením
 
@@ -16,4 +16,27 @@ Ověření: L1 číselné vztahy, as-of timestamps, known-return příklady, lab
 
 ## 3. Výsledky
 
-not run. Vlastní kód/výstupy: research/round1_overview_20261107/. Větev experiments/r1-20261107-122600z-overview-splits. Nezakládá candidate ani trading run v trackeru; external analysis.
+Měřeno pouze na odvozených train artefaktech D02. [Úplný report](../../research/round1_overview_20261107/REPORT.cs.md), [HTML](../../research/round1_overview_20261107/overview.html), [skutečné kontroly](../../research/round1_overview_20261107/verification.txt).
+
+- Přesný časový spread 1,0699195 ticku; SD1s změny 0,9269650 ticku, 367,59 eventů/s.
+- Imbalance5s signed move +0,157186 / +0,197785 / +0,186084 ticku ve třech 40min train blocích; explorace bez fitu/PnL.
+- Train změny ceny +34/+41/−24 ticků mezi prvními/posledními platnými grid body; nejde o součet continuous returns. Spread a intenzita podobné; SD1s 0,9625/0,9120/0,9038.
+- 171 516 cancelů bez živého zbytku (13,25 % cancelů); engine no-op, důvod lifecycle nerozlišen. Limit size median14, p99 931, max93 700.
+- D02 všech225286 matchů a3646 checkpointů prošlo, bilance0. Consumer všechnyhashe a vlastní součty ověřil.
+- 6 cílených testů, 66 projektových testů, 4 browser kombinace prošly; opakovaný consumer výpočet byte-identický.
+- První v2 pokus selhal na immutable pandas3 view; opraveno c2e3a45 před výsledkem. Původní results/ zachován; výsledný report používá results-v2/ s chybějícími OFI přechody vyřazenými.
+- Splity120/40/40 ponechat; 40min není882tisíc nezávislých sázek, 5s nonoverlap oken nejvýše480. Rezervy a vlastní trading cykly nehodnoceny.
+- Devshare ready_for_static=false, transport blocker; bez publikovanéURL. Žádné validation/final/submission.
+
+Vlastní kód/výstupy: research/round1_overview_20261107/. Větev experiments/r1-20261107-122600z-overview-splits. Nezakládá candidate ani trading run v trackeru; external analysis.
+
+
+### Historie pokusů
+
+| UTC / commit | Pokus | Výsledek |
+| --- | --- | --- |
+| 12:25 ca7d763 | Registrace před ekonomickými statistikami | Otázky a metoda zmrazeny |
+| 12:28 d969f89 | První consumer a5 kontrol | Výsledky results/; nevyřazoval OFI přechodové výpadky |
+| 12:29 f40e062 | Zpřísnit missingness | Selhání pandas3 read-only array před outputem |
+| 12:29 c2e3a45 | Funkční masking a6. test | results-v2/ úspěch, stejný výsledek při opakování |
+| závěrečný commit | HTML/report,4 browser varianty,66 project tests | Kompletní diagnostický artefakt; bez povýšení strategie |
