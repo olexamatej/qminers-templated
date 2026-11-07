@@ -147,10 +147,10 @@ class HybridTakeReplace(BaseStrategy):
     CAL_RMIN = 0.3
     FAIR_KF = 0.0             # fair += FAIR_KF * fast
     # ---- r2-shock-guard overlay (all off -> byte-identical behaviour to hb5_r2ref) ----
-    SHOCK_TICKS = 0.0         # |mid change over the last 1 s| >= this (ticks) -> shock (0 = off)
+    SHOCK_TICKS = 5.0         # |mid change over the last 1 s| >= this (ticks) -> shock (0 = off)
     SWEEP_LVLS = 0            # one callback's trades consumed >= this many price levels on one side -> shock
     SWEEP_LOTS = 0            # ... or >= this many lots on one side (0 = off)
-    COOL_US = 1_000_000       # block the swept side (or both) for this long after a shock
+    COOL_US = 5_000_000       # block the swept side (or both) for this long after a shock
     GUARD_BOTH = 0            # 1 = block both sides during cooldown, 0 = only the side run over
     FLAT_FRAC = 0.0           # cover this fraction of inventory held against the shock with an IOC at the touch
     FLAT_MIN = 0              # ... only when the adverse inventory is at least this many lots
