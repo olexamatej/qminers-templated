@@ -1,0 +1,59 @@
+{
+  "peak_bin": 0,
+  "peak_age_ms": [
+    0,
+    20
+  ],
+  "fit_count": 13052,
+  "fit_rate": 0.10588415568495249,
+  "test_count": 5156,
+  "test_rate": 0.08805275407292475,
+  "test_unconditional_rate": 0.028646035890882826,
+  "test_lift": 3.0738198614402106,
+  "broken_phase_rate": 0.023855702094647012,
+  "broken_phase_lift": 3.691056910569106,
+  "fit_blocks": [
+    {
+      "peak_bin": 0,
+      "peak_age_ms": 0,
+      "rate": 0.10288486086290528,
+      "n": 3917
+    },
+    {
+      "peak_bin": 0,
+      "peak_age_ms": 0,
+      "rate": 0.11624339526163287,
+      "n": 5867
+    },
+    {
+      "peak_bin": 0,
+      "peak_age_ms": 0,
+      "rate": 0.0908812729498164,
+      "n": 3268
+    }
+  ],
+  "checks": {
+    "interior_peak": false,
+    "test_count": true,
+    "test_lift_ge_1_5": true,
+    "broken_phase_lift_ge_1_5": true,
+    "three_blocks_stable": true
+  },
+  "pass": false,
+  "synthetic_checks": {
+    "assertions": 6,
+    "periodic_pass": true,
+    "periodic_lift": 5.32280537961135,
+    "memoryless_pass": false,
+    "memoryless_lift": 1.3781366922424652
+  },
+  "prefix_rows": 491959,
+  "prefix_max_us": 1349999209,
+  "side_changes": [
+    2454,
+    2453
+  ],
+  "prefix_ts_bid_ask_sha256": "7cf4971eeb17690122869adf6df188e24c69eaa2fded53e3a17d64d0f80c3a30",
+  "source_sha256": "68686a13ab0bf54ec8ed02f284833532259ccf311c6b29bfad10c89dc46daab7",
+  "scope": "market-only no-action diagnostic, first 1350 seconds only"
+}
