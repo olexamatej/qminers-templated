@@ -20,6 +20,8 @@ resting orders do not count; hard reject only if |inv + resting + new| > 1000;
 
 from math import ceil, floor, log1p, tanh
 
+import numpy as np
+
 from simulator.models import OrderRequest, OrderStatus, OrderType, Side
 from simulator.strategy import BaseStrategy
 
@@ -101,7 +103,18 @@ class HybridMarketMaker(BaseStrategy):
     QAWARE = False            # step back a touch quote that sits deep in the queue without forecast support
     AHEAD_TH = 200            # market lots ahead of our best order at the touch
     QA_PRED_TH = 0.0          # ... unless side * pred exceeds this
+    QA_EXIST_ONLY = False     # hb-online: apply QAWARE only to our resting orders (fresh joins unaffected)
     USE_QMM_FAIR = True
+    # Online forecast (hb-online). Recursive ridge towards a prior with exponential forgetting; the
+    # 1 s label of a sampled callback is used only once t + 5 ms + 1 s has passed. Off = HB3.
+    ONL = False
+    ONL_BATCH_US = 10_000_000     # re-solve interval
+    ONL_HL_S = 0.0                # forgetting half-life in seconds (0 = none)
+    ONL_LAM = 30_000.0            # prior strength in equivalent samples (per-feature scaled)
+    ONL_PRIOR_ZERO = False        # prior = 0 instead of the class COEF/INTERCEPT
+    ONL_SUB = 3                   # use every n-th callback as a training row
+    ONL_MIN_W = 0.0               # keep the prior until this many rows have been seen
+    ONL_INT_LAM = 1e-3            # intercept prior strength relative to ONL_LAM
 
     def __init__(self):
         super().__init__()
@@ -144,6 +157,17 @@ class HybridMarketMaker(BaseStrategy):
         self.take_vol = 0
         self.ahead = {}           # our order id -> market qty ahead of it at its price (last snapshot)
         self.diag = None          # research only: list of fill records when not None
+        # online forecast state
+        self.o_t = []             # sampled row timestamps
+        self.o_x = []             # sampled feature rows (without intercept)
+        self.o_mt = []            # mid-change timestamps / values for labels
+        self.o_mv = []
+        self.o_next = 0
+        self.o_cnt = 0
+        self.o_A = None
+        self.o_b = None
+        self.o_w = 0.0
+        self.o_beta0 = None
 
     # ----------------------------------------------------------------- features
     def _features(self, now, b1, a1, bq, aq, bq2, aq2, nb, na, trades):
@@ -298,6 +322,8 @@ class HybridMarketMaker(BaseStrategy):
 
         self.n23 = (nb2, nb3, na2, na3)
         pred, qi = self._features(now, b1, a1, bq, aq, bq2, aq2, nb, na, trades)
+        if self.ONL:
+            self._online(now, (a1 + b1) * 0.5)
         self.pred = pred
         if self.rec is not None:
             rt, rm, ri, rx = self.rec
@@ -399,6 +425,74 @@ class HybridMarketMaker(BaseStrategy):
         self._side(1, buy, b1)
         self._side(-1, sell, a1)
 
+    def _online(self, now, mid):
+        """Collect sampled rows and mid changes; every ONL_BATCH_US fold matured labels into the
+        ridge statistics and re-solve COEF/INTERCEPT (takes effect from the next callback)."""
+        mt = self.o_mt
+        if not mt or self.o_mv[-1] != mid:
+            mt.append(now)
+            self.o_mv.append(mid)
+        self.o_cnt += 1
+        if self.o_cnt >= self.ONL_SUB:
+            self.o_cnt = 0
+            self.o_t.append(now)
+            self.o_x.append(self.x)
+        if now < self.o_next:
+            return
+        if self.o_A is None:
+            d = len(self.COEF) + 1
+            self.o_A = np.zeros((d, d))
+            self.o_b = np.zeros(d)
+            if self.ONL_PRIOR_ZERO:
+                self.o_beta0 = np.zeros(d)
+                self.INTERCEPT = 0.0
+                self.COEF = (0.0,) * (d - 1)
+            else:
+                self.o_beta0 = np.array((self.INTERCEPT,) + tuple(self.COEF))
+            self.o_next = now + self.ONL_BATCH_US
+            return
+        dt = now - self.o_next + self.ONL_BATCH_US
+        self.o_next = now + self.ONL_BATCH_US
+        decay = 0.5 ** (dt / 1e6 / self.ONL_HL_S) if self.ONL_HL_S else 1.0
+        A = self.o_A
+        b = self.o_b
+        A *= decay
+        b *= decay
+        self.o_w *= decay
+        ot = self.o_t
+        lag = 1_005_000
+        n = 0
+        while n < len(ot) and ot[n] + lag <= now:
+            n += 1
+        if n:
+            t = np.array(ot[:n], dtype=np.float64)
+            mta = np.array(mt, dtype=np.float64)
+            mva = np.array(self.o_mv)
+            i0 = np.searchsorted(mta, t + 5000, side='right') - 1
+            i1 = np.searchsorted(mta, t + lag, side='right') - 1
+            y = mva[i1] - mva[i0]
+            X = np.empty((n, A.shape[0]))
+            X[:, 0] = 1.0
+            X[:, 1:] = np.array(self.o_x[:n])
+            A += X.T @ X
+            b += X.T @ y
+            self.o_w += n
+            del ot[:n]
+            del self.o_x[:n]
+            # drop mid changes older than the one in force at the earliest pending row's landing time
+            r0 = (ot[0] if ot else now) + 5000
+            cut = int(np.searchsorted(mta, r0, side='right')) - 1
+            if cut > 0:
+                del mt[:cut]
+                del self.o_mv[:cut]
+        if self.o_w > self.ONL_MIN_W and self.o_w > 0:
+            lam = self.ONL_LAM
+            dg = np.diag(A) / self.o_w * lam + 1e-9
+            dg[0] = lam * self.ONL_INT_LAM
+            beta = np.linalg.solve(A + np.diag(dg), b + dg * self.o_beta0)
+            self.INTERCEPT = float(beta[0])
+            self.COEF = tuple(float(v) for v in beta[1:])
+
     def _has_at(self, sign, price):
         for o in self.orders.values():
             if o[0] == sign and o[1] == price and o[3] != 2 and o[4] != _UNWIND and o[4] != _TAKE:
@@ -407,12 +501,12 @@ class HybridMarketMaker(BaseStrategy):
 
     def _ahead(self, sign, price, queue):
         """Market quantity ahead of our best-placed order at `price`, or the whole queue for a new order."""
-        best = queue
+        best = 0 if self.QA_EXIST_ONLY else queue
         ahead = self.ahead
         for oid, o in self.orders.items():
             if o[0] == sign and o[1] == price and o[3] != 2:
                 a = ahead.get(oid)
-                if a is not None and a < best:
+                if a is not None and (a < best or (self.QA_EXIST_ONLY and best == 0)):
                     best = a
         return best
 
