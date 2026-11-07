@@ -2,9 +2,13 @@
 
 **Start with [CORE_KNOWLEDGE.md](CORE_KNOWLEDGE.md)** for essential competition rules, exchange mechanics, submission limits and known discrepancies.
 
+**For strategy research, start with the [experiment and strategy index](experiments/README.md).** Every experiment has its own branch and a report with its hypothesis, mechanism and measured results. All attempts remain available on `main` under `experiments/`; demonstrated contributions also enter `strategies/`. Agents follow [AGENTS.md](AGENTS.md) and the local [market-experiment skill](skills/market-experiment/SKILL.md).
+
 ```
-strategies/   template_strategy.py, an empty strategy to copy and fill in; trend_follower.py, a simple working one
-data/         sample.csv.gz, a synthetic hour of trending prices to start on; the rounds downloaded from the website go here too (git-ignored)
+strategies/   standalone strategies and starter examples; see the index for evidence and known issues
+experiments/  central index, report template and reproducible archives of all attempts
+skills/       repository-local agent research workflow
+data/         sample.csv.gz and downloaded round inputs; confirm provenance in CORE_KNOWLEDGE.md
 logs/         simulator output (git-ignored)
 simulator/    the exchange simulator package
 explorer/     the backtest explorer package
@@ -19,7 +23,7 @@ uv sync                                        # Python 3.13 and everything else
 uv run python -m gzip -d data/sample.csv.gz    # the simulator reads plain CSV only; one file at a time, the same for each downloaded round
 ```
 
-`data/sample.csv.gz` is synthetic and its price trends: one resting order per side, and every few seconds an aggressive order takes part of the touch, after which the quotes keep moving in that direction tick by tick for a few seconds and then give part of the move back. `strategies/trend_follower.py` is a simple trend-following strategy: it sends a one-lot IOC order at the touch in the direction of the trades it has just seen. The rounds are recorded market data and look nothing like the sample.
+The original starter sample was a synthetic hour of trending prices. Confirm the identity and origin of the current `data/sample.csv.gz` in [CORE_KNOWLEDGE.md](CORE_KNOWLEDGE.md) before interpreting a run; the filename alone does not establish provenance. `strategies/trend_follower.py` is a simple trend-following example: it sends a one-lot IOC order at the touch in the direction of the trades it has just seen. It has a known order-lifecycle issue documented in the core knowledge; it is not a validated baseline. Official rounds use recorded market data.
 
 ## Using the my-quant knowledge base
 
