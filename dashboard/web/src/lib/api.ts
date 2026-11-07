@@ -25,7 +25,8 @@ export type RunSummary = {
   corr_ret: number | null; beta_ret: number | null; corr_flow: number | null; positive_blocks: number
   negative_blocks: number; stress_pnl: number | null; worst_block: number | null; worst_pnl: number | null
 }
-export type Curve = { status: string; t?: number[]; pnl?: number[]; inventory?: number[] }
+export type FoldCurve = { fold: number; validation: [number, number]; status: string; integrity: string; t: number[]; pnl: number[] }
+export type Curve = { status: string; t?: number[]; pnl?: number[]; inventory?: number[]; folds?: FoldCurve[] }
 export type Series = {
   interval: [number, number]; block: number
   market: { status: string; t: number[]; mid: (number | null)[]; bid: (number | null)[]; ask: (number | null)[]

@@ -210,7 +210,6 @@ def _run_fold(index):
     row = {'fold': fold.fold, 'validation': fold.validation, 'metrics': metrics,
            'pnl_per_second': result.pnl / duration, 'validation_seconds': duration}
     publish(target / 'result.json', json_bytes(result.model_dump(mode='json')))
-    publish(target / 'outcome.json', json_bytes({'status': 'completed', **row}))
     publish(target / 'metadata.json', json_bytes({'backend': ExchangeSimulator.__module__,
             'execution_config': config.model_dump(mode='json'), 'measured_events': engine.measured_events,
             'last_market_event_us': engine.last_event_us, 'actual_end_us': engine.current_ts_us}))
@@ -218,6 +217,8 @@ def _run_fold(index):
         writer = csv.writer(stream)
         writer.writerow(('timestamp_us', 'pnl'))
         writer.writerows(points)
+    row['output_sha256'] = {'pnl.csv': digest(target / 'pnl.csv')}
+    publish(target / 'outcome.json', json_bytes({'status': 'completed', **row}))
     print(f'Fold {fold.fold}: {result.pnl:.2f}', flush=True)
     return row
 
