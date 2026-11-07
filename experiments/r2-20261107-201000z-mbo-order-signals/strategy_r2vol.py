@@ -1,5 +1,8 @@
-# HB5-R2-VOL frozen candidate (r2-20261107-202500z-hb5-vol-extension): pull-all realized-volatility gate
-# (10 s window, 1.5 ticks/sqrt(s)), MAX_POS 100; HB25 forecast refit on Round 2 train [67, 3600 s).
+# MBO order-signal overlay (r2-20261107-201000z-mbo-order-signals) on the HB5-R2-VOL team baseline.
+# Adds two additive fair-value terms computed in the quoting path (never in _features/FEATS, which the
+# remote per-fold forecast refit requires unchanged): relative queue age at the touch (mean first-seen ask
+# age - bid age) and large-order share asymmetry (ask - bid). Both causal, EMA-demeaned, tanh-scaled.
+# Frozen from remote walk-forward sweep: EDGE2 1.0, MBO_AGE_W 0.075, MBO_SH_W 0.175, MBO_EMA_US 90 s.
 # Base: HB5-R2 reference + causal
 # realized-volatility / jump gate and continuous volatility scaling. All controls off = HB5-R2.
 # HB5-R2 reference: strategies/hybrid_mm_hb5.py (f2747b98...) with MAX_POS 50 and PULL_TH 0.6 (selected on HB8 Round 2 walk-forward).
@@ -64,7 +67,7 @@ class HybridTakeReplace(BaseStrategy):
     ORDER_SIZE = 200
     MAX_ORDERS = 5
     EDGE = 0.15
-    EDGE2 = 0.5
+    EDGE2 = 1.0
     QI_SCALE = 1.0
     MAX_IMPROVE = 1
     MAX_DEPTH = 2
@@ -170,11 +173,11 @@ class HybridTakeReplace(BaseStrategy):
     # Both are demeaned by a causal EMA mean and tanh-scaled. Weights fit on the [0, 1350) s exploration
     # window: mean ask age - bid age and (ask large share - bid large share) carry incremental signal
     # over the HB5 forecast (residual corr +0.10 and +0.06). Default weights from the local r2ref sweep.
-    MBO_AGE_W = 0.0           # ticks per tanh unit of demeaned (mean ask age - bid age) at the touch
+    MBO_AGE_W = 0.075         # ticks per tanh unit of demeaned (mean ask age - bid age) at the touch
     MBO_AGE_K = 0.10          # scale of that age difference, seconds
-    MBO_SH_W = 0.0            # ticks per tanh unit of demeaned (large share of ask queue - bid queue)
+    MBO_SH_W = 0.175          # ticks per tanh unit of demeaned (large share of ask queue - bid queue)
     MBO_SH_K = 0.15           # scale of that share difference
-    MBO_EMA_US = 60_000_000   # EMA time constant for the online feature means subtracted before tanh
+    MBO_EMA_US = 90_000_000   # EMA time constant for the online feature means subtracted before tanh
     MBO_LARGE = 100           # lots; a resting order at least this big counts as large
     MBO_SH_DEN = 50           # share denominator floor: large_qty / (best_queue + this)
     MBO_SEEN_MAX = 400_000    # first-seen map pruning bound (never hit inside a 450 s fold)
