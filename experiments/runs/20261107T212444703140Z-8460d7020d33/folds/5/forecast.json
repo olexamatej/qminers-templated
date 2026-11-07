@@ -1,0 +1,308 @@
+{
+  "blocks_300s": {
+    "10": {
+      "gate_region_transitions": 0,
+      "gate_weight_updates": 0,
+      "labels": {
+        "count": 2829,
+        "mean_move": 0.3117709437963945,
+        "mse": 7.130307417047587,
+        "slope_through_origin": 0.399089646487398
+      },
+      "moments": {
+        "base": {
+          "mean": -0.08085897488382743,
+          "p95_abs": 0.9655548295478745,
+          "p99_abs": 1.2655294566305146,
+          "sd": 0.4907754237507004
+        },
+        "base_bounded_nonflow": {
+          "mean": 0.012720522526953822,
+          "p95_abs": 0.5360907691247491,
+          "p99_abs": 0.7611903252225892,
+          "sd": 0.2507852356682402
+        },
+        "base_flow": {
+          "mean": -0.15766804841546078,
+          "p95_abs": 0.7578202733456424,
+          "p99_abs": 0.9915912205966152,
+          "sd": 0.3235103349630062
+        },
+        "base_unbounded_nonflow": {
+          "mean": -0.11548328113245342,
+          "p95_abs": 0.5949135707257996,
+          "p99_abs": 0.8193463950670584,
+          "sd": 0.2843455815593597
+        },
+        "prediction": {
+          "mean": -0.10419062617065962,
+          "p95_abs": 1.1032135172726145,
+          "p99_abs": 1.417988625462435,
+          "sd": 0.5471728907596113
+        },
+        "r_alt": {
+          "mean": -0.08285490767147717,
+          "p95_abs": 0.9700435607795369,
+          "p99_abs": 1.3132987858608425,
+          "sd": 0.5120641757985637
+        },
+        "u_blend": {
+          "mean": -0.10419062617065959,
+          "p95_abs": 1.1032135172726147,
+          "p99_abs": 1.417988625462435,
+          "sd": 0.5471728907596113
+        },
+        "u_richer": {
+          "mean": -0.12752227745749176,
+          "p95_abs": 1.367628942019077,
+          "p99_abs": 1.8132113447818583,
+          "sd": 0.6667484187324318
+        }
+      },
+      "sample_count": 2829,
+      "score_interval_us": [
+        3150000008,
+        3300000000
+      ],
+      "score_seconds": 149.999992,
+      "tail": {
+        "count": 307,
+        "mean_abs_prediction": 1.1428911208358137,
+        "mean_signed_move": 0.5928338762214984
+      },
+      "take_requests": 29,
+      "takes_per_hour": 696.000037120002
+    },
+    "11": {
+      "gate_region_transitions": 0,
+      "gate_weight_updates": 0,
+      "labels": {
+        "count": 5644,
+        "mean_move": -0.17150956768249467,
+        "mse": 9.769988935022198,
+        "slope_through_origin": 0.5160575975506604
+      },
+      "moments": {
+        "base": {
+          "mean": 0.03871607263159221,
+          "p95_abs": 0.953038727587049,
+          "p99_abs": 1.2650514836246889,
+          "sd": 0.493608098243161
+        },
+        "base_bounded_nonflow": {
+          "mean": 0.012515561905898092,
+          "p95_abs": 0.5030970165665459,
+          "p99_abs": 0.7137833796218948,
+          "sd": 0.24937771241257609
+        },
+        "base_flow": {
+          "mean": -0.08260500194555348,
+          "p95_abs": 0.6938594720275737,
+          "p99_abs": 0.887267290529353,
+          "sd": 0.3083303672982069
+        },
+        "base_unbounded_nonflow": {
+          "mean": -0.07076631946588535,
+          "p95_abs": 0.5890298375347072,
+          "p99_abs": 0.9425364123225779,
+          "sd": 0.2877591450825449
+        },
+        "prediction": {
+          "mean": 0.00947851035375486,
+          "p95_abs": 1.0753477849600401,
+          "p99_abs": 1.522222272408377,
+          "sd": 0.5412577263256652
+        },
+        "r_alt": {
+          "mean": 0.05171832006382645,
+          "p95_abs": 0.9415143378316733,
+          "p99_abs": 1.3138734888621517,
+          "sd": 0.532902440671721
+        },
+        "u_blend": {
+          "mean": 0.00947851035375486,
+          "p95_abs": 1.07534778496004,
+          "p99_abs": 1.522222272408377,
+          "sd": 0.5412577263256652
+        },
+        "u_richer": {
+          "mean": -0.019759051924082498,
+          "p95_abs": 1.3265630472592618,
+          "p99_abs": 1.874987003632047,
+          "sd": 0.6562025494314242
+        }
+      },
+      "sample_count": 5663,
+      "score_interval_us": [
+        3300000000,
+        3600000000
+      ],
+      "score_seconds": 300.0,
+      "tail": {
+        "count": 531,
+        "mean_abs_prediction": 1.17444626919639,
+        "mean_signed_move": 0.4548022598870056
+      },
+      "take_requests": 22,
+      "takes_per_hour": 264.0
+    }
+  },
+  "definitions": {
+    "blocks": "Absolute 300s tape blocks clipped to the score window; labels grouped by prediction time.",
+    "contribution_scope": "Disjoint HB25 base terms. Flow may already be bounded by tanh; U/R outputs recorded separately.",
+    "contributions": {
+      "bounded_nonflow_indices": [
+        0,
+        1,
+        2,
+        3,
+        10,
+        11,
+        12,
+        17,
+        18,
+        19,
+        20
+      ],
+      "flow_indices": [
+        4,
+        5,
+        6,
+        13,
+        14,
+        15
+      ],
+      "intercept": 0.17957183213713296,
+      "unbounded_nonflow_indices": [
+        7,
+        8,
+        9,
+        16,
+        21,
+        22,
+        23,
+        24
+      ]
+    },
+    "gate": "Weight updates count any change; region transitions count changes among exactly 0 / between 0 and 1 / exactly 1.",
+    "label": "Last valid market-only mid at t+1005000 minus at t+5000; mature strictly after endpoint.",
+    "missing": "EOF labels are excluded and counted, never carried into another fold.",
+    "sampling": "First valid callback at least 50000us after previous sample; no backward filling.",
+    "tail": "abs(final prediction)>=0.9; signed move is sign(prediction)*label, not fill markout.",
+    "takes": "Successful _take send count, not fills; denominator is score-window duration."
+  },
+  "final_expert_losses": [
+    6.981055272002348,
+    7.001134484804154
+  ],
+  "fold": 5,
+  "overall": {
+    "gate_region_transitions": 0,
+    "gate_weight_updates": 0,
+    "labels": {
+      "count": 8473,
+      "mean_move": -0.010149887879145522,
+      "mse": 8.888641240657726,
+      "slope_through_origin": 0.47553828228181233
+    },
+    "moments": {
+      "base": {
+        "mean": -0.0011188083647716727,
+        "p95_abs": 0.9586892455609183,
+        "p99_abs": 1.2659811717754519,
+        "sd": 0.4958794839457192
+      },
+      "base_bounded_nonflow": {
+        "mean": 0.01258384188669963,
+        "p95_abs": 0.5102302396282511,
+        "p99_abs": 0.7357067682979568,
+        "sd": 0.24984751004070896
+      },
+      "base_flow": {
+        "mean": -0.10761128532560149,
+        "p95_abs": 0.7146939085163907,
+        "p99_abs": 0.9077781089313178,
+        "sd": 0.31545930596737354
+      },
+      "base_unbounded_nonflow": {
+        "mean": -0.08566319706300277,
+        "p95_abs": 0.5905521139316345,
+        "p99_abs": 0.9024259612778989,
+        "sd": 0.2874003532779045
+      },
+      "prediction": {
+        "mean": -0.028388892758299842,
+        "p95_abs": 1.0844799078332419,
+        "p99_abs": 1.5027560981231236,
+        "sd": 0.5458710099808328
+      },
+      "r_alt": {
+        "mean": 0.006886989250923254,
+        "p95_abs": 0.9559893390740202,
+        "p99_abs": 1.3139610165086844,
+        "sd": 0.5298623436805079
+      },
+      "u_blend": {
+        "mean": -0.028388892758299835,
+        "p95_abs": 1.0844799078332412,
+        "p99_abs": 1.5027560981231232,
+        "sd": 0.5458710099808328
+      },
+      "u_richer": {
+        "mean": -0.055658977151828,
+        "p95_abs": 1.3359100125773764,
+        "p99_abs": 1.8490088109284746,
+        "sd": 0.6616868525142545
+      }
+    },
+    "sample_count": 8492,
+    "score_seconds": 449.999992,
+    "tail": {
+      "count": 838,
+      "mean_abs_prediction": 1.1628860895463937,
+      "mean_signed_move": 0.5053699284009546
+    },
+    "take_requests": 51,
+    "takes_per_hour": 408.0000072533334
+  },
+  "run": "20261107T212444703140Z-8460d7020d33",
+  "schema_version": 2,
+  "score_interval_us": [
+    3150000008,
+    3600000000
+  ],
+  "source_sha256": {
+    "build_native.py": "ec30d473878208719b91cee904950be3961db71e40aa954fd93269411cfe32f6",
+    "experiment.py": "7a83e789f187367a173058f17b12adad18f42c2fbb0666ff8f1d1aa75fa79816",
+    "experiment_tools/__init__.py": "f894e59a85654d2c402e141ad70fcbbff21863a72f8d5e6b01f37b2807bf413a",
+    "experiment_tools/attribution.py": "bf3ff060688428f2354251de20c7527d69099fc77d320d4624d770c75f85ae06",
+    "experiment_tools/batch.py": "0ec115da18cc4b5ab907b86f9eae5ff07ad8b34cdb1b84683f97c306687352b7",
+    "experiment_tools/cache.py": "ebb69a9322c7da2a92ea1a1a816c95091381c6fefde5e323e08c181f7d8c3aee",
+    "experiment_tools/catalog.py": "145a8444cc6d0c8b3d24294fff6b93f5a9c799ec21c6b0323096e55b8c089894",
+    "experiment_tools/evaluation.py": "7e26a0cdfe1c3a399c754214101b2f4b7db8def6f42fd27928aa704ad66a4995",
+    "experiment_tools/execution_observer.py": "eaa95c4d07af37e4bc569f1d66d7db1346945191f91d14d28c59a3f468b1cfed",
+    "experiment_tools/forecast_observer.py": "964ec51239e21403dd97dd2667eba006a0b193e569bc2b7ba0e25435311f09d6",
+    "experiment_tools/hb25.py": "e79435d4388a159596f19ae049ed3199d953e0eead2daef99b72e70495b9f873",
+    "experiment_tools/hb8.py": "1a07664abf59d71befeba32d0eaf81f8ffa45e72b87668c222567220830dbac5",
+    "experiment_tools/models.py": "8ec8a115cbcbe339ad55d61042e6e096cf620c81ba972e113331683e17a71b3e",
+    "experiment_tools/runner.py": "7eea37eaf300d0687d171ecfb9d42722934b773b5f6290bd6d34bdb725e36255",
+    "experiment_tools/store.py": "0273cf5b40f4010f939234af79033f490bd7fc0995a394b3f8c816ea0976f424",
+    "experiment_tools/time_splits.py": "9f9ba2c840e5597439890f56727f778994372f424fcd5f7825dd0936e2e361a9",
+    "experiment_tools/workflow.py": "87afc968aa90e30fb5e40d23bd308277c4c257d9d4905e9594dc53f5a12d658d",
+    "experiments/r2-20261107-211854z-zx7-flow-ewma/strategy.py": "20e96751c3d1f1852f08f24c7e5bbc9c93026c7d629c96699e60d4dca0d28e80",
+    "pyproject.toml": "cfddf512b55bb61536b4419e59540f9aa3d51f9faeb1b84caa05e3454982fd2b",
+    "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+    "simulator/_engine_native.pxd": "524c7b522cf3689102997ba358b81210df1c58cccacd25cc2a40d53bfc061cbf",
+    "simulator/_engine_native_helpers.pxi": "f343bc86b2b1861be1484033a422cb71ab7f1ea6263275c558a05c9b4fec64f8",
+    "simulator/_models_native.pxd": "3f31d27a5304bf2e83c48e41376ccede014c7c7273e180b2998d048508d100aa",
+    "simulator/_strategy_native.pyx": "8b7513fc82d17d6175853e4a8431fe7f74dc7def85e05ce56630d6b57e04c3e6",
+    "simulator/_trend_native.pyx": "27e255e81c360be22eddbf877508c9b2c0958e9a48ebbc31bd1c08e22ee5272f",
+    "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+    "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+    "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+    "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+    "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+    "uv.lock": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0"
+  },
+  "unmatured_labels": 19
+}

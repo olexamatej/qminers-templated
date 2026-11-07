@@ -26,5 +26,5 @@ t0 = time.time()
 res = ExchangeSimulator(strategy=s, config=cfg).run(Path(data))
 assert res.fills == 0
 np.savez_compressed(out, rec=np.array(s.rec, dtype=float), mid=np.array(s.rec_mid, dtype=float),
-                    names=np.array(['t', 'mid', 'spread', 'bq', 'aq'] + list(s.FEATURE_NAMES)))
+                    names=np.array(['t', 'mid', 'spread', 'bq', 'aq'] + list(s.FEATURE_NAMES2 if s.FSET == 2 else s.FEATURE_NAMES)))
 print('rows', len(s.rec), 'mids', len(s.rec_mid), 'runtime', round(time.time() - t0, 1), s.stats())

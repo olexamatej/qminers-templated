@@ -18,6 +18,7 @@ Generováno z `strategies/active.json`; modely jsou reference, nikoli nové tvrz
 | [hb5-r2vol](../strategies/hybrid_mm_hb5_r2vol.py) | candidate | HB5-R2 + pull-all realized-volatility gate (10 s, 1.5 ticks/sqrt(s)), MAX_POS 100, HB25 refit on R2 train; R2 WF 97133 vs HB5-R2 27174. See experiments/r2-20261107-202500z-hb5-vol-extension/README.md. |
 | [r2-pnlmax](../strategies/hybrid_mm_r2_pnlmax.py) | candidate | Maximum of 47 R2 train expanding-WF settings: 107900 vs 97133; deliberately selected on development PnL. See experiments/r2-20261107-210000z-pnl-max/README.md. |
 | [round2-hindsight-ioc](../strategies/round2_hindsight_ioc.py) | oracle-reference | Full Round 2 tape schedule; IOC only; 1137360.42 net PnL. Future information intentionally embedded; not a private-data model. See experiments/r2-20261107-210700z-oracle-ioc/README.md. |
+| [ifj](../strategies/insert_fair_mm.py) | candidate | New R2 maker-taker: insert-price fair-value forecast (0.5 s, fit R2 [0,1350) s) for quote skew/pull and IOC takes, 2 s volatility gate with lower gated take margin. R2 WF 173027 vs HB5-R2-VOL 97133; full tape 470459. See experiments/r2-20261107-205200z-insert-fair-jump-mm/README.md. |
 <!-- active-models:end -->
 
 <!-- canonical-train-eval:pointer -->
@@ -251,8 +252,13 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [complete causal HB8 fit adapter](r2-20261107-210707z-zx5-hb8-fit/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Spread-compensated volatility gate](r2-20261107-211000z-spread-vol-gate/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [complete Round2 HB8 prefix refit](r2-20261107-211218z-zx6-hb8-refit/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 3 |
-| [bounded-preserving flow scale EWMA](r2-20261107-211854z-zx7-flow-ewma/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [bounded-preserving flow scale EWMA](r2-20261107-211854z-zx7-flow-ewma/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 3 |
 | [target 1.3 million](r2-20261107-212100z-oracle-impact/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Insert-fair maker-taker (SLIP1.5), local re-measurement](r2-20261107-212730z-insert-fair-slip15-remeasure/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · xhigh; Padi142 · claude-sonnet-5-5 · high | 2 |
+| [winsorized fit target on original HB8 features](r2-20261107-212912z-zx8-winsor-target/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [B: Causal realized-edge calibration](r2-20261107-213200z-ifj-online-margin/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [A: Depth-priced reachable IOC edge](r2-20261107-213200z-ifj-reachable-edge/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [C: Signal-conditioned IOC timing](r2-20261107-213200z-ifj-signal-timing/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
 | [provenance bridge](upload/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 1 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->
