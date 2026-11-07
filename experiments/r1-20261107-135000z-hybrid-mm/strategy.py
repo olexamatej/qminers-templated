@@ -32,6 +32,7 @@ _FILLED = OrderStatus.FILLED
 _ACCEPTED = OrderStatus.ACCEPTED
 _CANCELED = OrderStatus.CANCELED
 _REJECTED = OrderStatus.REJECTED
+_MODIFIED = OrderStatus.MODIFIED
 _UNWIND = 9
 _TAKE = 8
 
@@ -52,7 +53,7 @@ class HybridMarketMaker(BaseStrategy):
     # Linear 1 s forecast. Feature order is FEATS; coefficients are literals fitted on train only.
     FEATS = ('qi', 'qi3', 'qi_sp2', 'qi2', 'f100', 'f1s', 'f10s', 'dm1', 'dm10', 'dm60', 'half',
              'qid', 'ni', 'f300', 'f3s', 'v1s', 'tsl', 'lastdir', 'lastdir_tsl', 'qi_f1s', 'sp2',
-             'lbq', 'laq', 'dm100', 'dm300')
+             'lbq', 'laq', 'dm100', 'dm300', 'ni2', 'ni3', 'ni12')   # last three only if len(COEF) > 25
     # v1: base features, fit on train [0, 4740 s), intercept dropped
     COEF = (0.1038, 0.2379, -0.1632, -0.0889, 0.4016, 0.4870, -0.0075, -0.1505, -0.0002, -0.0020, 0.0055,
             0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
@@ -83,6 +84,10 @@ class HybridMarketMaker(BaseStrategy):
     FAIR_K = 0.0
     INV_SKEW = 0.0            # fair -= INV_SKEW * inventory (ticks per lot)
     FAIR_K3 = 0.0             # extra cubic forecast shift: fair += FAIR_K3 * pred**3
+    RET_H = 0.0               # hysteresis: after retreating one tick, return to the touch only if the signal clears edge + RET_H
+    RET_H_RED = None          # same for the inventory-reducing side (None = RET_H)
+    GUARD_SHRINK = False      # fill guard shrinks the marginal order (modify keeps priority) instead of cancelling it
+    UNWIND_MULTI = False      # unwind covers every breach, not only the first in flight
     KEEP_AHEAD = -1           # >=0: keep a touch order with <= this many market lots ahead when the target steps back
     K_RED_MULT = 1.0          # forecast shift multiplier for the side that reduces |inventory|
     FAIR_K_SP2 = None         # forecast weight when spread >= 2 (None = FAIR_K)
@@ -107,6 +112,10 @@ class HybridMarketMaker(BaseStrategy):
         self.pred = 0.0
         self.pred2 = 0.0
         self.x = ()
+        self.n23 = (0, 0, 0, 0)
+        self.mod_pending = {}     # order id -> requested smaller quantity, until MODIFIED/REJECTED
+        self.rec = None           # research only: (ts array, mid array, sample idx array, flat x array)
+        self.rec_n = 0
         self.mb = 0.0
         self.ma = 0.0
         self.last_take_us = -10**18
@@ -211,6 +220,10 @@ class HybridMarketMaker(BaseStrategy):
              qid, ni, tanh(fsum[1] / 500.0), tanh(fsum[3] / 2000.0), log1p(vol1s), tsl,
              self.last_dir, self.last_dir / (1.0 + tsl), qi * f1s, 1.0 if spread > 1 else 0.0,
              log1p(bq), log1p(aq), lags[0], lags[1])
+        if len(self.COEF) > 25:
+            nb2, nb3, na2, na3 = self.n23
+            x = x + ((nb2 - na2) / (nb2 + na2 + 1), (nb3 - na3) / (nb3 + na3 + 1),
+                     (nb + nb2 - na - na2) / (nb + nb2 + na + na2 + 1))
         self.x = x
         p = self.INTERCEPT
         for c, xi in zip(self.COEF, x):
@@ -231,6 +244,7 @@ class HybridMarketMaker(BaseStrategy):
         bq2 = 0
         nb = 0
         na = 0
+        nb2 = nb3 = na2 = na3 = 0
         for o in snapshot.bids:
             if o.owner == 'market':
                 if b1 == 0:
@@ -240,6 +254,9 @@ class HybridMarketMaker(BaseStrategy):
                     nb += 1
                 elif o.price == b1 - 1:
                     bq2 += o.quantity
+                    nb2 += 1
+                elif o.price == b1 - 2:
+                    nb3 += 1
                 else:
                     break
         a1 = 0
@@ -254,6 +271,9 @@ class HybridMarketMaker(BaseStrategy):
                     na += 1
                 elif o.price == a1 + 1:
                     aq2 += o.quantity
+                    na2 += 1
+                elif o.price == a1 + 2:
+                    na3 += 1
                 else:
                     break
         if self.TRACK_AHEAD or self.QAWARE or self.KEEP_AHEAD >= 0:
@@ -274,8 +294,17 @@ class HybridMarketMaker(BaseStrategy):
             self._cancel_all()
             return
 
+        self.n23 = (nb2, nb3, na2, na3)
         pred, qi = self._features(now, b1, a1, bq, aq, bq2, aq2, nb, na, trades)
         self.pred = pred
+        if self.rec is not None:
+            rt, rm, ri, rx = self.rec
+            rt.append(now)
+            rm.append((a1 + b1) * 0.5)
+            self.rec_n += 1
+            if self.rec_n % 3 == 0:
+                ri.append(len(rt) - 1)
+                rx.extend(self.x)
         spread = a1 - b1
         mid = (a1 + b1) * 0.5
         fair = mid
@@ -323,6 +352,15 @@ class HybridMarketMaker(BaseStrategy):
         sell = max(b1 + 1, a1 - self.MAX_IMPROVE, ceil(fs + es))
         if sell > a1 + self.MAX_DEPTH:
             sell = 0
+        if self.RET_H and spread == 1:
+            hb = self.RET_H if (self.RET_H_RED is None or self.inv >= 0) else self.RET_H_RED
+            hs = self.RET_H if (self.RET_H_RED is None or self.inv <= 0) else self.RET_H_RED
+            if hb and buy == b1 and self._has_at(1, b1 - 1) and not self._has_at(1, b1):
+                if floor(fb - eb - hb) < b1:
+                    buy = b1 - 1
+            if hs and sell == a1 and self._has_at(-1, a1 + 1) and not self._has_at(-1, a1):
+                if ceil(fs + es + hs) > a1:
+                    sell = a1 + 1
         if self.FILL_MODE and spread == 1:
             x = self.x
             mb = self.INT_FB
@@ -358,6 +396,12 @@ class HybridMarketMaker(BaseStrategy):
                 self._take(-1, b1, now)
         self._side(1, buy, b1)
         self._side(-1, sell, a1)
+
+    def _has_at(self, sign, price):
+        for o in self.orders.values():
+            if o[0] == sign and o[1] == price and o[3] != 2 and o[4] != _UNWIND and o[4] != _TAKE:
+                return True
+        return False
 
     def _ahead(self, sign, price, queue):
         """Market quantity ahead of our best-placed order at `price`, or the whole queue for a new order."""
@@ -417,7 +461,7 @@ class HybridMarketMaker(BaseStrategy):
                 continue
             if target and o[1] == target and not over:
                 active += 1
-                expo += o[2]
+                expo += self.mod_pending.get(oid, o[2]) if self.GUARD_SHRINK else o[2]
                 continue
             if (self.KEEP_AHEAD >= 0 and target and not over and o[1] == target + sign
                     and self.ahead.get(oid, 1 << 30) <= self.KEEP_AHEAD):
@@ -448,11 +492,20 @@ class HybridMarketMaker(BaseStrategy):
         for oid, o in self.orders.items():
             if o[0] != sign or o[3] == 2 or o[4] == _UNWIND:
                 continue
-            expo += o[2]
+            expo += self.mod_pending.get(oid, o[2]) if self.GUARD_SHRINK else o[2]
             if o[4] != _TAKE:
                 live.append((oid, o))
         while expo > room and live:
             oid, o = live.pop()
+            if self.GUARD_SHRINK:
+                cur = self.mod_pending.get(oid, o[2])
+                excess = expo - room
+                if o[3] == 1 and cur > excess:
+                    # Shrink in place: keeps FIFO priority for the part that still fits the band.
+                    self.modify_order(oid, cur - excess)
+                    self.mod_pending[oid] = cur - excess
+                    expo -= excess
+                    continue
             self.cancel_order(oid)
             o[3] = 2
             self.n_cancel += 1
@@ -466,7 +519,31 @@ class HybridMarketMaker(BaseStrategy):
                 self.n_cancel += 1
 
     def _unwind(self):
-        if self.unwind_id is not None or not self.b1:
+        if not self.b1:
+            return
+        if self.unwind_id is not None or self.UNWIND_MULTI:
+            if not self.UNWIND_MULTI:
+                return
+            out_sign = -1 if self.inv > 0 else 1
+            pending = 0
+            for o in self.orders.values():
+                if o[4] == _UNWIND and o[0] == out_sign:
+                    pending += o[2]
+            excess = (self.inv if self.inv > 0 else -self.inv) - self.MAX_POS - pending
+            if excess <= 0:
+                return
+            if self.inv > 0:
+                sign, price = -1, self.b1 - self.UNWIND_SLIP
+            else:
+                sign, price = 1, self.a1 + self.UNWIND_SLIP
+            if price <= 0:
+                return
+            oid = self.send_order(OrderRequest(side=_BUY if sign > 0 else _SELL, price=price,
+                                               quantity=excess, order_type=_IOC))
+            self.orders[oid] = [sign, price, excess, 0, _UNWIND]
+            if self.unwind_id is None:
+                self.unwind_id = oid
+            self.n_unwind += 1
             return
         excess = (self.inv if self.inv > 0 else -self.inv) - self.MAX_POS
         if excess <= 0:
@@ -498,7 +575,10 @@ class HybridMarketMaker(BaseStrategy):
             if o[4] == _TAKE:
                 self.take_vol += event.filled_quantity
             o[2] = event.remaining_quantity
+            if oid in self.mod_pending and self.mod_pending[oid] >= o[2]:
+                del self.mod_pending[oid]
             if status is _FILLED:
+                self.mod_pending.pop(oid, None)
                 del self.orders[oid]
                 if oid == self.unwind_id:
                     self.unwind_id = None
@@ -512,11 +592,16 @@ class HybridMarketMaker(BaseStrategy):
             if o[4] == _TAKE and self.TAKE_LIMIT:
                 # Any remainder after crossing rests as an ordinary quote at this price.
                 o[4] = 0
+        elif status is _MODIFIED:
+            o[2] = event.remaining_quantity
+            self.mod_pending.pop(oid, None)
         elif status is _CANCELED:
+            self.mod_pending.pop(oid, None)
             del self.orders[oid]
             if oid == self.unwind_id:
                 self.unwind_id = None
         elif status is _REJECTED:
+            self.mod_pending.pop(oid, None)
             if o[3] != 1:
                 del self.orders[oid]
                 if oid == self.unwind_id:

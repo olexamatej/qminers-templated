@@ -102,6 +102,25 @@ Baselines reproduce their earlier full-file numbers exactly (422 391, 455 359). 
 
 On the user's explicit request, `strategies/hybrid_market_maker.py` (SHA-256 `02e34839cabde43c5d5984b17df5c84852a47a79201d1c01a8bf8018313d951e`, byte-identical to validated HB1) was uploaded with `submit_strategy.py`. The token came from the main checkout's gitignored `.env` and was never printed. The arena returned `evaluationId` `e20c75c8-66c5-4c9b-b3e5-70f3feeeddea`. The local static sandbox scan passed. The evaluation outcome and the final selection must be checked on the dashboard.
 
+### Phase 2: full-tape cross-validation (after the HB1 submission, 14:40–15:31 UTC)
+
+The test segment was already exposed (see above), so development moved to **5-fold chronological CV over the whole public tape**. Each fold is 40 min, cold start, with the book rebuilt from the prefix, and is scored with forecast coefficients fitted on the other four folds (60 s purge). This covers the rally, decline and rebound regimes. Tooling: [research/cv_fit.py](research/cv_fit.py), [research/cv_fit_v3.py](research/cv_fit_v3.py), [research/cv_eval.py](research/cv_eval.py). All results are in [research/ledger/](research/ledger/) (`cv1`–`cv11`).
+
+| Config | CV sum | Folds won vs previous | Note |
+| --- | ---: | ---: | --- |
+| C001 | 422 118 | — | |
+| queue_mm | 455 081 | — | |
+| HB1 (fixed coef) | 559 707 | 5/5 vs queue_mm | Forecast OOS R² 0.157–0.176, stable across all regimes |
+| HB1 params, LOFO coef | 561 262 | | Refitting the forecast is worth +0.3 % |
+| **HB2** = + cubic shift `FAIR_K3=0.4` | 568 480 | 5/5 | Strong forecasts push quotes back two ticks |
+| **HB3** = HB2 + next-level order counts (v3, 28 features), `FAIR_K=0.4` | **578 080** | 5/5 | R² +0.004; peak in K/K3 (neighbours −0.7…−1.1 %) |
+
+Rejected in this phase (CV): retuning K/edges (flat, HB1 already optimal); fill-conditional markout model as the step-back rule (−20 %: it judges toxicity but loses the join-next-level-early benefit); keeping a near-front touch order when stepping back (−5…−15 %); a separate forecast weight for the reducing side (−0.9 % both ways) or for spread ≥ 2; forecast refit on the on-policy book, the Codex idea (+0.07 %: no train/serve mismatch from leftover tape orders); decision-time label (−1.7 %); shrink-instead-of-cancel fill guard and multi-breach unwind (no effect: never triggered); return hysteresis (≤ +0.37 % with a narrow optimum, not adopted). Order-age features add +0.004 R² but are too costly per callback (not implemented).
+
+External consultations (advisory only, every claim re-tested here): Codex `gpt-6-astra` xhigh ([prompt](research/prompt-codex-astra.txt), [answer](research/consult-codex-astra.md)); GPT-6 Pro via the user ([prompt](research/prompt-gpt6pro.md)). GPT-6 Pro's reservation-order idea makes the 1 000-lot check enforce ±100. It is valid in this engine, but worth < 0.1 % here because total penalty is ~200.
+
+Full tape: HB2 567 498 and HB3 576 872 (all-data coefficients, so in-sample). Both are identical on the native and Python reference engines. HB3 runs in 72 s on 1 CPU with 59 MB. Files: [hybrid_mm_hb2.py](hybrid_mm_hb2.py), [hybrid_mm_hb3.py](hybrid_mm_hb3.py).
+
 ### Conclusion and decision
 
 - **Supported.** Window `c` gave 117 003 ≥ 1.05 × 97 453, penalty 0. Full train is +22.5 %. Validation is +26.2 % with penalty 50 (0.04 %) and DD 567 ≤ 2 000, and HB1 wins every 10-min block. The pre-registered selection rule is met.
