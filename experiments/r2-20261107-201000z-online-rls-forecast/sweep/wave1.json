@@ -1,0 +1,13 @@
+[
+ {"name": "parity_rls_off", "params": {}},
+ {"name": "parity_edge2_1.0", "params": {"EDGE2": 1.0}},
+ {"name": "rls_on_blend0", "params": {"RLS_ON": 1}},
+ {"name": "rls_b0.25_lam0.9999", "params": {"RLS_ON": 1, "RLS_BLEND": 0.25}},
+ {"name": "rls_b0.5_lam0.9999", "params": {"RLS_ON": 1, "RLS_BLEND": 0.5}},
+ {"name": "rls_b1.0_lam0.9999", "params": {"RLS_ON": 1, "RLS_BLEND": 1.0}},
+ {"name": "rls_b0.5_lam0.9995", "params": {"RLS_ON": 1, "RLS_BLEND": 0.5, "RLS_LAM": 0.9995}},
+ {"name": "rls_b1.0_lam0.9995", "params": {"RLS_ON": 1, "RLS_BLEND": 1.0, "RLS_LAM": 0.9995}},
+ {"name": "rls_b0.5_lam0.999", "params": {"RLS_ON": 1, "RLS_BLEND": 0.5, "RLS_LAM": 0.999}},
+ {"name": "rls_b1.0_lam0.999", "params": {"RLS_ON": 1, "RLS_BLEND": 1.0, "RLS_LAM": 0.999}},
+ {"name": "rls_b1.0_lam0.99", "params": {"RLS_ON": 1, "RLS_BLEND": 1.0, "RLS_LAM": 0.99}}
+]
