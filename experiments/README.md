@@ -30,6 +30,11 @@ Registrované technické experimenty sú uvedené nižšie. Štartovacie príkla
 | [r0-20261107-114421z-queue-persistence](r0-20261107-114421z-queue-persistence/README.md) | queue-persistence; parent: nový kód; baseline 03 dosud nezměřen | `experiments/r0-20261107-114421z-queue-persistence`; [kód](r0-20261107-114421z-queue-persistence/strategy.py) | blocked / pending (ekonomika čeká na 03) | [8/8 testů](r0-20261107-114421z-queue-persistence/runs/contracts-01/stderr.txt), syntetická ΔPnL 0, penalty 0; [report](r0-20261107-114421z-queue-persistence/README.md) | — |
 | [r0-20261107-114421z-queue-conditioned-cancel](r0-20261107-114421z-queue-conditioned-cancel/README.md) | queue-conditioned-cancel; parent: nový kód; baseline 03 dosud nezměřen | `experiments/r0-20261107-114421z-queue-conditioned-cancel`; [kód](r0-20261107-114421z-queue-conditioned-cancel/strategy.py) | blocked / pending (ekonomika čeká na 03) | [11/11 testů](r0-20261107-114421z-queue-conditioned-cancel/runs/contracts-01/stderr.txt), syntetická ΔPnL 0, penalty 0; [report](r0-20261107-114421z-queue-conditioned-cancel/README.md) | — |
 
+| [r0-20261107-115523z-inventory-participation](r0-20261107-115523z-inventory-participation/README.md) | Plan07 inventory-participation; parent lifecycle; baseline03 pending | `experiments/r0-20261107-115523z-inventory-participation`; [kód](r0-20261107-115523z-inventory-participation/strategy.py) | blocked / pending (technika ověřena, ekonomika čeká na 03) | [12/12 kontraktů](r0-20261107-115523z-inventory-participation/runs/contracts-05/stderr.txt); syntetický baseline/candidate +2/+2, Δ0, penalty0; ekonomika not run | — |
+| [r0-20261107-115523z-inventory-price-skew](r0-20261107-115523z-inventory-price-skew/README.md) | Plan07 inventory-price-skew; parent lifecycle; baseline03 pending | `experiments/r0-20261107-115523z-inventory-price-skew`; [kód](r0-20261107-115523z-inventory-price-skew/strategy.py) | blocked / pending (technika ověřena, ekonomika čeká na 03) | [12/12 kontraktů](r0-20261107-115523z-inventory-price-skew/runs/contracts-05/stderr.txt); syntetický baseline/candidate +2/+2, Δ0, penalty0; ekonomika not run | — |
+| [r0-20261107-115523z-size-robustness](r0-20261107-115523z-size-robustness/README.md) | Plan07 size-robustness; parent lifecycle; baseline03 pending | `experiments/r0-20261107-115523z-size-robustness`; [kód](r0-20261107-115523z-size-robustness/strategy.py) | blocked / pending (technika ověřena, ekonomika čeká na 03) | [12/12 kontraktů](r0-20261107-115523z-size-robustness/runs/contracts-05/stderr.txt); syntetický baseline/candidate +2/+2, Δ0, penalty0; ekonomika not run | — |
+| [r0-20261107-115523z-risk-ioc-valve](r0-20261107-115523z-risk-ioc-valve/README.md) | Plan07 risk-ioc-valve; parent lifecycle; baseline03 pending | `experiments/r0-20261107-115523z-risk-ioc-valve`; [kód](r0-20261107-115523z-risk-ioc-valve/strategy.py) | blocked / pending (technika ověřena, ekonomika čeká na 03) | [12/12 kontraktů](r0-20261107-115523z-risk-ioc-valve/runs/contracts-05/stderr.txt); syntetický baseline/candidate +2/+2, Δ0, penalty0; ekonomika not run | — |
+
 Pre nový riadok použi tento formát a nahraď všetky zástupné hodnoty:
 
 ```markdown
@@ -83,11 +88,3 @@ uv run exchange-simulator --strategy experiments/<id>/runs/<run-id>/strategy.py 
 ```
 
 Zástupné hodnoty nahraď skutočnými cestami. Nový výsledok zaznamenaj ako nový run alebo nadväzujúci experiment s aktuálnou verziou simulátora; staré dôkazy neprepisuj. Povýšená stratégia musí zostať samostatným submission súborom, nesmie pri behu importovať archív experimentov.
-
-| [r0-20261107-115523z-inventory-participation](r0-20261107-115523z-inventory-participation/README.md) | Plan07 inventory-participation; parent lifecycle; baseline03 pending | `experiments/r0-20261107-115523z-inventory-participation` | planned / pending | not run | — |
-
-| [r0-20261107-115523z-inventory-price-skew](r0-20261107-115523z-inventory-price-skew/README.md) | Plan07 inventory-price-skew; parent lifecycle; baseline03 pending | `experiments/r0-20261107-115523z-inventory-price-skew` | planned / pending | not run | — |
-
-| [r0-20261107-115523z-size-robustness](r0-20261107-115523z-size-robustness/README.md) | Plan07 size-robustness; parent lifecycle; baseline03 pending | `experiments/r0-20261107-115523z-size-robustness` | planned / pending | not run | — |
-
-| [r0-20261107-115523z-risk-ioc-valve](r0-20261107-115523z-risk-ioc-valve/README.md) | Plan07 risk-ioc-valve; parent lifecycle; baseline03 pending | `experiments/r0-20261107-115523z-risk-ioc-valve` | planned / pending | not run | — |
