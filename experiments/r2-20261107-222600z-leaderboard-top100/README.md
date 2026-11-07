@@ -62,3 +62,23 @@ The original five-fold leader (`4fd5a58e053a4763932f5126d3ce2b06`) produced 464,
 | --- | --- | --- | --- |
 | 2026-11-07T22:26Z / registration | LufyCZ / gpt-6.1-sol / high | Freeze leaderboard and replay protocol before measurement | Registered |
 | 2026-11-07T22:38:43.445450+00:00 / full-100 | LufyCZ / gpt-6.1-sol / high | Exact native continuous replays of all 100 uploads | 100 completed, zero failures; top ten retained |
+
+## Organizer submissions — user authorized 2026-11-07
+
+Submitted the exact retained sources in order **#1 → #2 → #6** using the existing `submit_strategy.py` and the local environment token. Each preceding evaluation was observed COMPLETED before the next upload; no overlapping evaluations or retries. These are organizer **PUBLIC** evaluation scores, separate from the local Round 2 full-tape results above. Attribution: LufyCZ / gpt-6.1-sol / high.
+
+| Full-tape rank | Arena evaluation | Public score |
+| ---: | --- | ---: |
+| 1 | [68c13492-d5e6-40fd-8073-434522200592](https://arena.qminers.com/dashboard/submissions/68c13492-d5e6-40fd-8073-434522200592) | 1,151,851.01 |
+| 2 | [a6461cfc-6f68-4ccc-bf1b-f4532a1b92ce](https://arena.qminers.com/dashboard/submissions/a6461cfc-6f68-4ccc-bf1b-f4532a1b92ce) | 1,155,665.85 |
+| 6 | [49cc6b05-cc87-45f0-860d-9a6d85110e29](https://arena.qminers.com/dashboard/submissions/49cc6b05-cc87-45f0-860d-9a6d85110e29) | 1,165,156.00 |
+
+All three completed successfully. The Arena automatically selected the latest successful upload, **#6**, as final; its score is also the highest among these three. No manual final-selection action was made. The final status check reports **6 of 15** submissions used and no evaluation in progress. The live 15-submission limit differs from the supplied 10-submission briefing; original statements are preserved with the discrepancy in `CORE_KNOWLEDGE.md`. [Summary and source hashes](submissions/summary.json), [initial state](submissions/before.json), and [final state](submissions/latest-status.json). Credentials and expiring download URLs are excluded.
+
+## Follow-up: new leading uploads — registered 2026-11-07 22:51 UTC
+
+User requested full-tape replays only for newly leading runs. Freeze the runner snapshot at **2026-11-07T22:50:06.497496Z** (4,430 completed finite five-fold evaluations). Select the six jobs in that snapshot's top ten that were absent from the previous frozen top 100: ranks **1, 2, 3, 5, 7 and 9**. Do not rerun the previous 100. Existing frozen results remain unchanged.
+
+Reuse the same full Round 2 tape, native simulator, continuous flat-start account, execution/risk settings and exact uploaded weights, with no refit. Verify all original evaluation source hashes against the current simulator. This continues the original frozen-source replay question; it is not a new parameter search. Baseline is the previous full-tape winner `3a265a5f4b7447d387d4ef13bdf690d4`, PnL **494288.05**; reuse its exact verified source/data/settings evidence. Compare net PnL to this control and report all six outcomes, penalties and source identities. No further organizer submissions authorized by this request.
+
+Sources, original evaluation records, selection snapshot, full replay commands/results and follow-up table: [new-top10-20261107T225006Z](new-top10-20261107T225006Z/). Attribution: LufyCZ / gpt-6.1-sol / high. Before measurement: **not run**. All data are already explored public development data.

@@ -1,0 +1,187 @@
+[
+{
+"name": "s3_tsl0_th0.4",
+"params": {
+"VT_TSL_US": 0,
+"VT_TH": 0.4
+}
+},
+{
+"name": "s3_tsl0_th0.5",
+"params": {
+"VT_TSL_US": 0,
+"VT_TH": 0.5
+}
+},
+{
+"name": "s3_tsl0_th0.7",
+"params": {
+"VT_TSL_US": 0,
+"VT_TH": 0.7
+}
+},
+{
+"name": "s3_tsl0_th0.85",
+"params": {
+"VT_TSL_US": 0,
+"VT_TH": 0.85
+}
+},
+{
+"name": "s3_tsl0_th0.6_cool50",
+"params": {
+"VT_TSL_US": 0,
+"VT_TH": 0.6,
+"VT_COOL_US": 50000
+}
+},
+{
+"name": "s3_tsl0_th0.6_cool100",
+"params": {
+"VT_TSL_US": 0,
+"VT_TH": 0.6,
+"VT_COOL_US": 100000
+}
+},
+{
+"name": "s3_tsl0_th0.6_cool400",
+"params": {
+"VT_TSL_US": 0,
+"VT_TH": 0.6,
+"VT_COOL_US": 400000
+}
+},
+{
+"name": "s3_tsl0_th0.6_nocal",
+"params": {
+"VT_TSL_US": 0,
+"VT_TH": 0.6,
+"VT_NOCAL": true
+}
+},
+{
+"name": "s3_tsl0_th0.6_oppq10",
+"params": {
+"VT_TSL_US": 0,
+"VT_TH": 0.6,
+"VT_OPPQ": 10
+}
+},
+{
+"name": "s3_tsl0_th0.6_oppq80",
+"params": {
+"VT_TSL_US": 0,
+"VT_TH": 0.6,
+"VT_OPPQ": 80
+}
+},
+{
+"name": "s3_tsl0_th0.6_max100",
+"params": {
+"VT_TSL_US": 0,
+"VT_TH": 0.6,
+"VT_MAX": 100
+}
+},
+{
+"name": "s3_tsl0_th0.6_tsl10",
+"params": {
+"VT_TSL_US": 10000,
+"VT_TH": 0.6
+}
+},
+{
+"name": "s3_global_tsl0",
+"params": {
+"TSL_MIN_US": 0
+}
+},
+{
+"name": "s3_global_tsl0_th0.6",
+"params": {
+"TSL_MIN_US": 0,
+"VT_TH": 0.6
+}
+},
+{
+"name": "s3_tsl0_th0.6_vg1.0",
+"params": {
+"VT_TSL_US": 0,
+"VT_TH": 0.6,
+"VG_TH": 1.0
+}
+},
+{
+"name": "s3_tsl0_th0.6_vg1.25",
+"params": {
+"VT_TSL_US": 0,
+"VT_TH": 0.6,
+"VG_TH": 1.25
+}
+},
+{
+"name": "s3_tsl0_th0.6_vg2.0",
+"params": {
+"VT_TSL_US": 0,
+"VT_TH": 0.6,
+"VG_TH": 2.0
+}
+},
+{
+"name": "s3_tsl0_th0.6_win5",
+"params": {
+"VT_TSL_US": 0,
+"VT_TH": 0.6,
+"VG_WIN_US": 5000000
+}
+},
+{
+"name": "s3_tsl0_th0.6_win20",
+"params": {
+"VT_TSL_US": 0,
+"VT_TH": 0.6,
+"VG_WIN_US": 20000000
+}
+},
+{
+"name": "s3_tsl0_th0.6_hold5",
+"params": {
+"VT_TSL_US": 0,
+"VT_TH": 0.6,
+"VG_HOLD_US": 5000000
+}
+},
+{
+"name": "s3_tsl0_th0.6_hold15",
+"params": {
+"VT_TSL_US": 0,
+"VT_TH": 0.6,
+"VG_HOLD_US": 15000000
+}
+},
+{
+"name": "s3_tsl0_th0.6_exit1.0",
+"params": {
+"VT_TSL_US": 0,
+"VT_TH": 0.6,
+"RS_EXIT_TH": 1.0
+}
+},
+{
+"name": "s3_tsl0_th0.6_spread5",
+"params": {
+"VT_TSL_US": 0,
+"VT_TH": 0.6,
+"RS_SPREAD": 5
+}
+},
+{
+"name": "s3_tsl0_th0.6_ro",
+"params": {
+"VT_TSL_US": 0,
+"VT_TH": 0.6,
+"VG_PULL_ALL": false,
+"VG_CAP": 0
+}
+}
+]

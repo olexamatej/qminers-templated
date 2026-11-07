@@ -1,0 +1,92 @@
+[
+{
+"name": "wf_pnlmax_parity",
+"base": "experiments/r2-20261107-211600z-regime-switch/regime_mm.py",
+"params": {}
+},
+{
+"name": "wf_rm_tsl0",
+"base": "experiments/r2-20261107-211600z-regime-switch/regime_mm.py",
+"params": {
+"VT_TSL_US": 0
+}
+},
+{
+"name": "wf_rm_tsl0_th0.6",
+"base": "experiments/r2-20261107-211600z-regime-switch/regime_mm.py",
+"params": {
+"VT_TSL_US": 0,
+"VT_TH": 0.6
+}
+},
+{
+"name": "wf_rm_best",
+"base": "experiments/r2-20261107-211600z-regime-switch/regime_mm.py",
+"params": {
+"VT_TSL_US": 0,
+"VT_COOL_US": 50000,
+"VT_TH": 0.5,
+"VG_WIN_US": 5000000,
+"VT_NOCAL": true
+}
+},
+{
+"name": "wf_rm_c50_th0.5_w5",
+"base": "experiments/r2-20261107-211600z-regime-switch/regime_mm.py",
+"params": {
+"VT_TSL_US": 0,
+"VT_COOL_US": 50000,
+"VT_TH": 0.5,
+"VG_WIN_US": 5000000
+}
+},
+{
+"name": "wf_rm_w3",
+"base": "experiments/r2-20261107-211600z-regime-switch/regime_mm.py",
+"params": {
+"VT_TSL_US": 0,
+"VT_COOL_US": 50000,
+"VT_TH": 0.5,
+"VG_WIN_US": 3000000
+}
+},
+{
+"name": "wf_ifj_parity",
+"base": "experiments/r2-20261107-211600z-regime-switch/regime_ifj.py",
+"params": {}
+},
+{
+"name": "wf_ifj_cool0",
+"base": "experiments/r2-20261107-211600z-regime-switch/regime_ifj.py",
+"params": {
+"VT_COOL_US": 0
+}
+},
+{
+"name": "wf_ifj_cool25",
+"base": "experiments/r2-20261107-211600z-regime-switch/regime_ifj.py",
+"params": {
+"VT_COOL_US": 25000
+}
+},
+{
+"name": "wf_ifj_hb05_cool0",
+"base": "experiments/r2-20261107-211600z-regime-switch/regime_ifj.py",
+"params": {
+"HB_ON": 1,
+"HB_TH": 0.5,
+"HB_TSL_US": 100000,
+"VT_COOL_US": 0
+}
+},
+{
+"name": "wf_ifj_hb08_cool0",
+"base": "experiments/r2-20261107-211600z-regime-switch/regime_ifj.py",
+"params": {
+"HB_ON": 1,
+"HB_TH": 0.8,
+"HB_TSL_US": 100000,
+"VT_COOL_US": 0
+}
+}
+]

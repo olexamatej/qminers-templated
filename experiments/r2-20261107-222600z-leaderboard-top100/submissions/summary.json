@@ -1,0 +1,33 @@
+{
+  "completed_utc": "2026-11-07T22:50:52.713746+00:00",
+  "order": [
+    1,
+    2,
+    6
+  ],
+  "all_completed": true,
+  "sequential_completion_verified": true,
+  "final_evaluation_id": "49cc6b05-cc87-45f0-860d-9a6d85110e29",
+  "submissions_used": 6,
+  "submission_limit": 15,
+  "results": [
+    {
+      "rank": 1,
+      "evaluation_id": "68c13492-d5e6-40fd-8073-434522200592",
+      "score": 1151851.01,
+      "source_sha256": "35e702462dae1b4ca5f52989d7bc57187239e26b35c2a9faa8bd5c1d265862b1"
+    },
+    {
+      "rank": 2,
+      "evaluation_id": "a6461cfc-6f68-4ccc-bf1b-f4532a1b92ce",
+      "score": 1155665.85,
+      "source_sha256": "03a46317e4158b23f84b2a0737db89d08252359d8e38191bdf4463c9ea6b0b0c"
+    },
+    {
+      "rank": 6,
+      "evaluation_id": "49cc6b05-cc87-45f0-860d-9a6d85110e29",
+      "score": 1165156,
+      "source_sha256": "7baa2b9aea04a2174bb4f0ac23598b1ce3a4ee07319837d09d9e9192afb61576"
+    }
+  ]
+}
