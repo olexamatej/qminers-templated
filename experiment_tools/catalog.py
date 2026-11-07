@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 
 from .models import Attribution, BackfilledAttribution
-from .reporting import context_cells
+from .reporting import context_cells, full_tape_cell, fold_scores_cell
 
 BEGIN = '<!-- experiment-catalog:begin -->'
 END = '<!-- experiment-catalog:end -->'
@@ -167,8 +167,8 @@ def render_report(root, report, campaign, runs, attributed):
     else:
         lines += ['Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.', '']
     if runs:
-        lines += ['| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL celkem (Σ u foldů) | Vzorkovaný propad | Pokuta | Protokol / fit / plán | Skórovaný čas / účty | PnL průměr na fold | PnL / min |',
-                  '| --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | ---: | ---: |']
+        lines += ['| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL celkem (Σ u foldů) | Vzorkovaný propad | Pokuta | Protokol / fit / plán | Skórovaný čas / účty | PnL průměr na fold | PnL / min | Full-tape PnL | PnL jednotlivých foldů |',
+                  '| --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | ---: | ---: | --- | --- |']
         for directory, request, outcome in runs:
             metrics = (outcome.get('metrics') or {}) if outcome['status'] == 'completed' else {}
             status = {'completed': 'Dokončeno', 'failed': 'Selhalo', 'unfinished': 'Nedokončeno'}.get(
@@ -181,6 +181,7 @@ def render_report(root, report, campaign, runs, attributed):
             values += [f'{metrics[key]:g}' if key in metrics else '—'
                        for key in ('pnl', 'drawdown_sampled', 'breach_penalty')]
             values += [cell(value) for value in context_cells(request, outcome)]
+            values += [cell(full_tape_cell(request, outcome)), cell(fold_scores_cell(request, outcome))]
             lines.append('| ' + ' | '.join(values) + ' |')
     else:
         lines += ['V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. '

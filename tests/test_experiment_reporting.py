@@ -4,7 +4,7 @@ import copy
 import itertools
 import unittest
 
-from experiment_tools.reporting import score_context, context_cells
+from experiment_tools.reporting import score_context, context_cells, full_tape_cell, fold_scores_cell
 
 
 class ScoreReporting(unittest.TestCase):
@@ -75,6 +75,25 @@ class ScoreReporting(unittest.TestCase):
         self.assertEqual(result['aggregation'], 'single account PnL')
         self.assertEqual(result['scored_seconds'], 6000)
         self.assertIsNone(result['pnl_mean_fold'])
+
+    def test_full_tape_requires_whole_dataset_single_account_not_fold_sum(self):
+        request, outcome = self.records()
+        self.assertIn('unavailable', full_tape_cell(request, outcome))
+        request = {'dataset': {'first_us': 67, 'last_us': 5999996013},
+                   'segment': {'start_us': 67, 'end_us': 5999996014}}
+        self.assertIn('unavailable', full_tape_cell(request, outcome))
+        outcome = {'status': 'completed', 'metrics': {'pnl': 97133}}
+        self.assertIn('97133; 1 continuous account', full_tape_cell(request, outcome))
+        request['segment']['end_us'] = 3600000000
+        self.assertIn('unavailable', full_tape_cell(request, outcome))
+        request['segment']['end_us'] = 5999996014
+        self.assertIn('unavailable', full_tape_cell(request, {**outcome, 'status': 'failed'}))
+
+    def test_each_fold_is_reported_and_incomplete_runs_are_pending(self):
+        request, outcome = self.records()
+        self.assertEqual(fold_scores_cell(request, outcome),
+                         'F1: 29014; F2: 25885; F3: 13601; F4: 13091; F5: 15542')
+        self.assertIn('pending', fold_scores_cell(request, {**outcome, 'status': 'running'}))
 
 
 if __name__ == '__main__':

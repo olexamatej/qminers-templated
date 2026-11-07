@@ -79,3 +79,24 @@ def context_cells(request, outcome):
         scope += '; WARNING: ' + ', '.join(context['issues'])
     number = lambda v: f'{v:g}' if v is not None else '—'
     return [details, scope, number(context['pnl_mean_fold']), number(context['pnl_per_minute'])]
+
+
+def full_tape_cell(request, outcome):
+    """Only an explicit whole-dataset single account can supply full-tape PnL."""
+    dataset = request.get('dataset') or {}
+    segment = request.get('segment') or {}
+    first, last = dataset.get('first_us'), dataset.get('last_us')
+    if (not request.get('evaluation') and not outcome.get('folds') and first is not None and last is not None
+            and segment.get('start_us') == first and segment.get('end_us') == last + 1
+            and outcome.get('status') == 'completed' and 'pnl' in (outcome.get('metrics') or {})):
+        return f"{outcome['metrics']['pnl']:g}; 1 continuous account; [{first},{last + 1}) µs"
+    return 'unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence'
+
+
+def fold_scores_cell(request, outcome):
+    if not request.get('evaluation'):
+        return 'samostatný replay úseku; PnL celkem ve sloupci vlevo'
+    if outcome.get('status') != 'completed':
+        return 'pending — hodnocení není dokončené'
+    return '; '.join(f"F{f.get('fold', '?')}: {f.get('metrics', f).get('pnl', 'unavailable')}"
+                     for f in outcome.get('folds', [])) or 'unavailable — foldy nejsou uloženy'

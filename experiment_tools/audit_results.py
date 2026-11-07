@@ -12,7 +12,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from .reporting import score_context
+from .reporting import score_context, full_tape_cell
 from .workflow import comparison_context
 
 
@@ -72,6 +72,7 @@ def inventory(roots, dataset):
                     'status': outcome.get('status', 'unfinished'), 'metrics': outcome.get('metrics', {}),
                     'context': context, 'cohort': cohort, 'comparison_gap': reason,
                     'fold_pnl': [f.get('metrics', f).get('pnl') for f in outcome.get('folds', [])],
+                    'full_tape_observation': full_tape_cell(request, outcome),
                 }
             except (OSError, ValueError, KeyError, TypeError) as error:
                 errors.append({'path': str(path), 'error': str(error)})
