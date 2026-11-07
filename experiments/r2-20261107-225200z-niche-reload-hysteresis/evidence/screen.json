@@ -1,0 +1,63 @@
+{
+  "tests": {
+    "passed": 5,
+    "checks": [
+      "trade alone not refill",
+      "matched replenishment positive",
+      "same queue fresh zero",
+      "price reset",
+      "cancellation and reinsertion not trade-confirmed"
+    ]
+  },
+  "aligned": 25450,
+  "cache_prefix_rows": 491959,
+  "coefficient": -0.042591868857461974,
+  "nonzero_fraction": 0.7897838899803536,
+  "fit": {
+    "n": 11782,
+    "sse_before": 16619.671676488037,
+    "sse_after": 16617.354461029423,
+    "gain_fraction": 0.00013942606711610472
+  },
+  "evaluation": {
+    "n": 12381,
+    "sse_before": 5784.511327812622,
+    "sse_after": 5777.491575310034,
+    "gain_fraction": 0.001213542874198556
+  },
+  "blocks": [
+    {
+      "n": 3101,
+      "sse_before": 1137.0148845941594,
+      "sse_after": 1137.0070139545799,
+      "gain_fraction": 6.922195730410342e-06
+    },
+    {
+      "n": 3127,
+      "sse_before": 1582.806050955293,
+      "sse_after": 1580.0087838624863,
+      "gain_fraction": 0.0017672835475441256
+    },
+    {
+      "n": 3066,
+      "sse_before": 1576.3914815261442,
+      "sse_after": 1574.7168249560373,
+      "gain_fraction": 0.0010623354602789488
+    },
+    {
+      "n": 3087,
+      "sse_before": 1488.2989107370233,
+      "sse_after": 1485.7589525369306,
+      "gain_fraction": 0.001706618328998811
+    }
+  ],
+  "gate_pass": false,
+  "source_sha256": "8ef3b3ddc83ff24ead9768b0952566348e55a80221830e3fcefd031a6a021540",
+  "prefix_sha256": "23aaeb5a916f77ab46062097fe95005b8886b88ec61f684ad71856806257f6e3",
+  "limits": [
+    "same-prefix IFJ weights: diagnostic only",
+    "market-only cache: no policy feedback evaluation",
+    "strict single-price trade filter drops sweeps",
+    "no PnL proxy claim"
+  ]
+}

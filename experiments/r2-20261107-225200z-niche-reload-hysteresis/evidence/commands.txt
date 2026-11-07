@@ -1,0 +1,18 @@
+# Working directory: /home/dev/.t3/worktrees/qminers-templated/t3-1feea17d
+# Interpreter: /home/dev/projects/personal/qminers-templated/.venv/bin/python
+# Branch t3/reload-hysteresis; initial HEAD c9e03b8c834c69179d5002e200b9ee8f3311f8e8
+python3 /home/dev/.agents/skills/feature-verification/scripts/workspace_preflight.py inspect --repo "$PWD"
+git var GIT_AUTHOR_IDENT
+git var GIT_COMMITTER_IDENT
+/home/dev/projects/personal/qminers-templated/.venv/bin/python experiments/r2-20261107-225200z-niche-reload-hysteresis/screen.py
+# Attempt1: exit1, JSON numpy.int64 serialization error; no valid result file.
+# Attempt2: exit0, evidence/screen.json, gate_pass=false.
+# No economic commands, network requests, runner jobs, full replays or submissions.
+/home/dev/projects/personal/qminers-templated/.venv/bin/python experiment.py catalog --check
+# exit1, shared experiments/README.md stale; deferred to parent (own-path write restriction).
+git diff --check
+# exit0.
+PYTHONPATH=/home/dev/projects/personal/qminers-templated /home/dev/projects/personal/qminers-templated/.venv/bin/python -c "from simulator.simulator import ExchangeSimulator; assert ExchangeSimulator.__module__ == 'simulator._engine_native'"
+# exit1: Python current-directory precedence selects this worktree's unbuilt simulator.
+PYTHONPATH=/home/dev/projects/personal/qminers-templated /home/dev/projects/personal/qminers-templated/.venv/bin/python -P -c "from simulator.simulator import ExchangeSimulator; print(ExchangeSimulator.__module__); assert ExchangeSimulator.__module__ == 'simulator._engine_native'"
+# exit0: simulator._engine_native; -P removes unsafe cwd path precedence. No simulator run performed.

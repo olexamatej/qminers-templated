@@ -1,0 +1,24 @@
+{
+  "created_utc": "2026-11-07T22:58:28.985043+00:00",
+  "attribution": {
+    "member": "Dominik Huml",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "high"
+  },
+  "branch": "t3/reload-hysteresis",
+  "initial_head": "c9e03b8c834c69179d5002e200b9ee8f3311f8e8",
+  "files": {
+    "screen.py": "8ef3b3ddc83ff24ead9768b0952566348e55a80221830e3fcefd031a6a021540",
+    "source/baseline.py": "e20f087109b8fc9ef5e838a53705512c8c706fa824fd5cdde3c2534dce4b704e",
+    "evidence/screen.json": "217fcd2c57a93f64cc69c1e8a3e3cde5cffe7926859367b791a2d3b1ebd00112"
+  },
+  "data_sha256_supplied": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+  "economics": "not run: predeclared diagnostic gate failed",
+  "catalog_check": {
+    "exit_code": 1,
+    "stale": [
+      "experiments/README.md"
+    ],
+    "action": "parent integration regenerates shared catalog"
+  }
+}
