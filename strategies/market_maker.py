@@ -63,6 +63,12 @@ class MarketMakerParams:
     # Withdraw the ask when touch imbalance (bid-ask)/(bid+ask) exceeds this, the bid when below
     # its negative. Imbalance lies in [-1, 1], so the default never pulls.
     pull_imbalance: float = 1.0
+    # Same test, but shrink the threatened resting quote to `shrink_to` lots with a modify, which
+    # keeps its queue position (a cancel loses it). The default never shrinks.
+    shrink_imbalance: float = 1.0
+    shrink_to: int = 1
+    # Cancel a shrunk quote (to be replaced at full size) once the imbalance no longer threatens it.
+    regrow: bool = False
     # Stop quoting the side that would grow |inventory| beyond this.
     soft_limit: int = 50
     # Inventory plus all open orders on a side never exceeds this.
@@ -87,6 +93,8 @@ class _OpenOrder:
     level: int | None
     accepted: bool = False
     canceling: bool = False
+    shrinking: bool = False
+    shrunk: bool = False
 
 
 _SIGN = {Side.BUY: 1, Side.SELL: -1}
@@ -130,10 +138,12 @@ class MarketMakerStrategy(BaseStrategy):
         imbalance = (bid_qty - ask_qty) / (bid_qty + ask_qty)
         pull_bid = imbalance < -p.pull_imbalance
         pull_ask = imbalance > p.pull_imbalance
+        shrink_bid = imbalance < -p.shrink_imbalance
+        shrink_ask = imbalance > p.shrink_imbalance
         for level in range(p.levels):
             offset = level * p.level_step
-            self._work_quote(Side.BUY, level, None if pull_bid else bid_price - offset)
-            self._work_quote(Side.SELL, level, None if pull_ask else ask_price + offset)
+            self._work_quote(Side.BUY, level, None if pull_bid else bid_price - offset, shrink_bid)
+            self._work_quote(Side.SELL, level, None if pull_ask else ask_price + offset, shrink_ask)
 
         if abs(self._inventory) > p.flatten_above and self._flatten_id is None:
             side = Side.SELL if self._inventory > 0 else Side.BUY
@@ -154,24 +164,36 @@ class MarketMakerStrategy(BaseStrategy):
             order.remaining = event.remaining_quantity
             if status is OrderStatus.FILLED:
                 self._forget(event.order_id)
+        elif status is OrderStatus.MODIFIED:
+            order.remaining = event.remaining_quantity
+            order.shrinking = False
+            order.shrunk = True
         elif status is OrderStatus.CANCELED:
             self._forget(event.order_id)
         elif status is OrderStatus.REJECTED:
-            # Either the order itself was refused, or our cancel lost the race to a fill.
+            # The order itself was refused, or our cancel/modify lost the race to a fill.
             if not order.accepted:
                 self._forget(event.order_id)
             else:
                 order.canceling = False
+                order.shrinking = False
 
-    def _work_quote(self, side: Side, level: int, target: int | None) -> None:
-        """Keep one quote per side and level at `target` (None: none): cancel a stale one, or place a new one if allowed."""
+    def _work_quote(self, side: Side, level: int, target: int | None, shrink: bool = False) -> None:
+        """Keep one quote per side and level at `target` (None: none): cancel a stale one, shrink a
+        threatened one, or place a new one if allowed."""
+        p = self.params
         order_id = self._quote.get((side, level))
         if order_id is not None:
             order = self._orders[order_id]
-            stale = target is None or abs(order.price - target) >= self.params.requote_ticks
-            if stale and not order.canceling:
+            if order.canceling:
+                return
+            regrow = p.regrow and order.shrunk and not shrink
+            if target is None or abs(order.price - target) >= p.requote_ticks or regrow:
                 self.cancel_order(order_id)
                 order.canceling = True
+            elif shrink and order.accepted and not order.shrinking and order.remaining > p.shrink_to:
+                self.modify_order(order_id, p.shrink_to)
+                order.shrinking = True
             return
 
         if target is None:

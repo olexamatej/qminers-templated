@@ -4,6 +4,9 @@
     uv run python tools/compare.py -s strategies/market_maker.py -d data/sample.csv \
         --set edge=0.5,1,2 --set flow_skew=0,0.1
 
+`--start/--end SECONDS` replay only that window of the tape: the engine rebuilds the book
+from the earlier rows, then the strategy starts flat (as `experiment.py run --split` does).
+
 `--after SECONDS` adds a column with the PnL earned after that point, for out-of-sample
 checks: tune on a prefix of a tape, then validate on the rest of the full tape (a suffix
 alone would start from an empty book).
@@ -43,6 +46,8 @@ class Job:
     data: Path
     overrides: Overrides
     after_s: float | None = None
+    start_s: float | None = None
+    end_s: float | None = None
 
 
 def run_job(job: Job) -> tuple[Job, SimulationResult, float | None]:
@@ -60,13 +65,17 @@ def run_job(job: Job) -> tuple[Job, SimulationResult, float | None]:
         order_accept_delay_ms=ORDER_ACCEPT_DELAY_MS,
     )
     simulator = ExchangeSimulator(strategy=strategy, config=config)
-    result = simulator.run(job.data)
+    result = simulator.run(job.data, start_us=_us(job.start_s), end_us=_us(job.end_s))
     if job.after_s is None:
         return job, result, None
     curve = simulator.pnl_curve(result.pnl)
     split_us = curve[0][0] + int(job.after_s * 1_000_000)
     pnl_at_split = next((pnl for ts, pnl in curve if ts >= split_us), result.pnl)
     return job, result, result.pnl - pnl_at_split
+
+
+def _us(seconds: float | None) -> int | None:
+    return None if seconds is None else int(round(seconds * 1_000_000))
 
 
 def parse_grid(sets: list[str]) -> list[Overrides]:
@@ -98,11 +107,13 @@ def main() -> None:
     parser.add_argument('-d', '--data', type=Path, nargs='+', required=True)
     parser.add_argument('--set', dest='sets', action='append', default=[], metavar='NAME=V1,V2')
     parser.add_argument('--after', type=float, default=None, metavar='SECONDS', help='also report PnL earned after this time')
+    parser.add_argument('--start', type=float, default=None, metavar='SECONDS', help='strategy starts flat at this time')
+    parser.add_argument('--end', type=float, default=None, metavar='SECONDS', help='stop replaying at this time')
     parser.add_argument('-j', '--jobs', type=int, default=None, help='worker processes (default: all cores)')
     args = parser.parse_args()
 
     jobs = [
-        Job(strategy, data, overrides, args.after)
+        Job(strategy, data, overrides, args.after, args.start, args.end)
         for strategy in args.strategy
         if strategy.name != 'template_strategy.py'
         for overrides in parse_grid(args.sets)
