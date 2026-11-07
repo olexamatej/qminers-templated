@@ -1,0 +1,17 @@
+[
+ {"name": "parity_off", "params": {}},
+ {"name": "e2", "params": {"EDGE2": 1.0}},
+ {"name": "ex100ml0_e2", "params": {"EDGE2": 1.0, "SZ_RULE": 1, "SIZE_EXTRA": 100, "MIN_LOT": 0}},
+ {"name": "ex0ml0_e2", "params": {"EDGE2": 1.0, "SZ_RULE": 1, "SIZE_EXTRA": 0, "MIN_LOT": 0}},
+ {"name": "ex0ml25_e2", "params": {"EDGE2": 1.0, "SZ_RULE": 1, "SIZE_EXTRA": 0, "MIN_LOT": 25}},
+ {"name": "ex0ml50_e2", "params": {"EDGE2": 1.0, "SZ_RULE": 1, "SIZE_EXTRA": 0, "MIN_LOT": 50}},
+ {"name": "ex25ml25_e2", "params": {"EDGE2": 1.0, "SZ_RULE": 1, "SIZE_EXTRA": 25, "MIN_LOT": 25}},
+ {"name": "ex25ml50_e2", "params": {"EDGE2": 1.0, "SZ_RULE": 1, "SIZE_EXTRA": 25, "MIN_LOT": 50}},
+ {"name": "ex50ml25_e2", "params": {"EDGE2": 1.0, "SZ_RULE": 1, "SIZE_EXTRA": 50, "MIN_LOT": 25}},
+ {"name": "ex50ml50_e2", "params": {"EDGE2": 1.0, "SZ_RULE": 1, "SIZE_EXTRA": 50, "MIN_LOT": 50}},
+ {"name": "ex100ml25_e2", "params": {"EDGE2": 1.0, "SZ_RULE": 1, "SIZE_EXTRA": 100, "MIN_LOT": 25}},
+ {"name": "ex100ml50_e2", "params": {"EDGE2": 1.0, "SZ_RULE": 1, "SIZE_EXTRA": 100, "MIN_LOT": 50}},
+ {"name": "ex0ml0", "params": {"SZ_RULE": 1, "SIZE_EXTRA": 0, "MIN_LOT": 0}},
+ {"name": "ex50ml25", "params": {"SZ_RULE": 1, "SIZE_EXTRA": 50, "MIN_LOT": 25}},
+ {"name": "ex50ml25_gm_e2", "params": {"EDGE2": 1.0, "SZ_RULE": 1, "SIZE_EXTRA": 50, "MIN_LOT": 25, "GUARD_MODIFY": 1}}
+]
