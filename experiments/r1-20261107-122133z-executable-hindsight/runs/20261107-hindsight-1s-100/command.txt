@@ -1,0 +1,3 @@
+PYTHONPATH=/home/lufy/hackathons/qminers/qminers-templated PYTHONDONTWRITEBYTECODE=1 /home/lufy/hackathons/qminers/qminers-templated/.venv/bin/python /tmp/hindsight_pnl.py /home/lufy/hackathons/qminers/qminers-templated/data/round1.csv --output /tmp/round1-hindsight-pnl.json
+
+/tmp/hindsight_pnl.py was byte-identical to source/hindsight_pnl.py at commit bad4224.
