@@ -193,6 +193,7 @@ def run(plan_path, window_name, strategy, runs, *, timeout=900, diagnostic=False
                       snapshot_sha256=sha(run_dir/"strategy.py"), data=source_data,
                       prefix=tape_info, window=window, endpoint=ENDPOINT, baseline=baseline,
                       settings=SETTINGS, simulator_commit=git("rev-parse", "HEAD").strip(),
+                      simulator_sha256={p.name: sha(p) for p in sorted((ROOT/"simulator").glob("*.py"))},
                       lock_sha256=sha(ROOT/"uv.lock"), python=sys.version,
                       logs=str(logs), role="candidate" if baseline else "baseline",
                       warmup="explicit on_warmup; order API guarded; no ledger reset",
@@ -228,7 +229,7 @@ def run(plan_path, window_name, strategy, runs, *, timeout=900, diagnostic=False
 
 def compare(baseline, candidate):
     a, b = [json.loads((Path(p)/"provenance.json").read_text()) for p in (baseline,candidate)]
-    for key in ("data", "prefix", "window", "endpoint", "settings", "simulator_commit", "lock_sha256"):
+    for key in ("data", "prefix", "window", "endpoint", "settings", "simulator_commit", "simulator_sha256", "lock_sha256"):
         if a[key] != b[key]:
             raise ValueError("Unmatched comparison: "+key)
     x, y = summarize(baseline), summarize(candidate)
