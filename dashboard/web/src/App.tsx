@@ -11,6 +11,7 @@ import { get, type Run, type Series, type State } from '@/lib/api'
 import { clock, fmt } from '@/lib/format'
 import { seriesColor } from '@/lib/palette'
 import { readUrl, writeUrl, type UrlState, type View } from '@/lib/url'
+import { FoldCurves } from '@/views/FoldCurves'
 import { MarketView } from '@/views/MarketView'
 import { BlocksView } from '@/views/BlocksView'
 import { CompareView } from '@/views/CompareView'
@@ -163,7 +164,8 @@ export default function App() {
 
               {transfer ? <Round2View dark={dark} reload={reload} /> : !series || !dataset ? <Skeleton className="h-[640px] w-full rounded-lg" /> : (
                 <>
-                  {url.view === 'market' && <MarketView dataset={dataset.id} series={series} runs={selected} colors={colors} dark={dark} zoom={zoom}
+                  {url.view === 'market' && split === 'walk-forward' && <FoldCurves series={series} runs={selected} colors={colors} dark={dark} />}
+                  {url.view === 'market' && split !== 'walk-forward' && <MarketView dataset={dataset.id} series={series} runs={selected} colors={colors} dark={dark} zoom={zoom}
                     micro={url.micro} onMicro={(micro) => update({ micro })} onZoom={(r) => update({ t0: r?.[0], t1: r?.[1] })} onOpen={setDetail} />}
                   {url.view === 'blocks' && <BlocksView series={series} runs={selected} colors={colors} dark={dark}
                     onJump={(r) => update({ view: 'market', t0: r[0], t1: r[1] })} />}

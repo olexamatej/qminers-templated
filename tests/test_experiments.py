@@ -113,6 +113,27 @@ class Experiments(unittest.TestCase):
         self.assertEqual(self.outcome(failed)['status'], 'failed')
         self.assertIn('Source changed', self.outcome(failed)['error']['message'])
 
+    def test_archived_curves_survive_without_local_logs(self):
+        from dashboard.sources import Sources
+        from dashboard.app import create_app
+        self.register()
+        run = self.run_train()
+        self.assertEqual(self.outcome(run)['status'], 'completed')
+        for name in ('pnl.csv', 'fills.csv'):
+            self.assertEqual(digest(self.store.run_dir(run) / name),
+                             self.outcome(run)['output_sha256'][name])
+        shutil.rmtree(self.root / 'logs')
+        sources = Sources(self.root)
+        record = sources.runs()[0]
+        self.assertEqual(sources.logs(record)['status'], 'ověřeno')
+        client = create_app(self.root).test_client()
+        response = client.get('/api/series', query_string={
+            'dataset': self.dataset.id, 'split': 'train', 'runs': run})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json['runs'][run]['pnl'][-1], self.outcome(run)['metrics']['pnl'])
+        (self.store.run_dir(run) / 'pnl.csv').write_text('tampered')
+        self.assertNotEqual(Sources(self.root).logs(record)['status'], 'ověřeno')
+
     def test_one_partition_for_plain_csv_and_different_gzip_packaging(self):
         self.register()
         before = (self.store.base / 'datasets' / f'{self.dataset.id}.json').read_bytes()

@@ -349,8 +349,9 @@ class Sources:
         return result
 
     def log_paths(self, run):
-        # Committed curves (pnl.csv + fills.csv) of pinned baselines come first, so every checkout has them.
-        paths = [self.base / 'baseline-curves' / run.id, self.root / 'logs' / 'experiments' / run.id]
+        # Prefer archived run outputs, then older exported curves and local diagnostics.
+        paths = [self.base / 'runs' / run.id, self.base / 'baseline-curves' / run.id,
+                 self.root / 'logs' / 'experiments' / run.id]
         command = run.request.get('worker_command', [])
         if isinstance(command, list) and command and isinstance(command[-1], str) and Path(command[-1]).is_absolute():
             path = Path(command[-1])
@@ -360,6 +361,51 @@ class Sources:
         for root in self.logs_roots:
             paths.extend((root / run.id, root / 'experiments' / run.id))
         return list(dict.fromkeys(paths))
+
+    def fold_curves(self, run):
+        """Read saved fold accounts separately; never stitch their PnL together."""
+        if run.status != 'completed' or not run.request.get('evaluation'):
+            return []
+        curves = []
+        for planned in run.request['evaluation']['folds']:
+            fold = planned['fold']
+            curve = {'fold': fold, 'validation': planned['validation'], 'status': 'chybí',
+                     't': [], 'pnl': [], 'integrity': 'bez dobového hashe'}
+            curves.append(curve)
+            try:
+                if type(fold) is not int or fold < 1:
+                    raise ValueError('Neplatný fold')
+                start, end = planned['validation']
+                train = run.request['dataset']['segments'][0]
+                if not train['start_us'] <= start < end <= train['end_us']:
+                    raise ValueError('Fold mimo train')
+                target = self.base / 'runs' / run.id / 'folds' / str(fold)
+                content = read_bytes(target / 'pnl.csv', SERIES_LIMIT)
+                recorded = next(r for r in run.outcome['folds'] if r['fold'] == fold)
+                expected = recorded.get('output_sha256', {}).get('pnl.csv')
+                if expected:
+                    if hashlib.sha256(content).hexdigest() != expected:
+                        raise ValueError('nesedí hash')
+                    curve['integrity'] = 'SHA-256'
+                metadata = read_json(target / 'metadata.json')
+                reader = csv.DictReader(io.StringIO(content.decode()))
+                if not {'timestamp_us', 'pnl'}.issubset(reader.fieldnames or []):
+                    raise ValueError('Chybí sloupce logu')
+                points = []
+                for row in reader:
+                    timestamp, pnl = int(row['timestamp_us']), number(float(row['pnl']))
+                    if not start <= timestamp < end or (points and timestamp <= points[-1][0]):
+                        raise ValueError('Neplatný čas křivky')
+                    points.append((timestamp, pnl))
+                if (not points or points[-1][0] != metadata['last_market_event_us']
+                        or points[-1][1] != recorded['metrics']['pnl']
+                        or list(recorded['validation']) != list(planned['validation'])):
+                    raise ValueError('PnL nesouhlasí s výsledkem foldu')
+                curve.update(status='ověřeno', t=[t / 1e6 for t, _ in points],
+                             pnl=[p for _, p in points])
+            except (OSError, ValueError, KeyError, TypeError, UnicodeError, StopIteration) as error:
+                curve['status'] = str(error) or 'chybí výsledek foldu'
+        return curves
 
     def logs(self, run):
         result = {'status': 'chybí', 'pnl': [], 'fills': [], 'paths': [str(p) for p in self.log_paths(run)]}

@@ -181,7 +181,7 @@ Public soutěžní evaluace znovu měří známá public data a sandbox; není n
 ## Co zůstává dohledatelné
 
 - `datasets/`: neměnný původ, hash a jediné splity; `hypotheses/<id>/rN.json`: původní tvrzení a důvod revize; `configs/`: konkrétní kandidáti a hashe zdrojů.
-- `runs/<id>/request.json`: vstupy, parent, prostředí, Git HEAD a skutečný worker command; `source/`: skutečný kód; `result.json`, `metadata.json`, `outcome.json`: malý důkaz nebo chyba; `notes/`: nové interpretace.
+- `runs/<id>/request.json`: vstupy, parent, prostředí, Git HEAD a skutečný worker command; `source/`: skutečný kód; `result.json`, `metadata.json`, `outcome.json`: malý důkaz nebo chyba; `notes/`: nové interpretace. Běžný runner sem automaticky ukládá také `pnl.csv` a `fills.csv`; celé `runs/<id>/` patří do commitu. Walk-forward ukládá oddělené účty do `folds/<n>/pnl.csv` a nové běhy zaznamenávají SHA-256 každé křivky ve výsledku foldu. Dashboard je čte bez lokálních logů a zobrazuje po foldech; starší řady bez dobového hashe takto označí.
 - `logs/experiments/<id>/`: plné eventy, obchody, fills s cash/inventory, sekundová PnL řada a stdout/stderr; ignorované Gitem. `data/snapshots/<hash>.csv`: ignorovaná kopie dat ověřovaná před i po běhu.
 
 `list` ukáže i chyby a pokusy bez outcome jako nedokončené. Timeout je nejvýše 900 s; neúplný běh se nepřepisuje, založíš nový. U selhání uchováváme také posledních 8 KiB stderr ve verzovaném outcome. Výsledky a hypotézy se příkazy nepřepisují, katalog/report se průběžně aktualizuje s historií v Gitu. Runner nic automaticky necommituje; zachovej 30min cadence a merge `--no-ff`.

@@ -149,7 +149,7 @@ def run_candidate(store, *, attribution: Attribution, config=None, parent=None, 
         if digest(data_path) != dataset.id:
             raise ValueError('Dataset snapshot changed during replay')
         measured = read_json(logs / 'worker_result.json')
-        for name in ('result.json', 'metadata.json'):
+        for name in ('result.json', 'metadata.json', 'pnl.csv', 'fills.csv'):
             publish(directory / name, (logs / name).read_bytes())
         outcome = {'status': 'completed', 'finished_utc': utc_now(), **measured,
                    'output_sha256': {p.name: digest(p) for p in sorted(logs.iterdir()) if p.is_file()}}

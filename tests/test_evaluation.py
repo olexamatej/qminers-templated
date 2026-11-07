@@ -209,6 +209,55 @@ class Evaluation(unittest.TestCase):
         segments = Api(sources).state()['datasets'][0]['segments']
         self.assertIn('walk-forward', [s['name'] for s in segments])
 
+    def test_saved_fold_curves_reach_http_without_logs_and_reject_corruption(self):
+        import shutil
+        from dashboard.app import create_app
+        from dashboard.sources import Sources
+        self.ready()
+        run = self.evaluate()
+        self.assertEqual(self.outcome(run)['status'], 'completed')
+        shutil.rmtree(self.root / 'logs')
+        client = create_app(self.root).test_client()
+        response = client.get('/api/series', query_string={
+            'dataset': self.dataset.id, 'split': 'walk-forward', 'runs': run})
+        self.assertEqual(response.status_code, 200)
+        curves = response.json['runs'][run]['folds']
+        self.assertEqual(len(curves), 5)
+        for curve, recorded in zip(curves, self.outcome(run)['folds']):
+            self.assertEqual(curve['status'], 'ověřeno', curve)
+            self.assertEqual(curve['integrity'], 'SHA-256')
+            self.assertEqual(curve['pnl'][-1], recorded['metrics']['pnl'])
+            start, end = curve['validation']
+            self.assertTrue(all(start <= t * 1e6 < end for t in curve['t']))
+        target = self.store.run_dir(run) / 'folds/1/pnl.csv'
+        original = target.read_bytes()
+        target.write_bytes(original.replace(b',0.0', b',1.0'))
+        sources = Sources(self.root)
+        record = sources.runs()[0]
+        self.assertEqual(sources.fold_curves(record)[0]['status'], 'nesedí hash')
+        target.write_bytes(original)
+        target.unlink()
+        self.assertNotEqual(sources.fold_curves(record)[0]['status'], 'ověřeno')
+        self.assertEqual(sources.fold_curves(record)[1]['status'], 'ověřeno')
+
+    def test_historical_fold_curves_expose_missing_hash_and_check_terminal_pnl(self):
+        from dashboard.sources import Sources
+        from experiment_tools.store import json_bytes
+        self.ready()
+        run = self.evaluate()
+        outcome = self.outcome(run)
+        for row in outcome['folds']:
+            row.pop('output_sha256')
+        (self.store.run_dir(run) / 'outcome.json').write_bytes(json_bytes(outcome))
+        sources = Sources(self.root)
+        record = sources.runs()[0]
+        curve = sources.fold_curves(record)[0]
+        self.assertEqual(curve['status'], 'ověřeno')
+        self.assertEqual(curve['integrity'], 'bez dobového hashe')
+        target = self.store.run_dir(run) / 'folds/1/pnl.csv'
+        target.write_bytes(target.read_bytes().replace(b',0.0', b',1.0'))
+        self.assertNotEqual(sources.fold_curves(record)[0]['status'], 'ověřeno')
+
     def test_known_feature_recipe_and_changed_computation(self):
         source = (fixtures.PROJECT/'strategies/hybrid_mm_hb5.py').read_text()
         self.assertEqual(resolve_fit(source,EvaluationSpec()),'hb25-ols-v1')
