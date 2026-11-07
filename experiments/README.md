@@ -15,10 +15,11 @@ Táto počiatočná inventúra pokrýva stratégie trackované na `d489cd6`. Cud
 
 ## Experimenty
 
-Zatiaľ nie sú zaregistrované žiadne výskumné experimenty. Štartovacie príklady vyššie nemajú vymyslené výsledky. Pri prvej registrácii túto vetu nahraď stručným stavom katalógu a pridaj riadok do tabuľky.
+Registrované technické experimenty sú uvedené nižšie. Štartovacie príklady vyššie nemajú vymyslené výsledky. Pri prvej registrácii túto vetu nahraď stručným stavom katalógu a pridaj riadok do tabuľky.
 
 | ID / report | Metóda a parent / baseline | Vetva / kód | Stav / rozhodnutie | Výsledok a dôkazy | Povýšená stratégia |
 | --- | --- | --- | --- | --- | --- |
+| [r0-20261107-114016z-validation-harness](r0-20261107-114016z-validation-harness/README.md) | Validation harness; baseline: template 02a8a82 | experiments/r0-20261107-114016z-validation-harness | planned / pending | not run | — |
 
 Pre nový riadok použi tento formát a nahraď všetky zástupné hodnoty:
 
