@@ -15,10 +15,10 @@ Policy:
 Optional jump sniper (SNIPE=1): IOC into stale liquidity on a stale-side cancel cascade.
 
 Fill-toxicity gate (this experiment, r2-20261107-215000z-ifj-fill-toxicity): every *passive* fill is remembered
-with the features known at the fill (side*pred, 2 s realised vol, side*L1 imbalance, spread, 1). One second later
+with the features known at the fill (side*pred, 2 s realised vol, side*L1 imbalance, spread, 1). FT_HORIZON_US later
 its markout y = side*(mid_now - fill_price) is used to update an online ridge regression (RLS with forgetting
 FT_LAM, prior weights 0, prior covariance I/FT_RIDGE). While at least FT_WARM markouts have matured, a side whose
-predicted 1 s markout is below FT_MIN is not quoted. FT_MODE = 0 disables everything (IFJ parity).
+predicted markout is below FT_MIN is not quoted. FT_MODE = 0 disables everything (byte-exact IFJ parity).
 
 Engine facts relied on: penalty only while |inventory| > 100 (10000/s), resting orders do not count; reject only if
 |inv + same-side resting + new| > 1000; 5 ms for send/cancel/modify; snapshots list individual orders within 20
@@ -111,12 +111,13 @@ class InsertFairMM(BaseStrategy):
     SN_PRED = 1.0
     SN_HOLD_US = 300_000
     # ---- fill-toxicity gate (0 = off = byte-identical IFJ behaviour)
-    FT_MODE = 0               # 1: learn online from own passive fills and gate passive quotes
-    FT_MIN = 0.0              # block a side when its predicted 1 s markout (ticks) is below this
+    # Defaults are the frozen selection of this experiment (remote walk-forward 175461 vs IFJ 173027).
+    FT_MODE = 1               # 1: learn online from own passive fills and gate passive quotes
+    FT_MIN = -0.12            # block a side when its predicted markout (ticks) is below this
     FT_LAM = 0.999            # RLS forgetting factor per matured markout
     FT_RIDGE = 1.0            # ridge prior precision (initial RLS covariance = I / FT_RIDGE)
-    FT_WARM = 200             # matured markouts required before gating starts
-    FT_HORIZON_US = 1_000_000  # markout horizon
+    FT_WARM = 500             # matured markouts required before gating starts
+    FT_HORIZON_US = 200_000   # markout horizon
     # ---- research only
     REC_GAP_US = 50_000
 
