@@ -1,78 +1,61 @@
-# r2-20261107-212730z-insert-fair-slip15-remeasure — <názov metódy>
+# r2-20261107-212730z-insert-fair-slip15-remeasure — Insert-fair maker-taker (SLIP1.5), local re-measurement
 
-Toto je šablóna, nie vykonaný experiment. Pri kopírovaní túto vetu odstráň a nahraď zástupné hodnoty. Neznáme údaje označ `unknown`, nevykonané meranie `not run`.
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
 
-Člen tímu, model a reasoning effort sú povinné. Uveď presné ID modelu (napr. `claude-opus-5-5`) a effort, s ktorým session skutočne bežala; človek bez AI asistenta uvedie `none`. Ak experiment preberie iný člen alebo iný model/effort, nedopĺňaj hlavičku, ale zapíš to do tabuľky priebežných pokusov.
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-| Pole | Hodnota |
+Kdo / model / reasoning effort: LufyCZ · claude-opus-5-5 · xhigh; Padi142 · claude-sonnet-5-5 · high. Zpětně doplněno v [attribution.json](../attribution.json): Strategy author and original remote measurement (r2-20261107-205200z-insert-fair-jump-mm, runner job eeddc2f196d34189869b30bec8ba9033); this run is a local re-measurement by Padi142.
+
+Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
+
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T212800959122Z-01ee706bbb1f](../runs/20261107T212800959122Z-01ee706bbb1f/outcome.json) | r2-20261107-212730z-insert-fair-slip15-remeasure-C001 | Padi142 · claude-sonnet-5-5 · high | 88ff641e / train / walk-forward | Selhalo | — | — | — |
+| [20261107T212811587755Z-f8993a5e44ca](../runs/20261107T212811587755Z-f8993a5e44ca/outcome.json) | r2-20261107-212730z-insert-fair-slip15-remeasure-C001 | Padi142 · claude-sonnet-5-5 · high | 88ff641e / train / walk-forward | Dokončeno | 173027 | 3311 | 250 |
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
+
+| Field | Value |
 | --- | --- |
-| ID / kolo | r2-20261107-212730z-insert-fair-slip15-remeasure / <round alebo playground> |
-| Člen tímu / model / reasoning effort | Padi142 / `claude-sonnet-5-5` / `high` |
-| Vetva | `experiments/r2-20261107-212730z-insert-fair-slip15-remeasure` |
-| Vytvorené / aktualizované | <UTC časy> |
-| Parent a zdroje | <odkazy na staršie reporty, konkrétny zdroj a revíziu, prípadne paper + strana> |
-| Baseline | TODO: baseline measured under identical conditions |
-| Experimentálny / povýšený kód | <cesta k strategy.py na vetve; po merge relatívny odkaz> / none |
+| ID / round | r2-20261107-212730z-insert-fair-slip15-remeasure / 2 |
+| Strategy author and original measurement | LufyCZ / claude-opus-5-5 / xhigh, [r2-20261107-205200z-insert-fair-jump-mm](../r2-20261107-205200z-insert-fair-jump-mm/README.md), config `s5_SLIP1.5` in [results/stage5.jsonl](../r2-20261107-205200z-insert-fair-jump-mm/results/stage5.jsonl) |
+| Re-measurement run by | Padi142 / claude-sonnet-5-5 / high |
+| Branch | `feat/dashboard-insert-fair-lukas` |
+| Created | 2026-11-07 21:27 UTC |
+| Parent | [Insert-fair jump MM](../r2-20261107-205200z-insert-fair-jump-mm/README.md), baseline HB5-R2-VOL runner WF 97133 |
+| Code | [strategy.py](strategy.py), SHA-256 `b8c869d8538932fb5126a281f43942274764c16808b0f866b45780a0dd51547b` |
 
-## 1. Hypotéza
+## 1. Hypothesis
 
-Napíš pred prvým meraním: **Ak <signál alebo zmena>, potom <merateľný účinok> oproti <baseline>, pretože <mechanizmus>.**
+**If** the exact source Lukas uploaded to the remote runner for `s5_SLIP1.5` (parent strategy with `TAKE_SLIP_TH = 1.5`) is replayed locally on the native simulator under the identical five expanding folds, **then** it reproduces his walk-forward PnL of 173027, **because** the simulator and plan are deterministic and the file is byte-identical.
 
-- Predikčný cieľ a horizont: <napr. zmena ceny po konkrétnom čase; alebo „bez predikčného modelu“>.
-- Čo sa oproti parent/baseline mení: <jedna hlavná zmena; pri viacerých navrhni abláciu>.
-- Kritérium úspechu: <vopred určený PnL delta / konzistencia okien / limity risku a runtime; čo hypotézu vyvráti>.
-- Dáta a prístup: [locked dataset](../datasets/88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4.json); Round 2 public input supplied by Matyas on 2026-11-07 as a signed organizer R2 download (backtests/public/b37ca084-2486-4ea5-bf65-c8cf910bb741/round2_public.csv, signed 18:15:55 UTC); downloaded and imported by Padias with claude-opus-5-5 (effort low) about 18:19 UTC, byte-identical to the download, recompressed with gzip -9 -n. Import read the header, row count, Time monotonicity and hashes; a download sanity check printed 3 head rows and 2 tail rows, nothing else (no prices analysed, no LOB, features or strategy evaluation). Splits 60/20/20 minutes fixed from duration only, mirroring the Round 1 proportions on this 100-minute tape. Last 20 minutes reserved for one frozen final candidate; report any prior exploration before opening..
-- Protokol: <časové train/validation/holdout okná; label purge podľa horizontu; warm-up knihy a stav stratégie na hraniciach; čo sa smie tunovať a koľko variantov>.
+- Purpose: the remote API returned only compact metrics, so the dashboard had no run record or PnL curve for this result. This is a reproduction, not a new idea; there is no change to code or parameters.
+- Source identity: regenerated from the parent `strategy.py` with Lukas's own `generate()` in `tools/runner_client.py`; the hash equals the `sha256` recorded in `stage5.jsonl`.
+- Success criterion: aggregate within 1 % of 173027, 5/5 positive folds, penalty 250.
+- Data and protocol: Round 2 train, default expanding walk-forward (5 folds, initial fraction 0.375), dataset `88ff641e…f9f4`. The check window and test are not opened.
 
-Zmeny hypotézy po prvých výsledkoch zapíš ako nové pozorovanie alebo nadväzujúci experiment. Už prehliadnuté dáta nepremenúvaj na unseen holdout.
+## 2. Mechanism
 
-## 2. Čo funguje a ako to funguje
+Unchanged from the [parent report](../r2-20261107-205200z-insert-fair-jump-mm/README.md): an insert-price fair-value forecast drives quote skew, quote pulling and IOC takes, with a volatility gate for passive quotes. `TAKE_SLIP_TH = 1.5` is the one stage-5 flag added to the parent's best stage-2 configuration; its mechanism is documented there, not re-derived here.
 
-Pred spustením označ mechanizmus ako **navrhnutý, zatiaľ neoverený**. Po spustení oddeľ overené pozorovania od vysvetľujúcich hypotéz.
+## 3. Results
 
-- Vstupy → feature → predikcia/signál → príkaz: <konkrétny tok, vzorce/algoritmus a jednotky>.
-- Kauzalita: <aké dáta sú k dispozícii v čase rozhodnutia; tréning/scaling bez budúcnosti; online aktualizácie>.
-- Parametre: <presné hodnoty, rozsahy sweepu, seed; kde ich prepnúť>.
-- Execution a risk: <IOC/LIMIT, spread/latencia/fronta, fills, pending cancel/reject, inventory budget>.
-- Overené súčasti: <zdroj alebo konkrétny test/run; bez dôkazu napíš „zatiaľ neoverené“>.
-- Ablácia / kontrola: <čo ukáže, či prispieva samotný signál, execution alebo náhodná expozícia>.
-- Znovupoužiteľné časti: <presné súbory/funkcie/flagy a parent väzby>.
-- Kedy zlyháva a obmedzenia: <napr. režim trhu, spread, málo fillov, model mismatch>.
+Runs are listed by the generated block above. The first attempt `20261107T212800959122Z-01ee706bbb1f` failed before any fold because this host has no C compiler to rebuild the native engine; it is kept as recorded. The measured run is `20261107T212811587755Z-f8993a5e44ca`, built with a user-space `zig cc` wrapper outside the repository.
 
-## 3. Výsledky po spustení
+| Measure | Lukas, remote runner (job `eeddc2f196d34189869b30bec8ba9033`) | Local native re-measurement |
+| --- | ---: | ---: |
+| Aggregate PnL | 173027 | 173027 |
+| Penalty | 250 | 250 |
+| Positive folds | 5/5 | 5/5 |
 
-Běhy a metriky zobrazí generovaná část po `python experiment.py catalog --write`. Zde vysvětli, co skutečný výsledek znamená a co se nepodařilo ověřit.
+The result reproduces exactly, so the success criterion holds. Fold PnL is 31808, 52505, 40641, 23242 and 24831. The full tape (432116 / 469088, including the arena submission) is a separate, user-requested measurement that exposes [3600, 6000); see the parent report. This run does not use or extend it and is not holdout evidence.
 
-### Reprodukcia a dôkazy
+## Progress
 
-Pre candidate aj baseline vytvor samostatné `runs/<run-id>/` podľa centrálneho indexu `experiments/README.md`. Odkazy z tohto reportu používajú relatívne cesty príslušného experimentu.
-
-Při použití [runneru](../WORKFLOW.cs.md) odkazuj na společné `../runs/<run-id>/request.json`, `source/`, `result.json`, `metadata.json` a `outcome.json`; důkazy nekopíruj podruhé. ID reportu použij jako ID hypotézy. Uveď zamknutý dataset manifest, revizi hypotézy, kandidáta, run ID baseline a důvody následných revizí. Původní tvrzení a strojové záznamy nepřepisuj; přidávej nové revize/poznámky.
-
-| Run / rola | Zdroj + SHA-256 / commit | Dáta + SHA-256 / okno | Parametre / konfigurácia / prostredie | Príkaz / dôkazy / čas / runtime / exit status |
-| --- | --- | --- | --- | --- |
-| <run-id> / baseline | <snapshot> | <vstup, pôvod a rozsah> | <provenance.md> | <command.txt, result.json, metadata.json alebo chyba> |
-| <run-id> / candidate | <snapshot> | <identický vstup a rozsah> | <provenance.md> | <command.txt, result.json, metadata.json alebo chyba> |
-
-Nespoliehaj sa na to, že `HEAD` alebo `strategy.py` stále ukazuje na meranú verziu. Zdrojový snapshot a hashe identifikujú skutočne spustený kód; code commit identifikuje simulátor a zvyšok prostredia. Ak simulátor alebo závislosti mali lokálne zmeny, uchovaj ich presný diff alebo ich najprv commitni.
-
-### Merania
-
-Pri predikcii navyše uveď metriky cieľa podľa horizontu (napr. MAE, koreláciu či kalibráciu), počet príkladov a jednoduchý naivný predictor. Vždy ukáž aj výsledok obchodnej politiky; lepšia predikcia sama nepotvrdzuje lepší PnL. `pnl_se` z lokálneho simulátora nie je dôkaz významnosti. Nevykonané/nepodporované metriky označ, nevymýšľaj ich.
-
-### Záver a rozhodnutie
-
-- Čo meranie podporilo/vyvrátilo: <konkrétne pozorovanie, oddelene od jeho možného vysvetlenia>.
-- Čo nevieme: <miera expozície dát, robustnosť, dostupnosť dát a ďalšie obmedzenia>.
-- Rozhodnutie: `pending` / `promote` / `archive`; <porovnanie s vopred určeným kritériom>.
-- Pri `promote`: <povýšený súbor, presný validačný run/hash, overenie preneseného artefaktu, rozsah platnosti>.
-- Pri `archive`: <prečo, čo má zmysel znovu použiť a za akých podmienok pokus zopakovať>.
-- Ďalší pokus: <odkaz alebo konkrétna otázka, nie dodatočne prepísaná pôvodná hypotéza>.
-
-### Priebežné pokusy
-
-| UTC / run / commit | Člen / model / effort | Čo sme skúsili | Výsledok / chyba / poučenie |
+| UTC / attempt | Member / model / effort | Action | Result |
 | --- | --- | --- | --- |
-| <čas> | <člen> / <model> / <effort> | <pokus vrátane neúspešného> | <pozorovanie alebo not run> |
-
-Aktualizuj pri checkpoint commitoch najmenej každých 30 minút aktívneho výskumu. Uzavretý report a run artefakty zachovaj; opravu záveru označ dátumom a novým dôkazom.
+| 2026-11-07 21:27 / registration | Padi142 / claude-sonnet-5-5 / high | Register hypothesis and candidate for the byte-identical upload | not run |
+| 2026-11-07 21:28 / run 1 | Padi142 / claude-sonnet-5-5 / high | Walk-forward run | failed: native build needs `cc` |
+| 2026-11-07 21:28 / run 2 | Padi142 / claude-sonnet-5-5 / high | Walk-forward run with compiler wrapper | 173027, 5/5 positive folds, penalty 250 |
