@@ -31,6 +31,8 @@ class MaximumPnlTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'contradicted'):
             interval(baseline, {'upper_bound': 285229})
         self.assertEqual(interval(baseline, {'upper_bound': 422391})['exact_maximum'], 422391)
+        with self.assertRaisesRegex(ValueError, 'finite'):
+            interval({'result': {'pnl': float('nan')}}, {'upper_bound': 500000})
 
     def test_rounding_lifetimes_and_reused_ids_conserve_original_volume(self):
         rows = [[.1, 'Insert', 'same', 'A', 2, 100, 'G'],

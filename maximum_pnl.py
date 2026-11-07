@@ -234,7 +234,10 @@ def replay_baseline(path, strategy):
 
 
 def interval(baseline, certificate):
-    lower = max(0, baseline['result']['pnl'])
+    pnl = baseline['result']['pnl']
+    if not math.isfinite(pnl):
+        raise ValueError('Baseline PnL must be finite')
+    lower = max(0, pnl)
     upper = certificate['upper_bound']
     if not math.isfinite(lower) or lower > upper:
         raise ValueError('Certificate contradicted by feasible baseline; do not publish a maximum')
@@ -253,6 +256,8 @@ def main():
     args = parser.parse_args()
     if args.bucket_seconds <= 0 or args.solver_seconds <= 0:
         parser.error('bucket-seconds and solver-seconds must be positive')
+    if ExchangeSimulator.__module__ != 'simulator._engine_native':
+        parser.error('Build/activate the native simulator first: uv run --extra native python build_native.py')
     if args.output.exists():
         parser.error('--output exists; use a new evidence path')
     started = time.monotonic()
