@@ -111,7 +111,7 @@ class HybridTakeReplace(BaseStrategy):
     # push-1m lead overlays (0 = off -> identical to HB1)
     HYST = 0.0                # keep an existing more-aggressive order while fair-edge+HYST still supports it
     KEEP_DEEP = 0             # keep existing orders up to KEEP_DEEP ticks behind target (queue priority)
-    FAIR_K_S2 = 0.3          # FAIR_K when spread >= 2 (None = FAIR_K)
+    FAIR_K_S2 = 0.75          # frozen: no separate spread>=2 weight; only pays when CAL2 damps the skew (see README)
     PRED_CLIP = 0.0           # clip |pred| (0 = off)
     CAP_EXTRA = 0             # quote capacity beyond the band (relies on fill guard / unwind)
     # ---- track G policy overlays (0 = off -> identical to HB1) ----
@@ -151,7 +151,7 @@ class HybridTakeReplace(BaseStrategy):
     FAIR_KF = 0.0             # fair += FAIR_KF * fast
     # ---- CAL2: online calibration of the forecast weight used by the PASSIVE decisions (0 = off) ----
     CAL2_MODE = 1             # frozen: 1 = calibrated weight on the fair-value skew only (2/3 lose on the refit forecast)
-    CAL2_HL = 600.0           # frozen: flat plateau to 2400 s (106060/106068); 120-300 s is ~0.5-3 k worse
+    CAL2_HL = 1200.0          # frozen: plateau 600-2400 s; below 300 s the slope estimate is too noisy
     CAL2_N0 = 0.0             # pseudo-observations of the prior slope 1 (ridge shrinkage)
     CAL2_LO = 0.0             # lower clip on slope_hat
     CAL2_HI = 1.5             # upper clip on slope_hat

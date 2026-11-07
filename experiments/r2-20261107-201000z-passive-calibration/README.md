@@ -23,7 +23,7 @@ Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky t
 | Parent | [HB8 parameter retune / R2 reference](../r2-20261107-191000z-hb8-params/README.md); [volatility diagnosis](../r2-20261107-185500z-vol-regime-params/README.md); [ordinary volatility](../r2-20261107-193300z-noncrash-volatility/REPORT.md); after the 20:55 UTC pivot also [HB5 vol extension](../r2-20261107-202500z-hb5-vol-extension/README.md) |
 | Baseline | before the pivot: [hb5_r2ref.py](../../experiments/r2-20261107-191000z-hb8-params/hb5_r2ref.py) (HB5 + MAX_POS 50 + PULL_TH 0.6), local frozen-weight walk-forward 32702.87 (folds 10965 / −6103 / 3048.87 / 10992 / 13800, penalty 395), runner record [20261107T194336961708Z-30d6c3867be7](../runs/20261107T194336961708Z-30d6c3867be7/outcome.json). after the pivot: `strategies/hybrid_mm_hb5_r2vol.py` (realized-vol pull-all gate), remote walk-forward with per-fold refit **97133**, and **103573** with `EDGE2 = 1.0` |
 | Experimental code | `strategy_r2vol.py` (mechanism on the current team baseline, default off) and `strategy.py` (same mechanism on hb5_r2ref, local history) |
-| Decision | promote-candidate: remote walk-forward 106060 (runner run `20261107T212523601372Z-24e4ee9fe143`) vs 103573 (`EDGE2 1.0`) / 97133 (unchanged baseline) |
+| Decision | promote-candidate: remote walk-forward **107157** vs 103573 (`EDGE2 1.0`) / 97133 (unchanged baseline); runner runs `20261107T212523601372Z-24e4ee9fe143` (106060, first freeze) and the final v2 record below |
 
 Incremental mechanism on the R2 reference maker. One of 16 parallel pi-subagent experiments launched 2026-11-07 20:10 UTC; each develops on its own branch and worktree.
 
@@ -257,6 +257,41 @@ and `r2_parity2` reproduced 97133 again after the gate code was added. Every rem
 
 
 
+**R6/R6b remote** (10 configurations, baseline 103573.0)
+
+| name | total | Δ | folds | penalty | params |
+| --- | ---: | ---: | --- | ---: | --- |
+| r6b_s2_075 | 107024.00 | +3451 | 30208 25896 13508 17429 19983 | 350.0 | FAIR_K_S2=0.75 |
+| r6b_s2_06 | 106549.00 | +2976 | 30017 25904 13563 17379 19686 | 350.0 | FAIR_K_S2=0.6 |
+| r6_s2high | 106452.00 | +2879 | 29994 25716 13649 17599 19494 | 450.0 | FAIR_K_S2=0.45 |
+| r6b_s2_05 | 106303.00 | +2730 | 30010 25716 13709 17305 19563 | 450.0 | FAIR_K_S2=0.5 |
+| r6_hi12 | 106060.00 | +2487 | 30297 25376 13503 17552 19332 | 450.0 | CAL2_HI=1.2 |
+| r6_gap200 | 105856.00 | +2283 | 30200 25067 13586 17614 19389 | 450.0 | CAL2_GAP_US=200000 |
+| r6_gap50 | 105452.00 | +1879 | 29825 25250 13436 17552 19389 | 450.0 | CAL2_GAP_US=50000 |
+| r6_h05s | 105425.00 | +1852 | 30250 25237 13035 17574 19329 | 450.0 | CAL2_H_US=500000 |
+| r6_s2low | 104298.00 | +725 | 29486 25486 12981 17310 19035 | 450.0 | FAIR_K_S2=0.15 |
+| r6_h2s | 104042.00 | +469 | 29330 25590 12972 17300 18850 | 450.0 | CAL2_H_US=2000000 |
+
+**R7 remote** (6 configurations, baseline 103573.0)
+
+| name | total | Δ | folds | penalty | params |
+| --- | ---: | ---: | --- | ---: | --- |
+| r7_hl1200_s2_075 | 107157.00 | +3584 | 30208 25896 13641 17429 19983 | 350.0 | CAL2_HL=1200.0, FAIR_K_S2=0.75 |
+| r7_k055_s2_075 | 107087.00 | +3514 | 30335 25896 13751 17293 19812 | 350.0 | CAL2_SKEW_K=0.55, FAIR_K_S2=0.75 |
+| r7_hl300_s2_075 | 106879.00 | +3306 | 30144 25896 13509 17404 19926 | 350.0 | CAL2_HL=300.0, FAIR_K_S2=0.75 |
+| r7_k045_s2_075 | 106778.00 | +3205 | 30300 25896 13459 17143 19980 | 350.0 | CAL2_SKEW_K=0.45, FAIR_K_S2=0.75 |
+| r7_k035_s2_075 | 105286.00 | +1713 | 29896 25870 12787 17152 19581 | 350.0 | CAL2_SKEW_K=0.35, FAIR_K_S2=0.75 |
+| r7_s2_09 | 104505.00 | +932 | 30269 25255 13044 17181 18756 | 350.0 | FAIR_K_S2=0.9 |
+
+**R8 remote** (3 configurations, baseline 103573.0)
+
+| name | total | Δ | folds | penalty | params |
+| --- | ---: | ---: | --- | ---: | --- |
+| r8_k055_hl1200 | 107169.00 | +3596 | 30407 25896 13751 17303 19812 | 350.0 | CAL2_HL=1200.0, CAL2_SKEW_K=0.55, FAIR_K_S2=0.75 |
+| r8_hl2400 | 107131.00 | +3558 | 30208 25896 13615 17429 19983 | 350.0 | CAL2_HL=2400.0, FAIR_K_S2=0.75 |
+| r8_ctl_s2_075_nocal | 102877.00 | -696 | 29309 25125 13318 17387 17738 | 300.0 | CAL2_MODE=0, FAIR_K_S2=0.75 |
+
+
 ### What worked, what failed
 
 - **Failed:** the registered `pred_eff` **pull** scaling (`CAL2_MODE 2`) loses 5.3-5.8k against `EDGE2 1.0` on the
@@ -274,38 +309,53 @@ and `r2_parity2` reproduced 97133 again after the gate code was added. Every rem
   `PULL_TH 0.65` gives 106178/106357/106109 and `CAL2_HL` 600/1200/2400 gives 106060/106068/106068, while 0.25 (103805),
   1.0 (103573) and 2.0 (96567) weights and 120 s memory (104898) are worse.
 - **Worked (attribution):** the constant `FAIR_K` ladder (0.65 104142, 0.55 104737, 0.45 105003, 0.35 105218,
-  0.30 103462, 0.25 102513, 0.20 102470) shows a smaller constant skew is itself worth +1.6k; the online weight on top
-  of it is worth ≈ +0.8k and is what the frozen candidate keeps.
+  0.30 103462, 0.25 102513, 0.20 102470) shows a smaller constant skew is itself worth +1.6k, so with only that control
+  the online weight would look worth ≈ +0.8k.
+- **Worked (interaction, the real evidence that the estimator does something):** the baseline damps the fair skew at
+  spread ≥ 2 with `FAIR_K_S2 = 0.3`. Removing that damping helps only *together with* the calibration:
+  `FAIR_K_S2` 0.15/0.3/0.45/0.5/0.6/0.75/0.9 with CAL2 on gives 104298/106060/106452/106303/106549/**107024**/104505,
+  while the same `FAIR_K_S2 = 0.75` with `CAL2_MODE = 0` gives **102877**, i.e. *worse* than the 103573 baseline. The
+  fixed spread-2 weight and the online weight are substitutes, and only the online one adapts, so letting it own the
+  whole skew is what unlocks the extra +1.1k.
 
 ### Decision
 
-Official runner record of the frozen file (submitted standalone, no rewritten constants):
-run `20261107T212523601372Z-24e4ee9fe143`, status completed, total **106060.0**, folds 30297 / 25376 / 13503 / 17552 /
-19332, penalty 450, runtime 23 s — identical to the swept variant `r4`/`r3_k05_hl600`, so the frozen defaults reproduce
-the measured configuration. Full response: [remote/final.json](remote/final.json).
+Official runner records (file uploaded standalone, no rewritten constant lines):
 
-**promote-candidate.** Frozen configuration (`strategy_r2vol.py` class defaults): `EDGE2 = 1.0`, `CAL2_MODE = 1`,
-`CAL2_SKEW_K = 0.5`, `CAL2_HL = 600.0`, everything else inherited from `strategies/hybrid_mm_hb5_r2vol.py`.
-Remote expanding walk-forward on Round 2 train with per-fold forecast refit: **106060** (folds 30297 / 25376 / 13503 /
-17552 / 19332, penalty 450), against 103573 for the baseline with `EDGE2 1.0` and 97133 unchanged: **+2487 (+2.4 %)**,
-5/5 positive folds, penalty +50 over the baseline (criterion was ≥ 4/5 positive and penalty ≤ baseline + 2000).
+| Freeze | Run id | Total | Folds | Penalty |
+| --- | --- | ---: | --- | ---: |
+| first (`CAL2_HL 600`, `FAIR_K_S2 0.3`) | `20261107T212523601372Z-24e4ee9fe143` | 106060.0 | 30297 / 25376 / 13503 / 17552 / 19332 | 450 |
+| **final** (`CAL2_HL 1200`, `FAIR_K_S2 0.75`) | `20261107T213219606828Z-5f3db658e4c2` | **107157.0** | 30208 / 25896 / 13641 / 17429 / 19983 | 350 |
 
-- Honest attribution: the larger part of the gain is that the refitted forecast should be quoted with a *smaller*
-  fair-value skew than `FAIR_K = 0.75` (constant ladder peaks at `FAIR_K 0.35` = 105218, +1645). The online calibration
-  weight adds the remaining ≈ +842 and is what makes the choice self-tuning instead of another hand-set constant: the
-  calibrated weight is flat within noise from `CAL2_HL` 600-2400 s and `CAL2_SKEW_K` 0.45-0.55 (106060-106357).
-- The registered form of the hypothesis (full-weight `pred_eff`, `CAL2_MODE 2/3`) is **rejected** on the refit forecast:
-  it loses 5.3-5.8 k, because on this baseline every perturbation of the effective pull threshold is expensive
-  (`PULL_TH` 0.45/0.55/0.65/0.70/0.9 → 99423 / 103357 / 103672 / 97420 / 97473) and the slope estimate only ever
-  relaxes it. On the pre-pivot frozen-weight baseline the same variant was worth +4.0k, so the sign of the effect is a
-  property of forecast staleness, not of the estimator.
-- Deliberate robustness choice: `PULL_TH = 0.65` measured +297 more (106357, `r4_k05_hl600_pull065`) but sits next to a
-  cliff (`PULL_TH 0.70` → 97420, fold 3 collapses), so the frozen candidate keeps the baseline threshold 0.6.
+Both reproduce their swept numbers exactly, so the frozen class defaults are the measured configurations.
+Full responses: [remote/final.json](remote/final.json), [remote/final_v2.json](remote/final_v2.json).
+
+**promote-candidate.** Frozen configuration (`strategy_r2vol.py` class defaults, everything else inherited from
+`strategies/hybrid_mm_hb5_r2vol.py`): `EDGE2 = 1.0`, `FAIR_K_S2 = 0.75`, `CAL2_MODE = 1`, `CAL2_SKEW_K = 0.5`,
+`CAL2_HL = 1200.0`. Remote expanding walk-forward on Round 2 train with per-fold forecast refit, runner run
+`20261107T213219606828Z-5f3db658e4c2`: **107157** (folds 30208 / 25896 / 13641 / 17429 / 19983, 5/5 positive folds) against 103573 for the baseline with
+`EDGE2 1.0` and 97133 unchanged: **+3584 (+3.5 %)**, penalty 350 versus the baseline's 400, so both pre-registered
+conditions (≥ 4/5 positive folds, penalty ≤ baseline + 2000) hold.
+
+Robustness: the frozen point sits on a plateau rather than a spike — `CAL2_HL` 300/600/1200/2400 gives
+106879/107024/107157/107131 and `CAL2_SKEW_K` 0.45/0.5/0.55 gives 106778/107024/107087. It is *not* the maximum found on
+this tape (`r4_k05_hl600_pull065` with `PULL_TH 0.65` measured more at the previous point, and `PULL_TH 0.70` right next
+to it collapses fold 3 to 6487), so the baseline pull threshold was deliberately left alone.
+
+Summary of the sign of the effect: with **stale** (Round 1) weights the same estimator mostly *relaxes* the forecast
+pull and that is worth +4.0k on the local frozen-weight protocol; with the runner's **refitted** per-fold weights the
+pull path is at a sharp optimum and any slope-driven perturbation of it costs 5-6k, while the useful place for the
+calibration turns out to be the *price* the quotes skew to, where a shrunk calibrated weight (never above the nominal
+`FAIR_K`, adaptively damped when the forecast stops earning it) is worth +2.5k on its own and +3.6k once the redundant
+spread-2 damping is removed.
+
 - Per the 20:55 UTC pivot this remote runner record replaces the local `experiment.py run --fit fixed` record, so this
   experiment publishes no `candidate.json`; the frozen file plus the run id above are the record. Nothing was submitted
   to the arena from this branch.
-- Caveats: one path, 5 folds, no independent confirmation window; the gain is ≈ 2.4 % of the baseline and inside the
-  range where a different tape could flip it. The candidate is not submitted to the arena by this experiment.
+- Caveats: one path, 5 folds, single seed, no untouched confirmation window (the whole Round 2 tape has been inspected
+  by the team); the margin over the best *constant* skew weight is ~+1.9k and over the plain `EDGE2 1.0` baseline
+  +3.5 %, which is inside the range where a different tape could halve it. 84 remote configurations were evaluated for
+  this experiment (budget ~100).
 
 ## Progress
 
@@ -320,4 +370,6 @@ Remote expanding walk-forward on Round 2 train with per-fold forecast refit: **1
 | 2026-11-07 21:40-21:55 UTC | Padias / cerit/qwen3.8-flash-next / medium | Remote sweep R3 (15 configs): skew weight grid + constant `FAIR_K` attribution controls | damped calibrated skew 105608; constant `FAIR_K 0.35` 105218 → adaptivity is the smaller part |
 | 2026-11-07 21:55-22:10 UTC | Padias / cerit/qwen3.8-flash-next / medium | Remote sweep R4 (14 configs): longer calibration memory, constant-damping tail, `PULL_TH` interaction | best 106357 (`k0.5, HL 600, PULL_TH 0.65`); damping plateaus at HL ≥ 600 s |
 | 2026-11-07 22:10-22:20 UTC | Padias / cerit/qwen3.8-flash-next / medium | Remote sweep R5 (8 configs): neighbours of the frozen point | k 0.45/0.5/0.55 plateau 106.1-106.4 k; `PULL_TH 0.70` cliff → keep 0.6; freeze 106060 |
-| 2026-11-07 22:25 UTC | Padias / cerit/qwen3.8-flash-next / medium | Frozen `strategy_r2vol.py` submitted standalone for the official runner record | run `20261107T212523601372Z-24e4ee9fe143`: 106060, folds 30297/25376/13503/17552/19332, penalty 450 — matches the swept number exactly |
+| 2026-11-07 22:25 UTC | Padias / cerit/qwen3.8-flash-next / medium | First freeze (`EDGE2 1.0, CAL2_MODE 1, SKEW_K 0.5, HL 600`) submitted standalone | run `20261107T212523601372Z-24e4ee9fe143`: 106060, folds 30297/25376/13503/17552/19332, penalty 450 — exactly the swept number |
+| 2026-11-07 22:25-22:50 UTC | Padias / cerit/qwen3.8-flash-next / medium | Remote sweeps R6-R8 (19 configs): label sampling/horizon, `FAIR_K_S2` ladder, weight/memory re-check, no-calibration control | `FAIR_K_S2 0.75` + calibration 107157; the same constant without the calibration 102877 → the effect is an interaction; refrozen |
+| 2026-11-07 22:50 UTC | Padias / cerit/qwen3.8-flash-next / medium | Final frozen file submitted standalone for the official record | run `20261107T213219606828Z-5f3db658e4c2`: **107157**, folds 30208/25896/13641/17429/19983, penalty 350 — exactly the swept number |
