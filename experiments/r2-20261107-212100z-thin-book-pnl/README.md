@@ -11,7 +11,7 @@ Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou
 
 V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
 
-Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. PnL celkem je součet foldů, nikoli jejich průměr. PnL/min je popisná normalizace, nikoli extrapolace na celou pásku. Stejný plán sám nestačí: srovnatelnost zdrojů, prostředí a nastavení ověřuje `experiment.py compare`. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
 
 | Field | Value |
@@ -100,3 +100,5 @@ The user now explicitly authorizes measurement/reporting of the entire public Ro
 A retained historical incumbent full replay gives 232308.75, on the exact incumbent source and verified CSV hash. [Original result](full/historical-baseline-result.json), [metadata](full/historical-baseline-metadata.json), and [qualification](full/baseline.json) identify it. This is a literal-coefficient continuous replay, whereas WF refits coefficients per prefix. The old engine commit is unavailable in that receipt, so a future matched full-tape comparison still needs a remote baseline under the same new mode.
 
 For the other twelve uploaded candidates, continuous full-tape PnL is pending. The verified service source and live /health currently expose only expanding-walk-forward-v1, not a documented continuous mode. No full-tape number is inferred from folds or extrapolated. This is a concrete remote capability blocker, and no local heavy replay is started. The client/reporting code preserves these pending fields and the reason while WF research continues.
+
+User follow-up: the service has no full-tape replay mode and implementing that mode is deferred for now. Keep full-tape values explicitly pending and continue remote train-only WF research.
