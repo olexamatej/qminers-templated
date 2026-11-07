@@ -108,18 +108,26 @@ class Api:
 
     # -- views -----------------------------------------------------------------------
     def author(self, run):
-        """Who did the run: its own recorded attribution, else the experiment's backfilled entry (may be a guess)."""
+        """Who did the run: its own recorded attribution, else the experiment's backfilled entry (may be a guess).
+
+        `credited` is another member the experiment's backfilled entries name, e.g. the author of a strategy
+        that someone else re-measured; it is shown beside the runner, never in place of them."""
+        entries = self.sources.backfilled_attribution().get(run.request.get('hypothesis', {}).get('id'), [])
         recorded = run.request.get('attribution')
         if isinstance(recorded, dict):
             entry, estimated = recorded, False
+            credited = next((e for e in entries if e.get('member') != entry.get('member')), None)
         else:
-            entries = self.sources.backfilled_attribution().get(run.request.get('hypothesis', {}).get('id'))
             if not entries:
                 return None
             entry = entries[0]
             estimated = entry.get('confidence') == 'guess'
+            credited = None
         return {'member': entry.get('member'), 'model': entry.get('model'),
-                'reasoning_effort': entry.get('reasoning_effort'), 'estimated': estimated}
+                'reasoning_effort': entry.get('reasoning_effort'), 'estimated': estimated,
+                'credited': credited and {'member': credited.get('member'), 'model': credited.get('model'),
+                                          'reasoning_effort': credited.get('reasoning_effort'),
+                                          'estimated': credited.get('confidence') == 'guess'}}
 
     def summary(self, run, with_curve=True):
         candidate = run.request.get('candidate', {})
