@@ -126,3 +126,13 @@ Výsledek revize 7 (20:21 UTC, refit): RAND20 `20261107T201938388318Z-a4d861aef4
 Výsledek revize 8 (20:24 UTC, refit). VOL jen na straně, která snižuje inventory, `20261107T202128285890Z-5d361cd5c752`: 67491.15 (+35993.63 vs TSL0, tj. 82 % zisku VOL21), foldy [22301, 7052, 13535, 9636, 14967], penalta 1000.85, loty 450266. VOL jen na zvyšující straně, `20261107T202128294173Z-35f0d29c0168`: 39552.99 (+8055.47), foldy [19768, −12380, 2946, 11663, 17556], penalta 790.01, loty 530758. Podle kritéria **zisk nese strana snižující inventory**: ve vysoké volatilitě jsou toxické hlavně redukční a flip pasivní fills (při ORDER_SIZE 200 jeden fill převrátí ±100). Zvyšující strana přidává zbytek; plné VOL21 (obě strany) zůstává nejlepší (75271.16). Žádná strana sama VOL21 nepřekonala.
 
 Integrováno 20:22 UTC: Sol2 out-of-discovery kontrola premisy (refit; F4 PASS: pasivní fills ve vysoké vol −0.31/−0.73, F5 FAIL: +0.32/+0.51 na 4.7k lotech) `research/r2_vol_oos_20261107/`; Sol4 lifecycle probe (5/5 PASS native i reference, private fill je doručen před public snapshotem téhož eventu, což potvrzuje výklad složky „same-event jump“) `research/r2_lifecycle_probe_20261107/`.
+
+### Revize 9: statické EDGE2 vs volatilitní gating (výsledek 20:33 UTC, R2 refit)
+
+| Varianta | Run | Total | Δ vs TSL0 | Foldy | Penalta | Max fold DD | Loty |
+| --- | --- | ---: | ---: | --- | ---: | ---: | ---: |
+| A = TSL0 + EDGE2 1.5 | `20261107T202913430924Z-283e0ac760ad` | 54420.87 | +22923.35 | [19707, −2158, 7535, 13454, 15883] | 745.13 | 13190 | 430383 |
+| B = A + VOL21 jen spread 1 | `20261107T202913449788Z-8c457a36963d` | 68657.00 | +37159.48 | [20225, 9431, 11015, 12946, 15040] | 300.00 | 6279 | 387227 |
+| C = A + VOL21 všude | `20261107T202913449699Z-f4362ab1a83e` | **83142.00** | +51644.48 | [20973, 21196, 13021, 12938, 15014] | 350.00 | 4916 | 367590 |
+
+A reprodukuje refit okenní replay Opus A (+22923) přesně. C − A po foldech je [+1266, +23354, +5486, −516, −869]: kladné ve 3/5 foldech a součet přes F1, F4 a F5 je −119. Předem dané kritérium (≥4/5 a součet přes F1, F4, F5 > 0) **neprošlo**. Samostatný přínos volatilitního gatingu nad statickým EDGE2 mimo discovery foldy F2/F3 tedy není doložen a podle pravidla preferuji jednodušší A. C má nejvyšší PnL a výrazně nižší riziko (nejhorší fold +12938, DD 4916), ale jeho náskok před A je soustředěn ve F2. EDGE2 1.5 je také post-hoc nález (Opus A, jedna hodnota) a na stejných 5 foldech jsme testovali kolem 40 variant.

@@ -1,6 +1,6 @@
 {
  "schema": "r2-information-first-graph-v1",
- "updated_utc": "2026-11-07T20:25:00Z",
+ "updated_utc": "2026-11-07T20:34:00Z",
  "legend": {
   "kind": "hypothesis | measurement | idea | debug",
   "status": "open | running | supported | refuted | inconclusive | done",
@@ -232,7 +232,7 @@
    "id": "V1",
    "kind": "hypothesis",
    "title": "Pasivní edge +1 tick při vysoké 10s volatilitě (VOL21)",
-   "status": "supported on R2 train (discovery bias risk)",
+   "status": "partly: vol gating value concentrated in discovery folds F2/F3; static EDGE2 explains ~52%",
    "observation": "TSL0+VOL21 fixed 49542.00 (+22490 vs TSL0, 4/5), refit 75271.16 (+43774, všech 5 foldů kladných). Citlivost: VOL18 44587/65181, VOL36.5 53932/75868. Δ soustředěná ve F2/F3 (discovery foldy); F4/F5 fixed +361/−2410, refit −1623/+758.",
    "evidence": [
     "../runs/20261107T200914760734Z-bfdb92a2692a",
@@ -286,6 +286,19 @@
    "observation": "5 ms, pending cancel fill jednou, modify FIFO, IOC+cancel bez duplicit, private fill před public snapshotem",
    "evidence": [
     "../../research/r2_lifecycle_probe_20261107/README.md"
+   ]
+  },
+  {
+   "id": "E2",
+   "kind": "hypothesis",
+   "title": "Statické EDGE2 1.5 (o tick dál při spread>1) vs volatilitní gating",
+   "status": "A supported; vol gating standalone not demonstrated",
+   "observation": "A 54420.87; B (VOL jen s1) 68657.00; C (VOL všude) 83142.00. C−A [+1266,+23354,+5486,−516,−869]; kritérium (≥4/5 & ΣF1F4F5>0) neprošlo.",
+   "evidence": [
+    "../runs/20261107T202913430924Z-283e0ac760ad",
+    "../runs/20261107T202913449788Z-8c457a36963d",
+    "../runs/20261107T202913449699Z-f4362ab1a83e",
+    "../../research/r2_opus_a_falsify_20261107/FINDINGS.md"
    ]
   }
  ],
@@ -397,6 +410,14 @@
   [
    "B1",
    "V3"
+  ],
+  [
+   "V1",
+   "E2"
+  ],
+  [
+   "V2",
+   "E2"
   ]
  ],
  "benchmark": {
@@ -413,6 +434,14 @@
    "20261107T200914766696Z-cacbe697918a",
    75271.16
   ],
-  "note": "fixed-R1 results are history only (user scope 20:25 UTC)"
+  "note": "fixed-R1 results are history only (user scope 20:25 UTC)",
+  "TSL0+EDGE2 1.5 (A)": [
+   "20261107T202913430924Z-283e0ac760ad",
+   54420.87
+  ],
+  "TSL0+EDGE2 1.5+VOL21 (C)": [
+   "20261107T202913449699Z-f4362ab1a83e",
+   83142.0
+  ]
  }
 }
