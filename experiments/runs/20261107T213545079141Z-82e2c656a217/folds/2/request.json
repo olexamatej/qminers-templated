@@ -1,0 +1,18 @@
+{
+  "fit": "hb8-winsor-v1",
+  "fold": {
+    "fold": 2,
+    "method": "expanding",
+    "training": [
+      [
+        67,
+        1800000032
+      ]
+    ],
+    "validation": [
+      1800000032,
+      2250000024
+    ]
+  },
+  "parent": "20261107T213545079141Z-82e2c656a217"
+}

@@ -1,0 +1,18 @@
+{
+  "fit": "yx-policy-v1",
+  "fold": {
+    "fold": 1,
+    "method": "expanding",
+    "training": [
+      [
+        67,
+        1350000041
+      ]
+    ],
+    "validation": [
+      1350000041,
+      1800000032
+    ]
+  },
+  "parent": "20261107T212842754931Z-1a366a55649b"
+}

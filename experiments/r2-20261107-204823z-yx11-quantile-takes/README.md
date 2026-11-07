@@ -56,3 +56,5 @@ Not run.
 | UTC / attempt | Member / model / effort | Action | Outcome |
 | --- | --- | --- | --- |
 | 2026-11-07T21:34:23.764379+00:00 / preregistration | LufyCZ / gpt-6-astra / xhigh | Freeze model grid | not run |
+
+Premeasurement addendum:8 controls (one extra historical model observer-off control),35 main candidates. Shared ExecutionObserver now supplies1s net fill markouts by LIMIT/IOC submission type; no second spread deduction, EOF incomplete counted. No exact maker/taker classification. Feature/account state has zero warm-up at each score reset. If OLS aggregate is zero, use positive absolute gain and unchanged paired/risk rules.
