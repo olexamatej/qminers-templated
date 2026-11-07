@@ -11,8 +11,8 @@ Stav práce přebíráme z [evidence kampaně](../../research/ifjm67xx_20261107/
 
 | Fáze | Stav |
 | --- | --- |
-| Příprava | Čeká |
-| Měření | Čeká |
+| Příprava | [Hotovo](../../research/ifjm67xx_20261107/checks.json) |
+| Měření | Běží |
 | Vyhodnocení | Čeká |
 | Začlenění | Čeká |
 
@@ -54,3 +54,5 @@ Not run. Pending implementation and remote measurement.
 ## Progress
 
 - 2026-11-07T21:48:47.802498+00:00: registration; olexamatej / gpt-6.1-sol / medium.
+
+Implementation frozen: standalone strategy.py; generated exact uploads and parameter budget in [manifest](../../research/ifjm67xx_20261107/manifest.json). Synthetic disabled controls match original ordered actions/private events and results. IFJm6702 online mode is a ten-input normalized SGD markout regressor, labels mature 1s after private fill, target clipped +/-10 ticks, minimum50 labels, rule fallback; selective labels are a limitation. IFJm6703 auxiliary windows50/100/500ms; latency-aligned OLS uses first1350s only and has a matched refit control. Full tape feature recording was expressly authorized and is not an economic selection.

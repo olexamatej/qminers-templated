@@ -12,10 +12,11 @@
   },
   "nodes": {
     "6701.prepare": {
-      "state": "planned"
+      "state": "done",
+      "evidence": "research/ifjm67xx_20261107/checks.json"
     },
     "6701.measure": {
-      "state": "planned"
+      "state": "running"
     },
     "6701.evaluate": {
       "state": "planned"
@@ -24,10 +25,11 @@
       "state": "planned"
     },
     "6702.prepare": {
-      "state": "planned"
+      "state": "done",
+      "evidence": "research/ifjm67xx_20261107/checks.json"
     },
     "6702.measure": {
-      "state": "planned"
+      "state": "running"
     },
     "6702.evaluate": {
       "state": "planned"
@@ -36,10 +38,11 @@
       "state": "planned"
     },
     "6703.prepare": {
-      "state": "planned"
+      "state": "done",
+      "evidence": "research/ifjm67xx_20261107/checks.json"
     },
     "6703.measure": {
-      "state": "planned"
+      "state": "running"
     },
     "6703.evaluate": {
       "state": "planned"

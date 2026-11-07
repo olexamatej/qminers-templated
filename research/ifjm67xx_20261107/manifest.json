@@ -1,0 +1,607 @@
+{
+  "wave": 1,
+  "selection": "WF only",
+  "budget_total": 64,
+  "attribution": {
+    "member": "olexamatej",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "medium"
+  },
+  "candidates": [
+    {
+      "name": "IFJ-baseline",
+      "track": "6701",
+      "role": "baseline",
+      "params": {},
+      "source": "research/ifjm67xx_20261107/uploads/IFJ-baseline.py",
+      "sha256": "425774f352041bdccbbad56e4ed122b02700483b8223ec4b03dc8d35bb097823",
+      "hypothesis": "r2-20261107-215000z-ifjm6701-inventory"
+    },
+    {
+      "name": "IFJm6701-disabled",
+      "track": "6701",
+      "role": "disabled",
+      "params": {
+        "TARGET_SKEW": 0.0,
+        "IOC_RESERVE": 0
+      },
+      "source": "research/ifjm67xx_20261107/uploads/IFJm6701-disabled.py",
+      "sha256": "68bde9089109db6e8f969de5fc862273f02acf149f62d7923d8a2ea194513c83",
+      "hypothesis": "r2-20261107-215000z-ifjm6701-inventory"
+    },
+    {
+      "name": "IFJm6701-k0.5-s0.0015",
+      "track": "6701",
+      "role": "candidate",
+      "params": {
+        "TARGET_K": 0.5,
+        "TARGET_SKEW": 0.0015
+      },
+      "source": "research/ifjm67xx_20261107/uploads/IFJm6701-k0.5-s0.0015.py",
+      "sha256": "84d36b8e2a1ae6ad55f826eb19a0f2289516aeff354d1031036a5dc9320017c0",
+      "hypothesis": "r2-20261107-215000z-ifjm6701-inventory"
+    },
+    {
+      "name": "IFJm6701-k0.5-s0.003",
+      "track": "6701",
+      "role": "candidate",
+      "params": {
+        "TARGET_K": 0.5,
+        "TARGET_SKEW": 0.003
+      },
+      "source": "research/ifjm67xx_20261107/uploads/IFJm6701-k0.5-s0.003.py",
+      "sha256": "9913c5a97e0675b2688fb91822b1847845436f98ce481f0190568335ec7e2c1f",
+      "hypothesis": "r2-20261107-215000z-ifjm6701-inventory"
+    },
+    {
+      "name": "IFJm6701-k0.5-s0.006",
+      "track": "6701",
+      "role": "candidate",
+      "params": {
+        "TARGET_K": 0.5,
+        "TARGET_SKEW": 0.006
+      },
+      "source": "research/ifjm67xx_20261107/uploads/IFJm6701-k0.5-s0.006.py",
+      "sha256": "237cbcb2620cdcccadb8645c4be7741bcca2bb9412a9bbbc55e9262b03e5b64f",
+      "hypothesis": "r2-20261107-215000z-ifjm6701-inventory"
+    },
+    {
+      "name": "IFJm6701-k1.0-s0.0015",
+      "track": "6701",
+      "role": "candidate",
+      "params": {
+        "TARGET_K": 1.0,
+        "TARGET_SKEW": 0.0015
+      },
+      "source": "research/ifjm67xx_20261107/uploads/IFJm6701-k1.0-s0.0015.py",
+      "sha256": "eab7281ddfc10078a82ff8791fa8c16ab58793624c6ad88c45b6396c2b6af367",
+      "hypothesis": "r2-20261107-215000z-ifjm6701-inventory"
+    },
+    {
+      "name": "IFJm6701-k1.0-s0.003",
+      "track": "6701",
+      "role": "candidate",
+      "params": {
+        "TARGET_K": 1.0,
+        "TARGET_SKEW": 0.003
+      },
+      "source": "research/ifjm67xx_20261107/uploads/IFJm6701-k1.0-s0.003.py",
+      "sha256": "711a7cf498a871d23dc9dc3e89194d0941af474c167e4dab4f75d6c6946005d2",
+      "hypothesis": "r2-20261107-215000z-ifjm6701-inventory"
+    },
+    {
+      "name": "IFJm6701-k1.0-s0.006",
+      "track": "6701",
+      "role": "candidate",
+      "params": {
+        "TARGET_K": 1.0,
+        "TARGET_SKEW": 0.006
+      },
+      "source": "research/ifjm67xx_20261107/uploads/IFJm6701-k1.0-s0.006.py",
+      "sha256": "7e61c790c5557b1abfb6388dd422f70ccb83b20f22b82e325880b00e95fa28d8",
+      "hypothesis": "r2-20261107-215000z-ifjm6701-inventory"
+    },
+    {
+      "name": "IFJm6701-k2.0-s0.0015",
+      "track": "6701",
+      "role": "candidate",
+      "params": {
+        "TARGET_K": 2.0,
+        "TARGET_SKEW": 0.0015
+      },
+      "source": "research/ifjm67xx_20261107/uploads/IFJm6701-k2.0-s0.0015.py",
+      "sha256": "e2d6bda0fa4ae198e70ef450aec804380b6dc3d995e6ecf9d2a1e556a48e43e3",
+      "hypothesis": "r2-20261107-215000z-ifjm6701-inventory"
+    },
+    {
+      "name": "IFJm6701-k2.0-s0.003",
+      "track": "6701",
+      "role": "candidate",
+      "params": {
+        "TARGET_K": 2.0,
+        "TARGET_SKEW": 0.003
+      },
+      "source": "research/ifjm67xx_20261107/uploads/IFJm6701-k2.0-s0.003.py",
+      "sha256": "894833347c6949474995e40c925cf1e0cfbb9706326098bafb7d89c108cd74da",
+      "hypothesis": "r2-20261107-215000z-ifjm6701-inventory"
+    },
+    {
+      "name": "IFJm6701-k2.0-s0.006",
+      "track": "6701",
+      "role": "candidate",
+      "params": {
+        "TARGET_K": 2.0,
+        "TARGET_SKEW": 0.006
+      },
+      "source": "research/ifjm67xx_20261107/uploads/IFJm6701-k2.0-s0.006.py",
+      "sha256": "9ebedd8b65fe63849cadd626d845bf0a1b947e88a73b5876258f166e946d6aa4",
+      "hypothesis": "r2-20261107-215000z-ifjm6701-inventory"
+    },
+    {
+      "name": "IFJm6701-reserve20",
+      "track": "6701",
+      "role": "candidate",
+      "params": {
+        "IOC_RESERVE": 20
+      },
+      "source": "research/ifjm67xx_20261107/uploads/IFJm6701-reserve20.py",
+      "sha256": "e562f400046755ddef7108ae6e76a7d58fd5e3c5b2e2e89c053058fa5ab093da",
+      "hypothesis": "r2-20261107-215000z-ifjm6701-inventory"
+    },
+    {
+      "name": "IFJm6701-reserve40",
+      "track": "6701",
+      "role": "candidate",
+      "params": {
+        "IOC_RESERVE": 40
+      },
+      "source": "research/ifjm67xx_20261107/uploads/IFJm6701-reserve40.py",
+      "sha256": "9cc59c04800fc52e198f4a888e9cd38e1f3ad68e1d1bc6abf7c3bceea6658aba",
+      "hypothesis": "r2-20261107-215000z-ifjm6701-inventory"
+    },
+    {
+      "name": "IFJm6701-reserve60",
+      "track": "6701",
+      "role": "candidate",
+      "params": {
+        "IOC_RESERVE": 60
+      },
+      "source": "research/ifjm67xx_20261107/uploads/IFJm6701-reserve60.py",
+      "sha256": "f86f20260881e868a0ae781d21f48db28727b8dedad1ea0202c3ca19b07536bf",
+      "hypothesis": "r2-20261107-215000z-ifjm6701-inventory"
+    },
+    {
+      "name": "IFJm6702-disabled",
+      "track": "6702",
+      "role": "disabled",
+      "params": {
+        "TOX_MODE": 0
+      },
+      "source": "research/ifjm67xx_20261107/uploads/IFJm6702-disabled.py",
+      "sha256": "b36eaad02218c5efa878e84134767d74ab3968dc275752a3b8001c7c8a2cd255",
+      "hypothesis": "r2-20261107-215000z-ifjm6702-toxicity"
+    },
+    {
+      "name": "IFJm6702-rule-s0.25-m0.0",
+      "track": "6702",
+      "role": "candidate",
+      "params": {
+        "TOX_MODE": 1,
+        "TOX_STRENGTH": 0.25,
+        "TOX_MARGIN": 0.0
+      },
+      "source": "research/ifjm67xx_20261107/uploads/IFJm6702-rule-s0.25-m0.0.py",
+      "sha256": "7a1d16b8826afee79e2844ab7dde5f1437b5b35014ddad938f2b59b58523a0de",
+      "hypothesis": "r2-20261107-215000z-ifjm6702-toxicity"
+    },
+    {
+      "name": "IFJm6702-rule-s0.25-m0.1",
+      "track": "6702",
+      "role": "candidate",
+      "params": {
+        "TOX_MODE": 1,
+        "TOX_STRENGTH": 0.25,
+        "TOX_MARGIN": 0.1
+      },
+      "source": "research/ifjm67xx_20261107/uploads/IFJm6702-rule-s0.25-m0.1.py",
+      "sha256": "d898999fd3afbfae264e36ab5522cb2bc11494ef0f174bb6ac16dc3abda2ef49",
+      "hypothesis": "r2-20261107-215000z-ifjm6702-toxicity"
+    },
+    {
+      "name": "IFJm6702-rule-s0.5-m0.0",
+      "track": "6702",
+      "role": "candidate",
+      "params": {
+        "TOX_MODE": 1,
+        "TOX_STRENGTH": 0.5,
+        "TOX_MARGIN": 0.0
+      },
+      "source": "research/ifjm67xx_20261107/uploads/IFJm6702-rule-s0.5-m0.0.py",
+      "sha256": "73b2f66130d3f9b68202f26337caf1764b037369274c6c0016863add7b4ae608",
+      "hypothesis": "r2-20261107-215000z-ifjm6702-toxicity"
+    },
+    {
+      "name": "IFJm6702-rule-s0.5-m0.1",
+      "track": "6702",
+      "role": "candidate",
+      "params": {
+        "TOX_MODE": 1,
+        "TOX_STRENGTH": 0.5,
+        "TOX_MARGIN": 0.1
+      },
+      "source": "research/ifjm67xx_20261107/uploads/IFJm6702-rule-s0.5-m0.1.py",
+      "sha256": "81527aa44c043e7658a1fc1cb313467dbb7a984f249c94104bde440296e0632c",
+      "hypothesis": "r2-20261107-215000z-ifjm6702-toxicity"
+    },
+    {
+      "name": "IFJm6702-rule-s1.0-m0.0",
+      "track": "6702",
+      "role": "candidate",
+      "params": {
+        "TOX_MODE": 1,
+        "TOX_STRENGTH": 1.0,
+        "TOX_MARGIN": 0.0
+      },
+      "source": "research/ifjm67xx_20261107/uploads/IFJm6702-rule-s1.0-m0.0.py",
+      "sha256": "8e05be914f084e23a9544b587d1f767fe37032544b60581d87a4af93da72bdfd",
+      "hypothesis": "r2-20261107-215000z-ifjm6702-toxicity"
+    },
+    {
+      "name": "IFJm6702-rule-s1.0-m0.1",
+      "track": "6702",
+      "role": "candidate",
+      "params": {
+        "TOX_MODE": 1,
+        "TOX_STRENGTH": 1.0,
+        "TOX_MARGIN": 0.1
+      },
+      "source": "research/ifjm67xx_20261107/uploads/IFJm6702-rule-s1.0-m0.1.py",
+      "sha256": "364ba2778486af159c990f8e81c4025462027bc3afdfc8f11a7ae872e3e0393e",
+      "hypothesis": "r2-20261107-215000z-ifjm6702-toxicity"
+    },
+    {
+      "name": "IFJm6702-online-lr0.01-m0.0",
+      "track": "6702",
+      "role": "candidate",
+      "params": {
+        "TOX_MODE": 2,
+        "TOX_LR": 0.01,
+        "TOX_MARGIN": 0.0
+      },
+      "source": "research/ifjm67xx_20261107/uploads/IFJm6702-online-lr0.01-m0.0.py",
+      "sha256": "3a9ce6cb27bfd7f07f5ab5b432aadc7eefe559a6ba9b63199a20fcff0ad22976",
+      "hypothesis": "r2-20261107-215000z-ifjm6702-toxicity"
+    },
+    {
+      "name": "IFJm6702-online-lr0.01-m0.1",
+      "track": "6702",
+      "role": "candidate",
+      "params": {
+        "TOX_MODE": 2,
+        "TOX_LR": 0.01,
+        "TOX_MARGIN": 0.1
+      },
+      "source": "research/ifjm67xx_20261107/uploads/IFJm6702-online-lr0.01-m0.1.py",
+      "sha256": "90a6c5e2e5e789ff2f7c0cc028e927f86220d13adb0fe57416cf1fb2c5851d90",
+      "hypothesis": "r2-20261107-215000z-ifjm6702-toxicity"
+    },
+    {
+      "name": "IFJm6702-online-lr0.03-m0.0",
+      "track": "6702",
+      "role": "candidate",
+      "params": {
+        "TOX_MODE": 2,
+        "TOX_LR": 0.03,
+        "TOX_MARGIN": 0.0
+      },
+      "source": "research/ifjm67xx_20261107/uploads/IFJm6702-online-lr0.03-m0.0.py",
+      "sha256": "1ae735d0c2b62e67665171958be42d3ec0987cac301d377066410f93e10ce26c",
+      "hypothesis": "r2-20261107-215000z-ifjm6702-toxicity"
+    },
+    {
+      "name": "IFJm6702-online-lr0.03-m0.1",
+      "track": "6702",
+      "role": "candidate",
+      "params": {
+        "TOX_MODE": 2,
+        "TOX_LR": 0.03,
+        "TOX_MARGIN": 0.1
+      },
+      "source": "research/ifjm67xx_20261107/uploads/IFJm6702-online-lr0.03-m0.1.py",
+      "sha256": "07a665b685f247337b331c19ef9459a3959112a049e40ed47b0aa36f398a1df8",
+      "hypothesis": "r2-20261107-215000z-ifjm6702-toxicity"
+    },
+    {
+      "name": "IFJm6703-disabled",
+      "track": "6703",
+      "role": "disabled",
+      "params": {
+        "MOMENTUM_GAIN": 0.0,
+        "MOMENTUM_GATE": 0.0
+      },
+      "source": "research/ifjm67xx_20261107/uploads/IFJm6703-disabled.py",
+      "sha256": "28408ce1045982c356b29acc228177581e7cc05078111374849fe5a081fde03f",
+      "hypothesis": "r2-20261107-215000z-ifjm6703-momentum"
+    },
+    {
+      "name": "IFJ-prefix-latency-control",
+      "track": "6703",
+      "role": "latency-control",
+      "params": {
+        "COEF": [
+          0.43349304575630754,
+          0.4885983459642722,
+          0.18159199823815445,
+          -0.24590871648540175,
+          -0.009639515704667295,
+          0.14665844047179455,
+          -0.05773085785389338,
+          -0.11421888883026605,
+          0.3961881224772811,
+          0.027526135422901374,
+          -0.14759644559649657,
+          0.01633352284997494,
+          0.0015099284699988114,
+          -0.04828111542898633,
+          0.02648561420490194
+        ],
+        "INTERCEPT": -0.041817024868322374
+      },
+      "source": "research/ifjm67xx_20261107/uploads/IFJ-prefix-latency-control.py",
+      "sha256": "26a645d4a34f1f593e22d6eab7b5e1ef46209b13e20d9fd38dd7129a62d052a8",
+      "hypothesis": "r2-20261107-215000z-ifjm6703-momentum"
+    },
+    {
+      "name": "IFJm6703-g0.0-gate0.25",
+      "track": "6703",
+      "role": "candidate",
+      "params": {
+        "COEF": [
+          0.43349304575630754,
+          0.4885983459642722,
+          0.18159199823815445,
+          -0.24590871648540175,
+          -0.009639515704667295,
+          0.14665844047179455,
+          -0.05773085785389338,
+          -0.11421888883026605,
+          0.3961881224772811,
+          0.027526135422901374,
+          -0.14759644559649657,
+          0.01633352284997494,
+          0.0015099284699988114,
+          -0.04828111542898633,
+          0.02648561420490194
+        ],
+        "INTERCEPT": -0.041817024868322374,
+        "MOMENTUM_GAIN": 0.0,
+        "MOMENTUM_GATE": 0.25
+      },
+      "source": "research/ifjm67xx_20261107/uploads/IFJm6703-g0.0-gate0.25.py",
+      "sha256": "0645d44770b7abfa6db3b07c5615a3fe705d33d5406ae583cb4a720d1a49cf8e",
+      "hypothesis": "r2-20261107-215000z-ifjm6703-momentum"
+    },
+    {
+      "name": "IFJm6703-g0.0-gate0.5",
+      "track": "6703",
+      "role": "candidate",
+      "params": {
+        "COEF": [
+          0.43349304575630754,
+          0.4885983459642722,
+          0.18159199823815445,
+          -0.24590871648540175,
+          -0.009639515704667295,
+          0.14665844047179455,
+          -0.05773085785389338,
+          -0.11421888883026605,
+          0.3961881224772811,
+          0.027526135422901374,
+          -0.14759644559649657,
+          0.01633352284997494,
+          0.0015099284699988114,
+          -0.04828111542898633,
+          0.02648561420490194
+        ],
+        "INTERCEPT": -0.041817024868322374,
+        "MOMENTUM_GAIN": 0.0,
+        "MOMENTUM_GATE": 0.5
+      },
+      "source": "research/ifjm67xx_20261107/uploads/IFJm6703-g0.0-gate0.5.py",
+      "sha256": "ffae9cf1b1734592f4ec1083978e7a77aeda688dca7020bea84103dc5f00c7ae",
+      "hypothesis": "r2-20261107-215000z-ifjm6703-momentum"
+    },
+    {
+      "name": "IFJm6703-g0.25-gate0.0",
+      "track": "6703",
+      "role": "candidate",
+      "params": {
+        "COEF": [
+          0.43349304575630754,
+          0.4885983459642722,
+          0.18159199823815445,
+          -0.24590871648540175,
+          -0.009639515704667295,
+          0.14665844047179455,
+          -0.05773085785389338,
+          -0.11421888883026605,
+          0.3961881224772811,
+          0.027526135422901374,
+          -0.14759644559649657,
+          0.01633352284997494,
+          0.0015099284699988114,
+          -0.04828111542898633,
+          0.02648561420490194
+        ],
+        "INTERCEPT": -0.041817024868322374,
+        "MOMENTUM_GAIN": 0.25,
+        "MOMENTUM_GATE": 0.0
+      },
+      "source": "research/ifjm67xx_20261107/uploads/IFJm6703-g0.25-gate0.0.py",
+      "sha256": "671af748a454e176293b0d13fd96627b8467a01446ba40256f779f9c08814fa5",
+      "hypothesis": "r2-20261107-215000z-ifjm6703-momentum"
+    },
+    {
+      "name": "IFJm6703-g0.25-gate0.25",
+      "track": "6703",
+      "role": "candidate",
+      "params": {
+        "COEF": [
+          0.43349304575630754,
+          0.4885983459642722,
+          0.18159199823815445,
+          -0.24590871648540175,
+          -0.009639515704667295,
+          0.14665844047179455,
+          -0.05773085785389338,
+          -0.11421888883026605,
+          0.3961881224772811,
+          0.027526135422901374,
+          -0.14759644559649657,
+          0.01633352284997494,
+          0.0015099284699988114,
+          -0.04828111542898633,
+          0.02648561420490194
+        ],
+        "INTERCEPT": -0.041817024868322374,
+        "MOMENTUM_GAIN": 0.25,
+        "MOMENTUM_GATE": 0.25
+      },
+      "source": "research/ifjm67xx_20261107/uploads/IFJm6703-g0.25-gate0.25.py",
+      "sha256": "112a92abde848704704b818497c146add9ee6d051edfb3fba40187124543a52e",
+      "hypothesis": "r2-20261107-215000z-ifjm6703-momentum"
+    },
+    {
+      "name": "IFJm6703-g0.25-gate0.5",
+      "track": "6703",
+      "role": "candidate",
+      "params": {
+        "COEF": [
+          0.43349304575630754,
+          0.4885983459642722,
+          0.18159199823815445,
+          -0.24590871648540175,
+          -0.009639515704667295,
+          0.14665844047179455,
+          -0.05773085785389338,
+          -0.11421888883026605,
+          0.3961881224772811,
+          0.027526135422901374,
+          -0.14759644559649657,
+          0.01633352284997494,
+          0.0015099284699988114,
+          -0.04828111542898633,
+          0.02648561420490194
+        ],
+        "INTERCEPT": -0.041817024868322374,
+        "MOMENTUM_GAIN": 0.25,
+        "MOMENTUM_GATE": 0.5
+      },
+      "source": "research/ifjm67xx_20261107/uploads/IFJm6703-g0.25-gate0.5.py",
+      "sha256": "63ee2913967319078e3542c8c7f5c17dbe93c9747986f75b6e27b0739331c9bd",
+      "hypothesis": "r2-20261107-215000z-ifjm6703-momentum"
+    },
+    {
+      "name": "IFJm6703-g0.5-gate0.0",
+      "track": "6703",
+      "role": "candidate",
+      "params": {
+        "COEF": [
+          0.43349304575630754,
+          0.4885983459642722,
+          0.18159199823815445,
+          -0.24590871648540175,
+          -0.009639515704667295,
+          0.14665844047179455,
+          -0.05773085785389338,
+          -0.11421888883026605,
+          0.3961881224772811,
+          0.027526135422901374,
+          -0.14759644559649657,
+          0.01633352284997494,
+          0.0015099284699988114,
+          -0.04828111542898633,
+          0.02648561420490194
+        ],
+        "INTERCEPT": -0.041817024868322374,
+        "MOMENTUM_GAIN": 0.5,
+        "MOMENTUM_GATE": 0.0
+      },
+      "source": "research/ifjm67xx_20261107/uploads/IFJm6703-g0.5-gate0.0.py",
+      "sha256": "24d69e6898ae1bc8dbe92515a7331c3c240c3284cf008413dd83ed9edf8bcdb4",
+      "hypothesis": "r2-20261107-215000z-ifjm6703-momentum"
+    },
+    {
+      "name": "IFJm6703-g0.5-gate0.25",
+      "track": "6703",
+      "role": "candidate",
+      "params": {
+        "COEF": [
+          0.43349304575630754,
+          0.4885983459642722,
+          0.18159199823815445,
+          -0.24590871648540175,
+          -0.009639515704667295,
+          0.14665844047179455,
+          -0.05773085785389338,
+          -0.11421888883026605,
+          0.3961881224772811,
+          0.027526135422901374,
+          -0.14759644559649657,
+          0.01633352284997494,
+          0.0015099284699988114,
+          -0.04828111542898633,
+          0.02648561420490194
+        ],
+        "INTERCEPT": -0.041817024868322374,
+        "MOMENTUM_GAIN": 0.5,
+        "MOMENTUM_GATE": 0.25
+      },
+      "source": "research/ifjm67xx_20261107/uploads/IFJm6703-g0.5-gate0.25.py",
+      "sha256": "35a980b36a51995440f02dbafaccb37b835f267489b726957b1a1a660b9bb929",
+      "hypothesis": "r2-20261107-215000z-ifjm6703-momentum"
+    },
+    {
+      "name": "IFJm6703-g0.5-gate0.5",
+      "track": "6703",
+      "role": "candidate",
+      "params": {
+        "COEF": [
+          0.43349304575630754,
+          0.4885983459642722,
+          0.18159199823815445,
+          -0.24590871648540175,
+          -0.009639515704667295,
+          0.14665844047179455,
+          -0.05773085785389338,
+          -0.11421888883026605,
+          0.3961881224772811,
+          0.027526135422901374,
+          -0.14759644559649657,
+          0.01633352284997494,
+          0.0015099284699988114,
+          -0.04828111542898633,
+          0.02648561420490194
+        ],
+        "INTERCEPT": -0.041817024868322374,
+        "MOMENTUM_GAIN": 0.5,
+        "MOMENTUM_GATE": 0.5
+      },
+      "source": "research/ifjm67xx_20261107/uploads/IFJm6703-g0.5-gate0.5.py",
+      "sha256": "15a9817219f837cf9bd823ff256133507884d7bc821e28d8620cac4fd482e0bf",
+      "hypothesis": "r2-20261107-215000z-ifjm6703-momentum"
+    },
+    {
+      "name": "IFJm6703-original-weights",
+      "track": "6703",
+      "role": "candidate",
+      "params": {
+        "MOMENTUM_GAIN": 0.25,
+        "MOMENTUM_GATE": 0.25
+      },
+      "source": "research/ifjm67xx_20261107/uploads/IFJm6703-original-weights.py",
+      "sha256": "8fdddfc39a70692c62fca4f8cf923bb8caed12a8ace95ff73ffa1c17de3fabbb",
+      "hypothesis": "r2-20261107-215000z-ifjm6703-momentum"
+    }
+  ]
+}
