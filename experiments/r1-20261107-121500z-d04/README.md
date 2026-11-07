@@ -1,4 +1,25 @@
-# r1-20261107-121500z-d04 — Insert cancel IOC
+# r1-20261107-121500z-d04 — Vkládání, rušení a okamžité příkazy
+
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_20261107/runtime.json).
+
+| Fáze | Stav |
+| --- | --- |
+| Příprava | [Hotovo](handoff.json) |
+| Měření | Čeká |
+| Vyhodnocení | Čeká |
+| Začlenění | Čeká |
+
+Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
+
+V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
 
 ## 1. Hypotéza
 
@@ -14,8 +35,6 @@ DAG: D04; tracking: external_analysis; parent: research/next_round_campaign_2026
 
 ## 2. Mechanismus a ověření
 
-planned; not run. Implementace, přesné parametry a ověření budou připojeny před měřením. Engine 5 ms, FIFO, explicitní fees 0, public depth 20; flat-cold-start-market-history-eof-drain-v1. Pending cancel rezervuje kapacitu až do potvrzení.
+
 
 ## 3. Výsledky a rozhodnutí
-
-not run / pending. Zdrojové request/outcome zůstanou v trackeru, analytické malé výstupy v tomto reportu. Žádné tvrzení o unseen výhodě.

@@ -2,14 +2,11 @@
 
 Tady najdeš, co jsme zkoušeli, co vyšlo a co zatím čeká na měření. Každý pokus má vlastní report s postupem, kódem a výsledky.
 
-## Co zatím víme
+## Jak číst výsledky
 
-- [InventoryMarketMaker](r1-20261107-123100z-inventory-mm-audit/README.md) vydělal na trénovací části Round 1 **245 851**, bez pokut. Všech šest časových bloků skončilo v plusu. Varianta s limitem pozice 20 vydělala 87 906, varianta s posunem kotací `skew0.02` vydělala 130 019. [Srovnání běhů](r1-20261107-123100z-inventory-mm-audit/compare-train.md).
-- [Základní pasivní kotování T18](r1-20261107-121500z-t18/README.md) vydělalo na trénovacích datech 2 836. Největší propad byl 532, pokuty 0, limit pozice 20.
-- [Strategie bez obchodů T17](r1-20261107-121500z-t17/README.md) skončila podle očekávání na nule. Ověřuje spouštění a účtování simulátoru.
-- Ostatní pokusy jsou rozepsané v tabulce níže. Úspěšné testy kódu samy o sobě neznamenají, že strategie vydělává.
+Aktuální stav práce a všechny uložené běhy jsou v generovaném přehledu níže a na začátku jednotlivých reportů. Čísla pocházejí přímo z runneru, stav práce z existující evidence kampaně. Přehled nevybírá vítěze a nečte výsledky testovací rezervy.
 
-Tyto obchodní výsledky pocházejí z trénovacích dat. Ověřovací a testovací část zatím nebyly použity pro tyto strategie, takže jejich ziskovost na nových datech neznáme.
+Před srovnáváním použij `experiment.py compare`: různé limity pozice, velikosti objednávek nebo podmínky běhu mohou vysvětlit rozdíl v zisku. Úspěšné testy kódu nejsou důkazem ziskovosti. Výsledek na trénovacích datech není ověření na nových datech.
 
 ## Která data smíme použít
 
@@ -25,44 +22,50 @@ Dokud je test uzavřený, nespouštěj cenovou analýzu ani strategii přes cel�
 
 [Dosavadní přehled trhu a kontrola rozdělení 120/40/40 minut](r1-20261107-122600z-overview-splits/README.md) doporučují rozdělení ponechat. Analýza neotevřela rezervované části dat.
 
-## Přehled pokusů Round 1
+<!-- experiment-catalog:begin -->
+## Přehled experimentů
 
-ID odkazuje na celý report. „Připraveno“ znamená, že existuje kód nebo postup a prošly uvedené kontroly. Výsledek na tržních datech může stále chybět. U každého pokusu určuje report přesnou srovnávací strategii a podmínky měření.
+Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje všechny dostupné vývojové běhy a jejich výsledky.
 
-| Report | Co zkoušíme | Stav | Dosavadní výsledek |
-| --- | --- | --- | --- |
-| [D01](r1-20261107-121500z-d01/README.md) | Původ a identita dat | Připraveno, čeká na měření | Kontroly přípravy prošly; výsledek na tržních datech zatím nezměřen |
-| [D02](r1-20261107-121500z-d02/README.md) | Rekonstrukce knihy a bilance objemu | Připraveno, čeká na měření | Kontroly přípravy prošly; výsledek na tržních datech zatím nezměřen |
-| [D03](r1-20261107-121500z-d03/README.md) | Časování událostí | Změřeno, aktivace příkazů zůstává nejasná | Časování na trénovacích datech; 17 kontrol prošlo |
-| [D04](r1-20261107-121500z-d04/README.md) | Vkládání, rušení a okamžité příkazy | Připraveno, čeká na měření | Kontroly přípravy prošly; výsledek na tržních datech zatím nezměřen |
-| [D05](r1-20261107-121500z-d05/README.md) | Rozpětí cen, hloubka knihy a pořadí objednávek | Připraveno, čeká na měření | Kontroly přípravy prošly; výsledek na tržních datech zatím nezměřen |
-| [D06](r1-20261107-121500z-d06/README.md) | Volatilita a chování trhu | Změřeno, popisná analýza | 71 999 řádků z trénovacích dat; 11 kontrol prošlo |
-| [D07](r1-20261107-121500z-d07/README.md) | Změna ceny po události | Připraveno, čeká na měření | Kontroly přípravy prošly; výsledek na tržních datech zatím nezměřen |
-| [D08](r1-20261107-121500z-d08/README.md) | Správa objednávek | Připraveno, čeká na měření | Kontroly přípravy prošly; výsledek na tržních datech zatím nezměřen |
-| [S09](r1-20261107-121500z-s09/README.md) | Poměr objemů na nejlepších cenách | Změřeno, popisná analýza | 9 kladných kombinací na trénovacích datech; 20 kontrol prošlo |
-| [S10](r1-20261107-121500z-s10/README.md) | Poměr objemů na více cenách | Připraveno, čeká na měření | Kontroly přípravy prošly; výsledek na tržních datech zatím nezměřen |
-| [S11](r1-20261107-121500z-s11/README.md) | Změny nabídky a poptávky v knize (OFI) | Připraveno, čeká na měření | 10 testů na umělých datech prošlo; výsledek na tržních datech zatím nezměřen |
-| [S12](r1-20261107-121500z-s12/README.md) | Objem nákupů a prodejů beroucích likviditu | Připraveno, čeká na měření | Kontroly přípravy prošly; výsledek na tržních datech zatím nezměřen |
-| [S13](r1-20261107-121500z-s13/README.md) | Pokračování cenového pohybu | Připraveno, čeká na měření | Kontroly přípravy prošly; výsledek na tržních datech zatím nezměřen |
-| [S14](r1-20261107-121500z-s14/README.md) | Návrat ceny k průměru | Připraveno, čeká na měření | Kontroly přípravy prošly; výsledek na tržních datech zatím nezměřen |
-| [S15](r1-20261107-121500z-s15/README.md) | Úbytek likvidity | Připraveno, čeká na měření | Kontroly přípravy prošly; výsledek na tržních datech zatím nezměřen |
-| [S16](r1-20261107-121500z-s16/README.md) | Závislost signálu na chování trhu | Připraveno, čeká na měření | Kontroly přípravy prošly; výsledek na tržních datech zatím nezměřen |
-| [T17](r1-20261107-121500z-t17/README.md) | Strategie bez obchodů | Dokončeno, archivováno | Trénovací data: zisk 0, pokuta 0, žádné vyplněné objednávky; [výsledek běhu](runs/20261107T122828140921Z-bffc725b80ee/outcome.json) |
-| [T18](r1-20261107-121500z-t18/README.md) | Základní pasivní kotování | Změřeno, kladný výsledek na trénovacích datech | Zisk +2 836; největší propad 532; pokuta 0; limit pozice 20 |
-| [T19](r1-20261107-121500z-t19/README.md) | Kotování dál od nejlepší ceny | Naplánováno, zatím nespuštěno | Zatím nespuštěno |
-| [T20](r1-20261107-121500z-t20/README.md) | Posun kotací podle otevřené pozice | Naplánováno, zatím nespuštěno | Zatím nespuštěno |
-| [T21](r1-20261107-121500z-t21/README.md) | Filtrování kotací podle poměru objemů | Naplánováno, zatím nespuštěno | Zatím nespuštěno |
-| [T22](r1-20261107-121500z-t22/README.md) | Filtrování kotací podle OFI | Naplánováno, zatím nespuštěno | Zatím nespuštěno |
-| [T23](r1-20261107-121500z-t23/README.md) | Obchodování ve směru cenového pohybu | Naplánováno, zatím nespuštěno | Zatím nespuštěno |
-| [T24](r1-20261107-121500z-t24/README.md) | Obchodování na návrat ceny | Připraveno, čeká na měření | 25 cílených kontrol prošlo; výsledek na tržních datech zatím nezměřen |
-| [R25](r1-20261107-121500z-r25/README.md) | Vliv zpoždění příkazů | Naplánováno, zatím nespuštěno | Zatím nespuštěno |
-| [R26](r1-20261107-121500z-r26/README.md) | Obnovování objednávek a pořadí ve frontě | Naplánováno, zatím nespuštěno | Zatím nespuštěno |
-| [R27](r1-20261107-121500z-r27/README.md) | Velikost objednávek | Naplánováno, zatím nespuštěno | Zatím nespuštěno |
-| [R28](r1-20261107-121500z-r28/README.md) | Limit otevřené pozice | Naplánováno, zatím nespuštěno | Zatím nespuštěno |
-| [R29](r1-20261107-121500z-r29/README.md) | Odolnost výsledku vůči nákladům | Připraveno, čeká na měření | 5 testů na umělých datech prošlo; výsledek na tržních datech zatím nezměřen |
-| [R30](r1-20261107-121500z-r30/README.md) | Stabilita výsledku v čase | Připraveno, čeká na měření | Kontroly přípravy prošly; výsledek na tržních datech zatím nezměřen |
-| [R31](r1-20261107-121500z-r31/README.md) | Srovnání s náhodným filtrem | Naplánováno, zatím nespuštěno | Zatím nespuštěno |
-| [R32](r1-20261107-121500z-r32/README.md) | Přínos jednotlivých částí strategie | Naplánováno, zatím nespuštěno | Zatím nespuštěno |
+| Report | Příprava | Měření | Vyhodnocení | Začlenění | Běhy runneru |
+| --- | --- | --- | --- | --- | ---: |
+| [průchod evidencí bez obchodování](r0-20261107-112900z-tracker-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 3 |
+| [D01: Původ a identita dat](r1-20261107-121500z-d01/README.md) | [Hotovo](ROUND1_SPLITS.cs.md) | [Hotovo](ROUND1_SPLITS.cs.md) | [Hotovo](ROUND1_SPLITS.cs.md) | [Začleněno](ROUND1_SPLITS.cs.md) | 0 |
+| [D02: Rekonstrukce knihy a bilance objemu](r1-20261107-121500z-d02/README.md) | [Hotovo](r1-20261107-121500z-d02/handoff.json) | [Hotovo](r1-20261107-121500z-d02/summary.json) | [Hotovo](r1-20261107-121500z-d02/summary.json) | [Začleněno](r1-20261107-121500z-d02/summary.json) | 0 |
+| [D03: Časování událostí](r1-20261107-121500z-d03/README.md) | [Hotovo](r1-20261107-121500z-d03/handoff.json) | [Hotovo](r1-20261107-121500z-d03/results.measure.json) | [Hotovo](r1-20261107-121500z-d03/results.measure.json) | [Začleněno](r1-20261107-121500z-d03/results.measure.json) | 0 |
+| [D04: Vkládání, rušení a okamžité příkazy](r1-20261107-121500z-d04/README.md) | [Hotovo](r1-20261107-121500z-d04/handoff.json) | Čeká | Čeká | Čeká | 0 |
+| [D05: Rozpětí cen, hloubka knihy a pořadí objednávek](r1-20261107-121500z-d05/README.md) | [Hotovo](r1-20261107-121500z-d05/handoff.json) | [Hotovo](r1-20261107-121500z-d05/results.measure.json) | [Hotovo](r1-20261107-121500z-d05/results.measure.json) | [Začleněno](r1-20261107-121500z-d05/results.measure.json) | 0 |
+| [D06: Volatilita a chování trhu](r1-20261107-121500z-d06/README.md) | [Hotovo](r1-20261107-121500z-d06/handoff.json) | [Hotovo](r1-20261107-121500z-d06/train-analysis.json) | [Hotovo](r1-20261107-121500z-d06/train-analysis.json) | [Začleněno](r1-20261107-121500z-d06/train-analysis.json) | 0 |
+| [D07: Změna ceny po události](r1-20261107-121500z-d07/README.md) | [Hotovo](r1-20261107-121500z-d07/handoff.json) | Čeká | Čeká | Čeká | 0 |
+| [D08: Správa objednávek](r1-20261107-121500z-d08/README.md) | [Hotovo](r1-20261107-121500z-d08/handoff.json) | [Hotovo](r1-20261107-121500z-d08/verification.json) | [Hotovo](r1-20261107-121500z-d08/verification.json) | [Začleněno](r1-20261107-121500z-d08/verification.json) | 0 |
+| [R25: Vliv zpoždění příkazů](r1-20261107-121500z-r25/README.md) | Čeká | Čeká | Čeká | Čeká | 0 |
+| [R26: Obnovování objednávek a pořadí ve frontě](r1-20261107-121500z-r26/README.md) | Běží | Čeká | Čeká | Čeká | 0 |
+| [R27: Velikost objednávek](r1-20261107-121500z-r27/README.md) | [Hotovo](configs/r1-20261107-121500z-r27-C001.json) | Čeká na převzetí důkazu | Čeká | Čeká | 0 |
+| [R28: Limit otevřené pozice](r1-20261107-121500z-r28/README.md) | [Hotovo](configs/r1-20261107-121500z-r28-C001.json) | Čeká na převzetí důkazu | Čeká | Čeká | 0 |
+| [R29: Odolnost výsledku vůči nákladům](r1-20261107-121500z-r29/README.md) | [Hotovo](r1-20261107-121500z-r29/handoff.json) | Běží | Čeká | Čeká | 0 |
+| [R30: Stabilita výsledku v čase](r1-20261107-121500z-r30/README.md) | [Hotovo](r1-20261107-121500z-r30/handoff.json) | Běží | Čeká | Čeká | 0 |
+| [R31: Srovnání s náhodným filtrem](r1-20261107-121500z-r31/README.md) | [Hotovo](r1-20261107-121500z-r31/handoff.prepare.json) | Čeká | Čeká | Čeká | 0 |
+| [R32: Přínos jednotlivých částí strategie](r1-20261107-121500z-r32/README.md) | Čeká | Čeká | Čeká | Čeká | 0 |
+| [S09: Poměr objemů na nejlepších cenách](r1-20261107-121500z-s09/README.md) | [Hotovo](r1-20261107-121500z-s09/handoff.json) | [Hotovo](r1-20261107-121500z-s09/analysis-result.json) | [Hotovo](r1-20261107-121500z-s09/analysis-result.json) | [Začleněno](r1-20261107-121500z-s09/analysis-result.json) | 0 |
+| [S10: Poměr objemů na více cenách](r1-20261107-121500z-s10/README.md) | [Hotovo](r1-20261107-121500z-s10/handoff.json) | Čeká | Čeká | Čeká | 0 |
+| [S11: Změny nabídky a poptávky v knize (OFI)](r1-20261107-121500z-s11/README.md) | [Hotovo](r1-20261107-121500z-s11/handoff.json) | [Hotovo](r1-20261107-121500z-s11/analysis-d02-train-v1.json) | [Hotovo](r1-20261107-121500z-s11/analysis-d02-train-v1.json) | [Začleněno](r1-20261107-121500z-s11/analysis-d02-train-v1.json) | 0 |
+| [S12: Objem nákupů a prodejů beroucích likviditu](r1-20261107-121500z-s12/README.md) | [Hotovo](r1-20261107-121500z-s12/handoff.json) | Čeká | Čeká | Čeká | 0 |
+| [S13: Pokračování cenového pohybu](r1-20261107-121500z-s13/README.md) | [Hotovo](r1-20261107-121500z-s13/handoff.json) | Běží | Čeká | Čeká | 0 |
+| [S14: Návrat ceny k průměru](r1-20261107-121500z-s14/README.md) | [Hotovo](r1-20261107-121500z-s14/handoff.json) | Čeká | Čeká | Čeká | 0 |
+| [S15: Úbytek likvidity](r1-20261107-121500z-s15/README.md) | [Hotovo](r1-20261107-121500z-s15/handoff.json) | Čeká | Čeká | Čeká | 0 |
+| [S16: Závislost signálu na chování trhu](r1-20261107-121500z-s16/README.md) | [Hotovo](r1-20261107-121500z-s16/handoff.json) | Čeká | Čeká | Čeká | 0 |
+| [T17: Strategie bez obchodů](r1-20261107-121500z-t17/README.md) | [Hotovo](r1-20261107-121500z-t17/handoff.json) | [Hotovo](runs/20261107T122828140921Z-bffc725b80ee/outcome.json) | [Hotovo](runs/20261107T122828140921Z-bffc725b80ee/outcome.json) | [Začleněno](runs/20261107T122828140921Z-bffc725b80ee/outcome.json) | 1 |
+| [T18: Základní pasivní kotování](r1-20261107-121500z-t18/README.md) | [Hotovo](r1-20261107-121500z-t18/handoff.adapter.json) | [Hotovo](runs/20261107T123924222920Z-86e76db35419/outcome.json) | [Hotovo](r1-20261107-121500z-t18/coordinator-verification.json) | [Začleněno](r1-20261107-121500z-t18/coordinator-verification.json) | 1 |
+| [T19: Kotování dál od nejlepší ceny](r1-20261107-121500z-t19/README.md) | [Hotovo](configs/r1-20261107-121500z-t19-C001.json) | [Hotovo](runs/20261107T125725154616Z-aa3dbd14595a/outcome.json) | Čeká | Čeká | 1 |
+| [T20: Posun kotací podle otevřené pozice](r1-20261107-121500z-t20/README.md) | [Hotovo](r1-20261107-121500z-t20/handoff.prepare.json) | [Hotovo](runs/20261107T125519628183Z-ea8aed8cea8e/outcome.json) | Čeká | Čeká | 1 |
+| [T21: Filtrování kotací podle poměru objemů](r1-20261107-121500z-t21/README.md) | [Hotovo](r1-20261107-121500z-t21/handoff.prepare.json) | [Hotovo](runs/20261107T125520781258Z-7582baa6c91c/outcome.json) | Čeká | Čeká | 1 |
+| [T22: Filtrování kotací podle OFI](r1-20261107-121500z-t22/README.md) | [Hotovo](r1-20261107-121500z-t22/handoff.prepare.json) | [Hotovo](runs/20261107T125627781749Z-74ceb63b207e/outcome.json) | Čeká | Čeká | 1 |
+| [T23: Obchodování ve směru cenového pohybu](r1-20261107-121500z-t23/README.md) | [Hotovo](r1-20261107-121500z-t23/handoff.adapter.json) | Čeká | Čeká | Čeká | 0 |
+| [T24: Obchodování na návrat ceny](r1-20261107-121500z-t24/README.md) | [Hotovo](r1-20261107-121500z-t24/handoff.adapter.json) | Čeká | Čeká | Čeká | 0 |
+| [Round 1: přehled train a posouzení splitů](r1-20261107-122600z-overview-splits/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
+| [Audit týmového InventoryMarketMaker na Round 1 train](r1-20261107-123100z-inventory-mm-audit/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 4 |
+| [R30M: skutečné fill markouty z replay logů](r1-20261107-125500z-r30m/README.md) | Čeká | Čeká | Čeká | Čeká | 0 |
+<!-- experiment-catalog:end -->
 
 ## Strategie v repozitáři
 
@@ -84,7 +87,7 @@ Nejdřív si přečti související reporty, [pravidla práce s experimenty](../
 4. Do reportu napiš skutečné výsledky, jejich omezení a rozhodnutí. Zaznamenej i neúspěch nebo chybu při spuštění.
 5. Dokončenou větev sluč přes `--no-ff`. Zachovej původní commity. Kód pokusu zůstává v `experiments/`; prokázaný přínos lze převést také do `strategies/`.
 
-Stav práce se ukládá jako `planned`, `running`, `completed` nebo `blocked`. Rozhodnutí je zvlášť: `pending`, `promote` nebo `archive`. U `promote` vždy uveď data, časové okno a srovnávací strategii. Výsledek na jednom úseku není obecný důkaz ziskovosti.
+Stav práce se upravuje pouze v existující evidenci kampaně, výsledky ukládá runner. Po změně spusť `python experiment.py catalog --write`. Příkaz obnoví přehled i stavové části reportů. `python experiment.py catalog --check` v CI odmítne neaktuální výstup. Závěr výzkumu a rozhodnutí `pending`, `promote` nebo `archive` vysvětli v reportu. U `promote` vždy uveď data, časové okno a srovnávací strategii. Výsledek na jednom úseku není obecný důkaz ziskovosti.
 
 ## Kde najít kód a výsledky
 
@@ -119,9 +122,3 @@ Nový výsledek patří do nového běhu nebo navazujícího experimentu. Strate
 - [Opětovná kontrola nahrazeného datasetu](../research/data_recheck_20261107/REPORT.cs.md).
 
 Tyto podklady vznikly před současnou sérií experimentů. Nejde o dodatečně zaregistrované pokusy Round 1.
-
-## Dodatečná registrovaná logová diagnostika
-
-| Experiment | Hypotéza / baseline | Větev | Stav | Výsledek | Doporučení |
-|---|---|---|---|---|---|
-| [r1-20261107-125500z-r30m](r1-20261107-125500z-r30m/README.md) | R30M: skutečné fill markouty; parent R30/T18 | vlastní delegovaná větev | registered / pending | not run | — |

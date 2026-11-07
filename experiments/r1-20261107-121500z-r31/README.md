@@ -1,4 +1,25 @@
-# r1-20261107-121500z-r31 — Náhodný filtr
+# r1-20261107-121500z-r31 — Srovnání s náhodným filtrem
+
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_20261107/runtime.json).
+
+| Fáze | Stav |
+| --- | --- |
+| Příprava | [Hotovo](handoff.prepare.json) |
+| Měření | Čeká |
+| Vyhodnocení | Čeká |
+| Začlenění | Čeká |
+
+Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
+
+V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
 
 ## 1. Hypotéza
 
@@ -105,7 +126,7 @@ a `handoff.prepare.json`. Hashes a přesné výsledky jsou v posledních dvou JS
 **R31.prepare prepared / pending:** 24/24 lokálních technických checks PASS; 37/37 projektových checks PASS
 (36.797 s; existující Dash deprecation warnings). Whitespace check PASS,
 engine/runner diff prázdný.
-Ekonomický výsledek **not run**. Žádná originální tape, ekonomické artefakty,
+Při předání této přípravy ještě neproběhlo měření na trhu. Aktuální stav je v generované části nahoře. Žádná originální tape, ekonomické artefakty,
 cache, TRAIN replay, validation, final, submission ani publikování nebyly použity.
 Žádný fake tracker run ani PnL. Engine/runner ani cizí experiment nejsou měněny.
 Hypotéza a backlog ekonomická evidence zůstávají beze změny.

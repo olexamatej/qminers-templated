@@ -26,9 +26,9 @@ Runner zapisuje skutečně instalované verze všech distribucí. `--from` při 
   --dataset 362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940
 ```
 
-Vznikne adresář s reportem ze šablony, kopií starter strategie, `hypothesis.json`, `candidate.json` a připraveným `index-row.md`. Jde o **editovatelné drafty**, zatím nejsou registrované a nic neběželo. Vyplň hlavně tvrzení, důvod a číselné kritérium v `hypothesis.json`; prázdné hodnoty při registraci neprojdou. Volitelné `--baseline <run-id>` připojí existující vývojovou baseline ze stejného datasetu. `new` existující adresář nepřepíše.
+Vznikne adresář s reportem ze šablony, kopií starter strategie, `hypothesis.json` a `candidate.json`. Jde o **editovatelné drafty**, zatím nejsou registrované a nic neběželo. Vyplň hlavně tvrzení, důvod a číselné kritérium v `hypothesis.json`; prázdné hodnoty při registraci neprojdou. Volitelné `--baseline <run-id>` připojí existující vývojovou baseline ze stejného datasetu. `new` existující adresář nepřepíše.
 
-Přenes řádek z `index-row.md` do katalogu a na `main` commitni jen report a katalog. Na vlastní experimentové větvi uprav strategii, publikuj hypotézu a kandidáta příkazy níže, pak měř. CLI samo nevytváří větve, nemění sdílený katalog ani necommituje.
+Spusť `python experiment.py catalog --write` a na `main` commitni report a vygenerovaný katalog. Na vlastní experimentové větvi uprav strategii, publikuj hypotézu a kandidáta příkazy níže, pak měř. CLI samo nevytváří větve ani necommituje. Katalog mění pouze výslovné `catalog --write`.
 
 ```bash
 .venv/bin/python experiment.py hypothesis --file experiments/<id>/hypothesis.json
@@ -163,3 +163,16 @@ Public soutěžní evaluace znovu měří známá public data a sandbox; není n
 `list` ukáže i chyby a pokusy bez outcome jako nedokončené. Timeout je nejvýše 900 s; neúplný běh se nepřepisuje, založíš nový. U selhání uchováváme také posledních 8 KiB stderr ve verzovaném outcome. Výsledky a hypotézy se příkazy nepřepisují, katalog/report se průběžně aktualizuje s historií v Gitu. Runner nic automaticky necommituje; zachovej 30min cadence a merge `--no-ff`.
 
 `drawdown_sampled` je propad ze sekundových vzorků, nemusí zachytit propad mezi nimi. `closed_position_cycles` počítá návraty/přechody pozice přes nulu, ne statisticky nezávislé obchody. `fills` enginu jsou unikátní vyplněná order ID, `own_fill_events` jednotlivé matche. Seedy a zaznamenané verze pomáhají opakování, nejsou zárukou determinismu libovolné strategie ani binární reprodukce závislostí.
+
+## Aktuální přehled bez ručního opisování
+
+```bash
+python experiment.py catalog --write
+python experiment.py catalog --check
+```
+
+První příkaz obnoví označené části katalogu a reportů. Druhý nic nezapisuje a vrátí chybu, pokud se uložený přehled liší od zdrojových záznamů. Stejná kontrola běží v CI při pushi a pull requestu.
+
+Stav fází patří do existujícího `research/<campaign>/runtime.json`, výsledky do neměnných záznamů runneru. Report se objeví v přehledu automaticky podle `experiments/<id>/README.md`. Katalog nevytváří další registr ani nevybírá nejlepší pokus. Zachová neúspěšné i nedokončené běhy a nečte výsledky testovací rezervy. Pokud k dokončené fázi chybí převzatý soubor s důkazem, ukáže „Čeká na převzetí důkazu“.
+
+Po založení reportu, změně stavu kampaně nebo převzetí běhu spusť `catalog --write` před commitem. Označené části neupravuj ručně. Do textu reportu patří hypotéza, mechanismus, interpretace výsledků a rozhodnutí, nikoli další živá kopie stavu. Staré závěry zachovej jako historii s odkazem na příslušné důkazy.
