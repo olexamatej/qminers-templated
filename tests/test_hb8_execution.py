@@ -60,3 +60,34 @@ class ExecutionSafety(unittest.TestCase):
         self.assertEqual(self.sent[0].quantity,73)
 
 if __name__=='__main__':unittest.main()
+
+class DiagnosticTests(unittest.TestCase):
+    def test_report_marks_do_not_change_policy_and_reconcile(self):
+        from experiment_tools.execution_metrics import ExecutionObserver
+        from simulator.models import OrderBookSnapshot,BookOrderView,Side
+        from types import SimpleNamespace
+        strategy=load_strategy_from_file(PATH)
+        strategy.orders['quote']=[1,100,3,2,0]
+        strategy.on_order_book_change=lambda snapshot,trades:None
+        original_private=strategy.on_private_order_update
+        observer=ExecutionObserver(strategy)
+        observer.mid=100.5;observer.spread=1
+        observer.private(PrivateOrderEvent(order_id='quote',timestamp_us=100,
+            status=OrderStatus.FILLED,filled_quantity=3,remaining_quantity=0,fill_price=100))
+        self.assertEqual(strategy.inv,3)
+        group=observer.groups['maker_s1_cancel_inflight']
+        self.assertEqual(group['markout_1s_lots'],0)
+        book=OrderBookSnapshot(1000099,[BookOrderView('b',Side.BUY,102,100,'market')],
+            [BookOrderView('a',Side.SELL,103,100,'market')])
+        observer.public(book,[])
+        self.assertEqual(group['markout_1s_lots'],0)
+        book.timestamp_us=1000100;observer.public(book,[])
+        self.assertEqual(group['markout_1s_sum'],7.5)
+        self.assertEqual(strategy.inv,3)
+        def levels(side):
+            return [SimpleNamespace(owner='market',price=102 if side is Side.BUY else 103)]
+        engine=SimpleNamespace(book=SimpleNamespace(iter_levels=levels))
+        result=SimpleNamespace(inventory=3,mark_price=102,pnl=6,breach_penalty=0)
+        out=observer.finish(engine,result)
+        self.assertEqual(out['attribution_residual'],0)
+        self.assertEqual(out['terminal_sweep_cost'],1.5)
