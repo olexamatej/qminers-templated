@@ -1,0 +1,182 @@
+[
+{
+"name": "ts_k50_m10_d0.0",
+"params": {
+"TS_MODE": 1,
+"TS_K": 50,
+"TS_MIN": 10,
+"TS_DEPTH_FRAC": 0.0
+}
+},
+{
+"name": "ts_k50_m10_d0.5",
+"params": {
+"TS_MODE": 1,
+"TS_K": 50,
+"TS_MIN": 10,
+"TS_DEPTH_FRAC": 0.5
+}
+},
+{
+"name": "ts_k50_m25_d0.0",
+"params": {
+"TS_MODE": 1,
+"TS_K": 50,
+"TS_MIN": 25,
+"TS_DEPTH_FRAC": 0.0
+}
+},
+{
+"name": "ts_k50_m25_d0.5",
+"params": {
+"TS_MODE": 1,
+"TS_K": 50,
+"TS_MIN": 25,
+"TS_DEPTH_FRAC": 0.5
+}
+},
+{
+"name": "ts_k100_m10_d0.0",
+"params": {
+"TS_MODE": 1,
+"TS_K": 100,
+"TS_MIN": 10,
+"TS_DEPTH_FRAC": 0.0
+}
+},
+{
+"name": "ts_k100_m10_d0.5",
+"params": {
+"TS_MODE": 1,
+"TS_K": 100,
+"TS_MIN": 10,
+"TS_DEPTH_FRAC": 0.5
+}
+},
+{
+"name": "ts_k100_m25_d0.0",
+"params": {
+"TS_MODE": 1,
+"TS_K": 100,
+"TS_MIN": 25,
+"TS_DEPTH_FRAC": 0.0
+}
+},
+{
+"name": "ts_k100_m25_d0.5",
+"params": {
+"TS_MODE": 1,
+"TS_K": 100,
+"TS_MIN": 25,
+"TS_DEPTH_FRAC": 0.5
+}
+},
+{
+"name": "ts_k200_m10_d0.0",
+"params": {
+"TS_MODE": 1,
+"TS_K": 200,
+"TS_MIN": 10,
+"TS_DEPTH_FRAC": 0.0
+}
+},
+{
+"name": "ts_k200_m10_d0.5",
+"params": {
+"TS_MODE": 1,
+"TS_K": 200,
+"TS_MIN": 10,
+"TS_DEPTH_FRAC": 0.5
+}
+},
+{
+"name": "ts_k200_m25_d0.0",
+"params": {
+"TS_MODE": 1,
+"TS_K": 200,
+"TS_MIN": 25,
+"TS_DEPTH_FRAC": 0.0
+}
+},
+{
+"name": "ts_k200_m25_d0.5",
+"params": {
+"TS_MODE": 1,
+"TS_K": 200,
+"TS_MIN": 25,
+"TS_DEPTH_FRAC": 0.5
+}
+},
+{
+"name": "ts_k400_m10_d0.0",
+"params": {
+"TS_MODE": 1,
+"TS_K": 400,
+"TS_MIN": 10,
+"TS_DEPTH_FRAC": 0.0
+}
+},
+{
+"name": "ts_k400_m10_d0.5",
+"params": {
+"TS_MODE": 1,
+"TS_K": 400,
+"TS_MIN": 10,
+"TS_DEPTH_FRAC": 0.5
+}
+},
+{
+"name": "ts_k400_m25_d0.0",
+"params": {
+"TS_MODE": 1,
+"TS_K": 400,
+"TS_MIN": 25,
+"TS_DEPTH_FRAC": 0.0
+}
+},
+{
+"name": "ts_k400_m25_d0.5",
+"params": {
+"TS_MODE": 1,
+"TS_K": 400,
+"TS_MIN": 25,
+"TS_DEPTH_FRAC": 0.5
+}
+},
+{
+"name": "ts_k100_m10_d0.25",
+"params": {
+"TS_MODE": 1,
+"TS_K": 100,
+"TS_MIN": 10,
+"TS_DEPTH_FRAC": 0.25
+}
+},
+{
+"name": "ts_k100_m10_d1.0",
+"params": {
+"TS_MODE": 1,
+"TS_K": 100,
+"TS_MIN": 10,
+"TS_DEPTH_FRAC": 1.0
+}
+},
+{
+"name": "ts_k200_m10_d0.25",
+"params": {
+"TS_MODE": 1,
+"TS_K": 200,
+"TS_MIN": 10,
+"TS_DEPTH_FRAC": 0.25
+}
+},
+{
+"name": "ts_k200_m10_d1.0",
+"params": {
+"TS_MODE": 1,
+"TS_K": 200,
+"TS_MIN": 10,
+"TS_DEPTH_FRAC": 1.0
+}
+}
+]

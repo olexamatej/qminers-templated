@@ -1,0 +1,74 @@
+[
+{
+"name": "tx_t1_u200000",
+"params": {
+"TX_MODE": 1,
+"TX_TICKS": 1,
+"TX_US": 200000
+}
+},
+{
+"name": "tx_t1_u500000",
+"params": {
+"TX_MODE": 1,
+"TX_TICKS": 1,
+"TX_US": 500000
+}
+},
+{
+"name": "tx_t1_u1000000",
+"params": {
+"TX_MODE": 1,
+"TX_TICKS": 1,
+"TX_US": 1000000
+}
+},
+{
+"name": "tx_t2_u200000",
+"params": {
+"TX_MODE": 1,
+"TX_TICKS": 2,
+"TX_US": 200000
+}
+},
+{
+"name": "tx_t2_u500000",
+"params": {
+"TX_MODE": 1,
+"TX_TICKS": 2,
+"TX_US": 500000
+}
+},
+{
+"name": "tx_t2_u1000000",
+"params": {
+"TX_MODE": 1,
+"TX_TICKS": 2,
+"TX_US": 1000000
+}
+},
+{
+"name": "tx_t3_u200000",
+"params": {
+"TX_MODE": 1,
+"TX_TICKS": 3,
+"TX_US": 200000
+}
+},
+{
+"name": "tx_t3_u500000",
+"params": {
+"TX_MODE": 1,
+"TX_TICKS": 3,
+"TX_US": 500000
+}
+},
+{
+"name": "tx_t3_u1000000",
+"params": {
+"TX_MODE": 1,
+"TX_TICKS": 3,
+"TX_US": 1000000
+}
+}
+]
