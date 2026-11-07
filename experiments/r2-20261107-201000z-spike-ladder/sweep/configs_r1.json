@@ -1,0 +1,115 @@
+[
+ {
+  "name": "parity",
+  "params": {}
+ },
+ {
+  "name": "e2",
+  "params": {
+   "EDGE2": 1.0
+  }
+ },
+ {
+  "name": "L-d5-s25-b50",
+  "params": {
+   "EDGE2": 1.0,
+   "LADDER_ON": true
+  }
+ },
+ {
+  "name": "L-d3-s25-b50",
+  "params": {
+   "EDGE2": 1.0,
+   "LADDER_ON": true,
+   "LADDER_DEPTH": 3
+  }
+ },
+ {
+  "name": "L-d8-s25-b50",
+  "params": {
+   "EDGE2": 1.0,
+   "LADDER_ON": true,
+   "LADDER_DEPTH": 8
+  }
+ },
+ {
+  "name": "L-d5-s10-b25",
+  "params": {
+   "EDGE2": 1.0,
+   "LADDER_ON": true,
+   "LADDER_SIZE": 10,
+   "LADDER_BUDGET": 25
+  }
+ },
+ {
+  "name": "L-d5-s50-b100",
+  "params": {
+   "EDGE2": 1.0,
+   "LADDER_ON": true,
+   "LADDER_SIZE": 50,
+   "LADDER_BUDGET": 100,
+   "LADDER_ROOM": 100
+  }
+ },
+ {
+  "name": "L-d5-s25-b50-ao",
+  "params": {
+   "EDGE2": 1.0,
+   "LADDER_ON": true,
+   "LADDER_GATE_ONLY": false
+  }
+ },
+ {
+  "name": "L-d5-s25-b50-x2",
+  "params": {
+   "EDGE2": 1.0,
+   "LADDER_ON": true,
+   "LADDER_EXIT_TICKS": 2
+  }
+ },
+ {
+  "name": "L-d5-s25-b50-x3",
+  "params": {
+   "EDGE2": 1.0,
+   "LADDER_ON": true,
+   "LADDER_EXIT_TICKS": 3
+  }
+ },
+ {
+  "name": "L-d5-s25-b50-t5",
+  "params": {
+   "EDGE2": 1.0,
+   "LADDER_ON": true,
+   "LADDER_EXIT_S_US": 5000000
+  }
+ },
+ {
+  "name": "L-d5-s25-b50-t30",
+  "params": {
+   "EDGE2": 1.0,
+   "LADDER_ON": true,
+   "LADDER_EXIT_S_US": 30000000
+  }
+ },
+ {
+  "name": "L-d5-s25-b50-room30",
+  "params": {
+   "EDGE2": 1.0,
+   "LADDER_ON": true,
+   "LADDER_ROOM": 30
+  }
+ },
+ {
+  "name": "L-d5-e0",
+  "params": {
+   "LADDER_ON": true
+  }
+ },
+ {
+  "name": "L-d5-e0-ao",
+  "params": {
+   "LADDER_ON": true,
+   "LADDER_GATE_ONLY": false
+  }
+ }
+]
