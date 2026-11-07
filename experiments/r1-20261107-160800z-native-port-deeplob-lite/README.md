@@ -1,0 +1,53 @@
+# r1-20261107-160800z-native-port-deeplob-lite — DeepLOB-lite frozen import
+
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Kdo / model / reasoning effort: neuvedeno.
+
+Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
+
+V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
+
+| Pole | Hodnota |
+| --- | --- |
+| ID / kolo | r1-20261107-160800z-native-port-deeplob-lite / Round 1 |
+| Člen tímu / model / reasoning effort | olexamatej / `kimi-k3` / `off` (initial import) |
+| Vetva | `experiments/r1-20261107-160800z-native-port-deeplob-lite` |
+| Parent | [r0-20261107-120000z-deeplob-lite](../r0-20261107-120000z-deeplob-lite/README.md) |
+| Baseline | [no-trade](../../strategies/no_trade.py), same frozen engine/settings/data and seed 0 |
+| Experimentálny kód | [strategy.py](strategy.py); root port retained as user-requested research alternative, no promotion implied |
+
+## 1. Hypotéza
+
+The imported frozen DeepLOB-lite passive policy can execute on Round 1 without penalty and produce positive development PnL versus no-trade.
+
+Frozen candidate PnL > 0 versus matched no-trade on train and validation, zero breach penalty, absolute inventory <= 8, successful native execution within 900 seconds. Positive PnL alone is not signal attribution or promotion evidence.
+
+Locked dataset `362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940`: train `[8661,7200000000)` us, validation `[7200000000,9600000000)` us. Test remains closed. Prior team access prevents unseen-holdout claims. One fixed configuration, no parameter search; validation only through `--from` the frozen train run. Runner reconstructs market prefix, then cold strategy/account, and drains pending actions at EOF. Validation is development evaluation, not independent private scoring.
+
+## 2. Čo funguje a ako to funguje
+
+Embedded 2211-parameter spatial and temporal 1/3/5 convolution model; 4 channels x 16 frames x 3 genuine L2 levels; 100 ms horizon, confidence .40, passive one-lot quotes, cap 8. Missing depth clears history. Normalization and weights remain frozen; no Round 1 fitting or validation tuning.
+
+The imported model was fitted on **the older development-prefix.csv**, SHA-256 `adeba4cb98f6e577b56c579a0eee0d25ecc6a63bd0250d0a40f5c648b5bebd22`, not Round 1. Rows 1–60000 fit, 60001–80000 diagnostic validation, labels purged by resolved row. Only 74 fit / 68 diagnostic examples. Original diagnostic accuracy .720588 versus majority .941176; return MSE .0640930 versus mean .0265141. These are negative prediction diagnostics, not Arena trading measurements. Seed 1729, 60 fixed epochs; replay seed 0. No claim of Round 1 train fitting. Frozen strategy SHA-256 `95b2a6148e2d26c9f30241974271fe7dafe0b83414fa3f5a78696ed4e3145da7`; weights `a037aa7b87f38fa63165384339b0358b58fc28779e95b254ad51ef7864eb85aa`. Original skeleton remains intact; final export is separately preserved in `research/native_method_ports_20261107/reexport/deeplob_lite.py`.
+
+Execution uses the standard simulator API, 5 ms send/cancel delay, public depth 20, engine penalty band ±100, potential-position cap 1000, penalty 10000/s. Fills and inventory follow private events; outstanding and retiring orders reserve capacity. No guaranteed fills. All imported source and prior variants are preserved under [original_sources](../../research/native_method_ports_20261107/original_sources/). Native loader/unit checks cover risk reservations, cancellation, ownership filtering and model inference; a synthetic GLFT engine probe checks position plus pending quantities after every callback. These tests establish integration, not an edge.
+
+No-trade measures total policy PnL only. A signal-off ablation and comparison with the established maker would be needed to attribute signal benefit or justify promotion.
+
+## 3. Výsledky po spustení
+
+Not run at registration. Decision: `pending`. Runner-owned request/result/metadata/outcome records will supply actual metrics. No profitability claim from the original fitting diagnostic.
+
+### Priebežné pokusy
+
+| UTC / run | Člen / model / effort | Pokus a výsledok |
+| --- | --- | --- |
+| 2026-11-07 / handoff | olexamatej / kimi-k3 / off | Imported source and drafts; 16 tests OK, optional Torch skipped; no new Arena runs or research commit. |
+| 2026-11-07 / continuation | olexamatej / gpt-6.1-sol / medium | Audit, complete registration, native risk probe and fixed candidate replay; results pending. Original attribution preserved. |
