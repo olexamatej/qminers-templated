@@ -1,0 +1,24 @@
+{
+  "kind": "inactive-handoff-template-not-a-run-record",
+  "status": "not run",
+  "experiment_id": null,
+  "dag_node": null,
+  "branch": null,
+  "commit": null,
+  "owned_paths": [],
+  "dataset_sha256": null,
+  "split": "train",
+  "candidate_id": null,
+  "parent_run_id": null,
+  "baseline_run_id": null,
+  "run_ids": [],
+  "evidence_paths": [],
+  "verification_paths": [],
+  "conclusion": "inconclusive",
+  "observations": [],
+  "limitations": [
+    "Template only; no measurements."
+  ],
+  "next_hypothesis": null,
+  "error": null
+}
