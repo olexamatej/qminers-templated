@@ -103,7 +103,7 @@ Zástupné hodnoty nahraď skutočnými cestami. Nový výsledok zaznamenaj ako 
 | [r1-20261107-121500z-s14](r1-20261107-121500z-s14/README.md) | S14: Návrat ceny; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
 | [r1-20261107-121500z-s15](r1-20261107-121500z-s15/README.md) | S15: Ústup likvidity; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
 | [r1-20261107-121500z-s16](r1-20261107-121500z-s16/README.md) | S16: Podmínění režimem; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
-| [r1-20261107-121500z-t17](r1-20261107-121500z-t17/README.md) | T17: No trade; baseline dle reportu | `t3/prepare-no-trade-check`; [kód](r1-20261107-121500z-t17/strategy.py) | prepared / pending | 2 syntetické engine testy PASS; Round 1 not run | — |
+| [r1-20261107-121500z-t17](r1-20261107-121500z-t17/README.md) | T17: No trade; baseline dle reportu | `t3/prepare-no-trade-check`; [kód](r1-20261107-121500z-t17/strategy.py) | completed / archive | train PnL0, penalty0, fills0; [run](runs/20261107T122828140921Z-bffc725b80ee/outcome.json) | — |
 | [r1-20261107-121500z-t18](r1-20261107-121500z-t18/README.md) | T18: Základní maker; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
 | [r1-20261107-121500z-t19](r1-20261107-121500z-t19/README.md) | T19: Širší kotace; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
 | [r1-20261107-121500z-t20](r1-20261107-121500z-t20/README.md) | T20: Inventory skew; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
