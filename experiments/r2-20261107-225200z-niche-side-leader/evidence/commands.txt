@@ -1,0 +1,10 @@
+# Executed in assigned worktree, no service, economic replay, network or submission.
+git var GIT_AUTHOR_IDENT
+git var GIT_COMMITTER_IDENT
+git status --short
+/home/dev/projects/personal/qminers-templated/.venv/bin/python experiments/r2-20261107-225200z-niche-side-leader/screen.py
+# exit0; 9 assertions; screen decision STOP
+/home/dev/projects/personal/qminers-templated/.venv/bin/python experiment.py catalog --check
+# exit1; stale experiments/README.md; global refresh reserved for parent integration.
+# Additional AST/hash/cache-alignment check: all25459 mids/spreads match;
+# _features AST equal and recorder source SHA matches original cache receipt.

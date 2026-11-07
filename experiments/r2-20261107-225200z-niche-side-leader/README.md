@@ -21,7 +21,7 @@ Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky t
 | Parent coordinator | Dominik Huml / gpt-6.1-sol / xhigh |
 | Registrace | 2026-11-07, před novým měřením této vlny |
 | Baseline | research/ifj_niche_wave_20261107/baseline_181377.py SHA256 e20f087109b8fc9ef5e838a53705512c8c706fa824fd5cdde3c2534dce4b704e |
-| Branch | Tool-managed experiment worktree; actual branch recorded by worker |
+| Branch | t3/c6f92c26; HEAD c9e03b8c834c69179d5002e200b9ee8f3311f8e8 |
 
 ## 1. Hypotéza
 
@@ -37,4 +37,92 @@ Navržený, neověřený. První praktický důkaz má přednost před širokým
 
 ## 3. Výsledky
 
-Not run. WF a full reportovat odděleně. Full zatím unavailable; součet foldů jej nenahrazuje. Rozhodnutí pending.
+**STOP / archive — předepsaný screen neprošel.** Žádné enabled varianty ani ekonomické běhy.
+
+| Prefix diagnostika (není PnL) | Potvrzený leader | Opačné pořadí stran |
+| --- | ---: | ---: |
+| Unikátní epizody | 229 | 224 |
+| Signed500ms mid změna | −0.01747 tick | +0.69420 tick |
+| Residual vůči fixed baseline pred | −0.04647 tick | +0.04521 tick |
+| Dostupná původní protější cena po5ms | 99.5633% | 98.6607% |
+| Průměrná dostupná touch qty (podmíněně) | 1167.96 | 583.31 |
+| Mid-markout po půlspreadu, dostupné případy | −0.58114 tick | +0.11538 tick |
+
+Matched comparison: **86 párů, residual delta +0.006684 tick**, proti předem
+požadovaným >0.10. Neprošly tři gates: absolutní residual, residual nad kontrolou,
+a executable mid-markout. Dostupnost likvidity není chybějící podmínka;
+naměřený směr je slabý. Raw rozdíl proti kontrole není kauzální odhad a
+kontrola sama není nově schválený kandidát. Její vyšší raw markout odpovídá
+vyšší baseline predikci; další obrácenou variantu po výsledku nepřidáváme.
+
+**WF foldy / aggregate:** not run, záměrný stop před ekonomikou.
+Fresh181377 nebylo opakováno; bez kandidátní ekonomiky neinterpretujeme žádný gain.
+**Full:** unavailable — remote API neposkytuje full replay; nové full běhy
+navíc nebyly autorizované. Žádná extrapolace, holdout nebo submission.
+API také neexportuje kompletní backend build/evaluator hash; žádné nové API receipts nevznikly.
+
+| Pokus | Kdo / model / effort | Skutečný výsledek |
+| --- | --- | --- |
+| side-leader-prefix-v1 | Dominik Huml / gpt-6-astra / high | 229 epizod, 86 párů; STOP |
+
+Ověření: 9 syntetických assertions skutečného detectoru prošlo. Všech25459
+prefix snapshotů má stejný mid a spread jako market cache; AST `_features`
+je shodné s frozen parentem. SHA recorder source se shoduje s původním
+no-action receipt; ten uvádí nulové akce. Re-run ekonomického simulátoru
+neproběhl. `catalog --check` v tomto checkoutu hlásí stale `experiments/README.md`.
+Koordinátor musí při integraci regenerovat globální katalog; omezení zápisů
+jen do vlastního experiment path brání jeho úpravě v tomto workeru.
+
+Reusable lever: [screen.py](screen.py); přesné epizody a pairing v
+[evidence/episodes.json](evidence/episodes.json), souhrn a gates v
+[evidence/screen.json](evidence/screen.json), source/data provenance v
+[evidence/provenance.json](evidence/provenance.json), zmrazený parent
+[evidence/baseline.py](evidence/baseline.py), původní cache receipt
+[evidence/cache-origin.json](evidence/cache-origin.json), příkazy
+[evidence/commands.txt](evidence/commands.txt).
+
+**Rozsah negativního důkazu:** pouze asymetrie100/500ms cenových průměrů
+potvrzená po50ms. Kratší sub50ms price-cohort synchronizace ani medián
+absolutních cen nebyly změřeny. Použité středy jsou relativní k midu při
+insertu, nikoli identifikované agent cohorts. Fixní koeficienty rodiče
+byly fitnuté na stejném prefixu: residual je levná in-sample diagnostika,
+nikoli nezávislý benchmark. Touch availability není přežití konkrétních
+order IDs. OwnIOC mění budoucí book/fills; market-only diagnostika
+nezaručuje dosažitelný PnL. Zdrojový prefix/cache byl převzat, jeho
+provenance a shoda byly ověřeny výše, nebyl nově zrekonstruován.
+
+## Předregistrace konkrétního testu (před prvním novým měřením)
+
+První levný screen využívá existující no-action prefix recorder (50ms sampling),
+nikoli realizovaný book obchodující strategie. Příznaky: `db=ib100-ib500`,
+`da=ia100-ia500`, tedy změna středu distribuce čerstvých viditelných
+insert cen relativně k předchozímu midu. Netvrdíme identitu agentů.
+Stav UP začíná při db>=0.5 a abs(da)<=0.25; DOWN při da<=-0.5 a abs(db)<=0.25.
+Potvrzení: stejný stav v dalším vzorku po alespoň50ms, nejvýše150ms,
+protější touch nezměněn. Pak pouze jedna epizoda do opuštění stavu
+plus500ms cooldown. Kontrola: UP s da>=0.5/abs(db)<=0.25,
+DOWN s db<=-0.5/abs(da)<=0.25; stejné potvrzení, odpovídající stale touch.
+Žádné výběry retrospektivních skoků.
+
+Labely končí před1350s: signed(mid(t+500ms)-mid(t)), residual vůči
+zmrazené baseline predikci, dostupná původní protější cena/qty v t+5ms
+z market-only cache (stav před dalším eventem). Pair matching: stejný sign,
+spread a signed baseline pred s tolerancí0.25tick; nejbližší aktivita
+abs(icnt), abs(f100), abs(f1s), bez opakování kontrol. Deskriptivní
+markout po odečtení půlspreadu není PnL.
+
+Falsifiable STOP: méně než30 unikátních potvrzených epizod nebo20 párů,
+průměrný directional residual <=0.10tick, přírůstek residualu nad kontrolu
+<=0.10tick, dostupnost původní ceny za5ms <50%, nebo průměrný
+executable500ms mid-markout <=0. Žádný z těchto neúspěchů nepovede k gridu.
+Pokud projde: nejvýše jedna enabled overlay využívající stejné potvrzení
+pro malou směrovou fair korekci; její konkrétní amplituda bude zapsána před ekonomikou.
+Baseline ekonomika pouze při průchodu screenu; přesný source snapshot+diff před uploadem.
+
+L0 ověření: syntetické posloupnosti pro potvrzení, reset, deduplikaci,
+opačnou stranu a časový cutoff; testuje skutečný detector. Runtime-state
+harness ani retained model nevytváříme. Ekonomická gate zůstává >=2%,
+>=4/5paired wins, penalty<=baseline+250, DD<=1.10baseline.
+Novelty check: coverage.json a AstraA řádky125–129 odlišují obecný návrh
+burst detectoru od zde měřeného asymetrického stavu; IMPJ používá jediný
+improving insert, zde se sleduje trvání asymetrie distribucí.
