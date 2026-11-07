@@ -294,6 +294,7 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [Forecast-confidence scaling of skew and takes on IFJ](r2-20261107-215000z-ifj-forecast-confidence/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Volatility-regime-conditioned quoting and take parameters on IFJ](r2-20261107-215000z-ifj-regime-params/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Forecast-scaled IOC take sizing and passive take exits on IFJ](r2-20261107-215000z-ifj-take-sizing/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [IFJ jump-k2 + FAIR_K 0.7 + gated-take forecast confidence](r2-20261107-221000z-ifj-stack/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padias · claude-opus-5-5 · high | 4 |
 | [provenance bridge](upload/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 1 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->

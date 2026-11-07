@@ -1,0 +1,34 @@
+[
+  {
+    "name": "ifj",
+    "description": "IFJ baseline (strategies/insert_fair_mm.py, TAKE_SLIP_TH 1.5)",
+    "candidate": "r2-20261107-221000z-ifj-stack-ifj",
+    "params": {},
+    "strategy": "experiments/r2-20261107-221000z-ifj-stack/uploads/ifj.py",
+    "sha256": "425774f352041bdccbbad56e4ed122b02700483b8223ec4b03dc8d35bb097823"
+  },
+  {
+    "name": "jk2",
+    "description": "LufyCZ jump-k2 (final/ifj_jumpk2.py)",
+    "candidate": "r2-20261107-221000z-ifj-stack-jk2",
+    "params": {},
+    "strategy": "experiments/r2-20261107-221000z-ifj-stack/uploads/jk2.py",
+    "sha256": "d38d11fc48e483ea70411f1db7302f9972b82bdc6caf7ccddf1a22d45069df8d"
+  },
+  {
+    "name": "jk2-fk07",
+    "description": "jump-k2 + FAIR_K 0.7",
+    "candidate": "r2-20261107-221000z-ifj-stack-jk2-fk07",
+    "params": {},
+    "strategy": "experiments/r2-20261107-221000z-ifj-stack/uploads/jk2-fk07.py",
+    "sha256": "03a46317e4158b23f84b2a0737db89d08252359d8e38191bdf4463c9ea6b0b0c"
+  },
+  {
+    "name": "jk2-fk07-cf",
+    "description": "jump-k2 + FAIR_K 0.7 + gated-take forecast confidence (CF_N 28)",
+    "candidate": "r2-20261107-221000z-ifj-stack-jk2-fk07-cf",
+    "params": {},
+    "strategy": "experiments/r2-20261107-221000z-ifj-stack/uploads/jk2-fk07-cf.py",
+    "sha256": "e565e9d8ccb16e92570a00191f70e2301bbae8c2a50e20b40652ef2eba538bd3"
+  }
+]
