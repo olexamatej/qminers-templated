@@ -5,6 +5,12 @@ export type Micro = 'flow' | 'ofi' | 'imbalance' | 'spread' | 'volume'
 const VIEWS: View[] = ['market', 'blocks', 'compare', 'research', 'round2']
 const MICRO: Micro[] = ['flow', 'ofi', 'imbalance', 'spread', 'volume']
 
+export function resolveSplit(requested: string | undefined, segments: readonly { name: string }[]) {
+  return segments.find((segment) => segment.name === requested)?.name
+    ?? segments.find((segment) => segment.name === 'walk-forward')?.name
+    ?? segments[0]?.name
+}
+
 export function readUrl(): UrlState {
   const q = new URLSearchParams(location.search)
   const num = (k: string) => (q.get(k) && Number.isFinite(Number(q.get(k))) ? Number(q.get(k)) : undefined)
