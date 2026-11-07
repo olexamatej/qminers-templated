@@ -1,0 +1,11 @@
+{
+  "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+  },
+  "conclusion": "supported",
+  "created_utc": "2026-11-07T16:34:08.953406+00:00",
+  "run": "20261107T161835176621Z-62874a75e17e",
+  "text": "G validation 133309.9 vs HB2-fairk 115741 (+17568.9, +15.2 %) and HB1 114846 (+16.1 %); train 400090.3 vs 348624 / 336372; penalty 262.1 / 634.7 (<0.5 % PnL). Matches the pre-runner audit exactly. Validation was already read for this exact file before registration, so it is not a blind holdout."
+}
