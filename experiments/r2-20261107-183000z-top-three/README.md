@@ -85,3 +85,15 @@ All timestamps below are absolute microseconds. These are HB5 fit receipts; V an
 | UTC / attempt | Member / model / effort | Action | Result |
 | --- | --- | --- | --- |
 | 2026-11-07 18:34 / three central runs | LufyCZ / gpt-6.1-sol / xhigh | Three unchanged policies, five expanding HB25 refits each | 15/15 completed; transfer criterion not supported (3/5 positive folds each); archive evidence |
+
+## Authorized full Round 2 replay — registered before measurement
+
+On 2026-11-07 at approximately 18:41 UTC, the user clarified: “I thought I said full round2? wdym five folds”. This explicitly supersedes the default train-only scope for this follow-up. The assistant's earlier five-fold results remain intact and answer a different question.
+
+Run HB5, V and G, exactly as listed in active.json, once each over the entire original CSV: all 2193064 events, from 67 through 5999996013 microseconds. Each run starts cash/inventory/strategy state at zero, then uses one continuous account with no split resets or fold refits. Keep the existing source coefficients and all trading defaults unchanged. Online calibration remains causal. Use the existing native simulator CLI with standard 5 ms latency, depth 20, +/-100 penalty-free inventory, 1000 hard limit and 10000/s penalty. No new fitting, tuning or submissions.
+
+This is a descriptive fixed-strategy replay. Report total PnL after inventory penalty for each strategy; technical success requires all three native runs to finish with identical data and engine settings and matching frozen-source hashes. No economic success criterion or new policy selection is being tested. Use unique manual replay records under this report's runs/ because the central runner deliberately supports locked segments rather than a full-tape multi-strategy protocol. Preserve source snapshots, command, provenance, original results/metadata, PnL CSV and runtime/exit status.
+
+Exposure consequence: these runs include the originally reserved validation and test portions for all three strategies, at the user's express request. Once completed, the whole Round 2 tape must be treated as explored development evidence; the last 20 minutes can no longer be described as an untouched holdout. The immutable original dataset manifest and earlier run records remain unchanged.
+
+Status at registration: not run.

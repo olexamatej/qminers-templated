@@ -38,3 +38,7 @@ gzip -dk data/round2.csv.gz
 Registrace je hotová; `dataset` znovu nevolej.
 
 **Round 1 je archivovaný:** páska `362e8208…` je přesunuta do `data/archive/round1_ARCHIVED_DO_NOT_USE.csv.gz`. Nepoužívat pro nový výzkum ani výběr; slouží jen k reprodukci historických záznamů (`experiment.py cache --dataset 362e8208… --file data/archive/round1_ARCHIVED_DO_NOT_USE.csv.gz`).
+
+## User-authorized full replay, 2026-11-07 18:41 UTC
+
+The user explicitly requested the full Round 2 tape for HB5, V and G, superseding the reserved-test restriction for this comparison. The [registered follow-up](r2-20261107-183000z-top-three/README.md#authorized-full-round-2-replay--registered-before-measurement) uses unchanged source weights and one continuous account per strategy, without refitting. Runs were not yet started at registration. After they complete, all segments, including the originally reserved test, are exposed development evidence. The immutable manifest preserves the original partition and initial exposure; it does not establish current unseen status. This authorization does not permit a competition submission.
