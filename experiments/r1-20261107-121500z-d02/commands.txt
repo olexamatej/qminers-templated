@@ -1,0 +1,12 @@
+# Working directory /home/dev/.t3/worktrees/qminers-templated/t3-b9b03309
+# Synthetic checks: exit 0, 8 tests.
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python -B -m unittest research.round1_execution_20261107.test_causal -v > experiments/r1-20261107-121500z-d02/verification.txt 2>&1
+# Project checks: exit 0, 37 tests; final/submission tests use fixtures/mocks, no real final/submission.
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python -B -m unittest discover -s tests -v > experiments/r1-20261107-121500z-d02/project-verification.txt 2>&1
+# ONE authorized economic source scan. Implementation frozen at 947f1fa.
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python -B research/round1_execution_20261107/causal.py --manifest experiments/datasets/362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940.json --file /home/dev/projects/personal/qminers-templated/data/round1.csv.gz --start-us 8661 --end-us 7200000000 --out logs/campaign/d02/train-v1 > logs/campaign/d02/scan.stdout.txt 2> logs/campaign/d02/scan.stderr.txt
+# Derived artifacts only; no second source scan.
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python -B experiments/r1-20261107-121500z-d02/verify_artifacts.py logs/campaign/d02/train-v1 > experiments/r1-20261107-121500z-d02/artifact-verification.json
+# Scope/integrity checks.
+git diff --check
+git diff --exit-code c13159c -- simulator experiment.py experiments/datasets experiments/hypotheses experiments/configs

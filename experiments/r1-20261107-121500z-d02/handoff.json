@@ -1,0 +1,203 @@
+{
+  "experiment_id": "r1-20261107-121500z-d02",
+  "nodes": [
+    "D02.prepare",
+    "D02.measure"
+  ],
+  "branch": "t3/train-causal-artifacts",
+  "actual_source_commit": "947f1faf80447fb8216b8e6a9e08a472251845bd",
+  "source_commit_note": "Implementation parent commit; final evidence/handoff commit is branch HEAD.",
+  "changed_paths": [
+    "experiments/r1-20261107-121500z-d02/README.md",
+    "experiments/r1-20261107-121500z-d02/SCHEMA.md",
+    "experiments/r1-20261107-121500z-d02/artifact-verification.json",
+    "experiments/r1-20261107-121500z-d02/checkpoints.csv",
+    "experiments/r1-20261107-121500z-d02/commands.txt",
+    "experiments/r1-20261107-121500z-d02/handoff.json",
+    "experiments/r1-20261107-121500z-d02/project-verification.txt",
+    "experiments/r1-20261107-121500z-d02/scan.stderr.txt",
+    "experiments/r1-20261107-121500z-d02/scan.stdout.txt",
+    "experiments/r1-20261107-121500z-d02/summary.json",
+    "experiments/r1-20261107-121500z-d02/terminal_orders.csv",
+    "experiments/r1-20261107-121500z-d02/verification.txt",
+    "experiments/r1-20261107-121500z-d02/verify_artifacts.py",
+    "research/round1_execution_20261107/causal.py",
+    "research/round1_execution_20261107/test_causal.py"
+  ],
+  "verification": [
+    {
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python -B -m unittest research.round1_execution_20261107.test_causal -v > experiments/r1-20261107-121500z-d02/verification.txt 2>&1",
+      "exit_code": 0,
+      "result": "8 synthetic tests pass, including 6000 seeded generated events"
+    },
+    {
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python -B -m unittest discover -s tests -v > experiments/r1-20261107-121500z-d02/project-verification.txt 2>&1",
+      "exit_code": 0,
+      "result": "37 existing project tests pass, final/submission paths fixture/mocked only"
+    },
+    {
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python -B research/round1_execution_20261107/causal.py --manifest experiments/datasets/362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940.json --file /home/dev/projects/personal/qminers-templated/data/round1.csv.gz --start-us 8661 --end-us 7200000000 --out logs/campaign/d02/train-v1 > logs/campaign/d02/scan.stdout.txt 2> logs/campaign/d02/scan.stderr.txt",
+      "exit_code": 0,
+      "result": {
+        "events_checked": 2646627,
+        "match_records_checked": 225286,
+        "conservation_events": 2646627,
+        "conservation_residual": 0,
+        "full_and_public_book_checkpoints": 3646,
+        "grid_rows": 71999,
+        "missing_grid_rows": 7
+      }
+    },
+    {
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python -B experiments/r1-20261107-121500z-d02/verify_artifacts.py logs/campaign/d02/train-v1 > experiments/r1-20261107-121500z-d02/artifact-verification.json",
+      "exit_code": 0,
+      "result": {
+        "status": "pass",
+        "checks": "Artifact hashes, every grid as-of source and features, timestamp bounds/order, cumulative signed flow, depth/missingness, raw-event volume ledger, terminal orders",
+        "events": 2646627,
+        "grid": 71999,
+        "inserted": 102472958,
+        "matched": 8101163,
+        "cancelled": 85059249,
+        "discarded": 1206890,
+        "signed_volume": 20885,
+        "missing": 7
+      }
+    },
+    {
+      "command": "git diff --check; git diff --exit-code c13159c -- simulator experiment.py experiments/datasets experiments/hypotheses experiments/configs",
+      "exit_code": 0,
+      "result": "No whitespace errors; frozen paths unchanged"
+    }
+  ],
+  "artifact_schema": {
+    "grid": [
+      "timestamp_us",
+      "source_timestamp_us",
+      "mid",
+      "bid",
+      "ask",
+      "bid_qty",
+      "ask_qty",
+      "bid_depth_1",
+      "bid_depth_2",
+      "bid_depth_3",
+      "bid_depth_4",
+      "bid_depth_5",
+      "ask_depth_1",
+      "ask_depth_2",
+      "ask_depth_3",
+      "ask_depth_4",
+      "ask_depth_5",
+      "ofi_cumulative",
+      "signed_volume_cumulative",
+      "bid_missing",
+      "ask_missing",
+      "ofi_valid_transitions"
+    ],
+    "events": [
+      "sequence",
+      "timestamp_us",
+      "operation",
+      "order_id",
+      "side",
+      "volume",
+      "price",
+      "lifespan",
+      "removed_side",
+      "removed_price",
+      "removed_quantity",
+      "created_timestamp_us",
+      "cancel_age_us",
+      "matched_quantity",
+      "match_count",
+      "signed_volume",
+      "ioc_discarded",
+      "insert_resting_quantity",
+      "mid_before",
+      "mid",
+      "bid",
+      "ask",
+      "bid_qty",
+      "ask_qty",
+      "bid_total_qty",
+      "ask_total_qty",
+      "bid_public_qty",
+      "ask_public_qty",
+      "ofi_cumulative",
+      "signed_volume_cumulative"
+    ],
+    "missing": "Empty numeric cell; explicit grid side flags. Never backfill.",
+    "depth": "Cumulative lots over first k occupied PUBLIC price levels (within 20 ticks); saturates when fewer levels.",
+    "ofi": "Sum of per-event Cont BBO changes only for consecutive two-sided states; omitted transitions counted via ofi_valid_transitions.",
+    "signed_volume": "Market-market match quantity: aggressive buy positive, sell negative; cumulative from tape prefix.",
+    "events_description": "One row per TRAIN market event, source sequence order. Cancel metadata from live order before removal.",
+    "terminal_orders": "Live TRAIN-end orders, right censored at end_us; source identity string retained."
+  },
+  "artifact_schema_document": "/home/dev/.t3/worktrees/qminers-templated/t3-b9b03309/experiments/r1-20261107-121500z-d02/SCHEMA.md",
+  "artifacts": {
+    "checkpoints.csv": {
+      "path": "/home/dev/.t3/worktrees/qminers-templated/t3-b9b03309/logs/campaign/d02/train-v1/checkpoints.csv",
+      "bytes": 347854,
+      "sha256": "fa199de3d9c8fd11df792bf2dbad95ff13eeece27e7da087359365ac4b10fb58"
+    },
+    "events.csv.gz": {
+      "path": "/home/dev/.t3/worktrees/qminers-templated/t3-b9b03309/logs/campaign/d02/train-v1/events.csv.gz",
+      "bytes": 69229302,
+      "sha256": "993464fa3d582e974cd194db91840723c2b724a67a3d05f2abac6ef0000416ec"
+    },
+    "grid_100ms.csv": {
+      "path": "/home/dev/.t3/worktrees/qminers-templated/t3-b9b03309/logs/campaign/d02/train-v1/grid_100ms.csv",
+      "bytes": 8909395,
+      "sha256": "6dfc53fa56157fb018ef159d8d834c8d484f4e356e90543e4d7668919b0df81b"
+    },
+    "terminal_orders.csv": {
+      "path": "/home/dev/.t3/worktrees/qminers-templated/t3-b9b03309/logs/campaign/d02/train-v1/terminal_orders.csv",
+      "bytes": 3374,
+      "sha256": "41a01119b163a5ab9ad49bf8dc725c1b65b6d30cf0496b661efa1ea4545ee320"
+    }
+  },
+  "artifact_summary_path": "/home/dev/.t3/worktrees/qminers-templated/t3-b9b03309/logs/campaign/d02/train-v1/summary.json",
+  "read_stop": {
+    "prefix_rows": 0,
+    "train_rows": 2646627,
+    "stop_reason": "end_time_token_before_economic_payload",
+    "last_included_timestamp_us": 7199997241,
+    "first_excluded_timestamp_us": 7200003862,
+    "allowed_csv_prefix_sha256": "fd2ca8719a58eb9c94ec6489224709368ceeedeefd86e021fcbf953ff8d13b40",
+    "excluded_economic_rows_parsed": 0
+  },
+  "source_hashes": {
+    "research/round1_execution_20261107/causal.py": "16aec388108ecf02c698816a180b19a3523c959fbd784967bbaefff82df5404b",
+    "research/data_recheck_20261107/recheck.py": "b085b0ea329a8762351a2905820cbede32441188e094cb0ebd9a62c8bc2e95a9",
+    "simulator/simulator.py": "2510c1df8577ec5207e74b9dd4e3f89edf7c42e951cf1cbff9f0af3b8e5da422",
+    "simulator/models.py": "d66d6155376fae92285dae5d749a5c0d58b94a8f1e5dc01a37da6d0ac6974f63"
+  },
+  "manifest": {
+    "path": "/home/dev/.t3/worktrees/qminers-templated/t3-b9b03309/experiments/datasets/362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940.json",
+    "sha256": "175441cd6d01050bcd6618f60e103820fb78d9eef16afb22d83a42549ffdf448",
+    "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940"
+  },
+  "environment": {
+    "python": "3.13.15",
+    "threads": {
+      "OMP_NUM_THREADS": 1,
+      "OPENBLAS_NUM_THREADS": 1,
+      "MKL_NUM_THREADS": 1
+    },
+    "packages": {
+      "numpy": "2.5.4",
+      "pydantic": "2.14.3"
+    },
+    "lock_sha256": "6f7803004c4c4fe5fbe354b88c4958593bb0673ebe73419aed9e2620d37d1ccc"
+  },
+  "missing_prerequisites": [],
+  "conclusion": "TRAIN causal shared inputs ready; no unexplained matching, FIFO checkpoint or conservation differences. No analytical PnL.",
+  "limitations": [
+    "Market-only engine path, no user lifecycle/accounting claim",
+    "7 missing-side grid rows; OFI counts exclude missing transitions",
+    "Full source checksum inherited from locked manifest, not re-read across closed suffix",
+    "Only TRAIN economic source scanned, once; no validation/reserve or predictive claim"
+  ],
+  "next_test": "Consumer horizon-label construction with target and actual label source strictly <7200000000; report boundary purge/missing counts."
+}
