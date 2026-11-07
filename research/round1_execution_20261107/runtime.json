@@ -318,7 +318,7 @@
     },
     "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Af2637817-bcda-4a19-8101-31081ae1f51c": {
       "experiment": "T17",
-      "status": "running",
+      "status": "completed",
       "model": "gpt-6-luna",
       "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Af2637817-bcda-4a19-8101-31081ae1f51c",
       "options": [
@@ -589,10 +589,11 @@
       "state": "planned"
     },
     "T17.prepare": {
-      "state": "running",
-      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Af2637817-bcda-4a19-8101-31081ae1f51c",
-      "model": "gpt-6-luna",
-      "reserved_slot": true
+      "state": "done",
+      "valid": true,
+      "commit": "012bd2b2b3e67287466be9f8bc6862c75bbebbd4",
+      "evidence": "experiments/r1-20261107-121500z-t17/handoff.json",
+      "verification": "Coordinator reran actual engine fixtures: 2 tests PASS; template source hashes match"
     },
     "T17.measure": {
       "state": "planned"
