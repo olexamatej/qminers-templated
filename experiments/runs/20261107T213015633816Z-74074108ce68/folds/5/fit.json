@@ -1,0 +1,105 @@
+{
+  "extraction": {
+    "end_exclusive_us": 3150000008,
+    "feature_order": [
+      "qi",
+      "qi3",
+      "qi_sp2",
+      "qi2",
+      "f100",
+      "f1s",
+      "f10s",
+      "dm1",
+      "dm10",
+      "dm60",
+      "half",
+      "qid",
+      "ni",
+      "f300",
+      "f3s",
+      "v1s",
+      "tsl",
+      "lastdir",
+      "lastdir_tsl",
+      "qi_f1s",
+      "sp2",
+      "lbq",
+      "laq",
+      "dm100",
+      "dm300"
+    ],
+    "first_us": 23793,
+    "last_us": 3149999173,
+    "rows": 1149250,
+    "source": "market-only parent observe.py + cv_fit.py, no holdout replay"
+  },
+  "first_training_us": 60000857,
+  "fold": {
+    "fold": 5,
+    "method": "expanding",
+    "training": [
+      [
+        67,
+        3150000008
+      ]
+    ],
+    "validation": [
+      3150000008,
+      3600000000
+    ]
+  },
+  "forecast": {
+    "coef": [
+      -0.079132,
+      -0.107147,
+      -0.109119,
+      -0.033585,
+      0.240673,
+      0.209689,
+      -0.037048,
+      -0.082317,
+      0.003321,
+      -0.002397,
+      -0.021277,
+      0.035314,
+      0.540166,
+      0.296865,
+      0.005574,
+      -0.0033,
+      0.010833,
+      0.023975,
+      0.13525,
+      -0.038498,
+      0.004525,
+      0.030644,
+      -0.029629,
+      -0.020413,
+      -0.050211
+    ],
+    "intercept": -0.048796,
+    "provenance": "historical HB5, available at R2 train start 67us"
+  },
+  "information_end_us": 3149997910,
+  "information_intervals_contained": true,
+  "information_start_us": 857,
+  "last_training_us": 3148992910,
+  "mask_sha256": "ba44d2ddf64bb29fe38336cec9cd55c6d56943569248174b22f267f96bebab25",
+  "mode": "yx-policy-v1",
+  "training_rows": 1126839,
+  "values": {
+    "DEPTH_P10": 23.999999999999996,
+    "DEPTH_P25": 102.99999999999999,
+    "DRIFT_REF": 5.0,
+    "FLOW_P75": 0.671790949177495,
+    "FLOW_P90": 0.8699806406796439,
+    "LOSS_VAR": 5.626923864834496,
+    "PRED_P25": 0.13440663391583824,
+    "PRED_P75": 0.4858276730998681,
+    "PRED_P90": 0.681362284459327,
+    "PRED_REF": 0.33949638025046774,
+    "SIGMA_REF": 2.759865913766076,
+    "VOL_P75": 1.0,
+    "VOL_P90": 2.5
+  },
+  "weighting": "event-weighted fit-prefix observations; EWMA policy warm starts at prefix reference"
+}

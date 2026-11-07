@@ -1,0 +1,8 @@
+test_disabled_loss_reproduces_original_gate_through_tail_and_warmup (test_huber_gate.HuberGate.test_disabled_loss_reproduces_original_gate_through_tail_and_warmup) ... ok
+test_inlier_loss_scale_and_tail_influence_are_explicit (test_huber_gate.HuberGate.test_inlier_loss_scale_and_tail_influence_are_explicit) ... ok
+test_only_matured_labels_update_loss_and_raw_squared_metrics_stay_raw (test_huber_gate.HuberGate.test_only_matured_labels_update_loss_and_raw_squared_metrics_stay_raw) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.068s
+
+OK

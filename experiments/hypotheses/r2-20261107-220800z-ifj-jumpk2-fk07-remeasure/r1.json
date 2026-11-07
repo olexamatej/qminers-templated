@@ -1,0 +1,11 @@
+{
+  "based_on_runs": [],
+  "change_reason": null,
+  "claim": "Padias's runner job 2ee0a7a42db24ecf841f598e492a1ba4 (lead-ifj-jumpk2-fairk jk2_fk07: FAIR_K 0.7, walk-forward 177456) reproduces locally from Lukas's frozen final/ifj_jumpk2.py with only FAIR_K changed from 0.6 to 0.7.",
+  "created_utc": "2026-11-07T22:03:50.494244+00:00",
+  "id": "r2-20261107-220800z-ifj-jumpk2-fk07-remeasure",
+  "parent": null,
+  "rationale": "The remote API returned metrics but no run record or PnL curve, so the dashboard cannot show this result. Re-measure the file locally (base SHA-256 d38d11fc...df8d, parent r2-20261107-205200z-insert-fair-jump-mm by LufyCZ) to get a full record. The base file and FAIR_K are the stated provenance of the original upload; its own hash is not exposed by the runner, so identity is checked by matching per-fold PnL, fills and volume. No other change.",
+  "revision": 1,
+  "success_criterion": "Per-fold PnL, penalty, fills and traded volume equal the runner job (aggregate 177456, penalty 250, fills 4493, volume 478667). Pure reproduction; not an improvement claim and not a promotion."
+}

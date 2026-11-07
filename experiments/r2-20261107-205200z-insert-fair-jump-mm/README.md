@@ -65,7 +65,7 @@ Done before registration with offline scripts (to be committed under `tools/`), 
 
 ## 3. Results
 
-Not run at registration. Results below were added after measurement (2026-11-07 22:20 UTC).
+Not run at registration. Results below were added after measurement (2026-11-07 21:28 UTC; progress-row times corrected to commit times at 22:05 UTC).
 
 ### Forecast (record-only replay of the strategy's own features, OLS on [60, 1350−H) s)
 
@@ -135,7 +135,45 @@ The runner-up scores slightly higher on the check window and full tape. It is no
 | --- | --- | --- | --- |
 | 2026-11-07 20:52 / registration | LufyCZ / claude-opus-5-5 / xhigh | Descriptive tape analysis; register hypothesis, fit window, runner protocol and criteria | not run |
 | 2026-11-07 20:58 / runner stage 0 | LufyCZ / claude-opus-5-5 / xhigh | v1 defaults vs re-measured HB5-R2-VOL on identical runner plan | v1 128713 (5/5, pen 300) vs baseline 97133 (5/5, pen 250); runs `20261107T205802568913Z-e4b979adcd9b`, `20261107T205802555155Z-97c8fac226ad` |
-| 2026-11-07 21:00–21:45 / runner stages 1–5 | LufyCZ / claude-opus-5-5 / xhigh | 111 + 320 + 26 + 26 + 260 configurations ([results/](results/)); flags: thin-book gate, separate take horizons, inventory skew, reduce-only gate, gated take margin, take slip, naive jump sniper | Plateau 170–173k WF; `TAKE_TH_G 0.1` +9.7k; naive sniper −0.1M to −4.7M (precision impossible: forecast not aligned with jump direction at the snipe moment); thin gate, inventory skew, reduce-only gated quotes, other horizons do not help. 8 stage-5 submits failed with HTTP 429 |
+| 2026-11-07 20:59–21:19 / runner stages 1–5 | LufyCZ / claude-opus-5-5 / xhigh | 111 + 320 + 26 + 26 + 260 configurations ([results/](results/)); flags: thin-book gate, separate take horizons, inventory skew, reduce-only gate, gated take margin, take slip, naive jump sniper | Plateau 170–173k WF; `TAKE_TH_G 0.1` +9.7k; naive sniper −0.1M to −4.7M (precision impossible: forecast not aligned with jump direction at the snipe moment); thin gate, inventory skew, reduce-only gated quotes, other horizons do not help. 8 stage-5 submits failed with HTTP 429 |
 | 2026-11-07 21:18 / user-requested full tape + arena submission (side agent) | LufyCZ / claude-opus-5-5 / xhigh | Full continuous tape at the user's explicit request (exposes [3600,6000) for these configs) and submission `175d5a58-6e7b-48dd-bab4-d80b95b9c872` | 432116 (stage-2 best) / 469088 (+`TAKE_TH_G` 0.1), every 10-min block positive; see [submission/](submission/) and [results/full/](results/full/) |
-| 2026-11-07 21:45 / offline diagnostics | LufyCZ / claude-opus-5-5 / xhigh | Extended linear features, GBM, insert subgroups, vol-interacted forecast, take-room binding | 88 % of take-signal callbacks have no band room; gated takes +2.19 ticks/lot at 5 s vs +0.81; GBM and vol interactions overfit; extra linear features +0.012 WF corr. Work continues |
-| 2026-11-07 21:50–22:20 / stages 6–8, selection, check, promotion | LufyCZ / claude-opus-5-5 / xhigh | Wide gated quoting, rate-limited retries, extended 33-feature forecast (72 configs), ablations; frozen selection and runner-up on check window and full tape; compliance scan | Selected 173027 WF / 220172 check / 470459 full; all criteria pass; promoted as `strategies/insert_fair_mm.py` (candidate) |
+| 2026-11-07 21:19 / offline diagnostics | LufyCZ / claude-opus-5-5 / xhigh | Extended linear features, GBM, insert subgroups, vol-interacted forecast, take-room binding | 88 % of take-signal callbacks have no band room; gated takes +2.19 ticks/lot at 5 s vs +0.81; GBM and vol interactions overfit; extra linear features +0.012 WF corr. Work continues |
+| 2026-11-07 21:20–21:28 / stages 6–8, selection, check, promotion | LufyCZ / claude-opus-5-5 / xhigh | Wide gated quoting, rate-limited retries, extended 33-feature forecast (72 configs), ablations; frozen selection and runner-up on check window and full tape; compliance scan | Selected 173027 WF / 220172 check / 470459 full; all criteria pass; promoted as `strategies/insert_fair_mm.py` (candidate) |
+| 2026-11-07 21:35–21:55 / jump pre-positioning follow-up (user question) | LufyCZ / claude-opus-5-5 / xhigh | Perfect-foresight lead-time bound, event screen of a jump-onset trigger, runner stage 9 (133 configs), four full-tape runs | Over-band jump positions lose (−19k to −962k vs selected); an in-band jump-onset take adds +2.6k WF / +9.6k full tape; frozen as `final/ifj_jumpk2.py`, not promoted |
+
+## Follow-up: could we short/buy a lot before a jump? (after the check; new attempt, not a selection change)
+
+The user asked whether a predictable drop could be shorted in size beyond ±100, paying the breach penalty. Three measurements were made, all on the already-explored full public tape. The protocol was registered implicitly by the question: same runner plan for WF, cold-start continuous accounts for the full tape. Attribution: LufyCZ / claude-opus-5-5 / xhigh.
+
+**1. Upper bound with perfect foresight** ([tools/prepos.py](tools/prepos.py)). For 17 jumps, an IOC is sent L seconds before the stale liquidity disappears, capped at 900 lots and filled only at prices ≥ 3 ticks better than the settle at +1 s. The cost is the penalty while over the band until 0.3 s after the jump, plus 1.5 ticks/lot to unwind.
+
+| Lead L | 5 s | 2 s | 1 s | 0.5 s | 0.2 s | 0.05 s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Average fillable lots | 773 | 264 | 280 | 267 | 311 | 415 |
+| Gross over 17 jumps | 618k | 149k | 193k | 181k | 253k | 274k |
+| Net after penalty and exit | −196k | −156k | +17k | +95k | +180k | +218k |
+
+Liquidity is plentiful 5 s ahead, but the penalty then dominates. The stale side thins in the final 1–2 s, to 26–89 lots before the −54 and −95 drops. Even perfect knowledge is worth at most about 0.2M, and only with a 50–200 ms lead.
+
+**2. Causal onset signal** ([tools/jumpscreen.py](tools/jumpscreen.py)). Several jumps start with the fresh side improving 2–4 ticks inside a wide spread, landing one tick from the stale touch, while the stale touch is cancelled. An IOC into the stale touch after such an insert earns +1.2 to +3.3 ticks/lot at 1 s in both train and the late tape. However, it fires 500–800 times per hour, and only about 25 % of firings become > 5-tick moves. Our 0.5 s forecast at the hittable moment usually points the other way.
+
+**3. Strategy test** (flags `IMPJ_*` in [strategy.py](strategy.py); runner [stage 9](results/stage9.jsonl); full tape [results/jumpfull/](results/jumpfull/), [per-jump attribution](results/jumpfull/attribution.txt)):
+
+| Variant (on the selected configuration) | WF | Full tape | Full penalty | PnL around the 20 jumps |
+| --- | ---: | ---: | ---: | ---: |
+| Selected | 173027 | 470459 | 917 | +54464 |
+| Jump-onset take inside the band (`IMPJ_K` 2, gap 1, stale depth < 1000) | 175644 | 480099 | 917 | +63583 |
+| Over the band, best of 96 (`IMPJ_K` 4, +100 lots, 50 ms hold) | 167839 | 451150 | 18408 | +52030 |
+| Over the band, up to 900 lots, 300 ms hold | not run on runner | −491465 | 869749 | +15133 |
+
+**Conclusion:** taking size beyond ±100 on jump signals is not worth it. The onset signal fires about 16× more often than real jumps, each over-band firing costs about 2.7k in penalty, and the largest jumps (5398 s, 5569 s) are not caught in the right direction. Inside the band the same signal is a small positive add-on (+2.6k WF, +9.6k full tape, all of it around jumps). It is frozen as [final/ifj_jumpk2.py](final/ifj_jumpk2.py) (SHA-256 `d38d11fc…df8d`, full tape reproduced at 480099). It is **not** swapped into `strategies/insert_fair_mm.py`, because it was developed after the check and its gain is small relative to fold noise.
+| 2026-11-07 21:58 / arena submission of `final/ifj_jumpk2.py` (user request: "run a submission with the 480k model") | LufyCZ / claude-opus-5-5 / xhigh | `submit_strategy.py` with [submission/ifj_jumpk2_submit_r2.py](submission/ifj_jumpk2_submit_r2.py) (byte copy, SHA-256 `d38d11fc…df8d`) | Evaluation `e073c29c-c2e1-42b1-a7ab-9befb587ae9e` COMPLETED: public score **1152577.58** (penalty 1589, 24030 fills / 2.51M lots), now marked final. The earlier submission `175d5a58-…` (469k-local version) scored 1084249.58 and is no longer final |
+
+## Arena submissions (organizer public evaluation; not private scoring)
+
+| Evaluation | File (SHA-256) | Local full tape | Arena public score | Final |
+| --- | --- | ---: | ---: | --- |
+| `175d5a58-6e7b-48dd-bab4-d80b95b9c872` (21:18 UTC, side agent at user request) | [submission/ifj_submit_r2.py](submission/ifj_submit_r2.py) `e5e5fe02…` | 469088 | 1084249.58 | no (superseded) |
+| `e073c29c-c2e1-42b1-a7ab-9befb587ae9e` (21:58 UTC) | [submission/ifj_jumpk2_submit_r2.py](submission/ifj_jumpk2_submit_r2.py) `d38d11fc…` | 480099 | **1152577.58** | **yes** |
+
+The arena's public evaluation tape is not our local file: its final mark price is 10480.2 versus 9690 locally, and it has about twice the fills. The ranking between the two versions agrees with local (+68k on the arena versus +9.6k locally). These are public-evaluation results; the competition score comes from private data. Two of the ten Round 2 submissions are used by this report.

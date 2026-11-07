@@ -5,16 +5,16 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: Dominik Huml · gpt-6-astra · high. Zpětně doplněno v [attribution.json](../attribution.json): research/ifj_astra_20261107/runner-records/ (explicit HTTP attribution headers and exact client receipts); see campaign README.md.
 
 Stav práce přebíráme z [evidence kampaně](../../research/ifj_astra_20261107/runtime.json).
 
 | Fáze | Stav |
 | --- | --- |
-| Příprava | Čeká |
-| Měření | Čeká |
-| Vyhodnocení | Čeká |
-| Začlenění | Čeká |
+| Příprava | [Hotovo](IMPLEMENTATION.md) |
+| Měření | [Hotovo](../../research/ifj_astra_20261107/RESULTS.md) |
+| Vyhodnocení | [Hotovo](RESULTS.md) |
+| Začlenění | [Začleněno](../../research/ifj_astra_20261107/README.md) |
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
@@ -51,3 +51,7 @@ Not run at registration. Exact uploaded source, client receipt, job/run IDs and 
 ## Progress
 
 - 2026-11-07 preregistration: Dominik Huml / gpt-6-astra / high; no new economic measurements yet.
+
+## Measured conclusion
+
+See [RESULTS.md](RESULTS.md) and the [complete campaign table](../../research/ifj_astra_20261107/RESULTS.md). Decision: archive; failed the preregistered improvement gate despite minor positive variants. All attempts retained.

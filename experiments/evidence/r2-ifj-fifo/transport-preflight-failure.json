@@ -1,0 +1,7 @@
+{
+  "status": "failed-before-any-HTTP-job",
+  "error": "  File \"/home/dev/.t3/worktrees/qminers-templated/research-r2-jump-risk/research/r2_ifj_fifo_20261107/run_wave.py\", line 78\n    'account_mode':'independent-reset-per-fold','folds':[{'fold':f['fold'],'interval_us':f['validation'],'pnl':f['metrics']['pnl']} for f in outcome['folds']]})\n                                                                                                                                                               ^\nSyntaxError: closing parenthesis ')' does not match opening parenthesis '{' on line 74\n",
+  "source_commit": "25c11016",
+  "fixed_commit": "0361a2f0",
+  "subsequent_parity_passed": true
+}
