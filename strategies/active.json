@@ -63,6 +63,13 @@
       "sha256": "5d6ca9774ea768843db82698347e19673877fb49db7f45959210ae1c06c32f01",
       "role": "oracle-reference",
       "purpose": "Full Round 2 tape schedule; IOC only; 1137360.42 net PnL. Future information intentionally embedded; not a private-data model. See experiments/r2-20261107-210700z-oracle-ioc/README.md."
+    },
+    {
+      "id": "ifj",
+      "strategy": "strategies/insert_fair_mm.py",
+      "sha256": "425774f352041bdccbbad56e4ed122b02700483b8223ec4b03dc8d35bb097823",
+      "role": "candidate",
+      "purpose": "New R2 maker-taker: insert-price fair-value forecast (0.5 s, fit R2 [0,1350) s) for quote skew/pull and IOC takes, 2 s volatility gate with lower gated take margin. R2 WF 173027 vs HB5-R2-VOL 97133; full tape 470459. See experiments/r2-20261107-205200z-insert-fair-jump-mm/README.md."
     }
   ]
 }

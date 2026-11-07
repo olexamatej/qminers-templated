@@ -18,6 +18,7 @@ Generováno z `strategies/active.json`; modely jsou reference, nikoli nové tvrz
 | [hb5-r2vol](../strategies/hybrid_mm_hb5_r2vol.py) | candidate | HB5-R2 + pull-all realized-volatility gate (10 s, 1.5 ticks/sqrt(s)), MAX_POS 100, HB25 refit on R2 train; R2 WF 97133 vs HB5-R2 27174. See experiments/r2-20261107-202500z-hb5-vol-extension/README.md. |
 | [r2-pnlmax](../strategies/hybrid_mm_r2_pnlmax.py) | candidate | Maximum of 47 R2 train expanding-WF settings: 107900 vs 97133; deliberately selected on development PnL. See experiments/r2-20261107-210000z-pnl-max/README.md. |
 | [round2-hindsight-ioc](../strategies/round2_hindsight_ioc.py) | oracle-reference | Full Round 2 tape schedule; IOC only; 1137360.42 net PnL. Future information intentionally embedded; not a private-data model. See experiments/r2-20261107-210700z-oracle-ioc/README.md. |
+| [ifj](../strategies/insert_fair_mm.py) | candidate | New R2 maker-taker: insert-price fair-value forecast (0.5 s, fit R2 [0,1350) s) for quote skew/pull and IOC takes, 2 s volatility gate with lower gated take margin. R2 WF 173027 vs HB5-R2-VOL 97133; full tape 470459. See experiments/r2-20261107-205200z-insert-fair-jump-mm/README.md. |
 <!-- active-models:end -->
 
 <!-- canonical-train-eval:pointer -->
@@ -185,11 +186,11 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [Yx11: quantile-takes — nepotvrdené](r2-20261107-204823z-yx11-quantile-takes/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
 | [Yx12: distribution-table — nepotvrdené](r2-20261107-204823z-yx12-distribution-table/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
 | [Yx13: edge-sizing — development grid completed](r2-20261107-204823z-yx13-edge-sizing/README.md) | [Hotovo](../research/yx_20261107/queue.json) | [Hotovo](r2-20261107-204823z-yx13-edge-sizing/README.md) | [Hotovo](r2-20261107-204823z-yx13-edge-sizing/README.md) | [Začleněno](../research/yx_20261107/CHECKPOINT.md) | LufyCZ · gpt-6-astra · xhigh | 12 |
-| [Yx14: confidence-sizing — nepotvrdené](r2-20261107-204823z-yx14-confidence-sizing/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
-| [Yx15: deep-ioc — nepotvrdené](r2-20261107-204823z-yx15-deep-ioc/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx14: confidence-sizing — nepotvrdené](r2-20261107-204823z-yx14-confidence-sizing/README.md) | Čeká na převzetí důkazu | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx15: deep-ioc — nepotvrdené](r2-20261107-204823z-yx15-deep-ioc/README.md) | Čeká na převzetí důkazu | Čeká | Čeká | Čeká | neuvedeno | 0 |
 | [Yx16: persistence-cooldown — development grid completed](r2-20261107-204823z-yx16-persistence-cooldown/README.md) | [Hotovo](../research/yx_20261107/queue.json) | [Hotovo](r2-20261107-204823z-yx16-persistence-cooldown/README.md) | [Hotovo](r2-20261107-204823z-yx16-persistence-cooldown/README.md) | [Začleněno](../research/yx_20261107/CHECKPOINT.md) | LufyCZ · gpt-6-astra · xhigh | 3 |
 | [Yx17: freshness — nepotvrdené](r2-20261107-204823z-yx17-freshness/README.md) | [Hotovo](r2-20261107-201000z-ordinary-ablations/README.md) | Čeká | Čeká | [Začleněno](../research/yx_20261107/CHECKPOINT.md) | neuvedeno | 0 |
-| [Yx18: pending-risk — nepotvrdené](r2-20261107-204823z-yx18-pending-risk/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx18: pending-risk — nepotvrdené](r2-20261107-204823z-yx18-pending-risk/README.md) | Čeká na převzetí důkazu | Čeká | Čeká | Čeká | neuvedeno | 0 |
 | [Yx19: feature-ablation — nepotvrdené](r2-20261107-204823z-yx19-feature-ablation/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
 | [Yx2: measurement-contract — nepotvrdené](r2-20261107-204823z-yx2-measurement-contract/README.md) | [Hotovo](../research/yx_20261107/queue.json) | [Hotovo](../research/yx_20261107/surface.json) | [Běží](../research/yx_20261107/CHECKPOINT.md) | [Začleněno](../research/yx_20261107/CHECKPOINT.md) | LufyCZ · gpt-6-astra · xhigh | 8 |
 | [Yx20: fixed-u-mix — development grid completed](r2-20261107-204823z-yx20-fixed-u-mix/README.md) | [Hotovo](../research/yx_20261107/queue.json) | [Hotovo](r2-20261107-204823z-yx20-fixed-u-mix/README.md) | [Hotovo](r2-20261107-204823z-yx20-fixed-u-mix/README.md) | [Začleněno](../research/yx_20261107/CHECKPOINT.md) | LufyCZ · gpt-6-astra · xhigh | 4 |
@@ -201,15 +202,15 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [Yx26: robust-target — nepotvrdené](r2-20261107-204823z-yx26-robust-target/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
 | [Yx27: rolling-refit — nepotvrdené](r2-20261107-204823z-yx27-rolling-refit/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
 | [Yx28: recursive-fit — nepotvrdené](r2-20261107-204823z-yx28-recursive-fit/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
-| [Yx29: conditional-fair — nepotvrdené](r2-20261107-204823z-yx29-conditional-fair/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx29: conditional-fair — nepotvrdené](r2-20261107-204823z-yx29-conditional-fair/README.md) | Čeká na převzetí důkazu | Čeká | Čeká | Čeká | neuvedeno | 0 |
 | [Yx3: early-crash — nepotvrdené](r2-20261107-204823z-yx3-early-crash/README.md) | [Hotovo](../research/yx_20261107/queue.json) | [Hotovo](../research/yx_20261107/surface.json) | [Hotovo](../research/yx_20261107/surface.json) | [Začleněno](../research/yx_20261107/CHECKPOINT.md) | LufyCZ · gpt-6-astra · xhigh | 3 |
-| [Yx30: toxic-l2 — nepotvrdené](r2-20261107-204823z-yx30-toxic-l2/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx30: toxic-l2 — nepotvrdené](r2-20261107-204823z-yx30-toxic-l2/README.md) | Čeká na převzetí důkazu | Čeká | Čeká | Čeká | neuvedeno | 0 |
 | [Yx31: entry-interval — development grid completed](r2-20261107-204823z-yx31-entry-interval/README.md) | [Hotovo](../research/yx_20261107/queue.json) | [Hotovo](r2-20261107-204823z-yx31-entry-interval/README.md) | [Hotovo](r2-20261107-204823z-yx31-entry-interval/README.md) | [Začleněno](../research/yx_20261107/CHECKPOINT.md) | LufyCZ · gpt-6-astra · xhigh | 9 |
 | [Yx32: entry-shift — nepotvrdené](r2-20261107-204823z-yx32-entry-shift/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
 | [Yx33: passive-ladder — development grid completed](r2-20261107-204823z-yx33-passive-ladder/README.md) | [Hotovo](../research/yx_20261107/queue.json) | [Hotovo](r2-20261107-204823z-yx33-passive-ladder/README.md) | [Hotovo](r2-20261107-204823z-yx33-passive-ladder/README.md) | [Začleněno](../research/yx_20261107/CHECKPOINT.md) | LufyCZ · gpt-6-astra · xhigh | 7 |
-| [Yx34: asymmetric-ladder — nepotvrdené](r2-20261107-204823z-yx34-asymmetric-ladder/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
-| [Yx35: conditional-capacity — nepotvrdené](r2-20261107-204823z-yx35-conditional-capacity/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
-| [Yx36: inventory-target — nepotvrdené](r2-20261107-204823z-yx36-inventory-target/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx34: asymmetric-ladder — nepotvrdené](r2-20261107-204823z-yx34-asymmetric-ladder/README.md) | Čeká na převzetí důkazu | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx35: conditional-capacity — nepotvrdené](r2-20261107-204823z-yx35-conditional-capacity/README.md) | Čeká na převzetí důkazu | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx36: inventory-target — nepotvrdené](r2-20261107-204823z-yx36-inventory-target/README.md) | Čeká na převzetí důkazu | Čeká | Čeká | Čeká | neuvedeno | 0 |
 | [Yx37: conditional-unwind — nepotvrdené](r2-20261107-204823z-yx37-conditional-unwind/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
 | [Yx38: online-hurdle — nepotvrdené](r2-20261107-204823z-yx38-online-hurdle/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
 | [Yx39: bandit — nepotvrdené](r2-20261107-204823z-yx39-bandit/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
@@ -238,9 +239,9 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [Yx6: execution-stress — nepotvrdené](r2-20261107-204823z-yx6-execution-stress/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
 | [Yx60: composition — nepotvrdené](r2-20261107-204823z-yx60-composition/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
 | [Yx61: frozen-artifact — nepotvrdené](r2-20261107-204823z-yx61-frozen-artifact/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
-| [Yx7: vol-hurdle — nepotvrdené](r2-20261107-204823z-yx7-vol-hurdle/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
-| [Yx8: forecast-hurdle — nepotvrdené](r2-20261107-204823z-yx8-forecast-hurdle/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
-| [Yx9: hybrid-hurdle — nepotvrdené](r2-20261107-204823z-yx9-hybrid-hurdle/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx7: vol-hurdle — nepotvrdené](r2-20261107-204823z-yx7-vol-hurdle/README.md) | Čeká na převzetí důkazu | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx8: forecast-hurdle — nepotvrdené](r2-20261107-204823z-yx8-forecast-hurdle/README.md) | Čeká na převzetí důkazu | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Yx9: hybrid-hurdle — nepotvrdené](r2-20261107-204823z-yx9-hybrid-hurdle/README.md) | Čeká na převzetí důkazu | Čeká | Čeká | Čeká | neuvedeno | 0 |
 | [Causal price-channel breaks with explicit short inventory](r2-20261107-205000z-channel-break-short/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padi142 · gpt-6.1-sol · high | 175 |
 | [Online fill-feedback quote edges above the volatility-gated baseline](r2-20261107-205000z-fill-feedback/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padi142 · gpt-6.1-sol · high | 98 |
 | [forecast škála a expert gate, bez zmeny politiky](r2-20261107-205019z-zx4-forecast-scale/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 4 |
