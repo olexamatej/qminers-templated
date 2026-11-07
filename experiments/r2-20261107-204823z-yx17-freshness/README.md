@@ -14,7 +14,7 @@ Stav práce přebíráme z [evidence kampaně](../../research/yx_20261107/runtim
 | Příprava | [Hotovo](../r2-20261107-201000z-ordinary-ablations/README.md) |
 | Měření | Čeká |
 | Vyhodnocení | Čeká |
-| Začlenění | Čeká |
+| Začlenění | [Začleněno](../../research/yx_20261107/CHECKPOINT.md) |
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 

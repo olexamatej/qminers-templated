@@ -14,7 +14,7 @@ Stav práce přebíráme z [evidence kampaně](../../research/yx_20261107/runtim
 | Příprava | [Hotovo](../../research/yx_20261107/audit.json) |
 | Měření | [Hotovo](../../research/yx_20261107/audit.json) |
 | Vyhodnocení | [Hotovo](../../research/yx_20261107/audit.json) |
-| Začlenění | Čeká |
+| Začlenění | [Začleněno](../../research/yx_20261107/CHECKPOINT.md) |
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 

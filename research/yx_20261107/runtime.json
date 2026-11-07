@@ -156,7 +156,8 @@
       "state": "done"
     },
     "Yx1.integrate": {
-      "state": "planned"
+      "state": "integrated",
+      "evidence": "research/yx_20261107/CHECKPOINT.md"
     },
     "Yx1.measure": {
       "evidence": "research/yx_20261107/audit.json",
@@ -207,7 +208,8 @@
       "state": "done"
     },
     "Yx13.integrate": {
-      "state": "planned"
+      "state": "integrated",
+      "evidence": "research/yx_20261107/CHECKPOINT.md"
     },
     "Yx13.measure": {
       "evidence": "experiments/r2-20261107-204823z-yx13-edge-sizing/README.md",
@@ -246,7 +248,8 @@
       "state": "done"
     },
     "Yx16.integrate": {
-      "state": "planned"
+      "state": "integrated",
+      "evidence": "research/yx_20261107/CHECKPOINT.md"
     },
     "Yx16.measure": {
       "evidence": "experiments/r2-20261107-204823z-yx16-persistence-cooldown/README.md",
@@ -260,7 +263,8 @@
       "state": "planned"
     },
     "Yx17.integrate": {
-      "state": "planned"
+      "state": "integrated",
+      "evidence": "research/yx_20261107/CHECKPOINT.md"
     },
     "Yx17.measure": {
       "state": "planned"
@@ -299,7 +303,8 @@
       "reason": "Verified compact metrics; broader mandatory attribution/markout/queue telemetry still missing."
     },
     "Yx2.integrate": {
-      "state": "planned"
+      "state": "integrated",
+      "evidence": "research/yx_20261107/CHECKPOINT.md"
     },
     "Yx2.measure": {
       "evidence": "research/yx_20261107/surface.json",
@@ -314,7 +319,8 @@
       "state": "done"
     },
     "Yx20.integrate": {
-      "state": "planned"
+      "state": "integrated",
+      "evidence": "research/yx_20261107/CHECKPOINT.md"
     },
     "Yx20.measure": {
       "evidence": "experiments/r2-20261107-204823z-yx20-fixed-u-mix/README.md",
@@ -341,7 +347,8 @@
       "state": "done"
     },
     "Yx22.integrate": {
-      "state": "planned"
+      "state": "integrated",
+      "evidence": "research/yx_20261107/CHECKPOINT.md"
     },
     "Yx22.measure": {
       "evidence": "experiments/r2-20261107-204823z-yx22-skill-gain/README.md",
@@ -380,7 +387,8 @@
       "state": "done"
     },
     "Yx25.integrate": {
-      "state": "planned"
+      "state": "integrated",
+      "evidence": "research/yx_20261107/CHECKPOINT.md"
     },
     "Yx25.measure": {
       "evidence": "experiments/r2-20261107-204823z-yx25-expert-warmup/README.md",
@@ -443,7 +451,8 @@
       "state": "done"
     },
     "Yx3.integrate": {
-      "state": "planned"
+      "state": "integrated",
+      "evidence": "research/yx_20261107/CHECKPOINT.md"
     },
     "Yx3.measure": {
       "evidence": "research/yx_20261107/surface.json",
@@ -470,7 +479,8 @@
       "state": "done"
     },
     "Yx31.integrate": {
-      "state": "planned"
+      "state": "integrated",
+      "evidence": "research/yx_20261107/CHECKPOINT.md"
     },
     "Yx31.measure": {
       "evidence": "experiments/r2-20261107-204823z-yx31-entry-interval/README.md",
@@ -497,7 +507,8 @@
       "state": "done"
     },
     "Yx33.integrate": {
-      "state": "planned"
+      "state": "integrated",
+      "evidence": "research/yx_20261107/CHECKPOINT.md"
     },
     "Yx33.measure": {
       "evidence": "experiments/r2-20261107-204823z-yx33-passive-ladder/README.md",
@@ -632,7 +643,8 @@
       "state": "done"
     },
     "Yx43.integrate": {
-      "state": "planned"
+      "state": "integrated",
+      "evidence": "research/yx_20261107/CHECKPOINT.md"
     },
     "Yx43.measure": {
       "evidence": "research/yx_20261107/audit.json",
@@ -683,7 +695,8 @@
       "state": "done"
     },
     "Yx47.integrate": {
-      "state": "planned"
+      "state": "integrated",
+      "evidence": "research/yx_20261107/CHECKPOINT.md"
     },
     "Yx47.measure": {
       "evidence": "research/yx_20261107/audit.json",
@@ -722,7 +735,8 @@
       "state": "done"
     },
     "Yx5.integrate": {
-      "state": "planned"
+      "state": "integrated",
+      "evidence": "research/yx_20261107/CHECKPOINT.md"
     },
     "Yx5.measure": {
       "evidence": "research/yx_20261107/surface.json",
@@ -926,5 +940,6 @@
       "state": "planned"
     }
   },
-  "version": 1
+  "version": 1,
+  "integration_utc": "2026-11-07T21:09:20.529862+00:00"
 }
