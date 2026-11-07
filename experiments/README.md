@@ -117,6 +117,7 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [Standard-protocol replay of the 422k market maker](r1-20261107-132026z-maker-replay/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 2 |
 | [Jednotná reprodukce a audit experimentů](r1-20261107-132300z-alignment/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 10 |
 | [Round 1: prevzatie a meranie plánov 01–12](r1-20261107-133000z-plans-evaluation/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · high | 2 |
+| [Hybrid maker: queue-aware quoting plus a 1 s flow/imbalance forecast](r1-20261107-135000z-hybrid-mm/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · xhigh | 4 |
 | [F35: standalone C004 a sizing kontrola](r1-20261107-135748z-c004-standalone/README.md) | [Hotovo](r1-20261107-135748z-c004-standalone/summary.json) | [Hotovo](r1-20261107-135748z-c004-standalone/summary.json) | [Hotovo](r1-20261107-135748z-c004-standalone/summary.json) | [Začleněno](r1-20261107-135748z-c004-standalone/summary.json) | neuvedeno | 4 |
 | [Maximum Round 1 gain: perfect-foresight oracle executed by the real simulator](r1-20261107-140335z-oracle-max-gain/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · xhigh | 0 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
@@ -135,6 +136,8 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [MarketMaker](../strategies/market_maker.py) | Existujúci parameterizovaný pasívny maker z main. | [Merania kapacity a prístupy k dátam](r1-20261107-123500z-mm-capacity/README.md); v prevzatí 01–12 sa znovu neladil. |
 | [AS market maker](../strategies/as_market_maker.py) | Existujúca Avellaneda–Stoikov alternatíva z main. | Mimo plány01–12; v tomto prevzatí nemá nové meranie ani promotion. |
 | [Signal taker](../strategies/signal_taker.py) | Existujúci taker s cost gate z main. | Mimo plány01–12; nezamieňať s osobitným cost-gated-ioc experimentom08. Nové meranie ani promotion tu neprebehli. |
+
+| [HybridMarketMaker](../strategies/hybrid_market_maker.py) | queue_mm maker (celé pásmo ±100, stojící kotace, `OVERSUB`) + kauzální lineární predikce midu za 1 s (nerovnováha počtu i objemu objednávek na touch, agresivní tok, poslední pohyby). Predikce posouvá férovou cenu, takže ohrožená kotace ustoupí o tick a zařadí se do fronty další úrovně dřív. | [hybrid-mm](r1-20261107-135000z-hybrid-mm/README.md): train **336 372** (queue_mm 274 691, C001 245 851), validation přes runner **114 846** (queue_mm 91 022, C001 88 384), pokuta 50, všechny 10min bloky validation lepší. Test neotevřen (již použit pro C001). Bajtově shodný s validovaným snapshotem. |
 
 Samotné umístění v `strategies/` neznamená prokázaný přínos. Při přidání strategie doplň odkaz na experiment a měření.
 

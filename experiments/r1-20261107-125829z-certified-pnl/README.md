@@ -2,6 +2,7 @@
 
 Sjednoceno 7. 11. 2026. [Společný audit a protokol](../../research/experiment_alignment_20261107/REPORT.cs.md) · [nová společná evidence](../../research/experiment_alignment_20261107/results.json).
 Původní předregistrace, závěry a měření zůstávají beze změny v [archivu](archive/20261107-before-alignment.md).
+Pozdější verze reportu z větve (finální měření s rounding allowance, důkaz a rozhodnutí) je beze změny v [archive/20261107-final-results-branch.md](archive/20261107-final-results-branch.md).
 
 ## Hypotéza
 

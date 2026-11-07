@@ -1,0 +1,4 @@
+# 2026-11-07 14:28 UTC, user-requested full Round 1 tape (train + validation + test), native engine, CLI competition settings
+uv run exchange-simulator --strategy strategies/hybrid_market_maker.py --backtest data/snapshots/362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940.csv --log-dir logs/round1-full-hybrid-20261107T142837Z
+uv run exchange-simulator --strategy experiments/r1-20261107-130600z-queue-mm/strategy.py --backtest <same> --log-dir logs/round1-full-qmm-20261107T142837Z --no-logs
+uv run exchange-simulator --strategy strategies/inventory_market_maker.py --backtest <same> --log-dir logs/round1-full-c001-20261107T142837Z --no-logs
