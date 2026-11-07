@@ -256,6 +256,9 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [target 1.3 million](r2-20261107-212100z-oracle-impact/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Insert-fair maker-taker (SLIP1.5), local re-measurement](r2-20261107-212730z-insert-fair-slip15-remeasure/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · xhigh; Padi142 · claude-sonnet-5-5 · high | 2 |
 | [winsorized fit target on original HB8 features](r2-20261107-212912z-zx8-winsor-target/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [B: Causal realized-edge calibration](r2-20261107-213200z-ifj-online-margin/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [A: Depth-priced reachable IOC edge](r2-20261107-213200z-ifj-reachable-edge/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [C: Signal-conditioned IOC timing](r2-20261107-213200z-ifj-signal-timing/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
 | [provenance bridge](upload/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 1 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->
