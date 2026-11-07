@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
@@ -22,6 +23,40 @@ class Evaluation(unittest.TestCase):
     register = fixtures.Experiments.register
     run_train = fixtures.Experiments.run_train
     outcome = fixtures.Experiments.outcome
+
+    def test_single_window_research_requires_explicit_legacy_acknowledgement(self):
+        import experiment
+        for split in ('train', 'check'):
+            with self.subTest(split=split), patch.object(sys, 'argv', [
+                    'experiment.py', 'run', '--config', 'unused.json', '--split', split]), \
+                    patch('sys.stderr'), patch.object(experiment, 'resolve_attribution') as attribution:
+                with self.assertRaises(SystemExit) as error:
+                    experiment.main()
+                self.assertEqual(error.exception.code, 2)
+                attribution.assert_not_called()
+
+    def test_legacy_acknowledgement_only_applies_to_historical_windows(self):
+        import experiment
+        for extra in ([], ['--split', 'validation']):
+            with self.subTest(extra=extra), patch.object(sys, 'argv', [
+                    'experiment.py', 'run', '--config', 'unused.json', '--legacy-replay', *extra]), \
+                    patch('sys.stderr'):
+                with self.assertRaises(SystemExit) as error:
+                    experiment.main()
+                self.assertEqual(error.exception.code, 2)
+
+    def test_legacy_replay_and_frozen_validation_still_dispatch(self):
+        import experiment
+        for extra in (['--split', 'train', '--legacy-replay'],
+                      ['--split', 'check', '--legacy-replay'], ['--split', 'validation']):
+            with self.subTest(extra=extra), patch.object(sys, 'argv', [
+                    'experiment.py', 'run', '--config', 'unused.json', *extra]), \
+                    patch.object(experiment, 'resolve_attribution', return_value=fixtures.ATTRIBUTION), \
+                    patch.object(experiment, 'run_candidate', return_value='run') as replay, \
+                    patch.object(experiment, 'read_json', return_value={'status': 'completed'}), \
+                    patch('sys.stdout'), patch('sys.stderr'):
+                self.assertEqual(experiment.main(), 0)
+                self.assertEqual(replay.call_args.kwargs['split'], extra[1])
 
     def ready(self, strategy=fixtures.NO_TRADE):
         self.strategy.write_text(strategy)

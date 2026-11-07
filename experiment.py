@@ -54,6 +54,8 @@ def main():
     source.add_argument('--from', dest='parent')
     run.add_argument('--split', choices=('train', 'validation', 'check'),
                      help='Explicit legacy single-window replay; omitted means walk-forward')
+    run.add_argument('--legacy-replay', action='store_true',
+                     help='Acknowledge historical single-window train/check reproduction; new research uses walk-forward')
     run.add_argument('--training-method', choices=('expanding', 'rolling', 'purged-kfold'), help='Default: expanding')
     run.add_argument('--training-window-us', type=int, help='Fixed rolling training duration; default: first training window')
     run.add_argument('--embargo-us', type=int, default=0, help='Extra gap beyond actual information-interval purging')
@@ -76,6 +78,12 @@ def main():
     history = sub.add_parser('history', help='Read hypothesis revisions, candidates, runs and interpretations')
     history.add_argument('hypothesis')
     args = parser.parse_args()
+    if args.command == 'run':
+        if args.split in ('train', 'check') and not args.legacy_replay:
+            parser.error('New research requires expanding walk-forward: omit --split. '
+                         'Historical train/check reproduction requires --legacy-replay.')
+        if args.legacy_replay and args.split not in ('train', 'check'):
+            parser.error('--legacy-replay requires --split train or --split check')
     store = Store(args.root)
     try:
         if args.command in ('new', 'run', 'final', 'note'):

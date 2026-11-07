@@ -43,6 +43,16 @@ export type Detail = Run & {
 }
 export type Hypotheses = { hypotheses: { id: string; revisions: { revision: number; claim: string; reason: string; runs: string[] }[] }[] }
 
+export type Transfer = {
+  experiment: string; dataset: string; rows: number; duration_seconds: number; report: string; errors: string[]
+  runs: {
+    id: string; strategy: string; metrics: { pnl: number; breach_penalty: number; drawdown_sampled: number; fills: number; traded_volume: number; inventory: number }
+    runtime_seconds: number; finished_utc: string; author: { member: string; model: string; reasoning_effort: string }
+    strategy_sha256: string; execution_config: Record<string, number>; curve: [number, number, number][]; source: string
+  }[]
+  folds: { strategy: string; run: string; pnl: number; penalty: number; pnl_by_fold: number[] }[]
+}
+
 export async function get<T>(path: string, params: Record<string, string | number | undefined> = {}): Promise<T> {
   const query = new URLSearchParams()
   for (const [k, v] of Object.entries(params)) if (v !== undefined && v !== '') query.set(k, String(v))
