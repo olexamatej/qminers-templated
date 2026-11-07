@@ -7,7 +7,10 @@ Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručn
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T133931838825Z-e463ac34247e](../runs/20261107T133931838825Z-e463ac34247e/outcome.json) | r1-20261107-133000z-plans-evaluation-frozen-C001 | 362e8208 / train | Dokončeno | 245851 | 899 | 0 |
+| [20261107T134100559493Z-de3484ab45db](../runs/20261107T134100559493Z-de3484ab45db/outcome.json) | r1-20261107-133000z-plans-evaluation-frozen-C001 | 362e8208 / validation | Dokončeno | 88384 | 697 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
