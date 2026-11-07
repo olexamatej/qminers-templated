@@ -9,7 +9,8 @@ from pathlib import Path
 
 def analyze(logs, end_us, horizons=(5000, 50000, 250000)):
     logs = Path(logs)
-    matches = list(csv.DictReader((logs/"trades.csv").open()))
+    with (logs/"trades.csv").open() as f:
+        matches = list(csv.DictReader(f))
     user = [r for r in matches if "user" in (r["maker_owner"],r["taker_owner"])]
     counts, volumes = Counter(), Counter()
     for r in user:
@@ -48,7 +49,8 @@ def analyze(logs, end_us, horizons=(5000, 50000, 250000)):
                              covered=len(values), total=len(user), censored=len(user)-len(values),
                              mean_ticks=sum(values)/len(values) if values else None,
                              max_observation_delay_us=max(delays,default=None)))
-    events = list(csv.DictReader((logs/"events.csv").open()))
+    with (logs/"events.csv").open() as f:
+        events = list(csv.DictReader(f))
     sent = {r["order_id"]:int(r["timestamp_us"]) for r in events if r["source"]=="user" and r["operation"]=="send"}
     waits = [e["timestamp_us"]-sent[e["order_id"]] for e in private
              if e["status"] in ("filled","partially_filled") and e["order_id"] in sent]

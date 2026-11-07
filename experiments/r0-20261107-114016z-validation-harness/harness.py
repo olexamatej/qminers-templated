@@ -144,8 +144,11 @@ def modify_order(self, order_id, new_quantity):
 def summarize(run):
     run = Path(run)
     result = json.loads((run/"result.json").read_text())
-    points = [(float(r["elapsed_s"]), float(r["pnl"]))
-              for r in csv.DictReader((run/"pnl.csv").open())]
+    with (run/"pnl.csv").open() as f:
+        points = [(float(r["elapsed_s"]), float(r["pnl"])) for r in csv.DictReader(f)]
+    provenance = json.loads((run/"provenance.json").read_text())
+    activation_elapsed = (provenance["window"]["start_us"]-provenance["data"]["first_us"])/1_000_000
+    points = [point for point in points if point[0] >= activation_elapsed]
     peak = 0.0
     drawdown = 0.0
     for _, pnl in points:
@@ -216,6 +219,8 @@ def run(plan_path, window_name, strategy, runs, *, timeout=900, diagnostic=False
             shutil.copyfile(logs/name, run_dir/name)
         dump(run_dir/"summary.json", summarize(run_dir))
         if diagnostic:
+            from observer import observe
+            observe(run_dir)
             from diagnostics import analyze
             dump(run_dir/"diagnostics.json", analyze(logs, window["end_us"]))
     return run_dir

@@ -66,7 +66,8 @@ class ContractTests(unittest.TestCase):
         truncated.write_text(HEADER+ROWS.splitlines()[-1]+"\n")
         _,_,wrong=self.simulate(BUY,tape=truncated)
         self.assertEqual(wrong.traded_volume,0)
-        self.assertEqual(len(list(csv.DictReader(p.open()))),5)
+        with p.open() as f:
+            self.assertEqual(len(list(csv.DictReader(f))),5)
 
     def test_sweep_matches_and_eof_official_cli(self):
         s,e,result=self.simulate(BUY)
@@ -84,6 +85,9 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(diag["matches"]["taker"],2)
         self.assertEqual(diag["eof_volume"],30)
         self.assertEqual(diag["lifecycle"]["accepted"],1)
+        endpoint=json.loads((run/"endpoint-observer.json").read_text())
+        self.assertEqual(endpoint["actual_final_internal_us"],15000)
+        self.assertEqual(endpoint["delta_pnl"],-56)
         # Own high bid cannot improve liquidation. Empty opposite falls back to last trade.
         e.book.insert(LiveOrder("own","user",Side.BUY,10001,30,30,OrderType.LIMIT,15000))
         self.assertEqual(e._mark_out_value(),299974)

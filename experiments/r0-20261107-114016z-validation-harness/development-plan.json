@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "data": {
+    "schema_version": 1,
+    "path": "/home/metju/qminers-templated/data/sample.csv.gz",
+    "origin": "bundled development sample; provenance unresolved",
+    "round": "unknown",
+    "archive_sha256": "adc91a0e8d02003c421f26b215069a7893f355d5ffc37a408ee6fcee31688b7f",
+    "csv_sha256": "dd4e00e281abe50c9a19e16c147ccbc0b5b69835fee567f00136402ef1e01d08",
+    "row_count": 2000000,
+    "first_us": 27441,
+    "last_us": 5749896405,
+    "units": "microseconds",
+    "access": "development; aggregate inspection already disclosed; not private holdout"
+  },
+  "endpoint": "isolated prefix inclusive E; standard engine EOF pending drain",
+  "windows": {
+    "train": {
+      "start_us": 27441,
+      "end_us": 2299975025,
+      "reserved": false
+    },
+    "validation1": {
+      "start_us": 2299975026,
+      "end_us": 3449948818,
+      "reserved": false
+    },
+    "validation2": {
+      "start_us": 3449948819,
+      "end_us": 4599922611,
+      "reserved": false
+    },
+    "final": {
+      "start_us": 4599922612,
+      "end_us": 5749896405,
+      "reserved": true
+    }
+  }
+}
