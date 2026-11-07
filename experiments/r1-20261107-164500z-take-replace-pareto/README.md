@@ -5,11 +5,14 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: Dominik Huml · claude-opus-5-5 · high.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T164233728085Z-2a537b6b75a5](../runs/20261107T164233728085Z-2a537b6b75a5/outcome.json) | r1-20261107-164500z-take-replace-pareto-GCALM | Dominik Huml · claude-opus-5-5 · high | 362e8208 / train | Dokončeno | 397646 | 685 | 524.3 |
+| [20261107T164351616755Z-e9319b59f15d](../runs/20261107T164351616755Z-e9319b59f15d/request.json) | r1-20261107-164500z-take-replace-pareto-GCALM | Dominik Huml · claude-opus-5-5 · high | 362e8208 / validation | Nedokončeno | — | — | — |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -46,14 +49,61 @@ Zapsáno před sweepem. Parametry G (TAKE_TH 0.85, TAKE_MAX 200, cooldown 200 ms
 
 ## 2. Co funguje a jak
 
-Navrženo, zatím neověřeno. Mechanismus G je popsaný v parent reportu. Zde se mění jen parametry take a přidávají se výzkumné stresové flagy v kopii.
+- G-calm mění jen tři defaulty G: `TAKE_TH` 0.85 → **0.9**, `TAKE_TH_INC` 0 → **9** (take jen když zmenší |inventory| nebo ji přetočí) a `TAKE_COOLDOWN_US` 200 → **500 ms**. Kotování, předpověď a `TAKE_MAX 200` zůstávají. Soubor [strategy_gcalm.py](strategy_gcalm.py) (SHA-256 `6b982caf7c723445e1144a92f5cd9fb10a9492b0bc55a267402555df548af8d3`, třída `HybridTakeReplace`) vznikl skriptem [make_variant.py](research/make_variant.py), který ověřuje, že diff proti G obsahuje jen tyto řádky.
+- Stresové flagy jsou jen ve výzkumné kopii [gstress.py](research/gstress.py): `TAKE_PRED_MULT` násobí `pred` pouze v rozhodnutí o take, `FLOW_MULT` násobí podepsané součty toku před `tanh` (`log1p(vol1s)` beze změny).
+- **Parita (ověřeno):** `gstress.py` s vypnutými flagy = G přesně (okno c 137 109.97, b 131 521); s `TAKE_TH 0` = `baseline_hb2_fairk.py` přesně (c 122 593, old_check 70 192, stejný objem). `strategy_gcalm.py` = výzkumná kopie s parametry G-calm přesně (c 135 889.37, b 132 142). Zisk G (399 905 / 1 835 takes / 224 132 lotů) a flip-only (400 019 / 1 665 / 217 367, penalizace 574) přesně odpovídají stopě G.
+- Proč to funguje (vysvětlení, neověřené kauzálně): nejhorší scénář je vždy přeceněná předpověď `pred × 1.6`. Efektivní práh G pak klesne na 0.53, v pásmu, kde stopa G viděla ztrátový chvost take. Vyšší práh a takes jen proti pozici tuto ztrátu zhruba půlí, nominálně ubírají okrajové takes s malým ziskem.
 
 ## 3. Výsledky
 
-not run
+### Změna protokolu (časový limit)
+
+Po fázi 1 uživatel uvolnil CPU, takže jsem pustil plný grid na 8 workerech. Kvůli termínu (~21 min) jsem ho po 119/484 bězích zastavil. **Zisk a+b+c a old_check jsou spočítané pro všech 27 konfigurací mřížky.** Plné stresy jsem dopočítal jen pro 7 klíčových bodů (vypnuto, G, flip-only, G-calm 200/100, TH 0.95, TH 1.05; ostatní jsou buď identické s HB2-fairk — TH ≥ 1.4 nominálně nestřílí — nebo zřetelně dominované už na zisku a old_check, např. všechny `TAKE_MAX 100`). **Stresy Round 1 (pred ×1.3/×1.6, latence 10 ms, tok ×2) jsou jen na oknu c, ne na a+b+c**; stará páska na všech třech splitech. Osa cooldown kolem bodu zlomu ani rozšíření TH 0.9/1.0 nedoběhly ([cfg_ext_th.json](research/cfg_ext_th.json), not run).
+
+### Pareto front (riziko = nejhorší Δ vs HB2-fairk přes 7 stresů, ● = na frontu)
+
+| Bod | Front | Zisk a+b+c | Δ vs G | Nejhorší Δ (scénář) | Průměr Δ | Δ old tr/val/chk | Δ pm1.3 / pm1.6 | Δ lat10 | Δ flow×2 | Takes | Objem takes | Podíl | Penalizace |
+| --- | :-: | ---: | ---: | --- | ---: | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| TH 0.85 · MAX 200 · INC 9 | ● | 400 019 | +113 | -29 880 (pm16_c) | -1 384 | -1 297 / -281 / -1 366 | +762 / -29 880 | +15 625 | +6 752 | 1 665 | 217 367 | 15.3% | 574 |
+| TH 0.85 · MAX 200 · INC 0 **(G)** |  | 399 905 | +0 | -33 992 (pm16_c) | -2 369 | -1 981 / -389 / -1 394 | -701 / -33 992 | +14 896 | +6 976 | 1 835 | 224 132 | 15.7% | 635 |
+| TH 0.9 · MAX 200 · INC 9 · CD 500 ms **G-calm** | ● | 397 381 | -2 525 | -14 959 (pm16_c) | +1 818 | -370 / -128 / -1 039 | +6 866 / -14 959 | +13 459 | +8 897 | 1 224 | 157 508 | 11.4% | 524 |
+| TH 0.95 · MAX 200 · INC 0 | ● | 388 945 | -10 961 | -13 319 (pm16_c) | +2 046 | -695 / -89 / -181 | +7 879 / -13 319 | +11 138 | +9 588 | 945 | 109 483 | 8.2% | 524 |
+| TH 0.9 · MAX 100 · INC 9 · CD 500 ms **G-calm** |  | 374 063 | -25 842 | -15 136 (pm16_c) | -1 132 | -716 / -165 / -1 188 | +105 / -15 136 | +7 054 | +2 124 | 1 208 | 91 399 | 7.0% | 100 |
+| TH 1.05 · MAX 200 · INC 0 | ● | 370 518 | -29 387 | -678 (pm16_c) | +3 888 | +82 / +9 / -100 | +11 576 / -678 | +6 726 | +9 599 | 369 | 42 400 | 3.3% | 50 |
+| vypnuto (HB2-fairk) | ● | 348 302 | -51 603 | +0 (-) | +0 | +0 / +0 / +0 | +0 / +0 | +0 | +0 | 0 | 0 | 0.0% | 0 |
+
+Graf: [pareto.svg](pareto.svg). Surová data: [research/results.jsonl](research/results.jsonl), souhrn [pareto_summary.json](research/pareto_summary.json).
+
+Zisk a old_check celé mřížky (27 konfigurací): TAKE_MAX 100 stojí 19–29k zisku bez zlepšení old_check; TH 1.2 dává ~351k (35–39 takes); TH 1.4 a 1.7 na Round 1 train nevystřelí ani jednou (= HB2-fairk 348 302). INC 9 proti INC 0 při stejném TH a MAX mění zisk o ±1k a snižuje takes o 7–10 %.
+
+### Bod zlomu
+
+- **Zvoleno: G-calm (TH 0.9 · INC 9 · cooldown 500 ms · MAX 200).** Vybralo ho předem stanovené pravidlo (nejnižší objem takes na frontu se ziskem ≥ 99 % G a nejhorší Δ ≥ G) i geometrický knee.
+- Proti G: zisk **−2 525 (−0.6 %)**, nejhorší Δ **−14 959 místo −33 992** (pm16 na c), průměrné Δ přes stresy **+1 818 místo −2 369**, objem takes **157 508 místo 224 132 (−30 %)**, takes 1 224 místo 1 835, podíl takes 11.4 % místo 15.7 %, penalizace 524 místo 635, old tape všechny tři splity lepší než G.
+- Flip-only TH 0.85 (bez delšího cooldownu) je nejziskovější bod frontu (+113 vs G) s lepším worst (−29.9k), ale skoro stejnou agresivitou jako G. TH 0.95 má podobné riziko jako G-calm za −11k zisku. TH 1.05 je skoro bez rizika (worst −678), stojí ale 29k zisku.
+
+### Validation (runner, není slepá)
+
+Validation `[7200,9600 s)` Round 1 **už pro G ani HB2-fairk není slepá**; slouží jen k potvrzení, výběr na ní nestál. Jeden bod (G-calm) = 1 nová unikátní konfigurace do týmového limitu 12.
+
+| Bod | Validation PnL | vs G | vs HB2-fairk | Penalizace | Takes / objem takes | Zdroj |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| G-calm `strategy_gcalm.py` | **128 410.90** | **−3.7 %** (−4 899) | +10.9 % | 312.10 | 416 / 52 747 | in-process nativní engine, stejné nastavení, reset na začátku úseku ([validation_inprocess.jsonl](research/validation_inprocess.jsonl)) |
+| G | 133 309.90 | — | +15.2 % | — | — | audit parenta |
+| HB2-fairk | 115 741 | −13.2 % | — | — | — | audit parenta |
+
+Runner záznam (candidate `r1-20261107-164500z-take-replace-pareto-GCALM`, train → `--from` validation) byl v okamžiku uzavření reportu ještě spuštěný; jeho výsledek se objeví v generované části po `catalog --write` a má přednost před in-process číslem. **G-calm na validation ztrácí proti G víc (−3.7 %) než na train (−0.6 %).** Nominální zisk tedy G-calm stojí víc, než ukázal train; výhoda je v riziku a agresivitě, ne v PnL.
+
+### Závěr a rozhodnutí
+
+- Hypotéza **podpořena** na train + stresech: existuje bod s ≤ 1 % ztrátou zisku, lepším nejhorším případem a nižší agresivitou než G.
+- **Doporučení:** G-calm [strategy_gcalm.py](strategy_gcalm.py), pokud tým preferuje nižší agresivitu a zhruba poloviční ztrátu při přeceněné předpovědi; za cenu −0.6 % zisku na train a −3.7 % na (neslepé) validation. Pokud rozhoduje čistě nominální PnL, zůstává G. Žádný submit nebyl proveden.
+- Neověřeno: stresy Round 1 na oknech a, b; cooldown osa; jemnější TH 0.9/1.0 v kombinaci INC 0/9; validation není slepá (G i HB2-fairk na ní byly přečteny); výsledky jsou z jednoho dne Round 1 a jedné staré pásky.
 
 ### Průběžné pokusy
 
 | UTC / run / commit | Člen / model / effort | Co jsme zkusili | Výsledek |
 | --- | --- | --- | --- |
-| 16:25–16:40 | Dominik Huml / `claude-opus-5-5` / `high` | Registrace, výzkumná kopie, harness | not run |
+| 16:25–16:40 | Dominik Huml / `claude-opus-5-5` / `high` | Registrace, výzkumná kopie, harness, parita | Parita přesná |
+| 16:32–16:41 | Dominik Huml / `claude-opus-5-5` / `high` | Grid 27 konfigurací: zisk a+b+c + old_check (zastaveno 119/484) | Tabulka výše |
+| 16:42–16:46 | Dominik Huml / `claude-opus-5-5` / `high` | Stresy 7 klíčových bodů (c-only), G-calm soubor + parita, runner train/validation | G-calm zvolen |
