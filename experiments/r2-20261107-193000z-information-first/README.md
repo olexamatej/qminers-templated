@@ -158,3 +158,28 @@ Předem daná kritéria:
 - **Trend80:** WF přesně reprodukuje okenní replay Opus A (+27131).
 
 Integrováno: Sol8 refit logy F1–F5 pro HB5, TSL0, VOL21 a VOL21red (20/20 shodných s WF, mimo git v `/home/dev/.t3/r2-refit-logs-20261107/`, manifest v `research/r2_refit_logs_20261107/`); Sol9 technická připravenost (`research/r2_candidate_ready_20261107/`: runtime celého train 39.5 s v reference enginu a 35.1 s native, RSS ~50 MB). Sol9 označil `import math` jako FAIL vůči literálnímu seznamu ze zadání; HB5 se stejným importem byl v R1 submitnut, serverový allowlist ale tato práce neověřila.
+
+### Revize 11: purged K-fold mimo discovery okna + MAX_IMPROVE 0 (výsledek 20:40 UTC, R2 refit)
+
+Purged K-fold je doplňková diagnostika (fit používá i budoucí bloky), srovnání jsou párová při stejném fitu bloku. Bloky: [67,720), [720,1440), [1440,2160), [2160,2880), [2880,3600) s; bloky 1–2 leží v prefixu, na kterém jsme tyto varianty dosud nehodnotili.
+
+| PK varianta | Run | Total | Bloky |
+| --- | --- | ---: | --- |
+| HB5 | `20261107T203420301136Z-ee5998f6c1be` | 52799.06 | [5692, 31395, −15931, 2749, 28894] |
+| TSL0 | `20261107T203420287788Z-d80db8b68069` | 75119.06 | [13975, 25009, 3401, 6686, 26048] |
+| A (TSL0+EDGE2 1.5) | `20261107T203420218950Z-f2a5f31afd7b` | 78662.87 | [26583, 15273, 11672, 7460, 17675] |
+| C (A+VOL21) | `20261107T203420219138Z-8a64a5153a93` | 118630.48 | [32267, 14453, 45060, 9981, 16870] |
+| TSL0+VOL21 | `20261107T203420278396Z-1ad9f4ac86ea` | 122202.30 | [29527, 22772, 32630, 15220, 22054] |
+
+Rozdíly v blocích 1 / 2: A−TSL0 +12608 / −9736; C−A +5684 / −820; VOL21−TSL0 +15552 / −2237; TSL0−HB5 +8283 / −6386. Podle předem daného čtení (kladné v obou blocích) **se přenos mimo discovery okna neprokázal pro žádnou z politik**. Blok 1 je pro všechny výrazně kladný, blok 2 pro všechny záporný. V součtech přes všechny bloky pořadí VOL21 > C > A > TSL0 > HB5 drží.
+
+MAX_IMPROVE 0 (expanding WF) `20261107T203420243873Z-54d732f88709`: 56524.41, tj. +25026.89 vs TSL0; foldy [17... viz run], Δ po foldech [−2454, +4483, +11126, +8197, +3674]; penalta 902.59. Kritérium (≥ 50 % zisku A) **prošlo**: zisk EDGE2 vysvětluje především to, že kotace nezlepšujeme dovnitř širokého spreadu. Na rozdíl od EDGE2 1.5 pomáhá i ve F4 a F5. Jde o post-hoc test mechanismu, ne o předem vybraného kandidáta.
+
+### Opravy reportu podle Opus C (audit `research/r2_opus_c_evidence_20261107/`, worker b1d96234), 20:41 UTC
+
+1. **TSL0 refit nesplnil vlastní předem dané kritérium** (2/5 párových výher, penalta 1125.48 > 1009.36). Označení „robustní jádro“ výše bylo nepřesné: TSL0 má vyšší součet s refit vahami (+21503), ale formálně neprošel. Ve F4+F5 je proti HB5 −3991.
+2. „Zisk VOL nese strana snižující inventory“ platí jen v součtu. Ve F4 a F5 je red-only proti TSL0 záporné.
+3. RAND20 je objemově srovnatelný jen v součtu. Ve F4 a F5 rozšiřuje častěji (0.2 vs ~0.13) a obchoduje o 11 % méně lotů, takže tamní výhra VOL21 nad RAND20 je slabší důkaz.
+4. Počet testovaných variant na stejném plánu je 36 registrovaných, s replay politikami Opus A asi 50 (dříve uvedeno ~20–40).
+5. Bloková analýza (60s bloky, autokorelace 0.40, intervaly optimistické): VOL21−TSL0 +43774, ale 63 % zisku tvoří dva sousední bloky ve F2 (~2040–2160 s); ve F4–F5 VOL21 −865 [−6.3k, +5.5k]. Bonferroni p ≈ 0.38 (VOL21−TSL0).
+6. Časová značka: změnu scope jsem v textu uvedl ve 20:25 UTC. Pokyn ve skutečnosti přišel před registrací RAND20, ta je z 20:19 UTC (`hypothesis-r7`, run 20:19:38). Platí časy v commitech a záznamech runů.
