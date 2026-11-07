@@ -453,5 +453,14 @@
       "confidence": "evidence",
       "source": "Active T3/Codex runtime and git var GIT_AUTHOR_IDENT; registration 27d3cd23 and research/r2_market_anatomy_20261107/REPORT.cs.md"
     }
+  ],
+  "r2-20261107-204500z-oracle-capacity": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "medium",
+      "confidence": "evidence",
+      "source": "Active T3/Codex runtime and configured Git identity; registration c9093485"
+    }
   ]
 }

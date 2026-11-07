@@ -5,7 +5,7 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: Dominik Huml · gpt-6.1-sol · medium. Zpětně doplněno v [attribution.json](../attribution.json): Active T3/Codex runtime and configured Git identity; registration c9093485.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
@@ -29,3 +29,11 @@ Verification: existing focused tests for oracle planner, IOC replay and certific
 ## Results
 
 Not run at registration. Evidence will be retained in `research/r2_oracle_capacity_20261107/`; decision pending.
+
+## Measured outcome
+
+Decision: archive completed noncausal diagnostic, no strategy promotion. Native maker/taker oracle after two preregistered iterations achieved **903223.07**, including **5185.93** penalty, ending flat. Fixed 1s IOC oracle achieved **263904**, zero penalty and flat ending. Same-prefix continuous native HB5 achieved **55423.52**; do not compare directly with reset-account walk-forward totals.
+
+The general maximum is unresolved. The strict lifetime certificate failed closed because its terminal proof requires an uncancelled final G buy, whereas this train prefix ends with G sell. The separate flat-ending-only static upper bound is 866079636 and is too loose to estimate attainable PnL. No unsupported proof guard was changed.
+
+[Full report](../../research/r2_oracle_capacity_20261107/REPORT.cs.md), [verified summary](../../research/r2_oracle_capacity_20261107/results/verified-summary.json), [reproduction](../../research/r2_oracle_capacity_20261107/REPRODUCE.md). Existing targeted tests: 3 planner + 6 certificate + 5 IOC tests passed. Artifact checks verify native source, prefix/config equality and actual result accounting. Initial Python-reference baseline is retained separately; native rerun has identical result values. All attempts: Dominik Huml / gpt-6.1-sol / medium. No reserve data, submission or live strategy change.
