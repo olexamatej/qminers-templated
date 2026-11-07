@@ -970,16 +970,15 @@ class HybridTakeReplace(BaseStrategy):
                 self.l_epx[esign] = event.fill_price
                 self.l_dump[esign] = False
                 ex = self.l_exit.get(esign)
-                if ex is not None:  # re-anchor the exit at the new fill
+                if ex is not None:  # re-anchor: cancel the stale exit, re-placed next call
                     old = ex[0]
                     oo = self.lorders.get(old)
                     if oo is not None and oo[3] != 2:
                         self.cancel_order(old)
                         oo[3] = 2
-                    self._ldead(old, oo)
+                    del self.l_exit[esign]  # keep oo in lorders until its event (cancel-vs-fill race)
             elif status is _FILLED:
-                if o[0] != 0:
-                    self.n_lexit += 0
+                self.n_lexit += 1
             if status is _FILLED:
                 self._ldead(oid, o)
             if self.inv > self.MAX_POS or -self.inv > self.MAX_POS:
