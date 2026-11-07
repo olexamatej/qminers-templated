@@ -104,6 +104,15 @@ class InsertFairMM(BaseStrategy):
     SN_QTY = 500
     SN_PRED = 1.0
     SN_HOLD_US = 300_000
+    # ---- jump-onset take: a fresh insert improves its own touch by >= IMPJ_K ticks and lands within IMPJ_GAP of the
+    # opposite (stale) touch -> IOC into the stale touch in the improver's direction
+    IMPJ_K = 0                # 0 = off
+    IMPJ_GAP = 1
+    IMPJ_MAXD = 0             # only when stale-side visible depth < IMPJ_MAXD (0 = any)
+    IMPJ_QTY = 0              # extra lots beyond the +-MAX_POS band (pays the breach penalty while held)
+    IMPJ_HOLD_US = 300_000    # keep an over-band position this long before the unwind may fire
+    IMPJ_SLIP = 0             # IOC limit this many ticks through the stale touch
+    IMPJ_COOL_US = 100_000
     # ---- research only
     REC_GAP_US = 50_000
 
@@ -155,6 +164,10 @@ class InsertFairMM(BaseStrategy):
         self.n_unwind = 0
         self.n_snipe = 0
         self.rec = None           # research: list of feature rows when not None
+        self.hold_until = -1
+        self.now_cb = 0
+        self.last_impj = -10**18
+        self.n_impj = 0
         nw = len(self.INS_WINS)
         self.wp = [0] * nw
         self.ws = [[0.0, 0.0] for _ in range(nw)]   # per window: [sum bid rel, sum ask rel]
@@ -215,6 +228,7 @@ class InsertFairMM(BaseStrategy):
         self.dbv = dbv
         self.dav = dav
         pm = self.last_mid
+        jcand = None
         if new is not None and pm:
             mx = self.max_id
             clip = self.INS_CLIP
@@ -230,8 +244,12 @@ class InsertFairMM(BaseStrategy):
                 r = clip if r > clip else (-clip if r < -clip else r)
                 if s > 0:
                     kd = 1 if p > self.b1 else (0 if p == self.b1 else -1)
+                    imp = p - self.b1
                 else:
                     kd = 1 if p < self.a1 else (0 if p == self.a1 else -1)
+                    imp = self.a1 - p
+                if self.IMPJ_K and self.b1 and imp >= self.IMPJ_K:
+                    jcand = (s, p)
                 self._ins(now, s, r, kd)
         elif new is not None:
             for s, p, oid in new:
@@ -284,6 +302,13 @@ class InsertFairMM(BaseStrategy):
                 self.rec.append((now, mid, a1 - b1, bq, aq) + tuple(x))
         self._vol(now, mid)
         spread = a1 - b1
+        self.now_cb = now
+        if jcand is not None and now - self.last_impj >= self.IMPJ_COOL_US:
+            js, jp = jcand
+            gap = (a1 - jp) if js > 0 else (jp - b1)
+            sd = dav if js > 0 else dbv
+            if 0 < gap <= self.IMPJ_GAP and (not self.IMPJ_MAXD or sd < self.IMPJ_MAXD):
+                self._jtake(js, a1 if js > 0 else b1, now)
         if self.inv > self.MAX_POS or -self.inv > self.MAX_POS:
             self._unwind()
         if self.SNIPE:
@@ -705,6 +730,34 @@ class InsertFairMM(BaseStrategy):
         self.last_take = now
         self.n_take += 1
 
+    def _jtake(self, sign, price, now):
+        expo = 0
+        for oid, o in self.orders.items():
+            if o[0] != sign or o[3] == 2:
+                continue
+            if o[4] == _QUOTE:
+                self.cancel_order(oid)
+                o[3] = 2
+            else:
+                expo += o[2]
+        qty = self.MAX_POS - sign * self.inv - expo
+        extra = self.IMPJ_QTY
+        if extra:
+            room = 950 - sign * self.inv - expo
+            qty = qty + extra if qty + extra < room else room
+        if qty < 1:
+            return
+        px = price + sign * self.IMPJ_SLIP
+        if px <= 0:
+            return
+        oid = self.send_order(OrderRequest(side=_BUY if sign > 0 else _SELL, price=px, quantity=qty, order_type=_IOC))
+        self.orders[oid] = [sign, px, qty, 0, _SNIPE]
+        self.last_impj = now
+        self.last_take = now
+        self.n_impj += 1
+        if extra:
+            self.hold_until = now + self.IMPJ_HOLD_US
+
     def _snipe(self, now, b1, a1, bq, aq, pred, pb1, pa1):
         """Stale-side cancel cascade: the touch queue collapses without a price change while the forecast agrees."""
         if now - self.last_sn < self.SN_HOLD_US:
@@ -754,7 +807,7 @@ class InsertFairMM(BaseStrategy):
             expo -= o[2]
 
     def _unwind(self):
-        if self.unwind_id is not None or not self.b1:
+        if self.unwind_id is not None or not self.b1 or self.now_cb < self.hold_until:
             return
         excess = (self.inv if self.inv > 0 else -self.inv) - self.MAX_POS
         if excess <= 0:
@@ -808,5 +861,5 @@ class InsertFairMM(BaseStrategy):
         self._rec_lastmid = None
 
     def stats(self):
-        return {'takes': self.n_take, 'unwinds': self.n_unwind, 'snipes': self.n_snipe, 'inv': self.inv,
+        return {'takes': self.n_take, 'unwinds': self.n_unwind, 'snipes': self.n_snipe, 'impj': self.n_impj, 'inv': self.inv,
                 'open': len(self.orders), 'typ_b': round(self.typ_b, 3), 'typ_a': round(self.typ_a, 3)}
