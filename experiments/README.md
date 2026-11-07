@@ -2,11 +2,13 @@
 
 Toto je centrálny rozcestník na `main`. Pred novým pokusom prejdi súvisiace metódy, ich výsledky a dôvody neúspechu. Pravidlá súťaže sú v [CORE_KNOWLEDGE.md](../CORE_KNOWLEDGE.md); pracovný postup v [AGENTS.md](../AGENTS.md) a v [skille market-experiment](../skills/market-experiment/SKILL.md).
 
-**Aktuální Round 1 je zamknutý:** [hranice a pravidla](ROUND1_SPLITS.cs.md), [manifest `362e8208…`](datasets/362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940.json). Train do 7200 s, validation 7200–9600 s, test od 9600 s. Test je rezervovaný; zatím žádná celosouborová cenová analýza ani strategie přes celý Round 1. Starý `dd4e00…` je vývojová historická páska, nikoli Round 1.
+**Aktuální Round 1 je zamknutý:** [hranice a pravidla](ROUND1_SPLITS.cs.md), [manifest `362e8208…`](datasets/362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940.json). Train do 7200 s, validation 7200–9600 s, test od 9600 s. Test zůstává rezervovaný pro omezené hodnocení; pozdější whole-tape přístup jiného workflow je doložen níže. Starý `dd4e00…` je vývojová historická páska, nikoli Round 1.
 
 **Praktické spouštění a zamknuté splity:** [návod k append-only runneru](WORKFLOW.cs.md). Reporty a tento katalog zůstávají lidským rozcestníkem; `experiment.py` ukládá strojové záznamy, které z reportu pouze odkazujeme. Neměnné revize hypotéz mají stejné ID jako report; kandidáti odkazují na konkrétní revizi, běhy na kandidáta. Důvod změny a výsledky motivující další revizi se uchovají. Katalog není druhý nezávislý seznam běhů.
 
 Rychlá smyčka: `experiment.py doctor` → `new <id> --dataset <hash>` → vyplnit a registrovat drafty → `run` → `compare <run-id> --baseline <run-id>` → `note`. `compare --json` slouží agentům; běhy na jiných podmínkách odmítne. Registrace reportu na main a vlastní větev pro strategii zůstávají podle skillu.
+
+**Vyhodnocení existující evidence (7. 11.):** [ranking a omezení](../research/experiment_evaluation_20261107/REPORT.md). C001 maker vede podle Round 1 train PnL, C002 cap20 je konzervativní alternativa, ridge je nejsilnější změřený predikční pokus bez doloženého trading přínosu. Na archivované větvi jsou výslovné whole-tape hindsight reporty pro stejný Round 1 hash: rezervu proto nelze označit za týmově neprohlédnutou. Hranice a běžná pravidla přístupu zůstávají zamknuté; [zdroje rozporu](../CORE_KNOWLEDGE.md#current-data--round-1-november-7-2026).
 
 ## Stratégie v `strategies/`
 
