@@ -1,0 +1,8 @@
+{
+  "manifest_hashes": true,
+  "uniform_market_grid": true,
+  "exclusion_self_checks": true,
+  "no_returns_across_removed_gaps": true,
+  "both_fill_ledgers_reconcile_to_original_results": true,
+  "new_backtests": 0
+}

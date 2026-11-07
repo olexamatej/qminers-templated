@@ -54,3 +54,11 @@ Not measured at registration. Save script, input identities, self-checks, machin
 | UTC | Member / model / effort | Attempt | Result |
 | --- | --- | --- | --- |
 | 2026-11-07 19:33 | LufyCZ / gpt-6.1-sol / xhigh | Register fixed comparison, exclusion definitions and execution diagnostics | not run |
+
+## Completed result, 2026-11-07 19:38 UTC
+
+[Full findings, figures, definitions and proposed tests](REPORT.md). Primary ordinary one-second SD is 0.927 ticks in R1 vs 1.113 in R2 (+20.0%). The registered >=25% hypothesis fails under that screen, although everyday volatility is moderately higher. Large moves >5 ticks account for 81.4% of squared R2 train returns. On screened ordinary intervals both quote and IOC five-second marks are positive. Opposing-forecast quotes remain weak; blind reversal/momentum do not cover crossing costs. Proposed policy improvements are untested. Decision: archive descriptive evidence, no promotion/submission.
+
+| UTC | Member / model / effort | Attempt | Result |
+| --- | --- | --- | --- |
+| 2026-11-07 19:35–19:38 | LufyCZ / gpt-6.1-sol / xhigh | Existing verified market grids and two reconciled replay records; fixed 3/5/10-tick screens, forward marks and serial diagnostics | Completed without new backtests; results/ retains statistics, provenance and self-checks; archive |
