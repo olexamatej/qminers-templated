@@ -20,6 +20,10 @@ Hloubka, spread a imbalance už nemají samostatné grafy na hlavní stránce. Z
 
 Poslední bod PnL na čase posledního market eventu obsahuje final_pnl **včetně EOF doběhu**. Je to syntetické přiřazení pro shodu vzorků, nikoli čistě kauzální stav v tomto čase. Fills mohou doběhnout až do `actual_end_us`. Řezová změna používá poslední uložený vzorek ≤ každá hranice, bez interpolace; bez vzorku před hranicí chybí. Detail kreslí uloženou křivku kandidáta nad širší oranžovou křivkou baseline ze stejného datasetu a splitu, bez interpolovaného rozdílového panelu. Nesrovnatelná baseline (jiný simulátor, Python, …) je v legendě označená a Δ se pro ni nepočítá. Chybí-li lokální log baseline, detail to oznámí.
 
+Rozdílný zdroj simulátoru (Python vs. native replay) a jiná patch verze Pythonu jsou jen varování („podmíněné Δ“), ne blokace: na Round 1 dávají běhy téže strategie bajtově shodné `pnl.csv`/`fills.csv` napříč Python 3.13.9/3.13.15/3.13.18 i oběma enginy (např. `e23134dc6c55` vs `0a0eb06d4931`). Jiná minor verze Pythonu, dataset, segment, risk nastavení a vědecké balíky zůstávají tvrdé.
+
+Chybějící křivku lze obnovit bez nového běhu: spusť zachycený zdroj `experiments/runs/<id>/source/experiment.py _worker <request.json> <round1.csv> logs/experiments/<id>` s `PYTHONHASHSEED=<seed>` a cwd v `source/`; dashboard výsledek přijme jen při shodě SHA-256 s outcome.
+
 Lokální logy dashboard hledá ve svém `logs/experiments/<run>`, v omezené absolutní cestě původního workeru a v `--logs-root`. Přijme je jen při shodě SHA-256 s outcome. Chybějící nebo poškozené logy neodstraní výsledné metriky. Symlinky, traversal, nekonečná čísla a nadlimitní soubory se odmítají.
 
 Ověření:
