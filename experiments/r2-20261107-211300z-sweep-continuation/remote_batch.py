@@ -70,7 +70,7 @@ def main():
                 job = response['job']
                 break
             except urllib.error.HTTPError as error:
-                if error.code != 409:
+                if error.code not in (409, 429, 502, 503, 504):  # gateway errors seen while the runner is saturated
                     raise RuntimeError(f'Upload rejected with HTTP {error.code}') from None
                 time.sleep(10)
             except Exception as error:

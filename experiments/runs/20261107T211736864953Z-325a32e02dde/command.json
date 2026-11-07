@@ -1,0 +1,14 @@
+{
+  "transport": "HTTPS",
+  "method": "POST",
+  "route": "/jobs",
+  "headers": {
+    "Content-Type": "text/x-python",
+    "X-Member": "Padi142",
+    "X-Model": "claude-opus-5-5",
+    "X-Reasoning-Effort": "high",
+    "X-Hypothesis": "r2-20261107-211300z-sweep-continuation: q300-w0-h1000-sh0p5; frozen sweep-continuation grid"
+  },
+  "source_sha256": "e635471278a0a8bd6ea73f12f996b36583514b11c481e45869330934c7732abf",
+  "secret_url": "intentionally omitted"
+}
