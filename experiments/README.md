@@ -22,6 +22,10 @@ Registrované technické experimenty sú uvedené nižšie. Štartovacie príkla
 | [r0-20261107-114016z-order-lifecycle](r0-20261107-114016z-order-lifecycle/README.md) | Lifecycle kontrakt; parent: nový kód; baseline: engine + očekávané stavy | `experiments/r0-20261107-114016z-order-lifecycle` | planned / pending | not run | — |
 | [r0-20261107-114016z-validation-harness](r0-20261107-114016z-validation-harness/README.md) | Validation harness; baseline: template 02a8a82 | experiments/r0-20261107-114016z-validation-harness | planned / pending | not run | — |
 
+| [r0-20261107-114421z-queue-persistence](r0-20261107-114421z-queue-persistence/README.md) | queue-persistence; parent: nová implementace; baseline: maker 03 pending | `experiments/r0-20261107-114421z-queue-persistence` | planned / pending | not run | — |
+
+| [r0-20261107-114421z-queue-conditioned-cancel](r0-20261107-114421z-queue-conditioned-cancel/README.md) | queue-conditioned-cancel; parent: nová implementace; baseline: maker 03 pending | `experiments/r0-20261107-114421z-queue-conditioned-cancel` | planned / pending | not run | — |
+
 Pre nový riadok použi tento formát a nahraď všetky zástupné hodnoty:
 
 ```markdown
