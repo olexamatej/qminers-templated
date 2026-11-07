@@ -14,8 +14,8 @@ DAG: T17; tracking: runner; parent: research/next_round_campaign_20261107. Jedin
 
 ## 2. Mechanismus a ověření
 
-planned; not run. Implementace, přesné parametry a ověření budou připojeny před měřením. Engine 5 ms, FIFO, explicitní fees 0, public depth 20; flat-cold-start-market-history-eof-drain-v1. Pending cancel rezervuje kapacitu až do potvrzení.
+T17.prepare dokončeno a nezávisle ověřeno koordinátorem: 2 syntetické testy skutečného enginu prošly. [Handoff](handoff.json), [testy](test_analysis.py). Strategie je byte-identická starter template (SHA-256 f6513d77cd9d83a6e5f8ab817ea196aa678b5ec6431f287872724da76ed9d2f3). V řízeném replayi cash/inventory/PnL/penalty/fills/volume přesně 0. Jde jen o technickou kontrolu; Round 1 měření čeká na D08. Engine 5 ms, FIFO, explicitní fees 0, public depth 20; flat-cold-start-market-history-eof-drain-v1. Pending cancel rezervuje kapacitu až do potvrzení.
 
 ## 3. Výsledky a rozhodnutí
 
-not run / pending. Zdrojové request/outcome zůstanou v trackeru, analytické malé výstupy v tomto reportu. Žádné tvrzení o unseen výhodě.
+completed / archive (technická baseline, žádná obchodní výhoda). [Request](../runs/20261107T122828140921Z-bffc725b80ee/request.json), [outcome](../runs/20261107T122828140921Z-bffc725b80ee/outcome.json), [zmrazený source](../runs/20261107T122828140921Z-bffc725b80ee/source/experiments/r1-20261107-121500z-t17/strategy.py). Celý train: 2 646 627 eventů. PnL=0, cash=0, inventory=0, penalty=0, fills=0, own_fill_events=0, traded_volume=0, sampled drawdown=0. Účetní kontrola supported; nejistota o obchodní výhodě se zde nehodnotí. Runtime 15.733 s, actual_end_us=last_market_event_us=7199997241. Kandidát r1-20261107-121500z-t17-C001; engine5ms/FIFO/fees0/public20, flat-cold-start-market-history-eof-drain-v1. Žádný validation/test. Další test: T18 vůči této baseline při shodném kontextu.

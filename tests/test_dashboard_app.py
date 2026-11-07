@@ -133,3 +133,94 @@ class AppTests(Fixture):
             path.unlink()
         response = callback(self.client, self.app)
         self.assertIn('není registrovaný dataset', json.dumps(response, ensure_ascii=False))
+
+    def test_cleanup_table_disclosures_and_tab_specific_controls(self):
+        self.make_run('failed', status='failed')
+        response = callback(self.client, self.app)
+        content = response['content']['children']
+        def nodes(value):
+            if isinstance(value, dict):
+                yield value
+                yield from nodes(value.get('props', value).get('children'))
+            elif isinstance(value, list):
+                for item in value:
+                    yield from nodes(item)
+        disclosures = [n for n in nodes(content) if n.get('type') == 'Details']
+        archive = next(n for n in disclosures if 'Chyby a nedokončené' in json.dumps(n, ensure_ascii=False))
+        self.assertFalse(archive['props'].get('open', False))
+        self.assertIn('failed', json.dumps(archive))
+        table = next(n for n in nodes(content) if n.get('type') == 'Table')
+        self.assertNotIn('failed', json.dumps(table))
+        self.assertNotIn('Δ baseline', json.dumps(table))
+        self.assertEqual(response['market-controls']['style'], {'display': 'none'})
+        self.assertEqual(response['baseline-control']['style'], {})
+        response = callback(self.client, self.app, '?tab=trh')
+        self.assertEqual(response['baseline-control']['style'], {'display': 'none'})
+        self.assertEqual(response['market-controls']['style'], {})
+
+    def test_cleanup_default_single_price_axis_and_line_switch(self):
+        from dashboard.market import DATASET
+        app = create_app(ROOT)
+        client = app.server.test_client()
+        search = encode({'dataset': DATASET, 'tab': 'trh'})
+        def figure(value):
+            if isinstance(value, dict):
+                if value.get('props', {}).get('id') == 'market-chart':
+                    return value['props']['figure']
+                return figure(value.get('props', value).get('children'))
+            if isinstance(value, list):
+                return next((found for item in value if (found := figure(item))), None)
+        response = callback(client, app, search)
+        fig = figure(response['content'])
+        self.assertEqual([t['type'] for t in fig['data']], ['candlestick'])
+        self.assertEqual(len(fig['data'][0]['x']), 96)
+        self.assertNotIn('yaxis2', fig['layout'])
+        dataset = Sources(ROOT).datasets()[DATASET]
+        segment = next(s for s in dataset['segments'] if s['name'] == 'train')
+        self.assertEqual(fig['layout']['xaxis']['range'], [segment['start_us'] / 1e6, segment['end_us'] / 1e6])
+        self.assertFalse(fig['layout'].get('annotations'))
+        self.assertFalse(fig['layout']['showlegend'])
+        response = callback(client, app, search, trigger='price-mode.value', values={'price-mode': 'line'})
+        self.assertEqual([t['type'] for t in figure(response['content'])['data']], ['scatter'])
+        self.assertEqual(response['bucket-control']['style'], {'display': 'none'})
+        for bucket in ('30', '60', '300'):
+            response = callback(client, app, search, values={'candle': bucket})
+            self.assertEqual([t['type'] for t in figure(response['content'])['data']], ['candlestick'])
+
+    def test_cleanup_detail_one_pnl_chart_and_visible_penalty(self):
+        directory, request, outcome = self.make_run('risk')
+        outcome['metrics']['breach_penalty'] = 123
+        self.make_logs(directory, request, outcome)
+        response = callback(self.client, self.app, '?run=risk&baseline=a')
+        text = json.dumps(response['content'], ensure_ascii=False)
+        self.assertIn('Penalizace 123', text)
+        self.assertIn('Podrobnosti běhu', text)
+        self.assertNotIn('yaxis2', text)
+        self.assertIn('Kandidát', text)
+
+    def test_cleanup_split_control_resets_zoom_without_cross_split_delta(self):
+        response = callback(self.client, self.app, '?tab=trh&baseline=a&t0_us=1000000&t1_us=2000000',
+                            trigger='split.value', values={'split': 'validation'})
+        self.assertEqual(response['split']['value'], 'validation')
+        self.assertNotIn('t0_us', response['url']['search'])
+        response = callback(self.client, self.app, response['url']['search'], trigger='tab.value', values={'tab': 'experimenty'})
+        self.assertIn('Baseline je z train', json.dumps(response['content'], ensure_ascii=False))
+        self.assertNotIn('Δ baseline"', json.dumps(response['content'], ensure_ascii=False))
+
+    def test_cleanup_plotly_zoom_and_reset_on_both_charts(self):
+        key = next(k for k in self.app.callback_map if k.startswith('url.search@'))
+        for chart in ('market-chart', 'pnl-chart'):
+            def zoom(data):
+                return self.client.post('/_dash-update-component', json={
+                    'output': key, 'outputs': {'id': 'url', 'property': 'search'},
+                    'inputs': [{'id': name, 'property': 'relayoutData', 'value': data if name == chart else None}
+                               for name in ('market-chart', 'pnl-chart')],
+                    'state': [{'id': 'url', 'property': 'search', 'value': '?run=a&baseline=a'}],
+                    'changedPropIds': [chart + '.relayoutData']})
+            response = zoom({'xaxis.range[0]': 10, 'xaxis.range[1]': 20})
+            self.assertEqual(response.status_code, 200)
+            search = response.get_json()['response']['url']['search']
+            self.assertIn('t0_us=10000000', search)
+            self.assertIn('t1_us=20000000', search)
+            response = zoom({'xaxis.autorange': True})
+            self.assertNotIn('t0_us', response.get_json()['response']['url']['search'])

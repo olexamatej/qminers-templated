@@ -1,0 +1,71 @@
+{
+  "experiment_id": "r1-20261107-121500z-s12",
+  "nodes": [
+    "S12.prepare"
+  ],
+  "branch": "t3/trade-flow-diagnostic",
+  "source_commit": "6ec9dad76d0d608ad9d8546ed9a5384781cd74ef",
+  "registration_base_commit": "c13159c08a860e6be4c667e06ace19b14d3747c8",
+  "changed_paths": [
+    "experiments/r1-20261107-121500z-s12/analysis.py",
+    "experiments/r1-20261107-121500z-s12/test_analysis.py",
+    "experiments/r1-20261107-121500z-s12/analysis-schema.md",
+    "experiments/r1-20261107-121500z-s12/handoff.json"
+  ],
+  "source_hashes": {
+    "analysis.py": "fa2079e563c2140a34dfe21a32fbad1b162944a635823aaaac6410c136636f2f",
+    "test_analysis.py": "3381fe3ec07c5182ea1359e399b500dff3976302058b5badf3bf6eb35513999e",
+    "analysis-schema.md": "5664b8ec84d948b7e3a06b472cbea4ffbafd8747217839bb395a9f731ed2d260"
+  },
+  "verification": [
+    {
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python -m unittest -v test_analysis",
+      "working_directory": "/home/dev/.t3/worktrees/qminers-templated/t3-5c7cf7d4/experiments/r1-20261107-121500z-s12",
+      "result": "PASS: 9 tests, 0 failures, synthetic fixtures only."
+    },
+    {
+      "command": "python3 /home/dev/.agents/skills/feature-verification/scripts/workspace_preflight.py inspect --repo \"$PWD\" --expect-root /home/dev/.t3/worktrees/qminers-templated/t3-5c7cf7d4 --expect-branch t3/trade-flow-diagnostic",
+      "working_directory": "/home/dev/.t3/worktrees/qminers-templated/t3-5c7cf7d4",
+      "result": "PASS: observed expected root and branch, HEAD c13159c08a860e6be4c667e06ace19b14d3747c8, clean before edits."
+    },
+    {
+      "command": "git diff --cached --check",
+      "working_directory": "/home/dev/.t3/worktrees/qminers-templated/t3-5c7cf7d4",
+      "result": "PASS: no whitespace errors in the implementation commit."
+    },
+    {
+      "command": "/home/dev/projects/personal/qminers-templated/.venv/bin/python -m json.tool handoff.json",
+      "working_directory": "/home/dev/.t3/worktrees/qminers-templated/t3-5c7cf7d4/experiments/r1-20261107-121500z-s12",
+      "result": "PASS: handoff parses as JSON."
+    }
+  ],
+  "artifact_schema": {
+    "input_adapter_fields": [
+      "timestamp_us",
+      "mid",
+      "mid_source_us",
+      "mid_missing",
+      "market_market_signed_trade_volume_cumulative",
+      "market_market_trade_source_us",
+      "market_market_trade_missing"
+    ],
+    "output": "One row per train grid timestamp with block_id, a masked 5-second signed cumulative difference C(t)-C(t-5s), and masked mid-change labels at 100ms, 1s, and 5s. Labels cannot cross the supplied block boundary or locked train end. See analysis-schema.md for field semantics.",
+    "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+    "economic_interval_us": [
+      8661,
+      7200000000
+    ],
+    "serialization": "No D02 artifact was available during S12.prepare; these are adapter names, not a claim about D02 serialized column names."
+  },
+  "missing_prerequisites": [
+    "The immutable D02 train grid artifact and its serialized schema have not arrived; reconcile the adapter against that artifact before measurement.",
+    "The campaign has not supplied frozen sub-block boundaries. The helper accepts exact train partitions and was synthetically checked with two blocks; do not invent measurement blocks.",
+    "Upstream exclusion of matches involving user-owned orders is a D02 artifact property and has not been verified against actual data. S12 requires the market-market cumulative field and does not consume raw user trades."
+  ],
+  "conclusion": "S12.prepare is implemented and passed synthetic causal/window/schema checks. No dataset cache was restored, no tape was scanned, and no economic measurements or PnL were produced.",
+  "limitations": [
+    "D02 serialization, cumulative ownership filtering, and frozen block boundaries remain unverified.",
+    "Synthetic tests establish the helper's local behavior only; they do not establish predictive value or any trading result."
+  ],
+  "next_test": "After the immutable D02 artifact and block boundaries are delivered, run one adapter integration test on the train artifact that verifies the market-market ownership field and checks every frozen block and all three horizons; do not use validation or test data."
+}

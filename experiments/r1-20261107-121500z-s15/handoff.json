@@ -1,0 +1,95 @@
+{
+  "experiment_id": "r1-20261107-121500z-s15",
+  "dag_nodes": ["S15.prepare"],
+  "branch": "t3/analyze-queue-replenishment",
+  "source_commit": "93ba54a51710fd7f984f89821b0bee8af8570e21",
+  "changed_paths": [
+    "experiments/r1-20261107-121500z-s15/analysis.py",
+    "experiments/r1-20261107-121500z-s15/test_analysis.py",
+    "experiments/r1-20261107-121500z-s15/analysis_schema.md",
+    "experiments/r1-20261107-121500z-s15/handoff.json"
+  ],
+  "verification": [
+    {
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python -m unittest -v test_analysis.py",
+      "working_directory": "experiments/r1-20261107-121500z-s15",
+      "result": "PASS: 7 tests, 0 failures; synthetic fixtures only."
+    },
+    {
+      "command": "git diff --cached --check",
+      "working_directory": "repository root",
+      "result": "PASS: no whitespace errors in staged implementation files."
+    }
+  ],
+  "artifact_schema": {
+    "documentation": "experiments/r1-20261107-121500z-s15/analysis_schema.md",
+    "consumer_inputs": {
+      "grid": [
+        "time_us",
+        "source_time_us",
+        "mid",
+        "bid_qty",
+        "ask_qty",
+        "forward_mid_100ms",
+        "forward_mid_1000ms",
+        "forward_mid_5000ms",
+        "label_source_100ms_us",
+        "label_source_1000ms_us",
+        "label_source_5000ms_us"
+      ],
+      "event_records": [
+        "event_time_us",
+        "row_index",
+        "operation",
+        "side",
+        "Cancel: effective_price, effective_volume, same-side best price before event",
+        "Insert: price, lifespan, rested_volume, same-side best price after event"
+      ],
+      "event_feature_rows": [
+        "time_us",
+        "event_source_time_us",
+        "flow_window_complete",
+        "cancel_bid_touch_qty",
+        "cancel_ask_touch_qty",
+        "replenish_bid_touch_qty",
+        "replenish_ask_touch_qty",
+        "per-side event counts"
+      ]
+    },
+    "comparison_output": {
+      "format": "JSON-serializable mapping",
+      "top_level": [
+        "schema_version",
+        "comparison",
+        "train_start_us",
+        "train_end_us",
+        "flow_window_us",
+        "warmup_fraction",
+        "evaluation_blocks",
+        "horizons"
+      ],
+      "per_horizon": [
+        "input_rows",
+        "out_of_sample_count",
+        "excluded_rows",
+        "baseline_mse",
+        "augmented_mse",
+        "paired_delta_mse",
+        "block_uncertainty",
+        "blocks"
+      ]
+    }
+  },
+  "missing_prerequisites": [
+    "The committed D02 expected grid does not contain event-level effective cancellation quantities, actual rested insertion quantities, or pre/post touch prices.",
+    "The immutable D02 artifact has not arrived; its concrete field names and missingness encoding need an adapter mapping.",
+    "No raw event data was read and no economic measurement was run."
+  ],
+  "conclusion": "S15.prepare is implemented and locally checked. The analysis counts only past touch cancellations and G-order volume that actually rested at the post-event touch; it never uses later order lifetime. It prepares identical-row expanding OLS comparisons of touch imbalance against touch imbalance plus cancellation/replenishment at 100 ms, 1 s, and 5 s, with counts and descriptive block uncertainty. No prediction result, PnL, strategy result, or economic conclusion is available until the D02 artifact satisfies the documented schema.",
+  "limitations": [
+    "The preparation was exercised only with synthetic fixtures, not the Round 1 train artifact.",
+    "The block interval uses a normal approximation and is descriptive, not a significance claim.",
+    "The expected D02 adapter field names are provisional because the immutable artifact schema is not yet available."
+  ],
+  "next_test": "When the immutable D02 train artifact arrives, map its fields once, run this analysis only on train rows, and verify all three horizon counts and block outputs against the same touch-only baseline rows; reject any source time outside [8661,7200000000) or later than its as-of grid time."
+}

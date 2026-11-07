@@ -1,0 +1,13 @@
+test_depth_aggregates_price_levels_and_public_tick_cutoff (research.round1_execution_20261107.test_causal.CausalTests.test_depth_aggregates_price_levels_and_public_tick_cutoff) ... ok
+test_equal_timestamp_fifo_source_and_missingness (research.round1_execution_20261107.test_causal.CausalTests.test_equal_timestamp_fifo_source_and_missingness) ... ok
+test_future_inside_interval_cannot_change_earlier_features (research.round1_execution_20261107.test_causal.CausalTests.test_future_inside_interval_cannot_change_earlier_features) ... ok
+test_generated_histories_engine_and_conservation (research.round1_execution_20261107.test_causal.CausalTests.test_generated_histories_engine_and_conservation) ... ok
+test_interval_rejects_unbounded_and_reserve (research.round1_execution_20261107.test_causal.CausalTests.test_interval_rejects_unbounded_and_reserve) ... ok
+test_ofi_known_anchor_and_invalid_transition_count (research.round1_execution_20261107.test_causal.CausalTests.test_ofi_known_anchor_and_invalid_transition_count) ... ok
+test_prefix_book_reconstructed_but_not_emitted_as_train_events (research.round1_execution_20261107.test_causal.CausalTests.test_prefix_book_reconstructed_but_not_emitted_as_train_events) ... ok
+test_suffix_invariance_and_no_excluded_economic_parsing (research.round1_execution_20261107.test_causal.CausalTests.test_suffix_invariance_and_no_excluded_economic_parsing) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.317s
+
+OK
