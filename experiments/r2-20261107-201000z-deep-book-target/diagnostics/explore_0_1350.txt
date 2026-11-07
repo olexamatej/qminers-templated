@@ -1,0 +1,151 @@
+samples 5334 step 0.25s span 1350s
+
+=== target: mid change over next 5s (ticks), sd 4.390 ===
+l1                                 pearson +0.0392  spearman +0.0586
+d1-5w1.0                           pearson +0.0022  spearman -0.0158
+d1-10w1.0                          pearson -0.0033  spearman -0.0167
+d1-20w1.0                          pearson -0.0033  spearman -0.0181
+d1-5w0.7                           pearson +0.0007  spearman -0.0157
+d1-10w0.7                          pearson -0.0012  spearman -0.0158
+d1-20w0.7                          pearson -0.0011  spearman -0.0159
+d1-10w0.9                          pearson -0.0029  spearman -0.0165
+d1-20w0.93                         pearson -0.0025  spearman -0.0172
+d2-6w0.8                           pearson +0.0024  spearman -0.0290
+d2-11w0.8                          pearson -0.0021  spearman -0.0310
+d2-21w0.8                          pearson -0.0020  spearman -0.0314
+all1-20                            pearson -0.0033  spearman -0.0181
+tot                                pearson +0.0144  spearman +0.0206
+walldiff                           pearson -0.0190  spearman -0.0060
+wallimb                            pearson -0.0026  spearman -0.0163
+wallmin                            pearson +0.0710  spearman -0.0400
+sizeimb                            pearson -0.0033  spearman -0.0181
+depthlog                           pearson +0.0086  spearman +0.0206
+l1D5                               pearson +0.0176  spearman +0.0179
+l1D30                              pearson +0.0337  spearman +0.0553
+d1-5w1.0D5                         pearson +0.0081  spearman -0.0115
+d1-5w1.0D30                        pearson -0.0015  spearman -0.0223
+d1-10w1.0D5                        pearson +0.0033  spearman -0.0100
+d1-10w1.0D30                       pearson -0.0036  spearman -0.0198
+d1-20w1.0D5                        pearson -0.0001  spearman -0.0116
+d1-20w1.0D30                       pearson -0.0028  spearman -0.0196
+d1-5w0.7D5                         pearson +0.0060  spearman -0.0117
+d1-5w0.7D30                        pearson -0.0004  spearman -0.0215
+d1-10w0.7D5                        pearson +0.0051  spearman -0.0108
+d1-10w0.7D30                       pearson -0.0010  spearman -0.0203
+d1-20w0.7D5                        pearson +0.0050  spearman -0.0109
+d1-20w0.7D30                       pearson -0.0008  spearman -0.0204
+d1-10w0.9D5                        pearson +0.0040  spearman -0.0102
+d1-10w0.9D30                       pearson -0.0029  spearman -0.0201
+d1-20w0.93D5                       pearson +0.0022  spearman -0.0110
+d1-20w0.93D30                      pearson -0.0022  spearman -0.0199
+d2-6w0.8D5                         pearson +0.0184  spearman -0.0000
+d2-6w0.8D30                        pearson -0.0173  spearman -0.0383
+d2-11w0.8D5                        pearson +0.0137  spearman -0.0014
+d2-11w0.8D30                       pearson -0.0207  spearman -0.0403
+d2-21w0.8D5                        pearson +0.0133  spearman -0.0011
+d2-21w0.8D30                       pearson -0.0204  spearman -0.0402
+all1-20D5                          pearson -0.0001  spearman -0.0116
+all1-20D30                         pearson -0.0028  spearman -0.0196
+totD5                              pearson +0.0103  spearman -0.0032
+totD30                             pearson +0.0210  spearman +0.0240
+walldiffD5                         pearson -0.0470  spearman -0.0091
+walldiffD30                        pearson -0.0077  spearman +0.0132
+wallimbD5                          pearson +0.0017  spearman -0.0111
+wallimbD30                         pearson +0.0050  spearman -0.0152
+wallminD5                          pearson -0.0339  spearman -0.0289
+wallminD30                         pearson +0.0491  spearman -0.0256
+sizeimbD5                          pearson -0.0001  spearman -0.0116
+sizeimbD30                         pearson -0.0028  spearman -0.0196
+depthlogD5                         pearson +0.0094  spearman -0.0044
+depthlogD30                        pearson +0.0123  spearman +0.0224
+
+=== target: mid change over next 30s (ticks), sd 10.777 ===
+l1                                 pearson +0.0142  spearman +0.0147
+d1-5w1.0                           pearson -0.0382  spearman -0.0233
+d1-10w1.0                          pearson -0.0348  spearman -0.0220
+d1-20w1.0                          pearson -0.0329  spearman -0.0207
+d1-5w0.7                           pearson -0.0331  spearman -0.0194
+d1-10w0.7                          pearson -0.0322  spearman -0.0191
+d1-20w0.7                          pearson -0.0320  spearman -0.0189
+d1-10w0.9                          pearson -0.0344  spearman -0.0213
+d1-20w0.93                         pearson -0.0330  spearman -0.0205
+d2-6w0.8                           pearson -0.0508  spearman -0.0420
+d2-11w0.8                          pearson -0.0516  spearman -0.0425
+d2-21w0.8                          pearson -0.0514  spearman -0.0424
+all1-20                            pearson -0.0329  spearman -0.0207
+tot                                pearson -0.0351  spearman -0.0128
+walldiff                           pearson +0.0147  spearman -0.0275
+wallimb                            pearson -0.0217  spearman -0.0104
+wallmin                            pearson +0.1124  spearman -0.0750
+sizeimb                            pearson -0.0329  spearman -0.0207
+depthlog                           pearson -0.0402  spearman -0.0128
+l1D5                               pearson +0.0130  spearman +0.0140
+l1D30                              pearson +0.0033  spearman +0.0051
+d1-5w1.0D5                         pearson -0.0008  spearman -0.0041
+d1-5w1.0D30                        pearson -0.0183  spearman +0.0003
+d1-10w1.0D5                        pearson -0.0017  spearman -0.0047
+d1-10w1.0D30                       pearson -0.0142  spearman +0.0028
+d1-20w1.0D5                        pearson -0.0014  spearman -0.0047
+d1-20w1.0D30                       pearson -0.0117  spearman +0.0052
+d1-5w0.7D5                         pearson -0.0004  spearman -0.0044
+d1-5w0.7D30                        pearson -0.0136  spearman +0.0034
+d1-10w0.7D5                        pearson -0.0006  spearman -0.0048
+d1-10w0.7D30                       pearson -0.0123  spearman +0.0047
+d1-20w0.7D5                        pearson -0.0006  spearman -0.0048
+d1-20w0.7D30                       pearson -0.0120  spearman +0.0048
+d1-10w0.9D5                        pearson -0.0014  spearman -0.0048
+d1-10w0.9D30                       pearson -0.0139  spearman +0.0033
+d1-20w0.93D5                       pearson -0.0011  spearman -0.0046
+d1-20w0.93D30                      pearson -0.0122  spearman +0.0049
+d2-6w0.8D5                         pearson -0.0074  spearman -0.0097
+d2-6w0.8D30                        pearson -0.0366  spearman -0.0209
+d2-11w0.8D5                        pearson -0.0089  spearman -0.0112
+d2-11w0.8D30                       pearson -0.0362  spearman -0.0215
+d2-21w0.8D5                        pearson -0.0088  spearman -0.0113
+d2-21w0.8D30                       pearson -0.0357  spearman -0.0210
+all1-20D5                          pearson -0.0014  spearman -0.0047
+all1-20D30                         pearson -0.0117  spearman +0.0052
+totD5                              pearson +0.0079  spearman +0.0120
+totD30                             pearson -0.0206  spearman +0.0001
+walldiffD5                         pearson -0.0035  spearman -0.0309
+walldiffD30                        pearson +0.0233  spearman -0.0557
+wallimbD5                          pearson +0.0018  spearman -0.0030
+wallimbD30                         pearson +0.0026  spearman +0.0167
+wallminD5                          pearson +0.0219  spearman -0.0777
+wallminD30                         pearson +0.1013  spearman -0.0830
+sizeimbD5                          pearson -0.0014  spearman -0.0047
+sizeimbD30                         pearson -0.0117  spearman +0.0052
+depthlogD5                         pearson +0.0043  spearman +0.0112
+depthlogD30                        pearson -0.0290  spearman -0.0028
+
+=== incremental R2 over L1 block (l1, l1D5, l1D30) ===
+h5 + extra0: R2 0.00177 -> 0.00196  d=+0.188e-3
+h5 + extra1: R2 0.00177 -> 0.00203  d=+0.266e-3
+h5 + extra2: R2 0.00177 -> 0.00189  d=+0.126e-3
+h5 + extra3: R2 0.00177 -> 0.00197  d=+0.202e-3
+h5 + extra4: R2 0.00177 -> 0.00210  d=+0.336e-3
+h5 + extra5: R2 0.00177 -> 0.00194  d=+0.177e-3
+h5 + extra6: R2 0.00177 -> 0.00195  d=+0.178e-3
+h5 + extra7: R2 0.00177 -> 0.00181  d=+0.040e-3
+h5 + extra8: R2 0.00177 -> 0.00189  d=+0.125e-3
+h5 + extra9: R2 0.00177 -> 0.00178  d=+0.008e-3
+h30 + extra0: R2 0.00042 -> 0.00103  d=+0.604e-3
+h30 + extra1: R2 0.00042 -> 0.00100  d=+0.581e-3
+h30 + extra2: R2 0.00042 -> 0.00243  d=+2.011e-3
+h30 + extra3: R2 0.00042 -> 0.00060  d=+0.179e-3
+h30 + extra4: R2 0.00042 -> 0.00071  d=+0.292e-3
+h30 + extra5: R2 0.00042 -> 0.00056  d=+0.134e-3
+h30 + extra6: R2 0.00042 -> 0.00047  d=+0.045e-3
+h30 + extra7: R2 0.00042 -> 0.00098  d=+0.558e-3
+h30 + extra8: R2 0.00042 -> 0.00055  d=+0.127e-3
+h30 + extra9: R2 0.00042 -> 0.00215  d=+1.731e-3
+
+=== decile means: next-30s mid change by feature decile ===
+l1               -3.88 -2.85 -2.68 -3.17 -2.88 -3.93 -3.11 -2.64 -3.20 -2.44
+all1-20          -1.46 -2.47 -2.93 -4.42 -3.41 -2.74 -3.75 -3.09 -3.15 -3.34
+d1-20w0.7        -1.56 -2.19 -3.39 -4.05 -3.92 -2.72 -3.24 -2.95 -3.83 -2.93
+d2-21w0.8        -1.13 -2.18 -2.82 -2.99 -3.63 -3.80 -4.43 -4.18 -2.18 -3.43
+wallimb          -1.70 -2.63 -3.35 -3.09 -4.32 -3.26 -3.11 -3.44 -3.16 -2.71
+walldiff         -3.97 -2.60 -2.60 -2.60 -2.60 -2.60 -2.60 -2.60 -2.79 -5.07
+d1-20w0.7D30     -2.09 -4.11 -3.13 -3.28 -2.73 -1.86 -2.59 -2.85 -3.28 -3.67
+l1D30            -2.81 -2.43 -3.87 -3.61 -2.42 -3.07 -2.96 -2.51 -3.10 -2.80
