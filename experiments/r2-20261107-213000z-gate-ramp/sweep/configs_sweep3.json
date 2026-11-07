@@ -1,0 +1,13 @@
+[
+  {"name": "comb_r5M_c50_o135", "params": {"EDGE2": 1.0, "RAMP_US": 5000000, "RAMP_CAP0": 50, "VG_OFF_TH": 1.35}},
+  {"name": "ramp1M_c50",  "params": {"EDGE2": 1.0, "RAMP_US": 1000000,  "RAMP_CAP0": 50}},
+  {"name": "ramp25M_c50", "params": {"EDGE2": 1.0, "RAMP_US": 2500000,  "RAMP_CAP0": 50}},
+  {"name": "ramp25M_c75", "params": {"EDGE2": 1.0, "RAMP_US": 2500000,  "RAMP_CAP0": 75}},
+  {"name": "ramp5M_c75",  "params": {"EDGE2": 1.0, "RAMP_US": 5000000,  "RAMP_CAP0": 75}},
+  {"name": "ramp5M_c100", "params": {"EDGE2": 1.0, "RAMP_US": 5000000,  "RAMP_CAP0": 100}},
+  {"name": "ramp15M_c75", "params": {"EDGE2": 1.0, "RAMP_US": 15000000, "RAMP_CAP0": 75}},
+  {"name": "offth145",    "params": {"EDGE2": 1.0, "VG_OFF_TH": 1.45}},
+  {"name": "offth090",    "params": {"EDGE2": 1.0, "VG_OFF_TH": 0.9}},
+  {"name": "comb_r5M_c75_o135", "params": {"EDGE2": 1.0, "RAMP_US": 5000000, "RAMP_CAP0": 75, "VG_OFF_TH": 1.35}},
+  {"name": "comb_r25M_c75_o120", "params": {"EDGE2": 1.0, "RAMP_US": 2500000, "RAMP_CAP0": 75, "VG_OFF_TH": 1.2}}
+]
