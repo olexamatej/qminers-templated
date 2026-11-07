@@ -146,7 +146,7 @@ Draft `/tmp/candidate.json`:
 
 ```bash
 .venv/bin/python experiment.py candidate --file /tmp/candidate.json
-.venv/bin/python experiment.py run --config experiments/configs/r1-example-C001.json --split train
+.venv/bin/python experiment.py run --config experiments/configs/r1-example-C001.json --split train --legacy-replay
 # Z výstupu vezmi nové run ID:
 .venv/bin/python experiment.py run --from <train-run-id> --split validation
 .venv/bin/python experiment.py note --run <run-id> --conclusion inconclusive \
@@ -158,6 +158,8 @@ Draft `/tmp/candidate.json`:
 
 Před tuningem stanov hlavní metriku, velikost pozic a limit propadu. Pro Round 1 platil [týmový plán](../research/next_round_campaign_20261107/PLAN.cs.md): **nejvýše 12 unikátních konfigurací celkem na validation**; pro Round 2 drž stejný strop, dokud tým neurčí jiný, nikoli limit vynucovaný CLI nebo statistická záruka. Každá ruční změna pravidla je pokus i bez ML tréninku. Uchovej všechny výsledky včetně chyb; reportuj baseline na stejném splitu, risku a účetním režimu. Vybraný zmrazený kandidát projde zvláštním `final` popsaným níže. `run --split check` patří pouze ke staré historické registraci, která takový blok má.
 
+Nový vývoj i baseline vždy měř přes expanding walk-forward na aktuálním Round 2 train. Výše uvedený single-window příklad je pouze historická reprodukce; `--legacy-replay` není alternativa pro nový výzkum. Před samostatnou validation zmraz konkrétní model — walk-forward batch nelze přímo použít jako `--from`.
+
 ## Účet a čas
 
 Náhodné řádky míchají minulost s budoucností a rozbijí rekonstrukci knihy. Zde jsou časové bloky. Před jejich začátkem engine přehraje starší market historii pro správnou knihu a FIFO, bez callbacků strategie a obchodování. Strategie i účet začínají znovu: cash 0, inventory 0, žádné vlastní objednávky. Příznaky se zahřívají až uvnitř měřeného úseku; čekání se počítá do výsledku.
@@ -166,7 +168,7 @@ Za koncem bloku se nepoužijí další market eventy. Zachovává se původní E
 
 Pro ML patří scaler, výběr příznaků i fit modelu **jen na train**. Např. label „cena za 5 s“ u příkladu z času 99 s nesmí do train končícího v 100 s: potřebuje budoucnost do 104 s. Vyřaď každý příklad, jehož skutečný konec labelu dosáhne dalšího bloku; u proměnlivých horizontů kontroluj skutečný konec každého labelu. Runner labely nezná a purge za tebe neprovede.
 
-Walk-forward lze předem naplánovat **uvnitř train**: fit na starším prefixu → skóre na následujícím bloku → posunout čas vpřed, znovu fit pouze na tehdejší minulosti. Předchozí bloky mohou později vstoupit do fitu. Počet kroků a horizonty zapiš před výsledky, na každé hranici purge; validation a test tím nevyčerpej. Centrální evaluátor nyní podporuje expanding, rolling a purged K-fold; volby a omezení fit adaptérů jsou v [návodu k trénování](TRAINING.cs.md). Výchozí walk-forward je dostupný bez `--split`; explicitní `--split` zachovává původní single-window cestu.
+Walk-forward lze předem naplánovat **uvnitř train**: fit na starším prefixu → skóre na následujícím bloku → posunout čas vpřed, znovu fit pouze na tehdejší minulosti. Předchozí bloky mohou později vstoupit do fitu. Počet kroků a horizonty zapiš před výsledky, na každé hranici purge; validation a test tím nevyčerpej. Centrální evaluátor nyní podporuje expanding, rolling a purged K-fold; volby a omezení fit adaptérů jsou v [návodu k trénování](TRAINING.cs.md). Výchozí walk-forward je dostupný bez `--split`; historická train/check reprodukce vyžaduje explicitní `--split` a `--legacy-replay`.
 
 ## Final a soutěžní skóre
 

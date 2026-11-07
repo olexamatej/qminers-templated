@@ -21,7 +21,7 @@ MARKET_ONLY = (HEADER + '0,Insert,b,B,10,100,G\n0,Insert,a,A,10,102,G\n'
 @unittest.skipUnless(NATIVE, 'native engine is not built')
 class NativeTrendTradeTests(unittest.TestCase):
     def replay(self, module, path, *, pending=False, observe=False, log_dir=None):
-        strategy = load_strategy_from_file(ROOT / 'strategies' / 'trend_follower.py')
+        strategy = load_strategy_from_file(ROOT / 'strategies' / 'archive' / 'round1' / 'trend_follower.py')
         strategy._order_in_flight = True
         if pending:
             strategy._current_order_side = Side.BUY

@@ -41,9 +41,9 @@ class AlignmentReplay(unittest.TestCase):
                 replay.original_source(root, config)
 
     def test_resolved_settings_expose_dataclass_risk_and_inventory_constants(self):
-        result = replay.effective_parameters(ROOT, 'strategies/signal_taker.py', {})
+        result = replay.effective_parameters(ROOT, 'strategies/archive/round1/signal_taker.py', {})
         self.assertEqual(result['resolved_strategy_settings']['dataclasses']['params']['max_position'], 60)
-        result = replay.effective_parameters(ROOT, 'strategies/inventory_market_maker.py', {})
+        result = replay.effective_parameters(ROOT, 'strategies/archive/round1/inventory_market_maker.py', {})
         self.assertEqual(result['resolved_strategy_settings']['class_constants']['LOT_SIZE'], 200)
         self.assertEqual(result['resolved_strategy_settings']['class_constants']['MAX_POSITION'], 100)
 

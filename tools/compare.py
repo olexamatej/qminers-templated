@@ -1,7 +1,7 @@
 """Backtest several strategies on several data files in parallel and print one comparison table.
 
     uv run python tools/compare.py -s strategies/*.py -d data/*.csv
-    uv run python tools/compare.py -s strategies/market_maker.py -d data/sample.csv \
+    uv run python tools/compare.py -s strategies/archive/round1/market_maker.py -d data/sample.csv \
         --set edge=0.5,1,2 --set flow_skew=0,0.1
 
 `--start/--end SECONDS` replay only that window of the tape: the engine rebuilds the book

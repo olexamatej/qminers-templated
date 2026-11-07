@@ -1,6 +1,6 @@
 # Qminers trading hackathon starter
 
-Nový výzkum: [key findings](experiments/KEY_FINDINGS.cs.md), [aktivní modely](experiments/README.md#aktivní-modely) a [výchozí walk-forward evaluátor](experiments/WALK_FORWARD.cs.md). Historické experimenty zůstávají v archivu katalogu.
+Nový výzkum: [key findings](experiments/KEY_FINDINGS.cs.md), [aktivní modely](experiments/README.md#aktivní-modely) a [výchozí walk-forward evaluátor](experiments/WALK_FORWARD.cs.md). Historické experimenty zůstávají v archivu katalogu. [Co bylo fyzicky uklizeno a jak obnovit archiv](docs/ROUND1_ARCHIVE.cs.md).
 
 **Start with [CORE_KNOWLEDGE.md](CORE_KNOWLEDGE.md)** for essential competition rules, exchange mechanics, submission limits and known discrepancies.
 
@@ -30,7 +30,7 @@ uv sync                                        # Python 3.13 and everything else
 gzip -dk data/round2.csv.gz                     # retain the archive; simulator reads plain CSV
 ```
 
-The current input is the Round 2 public tape `data/round2.csv.gz` (2,193,064 events, 100 minutes), supplied by Matyas on November 7, 2026. **[Round 2 splits are locked](experiments/ROUND2_SPLITS.cs.md): train before 3600 s, validation 3600–4800 s, test from 4800 s. Use the experiment runner; do not inspect/backtest the full tape while the test is reserved.** The Round 1 tape is archived as `data/archive/round1_ARCHIVED_DO_NOT_USE.csv.gz`; don't use it for new work. See [CORE_KNOWLEDGE.md](CORE_KNOWLEDGE.md) for file hashes and historical dataset details. `strategies/trend_follower.py` is a simple trend-following example with a known order-lifecycle issue documented in the core knowledge; it is not a validated baseline. Official rounds use recorded market data.
+The current input is the Round 2 public tape `data/round2.csv.gz` (2,193,064 events, 100 minutes), supplied by Matyas on November 7, 2026. **[Round 2 splits are locked](experiments/ROUND2_SPLITS.cs.md): train before 3600 s, validation 3600–4800 s, test from 4800 s. Use the experiment runner; do not inspect/backtest the full tape while the test is reserved.** The Round 1 tape is archived as `data/archive/round1_ARCHIVED_DO_NOT_USE.csv.gz`; don't use it for new work. See [CORE_KNOWLEDGE.md](CORE_KNOWLEDGE.md) for file hashes and historical dataset details. `strategies/archive/round1/trend_follower.py` is a simple trend-following example with a known order-lifecycle issue documented in the core knowledge; it is not a validated baseline. Official rounds use recorded market data.
 
 ## Generating event tapes and training snapshots
 
@@ -121,7 +121,7 @@ Submissions run on Python 3.13 with numpy 2.5.4, pandas 3.0.6, scipy 1.18.1 and 
 ## Submitting a strategy
 
 ```bash
-python3 submit_strategy.py strategies/trend_follower.py
+python3 submit_strategy.py strategies/hybrid_mm_hb5.py
 ```
 
 Paste your arena bearer token at the hidden prompt, or set `QMINERS_TOKEN` in
@@ -136,10 +136,10 @@ avoid queuing a duplicate evaluation.
 ## Running a backtest
 
 ```bash
-uv run --no-sync python experiment.py run --config experiments/configs/<candidate-id>.json --split train
+uv run --no-sync python experiment.py run --config experiments/configs/<candidate-id>.json
 ```
 
-First register your hypothesis/candidate using the [workflow](experiments/WORKFLOW.cs.md). The runner returns a new run ID, stores immutable inputs/results in `experiments/runs/<run-id>/`, and writes full local logs plus `pnl.csv` to `logs/experiments/<run-id>/`. PnL includes cash, terminal inventory markout and penalties. The underlying `exchange-simulator` CLI can replay a whole tape, so use the runner's locked segments for Round 2.
+First register your hypothesis/candidate using the [workflow](experiments/WORKFLOW.cs.md). The runner returns a new run ID, stores immutable inputs/results in `experiments/runs/<run-id>/`, and writes full local logs plus `pnl.csv` to `logs/experiments/<run-id>/`. PnL includes cash, terminal inventory markout and penalties. The underlying `exchange-simulator` CLI can replay a whole tape, so use the runner's five expanding walk-forward folds inside the current round's locked train segment (Round 2). Single-window train/check reproduction requires `--legacy-replay`; validation and final are separate frozen-candidate confirmations.
 
 ## Optional native backtests
 
@@ -177,7 +177,7 @@ To compare strategies or sweep a strategy's `params` dataclass over every data f
 
 ```bash
 uv run python tools/compare.py -s strategies/*.py -d data/*.csv
-uv run python tools/compare.py -s strategies/market_maker.py -d data/*.csv --set edge=1,2,3 --set flow_skew=0,0.5
+uv run python tools/compare.py -s strategies/archive/round1/market_maker.py -d data/*.csv --set edge=1,2,3 --set flow_skew=0,0.5
 ```
 
 For an out-of-sample check, tune on a prefix of the tape and add `--after SECONDS` on the full tape: it reports the PnL earned after that point only.

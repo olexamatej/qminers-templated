@@ -62,6 +62,11 @@ class Catalog(unittest.TestCase):
         catalog(self.root,write=True)
         self.assertIn('[incumbent](../strategies/model.py)', self.index.read_text())
         self.assertEqual(catalog(self.root),[])
+        stray = source.parent / 'forgotten-prototype.py'
+        stray.write_text('unregistered prototype\n')
+        with self.assertRaisesRegex(ValueError,'Non-active models'):
+            catalog(self.root)
+        stray.unlink()
         source.write_text('source version two\n')
         with self.assertRaisesRegex(ValueError,'identity changed'):
             catalog(self.root)

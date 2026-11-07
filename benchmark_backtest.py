@@ -69,7 +69,7 @@ def run(strategy, backtest, python, trace=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--strategy', type=Path, default=Path('strategies/trend_follower.py'))
+    parser.add_argument('--strategy', type=Path, default=Path('strategies/archive/round1/trend_follower.py'))
     parser.add_argument('--backtest', type=Path, required=True)
     parser.add_argument('--repeats', type=int, default=3)
     parser.add_argument('--trace', action='store_true', help='Also compare every public and private callback')

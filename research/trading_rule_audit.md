@@ -27,7 +27,7 @@ though the exchange accepts some larger potential positions.
   [dated public-rule evidence](/home/lufy/hackathons/qminers/wiki/wiki/sources/arena-public-rules-2026.md).
 - Current local source: [matching engine](../simulator/simulator.py),
   [CLI limits](../simulator/main.py), and
-  [market maker](../strategies/inventory_market_maker.py).
+  [market maker](../strategies/archive/round1/inventory_market_maker.py).
 
 ## Verified mechanics and their implications
 
