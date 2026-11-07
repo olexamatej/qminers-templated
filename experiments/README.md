@@ -119,3 +119,9 @@ Nový výsledek patří do nového běhu nebo navazujícího experimentu. Strate
 - [Opětovná kontrola nahrazeného datasetu](../research/data_recheck_20261107/REPORT.cs.md).
 
 Tyto podklady vznikly před současnou sérií experimentů. Nejde o dodatečně zaregistrované pokusy Round 1.
+
+## Dodatečná registrovaná logová diagnostika
+
+| Experiment | Hypotéza / baseline | Větev | Stav | Výsledek | Doporučení |
+|---|---|---|---|---|---|
+| [r1-20261107-125500z-r30m](r1-20261107-125500z-r30m/README.md) | R30M: skutečné fill markouty; parent R30/T18 | vlastní delegovaná větev | registered / pending | not run | — |
