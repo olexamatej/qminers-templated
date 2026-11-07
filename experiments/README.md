@@ -2,6 +2,8 @@
 
 Toto je centrálny rozcestník na `main`. Pred novým pokusom prejdi súvisiace metódy, ich výsledky a dôvody neúspechu. Pravidlá súťaže sú v [CORE_KNOWLEDGE.md](../CORE_KNOWLEDGE.md); pracovný postup v [AGENTS.md](../AGENTS.md) a v [skille market-experiment](../skills/market-experiment/SKILL.md).
 
+**Aktuální Round 1 je zamknutý:** [hranice a pravidla](ROUND1_SPLITS.cs.md), [manifest `362e8208…`](datasets/362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940.json). Train do 7200 s, validation 7200–9600 s, test od 9600 s. Test je rezervovaný; zatím žádná celosouborová cenová analýza ani strategie přes celý Round 1. Starý `dd4e00…` je vývojová historická páska, nikoli Round 1.
+
 **Praktické spouštění a zamknuté splity:** [návod k append-only runneru](WORKFLOW.cs.md). Reporty a tento katalog zůstávají lidským rozcestníkem; `experiment.py` ukládá strojové záznamy, které z reportu pouze odkazujeme. Neměnné revize hypotéz mají stejné ID jako report; kandidáti odkazují na konkrétní revizi, běhy na kandidáta. Důvod změny a výsledky motivující další revizi se uchovají. Katalog není druhý nezávislý seznam běhů.
 
 Rychlá smyčka: `experiment.py doctor` → `new <id> --dataset <hash>` → vyplnit a registrovat drafty → `run` → `compare <run-id> --baseline <run-id>` → `note`. `compare --json` slouží agentům; běhy na jiných podmínkách odmítne. Registrace reportu na main a vlastní větev pro strategii zůstávají podle skillu.
@@ -14,9 +16,7 @@ Prítomnosť v tomto adresári sama osebe neznamená overený prínos. Nové pov
 | --- | --- | --- | --- |
 | [TemplateStrategy](../strategies/template_strategy.py) | Starter: prázdne callbacky, neposiela objednávky; nulová baseline | Ověřeno na třech zamknutých blocích aktuální pásky: cash/pozice/PnL/penalty/fills 0; pouze kontrola infrastruktury | [Tracker smoke](r0-20261107-112900z-tracker-smoke/README.md) |
 | [TrendFollowerStrategy](../strategies/trend_follower.py) | Starter: čistý tok obchodov → jednolotový IOC v smere toku, striedanie strán | **Známa chyba:** po `CANCELED`/`REJECTED` neuvoľní príznak in-flight; [zdrojový rozpor s prezentáciou](../CORE_KNOWLEDGE.md). Bez uloženého merania v tomto archíve; nie overená stratégia | Starter, bez experimentu |
-| [MarketMakerStrategy](../strategies/market_maker.py) | Pasívny maker: jedna LIMIT kotácia na stranu/úroveň pri touch, inventory skew, worst-case limit 95 | Round 1 validation 80 605 (predošlé defaulty 52 776), penalty 0; validation čiastočne exponovaná, test neotvorený | [mm-capacity](r1-20261107-123500z-mm-capacity/README.md) |
-| [ASMarketMakerStrategy](../strategies/as_market_maker.py) | Avellaneda–Stoikov + EWMA volatilita + markout gate (port z my-quant) | Round 1 train 6 756 pri defaultoch; bez reportu, neoverená | bez experimentu |
-| [SignalTakerStrategy](../strategies/signal_taker.py) | Cost-gated IOC taker (mean reversion / momentum / microprice) | Round 1 train 600 (61 fills); bez reportu, neoverená | bez experimentu |
+| [InventoryMarketMaker](../strategies/inventory_market_maker.py) | Tým (LufyCZ, `d8f7e02`): pasivní touch maker, +1 tick při spreadu ≥3, pozice ±100 včetně pending | Round 1 **train**: +245 851 vs no-trade, penalty 0, 6/6 bloků; validation/test neotevřeny; vývojová evidence | [r1-20261107-123100z-inventory-mm-audit](r1-20261107-123100z-inventory-mm-audit/README.md) |
 
 Táto počiatočná inventúra pokrýva stratégie trackované na `d489cd6`. Cudzie necommitnuté súbory neboli prevzaté. Pri pridaní ďalšieho `strategies/*.py` doplň riadok, aj keď jeho dôkazy sú zatiaľ neznáme.
 
@@ -27,7 +27,6 @@ První registrovaný pokus níže ověřuje infrastrukturu; nehledá obchodní v
 | ID / report | Metóda a parent / baseline | Vetva / kód | Stav / rozhodnutie | Výsledok a dôkazy | Povýšená stratégia |
 | --- | --- | --- | --- | --- | --- |
 | [r0-20261107-112900z-tracker-smoke](r0-20261107-112900z-tracker-smoke/README.md) | Nulová strategie; baseline: starter TemplateStrategy | `experiments/r0-20261107-112900z-tracker-smoke`; [kód](r0-20261107-112900z-tracker-smoke/strategy.py) | completed / archive | Train/validation/check: účet 0, 2 000 000 eventů; run důkazy v reportu; bez unseen tvrzení | — |
-| [r1-20261107-123500z-mm-capacity](r1-20261107-123500z-mm-capacity/README.md) | Väčšie využitie inventory budgetu (95 lotov, 2 úrovne, soft 80, skew 0.01); parent: market_maker `d0de030`; baseline: C001 (pôvodné defaulty) | `feat/market-making-strategies`; [kód](r1-20261107-123500z-mm-capacity/strategy.py) | completed / promote | Validation 80 605 vs 52 776 (+53 %), train 147 964 vs 101 339, penalty 0; [runs v reporte](r1-20261107-123500z-mm-capacity/README.md#3-results) | [market_maker.py](../strategies/market_maker.py) |
 
 Pre nový riadok použi tento formát a nahraď všetky zástupné hodnoty:
 
@@ -86,3 +85,46 @@ uv run exchange-simulator --strategy experiments/<id>/runs/<run-id>/strategy.py 
 ```
 
 Zástupné hodnoty nahraď skutočnými cestami. Nový výsledok zaznamenaj ako nový run alebo nadväzujúci experiment s aktuálnou verziou simulátora; staré dôkazy neprepisuj. Povýšená stratégia musí zostať samostatným submission súborom, nesmie pri behu importovať archív experimentov.
+
+## Round 1 campaign 2026-11-07
+
+| [r1-20261107-121500z-d01](r1-20261107-121500z-d01/README.md) | D01: Původ a identita; baseline dle reportu | vlastní delegovaná větev | prepared / pending | příprava PASS; economic not run | — |
+| [r1-20261107-121500z-d02](r1-20261107-121500z-d02/README.md) | D02: Kniha a objemová bilance; baseline dle reportu | vlastní delegovaná větev | prepared / pending | příprava PASS; economic not run | — |
+| [r1-20261107-121500z-d03](r1-20261107-121500z-d03/README.md) | D03: Časování eventů; baseline dle reportu | vlastní delegovaná větev | prepared / pending | příprava PASS; economic not run | — |
+| [r1-20261107-121500z-d04](r1-20261107-121500z-d04/README.md) | D04: Insert cancel IOC; baseline dle reportu | vlastní delegovaná větev | prepared / pending | příprava PASS; economic not run | — |
+| [r1-20261107-121500z-d05](r1-20261107-121500z-d05/README.md) | D05: Spread depth fronta; baseline dle reportu | vlastní delegovaná větev | prepared / pending | příprava PASS; economic not run | — |
+| [r1-20261107-121500z-d06](r1-20261107-121500z-d06/README.md) | D06: Volatilita a režimy; baseline dle reportu | vlastní delegovaná větev | prepared / pending | příprava PASS; economic not run | — |
+| [r1-20261107-121500z-d07](r1-20261107-121500z-d07/README.md) | D07: Odezva na událost; baseline dle reportu | vlastní delegovaná větev | prepared / pending | příprava PASS; economic not run | — |
+| [r1-20261107-121500z-d08](r1-20261107-121500z-d08/README.md) | D08: Správce příkazů; baseline dle reportu | vlastní delegovaná větev | prepared / pending | příprava PASS; economic not run | — |
+| [r1-20261107-121500z-s09](r1-20261107-121500z-s09/README.md) | S09: Imbalance touch; baseline dle reportu | [příprava](r1-20261107-121500z-s09/handoff.json) | prepared / pending | 14 synthetic tests PASS; economic not run | — |
+| [r1-20261107-121500z-s10](r1-20261107-121500z-s10/README.md) | S10: Imbalance více cen; baseline dle reportu | vlastní delegovaná větev | prepared / pending | příprava PASS; economic not run | — |
+| [r1-20261107-121500z-s11](r1-20261107-121500z-s11/README.md) | S11: Event OFI; baseline dle reportu | [příprava](r1-20261107-121500z-s11/handoff.json) | prepared / pending | 10 synthetic tests PASS; economic not run | — |
+| [r1-20261107-121500z-s12](r1-20261107-121500z-s12/README.md) | S12: Agresivní objem; baseline dle reportu | vlastní delegovaná větev | prepared / pending | příprava PASS; economic not run | — |
+| [r1-20261107-121500z-s13](r1-20261107-121500z-s13/README.md) | S13: Momentum; baseline dle reportu | vlastní delegovaná větev | prepared / pending | příprava PASS; economic not run | — |
+| [r1-20261107-121500z-s14](r1-20261107-121500z-s14/README.md) | S14: Návrat ceny; baseline dle reportu | vlastní delegovaná větev | prepared / pending | příprava PASS; economic not run | — |
+| [r1-20261107-121500z-s15](r1-20261107-121500z-s15/README.md) | S15: Ústup likvidity; baseline dle reportu | vlastní delegovaná větev | prepared / pending | příprava PASS; economic not run | — |
+| [r1-20261107-121500z-s16](r1-20261107-121500z-s16/README.md) | S16: Podmínění režimem; baseline dle reportu | vlastní delegovaná větev | prepared / pending | příprava PASS; economic not run | — |
+| [r1-20261107-121500z-t17](r1-20261107-121500z-t17/README.md) | T17: No trade; baseline dle reportu | `t3/prepare-no-trade-check`; [kód](r1-20261107-121500z-t17/strategy.py) | completed / archive | train PnL0, penalty0, fills0; [run](runs/20261107T122828140921Z-bffc725b80ee/outcome.json) | — |
+| [r1-20261107-121500z-t18](r1-20261107-121500z-t18/README.md) | T18: Základní maker; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-t19](r1-20261107-121500z-t19/README.md) | T19: Širší kotace; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-t20](r1-20261107-121500z-t20/README.md) | T20: Inventory skew; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-t21](r1-20261107-121500z-t21/README.md) | T21: Maker imbalance filtr; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-t22](r1-20261107-121500z-t22/README.md) | T22: Maker OFI filtr; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-t23](r1-20261107-121500z-t23/README.md) | T23: Taker momentum; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-t24](r1-20261107-121500z-t24/README.md) | T24: Taker návrat; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-r25](r1-20261107-121500z-r25/README.md) | R25: Latence; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-r26](r1-20261107-121500z-r26/README.md) | R26: Obnovování fronty; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-r27](r1-20261107-121500z-r27/README.md) | R27: Velikost; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-r28](r1-20261107-121500z-r28/README.md) | R28: Limit rizika; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-r29](r1-20261107-121500z-r29/README.md) | R29: Nákladová rezerva; baseline dle reportu | [příprava](r1-20261107-121500z-r29/handoff.json) | prepared / pending | 5 synthetic tests PASS; economic not run | — |
+| [r1-20261107-121500z-r30](r1-20261107-121500z-r30/README.md) | R30: Stabilita v čase; baseline dle reportu | vlastní delegovaná větev | prepared / pending | příprava PASS; economic not run | — |
+| [r1-20261107-121500z-r31](r1-20261107-121500z-r31/README.md) | R31: Náhodný filtr; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-r32](r1-20261107-121500z-r32/README.md) | R32: Odebrání složek; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+
+| [r1-20261107-122600z-overview-splits](r1-20261107-122600z-overview-splits/README.md) | Train overview a audit 120/40/40; parent D02, historický recheck | `experiments/r1-20261107-122600z-overview-splits` | planned / pending | not run; external analysis, rezervy zavřené | — |
+
+## Samostatné experimenty Round 1
+
+| ID / report | Metóda a parent / baseline | Vetva / kód | Stav / rozhodnutie | Výsledok a dôkazy | Povýšená stratégia |
+| --- | --- | --- | --- | --- | --- |
+| [r1-20261107-123100z-inventory-mm-audit](r1-20261107-123100z-inventory-mm-audit/README.md) | Audit týmového InventoryMarketMaker (C001) + cap20 (C002) + skew0.02 (C003); parent: strategies/inventory_market_maker.py ff12c8d5; baseline: no-trade C000 | `experiments/r1-20261107-123100z-inventory-mm-audit`; [kód](r1-20261107-123100z-inventory-mm-audit/strategy.py) | completed / promote (Round 1 train) | Train PnL C001 **+245 851** vs 0, penalty 0, 6/6 bloků kladných; C002 +87 906; C003 +130 019; [compare](r1-20261107-123100z-inventory-mm-audit/compare-train.md), [report](r1-20261107-123100z-inventory-mm-audit/README.md) | [InventoryMarketMaker](../strategies/inventory_market_maker.py) |

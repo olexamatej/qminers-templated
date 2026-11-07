@@ -1,31 +1,31 @@
 {
-  "created_utc": "2026-11-07T12:07:44.136947+00:00",
+  "created_utc": "2026-11-07T12:05:21.809642+00:00",
   "first_us": 8661,
   "id": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
   "last_us": 11999999025,
-  "name": "round-1-public",
-  "original_path": "/home/padak/qminers-templated/data/round1.csv.gz",
+  "name": "round-1-public-20261107",
+  "original_path": "/home/dev/projects/personal/qminers-templated/data/round1.csv.gz",
   "original_sha256": "7546b737c03c858705c29e65e6c880c1f12fbe63ab65a46b3b0ee057d41d6b6d",
-  "provenance": "Round 1 public tape supplied by Matyas as ~/Downloads/round1.csv on 2026-11-07 (commit 68ec02f). Splits chosen before any strategy result on this tape: train first 50%, validation next 25%, test last 25% never inspected (no plots, no strategy runs).",
+  "provenance": "Round 1 public input supplied by Matyas, imported in team commit 68ec02f from ~/Downloads/round1.csv; dashboard download origin not independently verified. Import and split registration used schema, row count, Time, integrity hashes only; no prices, LOB, features or strategy evaluation inspected here. Initial uninspected is the economic-access status supported by available records, not a team-wide access audit. Last 40 minutes reserved for one frozen final candidate; report any prior external exploration before opening. Time boundaries fixed before economic analysis.",
   "rows": 4411336,
   "segments": [
     {
-      "end_us": 6000000000,
-      "initial_exposure": "explored",
+      "end_us": 7200000000,
+      "initial_exposure": "uninspected",
       "name": "train",
       "start_us": 8661
     },
     {
-      "end_us": 9000000000,
-      "initial_exposure": "explored",
+      "end_us": 9600000000,
+      "initial_exposure": "uninspected",
       "name": "validation",
-      "start_us": 6000000000
+      "start_us": 7200000000
     },
     {
       "end_us": 11999999026,
       "initial_exposure": "uninspected",
       "name": "test",
-      "start_us": 9000000000
+      "start_us": 9600000000
     }
   ]
 }

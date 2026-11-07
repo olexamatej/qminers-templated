@@ -28,7 +28,7 @@ uv sync                                        # Python 3.13 and everything else
 gzip -dk data/round1.csv.gz                     # retain the archive; simulator reads plain CSV
 ```
 
-The current input is `data/round1.csv.gz`, supplied by Matyas as `~/Downloads/round1.csv` on November 7, 2026. It replaces the previous sample files. See [CORE_KNOWLEDGE.md](CORE_KNOWLEDGE.md) for file hashes and historical dataset details. `strategies/trend_follower.py` is a simple trend-following example: it sends a one-lot IOC order at the touch in the direction of the trades it has just seen. It has a known order-lifecycle issue documented in the core knowledge; it is not a validated baseline. Official rounds use recorded market data.
+The current input is `data/round1.csv.gz`, supplied by Matyas as `~/Downloads/round1.csv` on November 7, 2026. It replaces the previous sample files. **[Round 1 splits are locked](experiments/ROUND1_SPLITS.cs.md): train before 7200 s, validation 7200–9600 s, test from 9600 s. Use the experiment runner; do not inspect/backtest the full tape while the test is reserved.** See [CORE_KNOWLEDGE.md](CORE_KNOWLEDGE.md) for file hashes and historical dataset details. `strategies/trend_follower.py` is a simple trend-following example with a known order-lifecycle issue documented in the core knowledge; it is not a validated baseline. Official rounds use recorded market data.
 
 ## Using the my-quant knowledge base
 
@@ -114,10 +114,42 @@ avoid queuing a duplicate evaluation.
 ## Running a backtest
 
 ```bash
-uv run exchange-simulator --strategy strategies/trend_follower.py --backtest data/round1.csv --log-dir logs/round1 --progress
+uv run --no-sync python experiment.py run --config experiments/configs/<candidate-id>.json --split train
 ```
 
-`logs/round1/result.json` holds the outcome (`pnl`, `cash`, `inventory`, `mark_price`, `breach_penalty`, `traded_volume`, `fills`, `pnl_se`, time-weighted quantiles of `|inventory|`) and `pnl.csv` the PnL sampled every second. Without `--no-logs` the directory also gets `run.jsonl`, `events.csv`, `book_deltas.csv` and `trades.csv`, several hundred MB per full round. Use `--no-logs` when you only need the result and the PnL curve; it is much faster. `--public-depth N` (default 20) sets how many ticks of the book you see.
+First register your hypothesis/candidate using the [workflow](experiments/WORKFLOW.cs.md). The runner returns a new run ID, stores immutable inputs/results in `experiments/runs/<run-id>/`, and writes full local logs plus `pnl.csv` to `logs/experiments/<run-id>/`. PnL includes cash, terminal inventory markout and penalties. The underlying `exchange-simulator` CLI can replay a whole tape, so use the runner's locked segments for Round 1.
+
+## Optional native backtests
+
+Build the local Cython/C++ accelerator once (requires a C and C++ compiler):
+
+```bash
+uv run --extra native python build_native.py
+```
+
+The usual simulator commands and Python callers then use the compiled engine.
+The unchanged stock trend follower also uses a native callback. Strategy files
+remain standalone Python submissions. Other strategies keep their Python
+callbacks, so their speedup depends on the workload.
+Debug logging and wrapped callbacks retain the full public snapshot feed.
+
+Set `QMINERS_PYTHON=1` to run the Python reference. Changes to accelerator source
+files invalidate the build and select the reference until you rebuild.
+Measure replay time in separate processes and check matching results:
+
+```bash
+uv run python benchmark_backtest.py --backtest data/round1.csv --repeats 3 --trace
+```
+
+The benchmark compares all result fields and the complete PnL curve, optionally
+hashes every public/private callback and trade, and fails below a 5× speedup.
+On the 4,411,336-event Round 1 tape, three repetitions measured a median
+**19.30 → 3.52 seconds end to end (5.48×)** for the unchanged trend follower.
+Every run matched the Python result fields, PnL curve and replay counters.
+The earlier two-million-event tape measured **9.21 → 1.71 seconds (5.37×)**;
+its complete public/private callback and trade trace also matched the reference.
+[Recorded timings, configuration, and input/source hashes](benchmarks/trend_follower.json)
+make the measurement reproducible; other strategies and logging modes can differ.
 
 To compare strategies or sweep a strategy's `params` dataclass over every data file at once:
 
@@ -131,7 +163,7 @@ For an out-of-sample check, tune on a prefix of the tape and add `--after SECOND
 ## Exploring a backtest
 
 ```bash
-uv run backtest-explorer --log-dir logs/round1     # http://127.0.0.1:8050, --port to change
+uv run --no-sync backtest-explorer --log-dir logs/experiments/<run-id>  # http://127.0.0.1:8050
 ```
 
 A Dash app over a full-logs run (not `--no-logs`): best bid/ask with your fills marked, your PnL over time, the reconstructed order book at any clicked time, and the event log.

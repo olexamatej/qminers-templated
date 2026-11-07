@@ -1392,3 +1392,14 @@ class ExchangeSimulator:
         if self._inventory == 0:
             return self._last_trade_price or 0.0
         return self._mark_out_value() / self._inventory
+
+
+# Optional local native backend.
+PythonExchangeSimulator = ExchangeSimulator
+PythonOrderBook = OrderBook
+from simulator.native import load_module as _load_native_module
+
+_native_engine = _load_native_module('_engine_native')
+if _native_engine is not None:
+    ExchangeSimulator = _native_engine.ExchangeSimulator
+    OrderBook = _native_engine.OrderBook

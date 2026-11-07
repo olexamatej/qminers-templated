@@ -2,6 +2,8 @@
 
 Stav: **plán, nic z tohoto backlogu nebylo spuštěno**. Nový soubor, kolo a jeho časové hranice nejsou známé. [Čitelný seznam úloh](BACKLOG.cs.md) a [strojový backlog](backlog.json) obsahují 32 otázek, priority, závislosti, potřebnou evidenci a stav podpory v trackeru. Prázdné identifikátory nejsou registrace.
 
+**Paralelní provedení:** [fázový DAG a provozní postup](parallel/README.cs.md), [interaktivní graf](parallel/graph.html). Pro dispatch používat konkrétní fázové závislosti v `parallel/dag.json`; původní backlog zachovává výzkumné návaznosti a není sám o sobě spouštěcí frontou.
+
 Navazuje na [audit náhradního souboru](../data_recheck_20261107/REPORT.cs.md), [eval protokol](../evaluation_protocol_20261107/PROTOCOL.cs.md), [týmový workflow](../../experiments/WORKFLOW.cs.md) a [market-experiment](../../skills/market-experiment/SKILL.md). Tracker byl čten ve vlákně [Qminers: časové splity a unseen evaluace](t3-thread://v1/mcp:1586d907-a569-4f68-8bf2-143036ed720b); rozhraní ověřeno proti zdrojům na `6f16c12`. Novější dokončovaný smoke experiment je důkaz integračního průchodu, nikoli tržní výhody.
 
 ## Co přesně zapadá do trackeru

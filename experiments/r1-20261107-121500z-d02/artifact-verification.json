@@ -1,0 +1,12 @@
+{
+  "status": "pass",
+  "checks": "Artifact hashes, every grid as-of source and features, timestamp bounds/order, cumulative signed flow, depth/missingness, raw-event volume ledger, terminal orders",
+  "events": 2646627,
+  "grid": 71999,
+  "inserted": 102472958,
+  "matched": 8101163,
+  "cancelled": 85059249,
+  "discarded": 1206890,
+  "signed_volume": 20885,
+  "missing": 7
+}
