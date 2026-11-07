@@ -177,6 +177,8 @@ class HybridTakeReplace(BaseStrategy):
     TK_HOLD_S = 60          # max taker hold before a flat exit, seconds
     TK_TP = 0               # take-profit ticks from the (re-based) entry mark (0 = off)
     TK_DIR = 1              # 0 = both directions, 1 = long only, -1 = short only
+    TK_TKBLK = 1            # 1: suppress the forecast IOC take while the taker owns inventory
+    TK_REVERSE = 1          # 1: taker exits early on a reversed momentum signal
 
     def __init__(self):
         super().__init__()
@@ -543,13 +545,13 @@ class HybridTakeReplace(BaseStrategy):
             self._unwind()
         if gated and self.VG_FLAT and not self.tk_active:
             self._flat(now)
-        if self.TAKE_SLOW_TH and self.unwind_id is None and not self.tk_active:
+        if self.TAKE_SLOW_TH and self.unwind_id is None and (not self.tk_active or not self.TK_TKBLK):
             if slow > self.TAKE_SLOW_TH and lb - self.inv >= self.TAKE_SLOW_GAP:
                 self._take(1, a1, now)
             elif slow < -self.TAKE_SLOW_TH and ls + self.inv >= self.TAKE_SLOW_GAP:
                 self._take(-1, b1, now)
         if self.TAKE_TH and not (gated and self.VG_NOTAKE) and self.unwind_id is None \
-                and not self.tk_active \
+                and (not self.tk_active or not self.TK_TKBLK) \
                 and now - self.last_take_us >= self.TAKE_COOLDOWN_US \
                 and (not self.TAKE_S1 or spread == 1) and now - self.last_chg_us >= self.TSL_MIN_US \
                 and self.cal_r >= self.CAL_RMIN:
@@ -686,8 +688,8 @@ class HybridTakeReplace(BaseStrategy):
             if (not exit_live
                     and ((self.TK_TRAIL and self.tk_peak - b1 >= self.TK_TRAIL)
                          or (self.TK_TP and b1 - entry >= self.TK_TP)
-                         or (self.tk_entry_start >= 0 and now - self.tk_entry_start >= hold)
-                         or sig == -1)):
+                         or (self.TK_HOLD_S and self.tk_entry_start >= 0 and now - self.tk_entry_start >= hold)
+                         or (self.TK_REVERSE and sig == -1))):
                 self._mom_send(-1, b1, self.inv, True)
                 exit_live = True
         elif self.inv < 0 and a1:
@@ -697,8 +699,8 @@ class HybridTakeReplace(BaseStrategy):
             if (not exit_live
                     and ((self.TK_TRAIL and a1 - self.tk_peak >= self.TK_TRAIL)
                          or (self.TK_TP and entry - a1 >= self.TK_TP)
-                         or (self.tk_entry_start >= 0 and now - self.tk_entry_start >= hold)
-                         or sig == 1)):
+                         or (self.TK_HOLD_S and self.tk_entry_start >= 0 and now - self.tk_entry_start >= hold)
+                         or (self.TK_REVERSE and sig == 1))):
                 self._mom_send(1, a1, -self.inv, True)
                 exit_live = True
         if gated and not exit_live and self.vol >= self.TK_VOL:
@@ -716,7 +718,10 @@ class HybridTakeReplace(BaseStrategy):
                     if self.tk_entry_start < 0:
                         self.tk_entry_start = now
                     self._mom_send(-1, b1, qty, False)
-        if self.inv == 0 and not exit_live and not self._mom_live():
+        # Release once flat; in entry-only mode (no exit rule armed) also release outside the gate.
+        free = self.inv == 0 or (not gated and not (self.TK_TRAIL or self.TK_TP
+                                                    or self.TK_REVERSE or self.TK_HOLD_S))
+        if free and not exit_live and not self._mom_live():
             if not gated:
                 self.tk_active = False
             self.tk_peak = None
