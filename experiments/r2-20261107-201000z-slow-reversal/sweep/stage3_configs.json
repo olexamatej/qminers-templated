@@ -1,0 +1,172 @@
+[
+ {
+  "name": "cap_h5_t50",
+  "params": {
+   "EDGE2": 1.0,
+   "REV_MODE": 1,
+   "REV_K": 3.0,
+   "REV_SK": 0.0,
+   "REV_CAP": 1,
+   "REV_TGT": 50,
+   "REV_HOLD_US": 5000000
+  }
+ },
+ {
+  "name": "cap_h15_t50",
+  "params": {
+   "EDGE2": 1.0,
+   "REV_MODE": 1,
+   "REV_K": 3.0,
+   "REV_SK": 0.0,
+   "REV_CAP": 1,
+   "REV_TGT": 50,
+   "REV_HOLD_US": 15000000
+  }
+ },
+ {
+  "name": "cap_h30_t50",
+  "params": {
+   "EDGE2": 1.0,
+   "REV_MODE": 1,
+   "REV_K": 3.0,
+   "REV_SK": 0.0,
+   "REV_CAP": 1,
+   "REV_TGT": 50,
+   "REV_HOLD_US": 30000000
+  }
+ },
+ {
+  "name": "cap_h60_t50",
+  "params": {
+   "EDGE2": 1.0,
+   "REV_MODE": 1,
+   "REV_K": 3.0,
+   "REV_SK": 0.0,
+   "REV_CAP": 1,
+   "REV_TGT": 50,
+   "REV_HOLD_US": 60000000
+  }
+ },
+ {
+  "name": "cap_h15_t25",
+  "params": {
+   "EDGE2": 1.0,
+   "REV_MODE": 1,
+   "REV_K": 3.0,
+   "REV_SK": 0.0,
+   "REV_CAP": 1,
+   "REV_TGT": 25,
+   "REV_HOLD_US": 15000000
+  }
+ },
+ {
+  "name": "cap_h15_t75",
+  "params": {
+   "EDGE2": 1.0,
+   "REV_MODE": 1,
+   "REV_K": 3.0,
+   "REV_SK": 0.0,
+   "REV_CAP": 1,
+   "REV_TGT": 75,
+   "REV_HOLD_US": 15000000
+  }
+ },
+ {
+  "name": "cap_h30_t25",
+  "params": {
+   "EDGE2": 1.0,
+   "REV_MODE": 1,
+   "REV_K": 3.0,
+   "REV_SK": 0.0,
+   "REV_CAP": 1,
+   "REV_TGT": 25,
+   "REV_HOLD_US": 30000000
+  }
+ },
+ {
+  "name": "cap_h30_t100",
+  "params": {
+   "EDGE2": 1.0,
+   "REV_MODE": 1,
+   "REV_K": 3.0,
+   "REV_SK": 0.0,
+   "REV_CAP": 1,
+   "REV_TGT": 100,
+   "REV_HOLD_US": 30000000
+  }
+ },
+ {
+  "name": "cap_h15_t50_min4",
+  "params": {
+   "EDGE2": 1.0,
+   "REV_MODE": 1,
+   "REV_K": 3.0,
+   "REV_SK": 0.0,
+   "REV_CAP": 1,
+   "REV_TGT": 50,
+   "REV_HOLD_US": 15000000,
+   "REV_MIN": 4.0
+  }
+ },
+ {
+  "name": "cap_h30_t50_min4",
+  "params": {
+   "EDGE2": 1.0,
+   "REV_MODE": 1,
+   "REV_K": 3.0,
+   "REV_SK": 0.0,
+   "REV_CAP": 1,
+   "REV_TGT": 50,
+   "REV_HOLD_US": 30000000,
+   "REV_MIN": 4.0
+  }
+ },
+ {
+  "name": "cap_h15_t50_k10",
+  "params": {
+   "EDGE2": 1.0,
+   "REV_MODE": 1,
+   "REV_K": 10.0,
+   "REV_SK": 0.0,
+   "REV_CAP": 1,
+   "REV_TGT": 50,
+   "REV_HOLD_US": 15000000
+  }
+ },
+ {
+  "name": "cap_h15_t50_k1",
+  "params": {
+   "EDGE2": 1.0,
+   "REV_MODE": 1,
+   "REV_K": 1.0,
+   "REV_SK": 0.0,
+   "REV_CAP": 1,
+   "REV_TGT": 50,
+   "REV_HOLD_US": 15000000
+  }
+ },
+ {
+  "name": "cap_h15_t50_sk15",
+  "params": {
+   "EDGE2": 1.0,
+   "REV_MODE": 1,
+   "REV_K": 3.0,
+   "REV_SK": 15.0,
+   "REV_CAP": 1,
+   "REV_TGT": 50,
+   "REV_HOLD_US": 15000000
+  }
+ },
+ {
+  "name": "cap_h15_t50_mom",
+  "params": {
+   "EDGE2": 1.0,
+   "REV_MODE": 1,
+   "REV_K": -3.0,
+   "REV_SK": 0.0,
+   "REV_CAP": 1,
+   "REV_TGT": 50,
+   "REV_HOLD_US": 15000000
+  }
+ }
+]
