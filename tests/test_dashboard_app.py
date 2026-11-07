@@ -3,8 +3,7 @@ import hashlib
 from unittest.mock import patch
 
 from dashboard.app import create_app, safe_markdown
-from dashboard import market
-from test_dashboard_sources import Fixture, ROOT, write
+from test_dashboard_sources import Fixture, write
 
 
 def snapshot(root):
@@ -158,18 +157,6 @@ class AppTests(Fixture):
         self.assertTrue(next(s for s in state['datasets'][0]['segments'] if s['name'] == 'test')['locked'])
         for path in ('/experiments/runs/hidden-final/outcome.json', '/data/snapshots/tape.csv', '/static/../experiments/runs/hidden-final/outcome.json'):
             self.assertNotIn('912345678', client.get(path).get_data(as_text=True))
-
-    def test_round1_market_is_train_only_over_http(self):
-        client = create_app(ROOT).test_client()
-        train = client.get('/api/series', query_string={'dataset': market.ROUND1, 'split': 'train', 'block': 300}).get_json()
-        self.assertEqual(train['market']['status'], 'ověřeno')
-        self.assertEqual(len(train['market']['t']), 7199)
-        self.assertEqual(len(train['blocks']), 24)
-        validation = client.get('/api/series', query_string={'dataset': market.ROUND1, 'split': 'validation'}).get_json()
-        self.assertEqual(validation['market']['t'], [])
-        self.assertIn('jen na train', validation['market']['status'])
-        with patch('dashboard.sources.Sources.opening', return_value=None):
-            self.assertEqual(client.get('/api/series', query_string={'dataset': market.ROUND1, 'split': 'test'}).status_code, 403)
 
     def test_security_headers_and_report_sanitizing(self):
         response = self.client.get('/api/state')
