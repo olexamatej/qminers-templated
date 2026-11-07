@@ -291,6 +291,41 @@ class LifecycleTests(unittest.TestCase):
                 self.assertNotIn(node.func.id, ('open', 'eval', 'exec', 'getattr', 'type'))
 
 
+class QuoteTests(unittest.TestCase):
+    def test_hysteresis_pending_slots_and_empty_recovery(self):
+        s=LifecycleStrategy()
+        config=SimulationConfig(order_accept_delay_ms=5,public_depth=20,max_position=100,
+            max_potential_position=1000,position_breach_penalty_per_second=10000)
+        engine=ExchangeSimulator(s,config)
+        original=s.on_order_book_change
+        ids={}
+        def public(snap,trades):
+            original(snap,trades)
+            self.assertLessEqual(len(s.active_orders),2)
+            if snap.timestamp_us==6000: ids.update(s.active_orders)
+            if snap.timestamp_us==7000:
+                self.assertEqual(set(ids),set(s.active_orders))
+                self.assertFalse(any(r['pending_action'] for r in s.active_orders.values()))
+            if snap.timestamp_us==8000:
+                self.assertTrue(any(r['pending_action']=='cancel' for r in s.active_orders.values()))
+        s.on_order_book_change=public
+        tape='Time,Operation,OrderId,Side,Volume,Price,Lifespan\n0,Insert,b,B,10,100,G\n0,Insert,a,A,10,105,G\n.006,Insert,clock,B,1,1,F\n.007,Insert,b1,B,10,101,G\n.008,Insert,b2,B,10,102,G\n.014,Insert,clock2,B,1,1,F\n'
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'tape.csv'; p.write_text(tape); result=engine.run(p)
+        self.assertEqual(result.breach_penalty,0)
+        self.assertEqual(len(s.active_orders),2)
+
+    def test_existing_residual_at_cap_is_not_new_order_room(self):
+        from simulator.strategy import StrategyContext
+        s=LifecycleStrategy(); s._attach_context(StrategyContext(lambda r:'q',lambda _:None,lambda *_:None,lambda:0))
+        s.inventory=89
+        oid=s.send_reserved(B,100,1,G)
+        self.assertEqual(s.capacity_for_new(B),0)
+        self.assertEqual(s.max_total_remaining_for_existing(oid),1)
+        s.hard_cap=89
+        self.assertEqual(s.max_total_remaining_for_existing(oid),0)
+
+
 if __name__ == '__main__':
     import sys
     suite = unittest.defaultTestLoader.loadTestsFromTestCase(LifecycleTests)

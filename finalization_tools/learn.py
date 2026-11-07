@@ -156,7 +156,7 @@ def score(model_path, features_path, output):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest='action', required=True)
-    m = sub.add_parser('prepare'); m.add_argument('data'); m.add_argument('output'); m.add_argument('--origin', required=True); m.add_argument('--round', required=True); m.add_argument('--access',required=True)
+    m = sub.add_parser('prepare'); m.add_argument('data'); m.add_argument('output'); m.add_argument('--origin', required=True); m.add_argument('--round', required=True); m.add_argument('--access',required=True); m.add_argument('--archive')
     e = sub.add_parser('export'); e.add_argument('plan'); e.add_argument('segment',choices=['train','validation1','validation2']); e.add_argument('output'); e.add_argument('--levels',type=int,choices=[1,3],default=1)
     f = sub.add_parser('fit'); f.add_argument('features'); f.add_argument('output')
     q = sub.add_parser('score'); q.add_argument('model'); q.add_argument('features'); q.add_argument('output')
@@ -164,6 +164,15 @@ def main():
     a = p.parse_args()
     if a.action == 'prepare':
         plan = h.make_plan(h.manifest(a.data,a.origin,a.round)); plan['data']['access']=a.access
+        if (ROOT/'experiments/datasets'/(plan['data']['csv_sha256']+'.json')).exists():
+            raise ValueError('Dataset already locked in repository; reuse registered splits instead of making new ones')
+        if a.archive:
+            import gzip
+            with gzip.open(a.archive,'rb') as archive:
+                digest=hashlib.file_digest(archive,'sha256').hexdigest()
+            if digest!=plan['data']['csv_sha256']:
+                raise ValueError('Archive content differs from CSV')
+            plan['data']['original_archive']={'path':str(Path(a.archive).resolve()),'sha256':h.sha(a.archive)}
         plan['trial_budget']={'ridge_alpha':1.0,'fits_per_feature_family':1,'final':'closed'}
         write(a.output, plan)
     elif a.action == 'export': export(a.plan,a.segment,a.levels,a.output)
