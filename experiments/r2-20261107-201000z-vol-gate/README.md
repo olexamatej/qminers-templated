@@ -38,14 +38,40 @@ If passive quoting/inventory is reduced when causal trailing 30 s RMS of 1 s mid
 
 ## 2. Mechanism
 
-Proposed, not yet verified.
+**Stage 1 (local, `strategy.py`, hb5_r2ref base).** Causal trailing volatility `vol` = RMS of 1 s-sampled market-mid changes over a trailing `VOL_WIN` samples, sampled in `on_order_book_change` at ≥ 1 s spacing (past-only, cold start per fold, trusted after 10 samples). While `vol >= VOL_TH` the gate is on:
+- bit 1 (`VOL_MODE`): clamp the per-side passive entry cap `lb/ls` to `VOL_MAXPOS` (existing inventory is not force-flattened; unwind stays at `MAX_POS`). IOC takes unaffected.
+- bit 2: withhold/cancel the passive side that would increase `|inventory|` (the reducing-side quote and IOC takes stay on); `VOL_ZERO=1` additionally blocks both sides at inventory 0.
+- `VOL_CONT=1`: continuous variant, entry cap = `MAX_POS·clip(VOL_REF/vol, VOL_LO, 1)` (implemented, untested locally before the pivot).
+All overlays off by default: `params {}` reproduced the baseline runner record exactly (32702.87, folds 10965 / −6103 / 3049 / 10992 / 13800).
+
+**Stage 2 (remote, `strategy_r2vol.py`, team-best base).** After the 20:55 UTC pivot the mechanism was ported onto `strategies/hybrid_mm_hb5_r2vol.py` (teammate's pull-all gate, MAX_POS 100, remote 97133; +EDGE2 1.0 → 103573) as independent `G_*` class constants, default `G_MODE = 0` (= r2vol unchanged). The port keeps `_features`/FEATS byte-identical (remote per-fold refit requirement). `G_MODE` bit 1 = clamp `lb/ls` to `G_MAXPOS` while `gvol >= G_TH` (re-quote on gate entry); bit 2 = pull the inventory-increasing side. `gvol` is the 1 s-sampled RMS estimator over `G_WIN` s, separate from the teammate's tick-wise realized-vol `_vol`. Because the teammate's pull-all gate already zeroes both sides above 1.5, meaningful combinations either disable it (`VG_TH 0`, my gate replaces it) or raise it so my side-pull covers the gap below.
 
 ## 3. Results
 
-not run
+### Local history (wf_sweep, frozen Round 1 weights, baseline 32702.87)
+
+Stage 1 grid ([sweep/stage1_grid.jsonl](sweep/stage1_grid.jsonl), 60 configs, `strategy.py` on hb5_r2ref, parity record [stage0_sanity.jsonl](sweep/stage0_sanity.jsonl)):
+
+| Config | Total | Folds | Penalty | Verdict |
+| --- | ---: | --- | ---: | --- |
+| baseline hb5_r2ref | 32702.87 | 10965 / −6103 / 3049 / 10992 / 13800 | 395 | reference |
+| **cap20+side-pull, WIN 15, TH 2.0 (best)** | **46023.00** | 10665 / 4938 / 6365 / 10637 / 13418 | 150 | +13320, 5/5 folds positive, fold-2 loss −6103 → +4938 |
+| cap20 only, WIN 15, TH 2.0 | 45615 | 10367 / 4753 / 6338 / 10714 / 13443 | 150 | cap is the main driver |
+| cap20+side-pull, WIN 30, TH 1.5 | 43512 | 10272 / 4892 / 5888 / 9812 / 12648 | 150 | shorter window better |
+| side-pull only, WIN 15, TH 2.0 | 35252 | 11372 / −4418 / 3696 / 10887 / 13715 | 395 | pull-only weak; fold 2 still negative |
+| side-pull only + flat-at-zero, WIN 15, TH 2.5 | 36726 | 8539 / 39 / 3971 / 10462 / 13715 | 395 | go-flat at inv 0 fixes fold 2, gives up fold 1 |
+
+All 5 VOL_TH × 3 VOL_WIN × {cap, pull, pull-flat, both} combinations are recorded in the jsonl; the ordering is stable (cap ≫ cap+pull ≫ pull; WIN 15 > WIN 30 > WIN 60; TH 1.5–2.5 plateau, 4.0 weaker), so the best is not knife-edge. Remote mid-way single submission of the 46023 freeze (job 21ddbd3f48ff4929929e7677a09edbb9, run [20261107T203654312590Z-1f9cb211ed92](../runs/20261107T203654312590Z-1f9cb211ed92), refit protocol): 39238 (folds 9725 / 4471 / 5527 / 10154 / 9361, penalty 50, [remote/midway-1.json](remote/midway-1.json)) vs the 27174 remote reference — same +12k direction under refit weights.
+
+### Remote sweep vs the team best (103573 target)
+
+pending
 
 ## Progress
 
 | UTC | Member / model / effort | Attempt | Result |
 | --- | --- | --- | --- |
 | 2026-11-07 20:10 | Padias / claude-opus-5-5 / high | Registration | not run |
+| 2026-11-07 20:15–20:35 | Padias / metacentrum/nvidia/Qwen3.8-Flash-Next-NVFP4 / medium | Parity check + stage 1 local grid (60 cfg) on hb5_r2ref | best cap20+side-pull WIN15 TH2.0 = 46023 (+13320 vs 32702.87), 5/5 folds positive |
+| 2026-11-07 20:36 | Padias / metacentrum/nvidia/Qwen3.8-Flash-Next-NVFP4 / medium | Remote mid-way single submission of the 46023 freeze | remote 39238 vs 27174 remote ref (job 21ddbd3f48ff…) |
+| 2026-11-07 20:55–… | Padias / metacentrum/nvidia/Qwen3.8-Flash-Next-NVFP4 / medium | Pivot: port side-pull/cap gate onto r2vol as G_* overlays, remote sweep stage 2 (28 cfg) vs 103573 | running |
