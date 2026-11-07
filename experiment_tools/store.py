@@ -84,7 +84,10 @@ def relative_file(root, name):
 
 def source_files(root, spec):
     paths = [root / 'experiment.py', *sorted((root / 'experiment_tools').glob('*.py')),
-             *sorted((root / 'simulator').glob('*.py'))]
+             *sorted(p for p in (root / 'simulator').glob('*.py') if p.name != '_native_manifest.py')]
+    if (root / 'build_native.py').is_file():
+        paths += [root / 'build_native.py']
+        paths += sorted(p for p in (root / 'simulator').iterdir() if p.suffix in ('.pxd', '.pxi', '.pyx'))
     paths += [root / name for name in ('pyproject.toml', 'uv.lock') if (root / name).is_file()]
     paths += [relative_file(root, spec.strategy), *(relative_file(root, p) for p in spec.artifacts)]
     return {str(p.relative_to(root)): digest(p) for p in paths}

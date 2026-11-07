@@ -187,10 +187,16 @@ def fill_ledger(logs):
 
 def worker(request_path, data_path, logs):
     """Invoked only from the captured source tree, with a fresh strategy and account."""
+    builder = Path(__file__).resolve().parents[1] / 'build_native.py'
+    if builder.is_file():
+        # Build captured inputs; binaries from another checkout are not frozen evidence.
+        subprocess.run([sys.executable, str(builder)], cwd=builder.parent, check=True)
     from simulator.main import (MAX_POSITION, MAX_POTENTIAL_POSITION, ORDER_ACCEPT_DELAY_MS,
                                 POSITION_BREACH_PENALTY_PER_SECOND, load_strategy_from_file)
     from simulator.simulator import ExchangeSimulator, SimulationConfig
 
+    if builder.is_file() and ExchangeSimulator.__module__ != 'simulator._engine_native':
+        raise RuntimeError('Captured native build did not activate')
     request = read_json(request_path)
     candidate = Candidate.model_validate(request['candidate'])
     random.seed(candidate.seed)
@@ -225,7 +231,8 @@ def worker(request_path, data_path, logs):
                'terminal_markout': result.pnl - result.cash + result.breach_penalty}
     measured = {'metrics': metrics, 'last_market_event_us': engine.last_event_us,
                 'actual_end_us': engine.current_ts_us, 'measured_events': engine.measured_events,
-                'execution_config': config.model_dump(mode='json'), 'strategy_class': type(strategy).__name__}
+                'execution_config': config.model_dump(mode='json'), 'strategy_class': type(strategy).__name__,
+                'backend': ExchangeSimulator.__module__}
     publish(logs / 'result.json', json_bytes(result.model_dump(mode='json')))
     publish(logs / 'metadata.json', json_bytes({'request': str(request_path), 'account_mode': ACCOUNT_MODE,
                                              'segment': segment, 'environment': environment()}))

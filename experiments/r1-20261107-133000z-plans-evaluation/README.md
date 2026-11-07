@@ -32,3 +32,13 @@ queue-mm report uvádza full tape a test viacerých stratégií vrátane makeru,
 ## Skutočné výsledky
 
 Zatiaľ NOT RUN v tomto reporte. Staršie technické dôkazy zostávajú nedotknuté. Nové výsledky a zlyhania sa pridajú pod týmto reportom.
+
+## Doplnenie protokolu pred kalibráciou 08 a final
+
+08 sa doplní jednou kalibráciou pôvodného QI cost-gate na aktuálnom train (h250ms, 10ms sample spacing, purge260ms, silný bucket direct return>0.25 a >=100 labels; bez gridu). Nová revízia/kandidát odlíši transfer default disabled od nového fitted artefaktu. CLI oprava odstraňuje závislosť od cudzieho `/home/metju` a ignorovaného plánu, nemení matematiku.
+
+Dlhé merania native CLI používajú pôvodný harness; prípadné rozdiely Git HEAD medzi behmi pochádzajú z opráv tooling/reportov, preto sú pri ručnom porovnaní rozhodujúce rovnaké engine source hashes, lock, data/window/settings a account policy. Nový runner navyše zachytí native build vstupy a zostaví frozen worker.
+
+Validačný audit: mm-capacity už vyhodnotil 6 konfigurácií na 75% team validation; queue-mm ďalšie 4 (2 maker baseline a 2 queue variants), aktuálny maker je duplicitný s C001; A2 pridáva ďalšiu konfiguráciu. Konzervatívne najmenej 11 použitých; kohorta T17/T20/cap20 ďalej rezervuje dva nové a jednu duplicitnú. Alokácie preto presahujú 12; tento pokus nové validačné konfigurácie nespúšťa. Opakovanie nezmeneného C001 nezvyšuje počet unikátnych konfigurácií.
+
+Pre používateľom požadovaný fulltest je finálny lokálny kandidát už skôr vybraný **C001 / presný strategies/inventory_market_maker.py**, bez zmeny po testovom výsledku. Tento pokus reprodukuje train/validation aktuálnym frozen native runnerom a potom raz otvorí `experiment.py final --from ...` pre rovnaký balík. Jeden celosúborový replay presných produkčných bytes overí 1 CPU/2GB/900s až po tomto otvorení. Test je tímovo už preskúmaný; výsledok nebude unseen ani súťažné private skóre. Žiadny submission/dashboard selection.

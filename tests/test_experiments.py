@@ -61,6 +61,17 @@ class Experiments(unittest.TestCase):
     def outcome(self, run_id):
         return read_json(self.store.run_dir(run_id) / 'outcome.json')
 
+    def test_native_build_inputs_are_frozen_and_build_failure_is_retained(self):
+        (self.root / 'build_native.py').write_text("raise RuntimeError('native build fixture failure')\n")
+        self.register()
+        sources = self.candidate.source_sha256
+        self.assertIn('build_native.py', sources)
+        self.assertIn('simulator/_engine_native_helpers.pxi', sources)
+        self.assertNotIn('simulator/_native_manifest.py', sources)
+        run = self.run_train()
+        self.assertEqual(self.outcome(run)['status'], 'failed')
+        self.assertIn('native build fixture failure', self.outcome(run)['stderr_tail'])
+
     def test_one_partition_for_plain_csv_and_different_gzip_packaging(self):
         self.register()
         before = (self.store.base / 'datasets' / f'{self.dataset.id}.json').read_bytes()
