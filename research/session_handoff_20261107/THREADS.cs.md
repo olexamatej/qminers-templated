@@ -50,4 +50,3 @@ Všech 23 níže je podle T3 terminal/idle. Devět bylo unsettled, ostatní již
 | [Review Experiment Tracking Progress](t3-thread://v1/be4a2d42-388d-485b-b3b3-1e9a51a4e1f6) | cancelled / true | Starý tracking audit a merge dokončen. Platí immutable evidence a exposure discipline, staré kandidátní pořadí a stale checkout čísla ne. |
 | [Qminers: časové splity a unseen evaluace](t3-thread://v1/mcp:1586d907-a569-4f68-8bf2-143036ed720b) | completed / true | Historické R1 split lockování. Pro R2 použít nový manifest 88ff641e, nikoli původní R1 120/40/40. Holdout režim a metadata-only import jsou reusable postup. |
 | [Qminers: časové splity a unseen evaluace fork](t3-thread://v1/c81c082f-ab7a-4928-9c91-1c249e078010) | idle / true | Idle fork téhož R1 split-lock vlákna, bez samostatné rozpracované implementace. |
-
