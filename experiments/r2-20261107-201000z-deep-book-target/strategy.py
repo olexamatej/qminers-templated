@@ -170,6 +170,9 @@ class HybridTakeReplace(BaseStrategy):
     DEEP_CAP = 0.0            # asymmetric cap (sign: deeper bid side -> smaller long cap): lim_long = MAX_POS*clip(1 - DEEP_CAP*imb, DEEP_CLO, 1)
     DEEP_CLO = 0.4            # lower bound of that cap multiplier
     DEEP_PULL = 0.0           # |depth imbalance| beyond this -> stop quoting the side it opposes (0 = off)
+    DEEP_SYM = 0.0            # de-risk multiplier for both caps when |depth imbalance| >= DEEP_SYM_TH (0 = off)
+    DEEP_SYM_TH = 0.8         # ... threshold on |depth imbalance|
+    DEEP_CAP_TH = 0.0         # apply DEEP_CAP only while |fast forecast| < this (0 = always) 0.0
     DEEP_PRED = 0.0           # ticks/1 s added to the forecast per unit of depth imbalance
 
     def __init__(self):
@@ -367,7 +370,7 @@ class HybridTakeReplace(BaseStrategy):
             self._cancel_all()
             return
 
-        if self.DEEP_K or self.DEEP_PRED or self.DEEP_PULL or self.DEEP_CAP:
+        if self.DEEP_K or self.DEEP_PRED or self.DEEP_PULL or self.DEEP_CAP or self.DEEP_SYM:
             self._deep_update(now, snapshot, b1, a1)
         pred, qi = self._features(now, b1, a1, bq, aq, bq2, aq2, nb, na, trades)
         if self.DEEP_PRED:
@@ -512,19 +515,26 @@ class HybridTakeReplace(BaseStrategy):
         if self.DEEP_CAP:
             # Asymmetric exposure only: never raise a cap above MAX_POS, so the MAX_POS unwind stays consistent.
             # DEEP_CAP > 0 shrinks the cap on the side with the deeper book (the side expected to be sold into).
-            k = -self.DEEP_CAP * self.deep_imb
-            hi = 1.0
-            lo = self.DEEP_CLO
-            fb = 1.0 + k
-            fs = 1.0 - k
-            fb = hi if fb > hi else (lo if fb < lo else fb)
-            fs = hi if fs > hi else (lo if fs < lo else fs)
-            lb = int(mp * fb)
-            ls = int(mp * fs)
-            if lb < 1:
-                lb = 1
-            if ls < 1:
-                ls = 1
+            if not self.DEEP_CAP_TH or -self.DEEP_CAP_TH < self.pred < self.DEEP_CAP_TH:
+                k = -self.DEEP_CAP * self.deep_imb
+                hi = 1.0
+                lo = self.DEEP_CLO
+                fb = 1.0 + k
+                fs = 1.0 - k
+                fb = hi if fb > hi else (lo if fb < lo else fb)
+                fs = hi if fs > hi else (lo if fs < lo else fs)
+                lb = int(mp * fb)
+                ls = int(mp * fs)
+                if lb < 1:
+                    lb = 1
+                if ls < 1:
+                    ls = 1
+        if self.DEEP_SYM:
+            a = self.deep_imb if self.deep_imb > 0 else -self.deep_imb
+            if a >= self.DEEP_SYM_TH:
+                f = self.DEEP_SYM
+                lb = max(1, int(lb * f))
+                ls = max(1, int(ls * f))
         self.lim = (lb, ls)
         self.b1 = b1
         self.a1 = a1
