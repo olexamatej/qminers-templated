@@ -627,6 +627,7 @@ class ExchangeSimulator:
         self.current_ts_us = 0
 
         self._last_event_us: int | None = None
+        self.measured_events = 0
         self._pending: list[PendingUserOrder | PendingUserCancel | PendingUserModify] = []
 
         self._user_order_seq = 0
@@ -696,7 +697,7 @@ class ExchangeSimulator:
         return max(lines - 1, 0)
 
     @staticmethod
-    def iter_backtest(path: Path) -> Iterator[MarketEvent]:
+    def iter_backtest(path: Path, *, end_us: int | None = None) -> Iterator[MarketEvent]:
         """Parse the backtest CSV into market events, one row at a time (the CSV's `Time` is in seconds).
 
         A generator on purpose. Holding a whole backtest takes about 200 bytes per
@@ -719,8 +720,10 @@ class ExchangeSimulator:
         price_index = column_index['Price']
         lifespan_index = column_index.get('Lifespan')
         for row in reader:
-            operation = row[operation_index]
             timestamp_us = int(round(float(row[time_index]) * 1_000_000))
+            if end_us is not None and timestamp_us >= end_us:
+                return
+            operation = row[operation_index]
             order_id = row[order_id_index]
 
             if operation == insert_operation:
@@ -742,8 +745,23 @@ class ExchangeSimulator:
             else:
                 raise ValueError(f'Unsupported operation: {operation}')
 
-    def run(self, backtest_csv: Path) -> SimulationResult:
-        """Replay `backtest_csv` through the strategy and return the result, writing the logs on the way."""
+    @property
+    def last_event_us(self) -> int | None:
+        return self._last_event_us
+
+    def run(
+        self, backtest_csv: Path, *, start_us: int | None = None, end_us: int | None = None
+    ) -> SimulationResult:
+        """Replay [start_us, end_us), rebuilding the market book before a cold strategy start.
+
+        Before start_us only market events run: no callbacks, user orders, PnL
+        samples or exposure time. End-of-file pending-order drain and valuation
+        retain the ordinary full-replay convention, including for a window.
+        """
+        if start_us is not None and (type(start_us) is not int or start_us < 0):
+            raise ValueError('start_us must be nonnegative integer microseconds')
+        if end_us is not None and (type(end_us) is not int or end_us <= (start_us or 0)):
+            raise ValueError('end_us must be integer microseconds after start_us')
         self._logger.open()
         self._delta_logger.open()
         self._event_logger.open()
@@ -754,6 +772,8 @@ class ExchangeSimulator:
             payload={
                 'backtest_csv': str(backtest_csv),
                 'config': self.config.model_dump(mode='json'),
+                'start_us': start_us,
+                'end_us': end_us,
             },
         )
         event_count = self.count_backtest_rows(backtest_csv)
@@ -770,7 +790,16 @@ class ExchangeSimulator:
         )
         try:
             logger = self._logger
-            for index, event in enumerate(self.iter_backtest(backtest_csv), start=1):
+            for index, event in enumerate(self.iter_backtest(backtest_csv, end_us=end_us), start=1):
+                if start_us is not None and event.timestamp_us < start_us:
+                    self.current_ts_us = event.timestamp_us
+                    self._process_market_event(event)
+                    self._trades.clear()
+                    progress.update(index)
+                    continue
+                if self.measured_events == 0 and start_us is not None:
+                    self._advance_time(start_us)
+                self.measured_events += 1
                 self._last_event_us = event.timestamp_us
                 if self._pending:
                     self._activate_pending_orders_up_to(event.timestamp_us)
@@ -787,6 +816,8 @@ class ExchangeSimulator:
                 self._emit_public_snapshot()
                 progress.update(index)
 
+            if self.measured_events == 0 and (start_us is not None or end_us is not None):
+                raise ValueError('No market events in the requested replay window')
             self._activate_pending_orders_up_to(None)
 
             mark_price = self._mark_price()

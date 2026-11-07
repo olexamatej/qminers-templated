@@ -1,0 +1,57 @@
+{
+  "dataset_sha256": "adc91a0e8d02003c421f26b215069a7893f355d5ffc37a408ee6fcee31688b7f",
+  "created_before_economic_analysis": true,
+  "team_wide_unseen_access_not_certified": true,
+  "notes": "Only metadata and first 12 rows read before this registration; no new tuning. All data becomes explored after this audit.",
+  "boundaries_us": [
+    27441,
+    2874961923,
+    4312429164,
+    5749896406
+  ],
+  "features": [
+    "imbalance",
+    "momentum_1s",
+    "signed_trade_volume_5s",
+    "sampled_ofi_1s"
+  ],
+  "horizons_s": [
+    1,
+    5,
+    10
+  ],
+  "grid_offset_s": 0.5,
+  "probes": [
+    {
+      "direction": 1,
+      "latency_ms": 5,
+      "split": "train"
+    },
+    {
+      "direction": 1,
+      "latency_ms": 5,
+      "split": "validation"
+    },
+    {
+      "direction": 1,
+      "latency_ms": 5,
+      "split": "test"
+    },
+    {
+      "direction": 1,
+      "latency_ms": 20,
+      "split": "test"
+    },
+    {
+      "direction": -1,
+      "latency_ms": 5,
+      "split": "test"
+    }
+  ],
+  "hold_s": 5,
+  "cooldown_s": 10,
+  "stop_entries_before_end_s": 60,
+  "quantity": 1,
+  "execution": "Unmodified local engine; CLI risk values, original observed-touch IOC limit, flat at block end or explicit gap reported",
+  "trade_probe_code_sha256": "c882d4351c4da95f4fe0126af0348f9c0ec19d9761f691f67457d73bd18c9b59"
+}

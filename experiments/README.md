@@ -2,13 +2,19 @@
 
 Toto je centrálny rozcestník na `main`. Pred novým pokusom prejdi súvisiace metódy, ich výsledky a dôvody neúspechu. Pravidlá súťaže sú v [CORE_KNOWLEDGE.md](../CORE_KNOWLEDGE.md); pracovný postup v [AGENTS.md](../AGENTS.md) a v [skille market-experiment](../skills/market-experiment/SKILL.md).
 
+**Aktuální Round 1 je zamknutý:** [hranice a pravidla](ROUND1_SPLITS.cs.md), [manifest `362e8208…`](datasets/362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940.json). Train do 7200 s, validation 7200–9600 s, test od 9600 s. Test je rezervovaný; zatím žádná celosouborová cenová analýza ani strategie přes celý Round 1. Starý `dd4e00…` je vývojová historická páska, nikoli Round 1.
+
+**Praktické spouštění a zamknuté splity:** [návod k append-only runneru](WORKFLOW.cs.md). Reporty a tento katalog zůstávají lidským rozcestníkem; `experiment.py` ukládá strojové záznamy, které z reportu pouze odkazujeme. Neměnné revize hypotéz mají stejné ID jako report; kandidáti odkazují na konkrétní revizi, běhy na kandidáta. Důvod změny a výsledky motivující další revizi se uchovají. Katalog není druhý nezávislý seznam běhů.
+
+Rychlá smyčka: `experiment.py doctor` → `new <id> --dataset <hash>` → vyplnit a registrovat drafty → `run` → `compare <run-id> --baseline <run-id>` → `note`. `compare --json` slouží agentům; běhy na jiných podmínkách odmítne. Registrace reportu na main a vlastní větev pro strategii zůstávají podle skillu.
+
 ## Stratégie v `strategies/`
 
 Prítomnosť v tomto adresári sama osebe neznamená overený prínos. Nové povýšené stratégie musia odkazovať na experiment a konkrétny dôkaz.
 
 | Stratégia / kód | Pôvod a mechanizmus | Dôkazy / obmedzenia | Zdrojový experiment |
 | --- | --- | --- | --- |
-| [TemplateStrategy](../strategies/template_strategy.py) | Starter: prázdne callbacky, neposiela objednávky; možná kontrola bez obchodovania | Správanie overené čítaním zdroja, meraný výsledok tu nie je uložený | Starter, bez experimentu |
+| [TemplateStrategy](../strategies/template_strategy.py) | Starter: prázdne callbacky, neposiela objednávky; nulová baseline | Ověřeno na třech zamknutých blocích aktuální pásky: cash/pozice/PnL/penalty/fills 0; pouze kontrola infrastruktury | [Tracker smoke](r0-20261107-112900z-tracker-smoke/README.md) |
 | [GLFTOFIStrategy](../strategies/glft_ofi.py) | Expozíciou kalibrované GLFT + L1 OFI | Prototype; len unregistered smoke, žiadne povýšenie | `r0-20261107-120000z-glft-event-ofi` |
 | [TrendFollowerStrategy](../strategies/trend_follower.py) | Starter: čistý tok obchodov → jednolotový IOC v smere toku, striedanie strán | **Známa chyba:** po `CANCELED`/`REJECTED` neuvoľní príznak in-flight; [zdrojový rozpor s prezentáciou](../CORE_KNOWLEDGE.md). Bez uloženého merania v tomto archíve; nie overená stratégia | Starter, bez experimentu |
 
@@ -17,6 +23,8 @@ Táto počiatočná inventúra pokrýva stratégie trackované na `d489cd6`. Cud
 ## Experimenty
 
 Registrované technické experimenty sú uvedené nižšie. Štartovacie príklady vyššie nemajú vymyslené výsledky. Pri prvej registrácii túto vetu nahraď stručným stavom katalógu a pridaj riadok do tabuľky.
+
+První registrovaný pokus níže ověřuje infrastrukturu; nehledá obchodní výhodu. Dřívější analýzy jsou [audit původního syntetického starteru](../research/sample_audit_20261107/REPORT.cs.md) a [recheck nahrazené pásky](../research/data_recheck_20261107/REPORT.cs.md). Jde o existující evidenci jiného vlákna, zde ji nepřebíráme ani zpětně nepředstíráme registraci před výsledky.
 
 | ID / report | Metóda a parent / baseline | Vetva / kód | Stav / rozhodnutie | Výsledok a dôkazy | Povýšená stratégia |
 | --- | --- | --- | --- | --- | --- |
@@ -44,6 +52,7 @@ Registrované technické experimenty sú uvedené nižšie. Štartovacie príkla
 | [r0-20261107-115523z-inventory-price-skew](r0-20261107-115523z-inventory-price-skew/README.md) | Plan07 inventory-price-skew; parent lifecycle; baseline03 pending | `experiments/r0-20261107-115523z-inventory-price-skew`; [kód](r0-20261107-115523z-inventory-price-skew/strategy.py) | blocked / pending (technika ověřena, ekonomika čeká na 03) | [12/12 kontraktů](r0-20261107-115523z-inventory-price-skew/runs/contracts-05/stderr.txt); syntetický baseline/candidate +2/+2, Δ0, penalty0; ekonomika not run | — |
 | [r0-20261107-115523z-size-robustness](r0-20261107-115523z-size-robustness/README.md) | Plan07 size-robustness; parent lifecycle; baseline03 pending | `experiments/r0-20261107-115523z-size-robustness`; [kód](r0-20261107-115523z-size-robustness/strategy.py) | blocked / pending (technika ověřena, ekonomika čeká na 03) | [12/12 kontraktů](r0-20261107-115523z-size-robustness/runs/contracts-05/stderr.txt); syntetický baseline/candidate +2/+2, Δ0, penalty0; ekonomika not run | — |
 | [r0-20261107-115523z-risk-ioc-valve](r0-20261107-115523z-risk-ioc-valve/README.md) | Plan07 risk-ioc-valve; parent lifecycle; baseline03 pending | `experiments/r0-20261107-115523z-risk-ioc-valve`; [kód](r0-20261107-115523z-risk-ioc-valve/strategy.py) | blocked / pending (technika ověřena, ekonomika čeká na 03) | [12/12 kontraktů](r0-20261107-115523z-risk-ioc-valve/runs/contracts-05/stderr.txt); syntetický baseline/candidate +2/+2, Δ0, penalty0; ekonomika not run | — |
+| [r0-20261107-112900z-tracker-smoke](r0-20261107-112900z-tracker-smoke/README.md) | Nulová strategie; baseline: starter TemplateStrategy | `experiments/r0-20261107-112900z-tracker-smoke`; [kód](r0-20261107-112900z-tracker-smoke/strategy.py) | completed / archive | Train/validation/check: účet 0, 2 000 000 eventů; run důkazy v reportu; bez unseen tvrzení | — |
 
 Pre nový riadok použi tento formát a nahraď všetky zástupné hodnoty:
 
@@ -63,6 +72,10 @@ Stav práce a rozhodnutie sú oddelené:
 Aj chyba pri spustení alebo neúspešný nápad dostane report, dôkazy a rozhodnutie. `promote` musí uviesť dataset/okno a baseline; nejde o všeobecné tvrdenie o ziskovosti.
 
 ## Kde čo žije
+
+Nové měřené běhy vytvářej přes `experiment.py` podle [návodu](WORKFLOW.cs.md). Sdílená umístění `datasets/`, `hypotheses/`, `configs/` a `runs/<run-id>/` jsou neměnná; report `experiments/<id>/README.md` na ně odkazuje. `request.json` nahrazuje ručně psané `command.txt`/`provenance.md`, uchovává i kód enginu a runneru v `source/`. `outcome.json` uchovává metriky nebo chybu, runtime a exit status; původní malé `result.json`/`metadata.json` se kopírují automaticky. Nové interpretace patří do `note`, nové vysvětlení do nové revize hypotézy. Oprava původních strojových záznamů přepsáním není dovolena.
+
+Následující původní struktura zůstává podporovaná pro ruční/legacy běhy; nevytvářej k automatickému běhu ještě její duplicitní kopii:
 
 ```text
 main
@@ -98,3 +111,38 @@ uv run exchange-simulator --strategy experiments/<id>/runs/<run-id>/strategy.py 
 ```
 
 Zástupné hodnoty nahraď skutočnými cestami. Nový výsledok zaznamenaj ako nový run alebo nadväzujúci experiment s aktuálnou verziou simulátora; staré dôkazy neprepisuj. Povýšená stratégia musí zostať samostatným submission súborom, nesmie pri behu importovať archív experimentov.
+
+## Round 1 campaign 2026-11-07
+
+| [r1-20261107-121500z-d01](r1-20261107-121500z-d01/README.md) | D01: Původ a identita; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-d02](r1-20261107-121500z-d02/README.md) | D02: Kniha a objemová bilance; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-d03](r1-20261107-121500z-d03/README.md) | D03: Časování eventů; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-d04](r1-20261107-121500z-d04/README.md) | D04: Insert cancel IOC; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-d05](r1-20261107-121500z-d05/README.md) | D05: Spread depth fronta; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-d06](r1-20261107-121500z-d06/README.md) | D06: Volatilita a režimy; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-d07](r1-20261107-121500z-d07/README.md) | D07: Odezva na událost; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-d08](r1-20261107-121500z-d08/README.md) | D08: Správce příkazů; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-s09](r1-20261107-121500z-s09/README.md) | S09: Imbalance touch; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-s10](r1-20261107-121500z-s10/README.md) | S10: Imbalance více cen; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-s11](r1-20261107-121500z-s11/README.md) | S11: Event OFI; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-s12](r1-20261107-121500z-s12/README.md) | S12: Agresivní objem; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-s13](r1-20261107-121500z-s13/README.md) | S13: Momentum; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-s14](r1-20261107-121500z-s14/README.md) | S14: Návrat ceny; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-s15](r1-20261107-121500z-s15/README.md) | S15: Ústup likvidity; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-s16](r1-20261107-121500z-s16/README.md) | S16: Podmínění režimem; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-t17](r1-20261107-121500z-t17/README.md) | T17: No trade; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-t18](r1-20261107-121500z-t18/README.md) | T18: Základní maker; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-t19](r1-20261107-121500z-t19/README.md) | T19: Širší kotace; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-t20](r1-20261107-121500z-t20/README.md) | T20: Inventory skew; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-t21](r1-20261107-121500z-t21/README.md) | T21: Maker imbalance filtr; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-t22](r1-20261107-121500z-t22/README.md) | T22: Maker OFI filtr; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-t23](r1-20261107-121500z-t23/README.md) | T23: Taker momentum; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-t24](r1-20261107-121500z-t24/README.md) | T24: Taker návrat; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-r25](r1-20261107-121500z-r25/README.md) | R25: Latence; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-r26](r1-20261107-121500z-r26/README.md) | R26: Obnovování fronty; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-r27](r1-20261107-121500z-r27/README.md) | R27: Velikost; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-r28](r1-20261107-121500z-r28/README.md) | R28: Limit rizika; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-r29](r1-20261107-121500z-r29/README.md) | R29: Nákladová rezerva; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-r30](r1-20261107-121500z-r30/README.md) | R30: Stabilita v čase; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-r31](r1-20261107-121500z-r31/README.md) | R31: Náhodný filtr; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+| [r1-20261107-121500z-r32](r1-20261107-121500z-r32/README.md) | R32: Odebrání složek; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |

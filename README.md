@@ -8,7 +8,7 @@
 strategies/   standalone strategies and starter examples; see the index for evidence and known issues
 experiments/  central index, report template and reproducible archives of all attempts
 skills/       repository-local agent research workflow
-data/         sample.csv.gz and downloaded round inputs; confirm provenance in CORE_KNOWLEDGE.md
+data/         round1.csv.gz and downloaded round inputs; confirm provenance in CORE_KNOWLEDGE.md
 logs/         simulator output (git-ignored)
 simulator/    the exchange simulator package
 explorer/     the backtest explorer package
@@ -20,10 +20,10 @@ explorer/     the backtest explorer package
 
 ```bash
 uv sync                                        # Python 3.13 and everything else, into .venv
-uv run python -m gzip -d data/sample.csv.gz    # the simulator reads plain CSV only; one file at a time, the same for each downloaded round
+gzip -dk data/round1.csv.gz                     # retain the archive; simulator reads plain CSV
 ```
 
-The original starter sample was a synthetic hour of trending prices. Confirm the identity and origin of the current `data/sample.csv.gz` in [CORE_KNOWLEDGE.md](CORE_KNOWLEDGE.md) before interpreting a run; the filename alone does not establish provenance. `strategies/trend_follower.py` is a simple trend-following example: it sends a one-lot IOC order at the touch in the direction of the trades it has just seen. It has a known order-lifecycle issue documented in the core knowledge; it is not a validated baseline. Official rounds use recorded market data.
+The current input is `data/round1.csv.gz`, supplied by Matyas as `~/Downloads/round1.csv` on November 7, 2026. It replaces the previous sample files. **[Round 1 splits are locked](experiments/ROUND1_SPLITS.cs.md): train before 7200 s, validation 7200–9600 s, test from 9600 s. Use the experiment runner; do not inspect/backtest the full tape while the test is reserved.** See [CORE_KNOWLEDGE.md](CORE_KNOWLEDGE.md) for file hashes and historical dataset details. `strategies/trend_follower.py` is a simple trend-following example with a known order-lifecycle issue documented in the core knowledge; it is not a validated baseline. Official rounds use recorded market data.
 
 ## Using the my-quant knowledge base
 
@@ -109,15 +109,15 @@ avoid queuing a duplicate evaluation.
 ## Running a backtest
 
 ```bash
-uv run exchange-simulator --strategy strategies/trend_follower.py --backtest data/sample.csv --log-dir logs/sample --progress
+uv run --no-sync python experiment.py run --config experiments/configs/<candidate-id>.json --split train
 ```
 
-`logs/sample/result.json` holds the outcome (`pnl`, `cash`, `inventory`, `mark_price`, `breach_penalty`, `traded_volume`, `fills`, `pnl_se`, time-weighted quantiles of `|inventory|`) and `pnl.csv` the PnL sampled every second. Without `--no-logs` the directory also gets `run.jsonl`, `events.csv`, `book_deltas.csv` and `trades.csv`, several hundred MB per full round. Use `--no-logs` when you only need the result and the PnL curve; it is much faster. `--public-depth N` (default 20) sets how many ticks of the book you see.
+First register your hypothesis/candidate using the [workflow](experiments/WORKFLOW.cs.md). The runner returns a new run ID, stores immutable inputs/results in `experiments/runs/<run-id>/`, and writes full local logs plus `pnl.csv` to `logs/experiments/<run-id>/`. PnL includes cash, terminal inventory markout and penalties. The underlying `exchange-simulator` CLI can replay a whole tape, so use the runner's locked segments for Round 1.
 
 ## Exploring a backtest
 
 ```bash
-uv run backtest-explorer --log-dir logs/sample     # http://127.0.0.1:8050, --port to change
+uv run --no-sync backtest-explorer --log-dir logs/experiments/<run-id>  # http://127.0.0.1:8050
 ```
 
 A Dash app over a full-logs run (not `--no-logs`): best bid/ask with your fills marked, your PnL over time, the reconstructed order book at any clicked time, and the event log.

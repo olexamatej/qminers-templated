@@ -4,6 +4,22 @@ Standalone context for a person or research model: data, simulator, strategy API
 
 **Verified on November 7, 2026 against revision `d489cd6152e4f4fc395faef66dcad295ed887d8b`.** The data profile applies only to the stated SHA-256. This document provides context and a proposed research workflow; it does not report a proven profitable strategy.
 
+## Current data — Round 1, November 7, 2026
+
+- Matyas supplied `~/Downloads/round1.csv` as the new Round 1 input. It is copied byte-for-byte to `data/round1.csv`; the download is preserved. Its dashboard origin has not been independently verified.
+- The versioned file is `data/round1.csv.gz` (36 332 583 bytes), SHA-256 `7546b737c03c858705c29e65e6c880c1f12fbe63ab65a46b3b0ee057d41d6b6d`. Decompress with `gzip -dk data/round1.csv.gz` to retain the archive.
+- Plain CSV: 161 219 988 bytes, 4 411 336 data rows, SHA-256 `362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940`. Header matches the Arena schema. The copied CSV and decompressed archive were verified against the download by SHA-256; no strategy evaluation or market analysis was performed during import.
+- Both previous `data/sample.csv` and `data/sample.csv.gz` were removed from the working tree. Their history and research records remain available. The sample statistics, old audit results and locked splits below describe the previous dataset, **not Round 1**; use the separate Round 1 registration below.
+- **Round 1 now registered and locked:** [manifest](experiments/datasets/362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940.json), [rationale/access policy](experiments/ROUND1_SPLITS.cs.md). Train `[0.008661,7200)`, validation `[7200,9600)`, reserved test `[9600,11999.999026)` seconds. Selection used duration/metadata only, no economic evaluation. Use the runner; full-round CLI/analysis would expose the reserved test. Known access is metadata-only; team-wide exposure and non-overlap with other market data are not certified.
+
+## Previous data — 7. 11. 2026, commit 13bf260
+
+- Týmový commit `13bf260` **nahradil** `data/sample.csv.gz`: nyní 2 000 000 eventů, čas 0,027441–5749,896405 s, gzip SHA-256 `adc91a0e8d02003c421f26b215069a7893f355d5ffc37a408ee6fcee31688b7f`.
+- Není to původní syntetický starter s 53 758 řádky. Zdroj stažení, round a reálný/generovaný původ nového souboru nejsou v commitu doložené; **neodvozovat je z názvu sample**. Starý README popis a staré audit/split manifesty platí pro původní hash.
+- [Recheck nových dat](research/data_recheck_20261107/REPORT.cs.md) a [HTML](research/data_recheck_20261107/overview.html) ověřují matching proti lokálnímu enginu. Pevná trendová sonda při 5 ms ztrácí ve všech časových blocích; výsledky původního starteru nelze přenášet. Jde o lokální výzkum, nikoli oficiální pravidla nebo private skóre.
+
+Historical sample splits and immutable experiment records: [runner workflow](experiments/WORKFLOW.cs.md). The last block of that already explored sample is `check`. Current Round 1 uses the separate reserved test above.
+
 ## 1. Context at a glance
 
 - Trading involves **one anonymized instrument**. We observe orders and trades, without the asset name, fundamentals, or news.
@@ -14,7 +30,7 @@ Standalone context for a person or research model: data, simulator, strategy API
 - **Inventory from −100 to +100 inclusive incurs no penalty.** Outside that band, the penalty is 10 000 monetary units per second. Orders are also checked against a potential position limit of ±1000.
 - The objective for one run is `PnL = cash + markout(inventory) − penalty`. Markout uses available market orders across price levels rather than the midpoint.
 - Public data and public evaluation support development/validation; competition scores come from a **private backtest**. Each round allows 10 submissions, with one evaluation at a time.
-- The current `data/sample.csv.gz` contains **2 000 000 events spanning approximately 95.8 minutes**. The README/PDF description of a synthetic hour with 53 758 rows refers to an older sample; the new file's provenance is undocumented.
+- The previous `data/sample.csv.gz` contained **2 000 000 events spanning approximately 95.8 minutes**. The README/PDF description of a synthetic hour with 53 758 rows refers to an older sample; the new file's provenance is undocumented.
 
 ## 2. Sources, verification, and scope
 
@@ -37,7 +53,7 @@ PDF SHA-256: `e0c145376b08d27b3185b406d3d6014bd433d3c8aeb73e918b525ec7743634d8`.
 
 | Path | Purpose |
 | --- | --- |
-| `data/` | Market CSV files; downloaded rounds are git-ignored, while the bundled `sample.csv.gz` is versioned |
+| `data/` | Market CSV files; `round1.csv.gz` is versioned, while plain/downloaded CSVs are git-ignored |
 | `strategies/template_strategy.py` | Empty `BaseStrategy` template for a new strategy |
 | `strategies/trend_follower.py` | One-lot IOC baseline driven by signed trade flow; has a known bug, see §12 |
 | `simulator/simulator.py` | `OrderBook`, `ExchangeSimulator`, `SimulationConfig`, parser, and loggers |
@@ -56,22 +72,19 @@ uv sync
 python3 - <<'PY'
 import gzip
 import shutil
-with gzip.open('data/sample.csv.gz', 'rb') as source:
-    with open('data/sample.csv', 'xb') as target:
+with gzip.open('data/round1.csv.gz', 'rb') as source:
+    with open('data/round1.csv', 'xb') as target:
         shutil.copyfileobj(source, target)
 PY
 
-# No-trade accounting check; not a proposed competition strategy.
-uv run exchange-simulator --strategy strategies/template_strategy.py \
-  --backtest data/sample.csv --log-dir logs/no_trade_001 --no-logs --progress
-
-# Diagnostic run; account for the trend follower bug when interpreting results.
-uv run exchange-simulator --strategy strategies/trend_follower.py \
-  --backtest data/sample.csv --log-dir logs/trend_diagnostic_001 --progress
-uv run backtest-explorer --log-dir logs/trend_diagnostic_001
+# Register a hypothesis/candidate through the experiment workflow first.
+# Use the locked train segment; do not run the full Round 1 tape.
+uv run --no-sync python experiment.py run \
+  --config experiments/configs/<candidate-id>.json --split train
+uv run --no-sync backtest-explorer --log-dir logs/experiments/<run-id>
 ```
 
-These full backtests were not executed as part of this documentation update.
+No Round 1 strategy backtest was executed during import or split locking.
 
 **Direct engine use requires care:** `SimulationConfig()` defaults to 5 ms/20 ticks, but has no position limits or nonzero penalty configured. The CLI in `main.py` supplies 100/1000/10 000. A custom research harness must explicitly use those values to evaluate the same environment.
 
@@ -101,9 +114,9 @@ The headers `Time,Operation,OrderId,Side,Volume,Price` must exist. Cancel requir
 
 The simulator streams **plain CSV** and preserves row order. It does not automatically sort timestamps or validate whole-file monotonicity. Row order matters for equal timestamps; a public callback follows each row. The strategy callback does not receive raw CSV rows; it receives the resulting book and trades.
 
-### 4.2 Current bundled file — measured rather than copied from README
+### 4.2 Previous sample file — historical measurements, not Round 1
 
-The entire gzip CSV was read to inspect its schema and compute the following aggregates. No strategy tuning was performed on it. Any later claim of an unseen holdout must disclose this prior inspection scope.
+The previous sample gzip CSV was read to inspect its schema and compute the following aggregates. No strategy tuning was performed on it. Any later claim of an unseen holdout must disclose this prior inspection scope.
 
 | Property of `data/sample.csv.gz` | Observed value |
 | --- | --- |
@@ -120,7 +133,7 @@ The entire gzip CSV was read to inspect its schema and compute the following agg
 | Minimum/maximum Insert quantity | **1 / 21 367 lots**; not available book depth or a recommended order size |
 | Decreasing / adjacent equal timestamps | **0 / 0** in this file |
 
-The first three actual rows of the current file:
+The first three actual rows of the previous sample file:
 
 ```csv
 Time,Operation,OrderId,Side,Volume,Price,Lifespan
@@ -371,7 +384,7 @@ The my-quant lab and mock data use **a different schema and policy API**. They a
 
 | Topic | Source versus observed behavior | Implication |
 | --- | --- | --- |
-| Sample | PDF pp. 7/18/31 and README: synthetic hour, 53 758 events. Current gzip: 2M events, ~95.8 minutes | Do not benchmark against old statistics or slide PnL; new data provenance is unresolved |
+| Sample | PDF pp. 7/18/31 and README: synthetic hour, 53 758 events. Previous sample gzip: 2M events, ~95.8 minutes | Do not benchmark against old statistics or slide PnL; new data provenance is unresolved |
 | Stuck trend follower | PDF p. 49 resets `_order_in_flight` on `CANCELED/REJECTED`; local file only flips the side | Can remain busy after the first unfilled/rejected IOC. Confirmed by probe; this documentation update does not fix the code |
 | Slide results | PDF p. 8: 305 fills, PnL 1878 on the old sample | Not a measured result for the current code/data |
 | Depth | PDF p. 15 loosely says “20 levels”; p. 32 and code specify 20 ticks | Do not confuse 20 orders/occupied levels with 20 ticks |

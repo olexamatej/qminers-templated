@@ -32,6 +32,7 @@ uv run exchange-simulator --strategy strategies/<name>.py \
 - `--no-logs` retains `metadata.json`, `result.json`, and `pnl.csv`. Omit it for explorer diagnostics. `fills` counts distinct filled user order IDs, not individual matches.
 - For strategy experiments, follow [the experiment index](experiments/README.md) and the workflow in `AGENTS.md` before implementation/runs. Use identical data/settings for baselines; record code/data identity and actual outcomes.
 - Validate chronologically with causal features and train-only fitting. Reconstruct the book from the prefix at split boundaries. Public/sample results are development evidence; private data determines competition scores.
+- Current input: `data/round1.csv.gz`, supplied by Matyas as `~/Downloads/round1.csv` on November 7, 2026; plain CSV SHA-256 `362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940`, 4,411,336 events. Import/locking inspected metadata and integrity only. **Round 1 splits are locked:** train `[0.008661,7200)`, validation `[7200,9600)`, reserved test `[9600,11999.999026)` seconds. Follow [Round 1 rules/manifest](experiments/ROUND1_SPLITS.cs.md); no full-tape price analysis/backtest while test is closed. `uninspected` reflects known economic access, not a team-wide audit. Old sample research/splits apply only to the previous hash.
 
 ## Submission constraints
 

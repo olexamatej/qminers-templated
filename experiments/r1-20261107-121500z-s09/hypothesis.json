@@ -1,0 +1,7 @@
+{
+  "id": "r1-20261107-121500z-s09",
+  "revision": 1,
+  "claim": "Nerovnováha nejlepší fronty předpovídá následující cenu.",
+  "rationale": "Round 1 campaign S09: Imbalance touch. Mechanism and dependencies: D05, D06. Prior sample conclusions are not transferred.",
+  "success_criterion": "Podepsaný pohyb a korelace proti nulové predikci na train časových blocích, s intervaly a počty. Trading: penalty=0, declared cap <=20 except explicit size/risk experiment; train PnL delta >0 versus corresponding baseline and no-trade for promotion, runtime <=900 s. Analytical: disclose all horizons/blocks and missingness; no trading PnL claim."
+}

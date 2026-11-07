@@ -7,9 +7,10 @@ __pycache__/
 # The rounds' market data, downloaded from the website
 data/*
 !data/.gitkeep
-!data/sample.csv.gz
+!data/round1.csv.gz
 # Simulator output
 logs/*
 !logs/.gitkeep
 # Local implementation briefs for delegated research
 /olexa-plan/
+experiments/**/.publish-*

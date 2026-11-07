@@ -1,0 +1,23 @@
+{
+  "file": "data/sample.csv.gz",
+  "bytes": 16009314,
+  "sha256": "adc91a0e8d02003c421f26b215069a7893f355d5ffc37a408ee6fcee31688b7f",
+  "uncompressed_sha256": "dd4e00e281abe50c9a19e16c147ccbc0b5b69835fee567f00136402ef1e01d08",
+  "rows": 2000000,
+  "first_us": 27441,
+  "last_us": 5749896405,
+  "timestamp_decreases": 0,
+  "timestamp_ties": 0,
+  "header": [
+    "Time",
+    "Operation",
+    "OrderId",
+    "Side",
+    "Volume",
+    "Price",
+    "Lifespan"
+  ],
+  "source_commit": "13bf260b6820e1a86d236a0f3ec5bfcd854e9639",
+  "checkout_head": "8ea4bf06720896abfe4d9c088b91cc77bc5a77a6",
+  "provenance": "Team Git commit replaces starter filename; download origin/round and real-vs-generated provenance not supplied in commit."
+}

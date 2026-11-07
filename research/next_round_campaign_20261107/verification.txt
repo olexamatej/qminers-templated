@@ -1,0 +1,14 @@
+Plan verification — 2026-11-07
+Reference tracker source: main@6f16c1267dac88bf3b7fb7d51f20362e94552785
+Scope: documentation/backlog only; no new behavior or strategies implemented.
+Method: feature-verification L0, links, DAG/budget consistency and actual CLI/schema checks.
+First link check identified the not-yet-created verification.txt; evidence file added before final check.
+
+Temporary checker: /tmp/qminers-round-plan-verify.py (outside CI, not a retained harness).
+Executed using repository .venv Python, runpy from the isolated worktree.
+PASS: 32 unique planned tasks, 4 x 8 families, valid acyclic dependencies, no invented registrations/results, budget 8+4=12 and final=1
+PASS: all local document links resolve
+PASS: 7 documented subcommands exist; run arguments match and no imaginary latency/depth flags
+PASS: hypothesis/candidate fields accepted by actual strict tracker models (in-memory shapes only, no registration or readiness claim)
+PASS: documented execution settings, account mode and metric names agree with captured source
+NOT RUN: trading experiments, signal analytics, final evaluation, submissions. Documentation verification only.
