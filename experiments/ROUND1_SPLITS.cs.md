@@ -1,0 +1,43 @@
+# Round 1: zamknuté časové splity
+
+Zamknuto 7. 11. 2026 před ekonomickou analýzou tohoto souboru v tomto workflow. Autoritativní je neměnný [dataset manifest](datasets/362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940.json).
+
+| Část | Sekundy CSV `[od, do)` | Mikrosekundy `[od, do)` | Použití |
+| --- | --- | --- | --- |
+| train | `[0.008661, 7200)` | `[8661, 7200000000)` | Vývoj, fit a walk-forward uvnitř train |
+| validation | `[7200, 9600)` | `[7200000000, 9600000000)` | Omezený výběr zmrazených kandidátů |
+| test | `[9600, 11999.999026)` | `[9600000000, 11999999026)` | Rezerva pro jednoho předem vybraného kandidáta |
+
+**Ověření:** nezávislý průchod přes `Time` s desetinnou aritmetikou přiřadil každý event právě jednou: train **2 646 627**, validation **882 283**, test **882 426**. Všechny bloky jsou neprázdné, čas neklesá a hranice pokrývají celou pásku bez mezer či překryvu. Hash gzipu i obnovené CSV cache souhlasí s manifestem. Při zamknutí neexistoval žádný Round 1 běh ani otevření final. Kontrola nevyhodnocovala ekonomický obsah rezervy.
+
+`doctor --dataset <hash>` prošel v zamknutém prostředí Python 3.13.15. Pět cílených kontrol v `tests/test_experiments.py` prošlo na syntetických fixtures: jedna registrace přes různé gzip obaly, odmítnutí chybných hranic/prozkoumaného testu, obnova cache beze změny manifestu, zákaz běžného či opakovaného final běhu a jediný vítěz souběžného otevření. Na Round 1 nebyl spuštěn backtest.
+
+**Původ a identita:** týmový import `68ec02f`, Matyasův soubor `~/Downloads/round1.csv`, označený jako public data 1. kola. Dashboard původ nebyl nezávisle ověřen. Gzip SHA-256 `7546b737c03c858705c29e65e6c880c1f12fbe63ab65a46b3b0ee057d41d6b6d`; rozbalené CSV SHA-256 `362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940`. Celkem 4 411 336 eventů, první čas 0.008661 s, poslední 11999.999025 s. Tento hash se liší od předchozí plně analyzované pásky; její splity a výsledky sem nepřenášet.
+
+**Proč 120/40/40 minut:** máme téměř 200 minut. První dvě hodiny ponechávají prostor pro fit a dvě postupné kontroly uvnitř train: prvních 40 min → dalších 40 min; pak prvních 80 min → posledních 40 min train. Stejně dlouhá validation a test omezují rozdíl délky při závěrečném hodnocení. Plánované cílové horizonty 100 ms / 1 s / 5 s jsou proti 40 minutám krátké. Volba vznikla z časové délky a týmového plánu, bez sledování cen, režimů nebo PnL na rezervě; poměr 60/20/20 není univerzální doporučení.
+
+Počet nezávislých obchodních cyklů zatím neznáme a počet eventů jej nenahrazuje. Ověří se na train. Pokud budou cykly vzácné, výsledek validation/test označíme za neprůkazný; rezervu podle výsledků neposuneme ani ji nepřejmenujeme na nový nezávislý test. Statistická reprezentativnost různých tržních režimů tímto rozdělením není prokázaná.
+
+**Dosavadní přístup:** import deklaruje pouze schéma, počet řádků a byte integrity. Při zamykání jsme četli hlavičku, Time, monotonicitu, přiřazení časů do bloků a hashe; žádné ceny, LOB, příznaky ani výsledky strategií. `initial_exposure: uninspected` znamená ekonomicky neprozkoumané podle dostupných záznamů. Není to audit všech členů týmu nebo všech kopií a jiný hash neprokazuje nepřekrývání se staršími tržními daty. Případné dřívější prohlížení/vyhodnocení rezervy či známý překryv musí tým oznámit před final; pak o ní nelze tvrdit, že je unseen. Původní manifest nepřepisovat.
+
+**Pravidla práce:**
+
+- Běžný výzkum, grafy a hledání příznaků pouze na train. Žádná celosouborová analýza Round 1 ani plný `exchange-simulator` při uzavřeném testu.
+- Nejvýše 12 unikátních konfigurací celkem na validation podle [týmového plánu](../research/next_round_campaign_20261107/PLAN.cs.md); jde o týmovou politiku, ne automatickou kvótu CLI. Před validation stanovit baseline, číselný risk budget a pravidlo výběru.
+- Scaler, feature selection a model fit pouze na train; vyřadit každý příklad, jehož label dosáhne dalšího bloku. Pro 5s label jsou u train hranice příklady od 7195 s nevhodné, protože potřebují výsledek v čase ≥7200 s. Horizonty lze měnit v kandidátovi, pevné hranice zůstávají.
+- Na každém bloku nový účet a stav strategie. Market kniha/FIFO se rekonstruuje ze starší historie bez callbacků strategie. Zachovává se EOF doběh vlastních příkazů a terminální ocenění; skutečný konec je v outcome. Resetované bloky nesčítat jako jeden souvislý trading běh.
+- Po validation zmrazit jednoho kandidáta. Test otevřít pouze `experiment.py final --from <validation-run-id>`, jedním určeným členem týmu ze synchronizované historie. Další kandidát ani baseline na tento test nepatří. Technický retry jen se stejným balíkem podle pravidel runneru. Změna po výsledku testu vyžaduje nová neprozkoumaná data.
+- Lokální public split není private soutěžní skóre a nepovoluje soutěžní upload.
+
+V nové cloně/worktree:
+
+```bash
+uv sync --frozen
+.venv/bin/python experiment.py cache \
+  --dataset 362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940 \
+  --file data/round1.csv.gz
+.venv/bin/python experiment.py doctor \
+  --dataset 362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940
+```
+
+Registrace je již hotová; `dataset` znovu nevolej. Zamknutí platí v registry/Git workflow, nikoli jako souborový zákaz čtení. Samostatné clony musí převzít tento manifest a sdílet záznam final otevření.
