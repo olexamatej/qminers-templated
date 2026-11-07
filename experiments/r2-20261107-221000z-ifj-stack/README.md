@@ -73,3 +73,14 @@ Exploratory probes (lead, before registration; runner job store only): FAIR_K on
 | --- | --- | --- | --- |
 | 2026-11-07 21:57–22:04 | Padias / claude-opus-5-5 / high | Exploratory stacking probes on the runner (jk2 × FAIR_K, + fill-toxicity, + confidence) | 177456 / 178023 / 179431 |
 | 2026-11-07 22:10 | Padias / claude-opus-5-5 / high | Register; frozen re-measurement of four uploads with receipts | exact reproduction; 179431; fold-5 criterion misses by 94; candidate for review |
+
+## User-requested full-tape confirmation of commit124e92be
+
+Local native replay after user switched from unavailable remote full-tape mode: [full report and receipts](full-native-124e92be/README.md). One continuous account over the entire exposed Round2, unchanged frozen coefficients; no refit/tuning. Attribution: olexamatej / gpt-6.1-sol / medium.
+
+| Source | Full net PnL | Delta IFJ | Penalty |
+| --- | ---: | ---: | ---: |
+| ifj | 470459.05 | +0.00 | 916.95 |
+| jk2 | 480099.05 | +9640.00 | 916.95 |
+| jk2-fk07 | 481670.05 | +11211.00 | 666.95 |
+| jk2-fk07-cf | 468065.05 | -2394.00 | 666.95 |
