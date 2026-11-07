@@ -17,7 +17,7 @@ from simulator.models import OrderType
 from simulator.simulator import ExchangeSimulator, SimulationConfig
 
 
-def backward_ioc(ops, final, times, band, free=100):
+def backward_ioc(ops, final, times, band, free=100, penalty_multiplier=1.):
     """DP includes time spent outside the free band; one IOC direction per slot."""
     inv = np.arange(-band, band + 1)
     outside = np.abs(inv) > free
@@ -25,9 +25,9 @@ def backward_ioc(ops, final, times, band, free=100):
     store = np.empty((len(ops) + 1, len(inv)))
     store[-1] = value
     for j in range(len(ops) - 1, -1, -1):
-        now = times[ops[j][0] // 2 - 0]
+        now = times[ops[j][0] // 2]
         end = times[ops[j+1][0] // 2] if j + 1 < len(ops) else times[-1]
-        value = value - outside * ((end - now) * .01)
+        value = value - outside * ((end - now) * .01 * penalty_multiplier)
         store[j + 1] = value
         buy = value.copy()
         for price, qty in ops[j][2][2]:
@@ -96,26 +96,29 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--data',type=Path,required=True)
     parser.add_argument('--bands',type=int,nargs='+',default=[100,500,1000])
+    parser.add_argument('--dense-windows',type=Path)
+    parser.add_argument('--label',default='')
+    parser.add_argument('--penalty-multiplier',type=float,default=1.)
     args=parser.parse_args()
     self_check()
     assert ExchangeSimulator.__module__=='simulator._engine_native'
     assert sha256(args.data)=='88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4'
     root=Path(__file__).parent
-    cache=Path('/tmp/r2-oracle-tape-v1.pkl')
+    cache=Path('/tmp/r2-oracle-'+('dense-v1' if args.dense_windows else 'tape-v1')+'.pkl')
     if cache.exists():
         with cache.open('rb') as f:tape=pickle.load(f)
     else:
         print('Reconstructing full market-only tape',flush=True)
-        tape=replay_tape(args.data)
+        tape=replay_tape(args.data, dense_windows=json.loads(args.dense_windows.read_text()) if args.dense_windows else ())
         with cache.open('wb') as f:pickle.dump(tape,f)
     ops=[(2*i,TAKER,(c,bids,asks)) for i,c,bids,asks in tape['taker_slots']]
     print(f'{len(ops)} IOC opportunities; no maker operations',flush=True)
     for band in args.bands:
         assert 1<=band<=1000
-        out=root/f'band-{band}'
+        out=root/f'band-{band}{args.label}'
         out.mkdir(exist_ok=False)
         start=time.monotonic()
-        store=backward_ioc(ops,tape['final'],tape['T'],band)
+        store=backward_ioc(ops,tape['final'],tape['T'],band,penalty_multiplier=args.penalty_multiplier)
         plan,alts=forward_plan(ops,store,band)
         policy=RecordedOracle(ops,store,tape['T'],band,plan,alts)
         engine=ExchangeSimulator(policy,SimulationConfig(**CONFIG))
@@ -125,7 +128,7 @@ def main():
         # Replaying the generated artifact is required before claiming its score.
         check=ExchangeSimulator(load_strategy_from_file(out/'strategy.py'),SimulationConfig(**CONFIG)).run(args.data)
         assert check.model_dump()==result.model_dump(),(check,result)
-        row=dict(band=band,planning_value=float(store[0][band]),result=result.model_dump(mode='json'),
+        row=dict(band=band,penalty_multiplier=args.penalty_multiplier,dense=bool(args.dense_windows),planning_value=float(store[0][band]),result=result.model_dump(mode='json'),
                  schedule_orders=len(policy.schedule),strategy_sha256=sha256(out/'strategy.py'),
                  standalone_exact_parity=True,config=CONFIG,data_sha256=sha256(args.data),
                  elapsed_seconds=time.monotonic()-start,member='LufyCZ',model='gpt-6.1-sol',effort='high')
