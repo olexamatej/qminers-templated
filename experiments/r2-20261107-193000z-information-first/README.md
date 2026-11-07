@@ -284,3 +284,5 @@ Integrováno 20:50–20:57 UTC:
 - **Sol13:** refit logy pro K1, MAX_IMPROVE 0, NOFLIP a A (20/20 shodných s WF).
 - **Připravené, nespuštěné varianty:** Sol14 K1 + EDGE2 jen při spreadu ≥ 3, Sol15 K1 + blokace po vlastním take.
 - **Luna4 a Luna5:** HTML graf a koncept rozhodovacích podkladů.
+
+**EDGE2 placebo (Sol11 `01e1ff1c`, prereg Opus D, p* = 0.70 zmrazeno v `c41973b9`, 20:59 UTC):** formálně FAIL. ΔA +22923 ≤ medián placeba +25812.34, při objemech v toleranci (28951 vs 27810 lotů). **Omezení:** předepsaný hash bloku nezahrnoval seed, takže všech 10 seedů dalo identickou masku i PnL. Jde tedy o jedinou randomizaci, ne o 10 nezávislých. Závěr „EDGE2 ≈ škrcení účasti při spreadu ≥ 2, ne lepší výběr fillů“ je konzistentní s Opus D, ale statisticky slabý. Nepřeměřeno, protože EDGE2 není součástí kandidáta K1.
