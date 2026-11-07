@@ -62,7 +62,10 @@ class LifecycleTests(unittest.TestCase):
             check('private', event)
 
         def public(snapshot, trades):
-            original_public(snapshot, trades)
+            if policy:
+                original_public(snapshot, trades)
+            else:
+                strategy.observe_queue(snapshot)
             action(strategy, snapshot, engine)
             check('public')
 
