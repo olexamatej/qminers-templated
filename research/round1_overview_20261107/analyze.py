@@ -69,6 +69,7 @@ def analyze(folder):
     spread = ask-bid
     assert np.all(spread[np.isfinite(spread)]>0)
     imbalance = ((g.bid_qty-g.ask_qty)/(g.bid_qty+g.ask_qty)).to_numpy()
+    imbalance[~np.isfinite(spread)]=np.nan
     ofi = (g.ofi_cumulative-g.ofi_cumulative.shift(10)).to_numpy()
     second_counts, second_trade_events = np.zeros(7200,dtype=np.int64), np.zeros(7200,dtype=np.int64)
     types, side_types, sums, quality = {}, {}, {}, dict(nonpositive_insert=0, unknown_cancel=0,
@@ -130,9 +131,14 @@ def analyze(folder):
     assert residual==0 and n==source['events_checked'] and sums['matches']==source['match_records_checked']
     ts=np.concatenate(timestamps)
     dt=np.diff(ts)
+    # Reject OFI windows containing omitted transitions, including sub-grid empty books.
+    event_counts=pd.Series(np.searchsorted(ts,t,side='right'))
+    valid_ofi=((event_counts-event_counts.shift(10)).to_numpy()==g.ofi_valid_transitions.diff(10).to_numpy())
+    ofi[~valid_ofi]=np.nan
     quality.update(timestamp_decreases=int((dt<0).sum()),same_timestamp_pairs=int((dt==0).sum()),
         grid_missing_mid=int(g.mid.isna().sum()),grid_rows=len(g),rows=n,volume_residual=residual,
-        source_timestamp_after_grid=int((g.source_timestamp_us>t).sum()))
+        source_timestamp_after_grid=int((g.source_timestamp_us>t).sum()),
+        ofi_1s_invalid_windows=int((~valid_ofi).sum()))
     gs=g[g.timestamp_us%1000000==0].copy()
     gs['return1']=gs.mid.diff()
     gs['log_return1']=np.log(gs.mid).diff()
