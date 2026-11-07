@@ -28,8 +28,43 @@ Success for policy contribution: positive total paired delta, at least 4/5 winni
 
 ## 2. Mechanism and verification
 
-Proposed, not measured. Worker fills concrete hypothesis and predeclares alternatives before running. Native simulator; 5ms; depth20; free position100; hard1000; penalty10000/s. One active simulation per worker, BLAS threads1; no simulator or shared-runner edits. Feature-verification: behavior examples, causal/value relationships, synthetic lifecycle histories as relevant, actual native run receipts and paired folds. Synthetic performance is not market evidence.
+Premeasurement plan, 2026-11-07 23:00 UTC, Dominik Huml / gpt-6-astra / high:
+1. Check the exact pinned file for known prohibited AST/import constructs, single subclass,
+   no-argument construction, and 1 MiB size. This is a documented-rule audit, not server acceptance.
+2. Compare real unmodified baseline decisions, private events, features and final accounting
+   on bounded generated CSV streams in native and reference processes. Compare shared prefixes
+   with changed future suffixes, and independently sum actual private fills.
+3. Probe one-sided books, dense timestamps and cancel-pending exposure through actual strategy
+   callbacks/context. Hypothesis: early returns skip history expiry and flow consumption; pending
+   cancellation is excluded from strategy exposure before exchange confirmation. Retain concrete
+   witnesses and distinguish risk observations from proven exchange-limit breaches.
+Success: reproducible mismatch to the stated bound/accounting/feature contract, or explicitly
+bounded passing evidence. No learned-feature change, coefficient refit or economic run is planned.
+This audit uses verify-properties (prefix/value relations) and verify-state-model (order histories),
+with deterministic generated histories through the actual strategy consumer. No retained formal model. Native simulator; 5ms; depth20; free position100; hard1000; penalty10000/s. One active simulation per worker, BLAS threads1; no simulator or shared-runner edits. Feature-verification: behavior examples, causal/value relationships, synthetic lifecycle histories as relevant, actual native run receipts and paired folds. Synthetic performance is not market evidence.
 
 ## 3. Actual results
 
-Not run. Decision pending. Worker owns this report and experiment directory on isolated branch; main catalog integrated by parent. Exact model/effort and outcomes recorded per attempt.
+Completed technical checks on the **wrong original target**, before the user corrected source.
+These results are quarantined; they do not establish corrected-HB25 behavior. Exact source remained
+`e20f087109b8fc9ef5e838a53705512c8c706fa824fd5cdde3c2534dce4b704e`.
+
+- Known-rule AST/import/constructor/size audit passed (35,766 bytes).
+- Four 602-event seeds passed exact native/reference trace/result equality, suffix invariance,
+  and independent inventory/cash/volume/fill-ID accounting; plain callbacks reproduced observed outcomes.
+- A deletion-minimized four-row real-engine witness reached inventory +199 through cancel/replacement
+  latency. One-sided callbacks retained 21,001 inserts (20,501 expired); recovery trimmed to 499.
+  A four-row witness delivered 20 aggressive buy lots but left cumulative feature flow at zero.
+- No market data or economic runs. Baseline/candidate runner IDs, folds, deltas and sampled drawdown:
+  not applicable. Synthetic PnL is technical accounting only. No 181377 reproduction or attribution claim.
+
+Receipts: `evidence-01/summary.json`, `evidence-02/native.json`, `evidence-02/reference.json`;
+exact synthetic inputs/traces are retained, large files losslessly compressed with `archive-manifest.json`.
+The original seven-row seed prefix is `cancel-race.csv`; the four-row reduced witness is
+`evidence-02/cancel-race.csv`. The old counterexamples driver prints an incorrect final witness-row
+count because its variable was reused; the retained CSV and receipt `events: 4` are authoritative.
+No check assertion or measurement depends on that printed count; the corrected-source driver fixes it.
+
+Member / model / effort for all actual checks: Dominik Huml / gpt-6-astra / high.
+Decision: **archive, superseded wrong target**. Corrected work is independently recorded in
+[HB25 compliance](../r2-20261107-230400z-hb25-gauntlet-compliance/README.md).
