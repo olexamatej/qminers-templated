@@ -16,39 +16,51 @@
       "evidence": "research/ifjm67xx_20261107/checks.json"
     },
     "6701.measure": {
-      "state": "running"
+      "state": "done",
+      "run": "20261107T215849076841Z-f75046c3a889",
+      "evidence": "research/ifjm67xx_20261107/summary.json"
     },
     "6701.evaluate": {
-      "state": "planned"
+      "state": "done",
+      "evidence": "research/ifjm67xx_20261107/README.md"
     },
     "6701.integrate": {
-      "state": "planned"
+      "state": "integrated",
+      "evidence": "experiments/r2-20261107-215000z-ifjm6701-inventory/final/IFJm6701.py"
     },
     "6702.prepare": {
       "state": "done",
       "evidence": "research/ifjm67xx_20261107/checks.json"
     },
     "6702.measure": {
-      "state": "running"
+      "state": "done",
+      "run": "20261107T215849083760Z-9792ff5de93a",
+      "evidence": "research/ifjm67xx_20261107/summary.json"
     },
     "6702.evaluate": {
-      "state": "planned"
+      "state": "done",
+      "evidence": "research/ifjm67xx_20261107/README.md"
     },
     "6702.integrate": {
-      "state": "planned"
+      "state": "integrated",
+      "evidence": "experiments/r2-20261107-215000z-ifjm6702-toxicity/final/IFJm6702.py"
     },
     "6703.prepare": {
       "state": "done",
       "evidence": "research/ifjm67xx_20261107/checks.json"
     },
     "6703.measure": {
-      "state": "running"
+      "state": "done",
+      "run": "20261107T215849087114Z-168bd3b536f6",
+      "evidence": "research/ifjm67xx_20261107/summary.json"
     },
     "6703.evaluate": {
-      "state": "planned"
+      "state": "done",
+      "evidence": "research/ifjm67xx_20261107/README.md"
     },
     "6703.integrate": {
-      "state": "planned"
+      "state": "integrated",
+      "evidence": "experiments/r2-20261107-215000z-ifjm6703-momentum/final/IFJm6703.py"
     }
   },
   "selection": "train expanding WF only; full-fit diagnostics are in-sample"

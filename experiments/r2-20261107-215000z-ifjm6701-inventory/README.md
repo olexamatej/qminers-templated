@@ -12,9 +12,9 @@ Stav práce přebíráme z [evidence kampaně](../../research/ifjm67xx_20261107/
 | Fáze | Stav |
 | --- | --- |
 | Příprava | [Hotovo](../../research/ifjm67xx_20261107/checks.json) |
-| Měření | Běží |
-| Vyhodnocení | Čeká |
-| Začlenění | Čeká |
+| Měření | [Hotovo](../../research/ifjm67xx_20261107/summary.json) |
+| Vyhodnocení | [Hotovo](../../research/ifjm67xx_20261107/README.md) |
+| Začlenění | [Začleněno](final/IFJm6701.py) |
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
@@ -64,3 +64,11 @@ Implementation frozen: standalone strategy.py; generated exact uploads and param
 Wave1 completed: all36 remote batches completed including exact baseline/disabled controls. Wave2 frozen before submission (12 configs): smaller inventory skew; modest toxicity margins; soft momentum without hard reversal veto. Evidence and rationale in manifest-wave2.json; full track replays not used for selection.
 
 Frozen finalist before check/full: `IFJm6701-w2-k2.0-s0.0005`, train WF 172803.0, paired wins 2/5. Decision by preregistration: archive-as-experimental-variant. Selected source: `experiments/r2-20261107-215000z-ifjm6701-inventory/final/IFJm6701.py`. Full-fit counterpart changes only original15 OLS coefficients, fit receipt in fits/full.json. Exact repeats and in-sample uploads frozen in manifest-final.json. No further policy tuning.
+
+## Completed full-tape confirmation (2026-11-07T22:07:32.219297+00:00)
+
+**Entire Round2, start to finish, one continuous account:** 470590.05 net PnL vs IFJ 470459.05; delta +131.00. Full penalty 766.95, volume 1299794, sampled DD 10428.00, PnL/lot 0.3620. Maker1s mark/lot 0.10; take1s mark/lot 0.77. All metrics and calm/gated regimes: [campaign report](../../research/ifjm67xx_20261107/README.md), [summary](../../research/ifjm67xx_20261107/summary.json).
+
+Full-tape trained15-feature coefficients, same frozen policy: **363884.30 full PnL**, penalty 1231.70. This is in-sample, not OOS. [Full-fit source](final/IFJm6701_fullfit.py).
+
+Forward WF: 172803.00; 2/5 paired wins; central run `20261107T215849076841Z-f75046c3a889`; exact remote repeat matches. Decision: **archive as experimental variant, keep IFJ baseline**; preregistered full improvement criterion fails. Selected source: [IFJm6701.py](final/IFJm6701.py). User authorized full-data confirmation and push to main. No organizer submission.
