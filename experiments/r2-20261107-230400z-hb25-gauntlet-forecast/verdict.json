@@ -1,0 +1,23 @@
+{
+  "source_correction_confirmed": true,
+  "source_sha256": "80123c78a02edd419ea54ac8f56a12fae1ae91990617984d51311229084ec9da",
+  "decision": "technical_audit_complete_causal_economic_measurement_blocked",
+  "reason": "Exact COEF_HB and INTERCEPT_HB are all-train R2 fit, unavailable before requested folds.",
+  "hb_training_window_us": [
+    67,
+    3600000000
+  ],
+  "hb_last_label_endpoint_us": 3599995512,
+  "declared_model_available_us": null,
+  "corrected_baseline_run_id": null,
+  "corrected_candidate_run_ids": [],
+  "corrected_economic_measurements": 0,
+  "corrected_variants_measured": 0,
+  "recommended_artifact": "fit.json",
+  "recommendation": "Use verified prefix-only HB25 fit as research input to a separately registered causal dual-forecast baseline; do not score exact original HB25 literals as coefficient-OOS.",
+  "member": "Dominik Huml",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "old_target_evidence": "../r2-20261107-230000z-gauntlet-forecast/verdict.json",
+  "no_promotion": true
+}

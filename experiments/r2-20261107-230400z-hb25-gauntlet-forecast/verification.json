@@ -1,0 +1,169 @@
+{
+  "member": "Dominik Huml",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "source_sha256": "80123c78a02edd419ea54ac8f56a12fae1ae91990617984d51311229084ec9da",
+  "hb_weights_exact_parent_fit": true,
+  "hb_training_end_us": 3600000000,
+  "hb_last_training_us": 3598990512,
+  "hb_last_label_endpoint_us": 3599995512,
+  "causal_fixed_five_fold_evaluation_blocked": true,
+  "feature_parity_cases": 3000,
+  "max_forecast_error": 0.0,
+  "feature_parity_limits": "Direct feature consumers, no 50000-event compaction coverage; parent adapter correspondence checked separately.",
+  "arbitration_cases": [
+    {
+      "name": "hb_buy_opposes_weak_ifj",
+      "ifj": -0.1,
+      "hb": 1.0,
+      "gated": true,
+      "age_us": 0,
+      "spread": 1,
+      "agree": 0,
+      "on": 1,
+      "actions": [
+        [
+          1,
+          101
+        ]
+      ],
+      "hb_attempts": 1
+    },
+    {
+      "name": "hb_sell_opposes_weak_ifj",
+      "ifj": 0.1,
+      "hb": -1.0,
+      "gated": true,
+      "age_us": 0,
+      "spread": 1,
+      "agree": 0,
+      "on": 1,
+      "actions": [
+        [
+          -1,
+          100
+        ]
+      ],
+      "hb_attempts": 1
+    },
+    {
+      "name": "ifj_priority_over_strong_opposite_hb",
+      "ifj": 0.7,
+      "hb": -2.0,
+      "gated": true,
+      "age_us": 0,
+      "spread": 1,
+      "agree": 0,
+      "on": 1,
+      "actions": [
+        [
+          1,
+          101
+        ]
+      ],
+      "hb_attempts": 0
+    },
+    {
+      "name": "hb_not_used_outside_gate",
+      "ifj": 0.0,
+      "hb": 2.0,
+      "gated": false,
+      "age_us": 0,
+      "spread": 1,
+      "agree": 0,
+      "on": 1,
+      "actions": [],
+      "hb_attempts": 0
+    },
+    {
+      "name": "hb_not_used_spread2",
+      "ifj": 0.0,
+      "hb": 2.0,
+      "gated": true,
+      "age_us": 0,
+      "spread": 2,
+      "agree": 0,
+      "on": 1,
+      "actions": [],
+      "hb_attempts": 0
+    },
+    {
+      "name": "hb_exact_age_boundary_excluded",
+      "ifj": 0.0,
+      "hb": 2.0,
+      "gated": true,
+      "age_us": 100000,
+      "spread": 1,
+      "agree": 0,
+      "on": 1,
+      "actions": [],
+      "hb_attempts": 0
+    },
+    {
+      "name": "hb_just_before_age_boundary",
+      "ifj": 0.0,
+      "hb": 2.0,
+      "gated": true,
+      "age_us": 99999,
+      "spread": 1,
+      "agree": 0,
+      "on": 1,
+      "actions": [
+        [
+          1,
+          101
+        ]
+      ],
+      "hb_attempts": 1
+    },
+    {
+      "name": "hb_exact_threshold_excluded",
+      "ifj": 0.0,
+      "hb": 0.8,
+      "gated": true,
+      "age_us": 0,
+      "spread": 1,
+      "agree": 0,
+      "on": 1,
+      "actions": [],
+      "hb_attempts": 0
+    },
+    {
+      "name": "hb_disabled",
+      "ifj": 0.0,
+      "hb": 2.0,
+      "gated": true,
+      "age_us": 0,
+      "spread": 1,
+      "agree": 0,
+      "on": 0,
+      "actions": [],
+      "hb_attempts": 0
+    },
+    {
+      "name": "agreement_blocks_opposed_signal",
+      "ifj": -0.1,
+      "hb": 2.0,
+      "gated": true,
+      "age_us": 0,
+      "spread": 1,
+      "agree": 1,
+      "on": 1,
+      "actions": [],
+      "hb_attempts": 0
+    },
+    {
+      "name": "agreement_blocks_zero_ifj",
+      "ifj": 0.0,
+      "hb": 2.0,
+      "gated": true,
+      "age_us": 0,
+      "spread": 1,
+      "agree": 1,
+      "on": 1,
+      "actions": [],
+      "hb_attempts": 0
+    }
+  ],
+  "status": "passed"
+}

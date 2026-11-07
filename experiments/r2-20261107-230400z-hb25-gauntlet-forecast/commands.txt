@@ -1,0 +1,8 @@
+# Working directory: assigned checkout. Numerical threads all1.
+# Source imports: git show 8b4742ed519a976d061786df0ee337bee7d7d540:<registered path>
+# Parent evidence: git show 2b5a9f44:<paths in provenance.json>
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python experiments/r2-20261107-230400z-hb25-gauntlet-forecast/verify.py
+# One-shot immutable fitting receipt; use clean output/cache when reproducing, do not overwrite fit.json:
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python experiments/r2-20261107-230400z-hb25-gauntlet-forecast/prefix_audit.py
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python experiments/r2-20261107-230400z-hb25-gauntlet-forecast/ifj_prefix_check.py
+# Prefix CSV creation is preserved in old report audit.py; no suffix read for analysis or replay.
