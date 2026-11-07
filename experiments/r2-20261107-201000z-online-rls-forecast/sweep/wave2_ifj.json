@@ -1,0 +1,14 @@
+[
+ {"name": "g1.1_topk6_lam.9995_b1", "params": {"RLS_ON": 1, "RLS_BLEND": 1.0, "RLS_LAM": 0.9995, "RLS_TOPK": 6, "RLS_GATE": 1.1}},
+ {"name": "g1.25_topk6_lam.9995_b1", "params": {"RLS_ON": 1, "RLS_BLEND": 1.0, "RLS_LAM": 0.9995, "RLS_TOPK": 6, "RLS_GATE": 1.25}},
+ {"name": "g1.5_topk6_lam.9995_b1", "params": {"RLS_ON": 1, "RLS_BLEND": 1.0, "RLS_LAM": 0.9995, "RLS_TOPK": 6, "RLS_GATE": 1.5}},
+ {"name": "g2_topk6_lam.9995_b1", "params": {"RLS_ON": 1, "RLS_BLEND": 1.0, "RLS_LAM": 0.9995, "RLS_TOPK": 6, "RLS_GATE": 2.0}},
+ {"name": "g1.25_all_lam.9995_b1", "params": {"RLS_ON": 1, "RLS_BLEND": 1.0, "RLS_LAM": 0.9995, "RLS_GATE": 1.25}},
+ {"name": "g1.25_topk3_lam.9995_b1", "params": {"RLS_ON": 1, "RLS_BLEND": 1.0, "RLS_LAM": 0.9995, "RLS_TOPK": 3, "RLS_GATE": 1.25}},
+ {"name": "g1.5_topk6_wd1e-3_l1_b1", "params": {"RLS_ON": 1, "RLS_BLEND": 1.0, "RLS_LAM": 1.0, "RLS_TOPK": 6, "RLS_WD": 0.001, "RLS_GATE": 1.5}},
+ {"name": "g1.5_topk6_lam.9995_b0.5", "params": {"RLS_ON": 1, "RLS_BLEND": 0.5, "RLS_LAM": 0.9995, "RLS_TOPK": 6, "RLS_GATE": 1.5}},
+ {"name": "m1_b1_topk6_g1.5", "params": {"RLS_ON": 1, "RLS_MODE": 1, "RLS_BLEND": 1.0, "RLS_LAM": 0.9995, "RLS_TOPK": 6, "RLS_GATE": 1.5}},
+ {"name": "m1_b1_topk6_lam.9995", "params": {"RLS_ON": 1, "RLS_MODE": 1, "RLS_BLEND": 1.0, "RLS_LAM": 0.9995, "RLS_TOPK": 6}},
+ {"name": "m2_b1_topk6_g1.5", "params": {"RLS_ON": 1, "RLS_MODE": 2, "RLS_BLEND": 1.0, "RLS_LAM": 0.9995, "RLS_TOPK": 6, "RLS_GATE": 1.5}},
+ {"name": "g1.5_topk6_lam.9995_min1k", "params": {"RLS_ON": 1, "RLS_BLEND": 1.0, "RLS_LAM": 0.9995, "RLS_TOPK": 6, "RLS_GATE": 1.5, "RLS_MIN_N": 1000}}
+]
