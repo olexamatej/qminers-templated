@@ -4,13 +4,6 @@
   "params": {}
  },
  {
-  "name": "ov-off",
-  "params": {
-   "LADDER_ON": 1,
-   "UNWIND_RESERVE": 50
-  }
- },
- {
   "name": "ov-d3-s25-e1-t2",
   "params": {
    "LADDER_ON": 1,
@@ -113,6 +106,26 @@
    "LADDER_ON": 1,
    "NO_MAKER": 1,
    "EXIT_TICKS": 2
+  }
+ },
+ {
+  "name": "ctl-ur50",
+  "params": {
+   "UNWIND_RESERVE": 50
+  }
+ },
+ {
+  "name": "ov-d5-s25-e1-t2-ur0",
+  "params": {
+   "LADDER_ON": 1,
+   "LADDER_DEPTH": 5
+  }
+ },
+ {
+  "name": "ov-d8-s25-e1-t2-ur0",
+  "params": {
+   "LADDER_ON": 1,
+   "LADDER_DEPTH": 8
   }
  }
 ]
