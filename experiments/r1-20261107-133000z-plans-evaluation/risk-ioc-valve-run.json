@@ -1,0 +1,28 @@
+{
+  "method": "risk-ioc-valve",
+  "run": "experiments/r1-20261107-133000z-plans-evaluation/runs/20261107T133626-eb404aef93",
+  "source": "experiments/r0-20261107-115523z-risk-ioc-valve/strategy.py",
+  "source_sha256": "d3aa0dcbbc3bdf36b2dbca146f1af5114a4e6be48f76c65d6bde9253d1220da2",
+  "exit_code": 0,
+  "metrics": {
+    "fills": 22348,
+    "traded_volume": 22382,
+    "inventory": 46,
+    "cash": -455848.0,
+    "mark_price": 10052.0,
+    "breach_penalty": 0.0,
+    "pnl": 6544.0,
+    "pnl_se": 3039.3148175461515,
+    "abs_inventory_q50": 27,
+    "abs_inventory_q68": 40,
+    "abs_inventory_q95": 69,
+    "abs_inventory_q997": 73,
+    "runtime_s": 27.371627505868673,
+    "sampled_max_drawdown": 2823.0,
+    "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+    "sample_intervals_s": [
+      0.98858,
+      1.0
+    ]
+  }
+}

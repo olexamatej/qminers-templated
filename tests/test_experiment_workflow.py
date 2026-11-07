@@ -117,13 +117,14 @@ class Workflow(unittest.TestCase):
         self.register()
         baseline = self.run_train()
         request, outcome = self.store.request(baseline), self.outcome(baseline)
-        for field in ('dataset', 'segment', 'environment', 'account_mode', 'execution_config',
+        for field in ('dataset', 'segment', 'environment', 'account_mode', 'backend', 'execution_config',
                       'execution_source', 'measured_events', 'last_market_event_us'):
             other_request, other_outcome = copy.deepcopy(request), copy.deepcopy(outcome)
             if field == 'dataset': other_request['dataset']['id'] = 'a' * 64
             elif field == 'segment': other_request['segment']['end_us'] += 1
             elif field == 'environment': other_request['environment']['python'] = '0.0.0'
             elif field == 'account_mode': other_request['account_mode'] = 'other'
+            elif field == 'backend': other_outcome['backend'] = 'simulator._engine_native'
             elif field == 'execution_config': other_outcome['execution_config']['max_position'] += 1
             elif field == 'execution_source': other_request['candidate']['source_sha256']['simulator/simulator.py'] = 'b' * 64
             else: other_outcome[field] += 1

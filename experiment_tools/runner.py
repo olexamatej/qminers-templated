@@ -20,6 +20,12 @@ from .store import (Store, digest, fingerprint, json_bytes, new_id, publish, rea
 ACCOUNT_MODE = 'flat-cold-start-market-history-eof-drain-v1'
 
 
+def captured_backend(candidate):
+    return ('simulator._engine_native' if 'build_native.py' in candidate.source_sha256 or any(
+        name.startswith('simulator/_engine_native.') and name.endswith(('.so', '.pyd'))
+        for name in candidate.source_sha256) else 'simulator.simulator')
+
+
 def environment():
     packages = {distribution.metadata['Name'].lower().replace('_', '-'): distribution.version
                 for distribution in importlib.metadata.distributions() if distribution.metadata['Name']}
@@ -102,6 +108,7 @@ def run_candidate(store, *, attribution: Attribution, config=None, parent=None, 
     request = {'id': run_id, 'created_utc': utc_now(), **bundle, 'bundle': fingerprint(bundle),
                'parent': parent, 'segment': segment.model_dump(), 'final': final, 'retry': retry,
                'timeout_seconds': timeout, 'git': git_state(store.root),
+               'expected_backend': captured_backend(candidate),
                # Outside the bundle: who replays a frozen candidate does not change what is measured.
                'attribution': attribution.model_dump()}
     data_path = store.root / 'data' / 'snapshots' / f'{dataset.id}.csv'
@@ -129,6 +136,7 @@ def run_candidate(store, *, attribution: Attribution, config=None, parent=None, 
                     json_bytes({'run': run_id, 'bundle': request['bundle'], 'created_utc': utc_now()}))
         child_environment = {k: v for k, v in os.environ.items() if k not in ('PYTHONPATH', 'PYTHONHOME')}
         child_environment['PYTHONHASHSEED'] = str(candidate.seed % (2**32))
+        child_environment['QMINERS_PYTHON'] = '0' if request['expected_backend'] == 'simulator._engine_native' else '1'
         with (logs / 'stdout.txt').open('x') as stdout, (logs / 'stderr.txt').open('x') as stderr:
             result = subprocess.run(command, cwd=directory / 'source', env=child_environment,
                                     stdout=stdout, stderr=stderr, timeout=timeout)
@@ -189,11 +197,20 @@ def fill_ledger(logs):
 
 def worker(request_path, data_path, logs):
     """Invoked only from the captured source tree, with a fresh strategy and account."""
+    request = read_json(request_path)
+    candidate = Candidate.model_validate(request['candidate'])
+    builder = Path(__file__).resolve().parents[1] / 'build_native.py'
+    if builder.is_file() and not any(name.endswith(('.so', '.pyd')) for name in candidate.source_sha256):
+        # Rebuild captured source inputs; preserve legacy frozen-binary bundles.
+        subprocess.run([sys.executable, str(builder)], cwd=builder.parent, check=True)
     from simulator.main import (MAX_POSITION, MAX_POTENTIAL_POSITION, ORDER_ACCEPT_DELAY_MS,
                                 POSITION_BREACH_PENALTY_PER_SECOND, load_strategy_from_file)
     from simulator.simulator import ExchangeSimulator, SimulationConfig
 
     request = read_json(request_path)
+    backend = ExchangeSimulator.__module__
+    if request.get('expected_backend', backend) != backend:
+        raise ValueError(f'Backend mismatch: expected {request["expected_backend"]}, loaded {backend}')
     candidate = Candidate.model_validate(request['candidate'])
     random.seed(candidate.seed)
     if request['environment']['packages']['numpy'] is not None:
@@ -227,8 +244,9 @@ def worker(request_path, data_path, logs):
                'terminal_markout': result.pnl - result.cash + result.breach_penalty}
     measured = {'metrics': metrics, 'last_market_event_us': engine.last_event_us,
                 'actual_end_us': engine.current_ts_us, 'measured_events': engine.measured_events,
-                'execution_config': config.model_dump(mode='json'), 'strategy_class': type(strategy).__name__}
+                'execution_config': config.model_dump(mode='json'), 'strategy_class': type(strategy).__name__,
+                'backend': backend}
     publish(logs / 'result.json', json_bytes(result.model_dump(mode='json')))
     publish(logs / 'metadata.json', json_bytes({'request': str(request_path), 'account_mode': ACCOUNT_MODE,
-                                             'segment': segment, 'environment': environment()}))
+                                             'segment': segment, 'environment': environment(), 'backend': backend}))
     publish(logs / 'worker_result.json', json_bytes(measured))

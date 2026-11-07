@@ -1,5 +1,47 @@
 # r1-20261107-121500z-d05 — Rozpětí cen, hloubka knihy a pořadí objednávek
 
+Sjednoceno 7. 11. 2026. [Společný audit a protokol](../../research/experiment_alignment_20261107/REPORT.cs.md) · [nová společná evidence](../../research/experiment_alignment_20261107/results.json).
+Původní předregistrace, závěry a měření zůstávají beze změny v [archivu](archive/20261107-before-alignment.md).
+
+## Hypotéza
+
+Náklady crossing a množství před kotací omezují obchodovatelnost.
+
+Přesné původní znění a kritérium úspěchu jsou v archivu; nové výsledky je zpětně nepřepisují.
+
+## Mechanismus
+
+Popis trhu. Přesný původní postup, zdroj a parametry jsou v archivu a zachycených zdrojích běhů. Chybějící doložená definice zůstává `unknown`.
+
+## Podmínky a metriky
+
+| Pole | Pravidlo |
+| --- | --- |
+| Historická data | Round 1 `362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940`; podrobné původní hranice a prostředí jsou v archivu. |
+| Společný nový dataset a okno | Round 1 `362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940`, train `[8661,7200000000)` µs; validation/test se tímto auditem neotevírají. |
+| Podmínky | Původní engine, prostředí, risk, účet a hranice se nepovažují automaticky za shodné s novou kohortou. Novou společnou konfiguraci určuje audit a konkrétní request nového běhu. |
+| Metriky | Počet příkladů, missing/purge, pevné bloky a horizonty; signed target, korelace a nejistota podle typu analýzy. Tradingové PnL: nepoužitelné bez exekučního běhu. |
+| Srovnatelnost | Shodný dataset, interval, engine, účet a prostředí jsou nutné; risk/quantity a diagnostické definice musí být explicitní. Train není unseen evidence. |
+
+## Výsledky a závěr
+
+<!-- alignment-evidence:begin -->
+Aktuální společné vyhodnocení 7. 11. 2026; původní hypotéza a všechny historické výsledky zůstávají v nezměněném archivu.
+
+Původní train spread/depth evidence zachována; event-time a grid váhy se nemíchají.
+
+Důkaz: [results.measure.json](results.measure.json).
+
+Společné podmínky, definice metrik a omezení: [úplný audit](../../research/experiment_alignment_20261107/REPORT.cs.md). Train evidence není unseen výhoda, významnost ani nové povýšení.
+<!-- alignment-evidence:end -->
+
+## Historie a důkazy
+
+- [Původní report včetně původních tvrzení](archive/20261107-before-alignment.md).
+- SHA-256 archivovaných bajtů: `d34d0e719a46cd6d4f39ee2d878b070abe86cf2bb55e07946983dbbdbe842a5a`.
+- Relativní odkazy uvnitř nezměněného archivu jsou původní a vyhodnocují se vůči původnímu adresáři experimentu, nikoli `archive/`.
+- Původní run records, hypotézy, kandidáti i implementace zůstávají na původních cestách.
+
 <!-- experiment-catalog:begin -->
 ## Aktuální stav a uložené běhy
 
@@ -22,40 +64,3 @@ V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Ana
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
-
-## 1. Hypotéza
-
-Náklady crossing a množství před kotací omezují obchodovatelnost.
-
-Mechanismus: Round 1 campaign D05: Spread depth fronta. Mechanism and dependencies: D02. Prior sample conclusions are not transferred.
-
-Kritérium před měřením: Časově vážený spread/depth, public versus plná kniha, agregace podle ceny, oddělené vlastní orders. Trading: penalty=0, declared cap <=20 except explicit size/risk experiment; train PnL delta >0 versus corresponding baseline and no-trade for promotion, runtime <=900 s. Analytical: disclose all horizons/blocks and missingness; no trading PnL claim.
-
-Dataset: [362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940](../datasets/362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940.json). Pouze train [8661,7200000000) us; prefix kauzální, pořadí zachovat. Validation/test nepovoleny workerům. Baseline: independent reconstruction / naive zero predictor as appropriate.
-
-DAG: D05; tracking: external_analysis; parent: research/next_round_campaign_20261107. Jediný vlastník kódu, centrální katalog a registry spravuje koordinátor.
-
-## 2. Mechanismus a ověření
-
-
-
-## 3. Výsledky a rozhodnutí
-
-Přípravný stav byl `not run / pending`. Níže je připojen train-only výsledek D05.measure. Zdrojové request/outcome zůstanou v trackeru; analytický výstup je uložen v tomto experimentu. Žádné tvrzení o unseen výhodě.
-
-### D05.measure — 2026-11-07
-
-Použil jsem pouze hashově ověřené D02 artefakty `events.csv.gz` (2,646,627 řádků) a `grid_100ms.csv` (71,999 řádků), oba pro TRAIN `[8661,7200000000)` us. Koordinátorova kontrola D02 byla `pass`; zdrojový Round 1 tape jsem nečetl. Implementace na commitu `fe683d4d1d58ad73a7c0f08a3f39339267091341`, Python 3.13.15, měřicí průchod 14.82 s. Přesné příkazy, hash vstupů, prostředí a strojový výsledek: [results.measure.json](results.measure.json).
-
-Přesné event-time skaláry, stav držen do dalšího event timestampu:
-
-- Časově vážený spread byl **1.069920 ticku** během `7,199,039,395` us se dvěma stranami. Zamčená/překřížená kniha trvala 0 us.
-- Empty bid trval `381,999` us, empty ask `569,945` us, obě strany empty `0` us. Událostní stavy pokryly celý interval; stav před prvním TRAIN eventem byl neznámý po dobu 0 us.
-- FULL a PUBLIC20 průměrný bid depth byl shodně **2,875.794 lotů**; ask depth **2,835.454 lotů**. Public share byla pro obě strany 1.0. Přímé porovnání všech event řádků potvrdilo nulový rozdíl FULL minus PUBLIC20 na každé straně.
-- Touch queue byla **1,316.197 lotů bid** a **1,294.777 ask**; nejlepší cenová úroveň leží v obou veřejných oknech.
-
-První až pátá **kumulativní** PUBLIC occupied-level množství z pravidelného 100 ms as-of gridu (nikoli exact-event depth) měla průměry bid `1315.834, 2561.514, 2822.347, 2866.908, 2873.469` a ask `1296.174, 2530.665, 2785.504, 2830.492, 2836.520` lotů. Grid pokryl `7,199,900,000` us; před prvním grid sample zůstalo `91,339` us explicitně neznámých. Empty bid/ask v gridu trvaly `100,000` / `600,000` us. Hloubky jsou kumulativní přes prvních k obsazených veřejných cenových úrovní, ne marginální přírůstky.
-
-D02 event scalar artefakt obsahuje agregované součty, nikoli ceny jednotlivých hladin. Proto nejsou vykresleny ani odhadnuty per-price profily. Vstup je market-only a nemá vlastní resting orders; výsledek neodvozuje vlastníka z order ID. Jde pouze o popisný TRAIN diagnostický výsledek, bez tracker běhu, PnL nebo obchodního tvrzení. Nejde o validační či test důkaz.
-
-**Závěr:** agregovaná FULL depth se na tomto D02 TRAIN artefaktu shodovala s PUBLIC20 na všech eventech. To není důkaz obchodní výhody. Pokud se dodá neměnný full per-price D02 artefakt, jeden další test může porovnat per-price public-window masku s exact aggregate referencí; bez něj zde D05 končí bez vymyšleného cenového rozdělení.

@@ -1,9 +1,11 @@
 """Immutable records. Unique files are published atomically without replacement."""
 
+import ast
 import csv
 from datetime import datetime, timezone
 import gzip
 import hashlib
+from importlib.machinery import EXTENSION_SUFFIXES
 import json
 import math
 import os
@@ -84,9 +86,29 @@ def relative_file(root, name):
 
 def source_files(root, spec):
     paths = [root / 'experiment.py', *sorted((root / 'experiment_tools').glob('*.py')),
-             *sorted((root / 'simulator').glob('*.py'))]
+             *sorted(p for p in (root / 'simulator').glob('*.py') if p.name != '_native_manifest.py')]
+    if (root / 'build_native.py').is_file() and os.environ.get('QMINERS_PYTHON') != '1':
+        paths += [root / 'build_native.py']
+        paths += sorted(p for p in (root / 'simulator').iterdir() if p.suffix in ('.pxd', '.pxi', '.pyx'))
     paths += [root / name for name in ('pyproject.toml', 'uv.lock') if (root / name).is_file()]
     paths += [relative_file(root, spec.strategy), *(relative_file(root, p) for p in spec.artifacts)]
+    manifest = root / 'simulator/_native_manifest.py'
+    if manifest.is_file() and not (root / 'build_native.py').is_file() and os.environ.get('QMINERS_PYTHON') != '1':
+        tree = ast.parse(manifest.read_text())
+        sources = next(ast.literal_eval(node.value) for node in tree.body
+                       if isinstance(node, ast.Assign)
+                       and any(isinstance(target, ast.Name) and target.id == 'SOURCES'
+                               for target in node.targets))
+        if all(digest(relative_file(root, name)) == expected for name, expected in sources.items()):
+            binaries = []
+            for module in ('_models_native', '_engine_native', '_strategy_native', '_trend_native'):
+                binary = next((root / 'simulator' / (module + suffix) for suffix in EXTENSION_SUFFIXES
+                               if (root / 'simulator' / (module + suffix)).is_file()), None)
+                if binary is None:
+                    raise ValueError(f'Native manifest lacks compiled module {module}; rebuild native')
+                binaries.append(binary)
+            paths += [relative_file(root, name) for name in sources]
+            paths += [manifest, *binaries]
     return {str(p.relative_to(root)): digest(p) for p in paths}
 
 

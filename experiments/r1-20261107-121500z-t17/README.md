@@ -1,5 +1,51 @@
 # r1-20261107-121500z-t17 — Strategie bez obchodů
 
+Sjednoceno 7. 11. 2026. [Společný audit a protokol](../../research/experiment_alignment_20261107/REPORT.cs.md) · [nová společná evidence](../../research/experiment_alignment_20261107/results.json).
+Původní předregistrace, závěry a měření zůstávají beze změny v [archivu](archive/20261107-before-alignment.md).
+
+## Hypotéza
+
+Prázdná strategie dává nulový účet.
+
+Přesné původní znění a kritérium úspěchu jsou v archivu; nové výsledky je zpětně nepřepisují.
+
+## Mechanismus
+
+Technická kontrola nebo kontrolní baseline. Přesný původní postup, zdroj a parametry jsou v archivu a zachycených zdrojích běhů. Chybějící doložená definice zůstává `unknown`.
+
+## Podmínky a metriky
+
+| Pole | Pravidlo |
+| --- | --- |
+| Historická data | Round 1 `362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940`; podrobné původní hranice a prostředí jsou v archivu. |
+| Společný nový dataset a okno | Round 1 `362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940`, train `[8661,7200000000)` µs; validation/test se tímto auditem neotevírají. |
+| Podmínky | Původní engine, prostředí, risk, účet a hranice se nepovažují automaticky za shodné s novou kohortou. Novou společnou konfiguraci určuje audit a konkrétní request nového běhu. |
+| Metriky | Výsledky řízených kontrol a účetních identit; u nulové baseline navíc nulový účet. Technický PASS není tradingová výhoda. |
+| Srovnatelnost | Shodný dataset, interval, engine, účet a prostředí jsou nutné; risk/quantity a diagnostické definice musí být explicitní. Train není unseen evidence. |
+
+## Výsledky a závěr
+
+<!-- alignment-evidence:begin -->
+Aktuální společné vyhodnocení 7. 11. 2026; původní hypotéza a všechny historické výsledky zůstávají v nezměněném archivu.
+
+Nově dokončeno **1** zmrazených konfigurací na společném nativním Round 1 train; všechny requesty jsou train/!final a strict compare přijal společný kontext.
+
+| Konfigurace / původní označení | Nový run | PnL | Δ no-trade | Δ T18 | DD sampled | Penalty | Fills ID / matche / lots | PnL/lot | Koncová I | abs(I) q50 / q68 / q95 / q99.7 | Cash / terminal sweep | Cykly | Runtime s / exit |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **A001** r0-tracker-smoke-C001, T17 C001, T17 C002, INVENTORY-MM-AUDIT C000 | [20261107T132848833821Z-654d9030eca3](../runs/20261107T132848833821Z-654d9030eca3/outcome.json) | 0 | 0 | -2836 | 0 | 0 | 0 / 0 / 0 | N/A | 0 | 0 / 0 / 0 / 0 | 0 / 0 | 0 | 12.710 / 0 |
+
+Přesné efektivní parametry a risk: [neměnný plán včetně aliasů](../../research/experiment_alignment_20261107/plan.json). Rozdílné cap/size nejsou izolovaný signál.
+
+Společné podmínky, definice metrik a omezení: [úplný audit](../../research/experiment_alignment_20261107/REPORT.cs.md). Train evidence není unseen výhoda, významnost ani nové povýšení.
+<!-- alignment-evidence:end -->
+
+## Historie a důkazy
+
+- [Původní report včetně původních tvrzení](archive/20261107-before-alignment.md).
+- SHA-256 archivovaných bajtů: `7d2e2d6241eb29d8a21477dab1e7b6e139478fb282de4c800d58e42e8ed628a2`.
+- Relativní odkazy uvnitř nezměněného archivu jsou původní a vyhodnocují se vůči původnímu adresáři experimentu, nikoli `archive/`.
+- Původní run records, hypotézy, kandidáti i implementace zůstávají na původních cestách.
+
 <!-- experiment-catalog:begin -->
 ## Aktuální stav a uložené běhy
 
@@ -12,35 +58,16 @@ Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_2
 | Fáze | Stav |
 | --- | --- |
 | Příprava | [Hotovo](handoff.json) |
-| Měření | [Hotovo](../runs/20261107T122828140921Z-bffc725b80ee/outcome.json) |
-| Vyhodnocení | [Hotovo](../runs/20261107T122828140921Z-bffc725b80ee/outcome.json) |
-| Začlenění | [Začleněno](../runs/20261107T122828140921Z-bffc725b80ee/outcome.json) |
+| Měření | [Hotovo](../../research/experiment_alignment_20261107/results.json) |
+| Vyhodnocení | [Hotovo](../../research/experiment_alignment_20261107/REPORT.cs.md) |
+| Začlenění | [Začleněno](../../research/experiment_alignment_20261107/REPORT.cs.md) |
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
 | Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
 | --- | --- | --- | --- | --- | ---: | ---: | ---: |
 | [20261107T122828140921Z-bffc725b80ee](../runs/20261107T122828140921Z-bffc725b80ee/outcome.json) | r1-20261107-121500z-t17-C001 | — | 362e8208 / train | Dokončeno | 0 | 0 | 0 |
+| [20261107T132627241843Z-b9dea84bf065](../runs/20261107T132627241843Z-b9dea84bf065/outcome.json) | r1-20261107-121500z-t17-C001 | — | 362e8208 / validation | Dokončeno | 0 | 0 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
-
-## 1. Hypotéza
-
-Prázdná strategie dává nulový účet.
-
-Mechanismus: Round 1 campaign T17: No trade. Mechanism and dependencies: D08. Prior sample conclusions are not transferred.
-
-Kritérium před měřením: PnL=cash=inventory=penalty=own_fill_events=0 na příslušném splitu. Trading: penalty=0, declared cap <=20 except explicit size/risk experiment; train PnL delta >0 versus corresponding baseline and no-trade for promotion, runtime <=900 s. Analytical: disclose all horizons/blocks and missingness; no trading PnL claim.
-
-Dataset: [362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940](../datasets/362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940.json). Pouze train [8661,7200000000) us; prefix kauzální, pořadí zachovat. Validation/test nepovoleny workerům. Baseline: T17 no-trade; maker variants additionally T18 with identical engine/environment.
-
-DAG: T17; tracking: runner; parent: research/next_round_campaign_20261107. Jediný vlastník kódu, centrální katalog a registry spravuje koordinátor.
-
-## 2. Mechanismus a ověření
-
-T17.prepare dokončeno a nezávisle ověřeno koordinátorem: 2 syntetické testy skutečného enginu prošly. [Handoff](handoff.json), [testy](test_analysis.py). Strategie je byte-identická starter template (SHA-256 f6513d77cd9d83a6e5f8ab817ea196aa678b5ec6431f287872724da76ed9d2f3). V řízeném replayi cash/inventory/PnL/penalty/fills/volume přesně 0. Jde jen o technickou kontrolu; Round 1 měření čeká na D08. Engine 5 ms, FIFO, explicitní fees 0, public depth 20; flat-cold-start-market-history-eof-drain-v1. Pending cancel rezervuje kapacitu až do potvrzení.
-
-## 3. Výsledky a rozhodnutí
-
-completed / archive (technická baseline, žádná obchodní výhoda). [Request](../runs/20261107T122828140921Z-bffc725b80ee/request.json), [outcome](../runs/20261107T122828140921Z-bffc725b80ee/outcome.json), [zmrazený source](../runs/20261107T122828140921Z-bffc725b80ee/source/experiments/r1-20261107-121500z-t17/strategy.py). Celý train: 2 646 627 eventů. PnL=0, cash=0, inventory=0, penalty=0, fills=0, own_fill_events=0, traded_volume=0, sampled drawdown=0. Účetní kontrola supported; nejistota o obchodní výhodě se zde nehodnotí. Runtime 15.733 s, actual_end_us=last_market_event_us=7199997241. Kandidát r1-20261107-121500z-t17-C001; engine5ms/FIFO/fees0/public20, flat-cold-start-market-history-eof-drain-v1. Žádný validation/test. Další test: T18 vůči této baseline při shodném kontextu.

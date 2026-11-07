@@ -1,0 +1,28 @@
+{
+  "method": "glft-passive-comparison",
+  "run": "experiments/r1-20261107-133000z-plans-evaluation/runs/20261107T133745-c8b0b1ac12",
+  "source": "experiments/r0-20261107-123500z-glft-passive-comparison/strategy.py",
+  "source_sha256": "28c5fdc648983969eebd2177b505b94705b632c70dbdda80212b997c276a4fad",
+  "exit_code": 0,
+  "metrics": {
+    "fills": 2572,
+    "traded_volume": 2572,
+    "inventory": 0,
+    "cash": 661.0,
+    "mark_price": 10053.0,
+    "breach_penalty": 0.0,
+    "pnl": 661.0,
+    "pnl_se": 54.52266532021752,
+    "abs_inventory_q50": 0,
+    "abs_inventory_q68": 0,
+    "abs_inventory_q95": 1,
+    "abs_inventory_q997": 2,
+    "runtime_s": 114.51483524404466,
+    "sampled_max_drawdown": 7.0,
+    "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+    "sample_intervals_s": [
+      0.98858,
+      1.0
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "method": "current-maker",
+  "run": "experiments/r1-20261107-133000z-plans-evaluation/runs/20261107T133939-3559131d8e",
+  "source": "experiments/r1-20261107-133000z-plans-evaluation/maker.py",
+  "source_sha256": "95b724a12fd7c87eaafc49b983c8f855b6bd83890ee13a1447f55523c37c70cc",
+  "exit_code": 0,
+  "metrics": {
+    "fills": 17800,
+    "traded_volume": 1571277,
+    "inventory": 49,
+    "cash": -246697.0,
+    "mark_price": 10052.0,
+    "breach_penalty": 0.0,
+    "pnl": 245851.0,
+    "pnl_se": 8729.099990288556,
+    "abs_inventory_q50": 97,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 100,
+    "runtime_s": 16.357226626947522,
+    "sampled_max_drawdown": 899.0,
+    "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+    "sample_intervals_s": [
+      0.98858,
+      1.0
+    ]
+  }
+}

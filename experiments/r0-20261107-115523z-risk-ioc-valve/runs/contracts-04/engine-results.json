@@ -1,0 +1,260 @@
+[
+  {
+    "diagnostics": {
+      "result": {
+        "fills": 1,
+        "traded_volume": 2,
+        "inventory": 2,
+        "cash": -200.0,
+        "mark_price": 100.0,
+        "breach_penalty": 0.0,
+        "pnl": 0.0,
+        "pnl_se": null,
+        "abs_inventory_q50": 0,
+        "abs_inventory_q68": 2,
+        "abs_inventory_q95": 2,
+        "abs_inventory_q997": 2
+      },
+      "event_sampled_drawdown": 0,
+      "drawdown_resolution": "public/private events and final internal EOF; no intra-gap extrema",
+      "observations": 9,
+      "time_weighted_abs_inventory": 0.8,
+      "abs_inventory_q95": 2,
+      "time_above_100_us": 0,
+      "terminal_sweep_contribution": 200.0,
+      "pnl_per_traded_lot": 0.0,
+      "visible_own_depth_share_event_mean": 0.03076923076923077,
+      "user_volume_share": 0.6666666666666666,
+      "user_volume_share_note": "public all-trade volume plus EOF user fills; no other market events after final public callback",
+      "ioc_volume": 0,
+      "ioc_best_slippage_total": 0,
+      "ioc_reference": "signed fill concession vs market best at send; midpoint concession also retained per match; latency included",
+      "shared_book_change": "IOC consumed market volume and visible share measured; full counterfactual book delta not inferred",
+      "markout_horizon_us": 5000,
+      "markout_reference": "first available market midpoint at/after horizon; EOF-censored, not sweep executable",
+      "markout_missing": 1,
+      "matches": [
+        {
+          "order_id": "u000000001",
+          "kind": "limit",
+          "side": "B",
+          "time_us": 12000,
+          "price": 100,
+          "quantity": 2,
+          "send_mid_concession": -1.0,
+          "send_best_slippage": -2,
+          "markout_ticks": null,
+          "markout_observed_us": null
+        }
+      ]
+    }
+  },
+  {
+    "test": "test_actual_fill_during_cancel_latency",
+    "tape": "Time,Operation,OrderId,Side,Volume,Price,Lifespan\n0,Insert,b,B,1,100,G\n0.001,Insert,a,A,10,102,G\n0.010,Cancel,absent,,,,\n0.012,Insert,s,A,3,100,F\n0.020,Cancel,absent,,,,\n",
+    "result": {
+      "fills": 1,
+      "traded_volume": 2,
+      "inventory": 2,
+      "cash": -200.0,
+      "mark_price": 100.0,
+      "breach_penalty": 0.0,
+      "pnl": 0.0,
+      "pnl_se": null,
+      "abs_inventory_q50": 0,
+      "abs_inventory_q68": 2,
+      "abs_inventory_q95": 2,
+      "abs_inventory_q997": 2
+    },
+    "config": {
+      "order_accept_delay_ms": 5,
+      "public_depth": 20,
+      "run_log_path": null,
+      "book_delta_log_path": null,
+      "event_log_path": null,
+      "trade_log_path": null,
+      "max_position": 100,
+      "max_potential_position": 1000,
+      "position_breach_penalty_per_second": 10000.0,
+      "min_log_level": "INFO",
+      "show_progress": false,
+      "progress_fd": 2
+    }
+  },
+  {
+    "diagnostics": {
+      "result": {
+        "fills": 2,
+        "traded_volume": 82,
+        "inventory": 78,
+        "cash": -7960.0,
+        "mark_price": 100.0,
+        "breach_penalty": 0.0,
+        "pnl": -160.0,
+        "pnl_se": null,
+        "abs_inventory_q50": 80,
+        "abs_inventory_q68": 80,
+        "abs_inventory_q95": 80,
+        "abs_inventory_q997": 80
+      },
+      "event_sampled_drawdown": 160.0,
+      "drawdown_resolution": "public/private events and final internal EOF; no intra-gap extrema",
+      "observations": 8,
+      "time_weighted_abs_inventory": 48.0,
+      "abs_inventory_q95": 80,
+      "time_above_100_us": 0,
+      "terminal_sweep_contribution": 7800.0,
+      "pnl_per_traded_lot": -1.951219512195122,
+      "visible_own_depth_share_event_mean": 0.0,
+      "user_volume_share": 1.0,
+      "user_volume_share_note": "public all-trade volume plus EOF user fills; no other market events after final public callback",
+      "ioc_volume": 82,
+      "ioc_best_slippage_total": 0,
+      "ioc_reference": "signed fill concession vs market best at send; midpoint concession also retained per match; latency included",
+      "shared_book_change": "IOC consumed market volume and visible share measured; full counterfactual book delta not inferred",
+      "markout_horizon_us": 5000,
+      "markout_reference": "first available market midpoint at/after horizon; EOF-censored, not sweep executable",
+      "markout_missing": 2,
+      "matches": [
+        {
+          "order_id": "u000000001",
+          "kind": "ioc",
+          "side": "B",
+          "time_us": 6000,
+          "price": 102,
+          "quantity": 80,
+          "send_mid_concession": 1.0,
+          "send_best_slippage": 0,
+          "markout_ticks": null,
+          "markout_observed_us": null
+        },
+        {
+          "order_id": "u000000002",
+          "kind": "ioc",
+          "side": "A",
+          "time_us": 15000,
+          "price": 100,
+          "quantity": 2,
+          "send_mid_concession": 1.0,
+          "send_best_slippage": 0,
+          "markout_ticks": null,
+          "markout_observed_us": null
+        }
+      ]
+    }
+  },
+  {
+    "test": "test_real_engine_eof_ioc_fill_and_ledger_parity",
+    "tape": "Time,Operation,OrderId,Side,Volume,Price,Lifespan\n0,Insert,b,B,100,100,G\n0.001,Insert,a,A,200,102,G\n0.010,Cancel,absent,,,,\n",
+    "result": {
+      "fills": 2,
+      "traded_volume": 82,
+      "inventory": 78,
+      "cash": -7960.0,
+      "mark_price": 100.0,
+      "breach_penalty": 0.0,
+      "pnl": -160.0,
+      "pnl_se": null,
+      "abs_inventory_q50": 80,
+      "abs_inventory_q68": 80,
+      "abs_inventory_q95": 80,
+      "abs_inventory_q997": 80
+    },
+    "config": {
+      "order_accept_delay_ms": 5,
+      "public_depth": 20,
+      "run_log_path": null,
+      "book_delta_log_path": null,
+      "event_log_path": null,
+      "trade_log_path": null,
+      "max_position": 100,
+      "max_potential_position": 1000,
+      "position_breach_penalty_per_second": 10000.0,
+      "min_log_level": "INFO",
+      "show_progress": false,
+      "progress_fd": 2
+    }
+  },
+  {
+    "diagnostics": {
+      "result": {
+        "fills": 1,
+        "traded_volume": 1,
+        "inventory": 1,
+        "cash": -102.0,
+        "mark_price": 100.0,
+        "breach_penalty": 0.0,
+        "pnl": -2.0,
+        "pnl_se": null,
+        "abs_inventory_q50": 0,
+        "abs_inventory_q68": 0,
+        "abs_inventory_q95": 0,
+        "abs_inventory_q997": 0
+      },
+      "event_sampled_drawdown": 2.0,
+      "drawdown_resolution": "public/private events and final internal EOF; no intra-gap extrema",
+      "observations": 6,
+      "time_weighted_abs_inventory": 0.0,
+      "abs_inventory_q95": 0,
+      "time_above_100_us": 0,
+      "terminal_sweep_contribution": 100.0,
+      "pnl_per_traded_lot": -2.0,
+      "visible_own_depth_share_event_mean": 0.0,
+      "user_volume_share": 1.0,
+      "user_volume_share_note": "public all-trade volume plus EOF user fills; no other market events after final public callback",
+      "ioc_volume": 1,
+      "ioc_best_slippage_total": 0,
+      "ioc_reference": "signed fill concession vs market best at send; midpoint concession also retained per match; latency included",
+      "shared_book_change": "IOC consumed market volume and visible share measured; full counterfactual book delta not inferred",
+      "markout_horizon_us": 5000,
+      "markout_reference": "first available market midpoint at/after horizon; EOF-censored, not sweep executable",
+      "markout_missing": 1,
+      "matches": [
+        {
+          "order_id": "u000000001",
+          "kind": "ioc",
+          "side": "B",
+          "time_us": 6000,
+          "price": 102,
+          "quantity": 1,
+          "send_mid_concession": 1.0,
+          "send_best_slippage": 0,
+          "markout_ticks": null,
+          "markout_observed_us": null
+        }
+      ]
+    }
+  },
+  {
+    "test": "test_real_partial_ioc_residual",
+    "tape": "Time,Operation,OrderId,Side,Volume,Price,Lifespan\n0,Insert,b,B,10,100,G\n0.001,Insert,a,A,1,102,G\n",
+    "result": {
+      "fills": 1,
+      "traded_volume": 1,
+      "inventory": 1,
+      "cash": -102.0,
+      "mark_price": 100.0,
+      "breach_penalty": 0.0,
+      "pnl": -2.0,
+      "pnl_se": null,
+      "abs_inventory_q50": 0,
+      "abs_inventory_q68": 0,
+      "abs_inventory_q95": 0,
+      "abs_inventory_q997": 0
+    },
+    "config": {
+      "order_accept_delay_ms": 5,
+      "public_depth": 20,
+      "run_log_path": null,
+      "book_delta_log_path": null,
+      "event_log_path": null,
+      "trade_log_path": null,
+      "max_position": 100,
+      "max_potential_position": 1000,
+      "position_breach_penalty_per_second": 10000.0,
+      "min_log_level": "INFO",
+      "show_progress": false,
+      "progress_fd": 2
+    }
+  }
+]

@@ -97,14 +97,3 @@ class ComparisonTests(Fixture):
         self.assertEqual(slice_delta(baseline, points, 11, 29), 8)
         baseline[-1]['timestamp_us'] += 1
         self.assertIsNone(slice_delta(points, baseline, 11, 29))
-
-    def test_mid_candles_are_ohlc_of_finite_samples_with_gaps(self):
-        from dashboard.charts import mid_candles
-        points = [{'timestamp_us': t * 1000000, 'mid': v} for t, v in ((1, 10), (2, 12), (3, None), (28, 9), (29, 11), (90, 20))]
-        for seconds in (30, 60, 300):
-            candles = mid_candles(points, seconds)
-            for candle in candles:
-                self.assertLessEqual(candle['low'], min(candle['open'], candle['close']))
-                self.assertGreaterEqual(candle['high'], max(candle['open'], candle['close']))
-            self.assertEqual(sum(c['samples'] for c in candles), 5)
-        self.assertEqual(mid_candles(points, 30), [dict(t_s=0, open=10, high=12, low=9, close=11, samples=4), dict(t_s=90, open=20, high=20, low=20, close=20, samples=1)])

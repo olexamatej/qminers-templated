@@ -35,6 +35,7 @@ class Experiments(unittest.TestCase):
         self.root = Path(self.temporary.name)
         for folder in ('simulator', 'experiment_tools'):
             shutil.copytree(PROJECT / folder, self.root / folder, ignore=shutil.ignore_patterns('__pycache__'))
+        (self.root / 'simulator/_native_manifest.py').unlink(missing_ok=True)
         shutil.copy2(PROJECT / 'experiment.py', self.root / 'experiment.py')
         (self.root / 'strategies').mkdir()
         self.strategy = self.root / 'strategies' / 'probe.py'
@@ -62,6 +63,55 @@ class Experiments(unittest.TestCase):
 
     def outcome(self, run_id):
         return read_json(self.store.run_dir(run_id) / 'outcome.json')
+
+    def test_native_build_inputs_are_frozen_and_build_failure_is_retained(self):
+        (self.root / 'build_native.py').write_text("raise RuntimeError('native build fixture failure')\n")
+        self.register()
+        sources = self.candidate.source_sha256
+        self.assertIn('build_native.py', sources)
+        self.assertIn('simulator/_engine_native_helpers.pxi', sources)
+        self.assertNotIn('simulator/_native_manifest.py', sources)
+        run = self.run_train()
+        self.assertEqual(self.outcome(run)['status'], 'failed')
+        self.assertIn('native build fixture failure', self.outcome(run)['stderr_tail'])
+
+    def test_reference_snapshot_records_actual_backend(self):
+        self.register()
+        run = self.run_train()
+        self.assertEqual(self.outcome(run)['status'], 'completed')
+        self.assertEqual(self.outcome(run)['backend'], 'simulator.simulator')
+        self.assertEqual(self.store.request(run)['expected_backend'], 'simulator.simulator')
+
+    def test_native_snapshot_rebuilds_frozen_sources_and_detects_input_changes(self):
+        manifest = PROJECT / 'simulator/_native_manifest.py'
+        if not manifest.is_file():
+            self.skipTest('Native build is not present')
+        import ast
+        sources = ast.literal_eval(ast.parse(manifest.read_text()).body[0].value)
+        if any(not (PROJECT / name).is_file() or digest(PROJECT / name) != value
+               for name, value in sources.items()):
+            self.skipTest('Native build is stale')
+        for name in [*sources, 'simulator/_native_manifest.py']:
+            destination = self.root / name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(PROJECT / name, destination)
+        with patch.dict(os.environ, {'QMINERS_PYTHON': '0'}):
+            self.register()
+        binaries = [name for name in self.candidate.source_sha256 if name.endswith(('.so', '.pyd'))]
+        self.assertEqual(binaries, [])
+        self.assertIn('build_native.py', self.candidate.source_sha256)
+        with patch.dict(os.environ, {'QMINERS_PYTHON': '1'}):
+            run = self.run_train()
+        self.assertEqual(self.outcome(run)['status'], 'completed', self.outcome(run))
+        self.assertEqual(self.outcome(run)['backend'], 'simulator._engine_native')
+        self.assertEqual(self.outcome(run)['metrics']['pnl'], 0)
+        saved = self.store.run_dir(run) / 'source'
+        self.assertEqual(digest(saved / 'build_native.py'), self.candidate.source_sha256['build_native.py'])
+        source_input = self.root / 'simulator/_engine_native_helpers.pxi'
+        source_input.write_bytes(source_input.read_bytes() + b'changed')
+        failed = self.run_train()
+        self.assertEqual(self.outcome(failed)['status'], 'failed')
+        self.assertIn('Source changed', self.outcome(failed)['error']['message'])
 
     def test_one_partition_for_plain_csv_and_different_gzip_packaging(self):
         self.register()

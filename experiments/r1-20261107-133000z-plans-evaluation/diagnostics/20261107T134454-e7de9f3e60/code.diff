@@ -1,0 +1,10 @@
+diff --git a/pyproject.toml b/pyproject.toml
+index 55ed168..583ca0e 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -41,4 +41,4 @@ include = ["simulator*", "explorer*", "dashboard*", "experiment_tools*"]
+ 
+ [tool.setuptools.package-data]
+ explorer = ["assets/*"]
+-dashboard = ["assets/*"]
++dashboard = ["static/*", "static/assets/*"]

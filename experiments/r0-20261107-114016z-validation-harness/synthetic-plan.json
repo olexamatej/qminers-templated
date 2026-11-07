@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "data": {
+    "schema_version": 1,
+    "path": "/tmp/qminers-r0-20261107-114016z-validation-harness/experiments/r0-20261107-114016z-validation-harness/synthetic.csv",
+    "origin": "deterministic hand-accounting fixture",
+    "round": "playground",
+    "archive_sha256": null,
+    "csv_sha256": "d9cd7a832b9a15c42dbad314846dca2303807e21b70eb92ea2b876a3d365d605",
+    "row_count": 6,
+    "first_us": 0,
+    "last_us": 10000,
+    "units": "microseconds",
+    "access": "development; aggregate inspection already disclosed; not private holdout"
+  },
+  "endpoint": "isolated prefix inclusive E; standard engine EOF pending drain",
+  "windows": {
+    "train": {
+      "start_us": 0,
+      "end_us": 3999,
+      "reserved": false
+    },
+    "validation1": {
+      "start_us": 10000,
+      "end_us": 10000,
+      "reserved": false
+    },
+    "validation2": {
+      "start_us": 6000,
+      "end_us": 7999,
+      "reserved": false
+    },
+    "final": {
+      "start_us": 8000,
+      "end_us": 10000,
+      "reserved": true
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "utc": "2026-11-07T13:39:34.136200+00:00",
+  "commit": "4b18dc890802aa13cbbcbde2e2b89a4284e21503",
+  "source_sha256": {
+    "strategy.py": "16946ffe4e84c489d52a5f7ecacca63c6bb1ba5e395b3432f816199c578a146e",
+    "calibrate.py": "222aec840cefe5be494ba8197e85ca4c69d3acbe3cfa43524a6731d16c9f0816"
+  },
+  "data": {
+    "path": "data/snapshots/362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940.csv",
+    "csv_sha256": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+    "archive_sha256": null,
+    "first_us": 8661,
+    "last_us": 11999999025,
+    "origin": "Round 1 public input supplied by Matyas, imported in team commit 68ec02f from ~/Downloads/round1.csv; dashboard download origin not independently verified. Import and split registration used schema, row count, Time, integrity hashes only; no prices, LOB, features or strategy evaluation inspected here. Initial uninspected is the economic-access status supported by available records, not a team-wide access audit. Last 40 minutes reserved for one frozen final candidate; report any prior external exploration before opening. Time boundaries fixed before economic analysis.",
+    "round": "Round 1",
+    "access": "See README prior exposure audit"
+  },
+  "prefix": {
+    "rows": 2646627,
+    "last_market_us": 7199997241,
+    "sha256": "54ff8d6bbb14b56f1687be68eff3d10d34d35d05d870c92e75921695a025f390"
+  },
+  "window": {
+    "start_us": 8661,
+    "end_us": 7199999999,
+    "reserved": false
+  },
+  "settings": {
+    "public_depth": 20,
+    "order_accept_delay_ms": 5,
+    "max_position": 100,
+    "max_potential_position": 1000,
+    "position_breach_penalty_per_second": 10000
+  },
+  "lock_sha256": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0",
+  "python": "3.13.6 (main, Aug 14 2025, 16:23:12) [Clang 20.1.4 ]",
+  "engine_sha256": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+  "harness_sha256": "5018fc51cce99aa14b859ae207c9abf3b9b70ffd32306e264c57ec69be7d2ee2",
+  "source_references": {
+    "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/docs/deep-research-report.md": "05c4984c6deb57c271a8c48296678b2063cb7a6533d9fd33962ef9ad28e13ca5",
+    "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/docs/gemini-strat.md": "d60ec3080c10aed3658eec71225187c93a65f90eaa7a853183ff70edb705db56"
+  },
+  "parameters": "registered README protocol; no threshold sweep",
+  "command": [
+    "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+    "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/experiments/r0-20261107-115622z-cost-gated-ioc/calibrate.py",
+    "round1-plans-evaluation",
+    "--plan",
+    "experiments/r1-20261107-133000z-plans-evaluation/export-plan.json",
+    "--output",
+    "experiments/r1-20261107-133000z-plans-evaluation/ioc-calibration"
+  ]
+}

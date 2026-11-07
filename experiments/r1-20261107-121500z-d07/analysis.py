@@ -25,6 +25,7 @@ def aggregate_event_study(
     train_start_us: int = TRAIN_START_US,
     train_end_us: int = TRAIN_END_US,
     block_us: int = BLOCK_US,
+    purge_block_boundaries: bool = False,
 ) -> dict[str, object]:
     """Aggregate signed midpoint markouts, one row per aggressive insert.
 
@@ -47,6 +48,7 @@ def aggregate_event_study(
             horizon,
             train_end_us,
             block_us,
+            purge_block_boundaries,
         )
 
     return {
@@ -166,6 +168,7 @@ def _aggregate_horizon(
     horizon_us: int,
     train_end_us: int,
     block_us: int,
+    purge_block_boundaries: bool = False,
 ) -> dict[str, object]:
     exclusions = {
         "boundary_purged": 0,
@@ -177,7 +180,8 @@ def _aggregate_horizon(
     for impulse in impulses:
         event_time = int(impulse["event_time_us"])
         target_time = event_time + horizon_us
-        if target_time >= train_end_us:
+        label_end = min(train_end_us, (event_time // block_us + 1) * block_us) if purge_block_boundaries else train_end_us
+        if target_time >= label_end:
             exclusions["boundary_purged"] += 1
             continue
 
@@ -258,12 +262,14 @@ def _asof_mid(
     while index >= 0:
         row = grid[index]
         source_time = row["source_time_us"]
-        if not row["is_missing"] and source_time is not None:
-            source_time = int(source_time)
-            if source_time <= target_us and (
-                source_strictly_before is None or source_time < source_strictly_before
-            ):
-                return row
+        if (source_time is not None and source_strictly_before is not None
+                and int(source_time) >= source_strictly_before):
+            index -= 1
+            continue
+        if row['is_missing'] or source_time is None:
+            return None
+        if int(source_time) <= target_us:
+            return row
         index -= 1
     return None
 
