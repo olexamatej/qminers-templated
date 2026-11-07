@@ -1,0 +1,325 @@
+[
+ {
+  "name": "ifj_m1_w200000_th3_h0",
+  "params": {
+   "TI_MODE": 1,
+   "TI_WIN_US": 200000,
+   "TI_TH": 3.0,
+   "TI_HOLD_US": 0
+  }
+ },
+ {
+  "name": "ifj_m1_w200000_th3_h500000",
+  "params": {
+   "TI_MODE": 1,
+   "TI_WIN_US": 200000,
+   "TI_TH": 3.0,
+   "TI_HOLD_US": 500000
+  }
+ },
+ {
+  "name": "ifj_m1_w200000_th5_h0",
+  "params": {
+   "TI_MODE": 1,
+   "TI_WIN_US": 200000,
+   "TI_TH": 5.0,
+   "TI_HOLD_US": 0
+  }
+ },
+ {
+  "name": "ifj_m1_w200000_th5_h500000",
+  "params": {
+   "TI_MODE": 1,
+   "TI_WIN_US": 200000,
+   "TI_TH": 5.0,
+   "TI_HOLD_US": 500000
+  }
+ },
+ {
+  "name": "ifj_m1_w200000_th8_h0",
+  "params": {
+   "TI_MODE": 1,
+   "TI_WIN_US": 200000,
+   "TI_TH": 8.0,
+   "TI_HOLD_US": 0
+  }
+ },
+ {
+  "name": "ifj_m1_w200000_th8_h500000",
+  "params": {
+   "TI_MODE": 1,
+   "TI_WIN_US": 200000,
+   "TI_TH": 8.0,
+   "TI_HOLD_US": 500000
+  }
+ },
+ {
+  "name": "ifj_m1_w200000_th12_h0",
+  "params": {
+   "TI_MODE": 1,
+   "TI_WIN_US": 200000,
+   "TI_TH": 12.0,
+   "TI_HOLD_US": 0
+  }
+ },
+ {
+  "name": "ifj_m1_w200000_th12_h500000",
+  "params": {
+   "TI_MODE": 1,
+   "TI_WIN_US": 200000,
+   "TI_TH": 12.0,
+   "TI_HOLD_US": 500000
+  }
+ },
+ {
+  "name": "ifj_m1_w500000_th3_h0",
+  "params": {
+   "TI_MODE": 1,
+   "TI_WIN_US": 500000,
+   "TI_TH": 3.0,
+   "TI_HOLD_US": 0
+  }
+ },
+ {
+  "name": "ifj_m1_w500000_th3_h500000",
+  "params": {
+   "TI_MODE": 1,
+   "TI_WIN_US": 500000,
+   "TI_TH": 3.0,
+   "TI_HOLD_US": 500000
+  }
+ },
+ {
+  "name": "ifj_m1_w500000_th5_h0",
+  "params": {
+   "TI_MODE": 1,
+   "TI_WIN_US": 500000,
+   "TI_TH": 5.0,
+   "TI_HOLD_US": 0
+  }
+ },
+ {
+  "name": "ifj_m1_w500000_th5_h500000",
+  "params": {
+   "TI_MODE": 1,
+   "TI_WIN_US": 500000,
+   "TI_TH": 5.0,
+   "TI_HOLD_US": 500000
+  }
+ },
+ {
+  "name": "ifj_m1_w500000_th8_h0",
+  "params": {
+   "TI_MODE": 1,
+   "TI_WIN_US": 500000,
+   "TI_TH": 8.0,
+   "TI_HOLD_US": 0
+  }
+ },
+ {
+  "name": "ifj_m1_w500000_th8_h500000",
+  "params": {
+   "TI_MODE": 1,
+   "TI_WIN_US": 500000,
+   "TI_TH": 8.0,
+   "TI_HOLD_US": 500000
+  }
+ },
+ {
+  "name": "ifj_m1_w500000_th12_h0",
+  "params": {
+   "TI_MODE": 1,
+   "TI_WIN_US": 500000,
+   "TI_TH": 12.0,
+   "TI_HOLD_US": 0
+  }
+ },
+ {
+  "name": "ifj_m1_w500000_th12_h500000",
+  "params": {
+   "TI_MODE": 1,
+   "TI_WIN_US": 500000,
+   "TI_TH": 12.0,
+   "TI_HOLD_US": 500000
+  }
+ },
+ {
+  "name": "ifj_m1_w1000000_th3_h0",
+  "params": {
+   "TI_MODE": 1,
+   "TI_WIN_US": 1000000,
+   "TI_TH": 3.0,
+   "TI_HOLD_US": 0
+  }
+ },
+ {
+  "name": "ifj_m1_w1000000_th3_h500000",
+  "params": {
+   "TI_MODE": 1,
+   "TI_WIN_US": 1000000,
+   "TI_TH": 3.0,
+   "TI_HOLD_US": 500000
+  }
+ },
+ {
+  "name": "ifj_m1_w1000000_th5_h0",
+  "params": {
+   "TI_MODE": 1,
+   "TI_WIN_US": 1000000,
+   "TI_TH": 5.0,
+   "TI_HOLD_US": 0
+  }
+ },
+ {
+  "name": "ifj_m1_w1000000_th5_h500000",
+  "params": {
+   "TI_MODE": 1,
+   "TI_WIN_US": 1000000,
+   "TI_TH": 5.0,
+   "TI_HOLD_US": 500000
+  }
+ },
+ {
+  "name": "ifj_m1_w1000000_th8_h0",
+  "params": {
+   "TI_MODE": 1,
+   "TI_WIN_US": 1000000,
+   "TI_TH": 8.0,
+   "TI_HOLD_US": 0
+  }
+ },
+ {
+  "name": "ifj_m1_w1000000_th8_h500000",
+  "params": {
+   "TI_MODE": 1,
+   "TI_WIN_US": 1000000,
+   "TI_TH": 8.0,
+   "TI_HOLD_US": 500000
+  }
+ },
+ {
+  "name": "ifj_m1_w1000000_th12_h0",
+  "params": {
+   "TI_MODE": 1,
+   "TI_WIN_US": 1000000,
+   "TI_TH": 12.0,
+   "TI_HOLD_US": 0
+  }
+ },
+ {
+  "name": "ifj_m1_w1000000_th12_h500000",
+  "params": {
+   "TI_MODE": 1,
+   "TI_WIN_US": 1000000,
+   "TI_TH": 12.0,
+   "TI_HOLD_US": 500000
+  }
+ },
+ {
+  "name": "ifj_m2_w500000_i07_th3_h0",
+  "params": {
+   "TI_MODE": 2,
+   "TI_WIN_US": 500000,
+   "TI_IMB": 0.7,
+   "TI_TH": 3.0,
+   "TI_HOLD_US": 0
+  }
+ },
+ {
+  "name": "ifj_m2_w500000_i07_th3_h500000",
+  "params": {
+   "TI_MODE": 2,
+   "TI_WIN_US": 500000,
+   "TI_IMB": 0.7,
+   "TI_TH": 3.0,
+   "TI_HOLD_US": 500000
+  }
+ },
+ {
+  "name": "ifj_m2_w500000_i07_th5_h0",
+  "params": {
+   "TI_MODE": 2,
+   "TI_WIN_US": 500000,
+   "TI_IMB": 0.7,
+   "TI_TH": 5.0,
+   "TI_HOLD_US": 0
+  }
+ },
+ {
+  "name": "ifj_m2_w500000_i07_th5_h500000",
+  "params": {
+   "TI_MODE": 2,
+   "TI_WIN_US": 500000,
+   "TI_IMB": 0.7,
+   "TI_TH": 5.0,
+   "TI_HOLD_US": 500000
+  }
+ },
+ {
+  "name": "ifj_m2_w500000_i07_th8_h0",
+  "params": {
+   "TI_MODE": 2,
+   "TI_WIN_US": 500000,
+   "TI_IMB": 0.7,
+   "TI_TH": 8.0,
+   "TI_HOLD_US": 0
+  }
+ },
+ {
+  "name": "ifj_m2_w500000_i07_th8_h500000",
+  "params": {
+   "TI_MODE": 2,
+   "TI_WIN_US": 500000,
+   "TI_IMB": 0.7,
+   "TI_TH": 8.0,
+   "TI_HOLD_US": 500000
+  }
+ },
+ {
+  "name": "ifj_m2_w500000_i07_th12_h0",
+  "params": {
+   "TI_MODE": 2,
+   "TI_WIN_US": 500000,
+   "TI_IMB": 0.7,
+   "TI_TH": 12.0,
+   "TI_HOLD_US": 0
+  }
+ },
+ {
+  "name": "ifj_m2_w500000_i07_th12_h500000",
+  "params": {
+   "TI_MODE": 2,
+   "TI_WIN_US": 500000,
+   "TI_IMB": 0.7,
+   "TI_TH": 12.0,
+   "TI_HOLD_US": 500000
+  }
+ },
+ {
+  "name": "ifj_m1_w100000_th5_h0",
+  "params": {
+   "TI_MODE": 1,
+   "TI_WIN_US": 100000,
+   "TI_TH": 5.0,
+   "TI_HOLD_US": 0
+  }
+ },
+ {
+  "name": "ifj_m1_w100000_th8_h0",
+  "params": {
+   "TI_MODE": 1,
+   "TI_WIN_US": 100000,
+   "TI_TH": 8.0,
+   "TI_HOLD_US": 0
+  }
+ },
+ {
+  "name": "ifj_m1_w100000_th12_h0",
+  "params": {
+   "TI_MODE": 1,
+   "TI_WIN_US": 100000,
+   "TI_TH": 12.0,
+   "TI_HOLD_US": 0
+  }
+ }
+]
