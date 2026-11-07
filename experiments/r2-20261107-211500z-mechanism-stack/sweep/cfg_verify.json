@@ -1,0 +1,65 @@
+[
+ {
+  "name": "parity_all_off",
+  "params": {}
+ },
+ {
+  "name": "e2ref",
+  "params": {
+   "EDGE2": 1.0
+  }
+ },
+ {
+  "name": "only_sg",
+  "params": {
+   "EDGE2": 1.0,
+   "SG_BOTH": 1,
+   "SG_TICKS": 4.0,
+   "SG_COOL_US": 2000000
+  }
+ },
+ {
+  "name": "only_mbo",
+  "params": {
+   "EDGE2": 1.0,
+   "MBO_AGE_W": 0.0,
+   "MBO_SH_W": 0.15
+  }
+ },
+ {
+  "name": "only_mbo_a1s2",
+  "params": {
+   "EDGE2": 1.0,
+   "MBO_AGE_W": 0.1,
+   "MBO_SH_W": 0.2
+  }
+ },
+ {
+  "name": "only_te",
+  "params": {
+   "EDGE2": 1.0,
+   "TAKE_TH_INC": 0.45,
+   "OPPQ_LO": 50,
+   "TAKE_COOLDOWN_US": 50000
+  }
+ },
+ {
+  "name": "only_te_kref08",
+  "params": {
+   "EDGE2": 1.0,
+   "TAKE_TH_INC": 0.45,
+   "OPPQ_LO": 50,
+   "TAKE_COOLDOWN_US": 50000,
+   "K_REF": 0.8
+  }
+ },
+ {
+  "name": "only_sz",
+  "params": {
+   "EDGE2": 1.0,
+   "SZ_RULE": 1,
+   "SIZE_EXTRA": 100,
+   "MIN_LOT": 25
+  }
+ }
+]
