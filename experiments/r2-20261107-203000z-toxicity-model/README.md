@@ -11,7 +11,7 @@ Stav práce přebíráme z [evidence kampaně](../../research/r2_toxicity_model_
 
 | Fáze | Stav |
 | --- | --- |
-| Příprava | Běží |
+| Příprava | [Běží](README.md) |
 | Měření | Čeká |
 | Vyhodnocení | Čeká |
 | Začlenění | Čeká |
@@ -91,3 +91,14 @@ Viz D1–D3. Tox fitter a strategie jsou kauzální: fit jen z prefixu před fol
 | UTC | Člen / model / effort | Akce | Výsledek |
 | --- | --- | --- | --- |
 | 2026-11-07 20:30 | Dominik Huml / claude-opus-5-5 / high | Registrace D1–D4, D4 výpočet | viz níže |
+| 2026-11-07 20:33 | Dominik Huml / claude-opus-5-5 / high | D4 párové bloky (`research/r2_toxicity_model_20261107/paired_blocks.py`, výstupy `paired_*.json`) | viz D4 níže |
+
+### D4 — výsledek (měření z pnl.csv receiptů, 20:33 UTC; čeká na nezávislé ověření Opus-B)
+
+| Srovnání | Δ total | Δ po foldech | + / − 60 s bloky | top bloky pro 50 % | Δ bez top-5 bloků (60 s) | bootstrap p05–p95 (fold-strat., 60 s bloky) | leave-one-fold-out min |
+| --- | ---: | --- | --- | ---: | ---: | --- | ---: |
+| VOL21 − TSL0 | +43774 | +3677 / +27586 / +13375 / −1623 / +758 | 14 / 16 | 2 | **+2158** | 14.5k – 77.0k | 16187 (bez F2) |
+| VOL21 − RAND20 | +50774 | +1764 / +24392 / +15466 / +3401 / +5750 | 27 / 13 | 3 | +15994 | 24.6k – 79.6k | 26382 |
+| VOL_RED − TSL0 | +35994 | +4071 / +23142 / +12989 / −1810 / −2398 | 16 / 15 | 2 | −2206 | 10.0k – 65.5k | 12852 |
+
+Měření: zisk VOL21 proti TSL0 je soustředěn do několika minut (2 bloky 60 s nesou polovinu, bez top-5 bloků zbývá +2.2k; ve F4/F5 jen 1–2 z 8 bloků kladné). Proti objemově srovnatelnému náhodnému rozšíření je výhoda široká (27/40 bloků, bez top-5 stále +16k). Interpretace (hypotéza): VOL21 funguje jako pojištění proti několika toxickým epizodám — mimo ně platí za rozšíření podobně jako náhodné rozšíření, jen méně. Bootstrap uvnitř foldů ignoruje nejistotu mezi režimy a autokorelaci inventory přes bloky, takže p05 > 0 nelze číst jako významnost.

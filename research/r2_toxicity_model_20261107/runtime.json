@@ -3,13 +3,69 @@
   "campaign": "r2-20261107-203000z-toxicity-model",
   "dataset": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
   "base_commit": "493639b0",
-  "experiment_ids": {"TOX": "r2-20261107-203000z-toxicity-model"},
-  "limits": {"heavy_processes_both_campaigns": 12},
-  "nodes": {
-    "TOX.prepare": {"state": "running"},
-    "TOX.measure": {"state": "planned"},
-    "TOX.evaluate": {"state": "planned"},
-    "TOX.integrate": {"state": "planned"}
+  "experiment_ids": {
+    "TOX": "r2-20261107-203000z-toxicity-model"
   },
-  "workers": {}
+  "limits": {
+    "heavy_processes_both_campaigns": 12
+  },
+  "nodes": {
+    "TOX.prepare": {
+      "state": "running",
+      "evidence": "experiments/r2-20261107-203000z-toxicity-model/README.md"
+    },
+    "TOX.measure": {
+      "state": "planned"
+    },
+    "TOX.evaluate": {
+      "state": "planned"
+    },
+    "TOX.integrate": {
+      "state": "planned"
+    }
+  },
+  "workers": {
+    "Sol-TOX": {
+      "task": "node:delegated-task:command%3Amcp%3Adedb9f01-d702-4b8d-aedf-45d34b7fdf00%3Adelegate-task%3Ac5a03867-3a83-46f7-827e-7b37779f43a1",
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "owns": "D1 fitter tox.py, fit recipe hb25-ols-v1+tox-v1, variants/tsl0_tox.py, tests",
+      "status": "running"
+    },
+    "Sol-RIOC": {
+      "task": "node:delegated-task:command%3Amcp%3Adedb9f01-d702-4b8d-aedf-45d34b7fdf00%3Adelegate-task%3Afc2a94f3-0aba-4f59-81a0-4c7cd2627238",
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "owns": "D2 variants/tsl0_vol21_rioc.py, parity tests",
+      "status": "running"
+    },
+    "Opus-A": {
+      "task": "node:delegated-task:command%3Amcp%3Adedb9f01-d702-4b8d-aedf-45d34b7fdf00%3Adelegate-task%3Aaf338b34-1b45-431f-84b8-0491437998a9",
+      "model": "claude-opus-5-5",
+      "effort": "xhigh",
+      "owns": "D1 proxy-label validation on actual fills, design attack",
+      "status": "running"
+    },
+    "Opus-B": {
+      "task": "node:delegated-task:command%3Amcp%3Adedb9f01-d702-4b8d-aedf-45d34b7fdf00%3Adelegate-task%3A7f48115f-4688-45be-bfe5-556dffd4c921",
+      "model": "claude-opus-5-5",
+      "effort": "xhigh",
+      "owns": "D4 VOL21 robustness falsification",
+      "status": "running"
+    },
+    "Luna-D3": {
+      "task": "node:delegated-task:command%3Amcp%3Adedb9f01-d702-4b8d-aedf-45d34b7fdf00%3Adelegate-task%3A23f817b0-3bdc-43d0-abd3-c7f2aa2f068a",
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "owns": "D3 flag history ingest",
+      "status": "running"
+    },
+    "Luna-R2runs": {
+      "task": "node:delegated-task:command%3Amcp%3Adedb9f01-d702-4b8d-aedf-45d34b7fdf00%3Adelegate-task%3A982f97bf-3876-4aca-a17b-b28258617e19",
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "owns": "tidy table of all R2 WF runs (multiple comparisons)",
+      "status": "running"
+    }
+  }
 }
