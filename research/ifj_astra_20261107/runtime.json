@@ -12,7 +12,8 @@
   },
   "nodes": {
     "A.prepare": {
-      "state": "running"
+      "state": "done",
+      "evidence": "experiments/r2-20261107-213200z-ifj-reachable-edge/IMPLEMENTATION.md"
     },
     "A.measure": {
       "state": "planned"
