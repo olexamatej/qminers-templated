@@ -257,6 +257,7 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [B: Causal realized-edge calibration](r2-20261107-213200z-ifj-online-margin/README.md) | [Hotovo](r2-20261107-213200z-ifj-online-margin/IMPLEMENTATION.md) | [Hotovo](../research/ifj_astra_20261107/RESULTS.md) | [Hotovo](r2-20261107-213200z-ifj-online-margin/WAVE2.md) | Čeká | Dominik Huml · gpt-6-astra · high | 0 |
 | [A: Depth-priced reachable IOC edge](r2-20261107-213200z-ifj-reachable-edge/README.md) | [Hotovo](r2-20261107-213200z-ifj-reachable-edge/IMPLEMENTATION.md) | [Hotovo](../research/ifj_astra_20261107/RESULTS.md) | [Hotovo](r2-20261107-213200z-ifj-reachable-edge/RESULTS.md) | Čeká | Dominik Huml · gpt-6-astra · high | 0 |
 | [C: Signal-conditioned IOC timing](r2-20261107-213200z-ifj-signal-timing/README.md) | [Hotovo](r2-20261107-213200z-ifj-signal-timing/IMPLEMENTATION.md) | [Hotovo](../research/ifj_astra_20261107/RESULTS.md) | [Hotovo](r2-20261107-213200z-ifj-signal-timing/RESULTS.md) | Čeká | Dominik Huml · gpt-6-astra · high | 0 |
+| [Podmíněné ponechání vlastní FIFO fronty](r2-20261107-214000z-ifj-fifo/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [provenance bridge](upload/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 1 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->
