@@ -72,6 +72,22 @@ class Contracts(unittest.TestCase):
             reader=csv.DictReader(f); rows=[next(reader) for _ in range(5000)]
         self.assertTrue(all(float(r['Time'])<3600 for r in rows))
         self.assertEqual(self.compare_reference(rows),5000)
+    def test_independent_audit_volume_cancel_after_fill_and_crossing_limit(self):
+        from audit_fifo import audit
+        rows=[['0.001','Insert','b','B','10','100','G'],['0.002','Insert','a','A','8','101','G'],
+              ['0.003','Insert','take','B','12','101','F'],['0.004','Cancel','a','','','',''],
+              ['0.005','Insert','cross','A','6','100','G'],['0.006','Cancel','b','','','','']]
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/'fixture.csv';market=Path(tmp)/'market.npy'
+            with path.open('w',newline='') as stream:
+                w=csv.writer(stream);w.writerow(reference.COLUMNS);w.writerows(rows)
+            obs=Observer();ExchangeSimulator(obs,config()).run(path)
+            np.save(market,np.frombuffer(obs.rows,dtype=np.int64).reshape(-1,len(COLS)))
+            result=audit(path,market,expected_hash=None)
+            self.assertEqual(result['volume'],dict(inserted=36,matched=14,discarded=4,cancelled=4))
+            self.assertEqual(result['counts']['cancel_already_removed'],1)
+            self.assertEqual(result['remaining_quantity'],0)
+            self.assertEqual(result['conservation_residual'],0)
     def test_cutoff_does_not_parse_suffix_economic_fields(self):
         with tempfile.TemporaryDirectory() as tmp:
             path=Path(tmp)/'guard.csv'
