@@ -59,7 +59,7 @@ HISTORY_RUNS = [
 DECISION_NOTES = {
     "HB5": "Matched refit baseline pro aktuální srovnání.",
     "TSL0": "Součet je výš než HB5, ale vlastní kritérium neprošlo: 2/5 výher a vyšší penalta.",
-    "TSL0+VOL21": "Nejvyšší aktuální součet; všech pět foldů kladných, 63 % přírůstku leží ve dvou blocích F2.",
+    "TSL0+VOL21": "Všech pět foldů kladných, 63 % přírůstku proti TSL0 leží ve dvou blocích F2.",
     "VOL red-only": "Nese 82 % souhrnného přírůstku; ve F4/F5 je výsledek proti TSL0 záporný.",
     "inc-only": "Menší samostatný přírůstek; užitečný rozklad směru efektu.",
     "RAND20": "Srovnatelný objem v součtu; VOL21 vede 5/5, ale F4/F5 nemají srovnatelný objem.",
@@ -69,7 +69,7 @@ DECISION_NOTES = {
     "C = A+VOL21": "Nejvyšší součet, ale C−A neprošlo out-of-discovery kritériem (revize 9); PK blok 2 záporný.",
     "TSL0+MAX_IMPROVE 0": "Post-hoc test mechanismu; 4/5 foldů, PK 5/5 bloků kladných.",
     "TSL0+NOFLIP_HI": "Test Opus B nerozhodný (+17.5k); PK prefixové bloky kladné.",
-    "K1 = TSL0+MAX_IMPROVE 0+NOFLIP_HI": "Prošel předem daným kritériem revize 13; všech 5 foldů kladných; mechanismy post-hoc; probíhá placebo test (Opus E).",
+    "K1 = TSL0+MAX_IMPROVE 0+NOFLIP_HI": "Prošel kritériem revize 13; 97 % náskoku tvoří pět 60s bloků. PK prefix byl použit při výběru. Placebo test zůstává otevřený.",
 }
 
 # Keep displayed graph notes focused on the current R2-refit read. Fixed-R1
@@ -636,7 +636,7 @@ h2 {{ margin:4px 0 0; font-size:clamp(22px,2.5vw,31px); letter-spacing:-.03em; l
     <div class="section-head"><div><div class="section-kicker">Jak číst výsledky</div><h2 id="limits-title">Omezení a slepá místa</h2></div><div class="section-caption">Výsledky slouží k prioritizaci dalších testů.</div></div>
     <div class="limit-grid">
       <article class="panel limit-card"><div class="limit-index">01 / VÝBĚR</div><h3>Discovery bias F1–F3</h3><p>Hypotéza VOL vznikla po prohlédnutí F1–F3. Dva sousední 60s bloky ve F2 tvoří 63 % jejího náskoku; ve F4/F5 je VOL21 proti TSL0 přibližně −865.</p></article>
-      <article class="panel limit-card"><div class="limit-index">02 / MNOHO POKUSŮ</div><h3>36 variant · asi 50 s replayi</h3><p>Registrovaných variant je 36, s replay politikami zhruba 50. Opakované porovnávání stejných pěti foldů zvyšuje riziko náhodného vítěze.</p></article>
+      <article class="panel limit-card"><div class="limit-index">02 / MNOHO POKUSŮ</div><h3>Asi 77 vyhodnocení · 46 politik</h3><p>Audit F zahrnul přibližně 77 ekonomických vyhodnocení a 46 politik. Prefixové PK bloky byly použity při výběru K1; jeho kladný prefix proto není nezávislé potvrzení.</p></article>
       <article class="panel limit-card"><div class="limit-index">03 / EXPOZICE</div><h3>R2 train je odkrytý</h3><p>Train byl opakovaně prohlížen a použit pro výběr. Nejde o uzavřený holdout; F4 prošel část kontroly, F5 ne.</p></article>
       <article class="panel limit-card"><div class="limit-index">04 / METRIKA</div><h3>Markout ≠ PnL</h3><p>Markout popisuje krátký pohyb po fillu. Nezachycuje sám o sobě celý výsledek politiky, inventory ani penalizaci.</p></article>
     </div>
@@ -646,7 +646,7 @@ h2 {{ margin:4px 0 0; font-size:clamp(22px,2.5vw,31px); letter-spacing:-.03em; l
     <details class="panel history"><summary id="history-title">Historie (fixed R1 váhy)<span class="section-caption">Oddělené předchozí výsledky · nerozmíchat s aktuálním refit benchmarkem</span></summary><div class="history-body"><p class="history-note">Tyto běhy používají historické R1 váhy, nikoli aktuální `hb25-ols-v1` refit. Jsou zde jen pro návaznost výzkumu.</p><div class="table-wrap"><table class="history-table"><thead><tr><th scope="col">Varianta</th><th scope="col">Součet PnL</th><th scope="col">Kontext</th><th scope="col">Foldy</th><th scope="col">Run</th></tr></thead><tbody>{history_table}</tbody></table></div></div></details>
   </section>
 
-  <footer class="footer"><span>Zdroj: graph.json, README.md a uložené outcome.json záznamy · offline HTML bez externích závislostí</span><span><strong>Vizualizace / ingest</strong> · Dominik Huml / gpt-6-luna / xhigh</span></footer>
+  <footer class="footer"><span>Zdroj: graph.json, README.md a uložené outcome.json záznamy · offline HTML bez externích závislostí</span><span><strong>Vizualizace / ingest</strong> · Dominik Huml / gpt-6-luna / xhigh; aktualizace auditu gpt-6.1-sol / high</span></footer>
 </main>
 <script id="graph-data" type="application/json">{payload}</script>
 <script>

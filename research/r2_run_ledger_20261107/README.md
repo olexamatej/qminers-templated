@@ -144,3 +144,7 @@ Fixed běhy zůstávají v ledgeru jako auditní historie; fold PnL a diffy jsou
 - Failed a pending řádky mají prázdné metriky; chyba selhání nebo absence outcome je uvedena v `status_detail`.
 - Policy diffy vycházejí z dodaných `DIFFS*.txt`; u V/G a shipped HB8 chybí úplný diff proti HB5, což je v ledgeru výslovně označeno.
 - Paired wins jsou popisné počty na pěti fold výstupech. Nejsou tvrzením o příčině.
+
+## Doplnění po QA (gpt-6.1-sol / high)
+
+Revize 14 doplněna do ledgeru (celkem 63 záznamů) a párově proti PK A se shodným plánem, fitem, datasetem a execution nastavením. Run `20261107T205417000973Z-ff88833c3cf6`: 95922.48; B−A po blocích [+1674, −1034, +15233, +2302, −915]. Mimo blok 3 je +2027 ve 2/4 kladných blocích: nerozhodné. Původní tabulky výše zachovávají stav původního ingestu.

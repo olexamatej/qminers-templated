@@ -70,6 +70,7 @@ Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou
 | [20261107T203702510241Z-f76ae8ee306f](../runs/20261107T203702510241Z-f76ae8ee306f/outcome.json) | r2-20261107-193000z-information-first-tsl0-noflip-hi | Dominik Huml · claude-opus-5-5 · xhigh | 88ff641e / train / walk-forward | Dokončeno | 49032.9 | 17652 | 1316.05 |
 | [20261107T203857191109Z-b9b484338227](../runs/20261107T203857191109Z-b9b484338227/outcome.json) | r2-20261107-193000z-information-first-tsl0-noimp-noflip | Dominik Huml · claude-opus-5-5 · high | 88ff641e / train / walk-forward | Dokončeno | 124421 | 9585 | 1119.16 |
 | [20261107T203857195521Z-9384d1d9921f](../runs/20261107T203857195521Z-9384d1d9921f/outcome.json) | r2-20261107-193000z-information-first-tsl0-noimp-noflip | Dominik Huml · claude-opus-5-5 · high | 88ff641e / train / walk-forward | Dokončeno | 69160.3 | 13540.2 | 996.65 |
+| [20261107T205417000973Z-ff88833c3cf6](../runs/20261107T205417000973Z-ff88833c3cf6/outcome.json) | r2-20261107-193000z-information-first-tsl0-e2-vol21s1-r14 | Dominik Huml · claude-opus-5-5 · xhigh | 88ff641e / train / walk-forward | Dokončeno | 95922.5 | 7135 | 745.52 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -154,7 +155,7 @@ Všechny běhy: R2 train, expanding WF 5 foldů, init 0.375, native, `--fit fixe
 | gates0 / G fixed | `…19ced110392f` / `…7942d7b11774` | 38815.97 / 36278.97 | | | | 735 / 685 | reference; V gates na R2 škodí |
 | TC depth1 / depth0 | `…bfbd6d936858` / `…c07f08dd9953` | 39693.35 / 27333.35 | −189 / −12549 vs TC | 0/5 | | | archive |
 | TC refit | `…2b87775cc9c5` | 17418.72 | +7424 vs HB5 refit | 2/5 | −16037 | 1401 | přenos nepodporován |
-| TSL0 refit / CAL0 refit | `…856547763c07` / `…36bbfc3af02b` | 31497.52 / 4934.47 | +21503 / −5060 vs HB5 refit | 2/5, 1/5 | | 1125 / 1341 | TSL0 zisk drží, CAL0 ne |
+| TSL0 refit / CAL0 refit | `…856547763c07` / `…36bbfc3af02b` | 31497.52 / 4934.47 | +21503 / −5060 vs HB5 refit | 2/5, 1/5 | | 1125 / 1341 | TSL0 má vyšší součet, ale refit kritérium nesplnil; CAL0 ne |
 | TSL0 + ORDER_SIZE 100 | `…28eccd0cbf74` | 25871.35 | −1181 vs TSL0 | 1/5 | −19287 | 372 | archive |
 | TSL0 + SIZE_K 1 / MIN .5 | `…5aceeae7d5c8` | 28027.06 | +975 vs TSL0 | 3/5 | −18122 | 675 | nejisté (penalta) |
 
@@ -318,3 +319,12 @@ Integrováno 20:50–20:57 UTC:
 Validation [3600,4800) s byla ekonomicky odkryta full replayem HB5/V/G a jde o jediné 20minutové okno. Neprokáže tedy významnost ani velikost efektu. Otevřít ji může jen uživatel.
 
 **Před případnou submission nutno vyřešit mimo výzkum:** zbývající počet submissions na dashboardu, runtime K1, allowlist `math` (ověřit, že R1 submission HB5 se stejným importem skutečně proběhla) a riziko inventory (K1 drží polovinu času ±100).
+
+
+### Převzetí po Claude 429 (gpt-6.1-sol / high)
+
+Dominik Huml / gpt-6.1-sol / high převzal původní checkout `research/r2-information-first` na `28a8bf08` v čistém stavu. Falsifikace K1 (původní Opus E) již byla samostatně obnovena na Sol, proto nebyl vytvořen náhradní experiment ani nový worker. Běžící úlohy zachovány. Nové vhodné ekonomické WF patří na uživatelem autorizovaný vzdálený upload runner; capability URL zůstává pouze v runtime konfiguraci mimo Git. Read-only health při převzetí: HTTP 200, 6/32 aktivních, standardní pětifoldový expanding protokol s init 0.375 a očekávaný R2 dataset. Health sám neprokazuje shodu evaluatoru pro ekonomické srovnání.
+
+Integrovaná QA Luny6 (`162289d5`, původní audit gpt-6-luna / xhigh) potvrdila čísla, našla ale zastaralé závěry TSL0/TSL0+CAL0 v tabulce a grafu. Ty jsou opravené na nesplněné refit kritérium. Chybějící dokončený run revize 14 je doplněn do existujícího ledgeru a párově proti PK A; plán, fit, dataset a execution nastavení byly ověřeny jako shodné. Raw runner records se nemění.
+
+Ověření této opravy je L0: výsledný HTML payload a CSV proti raw outcomes, opakované sestavení generátoru a projektová kontrola katalogu. Žádná změna obchodní politiky, promotion, validation/test ani soutěžní submission.

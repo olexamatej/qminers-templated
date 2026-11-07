@@ -39,3 +39,12 @@ Nové varianty přidávej do `CURRENT_ORDER`, `get_current_run_refs` a `DECISION
 ## Ověření vytvoření
 
 Při vytvoření byl generátor spuštěn interpreterem L. Běh ověřil 8 aktuálních runů, 29 uzlů a 6 historických fixed-R1 runů; výsledná čísla jsou sestavena z pěti foldových `outcome.json` souborů každého běhu. Attribution: **Dominik Huml / gpt-6-luna / xhigh**.
+
+
+## Aktualizace po auditu (gpt-6.1-sol / high)
+
+Aktuální generátor ověřil 13 R2 refit expanding runů, 30 uzlů a 6 historických fixed-R1 runů. Opraven stav TSL0+CAL0 na nesplněné refit kritérium, doplněna revize 14 a omezení K1 podle auditu F (koncentrace zisku a PK prefix použitý při výběru). Změny jsou pouze v evidenci a výkladu, obchodní politika se nemění.
+
+Sestavení bylo deterministické. Výsledný HTML payload byl zkontrolován na opravené stavy R1/K1/V14 a absenci capability URL. Kontrola katalogu prošla bez zastaralých výstupů; 12 testů `test_experiment_catalog.py` prošlo.
+
+Publikace po opravách: [graf](https://r2-research-audited.infra.dev.lab), [správa a životnost](https://dev.lab/p/6d99b169d92690c0dad515ac913755aa). Devshare ověřil HTTP 200 a `edge_ok: true`; výchozí expirace **2026-11-14 21:13:41 UTC**. Předchozí statická publikace zachovává předchozí verzi; toto je samostatná aktualizovaná verze.

@@ -1,6 +1,6 @@
 {
  "schema": "r2-information-first-graph-v1",
- "updated_utc": "2026-11-07T20:45:00Z",
+ "updated_utc": "2026-11-07T21:11:12.457843+00:00",
  "legend": {
   "kind": "hypothesis | measurement | idea | debug",
   "status": "open | running | supported | refuted | inconclusive | done",
@@ -197,10 +197,10 @@
    "id": "R1",
    "kind": "hypothesis",
    "title": "Zisk TSL0+CAL0 přenese i na R2 refit váhy",
-   "status": "partly supported",
+   "status": "refuted",
    "test": "tsl0-cal0 --fit hb25-ols-v1 vs HB5 refit 9994.64",
    "cost": "1 WF",
-   "observation": "TC refit +7424 (2/5, penalta 1401) nepřenáší; TSL0 refit +21503 drží, CAL0 refit −5060 ne → CAL0 závislé na vahách.",
+   "observation": "TC refit +7424: 2/5 výher, penalta 1401 > 1009.36; TSL0 refit +21503: 2/5 výher, penalta 1125 > 1009.36. Obě předem daná kritéria přenosu nesplněna; CAL0 refit −5060.",
    "evidence": [
     "../runs/20261107T200311672107Z-2b87775cc9c5",
     "../runs/20261107T200419379116Z-856547763c07",
@@ -343,18 +343,19 @@
    "kind": "hypothesis",
    "title": "Kombinace MAX_IMPROVE 0 + NOFLIP",
    "status": "passed pre-registered criterion (post-hoc mechanisms)",
-   "observation": "expanding 69160.35, všech 5 foldů kladných; PK 124420.84, 5/5 bloků > PK TSL0",
+   "observation": "expanding 69160.35, všech 5 foldů kladných; PK 124420.84, 5/5 bloků > PK TSL0; audit F: 97 % náskoku vs TSL0 v pěti 60s blocích; prefix PK použit při selekci, není nezávislé potvrzení",
    "evidence": [
     "../runs/20261107T203857195521Z-9384d1d9921f",
-    "../runs/20261107T203857191109Z-b9b484338227"
+    "../runs/20261107T203857191109Z-b9b484338227",
+    "../../research/r2_opus_f_protocol_20261107/PROTOCOL.md"
    ]
   },
   {
    "id": "PK",
    "kind": "measurement",
-   "title": "Purged K-fold prefixové bloky (mimo discovery)",
+   "title": "Purged K-fold prefix: doplňková diagnostika",
    "status": "done",
-   "observation": "A, C, VOL21, TSL0: blok 1 +, blok 2 −; jen NOFLIP a MAX_IMPROVE 0 (a kombinace) kladné v obou",
+   "observation": "A, C, VOL21, TSL0: blok 1 +, blok 2 −; jen NOFLIP a MAX_IMPROVE 0 (a kombinace) kladné v obou; výběr K1 použil tyto bloky, proto nejde o nezávislé potvrzení K1",
    "evidence": [
     "../runs/20261107T203420218950Z-f2a5f31afd7b",
     "../runs/20261107T203420219138Z-8a64a5153a93",
@@ -362,6 +363,18 @@
     "../runs/20261107T203420287788Z-d80db8b68069",
     "../runs/20261107T203420301136Z-ee5998f6c1be"
    ]
+  },
+  {
+   "id": "V14",
+   "kind": "measurement",
+   "title": "Spread-1 VOL mimo epizodu F2",
+   "status": "inconclusive",
+   "observation": "B−A mimo PK blok 3: +2027, kladné 2/4 bloků; většina efektu v bloku s epizodou F2. Doplňkový PK, nikoli nový expanding benchmark.",
+   "evidence": [
+    "../runs/20261107T205417000973Z-ff88833c3cf6",
+    "../../research/r2_report_qa_20261107/README.md"
+   ],
+   "next": "Nerozšiřovat tuning; dokončit již rozpracovanou falsifikaci K1."
   }
  ],
  "edges": [
@@ -512,6 +525,10 @@
   [
    "PK",
    "V1"
+  ],
+  [
+   "V1",
+   "V14"
   ]
  ],
  "benchmark": {
