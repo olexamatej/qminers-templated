@@ -254,3 +254,18 @@ Frozen [final/regime_ifj_joint5.py](final/regime_ifj_joint5.py) is byte-identica
 | UTC / attempt | Member / model / effort | Action | Result |
 | --- | --- | --- | --- |
 | 2026-11-07 23:00–23:04 / rounds 5–6 | LufyCZ / claude-opus-5-5 / xhigh | 18 + 4 configs on runner WF and full tape split early/late; freeze and CLI check | Selected 493118 full / 181306 WF |
+
+### Round 7 (user request 23:04 UTC: 5 more minutes)
+
+18 single-knob changes to IFJ's untouched calm-quoting parameters on top of the round-6 selection, plus parity ([cfg_joint7.json](results/cfg_joint7.json)). Same rule; picks must exceed the previous min-gain (+5425). Three different knobs that all make passive quoting more cautious improve by nearly the same amount: `PULL_TH` 0.6 → 0.5 (+6660), `FAIR_K` 0.6 → 0.7 (+6655) and `EDGE1` 0.15 → 0.2 (+6655, identical to `FAIR_K` 0.7). The jump-onset `IMPJ_K` 3 and `MIN_TOPUP` 10 help less. A lower fair skew or calm edge, `EDGE_RED` 0.05 and `TAKE_TH_RED` are worse. Combinations of the cautious-quoting knobs are untested.
+
+| Config | dEarly | dLate | dWF | Full tape | WF (folds) | Penalty |
+| --- | ---: | ---: | ---: | ---: | --- | ---: |
+| round 6 (re-measured) | +5425 | +7594 | +5662 | 493118 | 181306 | 618 |
+| **selected: + `PULL_TH` 0.5** | +7657 | +7547 | +6660 | **495303** | **182304** | 568 |
+
+Frozen [final/regime_ifj_joint6.py](final/regime_ifj_joint6.py) is byte-identical to its runner upload (see [joint7_runner.jsonl](results/joint7_runner.jsonl)). Gain over IFJ: +3.2 % full tape, +3.8 % WF. Every check uses the explored public tape. Not in `active.json`; no submission.
+
+| UTC / attempt | Member / model / effort | Action | Result |
+| --- | --- | --- | --- |
+| 2026-11-07 23:04–23:08 / round 7 | LufyCZ / claude-opus-5-5 / xhigh | 19 configs on runner WF and full tape split early/late; freeze and CLI check | Selected 495303 full / 182304 WF |
