@@ -1,0 +1,52 @@
+{
+  "attribution": {
+    "member": "olexamatej",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "medium"
+  },
+  "budget": 64,
+  "experiment_ids": {
+    "6701": "r2-20261107-215000z-ifjm6701-inventory",
+    "6702": "r2-20261107-215000z-ifjm6702-toxicity",
+    "6703": "r2-20261107-215000z-ifjm6703-momentum"
+  },
+  "nodes": {
+    "6701.prepare": {
+      "state": "planned"
+    },
+    "6701.measure": {
+      "state": "planned"
+    },
+    "6701.evaluate": {
+      "state": "planned"
+    },
+    "6701.integrate": {
+      "state": "planned"
+    },
+    "6702.prepare": {
+      "state": "planned"
+    },
+    "6702.measure": {
+      "state": "planned"
+    },
+    "6702.evaluate": {
+      "state": "planned"
+    },
+    "6702.integrate": {
+      "state": "planned"
+    },
+    "6703.prepare": {
+      "state": "planned"
+    },
+    "6703.measure": {
+      "state": "planned"
+    },
+    "6703.evaluate": {
+      "state": "planned"
+    },
+    "6703.integrate": {
+      "state": "planned"
+    }
+  },
+  "selection": "train expanding WF only; full-fit diagnostics are in-sample"
+}

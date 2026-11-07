@@ -1,0 +1,56 @@
+# r2-20261107-215000z-ifjm6701-inventory — IFJm6701: Forecast-target inventory skew, with optional IOC reserve
+
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Kdo / model / reasoning effort: neuvedeno.
+
+Stav práce přebíráme z [evidence kampaně](../../research/ifjm67xx_20261107/runtime.json).
+
+| Fáze | Stav |
+| --- | --- |
+| Příprava | Čeká |
+| Měření | Čeká |
+| Vyhodnocení | Čeká |
+| Začlenění | Čeká |
+
+Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
+
+V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
+
+Attribution: olexamatej / gpt-6.1-sol / medium, detected by repository session resolver.
+Parent: IFJ selected at commit `4667b12427990f33d39facfdae8a493093d2289d`, source SHA256 `425774f352041bdccbbad56e4ed122b02700483b8223ec4b03dc8d35bb097823`.
+Branch: `experiments/ifjm67xx`. Baseline is a frozen byte copy, never modified.
+
+## 1. Hypothesis (before measurement)
+
+A bounded target q*=100*tanh(k*forecast) changes passive fair and optionally reserves same-side quote capacity for IOC; never forces a target IOC.
+This improves executable signal use without adding a large ML model. Each track starts independently from IFJ, never from another track's winner.
+
+Primary success: >=2% aggregate PnL improvement over fresh exact baseline, >=4/5 paired fold wins, 5/5 positive folds, penalty <= baseline+250, maximum fold sampled drawdown <=1.15*baseline. Improvements outside that rule remain development candidates, not qualified promotions.
+
+Protocol: Round2 dataset `88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4`, five expanding folds, initial fraction .375, score [1350,3600)s, account/orders/online state reset per fold; market-only prefix reconstruction. Default runner `experiment.py run --config ...` without split. Original fixed IFJ coefficients fitted first 1350s; no per-fold refit claimed. Forward auxiliary offline fits use first [60,1350) seconds, labels fully before1350, extra embargo0, original EMA feature state starts at tape beginning. No label crosses a fit boundary.
+
+Shared frozen budget: <=64 remote evaluations total, including controls/repeats and supplementary full-fit uploads. Initial wave is frozen in `research/ifjm67xx_20261107/manifest.json` before submitting. At most one adaptive wave of <=12 configurations, predeclared after initial results. Selection uses train WF only; full replay cannot select parameters. Per-track best WF candidate and exact baseline get continuous full-public-tape replay.
+
+User explicitly requests full-tape training too: after freezing policies, refit the original 15-feature forecast on all available R2, with label mid(t+505ms)-mid(t+5ms), complete labels only. Full-fit continuous replay and remote WF are **in-sample / contaminated by fit**, never OOS or eligibility evidence. Frozen original and first-prefix execution-aligned refit controls distinguish training from policy changes. All R2 including former holdout already exposed; new private/unseen data unavailable. Remote upload means research runner, not organizer competition submission.
+
+Metrics: PnL, per-fold PnL, PnL/lot, sampled max drawdown, penalty, fills/volume, terminal inventory; maker/taker 1s signed markouts and calm/gated + spread regimes through separate diagnostic replay if compact HTTP response cannot provide them. Report exact source/data hashes and failed attempts. Python/native parity and disabled controls must preserve baseline actions and outcomes.
+
+## 2. Mechanism
+
+A bounded target q*=100*tanh(k*forecast) changes passive fair and optionally reserves same-side quote capacity for IOC; never forces a target IOC.
+Risk band remains +/-100, max order200, latency5ms, hard potential1000, penalty10000/s. Original IFJ cancel-replace behavior retained except explicit reserved quote capacity; it can exceed the band during cancel latency. No claim of strict cancel-confirmed sizing.
+
+## 3. Actual results
+
+Not run. Pending implementation and remote measurement.
+
+## Progress
+
+- 2026-11-07T21:48:47.802498+00:00: registration; olexamatej / gpt-6.1-sol / medium.
