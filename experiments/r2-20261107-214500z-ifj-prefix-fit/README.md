@@ -32,6 +32,32 @@ Feature verification: L0 source/CLI/evaluator examples plus L1 metamorphic check
 
 ## Results
 
-Infrastructure design in progress. No new economic replay, full replay, validation/test or submission. Server availability: **unavailable/not deployed** until checked from actual worker request/fit receipts. No forward-fit PnL exists yet.
+Implementation and local verification are complete. No new economic replay, full replay, validation/test or submission. Server availability is **unverified and treated as unavailable** until actual deployed evaluator and worker fit receipts establish support. No forward-fit PnL exists yet.
 
 The fixed control's historical reported WF171682 and full469088 are separate historical measurements; the forthcoming refit candidate's WF and full PnL are both unavailable. A fold sum will never be called full-tape PnL.
+
+
+### Actual implementation and verification
+
+`experiment_tools/ifj.py` implements source recording, causal labels, per-prefix plain OLS and weight application. CLI and evaluator select it explicitly or through the refit file's literal class marker. The exact markerless control stays fixed. All 15 strategy-method ASTs, module globals, base class and feature parameters are checked for the initially supported source. Policy constants are allowed; method rewrites and FSET2 require separate verification. The HB8-only forecast observer is rejected for IFJ before run allocation.
+
+[Prepared source identities](source-contract.json): control SHA `e5e5fe0247820c6b0b024f9adc86bbb18ed76bf516287ef3b1188d7001ef058b`; refit SHA `00b7a195c8dc6da7ac2ebc6c57d8cf318a1899de53d9a8cd4a453f292c95e4d6`. The refit file differs only by class metadata; original coefficient literals and policy are retained. [Deployment handoff](../../research/r2_ifj_prefix_fit_20261107/DEPLOYMENT.md). Candidate configs capture the local runner snapshot; recapture them normally if runner sources change before measuring.
+
+Actual checks (all synthetic, no R2 economics):
+
+| Check | Actual result |
+| --- | --- |
+| `test_ifj_fit.py` | 8/8 PASS with native available; 8/8 PASS under `QMINERS_PYTHON=1`. Synthetic no-order feature and label arrays also match across both engines. |
+| `test_evaluation.py` | 23/23 PASS. The IFJ test runs all five real worker fits from captured source, checks increasing prefix row counts and source-sensitive cache keys. |
+| `test_hb8_fit.py` | 5/5 PASS. |
+| `test_experiment_cache.py` | 6/6 PASS after aligning an old manually constructed fixture with the existing required `requested_spec` field. Production worker behavior was not weakened. |
+| `test_experiment_catalog.py` | 12/12 PASS. |
+| `test_upload_runner.py` | 4/4 PASS outside the socket-restricted sandbox; only its local synthetic HTTP harness ran. |
+
+The L1 future-perturbation check uses seed 271828 and 20 generated prefix cutoffs; rows outside the fold cannot change earlier fitted coefficients/intercept or the mask. Source parity, rightmost duplicate endpoints, unchanged-mid label availability, strict boundary purge and raw OLS intercept are checked separately. `uv run --extra native python build_native.py` succeeded; native backend assertion passed. Reproducible commands are the normal project unittest discovery commands for the files above.
+
+The gpt-6.1-sol/high acceptance audit found a marker bug: annotated `FIT_RECIPE: str = ...` had silently fallen through to fixed. A regression failed before the fix; unsupported declaration forms now fail explicitly before fallback. The audit also identified the pre-existing cache fixture gap described above. Both findings are resolved. No cross-model review claim is made.
+
+`--plan-only` confirms the unchanged five train windows. Registered control and refit candidates exist, but there are no economic run records for them. Actual deployed support must be checked independently; a normal expanding `/health` or a fixed-result summary does not prove IFJ refitting. Read original per-fold `fit.json` mode/interval/source receipts before any PnL interpretation.
+
+Decision: infrastructure ready; economics pending verified server deployment and an exact IFJ control pair. The original t-origin label is preserved; t+5ms is a future separate ablation. Full API work, old HB5/TSL0/K1/VOL21/placebo directions, RLS, IOC and passive-queue changes are excluded from this scope.
