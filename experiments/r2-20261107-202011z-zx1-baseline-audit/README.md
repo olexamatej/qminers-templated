@@ -72,3 +72,7 @@ Doctor ready (Python 3.13.6, data SHA overený), native build obnovený cez exis
 | UTC / run / commit | Člen / model / effort | Čo sme skúsili | Výsledok / poučenie |
 | --- | --- | --- | --- |
 | 2026-11-07 20:23 / oba runy vyššie | LufyCZ / gpt-6-astra / xhigh | Dva fixed native batche, spolu 10 foldov | Všetky výsledky presne reprodukované; rozpočet 2/2, bez retry |
+
+### Remote continuation registered 2026-11-07T20:35:14.649724+00:00
+
+User explicitly requests the deployed HTTP runner defaults and says not to block on local fixed-fit flags. New remote control budget: one HB8 and one HB5 upload, before any safe-reservation comparison. These are new environment/protocol controls, not replacements for immutable local evidence. Record actual returned fit recipe, source, environment and plan; do not silently compare incompatible runs. Every upload including pre-run validation failure is retained with its remote job ID. Attribution: LufyCZ / gpt-6-astra / xhigh. Existing report statements about HTTP flags explain the previous local decision; user now overrides that execution choice. No active strategy or submission changes.
