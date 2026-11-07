@@ -32,5 +32,9 @@ Example invocation after a real train artifact is supplied:
 
 ```bash
 python analysis.py --pnl /path/to/run/pnl.csv --outcome /path/to/run/outcome.json \
-  --fills /path/to/run/fills.csv
+  --fills /path/to/run/fills.csv --run-id <run-id> --output results.measure.json
 ```
+
+The CLI adds the run ID, input hashes, and analyzer hash to the result document.
+The analysis verifies every fill row's cumulative cash and inventory, then
+checks terminal cash/inventory and PnL against the outcome when present.

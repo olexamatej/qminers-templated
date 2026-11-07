@@ -1,7 +1,10 @@
+import csv
+import tempfile
 import unittest
 from decimal import Decimal
+from pathlib import Path
 
-from analysis import fee_stress_summary
+from analysis import fee_stress_summary, read_tracker_fills
 
 
 class FeeStressSummaryTests(unittest.TestCase):
@@ -76,6 +79,33 @@ class FeeStressSummaryTests(unittest.TestCase):
         for row in invalid_rows:
             with self.subTest(row=row), self.assertRaises(ValueError):
                 fee_stress_summary([row], baseline_pnl=0, engine_explicit_fee_per_lot=0)
+
+
+class TrackerFillAdapterTests(unittest.TestCase):
+    def test_maps_tracker_side_and_quantity_to_fee_lots(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "fills.csv"
+            with path.open("w", newline="", encoding="utf-8") as stream:
+                writer = csv.writer(stream)
+                writer.writerow(["timestamp_us", "side", "quantity"])
+                writer.writerow(["100", "B", "2"])
+                writer.writerow(["200", "A", "3"])
+
+            self.assertEqual(
+                read_tracker_fills(path),
+                [
+                    {"side": "buy", "filled_lots": 2},
+                    {"side": "sell", "filled_lots": 3},
+                ],
+            )
+
+    def test_rejects_tracker_side_outside_physical_schema(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "fills.csv"
+            path.write_text("side,quantity\nBUY,1\n", encoding="utf-8")
+
+            with self.assertRaisesRegex(ValueError, "side must be 'B' or 'A'"):
+                read_tracker_fills(path)
 
 
 if __name__ == "__main__":
