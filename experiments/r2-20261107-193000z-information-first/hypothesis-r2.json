@@ -1,0 +1,10 @@
+{
+  "based_on_runs": ["20261107T193230405380Z-56e89ae94031"],
+  "change_reason": "Diagnostics on R2 train folds 1/2 (logs/r2if) show the loss window is inventory MTM with negative 1-5 s passive markouts, not forecast or takes. Revision 2 adds single-constant HB5 policy ablations (take gates, forecast use, reducing-side edge), all fixed-weight.",
+  "claim": "Single HB5 policy mechanisms on R2 train: removing one take gate (TSL_MIN_US, OPPQ_LO, CAL_MODE), removing the forecast (COEF=0) or only its passive skew (FAIR_K=FAIR_K_S2=0), or setting EDGE_RED=0 changes expanding-WF PnL versus fixed HB5.",
+  "id": "r2-20261107-193000z-information-first",
+  "parent": "r2-20261107-193000z-information-first-r1",
+  "rationale": "Answers: do take gates reject profitable takes; does the R1 forecast add value on R2 at all (zero-forecast and no-skew controls); does a more aggressive inventory-reducing quote lower MTM loss. Each variant differs from HB5 in one or two constants (DIFFS_hb5.txt). Weights fixed R1, --fit fixed --model-available-us 67.",
+  "revision": 2,
+  "success_criterion": "Matched baseline 20261107T193230405380Z-56e89ae94031 (14498.87). A variant improves only with higher total PnL, >=3/5 paired fold wins, worst fold not worse and total penalty not higher. Zero-forecast within +-5% of HB5 total => forecast adds no demonstrated R2 value. No promotion/submission from this alone; five folds are not significance."
+}

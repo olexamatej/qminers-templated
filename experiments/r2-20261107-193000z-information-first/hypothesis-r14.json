@@ -1,0 +1,13 @@
+{
+  "based_on_runs": [
+    "20261107T202913449788Z-8c457a36963d",
+    "20261107T203420218950Z-f2a5f31afd7b"
+  ],
+  "change_reason": "Toxicity campaign (research/r2-toxicity-model 4ceb64ea, Opus-B xhigh) decomposes VOL21-TSL0 into A +22.9k, B-A +14.2k (81% from F2) and VOL21-B +6.6k; in the F2 episode 2040-2160 s B and VOL21 have identical fills. They proposed a purged-K-fold run of B to see whether spread-1 vol gating survives outside that episode.",
+  "claim": "Spread-1 volatility gating on top of static EDGE2 (B - A) is positive outside the purged-K-fold block that contains the F2 2040-2160 s episode.",
+  "id": "r2-20261107-193000z-information-first",
+  "parent": "r2-20261107-193000z-information-first-r13",
+  "rationale": "Purged K-fold (diagnostic, future-block fit) of B = tsl0_e2_vol21s1.py against existing PK A run. Block 3 [1440,2160) s contains the episode.",
+  "revision": 14,
+  "success_criterion": "Descriptive: if sum of (B - A) over PK blocks 1, 2, 4, 5 <= 0, the spread-1 vol effect is treated as a single-episode artifact; if > 0 and positive in >= 3 of those 4 blocks, it survives outside the episode; otherwise inconclusive."
+}

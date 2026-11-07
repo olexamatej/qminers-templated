@@ -1,0 +1,29 @@
+== tsl0_e2 vs tsl0_volflag_off
+62c62
+<     EDGE2 = 0.5
+---
+>     EDGE2 = 1.5
+== tsl0_e2_vol21s1 vs tsl0_volflag_off
+62c62
+<     EDGE2 = 0.5
+---
+>     EDGE2 = 1.5
+147c147
+<     VOL_HI = 0.0              # >0: widen passive edges by VOL_EDGE while the trailing VOL_WIN_US |dmid| path exceeds this
+---
+>     VOL_HI = 21.0              # >0: widen passive edges by VOL_EDGE while the trailing VOL_WIN_US |dmid| path exceeds this
+149a150
+>     VOL_S1_ONLY = 1           # 1: VOL widening only when spread == 1
+412c413
+<             if self.vsum > self.VOL_HI + 1e-9:
+---
+>             if self.vsum > self.VOL_HI + 1e-9 and (not self.VOL_S1_ONLY or spread == 1):
+== tsl0_e2_vol21 vs tsl0_volflag_off
+62c62
+<     EDGE2 = 0.5
+---
+>     EDGE2 = 1.5
+147c147
+<     VOL_HI = 0.0              # >0: widen passive edges by VOL_EDGE while the trailing VOL_WIN_US |dmid| path exceeds this
+---
+>     VOL_HI = 21.0              # >0: widen passive edges by VOL_EDGE while the trailing VOL_WIN_US |dmid| path exceeds this
