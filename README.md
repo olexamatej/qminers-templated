@@ -19,6 +19,44 @@ uv run python -m gzip -d data/sample.csv.gz    # the simulator reads plain CSV o
 
 `data/sample.csv.gz` is synthetic and its price trends: one resting order per side, and every few seconds an aggressive order takes part of the touch, after which the quotes keep moving in that direction tick by tick for a few seconds and then give part of the move back. `strategies/trend_follower.py` is a simple trend-following strategy: it sends a one-lot IOC order at the touch in the direction of the trades it has just seen. The rounds are recorded market data and look nothing like the sample.
 
+## Using the my-quant knowledge base
+
+The adjacent `../my-quant` checkout provides curated trading research, the
+executable training lab, implemented/tested policy evidence and deterministic
+mock data. It is an on-demand local interface: **no server needs to be started
+and this repository does not need to vendor it**. Use an absolute entrypoint so
+that it also works when the caller is not in this repository's root:
+
+```bash
+KB=/home/metju/my-quant       # adjust when the checkout lives elsewhere
+python3 "$KB/kb.py" doctor   # check availability and lab imports
+python3 "$KB/kb.py" brief    # read this before research or strategy changes
+python3 "$KB/kb.py" search "queue imbalance" --scope wiki --limit 5
+python3 "$KB/kb.py" read wiki/analyses/model-guide.md --lines 120
+python3 "$KB/kb.py" methods  # live policies plus measured-example caveats
+python3 "$KB/kb.py" mock --seed 1000 --steps 12 --out /tmp/my-quant-mock.json
+```
+
+Search results and report paths are relative to `$KB`. `catalog --scope wiki`
+and `catalog --scope lab` enumerate available resources. Add `--json` to
+`catalog`, `search`, `read` or `methods` for structured output; their default
+output is concise text. Read the full integration contract with
+`python3 "$KB/kb.py" read wiki/analyses/agent-interface.md`. A committed small
+fixture is at `$KB/training/data/mock-synthetic.json`; additional exports must
+go to an explicit consumer-owned output path. Treat the my-quant checkout as
+read-only, especially its immutable `raw/` sources.
+
+Use the workflow **brief → search/read → methods → experiment locally**. A
+my-quant backtest or unit test is evidence only for its own simulator and data.
+Its mock books are not Algo Arena CSV files, and its policy API is not the
+`BaseStrategy` API documented below. Do not import `my-quant` from a submitted
+strategy: use it during research, implement the candidate against this
+repository's public models, and validate it with this simulator. Preserve the
+my-quant evidence labels and holdout restrictions; synthetic or unit-tested
+results are not evidence of real-market profitability or an official Arena
+round score. Repository source and official rules take precedence for current
+Qminers execution behavior.
+
 ## Writing a strategy
 
 A strategy is one `.py` file defining one subclass of `BaseStrategy` (with several, the alphabetically first is used), constructible with no arguments:
