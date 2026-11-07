@@ -32,7 +32,7 @@ uv run exchange-simulator --strategy strategies/<name>.py \
 - `--no-logs` retains `metadata.json`, `result.json`, and `pnl.csv`. Omit it for explorer diagnostics. `fills` counts distinct filled user order IDs, not individual matches.
 - For strategy experiments, follow [the experiment index](experiments/README.md) and the workflow in `AGENTS.md` before implementation/runs. Use identical data/settings for baselines; record code/data identity and actual outcomes.
 - Validate chronologically with causal features and train-only fitting. Reconstruct the book from the prefix at split boundaries. Public/sample results are development evidence; private data determines competition scores.
-- Current `data/sample.csv.gz` was replaced by team commit `13bf260`: 2,000,000 events, provenance/round unknown, already explored throughout. It is not the old 53,758-event synthetic starter; no segment can honestly be called unseen. Use the [locked-split runner workflow](experiments/WORKFLOW.cs.md); its current last segment is `check`, not reserved `test`.
+- Current input: `data/round1.csv.gz`, supplied by Matyas as `~/Downloads/round1.csv` on November 7, 2026; plain CSV SHA-256 `362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940`, 4,411,336 events. Import checked schema, row count and byte integrity only. Both old sample files were removed; prior sample research and locked splits apply to the previous hash, not Round 1. Register new splits through the [runner workflow](experiments/WORKFLOW.cs.md) before research; see the core document for provenance and archive hash.
 
 ## Submission constraints
 
