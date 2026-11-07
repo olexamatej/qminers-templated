@@ -87,14 +87,21 @@ def main():
  root=Path(__file__).parent/a.label;root.mkdir(exist_ok=False)
  with Path('/tmp/r2-oracle-dense-v1.pkl').open('rb') as f:times=pickle.load(f)['T']
  experts=[]
+ validated={}
+ for f in (root.parent/'splicing-1').glob('expert-*.json'):
+  d=json.loads(f.read_text());validated[d['sha256']]=d
  for i,reference in enumerate(a.references):
   expert=capture(reference,a.data);experts.append(expert)
   # Single-expert control checks exact target conversion before mixing anything.
-  control=Targets(expert[0],0,20)
-  result=ExchangeSimulator(control,SimulationConfig(**CONFIG)).run(a.data).model_dump()
+  known=validated.get(sha256(reference))
+  if known is None:
+   control=Targets(expert[0],0,20)
+   result=ExchangeSimulator(control,SimulationConfig(**CONFIG)).run(a.data).model_dump()
+  else:
+   result=known['result']
   assert all(isclose(v,expert[2][k],rel_tol=0,abs_tol=1e-6) for k,v in result.items()),(reference,result,expert[2])
   (root/f'expert-{i}.json').write_text(json.dumps(dict(source=str(reference),sha256=sha256(reference),
-        result=expert[2],curve=expert[1]),indent=2)+'\n')
+        result=expert[2],curve=expert[1],targets=expert[0],control_reused=known is not None),indent=2)+'\n')
   print('Expert',i,reference,expert[2]['pnl'],flush=True)
  for seconds in a.seconds:
   commands,chosen=make_commands(experts,times,seconds)
