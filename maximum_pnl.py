@@ -9,6 +9,7 @@ import argparse
 from collections import Counter, defaultdict
 import csv
 import gzip
+from fractions import Fraction
 import hashlib
 import json
 import math
@@ -40,7 +41,7 @@ def opportunities(path, bucket_seconds=10):
     step = bucket_seconds * MICRO
     groups, waiting, totals = Counter(), defaultdict(list), defaultdict(lambda: [0, 0])
     last_us = -1
-    max_price = events = inserts = 0
+    max_price = events = inserts = bid_notional = 0
     last_insert = None
     tail_canceled = False
     opener = gzip.open if Path(path).suffix == '.gz' else open
@@ -80,6 +81,8 @@ def opportunities(path, bucket_seconds=10):
                 total[0] += price * qty
                 total[1] += qty
                 max_price = max(max_price, price)
+                if side == 'B':
+                    bid_notional += price * qty
                 last_insert, tail_canceled = (oid, side, lifespan), False
                 inserts += 1
             elif operation == 'Cancel':
@@ -97,6 +100,15 @@ def opportunities(path, bucket_seconds=10):
     # extend the proof before certifying other tape tails, rather than assuming a midpoint mark.
     if last_insert[1:] != ('B', 'G') or tail_canceled:
         raise ValueError('No terminal price cap proved: require an uncancelled final G buy')
+    if 2 * bid_notional + 1000 * max_price >= 2 ** 52 or last_us + 5001 >= 2 ** 52:
+        raise ValueError('Tape exceeds the certified exact-cash/time range')
+    # Every positive-earning path keeps cash in the exact-integer float range.
+    # Bound penalty summation error by gamma_n, with at most one positive time advance per microsecond.
+    end_us = last_us + 5000
+    gamma_n = Fraction(end_us + 1, 2 ** 53 - end_us - 1)
+    gamma_2 = Fraction(2, 2 ** 53 - 2)
+    error = Fraction(10000 * end_us, MICRO) * (gamma_n + gamma_2 + gamma_n * gamma_2)
+    roundoff = -(-error.numerator // error.denominator) + 1
     end = (last_us + step - 1) // step
     for orders in waiting.values():
         for order in orders:
@@ -113,7 +125,8 @@ def opportunities(path, bucket_seconds=10):
     with opener(path, 'rb') as stream:
         csv_hash = hashlib.file_digest(stream, 'sha256').hexdigest()
     return dict(groups=groups, knots=knots, initial=initial, max_price=max_price,
-                events=events, inserts=inserts, csv_sha256=csv_hash)
+                events=events, inserts=inserts, csv_sha256=csv_hash,
+                roundoff_allowance=roundoff, bid_notional=bid_notional)
 
 
 def cover(start, end, size):
@@ -213,10 +226,11 @@ def certify(tape, reference):
         carry += max(100 * delta * MICRO, 1000 * delta * MICRO - 10000 * (end - start) * SCALE)
     terminal = 1000 * max(0, tape['max_price'] * SCALE - prices[-1], prices[-1] - SCALE) * MICRO
     units = SCALE * MICRO
-    total = execution + carry + terminal
+    roundoff = tape.get('roundoff_allowance', 0)
+    total = execution + carry + terminal + roundoff * units
     return dict(upper_bound=(total + units - 1) // units,
                 components=dict(execution=execution / units, carry_net_penalty=carry / units,
-                                terminal=terminal / units),
+                                terminal=terminal / units, roundoff_allowance=roundoff),
                 exact_numerator=str(total), denominator=units,
                 reference_milliticks=prices, knots_us=tape['knots'],
                 terminal_proof='Uncancelled final G buy: it either remains as market bid depth or trades at <= max market limit; later user takers trade only against market prices. All terminal short marks are >= 1.')
