@@ -111,9 +111,16 @@ It is promoted as [strategies/hybrid_mm_hb5_r2vol.py](../../strategies/hybrid_mm
   - Whether refitting the weights on the whole public tape would be better for submission.
 - Runner records live on the Barbora2 deployment (`state/`, run IDs in `results/*.jsonl`); compact fold metrics, parameters and file SHA-256s are here. Full sources are kept for baselines and the frozen candidate; every sweep variant is regenerable by `tools/runner_client.py::generate` from `hb5_vol.py` and its parameters.
 
+### Arena submission (user-requested, 2026-11-07 20:42 UTC)
+
+On the user's explicit request ("submit the best strategy for evaluation"), `strategies/hybrid_mm_hb5_r2vol.py` was uploaded with `submit_strategy.py`. Its SHA-256 is `1c3f9358d1cbae937015b5cf5c00bb3c2b5fadb0d8b6409b8c53e89edd7caa2c`, byte-identical to the frozen and verified `hb5_r2vol.py`. The token came from the main checkout's gitignored `.env` and was never printed. The arena returned `evaluationId` **`f5704c4d-7a3a-4c31-8544-e537cc25ab52`** at 20:42:35 UTC.
+
+Before upload, a static AST comparison against the Round 1-submitted HB5 found that the only new import is `math.sqrt` (math was already used). There are no prohibited names, the only dunder is `__init__`, there is one class, and the no-argument constructor loads. Local success does not prove server sandbox acceptance. Per the dashboard rules, the latest successful submission becomes the default Round 2 final. **The evaluation outcome and final selection must be checked on the dashboard.** The number of Round 2 submissions used before this one is not recorded in this repository.
+
 ## Progress
 
 | UTC / attempt | Member / model / effort | Action | Result |
 | --- | --- | --- | --- |
 | 2026-11-07 20:25 / registration | LufyCZ / claude-opus-5-5 / xhigh | Register volatility-aware HB5-R2 families, runner protocol, selection and check | not run |
 | 2026-11-07 20:26–20:37 / implementation, runner baselines, 345-config sweep, check, freeze | LufyCZ / claude-opus-5-5 / xhigh | hb5_vol controls with exact local and runner parity; stage 1 (204) + stage 2 (141) on the upload runner; check under R1/R2-fit weights; frozen file verified by CLI, check window and runner | Selected pull-all gate 97133 WF (5/5); check +45128/+81452; full +156260/+232309; all criteria pass; promote as candidate |
+| 2026-11-07 20:42 / arena submission | LufyCZ / claude-opus-5-5 / xhigh | User-requested upload of hybrid_mm_hb5_r2vol.py (1c3f9358…) | evaluationId f5704c4d-7a3a-4c31-8544-e537cc25ab52; outcome pending on dashboard |
