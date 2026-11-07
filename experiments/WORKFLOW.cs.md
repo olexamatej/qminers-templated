@@ -4,14 +4,47 @@
 
 ## Spuštění
 
-Standardní prostředí: Python 3.13 a `uv sync`, potom `uv run python experiment.py --help`. Na tomto devboxu plný offline sync chybí v cache; lokální `.venv` má Python 3.13 a pydantic 2.14.1 pro runner a starter bez vědeckých balíků. Funguje:
+Standardní prostředí: Python 3.13 a instalace ze zamknutých závislostí. Na tomto devboxu je nyní plné prostředí připravené včetně numpy/pandas/scipy/sklearn a exploreru:
 
 ```bash
+uv sync --frozen
+.venv/bin/python experiment.py doctor
 .venv/bin/python experiment.py list
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
-Pro numpy/pandas strategii nejprve připrav plné projektové prostředí. Runner zapisuje skutečně instalované verze všech distribucí. `--from` při jiné verzi prostředí zaznamená chybu; prostředí sám neobnovuje. `.venv` ani logy se nepřenášejí Git clonem/worktree.
+`doctor` nespouští backtest ani nic neinstaluje: zkontroluje Python, importy/verze požadované v pyproject a hashe lokálních kopií zamknutých dat. Chyba vrací exit code 1; volitelné `--dataset <hash>` omezí kontrolu na jednu pásku. V nové cloně/worktree nejprve proveď `uv sync --frozen` a obnov cache dat. `.venv` ani logy se nepřenášejí Gitem.
+
+Runner zapisuje skutečně instalované verze všech distribucí. `--from` při jiném prostředí zaznamená chybu; prostředí sám neobnovuje. Původní smoke běhy z 11:33 UTC vznikly v menším prostředí s pydantic 2.14.1; jejich záznamy zůstaly beze změny. Číst a porovnávat je lze i nyní, opakovat přes `--from` pouze v původním prostředí. Nové kandidáty registruj a spouštěj v nynějším prostředí.
+
+## Rychlé založení a porovnání
+
+```bash
+.venv/bin/python experiment.py new r0-20261107-120000z-example \
+  --dataset dd4e00e281abe50c9a19e16c147ccbc0b5b69835fee567f00136402ef1e01d08
+```
+
+Vznikne adresář s reportem ze šablony, kopií starter strategie, `hypothesis.json`, `candidate.json` a připraveným `index-row.md`. Jde o **editovatelné drafty**, zatím nejsou registrované a nic neběželo. Vyplň hlavně tvrzení, důvod a číselné kritérium v `hypothesis.json`; prázdné hodnoty při registraci neprojdou. Volitelné `--baseline <run-id>` připojí existující vývojovou baseline ze stejného datasetu. `new` existující adresář nepřepíše.
+
+Přenes řádek z `index-row.md` do katalogu a na `main` commitni jen report a katalog. Na vlastní experimentové větvi uprav strategii, publikuj hypotézu a kandidáta příkazy níže, pak měř. CLI samo nevytváří větve, nemění sdílený katalog ani necommituje.
+
+```bash
+.venv/bin/python experiment.py hypothesis --file experiments/<id>/hypothesis.json
+.venv/bin/python experiment.py candidate --file experiments/<id>/candidate.json
+# Po změření baseline i varianty na stejném splitu:
+.venv/bin/python experiment.py compare <candidate-run-id> --baseline <baseline-run-id>
+.venv/bin/python experiment.py compare <run-A> <run-B> --baseline <baseline-run-id> --json
+```
+
+`compare` vypíše tabulku PnL, rozdílu proti baseline, vzorkovaného propadu, penalty, fills/objemu, pozice/q95 a runtime; `--json` přidá kontext a parametry pro agenta. Zachová zadané pořadí, sám nevybírá vítěze. Odmítne nedokončené/selhané běhy, jiný dataset nebo split, prostředí, engine/účetní runner, nastavení simulátoru či jiný rozsah měřených eventů. Nastavení rizika uvnitř strategie se mohou lišit; z tabulky a reportu musíš posoudit, zda zlepšení není jen větší expozice. Final/test se tímto příkazem neporovnává a jeho výsledky se nečtou. Výstup tabulky můžeš přímo vložit do reportu; původní outcome se nezmění.
+
+Pro diagnostiku lokálních plných logů:
+
+```bash
+uv run --no-sync backtest-explorer --log-dir logs/experiments/<run-id>
+```
+
+Explorer přizpůsobí i metadata starších runner běhů bez přepisování. Kniha, fills, klikání a PnL sdílejí čas 0 na začátku bloku. Graf ukazuje měřenou část; starší delty zůstávají pro rekonstrukci knihy. Běžné výstupy původního simulator CLI jsou nadále podporované. Plné logy musí být dostupné lokálně.
 
 ## 1. Dataset a splity jednou
 

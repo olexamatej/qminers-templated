@@ -7,12 +7,23 @@ import sys
 
 from experiment_tools.runner import run_candidate, worker
 from experiment_tools.store import Store, read_json
+from experiment_tools.workflow import compare, comparison_table, doctor, scaffold
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parent)
     sub = parser.add_subparsers(dest='command', required=True)
+    health = sub.add_parser('doctor', help='Check Python, imports, dependency versions and cached locked data')
+    health.add_argument('--dataset', help='Check only this registered dataset; default checks all')
+    new = sub.add_parser('new', help='Create editable report/strategy/JSON drafts without registering or running')
+    new.add_argument('id')
+    new.add_argument('--dataset', required=True)
+    new.add_argument('--baseline', help='Existing development run to reference in the draft report')
+    comparison = sub.add_parser('compare', help='Compare completed development runs under identical conditions')
+    comparison.add_argument('runs', nargs='+')
+    comparison.add_argument('--baseline', required=True)
+    comparison.add_argument('--json', action='store_true', help='Machine-readable context, parameters and metrics')
     dataset = sub.add_parser('dataset', help='Register an immutable dataset and lock its one partition')
     dataset.add_argument('--file', type=Path, required=True)
     dataset.add_argument('--splits', type=Path, required=True, help='JSON object with a segments array')
@@ -44,7 +55,17 @@ def main():
     args = parser.parse_args()
     store = Store(args.root)
     try:
-        if args.command == 'dataset':
+        if args.command == 'doctor':
+            result = doctor(store, args.dataset)
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return 0 if result['ready'] else 1
+        elif args.command == 'new':
+            result = scaffold(store, args.id, args.dataset, args.baseline)
+        elif args.command == 'compare':
+            result = compare(store, args.runs, args.baseline)
+            print(json.dumps(result, ensure_ascii=False, indent=2) if args.json else comparison_table(result))
+            return 0
+        elif args.command == 'dataset':
             result = store.register_dataset(args.file, name=args.name, provenance=args.provenance,
                                             segments=read_json(args.splits)['segments']).model_dump()
         elif args.command == 'cache':
