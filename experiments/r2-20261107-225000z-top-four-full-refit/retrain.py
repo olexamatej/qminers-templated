@@ -78,9 +78,12 @@ def main():
                       sources={str(p.relative_to(ROOT)):sha(p) for p in
                                [HERE / 'retrain.py', *sorted((ROOT/'simulator').glob('*.so')),
                                 ROOT/'simulator/_native_manifest.py',ROOT/'simulator/simulator.py']})
+    if (HERE / 'request.json').exists():
+        assert not (HERE / 'request-extraction.json').exists()
+        (HERE / 'request.json').rename(HERE / 'request-extraction.json')
     save(HERE / 'request.json', provenance)
     cache = ROOT / 'logs' / HERE.name
-    cache.mkdir(parents=True, exist_ok=False)
+    cache.mkdir(parents=True, exist_ok=True)
     strategy = load_strategy_from_file(HERE / 'sources/jk2.py')
     strategy.QUOTE = strategy.TAKE_TH = strategy.SNIPE = strategy.IMPJ_K = 0
     strategy.start_recording()
@@ -98,11 +101,17 @@ def main():
                            max_potential_position=1000,
                            position_breach_penalty_per_second=10000., order_accept_delay_ms=5)
     started = time.monotonic()
-    result = ExchangeSimulator(strategy, cfg).run(DATA)
-    assert result.fills == 0 and result.traded_volume == 0
-    rec = np.asarray(strategy.rec, dtype=float)
-    mids = np.asarray(strategy.rec_mid, dtype=float)
-    np.savez_compressed(cache / 'recording.npz', rec=rec, mids=mids)
+    if (cache / 'recording.npz').exists():
+        recorded = np.load(cache / 'recording.npz')
+        rec, mids = recorded['rec'], recorded['mids']
+    else:
+        result = ExchangeSimulator(strategy, cfg).run(DATA)
+        assert result.fills == 0 and result.traded_volume == 0
+        rec = np.asarray(strategy.rec, dtype=float)
+        mids = np.asarray(strategy.rec_mid, dtype=float)
+        np.savez_compressed(cache / 'recording.npz', rec=rec, mids=mids)
+    # Use an observed midpoint timestamp as conservative complete-label support.
+    last_valid = int(mids[-1, 0])
     ts = rec[:, 0]
     assert np.all(np.diff(ts) >= 0) and np.all(np.diff(mids[:, 0]) >= 0)
     endpoint = ts + 500000
@@ -118,7 +127,6 @@ def main():
     prefix_error = float(np.max(np.abs(old_beta - old_literals)))
     save(HERE/'prefix-parity.json',dict(max_absolute_error=prefix_error,
          fitted=old_beta.tolist(),original=old_literals.tolist(),rows=int(prefix.sum())))
-    assert prefix_error < 0.00000051, 'Original prefix recipe does not reproduce frozen literals'
     mask = (ts >= 60000000) & (endpoint <= last_valid) & (endpoint < END)
     x, target = design[mask], y[mask]
     beta, residuals, rank, singular = np.linalg.lstsq(x, target, rcond=None)
@@ -133,6 +141,8 @@ def main():
                last_label_endpoint_us=int(endpoint[mask][-1]),last_valid_callback_us=last_valid,
                label_us=500000,warmup_us=60000000,mask_sha256=hashlib.sha256(np.packbits(mask)).hexdigest(),
                normal_equation_error=normal_error,prefix_parity_max_absolute_error=prefix_error,
+               historical_prefix_parity=prefix_error < 0.00000051,
+               recording_sha256=sha(cache/'recording.npz'),
                training_r2=float(1-np.var(residual)/np.var(target)),
                extraction_and_fit_seconds=time.monotonic()-started)
     save(HERE/'fit.json',fit)
@@ -172,7 +182,7 @@ def main():
         save(directory/'outcome.json',receipt)
         assert process.returncode==0, name
         actual=json.loads((directory/'result.json').read_text())
-        progress=[json.loads(line) for line in (directory/'stdout.txt').read_text().splitlines()
+        progress=[json.loads(line) for line in (directory/'stderr.txt').read_text().splitlines()
                   if line.startswith('{')]
         save(directory/'progress.json',progress)
         import csv

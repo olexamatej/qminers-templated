@@ -73,3 +73,28 @@ measurements, not a new paired control. Preserve retrained files regardless of P
 | UTC / attempt | Member / AI / effort | Action | Outcome |
 | --- | --- | --- | --- |
 | 2026-11-07 22:50 / registration | Dominik Huml / gpt-6.1-sol / high | Fresh main inventory; freeze top four distinct policies and full-history recipe | not run |
+
+### Recorder discrepancy before final fit
+
+The initial technical prefix-parity check failed: 24314 rows, maximum coefficient difference 0.04856136 from historical frozen weights. Historical fit_v1 coefficients agree with their frozen literals to six decimals; the current source recorder does not reproduce them. Cause is unresolved, so historical recipe parity is not claimed. No model was exported or traded in this failed attempt. The no-action whole-tape recording is retained unchanged. Continue the explicitly requested retraining using the actual current policy features and original 0.5s raw OLS target; verify the actual extraction independently and disclose this gap. This does not select a different economic target or policy after PnL. Conservative complete-label support ends at the last observed mid change.
+
+### Completed full-history refit and replay
+
+All four exported files in [models/](models/) completed full continuous native replays, 2193064/2193064 events each, one account each, no split. The shared fit uses 111989 complete 0.5s labels from the whole tape after the 60s feature warmup, with 16/16 OLS rank and no parameter tuning. Four replays ran concurrently, each taking 30.58–33.52 seconds.
+
+| Retrained model | Full net PnL | Penalty already deducted | Fills / lots | Final inventory | Runtime s | Historical original-weight full PnL |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [jk2-fk07-cf](models/jk2-fk07-cf.py) | 374988.90 | 1480.10 | 12422 / 1424664 | -24 | 32.04 | 468065.05 |
+| [jk2-fk07-cf-rv](models/jk2-fk07-cf-rv.py) | 373879.90 | 1280.10 | 11810 / 1363998 | -24 | 33.52 | 464028.05 |
+| [jk2-fk07](models/jk2-fk07.py) | 371790.90 | 1480.10 | 12511 / 1436838 | -24 | 30.88 | 481670.05 |
+| [jk2](models/jk2.py) | 363655.73 | 1654.27 | 13360 / 1529186 | -24 | 30.58 | 480099.05 |
+
+The highest retrained result is jk2-fk07-cf, 374988.90. Every retrained total is below its historical original-weight replay. Those old controls were not rerun in this attempt, so this is an explicitly historical comparison, not a newly paired control or causal estimate of why PnL changed. All scores fit and replay the same explored public history; none is unseen validation. Retain all four generated models, but do not promote them or change active.json. No submission.
+
+Verification: [verification.json](verification.json) passes all four actual exports and completed replay receipts. Independent SciPy QR refit agrees with NumPy SVD coefficients to 8.83e-16; final PnL samples and cash/inventory/penalty accounting agree with original results; metadata risk settings match; source AST differs only in COEF and INTERCEPT; exported literals equal the fit. Current extraction matches all 25459 feature rows and 4892 mid-change rows of a separately recorded prior 1350s diagnostic exactly. This confirms current-source extraction correspondence, not the provenance of the older historical literals; historical prefix parity remains unresolved and explicitly false.
+
+Project checks: `python -m unittest discover -s tests -p test_experiment_catalog.py`: 12/12 passed. `python experiment.py catalog --check`: no stale entries after refresh. Commands, source/data hashes, failures, fit, original result/metadata/PnL curves and progress receipts are retained here; the large recording is ignored at `logs/r2-20261107-225000z-top-four-full-refit/recording.npz` with its SHA-256 in fit.json. `retrain.py` is a one-attempt driver that preserves existing output directories; do not rerun it into completed runs. Recheck finished artifacts with `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python experiments/r2-20261107-225000z-top-four-full-refit/verify.py`.
+
+| UTC / attempt | Member / AI / effort | Action | Outcome |
+| --- | --- | --- | --- |
+| 2026-11-07 22:54 / full-history | Dominik Huml / gpt-6.1-sol / high | One shared fit; four continuous native replays; independent export/receipt checks | 4/4 complete; retain retrained files, no promotion; historical prefix mismatch disclosed |
