@@ -175,6 +175,8 @@ class HybridTakeReplace(BaseStrategy):
     EXIT_TICKS = 1            # exit limit this many ticks from entry toward the pre-sweep mid
     EXIT_S_US = 2_000_000     # time stop for a resting ladder exit before it becomes an IOC
     LADDER_VOL_TH = 0.0       # entries need trailing |1 s move| EWMA >= this (0 = always)
+    LADDER_TREND_US = 3_000_000  # trend-gate lookback for the sampled mid history
+    LADDER_TREND_TH = None    # block a fade entry when sign*(mid - mid_lag) > TH (None = gate off)
     LADDER_TAU_US = 20_000_000  # EWMA time constant of the trailing vol estimate
     LADDER_SAMPLE_US = 100_000  # vol / residual-action sampling period
     UNWIND_RESERVE = 0        # maker unwind triggers at MAX_POS + UNWIND_RESERVE (set to LADDER_BUDGET)
@@ -230,6 +232,7 @@ class HybridTakeReplace(BaseStrategy):
         self.lq = {}               # exit order id -> [entry_sign, placed_us]
         self.l_vol = 0.0           # EWMA of |1 s mid change| (ticks)
         self.l_vol_t = 0           # last vol update time
+        self.l_trend = 0.0         # mid - mid LADDER_TREND_US ago (ticks), trend gate input
         self.l_s_t = []            # sampled (ts, mid) history for the 1 s lag
         self.l_s_v = []
         self.l_s_p = 0             # lag pointer into l_s_*
@@ -778,7 +781,8 @@ class HybridTakeReplace(BaseStrategy):
         """
         mid = (a1 + b1) * 0.5
         gated = self.LADDER_VOL_TH > 0
-        if gated and now - self.l_vol_t >= self.LADDER_SAMPLE_US:
+        trend = self.LADDER_TREND_TH is not None
+        if (gated or trend) and now - self.l_vol_t >= self.LADDER_SAMPLE_US:
             dt = now - self.l_vol_t
             self.l_vol_t = now
             st = self.l_s_t
@@ -795,6 +799,12 @@ class HybridTakeReplace(BaseStrategy):
                 move = -move
             a = dt / (dt + self.LADDER_TAU_US)
             self.l_vol += a * (move - self.l_vol)
+            if trend:
+                tp = p
+                tcut = now - self.LADDER_TREND_US
+                while tp + 1 < len(st) and st[tp + 1] <= tcut:
+                    tp += 1
+                self.l_trend = mid - sv[tp]
             if p > 5000:
                 del st[:p]
                 del sv[:p]
@@ -832,6 +842,8 @@ class HybridTakeReplace(BaseStrategy):
         if gated and self.l_vol < self.LADDER_VOL_TH:
             return
         for sign in (1, -1):
+            if trend and sign * self.l_trend > self.LADDER_TREND_TH:
+                continue
             used = sign * self.l_inv if sign * self.l_inv > 0 else 0
             resting = False
             for o in self.orders.values():
