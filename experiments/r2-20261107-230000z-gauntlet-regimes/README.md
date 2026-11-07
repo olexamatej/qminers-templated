@@ -33,3 +33,23 @@ Proposed, not measured. Worker fills concrete hypothesis and predeclares alterna
 ## 3. Actual results
 
 Not run. Decision pending. Worker owns this report and experiment directory on isolated branch; main catalog integrated by parent. Exact model/effort and outcomes recorded per attempt.
+
+## Premeasurement commitment (2026-11-07, worker)
+
+Dominik Huml / gpt-6-astra / high. Test exactly one alternative: TAKE_TH_E=0.6 versus frozen baseline TAKE_TH_E=None (effective 0.4). All learned features and literals remain unchanged. Hypothesis: a 0.2 tick elevated-volatility cushion removes marginal aggressive adverse-selection losses. Success uses the registration gates above. No full-history weights, no coefficient OOS refit claim; original extraction/fit provenance remains unresolved. Fresh same-protocol baseline first; historical 181377 is not assumed comparable. Inspect one-second fold curves for concentration and sampled drawdown. Standard runner curves do not contain book depth or realized volatility; direct regime attribution requires separately observed regime state and will not be inferred from PnL volatility.
+
+Observer precommit: an extra baseline-only runner replay logs one state per integer second, after the unchanged `_vol` update and before execution. Regimes use existing policy boundaries: fast-gated (`vol>1.5`), elevated (`rvol>1.05`, fast gate off), otherwise calm. Thin means minimum visible market depth within 20 ticks <1000 lots, the existing jump policy depth cutoff. Labels are carried forward from the last observer sample at or before each PnL interval's start; this is sampled baseline-state conditioning, not continuous occupancy or fill-level attribution. Require observer and exact baseline fold curves/results to match before using labels. No trading or learned logic changes in this observer; stdout only, research-only file.
+
+Candidate attempt `20261107T230140367589Z-86ac12bf3887` failed before fold 1: runner kwargs are constructor arguments, and IFJ has a no-argument constructor. No economic result. Retain failed config/run; retry same predeclared threshold using a standalone source differing only in TAKE_TH_E=0.6.
+
+## Closure after user source correction
+
+Wrong-target work, kept separately. Exact original baseline reproduced 181377 (folds 34933, 54241, 41971, 24466, 25766). Maximum sampled fold drawdown 3099; penalty 250. Candidate kwargs attempt failed before trading; frozen retry was prepared but never run after correction. Baseline observer completed before the correction and matches every fold metric and every PnL curve byte for byte; regime samples are archived in `baseline-observed-regimes.csv`. No candidate paired economic claim. Correct target/report is `../r2-20261107-230400z-hb25-gauntlet-regimes/README.md`.
+
+| Attempt | Run ID | Outcome |
+| --- | --- | --- |
+| Original baseline | 20261107T230028703213Z-628c0c557954 | completed, wrong target |
+| Candidate kwargs | 20261107T230140367589Z-86ac12bf3887 | failed before fold 1, constructor TypeError |
+| Baseline observer | 20261107T230229933329Z-5c5537aa5923 | completed, exact baseline parity |
+
+All attempts: Dominik Huml / gpt-6-astra / high. Metrics, runtime and fold inventory are in `verdict.json`; full immutable evidence is in `../runs/<id>/`. Five synthetic consumer/value checks passed. Native engine built locally using `UV_CACHE_DIR=/tmp/regimes-uv-cache UV_PROJECT_ENVIRONMENT=/home/dev/projects/personal/qminers-templated/.venv uv run --no-sync --extra native python build_native.py`. No suffix replay.

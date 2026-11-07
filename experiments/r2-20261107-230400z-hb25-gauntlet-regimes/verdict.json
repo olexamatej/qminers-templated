@@ -1,0 +1,45 @@
+{
+  "source_correction_confirmed": true,
+  "model": "gpt-6-astra",
+  "reasoning_effort": "high",
+  "member": "Dominik Huml",
+  "source_sha256": "80123c78a02edd419ea54ac8f56a12fae1ae91990617984d51311229084ec9da",
+  "status": "blocked_economic_provenance_technical_complete",
+  "baseline_run_id": null,
+  "candidate_run_ids": [],
+  "economic_metrics": null,
+  "native_tests_passed": 8,
+  "python_reference_tests_passed": 8,
+  "proven_blocker": {
+    "source_sha256": "80123c78a02edd419ea54ac8f56a12fae1ae91990617984d51311229084ec9da",
+    "evidence_commit": "c56823e4469b73583b45315204eb4f19d03add75",
+    "evidence_path": "experiments/r2-20261107-202500z-hb5-vol-extension/results/train_fit/fit.json",
+    "evidence_sha256": "956a79cc11a65345875a78c5090569acfd1c4d4390a454f01e9f6e40a42e811b",
+    "all_25_coefficients_exact": true,
+    "intercept_exact": true,
+    "training_window": [
+      [
+        67,
+        3600000000
+      ]
+    ],
+    "last_training_us": 3598990512,
+    "label_end_offset_us": 1005000,
+    "last_label_support_us": 3599995512,
+    "training_rows": 1290711,
+    "first_scored_fold_start_us": 1350000041,
+    "availability_at_1350000000_valid": false,
+    "corrected_economic_runs": [],
+    "verdict": "Blocked: frozen HB25 weights use essentially all locked train. Exact model cannot support causal five-fold scoring beginning at 1350s; no replacement timestamp or refit invented."
+  },
+  "findings": [
+    "Raising gated IFJ take margin can reverse order direction through opposing HB25 fallback.",
+    "Thin depth without midpoint changes does not activate volatility gate."
+  ],
+  "recommended_artifacts": [
+    "provenance-audit.json",
+    "test_regimes.py"
+  ],
+  "next_prerequisite": "Verified prefix-causal HB25 fitter matching _hb, then fresh paired refitted baseline; exact frozen model unavailable at first fold.",
+  "promotion": false
+}
