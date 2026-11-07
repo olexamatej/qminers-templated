@@ -192,14 +192,21 @@ export function MarketView({ dataset, series, runs, colors, dark, zoom, micro, o
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-sm"><span className="size-2.5 rounded-sm" style={{ background: colors[r.id] }} />{shortName(r.candidate)}</CardTitle>
                 </CardHeader>
-                <CardContent className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
-                  <span className="text-muted-foreground">PnL v okně</span><span className={`text-right font-medium tabular-nums ${tone(p)}`}>{fmt(p, { signed: true })}</span>
-                  {s ? <>
-                    <span className="text-muted-foreground">corr(ΔPnL, Δmid)</span><span className="text-right tabular-nums">{fmt(s.corr_ret, { digits: 2 })}</span>
-                    <span className="text-muted-foreground">β na Δmid</span><span className="text-right tabular-nums">{fmt(s.beta_ret, { digits: 1 })}</span>
-                    <span className="text-muted-foreground">PnL ve stresu</span><span className={`text-right tabular-nums ${tone(s.stress_pnl)}`}>{fmt(s.stress_pnl, { signed: true })}</span>
-                    <span className="text-muted-foreground">Nejhorší blok</span><span className="text-right tabular-nums">{s.worst_block !== null ? clock(s.worst_block / 1e6) : '—'} · {fmt(s.worst_pnl, { signed: true })}</span>
-                  </> : <span className="text-muted-foreground col-span-2">{series.runs[r.id]?.status ?? '—'}</span>}
+                <CardContent className="flex flex-col gap-3">
+                  <div title="Uložený konečný výsledek běhu včetně ocenění pozice a penalizací; zoom ho nemění.">
+                    <div className="text-muted-foreground text-xs">PnL celého běhu · {r.split}</div>
+                    <div className={`text-2xl font-semibold tabular-nums ${tone(r.metrics?.pnl)}`}>{fmt(r.metrics?.pnl, { signed: true })}</div>
+                    <div className="text-muted-foreground text-[11px]">tick·lot</div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
+                    <span className="text-muted-foreground">PnL v okně</span><span className={`text-right font-medium tabular-nums ${tone(p)}`}>{fmt(p, { signed: true })}</span>
+                    {s ? <>
+                      <span className="text-muted-foreground">corr(ΔPnL, Δmid)</span><span className="text-right tabular-nums">{fmt(s.corr_ret, { digits: 2 })}</span>
+                      <span className="text-muted-foreground">β na Δmid</span><span className="text-right tabular-nums">{fmt(s.beta_ret, { digits: 1 })}</span>
+                      <span className="text-muted-foreground">PnL ve stresu</span><span className={`text-right tabular-nums ${tone(s.stress_pnl)}`}>{fmt(s.stress_pnl, { signed: true })}</span>
+                      <span className="text-muted-foreground">Nejhorší blok</span><span className="text-right tabular-nums">{s.worst_block !== null ? clock(s.worst_block / 1e6) : '—'} · {fmt(s.worst_pnl, { signed: true })}</span>
+                    </> : <span className="text-muted-foreground col-span-2">{series.runs[r.id]?.status ?? '—'}</span>}
+                  </div>
                 </CardContent>
               </Card>
             )
