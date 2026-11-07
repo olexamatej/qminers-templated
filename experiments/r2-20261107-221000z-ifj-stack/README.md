@@ -67,12 +67,26 @@ Exploratory probes (lead, before registration; runner job store only): FAIR_K on
 - Unknown: the component settings were selected on these folds; no untouched holdout exists for this combination. Full-tape and check-window behaviour were not measured here.
 - Decision: **candidate for team review** (LufyCZ owns jump-k2 and the IFJ line). Not copied into `strategies/` or `active.json`; no submission.
 
+### Full tape (follow-up, Padi142 / claude-sonnet-5-5 / high, 22:17 UTC, user-requested)
+
+Continuous replay of the whole 100-minute Round 2 tape on the native simulator, using the frozen uploads. It includes the explored [3600, 6000) window, so it is development evidence, not a holdout. Raw result: [results-full-tape/jk2-fk07-cf.json](results-full-tape/jk2-fk07-cf.json); dashboard record: [whole-dataset-results.json](whole-dataset-results.json).
+
+| Candidate | Walk-forward (5 reset folds) | Full tape | Penalty (full) | Fills (full) |
+| --- | ---: | ---: | ---: | ---: |
+| jk2 + FAIR_K 0.7 (`jk2-fk07`) | 177456 | **481670.05** | 666.95 | 11765 |
+| jk2 + FAIR_K 0.7 + gated-take confidence (`jk2-fk07-cf`) | **179431** | 468065.05 | 666.95 | 11680 |
+
+- The confidence stack leads on the walk-forward benchmark by +1975 but is **13605 lower** on the continuous tape (−2.8 %), with the same penalty and 85 fewer fills. The walk-forward advantage did not transfer to the full tape here.
+- `jk2-fk07` reuses the replay from [r2-20261107-220800z-ifj-jumpk2-fk07-remeasure](../r2-20261107-220800z-ifj-jumpk2-fk07-remeasure/README.md): its upload is byte-identical to that strategy (SHA-256 `03a46317…`).
+- This answers the "Unknown" above for the full tape only; the check window was not separated. Folds reset accounts and the full tape does not, so the two numbers are not directly comparable; their ordering is the point. The decision above is unchanged: candidate for review, and this result argues for caution before preferring the confidence stack.
+
 ## Progress
 
 | UTC | Member / model / effort | Attempt | Result |
 | --- | --- | --- | --- |
 | 2026-11-07 21:57–22:04 | Padias / claude-opus-5-5 / high | Exploratory stacking probes on the runner (jk2 × FAIR_K, + fill-toxicity, + confidence) | 177456 / 178023 / 179431 |
 | 2026-11-07 22:10 | Padias / claude-opus-5-5 / high | Register; frozen re-measurement of four uploads with receipts | exact reproduction; 179431; fold-5 criterion misses by 94; candidate for review |
+| 2026-11-07 22:17 | Padi142 / claude-sonnet-5-5 / high | Full-tape replay of the frozen uploads, user-requested | jk2-fk07 481670; jk2-fk07-cf 468065 (-13605) |
 
 ## User-requested full-tape confirmation of commit124e92be
 
