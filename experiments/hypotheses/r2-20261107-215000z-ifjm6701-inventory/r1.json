@@ -1,0 +1,11 @@
+{
+  "based_on_runs": [],
+  "change_reason": null,
+  "claim": "Forecast-target inventory skew, with optional IOC reserve improves IFJ on identical R2 expanding walk-forward.",
+  "created_utc": "2026-11-07T21:55:00.638048+00:00",
+  "id": "r2-20261107-215000z-ifjm6701-inventory",
+  "parent": null,
+  "rationale": "A bounded target q*=100*tanh(k*forecast) changes passive fair and optionally reserves same-side quote capacity for IOC; never forces a target IOC.",
+  "revision": 1,
+  "success_criterion": "PnL >=1.02 baseline; >=4/5 paired wins; 5/5 positive; penalty<=baseline+250; DD<=1.15 baseline"
+}

@@ -5,20 +5,22 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: olexamatej · gpt-6.1-sol · medium.
 
 Stav práce přebíráme z [evidence kampaně](../../research/ifjm67xx_20261107/runtime.json).
 
 | Fáze | Stav |
 | --- | --- |
-| Příprava | Čeká |
-| Měření | Čeká |
-| Vyhodnocení | Čeká |
-| Začlenění | Čeká |
+| Příprava | [Hotovo](../../research/ifjm67xx_20261107/checks.json) |
+| Měření | [Hotovo](../../research/ifjm67xx_20261107/summary.json) |
+| Vyhodnocení | [Hotovo](../../research/ifjm67xx_20261107/README.md) |
+| Začlenění | [Začleněno](final/IFJm6703.py) |
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T215849087114Z-168bd3b536f6](../runs/20261107T215849087114Z-168bd3b536f6/outcome.json) | IFJm6703-selected | olexamatej · gpt-6.1-sol · medium | 88ff641e / train / walk-forward | Dokončeno | 174526 | 3199 | 250 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -54,3 +56,17 @@ Not run. Pending implementation and remote measurement.
 ## Progress
 
 - 2026-11-07T21:48:47.803478+00:00: registration; olexamatej / gpt-6.1-sol / medium.
+
+Implementation frozen: standalone strategy.py; generated exact uploads and parameter budget in [manifest](../../research/ifjm67xx_20261107/manifest.json). Synthetic disabled controls match original ordered actions/private events and results. IFJm6702 online mode is a ten-input normalized SGD markout regressor, labels mature 1s after private fill, target clipped +/-10 ticks, minimum50 labels, rule fallback; selective labels are a limitation. IFJm6703 auxiliary windows50/100/500ms; latency-aligned OLS uses first1350s only and has a matched refit control. Full tape feature recording was expressly authorized and is not an economic selection.
+
+Wave1 completed: all36 remote batches completed including exact baseline/disabled controls. Wave2 frozen before submission (12 configs): smaller inventory skew; modest toxicity margins; soft momentum without hard reversal veto. Evidence and rationale in manifest-wave2.json; full track replays not used for selection.
+
+Frozen finalist before check/full: `IFJm6703-w2-original-g0.1`, train WF 174526.0, paired wins 3/5. Decision by preregistration: archive-as-experimental-variant. Selected source: `experiments/r2-20261107-215000z-ifjm6703-momentum/final/IFJm6703.py`. Full-fit counterpart changes only original15 OLS coefficients, fit receipt in fits/full.json. Exact repeats and in-sample uploads frozen in manifest-final.json. No further policy tuning.
+
+## Completed full-tape confirmation (2026-11-07T22:07:32.219427+00:00)
+
+**Entire Round2, start to finish, one continuous account:** 475082.87 net PnL vs IFJ 470459.05; delta +4623.82. Full penalty 1175.13, volume 1328242, sampled DD 10428.00, PnL/lot 0.3577. Maker1s mark/lot 0.10; take1s mark/lot 0.76. All metrics and calm/gated regimes: [campaign report](../../research/ifjm67xx_20261107/README.md), [summary](../../research/ifjm67xx_20261107/summary.json).
+
+Full-tape trained15-feature coefficients, same frozen policy: **370971.52 full PnL**, penalty 1361.48. This is in-sample, not OOS. [Full-fit source](final/IFJm6703_fullfit.py).
+
+Forward WF: 174526.00; 3/5 paired wins; central run `20261107T215849087114Z-168bd3b536f6`; exact remote repeat matches. Decision: **archive as experimental variant, keep IFJ baseline**; preregistered full improvement criterion fails. Selected source: [IFJm6703.py](final/IFJm6703.py). User authorized full-data confirmation and push to main. No organizer submission.

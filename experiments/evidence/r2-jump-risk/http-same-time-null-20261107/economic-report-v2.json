@@ -1,0 +1,95 @@
+{
+  "policy": "same-time-null",
+  "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+  "strategy_upload_sha256": "4598e741b787e3cd037f2d6b7fa2a616d4d534378cf7cbbf6b854c6d83da0fe6",
+  "wf_run": "20261107T212059732065Z-f52cdc44ba3e",
+  "full_tape": {
+    "status": "unavailable",
+    "pnl": null,
+    "interval_us": [
+      67,
+      5999996014
+    ],
+    "account_mode": "one-continuous-replay",
+    "measurement": "final-net-pnl-from-one-account",
+    "reason": "Verified remote API supports only five train expanding folds; no documented continuous/full replay mode.",
+    "authorization": "full-public-r2-user-exception-20261107",
+    "planned_fit": {
+      "recipe": "hb25-ols-v1",
+      "fit_interval_us": [
+        67,
+        3600000000
+      ],
+      "policy": "Freeze each policy with the same final R2-train fit, then replay the entire public tape using one continuous account.",
+      "fit_status": "not run; remote continuous mode unavailable",
+      "exposure": "The fitted prefix is in-sample, and the entire public tape is exposed development evidence. No independent holdout claim."
+    },
+    "independent_holdout": false
+  },
+  "measured_segment": {
+    "status": "completed-http-summary",
+    "protocol": "expanding-walk-forward-v1",
+    "interval_us": [
+      1350000041,
+      3600000000
+    ],
+    "account_mode": "independent-reset-per-fold",
+    "aggregate_pnl": 26496.36,
+    "aggregate_is_continuous_pnl": false,
+    "folds": [
+      {
+        "fold": 1,
+        "interval_us": [
+          1350000041,
+          1800000032
+        ],
+        "pnl": 17771.0,
+        "account_mode": "independent-reset-replay",
+        "measurement": "standalone-section-replay"
+      },
+      {
+        "fold": 2,
+        "interval_us": [
+          1800000032,
+          2250000024
+        ],
+        "pnl": -15629.17,
+        "account_mode": "independent-reset-replay",
+        "measurement": "standalone-section-replay"
+      },
+      {
+        "fold": 3,
+        "interval_us": [
+          2250000024,
+          2700000016
+        ],
+        "pnl": 1414.53,
+        "account_mode": "independent-reset-replay",
+        "measurement": "standalone-section-replay"
+      },
+      {
+        "fold": 4,
+        "interval_us": [
+          2700000016,
+          3150000008
+        ],
+        "pnl": 9992.0,
+        "account_mode": "independent-reset-replay",
+        "measurement": "standalone-section-replay"
+      },
+      {
+        "fold": 5,
+        "interval_us": [
+          3150000008,
+          3600000000
+        ],
+        "pnl": 12948.0,
+        "account_mode": "independent-reset-replay",
+        "measurement": "standalone-section-replay"
+      }
+    ],
+    "fit": "hb25-ols-v1 causal expanding prefix before each scored window"
+  },
+  "comparison_baseline": "baseline",
+  "provenance": "HTTP-client-receipt; original worker fit/build archive unavailable"
+}

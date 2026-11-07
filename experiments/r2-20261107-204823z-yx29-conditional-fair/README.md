@@ -5,20 +5,30 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: LufyCZ · gpt-6-astra · xhigh.
 
 Stav práce přebíráme z [evidence kampaně](../../research/yx_20261107/runtime.json).
 
 | Fáze | Stav |
 | --- | --- |
-| Příprava | Čeká |
-| Měření | Čeká |
-| Vyhodnocení | Čeká |
-| Začlenění | Čeká |
+| Příprava | [Hotovo](../../research/yx_20261107/tranche2-queue.json) |
+| Měření | [Hotovo](README.md) |
+| Vyhodnocení | [Hotovo](README.md) |
+| Začlenění | [Začleněno](../../research/yx_20261107/tranche2-ranking.json) |
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T212949394227Z-4ee775bc1d37](../runs/20261107T212949394227Z-4ee775bc1d37/outcome.json) | r2-20261107-204823z-yx29-conditional-fair-T2-01 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | -8656 | 43881 | 0 |
+| [20261107T213002118080Z-652deaf2112b](../runs/20261107T213002118080Z-652deaf2112b/outcome.json) | r2-20261107-204823z-yx29-conditional-fair-T2-02 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | -5913 | 42181 | 0 |
+| [20261107T213002198436Z-d81d620f017d](../runs/20261107T213002198436Z-d81d620f017d/outcome.json) | r2-20261107-204823z-yx29-conditional-fair-T2-03 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | -11763 | 45339 | 0 |
+| [20261107T213002613676Z-0fa590687b13](../runs/20261107T213002613676Z-0fa590687b13/outcome.json) | r2-20261107-204823z-yx29-conditional-fair-T2-04 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | -4262 | 42751 | 0 |
+| [20261107T213003067295Z-abc873233fb4](../runs/20261107T213003067295Z-abc873233fb4/outcome.json) | r2-20261107-204823z-yx29-conditional-fair-T2-05 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | -2270 | 43609 | 0 |
+| [20261107T213015633816Z-74074108ce68](../runs/20261107T213015633816Z-74074108ce68/outcome.json) | r2-20261107-204823z-yx29-conditional-fair-T2-06 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 568 | 44261 | 0 |
+| [20261107T213016123729Z-a9f79f9948bc](../runs/20261107T213016123729Z-a9f79f9948bc/outcome.json) | r2-20261107-204823z-yx29-conditional-fair-T2-07 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | -6527 | 44722 | 0 |
+| [20261107T213016222271Z-83583a2d5dc8](../runs/20261107T213016222271Z-83583a2d5dc8/outcome.json) | r2-20261107-204823z-yx29-conditional-fair-T2-08 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | -7680 | 44189 | 0 |
+| [20261107T213016509395Z-52cb90ede665](../runs/20261107T213016509395Z-52cb90ede665/outcome.json) | r2-20261107-204823z-yx29-conditional-fair-T2-09 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | -10986 | 45030 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -49,8 +59,32 @@ New main candidate allocation: 9. Full settings are frozen in [tranche2-plan.jso
 
 ## 3. Actual results
 
-Not run. Verdict pending.
+All preregistered tranche2 evaluations completed remotely; see detailed evidence below.
 
 | UTC / attempt | Member / model / effort | Action | Outcome |
 | --- | --- | --- | --- |
 | 2026-11-07T21:21:28.235586+00:00 / tranche2 preregistration | LufyCZ / gpt-6-astra / xhigh | Freeze independent policy grid | not run |
+
+### Complete tranche2 surface
+
+Family verdict: **supported** within this declared grid. 1/9 pass the registered economic screen against the isolated parent; 1 also satisfy the applicable matched mechanism comparison. Workflow: archive research evidence; no active strategy change or submission. 
+
+Parent [20261107T212657651617Z-5d66c0838038](../runs/20261107T212657651617Z-5d66c0838038/outcome.json), exact controls and full params/fold deltas/execution counts/inventory/runtime/source identities are linked from [surface](../../research/yx_20261107/tranche2-surface.json) and [guarded comparisons](../../research/yx_20261107/tranche2-comparisons/Yx29-parent.json).
+
+| Config | PnL | Delta parent | Positive folds | Penalty | Worst fold | Batch seconds | Economic pass |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Yx29-T2-01 | -8656.00 | -4216.00 | 0/5 | 0.00 | -31047.00 | 11.99 | False |
+| Yx29-T2-02 | -5913.00 | -1473.00 | 2/5 | 0.00 | -28894.00 | 11.93 | False |
+| Yx29-T2-03 | -11763.00 | -7323.00 | 0/5 | 0.00 | -31996.00 | 12.31 | False |
+| Yx29-T2-04 | -4262.00 | +178.00 | 3/5 | 0.00 | -29403.00 | 11.93 | False |
+| Yx29-T2-05 | -2270.00 | +2170.00 | 5/5 | 0.00 | -30079.00 | 11.83 | True |
+| Yx29-T2-06 | 568.00 | +5008.00 | 3/5 | 0.00 | -30875.00 | 11.26 | False |
+| Yx29-T2-08 | -7680.00 | -3240.00 | 1/5 | 0.00 | -31487.00 | 11.07 | False |
+| Yx29-T2-07 | -6527.00 | -2087.00 | 2/5 | 0.00 | -31039.00 | 11.35 | False |
+| Yx29-T2-09 | -10986.00 | -6546.00 | 0/5 | 0.00 | -32937.00 | 11.35 | False |
+
+Sampled drawdown is max within each reset fold; penalty amount, time abs(I)>=80/90/100 and LIMIT/IOC requested/filled lots are in the surface. LIMIT is a submission type, not guaranteed passive. Queue-at-fill, callback p95 and matured fill markouts are unavailable in this source version. Timing includes prepare/fit/replay/cache; summed parallel phase CPU durations are not wall time. Maximum chosen grid point is development evidence only; no independent confirmation, no future-round claim.
+
+| 2026-11-07T21:36:41.521714+00:00 / complete remote surface | LufyCZ / gpt-6-astra / xhigh | 9 immutable five-fold candidates | supported; archive |
+
+Sampled drawdown by config (parent 43588.0): Yx29-T2-01 43881.00 (+0.7%); Yx29-T2-02 42181.00 (-3.2%); Yx29-T2-03 45339.00 (+4.0%); Yx29-T2-04 42751.00 (-1.9%); Yx29-T2-05 43609.00 (+0.0%); Yx29-T2-06 44261.00 (+1.5%); Yx29-T2-08 44189.00 (+1.4%); Yx29-T2-07 44722.00 (+2.6%); Yx29-T2-09 45030.00 (+3.3%).

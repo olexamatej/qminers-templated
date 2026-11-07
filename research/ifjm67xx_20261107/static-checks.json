@@ -1,0 +1,16 @@
+{
+  "sources": [
+    "research/ifjm67xx_20261107/baseline.py",
+    "research/ifjm67xx_20261107/fullfit/IFJm6701_fullfit.py",
+    "research/ifjm67xx_20261107/fullfit/IFJ_baseline_fullfit.py",
+    "research/ifjm67xx_20261107/fullfit/IFJm6702_fullfit.py",
+    "research/ifjm67xx_20261107/fullfit/IFJm6703_fullfit.py",
+    "experiments/r2-20261107-215000z-ifjm6701-inventory/final/IFJm6701.py",
+    "experiments/r2-20261107-215000z-ifjm6702-toxicity/final/IFJm6702.py",
+    "experiments/r2-20261107-215000z-ifjm6703-momentum/final/IFJm6703.py"
+  ],
+  "single_subclass": true,
+  "size_limit": true,
+  "allowed_imports": true,
+  "blocked_calls_absent": true
+}

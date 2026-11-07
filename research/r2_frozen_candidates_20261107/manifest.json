@@ -1,0 +1,78 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "README.md": {
+      "bytes": 4102,
+      "sha256": "7b6f29f1d94fc78ad19b90acf0a6870ab2849b68846cd5561ec2cf470dfcfe1b"
+    },
+    "build.py": {
+      "bytes": 6396,
+      "sha256": "660844eca43820b45ea33d29a4a2a7f72d3b9f1f7b77042a240027be2ad10371"
+    },
+    "containment.json": {
+      "bytes": 799,
+      "sha256": "73a963f3fa3a29bfd678a1ae7279aecb859e85e4434bb98c0d01f97335da364e"
+    },
+    "fit.json": {
+      "bytes": 1232,
+      "sha256": "88dee4f9a9bde9170dbef15a6aa9b2304014c109f12f81bfc9b7e6bb3bd45366"
+    },
+    "fold5_fit.json": {
+      "bytes": 1227,
+      "sha256": "628ceb0a2e37ff5bcdb7e27dc9352e944160d4948b8059c21a990f11ecd04eb0"
+    },
+    "hb5_frozen.py": {
+      "bytes": 29672,
+      "sha256": "30c853cdf2dae57655d7fbce0fda0e26c5c0308cde2928cc363d20345d677c05"
+    },
+    "hb5_frozen.py.diff": {
+      "bytes": 1451,
+      "sha256": "9c29cc5783e68b9a7c9ac997e23200b0ba5b0b52429d490350371701a3071a43"
+    },
+    "k1_fold5_sanity.py": {
+      "bytes": 32315,
+      "sha256": "f29455bcce6185b94ace8f8e04a73d722e6c2863a18a1c54b4377aa85c1c8fe1"
+    },
+    "k1_frozen.py": {
+      "bytes": 32315,
+      "sha256": "964a2d5ebff7fcee0dfc0fdd66bdda113be6d2b6f66f4dd15d4bb9cfdb6f265d"
+    },
+    "k1_frozen.py.diff": {
+      "bytes": 1502,
+      "sha256": "0c7e3cc25553fab05ec5524c695a0561b9699c01365b179824b402057972d111"
+    },
+    "provenance.json": {
+      "bytes": 1199,
+      "sha256": "9e7238bb4fa96d259bde51f352f266f5fb2371fedbbd226762abc3001d0ae1a2"
+    },
+    "sanity.json": {
+      "bytes": 1615,
+      "sha256": "40ce87a77b541c3416736da3cdda37bc05e1279ef0fe8c06cc9db5b759471e85"
+    },
+    "sources.json": {
+      "bytes": 1561,
+      "sha256": "882bedd30ce395e830eacc50afe80fef80b9fa4501b9b0af3e1897cc758f4f69"
+    },
+    "static_checks.json": {
+      "bytes": 813,
+      "sha256": "f11cce298ca3085923ce1016a8a816f1ec0ba8b94c2a6e0857f8ed0ec191fe84"
+    },
+    "tsl0_frozen.py": {
+      "bytes": 29666,
+      "sha256": "adacfb15b6f9f809fc3a1d2bf8f1c5c7edd51586c7e12f36f74561a4a3323cc9"
+    },
+    "tsl0_frozen.py.diff": {
+      "bytes": 1495,
+      "sha256": "863a2a39057351f4e064c3c19ead22193841acc18c479417395ec8705bf3c3e5"
+    },
+    "vol21_frozen.py": {
+      "bytes": 30706,
+      "sha256": "08a2ed7ff2ab0e81639d7025840e571fe1920798ca6fd333fd009d03cf114d65"
+    },
+    "vol21_frozen.py.diff": {
+      "bytes": 1498,
+      "sha256": "2ec1b9e36dfa51a8d825521a873fe1405b1d6949c392cd2a90649410a8541b2e"
+    }
+  },
+  "self_excluded": true
+}

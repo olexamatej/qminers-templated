@@ -1,0 +1,438 @@
+{
+  "baseline": "20261107T212657651617Z-5d66c0838038",
+  "context": {
+    "account_mode": "flat-cold-start-market-history-eof-drain-v1",
+    "backend": "simulator._engine_native",
+    "dataset": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+    "environment": {
+      "implementation": "CPython",
+      "packages": {
+        "annotated-types": "0.8.0",
+        "blinker": "1.9.0",
+        "certifi": "2026.10.23",
+        "charset-normalizer": "3.5.2",
+        "click": "8.5.0",
+        "cloudpickle": "3.1.2",
+        "comm": "0.2.3",
+        "cython": "3.3.1",
+        "dash": "4.5.0",
+        "flask": "3.1.3",
+        "idna": "3.20",
+        "importlib-metadata": "10.1.0",
+        "itsdangerous": "2.2.0",
+        "janus": "2.0.0",
+        "jinja2": "3.1.6",
+        "joblib": "1.6.0",
+        "markupsafe": "3.0.4",
+        "narwhals": "2.28.0",
+        "nest-asyncio": "1.6.0",
+        "numpy": "2.5.4",
+        "orjson": "3.13.0",
+        "packaging": "26.3",
+        "pandas": "3.0.6",
+        "plotly": "6.9.0",
+        "plotly-resampler": "0.11.1",
+        "pydantic": "2.14.3",
+        "pydantic-core": "2.50.4",
+        "pydantic_core": "2.50.4",
+        "python-dateutil": "4.0.0",
+        "pytz": "2026.6",
+        "requests": "2.34.2",
+        "retrying": "1.4.2",
+        "scikit-learn": "1.9.1",
+        "scipy": "1.18.1",
+        "setuptools": "84.2.1",
+        "threadpoolctl": "3.8.0",
+        "tsdownsample": "0.1.5.1",
+        "typing-extensions": "4.16.0",
+        "typing-inspection": "0.4.5",
+        "tzdata": "2026.6",
+        "urllib3": "2.8.0",
+        "werkzeug": "3.1.9",
+        "zipp": "4.1.2"
+      },
+      "python": "3.13.18"
+    },
+    "execution_config": {
+      "book_delta_log_path": null,
+      "event_log_path": null,
+      "max_position": 100,
+      "max_potential_position": 1000,
+      "min_log_level": "INFO",
+      "order_accept_delay_ms": 5,
+      "position_breach_penalty_per_second": 10000.0,
+      "progress_fd": 2,
+      "public_depth": 20,
+      "run_log_path": null,
+      "show_progress": false,
+      "trade_log_path": null
+    },
+    "execution_source": {
+      "build_native.py": "ec30d473878208719b91cee904950be3961db71e40aa954fd93269411cfe32f6",
+      "experiment.py": "4d05c3fbc6bbf4caa63897a82b3441b2e16a0c881e03c9fdfa065ebf346580e3",
+      "experiment_tools/cache.py": "ebb69a9322c7da2a92ea1a1a816c95091381c6fefde5e323e08c181f7d8c3aee",
+      "experiment_tools/evaluation.py": "fda4375cd4064314feb7b6409dae66a1aa243751da557c39931d7fb12d8c8cf5",
+      "experiment_tools/execution_observer.py": "eaa95c4d07af37e4bc569f1d66d7db1346945191f91d14d28c59a3f468b1cfed",
+      "experiment_tools/forecast_observer.py": "964ec51239e21403dd97dd2667eba006a0b193e569bc2b7ba0e25435311f09d6",
+      "experiment_tools/hb25.py": "e79435d4388a159596f19ae049ed3199d953e0eead2daef99b72e70495b9f873",
+      "experiment_tools/hb8.py": "92dc4a6573319710e40b370729813674fe82223bd0a2b5ce63bdb19853f124ea",
+      "experiment_tools/runner.py": "7eea37eaf300d0687d171ecfb9d42722934b773b5f6290bd6d34bdb725e36255",
+      "experiment_tools/time_splits.py": "9f9ba2c840e5597439890f56727f778994372f424fcd5f7825dd0936e2e361a9",
+      "experiment_tools/yx_policy.py": "3bbcbedde8d9548e9c0a5af1a3ba07b11016e59f69c9381f192a87739040d61c",
+      "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+      "simulator/_engine_native.pxd": "524c7b522cf3689102997ba358b81210df1c58cccacd25cc2a40d53bfc061cbf",
+      "simulator/_engine_native_helpers.pxi": "f343bc86b2b1861be1484033a422cb71ab7f1ea6263275c558a05c9b4fec64f8",
+      "simulator/_models_native.pxd": "3f31d27a5304bf2e83c48e41376ccede014c7c7273e180b2998d048508d100aa",
+      "simulator/_strategy_native.pyx": "8b7513fc82d17d6175853e4a8431fe7f74dc7def85e05ce56630d6b57e04c3e6",
+      "simulator/_trend_native.pyx": "27e255e81c360be22eddbf877508c9b2c0958e9a48ebbc31bd1c08e22ee5272f",
+      "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+      "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+      "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+      "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+      "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5"
+    },
+    "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+    "protocol": "expanding-walk-forward-v1"
+  },
+  "rows": [
+    {
+      "actual_end_us": null,
+      "candidate": "r2-20261107-204823z-yx2-measurement-contract-T2-policy",
+      "delta_pnl": 0.0,
+      "fit": "yx-policy-v1",
+      "folds": [
+        {
+          "delta_pnl": 0.0,
+          "fold": 1,
+          "pnl": 14019.0
+        },
+        {
+          "delta_pnl": 0.0,
+          "fold": 2,
+          "pnl": -30336.0
+        },
+        {
+          "delta_pnl": 0.0,
+          "fold": 3,
+          "pnl": -13400.0
+        },
+        {
+          "delta_pnl": 0.0,
+          "fold": 4,
+          "pnl": 10449.0
+        },
+        {
+          "delta_pnl": 0.0,
+          "fold": 5,
+          "pnl": 14828.0
+        }
+      ],
+      "metrics": {
+        "breach_penalty": 0.0,
+        "drawdown_sampled": 43588.0,
+        "fills": 4481,
+        "pnl": -4440.0,
+        "pnl_per_second": -1.9733333692918522,
+        "traded_volume": 430024,
+        "worst_fold_pnl": -30336.0
+      },
+      "params": {},
+      "run": "20261107T212657651617Z-5d66c0838038",
+      "runtime_seconds": 21.733701309887692
+    },
+    {
+      "actual_end_us": null,
+      "candidate": "r2-20261107-204823z-yx30-toxic-l2-T2-02",
+      "delta_pnl": 3373.0,
+      "fit": "yx-policy-v1",
+      "folds": [
+        {
+          "delta_pnl": -1196.0,
+          "fold": 1,
+          "pnl": 12823.0
+        },
+        {
+          "delta_pnl": 2055.0,
+          "fold": 2,
+          "pnl": -28281.0
+        },
+        {
+          "delta_pnl": 2516.0,
+          "fold": 3,
+          "pnl": -10884.0
+        },
+        {
+          "delta_pnl": 96.0,
+          "fold": 4,
+          "pnl": 10545.0
+        },
+        {
+          "delta_pnl": -98.0,
+          "fold": 5,
+          "pnl": 14730.0
+        }
+      ],
+      "metrics": {
+        "breach_penalty": 0.0,
+        "drawdown_sampled": 41499.0,
+        "fills": 4372,
+        "pnl": -1067.0,
+        "pnl_per_second": -0.47422223086360504,
+        "traded_volume": 420034,
+        "worst_fold_pnl": -28281.0
+      },
+      "params": {
+        "DRIVER": "pred",
+        "FAMILY": "toxic",
+        "QUANTILE": 0.9
+      },
+      "run": "20261107T213028674420Z-290740dae4e5",
+      "runtime_seconds": 11.73039573407732
+    },
+    {
+      "actual_end_us": null,
+      "candidate": "r2-20261107-204823z-yx30-toxic-l2-T2-01",
+      "delta_pnl": 6142.0,
+      "fit": "yx-policy-v1",
+      "folds": [
+        {
+          "delta_pnl": -801.0,
+          "fold": 1,
+          "pnl": 13218.0
+        },
+        {
+          "delta_pnl": 3292.0,
+          "fold": 2,
+          "pnl": -27044.0
+        },
+        {
+          "delta_pnl": 3163.0,
+          "fold": 3,
+          "pnl": -10237.0
+        },
+        {
+          "delta_pnl": 442.0,
+          "fold": 4,
+          "pnl": 10891.0
+        },
+        {
+          "delta_pnl": 46.0,
+          "fold": 5,
+          "pnl": 14874.0
+        }
+      ],
+      "metrics": {
+        "breach_penalty": 0.0,
+        "drawdown_sampled": 40336.0,
+        "fills": 4198,
+        "pnl": 1702.0,
+        "pnl_per_second": 0.7564444582285433,
+        "traded_volume": 407602,
+        "worst_fold_pnl": -27044.0
+      },
+      "params": {
+        "DRIVER": "pred",
+        "FAMILY": "toxic",
+        "QUANTILE": 0.75
+      },
+      "run": "20261107T213028282881Z-88e04fa05a33",
+      "runtime_seconds": 12.25971246487461
+    },
+    {
+      "actual_end_us": null,
+      "candidate": "r2-20261107-204823z-yx30-toxic-l2-T2-03",
+      "delta_pnl": 5271.0,
+      "fit": "yx-policy-v1",
+      "folds": [
+        {
+          "delta_pnl": 367.0,
+          "fold": 1,
+          "pnl": 14386.0
+        },
+        {
+          "delta_pnl": 4354.0,
+          "fold": 2,
+          "pnl": -25982.0
+        },
+        {
+          "delta_pnl": 2355.0,
+          "fold": 3,
+          "pnl": -11045.0
+        },
+        {
+          "delta_pnl": -1260.0,
+          "fold": 4,
+          "pnl": 9189.0
+        },
+        {
+          "delta_pnl": -545.0,
+          "fold": 5,
+          "pnl": 14283.0
+        }
+      ],
+      "metrics": {
+        "breach_penalty": 0.0,
+        "drawdown_sampled": 39271.0,
+        "fills": 4105,
+        "pnl": 831.0,
+        "pnl_per_second": 0.3693333400634075,
+        "traded_volume": 398762,
+        "worst_fold_pnl": -25982.0
+      },
+      "params": {
+        "DRIVER": "queue",
+        "FAMILY": "toxic",
+        "QUANTILE": 0.75
+      },
+      "run": "20261107T213028897662Z-692b304196e6",
+      "runtime_seconds": 12.164171169046313
+    },
+    {
+      "actual_end_us": null,
+      "candidate": "r2-20261107-204823z-yx30-toxic-l2-T2-04",
+      "delta_pnl": 4160.0,
+      "fit": "yx-policy-v1",
+      "folds": [
+        {
+          "delta_pnl": 258.0,
+          "fold": 1,
+          "pnl": 14277.0
+        },
+        {
+          "delta_pnl": 2682.0,
+          "fold": 2,
+          "pnl": -27654.0
+        },
+        {
+          "delta_pnl": 1392.0,
+          "fold": 3,
+          "pnl": -12008.0
+        },
+        {
+          "delta_pnl": -608.0,
+          "fold": 4,
+          "pnl": 9841.0
+        },
+        {
+          "delta_pnl": 436.0,
+          "fold": 5,
+          "pnl": 15264.0
+        }
+      ],
+      "metrics": {
+        "breach_penalty": 0.0,
+        "drawdown_sampled": 41170.0,
+        "fills": 4349,
+        "pnl": -280.0,
+        "pnl_per_second": -0.1244444467120988,
+        "traded_volume": 419382,
+        "worst_fold_pnl": -27654.0
+      },
+      "params": {
+        "DRIVER": "queue",
+        "FAMILY": "toxic",
+        "QUANTILE": 0.9
+      },
+      "run": "20261107T213029016063Z-81b410f87f43",
+      "runtime_seconds": 12.27673102915287
+    },
+    {
+      "actual_end_us": null,
+      "candidate": "r2-20261107-204823z-yx30-toxic-l2-T2-05",
+      "delta_pnl": -3639.0,
+      "fit": "yx-policy-v1",
+      "folds": [
+        {
+          "delta_pnl": -812.0,
+          "fold": 1,
+          "pnl": 13207.0
+        },
+        {
+          "delta_pnl": -1088.0,
+          "fold": 2,
+          "pnl": -31424.0
+        },
+        {
+          "delta_pnl": 500.0,
+          "fold": 3,
+          "pnl": -12900.0
+        },
+        {
+          "delta_pnl": -13.0,
+          "fold": 4,
+          "pnl": 10436.0
+        },
+        {
+          "delta_pnl": -2226.0,
+          "fold": 5,
+          "pnl": 12602.0
+        }
+      ],
+      "metrics": {
+        "breach_penalty": 0.0,
+        "drawdown_sampled": 43605.0,
+        "fills": 4043,
+        "pnl": -8079.0,
+        "pnl_per_second": -3.5906667320965933,
+        "traded_volume": 399476,
+        "worst_fold_pnl": -31424.0
+      },
+      "params": {
+        "DRIVER": "flow",
+        "FAMILY": "toxic",
+        "QUANTILE": 0.75
+      },
+      "run": "20261107T213041926367Z-8c604360b092",
+      "runtime_seconds": 12.030149600002915
+    },
+    {
+      "actual_end_us": null,
+      "candidate": "r2-20261107-204823z-yx30-toxic-l2-T2-06",
+      "delta_pnl": -27.0,
+      "fit": "yx-policy-v1",
+      "folds": [
+        {
+          "delta_pnl": -33.0,
+          "fold": 1,
+          "pnl": 13986.0
+        },
+        {
+          "delta_pnl": -97.0,
+          "fold": 2,
+          "pnl": -30433.0
+        },
+        {
+          "delta_pnl": 347.0,
+          "fold": 3,
+          "pnl": -13053.0
+        },
+        {
+          "delta_pnl": 294.0,
+          "fold": 4,
+          "pnl": 10743.0
+        },
+        {
+          "delta_pnl": -538.0,
+          "fold": 5,
+          "pnl": 14290.0
+        }
+      ],
+      "metrics": {
+        "breach_penalty": 0.0,
+        "drawdown_sampled": 43355.0,
+        "fills": 4435,
+        "pnl": -4467.0,
+        "pnl_per_second": -1.985333369510519,
+        "traded_volume": 427342,
+        "worst_fold_pnl": -30433.0
+      },
+      "params": {
+        "DRIVER": "flow",
+        "FAMILY": "toxic",
+        "QUANTILE": 0.9
+      },
+      "run": "20261107T213041973376Z-72a140718249",
+      "runtime_seconds": 12.09550103195943
+    }
+  ]
+}

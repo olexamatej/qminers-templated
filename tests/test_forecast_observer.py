@@ -59,6 +59,17 @@ class ForecastTests(unittest.TestCase):
         self.assertIsNone(result['overall']['tail']['mean_signed_move'])
         self.assertEqual(result['blocks_300s']['4']['score_interval_us'], [1350000041, 1500000000])
 
+    def test_tail_losses_preserve_raw_errors_and_do_not_confuse_experts(self):
+        result = ForecastObserver._summary([], [[4,0,2,-2],[.1,10,1,2]],0,0,0,1)
+        self.assertEqual(result['labels']['count'],2)
+        self.assertEqual(result['tail']['count'],1)
+        losses=result['tail']['predictor_losses']
+        self.assertEqual(losses['selected']['squared'],16)
+        self.assertEqual(losses['selected']['huber2_delta1_5'],9.75)
+        self.assertEqual(losses['u_calibrated']['squared'],4)
+        self.assertEqual(losses['r_alt']['squared'],4)
+        self.assertEqual(result['labels']['predictor_losses']['selected']['squared'],(16+9.9**2)/2)
+
     def test_continuous_weight_changes_are_not_all_region_transitions(self):
         s = load_strategy_from_file(PATH)
         original = s._features

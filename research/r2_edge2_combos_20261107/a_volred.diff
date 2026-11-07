@@ -1,0 +1,23 @@
+--- /home/dev/.t3/worktrees/qminers-templated/research-r2-information-first/experiments/r2-20261107-193000z-information-first/variants/tsl0_e2_vol21.py
++++ /home/dev/.t3/worktrees/qminers-templated/t3-d89bdf59/research/r2_edge2_combos_20261107/a_volred.py
+@@ -145,6 +145,7 @@
+     CAL_RMIN = 0.3
+     FAIR_KF = 0.0             # fair += FAIR_KF * fast
+     VOL_HI = 21.0              # >0: widen passive edges by VOL_EDGE while the trailing VOL_WIN_US |dmid| path exceeds this
++    VOL_SIDE = 2              # 0: both (baseline); 1: inventory-increasing; 2: inventory-reducing
+     VOL_EDGE = 1.0
+     VOL_WIN_US = 10_000_000
+ 
+@@ -410,8 +411,10 @@
+                 vi = 0
+             self.vq_i = vi
+             if self.vsum > self.VOL_HI + 1e-9:
+-                eb += self.VOL_EDGE
+-                es += self.VOL_EDGE
++                if self.VOL_SIDE == 0 or (self.VOL_SIDE == 1 and self.inv >= 0) or (self.VOL_SIDE == 2 and self.inv < 0):
++                    eb += self.VOL_EDGE
++                if self.VOL_SIDE == 0 or (self.VOL_SIDE == 1 and self.inv <= 0) or (self.VOL_SIDE == 2 and self.inv > 0):
++                    es += self.VOL_EDGE
+         ub = us = 0.0
+         if self.ENTRY_U and spread == 1:
+             if self.inv < 0 and self.ENTRY_ZLO <= pred < self.ENTRY_ZHI and self._best(1) != b1:

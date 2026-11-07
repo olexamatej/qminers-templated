@@ -1,0 +1,95 @@
+{
+  "source_sha256": "81527aa44c043e7658a1fc1cb313467dbb7a984f249c94104bde440296e0632c",
+  "dataset": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+  "backend": "simulator._engine_native",
+  "interval": [
+    3150000008,
+    3600000000
+  ],
+  "result": {
+    "fills": 1021,
+    "traded_volume": 109324,
+    "inventory": 100,
+    "cash": -969566.0,
+    "mark_price": 9945.0,
+    "breach_penalty": 49.99999999999999,
+    "pnl": 24884.0,
+    "pnl_se": 6490.77797690968,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 100
+  },
+  "sampled_drawdown": 734.0,
+  "runtime_s": 17.399432470999955,
+  "groups": {
+    "maker/calm/spread1": {
+      "lots": 79581,
+      "matches": 1291,
+      "matured_lots": 79190,
+      "markout_sum": 7555.5,
+      "markout_1s_per_lot": 0.09540977396135876
+    },
+    "maker/calm/spread2": {
+      "lots": 4325,
+      "matches": 65,
+      "matured_lots": 4325,
+      "markout_sum": 1058.5,
+      "markout_1s_per_lot": 0.24473988439306357
+    },
+    "take/calm/spread1": {
+      "lots": 22865,
+      "matches": 471,
+      "matured_lots": 22865,
+      "markout_sum": 8407.5,
+      "markout_1s_per_lot": 0.36770172753116115
+    },
+    "take/gated/spread1": {
+      "lots": 2319,
+      "matches": 36,
+      "matured_lots": 2319,
+      "markout_sum": -1847.0,
+      "markout_1s_per_lot": -0.7964639931004743
+    },
+    "take/calm/spread2": {
+      "lots": 214,
+      "matches": 11,
+      "matured_lots": 214,
+      "markout_sum": -118.0,
+      "markout_1s_per_lot": -0.5514018691588785
+    },
+    "maker/calm/spread3": {
+      "lots": 4,
+      "matches": 2,
+      "matured_lots": 4,
+      "markout_sum": 4.0,
+      "markout_1s_per_lot": 1.0
+    },
+    "unwind/calm/spread3": {
+      "lots": 16,
+      "matches": 1,
+      "matured_lots": 16,
+      "markout_sum": -8.0,
+      "markout_1s_per_lot": -0.5
+    }
+  },
+  "occupancy": {
+    "total_us": 449995273,
+    "abs_ge_50_us": 348197769,
+    "abs_ge_80_us": 290632694,
+    "abs_ge_100_us": 245046233
+  },
+  "take_signal_callbacks": 4259,
+  "no_inventory_room_callbacks": 3744,
+  "eof_unmatured_lots": 391,
+  "stats": {
+    "takes": 172,
+    "unwinds": 1,
+    "snipes": 0,
+    "inv": 100,
+    "open": 1,
+    "typ_b": -1.038,
+    "typ_a": 1.051
+  },
+  "definitions": "1s marks use first subsequent public callback; last observed public regime/spread; excludes EOF-unmatured fills; callbacks are not unique opportunities"
+}

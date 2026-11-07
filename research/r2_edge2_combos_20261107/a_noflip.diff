@@ -1,0 +1,130 @@
+--- /home/dev/.t3/worktrees/qminers-templated/research-r2-information-first/experiments/r2-20261107-193000z-information-first/variants/tsl0_e2.py
++++ /home/dev/.t3/worktrees/qminers-templated/t3-d89bdf59/research/r2_edge2_combos_20261107/a_noflip.py
+@@ -46,6 +46,7 @@
+ _IOC = OrderType.IOC
+ _PART = OrderStatus.PARTIALLY_FILLED
+ _FILLED = OrderStatus.FILLED
++_MODIFIED = OrderStatus.MODIFIED
+ _ACCEPTED = OrderStatus.ACCEPTED
+ _CANCELED = OrderStatus.CANCELED
+ _REJECTED = OrderStatus.REJECTED
+@@ -144,8 +145,9 @@
+     K_REF = 0.9
+     CAL_RMIN = 0.3
+     FAIR_KF = 0.0             # fair += FAIR_KF * fast
+-    VOL_HI = 0.0              # >0: widen passive edges by VOL_EDGE while the trailing VOL_WIN_US |dmid| path exceeds this
+-    VOL_EDGE = 1.0
++    NOFLIP_HI = 1
++    VOL_HI = 21.0              # >0: widen passive edges by VOL_EDGE while the trailing VOL_WIN_US |dmid| path exceeds this
++    VOL_EDGE = 0.0
+     VOL_WIN_US = 10_000_000
+ 
+     def __init__(self):
+@@ -197,6 +199,7 @@
+         self.vq_t = []
+         self.vq_v = []
+         self.vq_i = 0
++        self.pending_modify = {}  # absolute targets; remaining stays authoritative until private ack
+         self.vsum = 0.0
+         self.vprev = 0.0
+ 
+@@ -390,7 +393,7 @@
+             red = self.EDGE2 if self.EDGE2_RED is None else self.EDGE2_RED
+             eb = red if self.inv < 0 else inc
+             es = red if self.inv > 0 else inc
+-        if self.VOL_HI:
++        if self.VOL_HI > 0:
+             if self.vprev and mid != self.vprev:
+                 self.vq_t.append(now)
+                 d = mid - self.vprev
+@@ -606,7 +609,30 @@
+         self.last_take_us = now
+         self.n_take += 1
+ 
++    def _noflip(self, sign):
++        return self.NOFLIP_HI and self.VOL_HI > 0 and self.vsum > self.VOL_HI + 1e-9 and sign * self.inv < 0
++
++    def _trim_noflip(self, sign):
++        if not self._noflip(sign):
++            return
++        live = [(oid, o) for oid, o in self.orders.items()
++                if o[0] == sign and o[3] != 2 and o[4] != _TAKE and o[4] != _UNWIND]
++        excess = sum(o[2] for oid, o in live) + sign * self.inv
++        for oid, o in reversed(live):
++            if excess <= 0:
++                break
++            qty = max(0, o[2] - excess)
++            excess -= o[2] - qty
++            if qty < 1:
++                self.cancel_order(oid)
++                o[3] = 2
++                self.n_cancel += 1
++            elif oid not in self.pending_modify:
++                self.pending_modify[oid] = qty
++                self.modify_order(oid, qty)
++
+     def _side(self, sign, target, touch, lo, hi):
++        self._trim_noflip(sign)
+         active = 0
+         expo = 0
+         lim = self.lim[0] if sign > 0 else self.lim[1]
+@@ -618,7 +644,7 @@
+                 expo += o[2]
+                 continue
+             if o[3] == 2:
+-                if not self.OVERSUB:
++                if not self.OVERSUB or self._noflip(sign):
+                     expo += o[2]
+                 continue
+             if target and lo <= o[1] <= hi and not over:
+@@ -628,11 +654,13 @@
+             self.cancel_order(oid)
+             o[3] = 2
+             self.n_cancel += 1
+-            if not self.OVERSUB:
++            if not self.OVERSUB or self._noflip(sign):
+                 expo += o[2]
+         if not target or active >= self.MAX_ORDERS:
+             return
+         cap = lim + self.CAP_EXTRA - sign * self.inv - expo
++        if self._noflip(sign):
++            cap = min(cap, -sign * self.inv - expo)
+         if self.SIZE_K:
+             f = self.SIZE0 + self.SIZE_K * sign * self.pred
+             f = 1.0 if f > 1.0 else (self.SIZE_MIN if f < self.SIZE_MIN else f)
+@@ -704,6 +732,7 @@
+                 self.take_vol += event.filled_quantity
+             o[2] = event.remaining_quantity
+             if status is _FILLED:
++                self.pending_modify.pop(oid, None)
+                 del self.orders[oid]
+                 if oid == self.unwind_id:
+                     self.unwind_id = None
+@@ -711,6 +740,9 @@
+                 self._unwind()
+             if self.FILL_GUARD:
+                 self._guard(o[0])
++        elif status is _MODIFIED:
++            o[2] = event.remaining_quantity
++            self.pending_modify.pop(oid, None)
+         elif status is _ACCEPTED:
+             if o[3] == 0:
+                 o[3] = 1
+@@ -718,11 +750,17 @@
+                 # Any remainder after crossing rests as an ordinary quote at this price.
+                 o[4] = 0
+         elif status is _CANCELED:
++            self.pending_modify.pop(oid, None)
+             del self.orders[oid]
+             if oid == self.unwind_id:
+                 self.unwind_id = None
+         elif status is _REJECTED:
++            if oid in self.pending_modify:
++                self.pending_modify.pop(oid)
++                o[2] = event.remaining_quantity
++                return
+             if o[3] != 1:
++                self.pending_modify.pop(oid, None)
+                 del self.orders[oid]
+                 if oid == self.unwind_id:
+                     self.unwind_id = None

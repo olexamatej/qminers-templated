@@ -1,0 +1,4998 @@
+{
+  "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+  "runs": [
+    {
+      "run": "20261107T183342580805Z-cffb3448ab74",
+      "candidate": "r2-20261107-183000z-top-three-v",
+      "strategy": "experiments/r1-20261107-175800z-walk-forward-baselines/v.py",
+      "strategy_source_sha256": "b13304c7cc0637cb35f8f2b87a3aa138025b04658826483c5bbf106c1f3cc078",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T183342580805Z-cffb3448ab74/request.json",
+      "comparison_baseline_runs": [
+        "20261107T183344112005Z-a7af836057c5",
+        "20261107T200419379116Z-856547763c07"
+      ],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 6522.639999999999,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "hb25-ols-v1",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 17585.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -33914.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": -9272.36,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 13646.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 18478.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T183343744518Z-877ab4b8f0ec",
+      "candidate": "r2-20261107-183000z-top-three-g",
+      "strategy": "experiments/r1-20261107-151500z-take-replace/strategy.py",
+      "strategy_source_sha256": "789af5578a7263c87ea8512d464797de083825e2d17347ae8a1eb5aeee5cd85d",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T183343744518Z-877ab4b8f0ec/request.json",
+      "comparison_baseline_runs": [
+        "20261107T183344112005Z-a7af836057c5",
+        "20261107T200419379116Z-856547763c07"
+      ],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 10086.130000000001,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "hb25-ols-v1",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 17125.16,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -19469.17,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": -6500.59,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 5834.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 13096.73,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T183344112005Z-a7af836057c5",
+      "candidate": "r2-20261107-183000z-top-three-hb5",
+      "strategy": "strategies/hybrid_mm_hb5.py",
+      "strategy_source_sha256": "f2747b98c75305e9d73efcecb9fdb62bce862259ee73be3e5bfa43cc7609bd58",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T183344112005Z-a7af836057c5/request.json",
+      "comparison_baseline_runs": [
+        "20261107T200419379116Z-856547763c07"
+      ],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 9994.64,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "hb25-ols-v1",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 18840.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -32968.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": -8679.36,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 13766.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 19036.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T193215469453Z-0e6f17bfe799",
+      "candidate": "r2-20261107-193000z-information-first-hb5-fixed",
+      "strategy": "strategies/hybrid_mm_hb5.py",
+      "strategy_source_sha256": "f2747b98c75305e9d73efcecb9fdb62bce862259ee73be3e5bfa43cc7609bd58",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T193215469453Z-0e6f17bfe799/request.json",
+      "comparison_baseline_runs": [],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "failed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": null,
+        "aggregate_pnl": null,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "fixed",
+        "folds": []
+      }
+    },
+    {
+      "run": "20261107T193215504280Z-4e9fae12dfac",
+      "candidate": "r2-20261107-193000z-information-first-hb8-ur-th085",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb8_ur_th085.py",
+      "strategy_source_sha256": "44bd9f306fffa409c6871f1bcf5b21e43bea7e9a388e17eb453dfc1687513888",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T193215504280Z-4e9fae12dfac/request.json",
+      "comparison_baseline_runs": [],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "failed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": null,
+        "aggregate_pnl": null,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "fixed",
+        "folds": []
+      }
+    },
+    {
+      "run": "20261107T193215516076Z-5bc5b75909ea",
+      "candidate": "r2-20261107-193000z-information-first-hb8-uonly-th085",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb8_uonly_th085.py",
+      "strategy_source_sha256": "b2b90fd4d7c00da74207e430f2fc6fd7e146337248c80618cc4c2450ff4e4d90",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T193215516076Z-5bc5b75909ea/request.json",
+      "comparison_baseline_runs": [],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "failed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": null,
+        "aggregate_pnl": null,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "fixed",
+        "folds": []
+      }
+    },
+    {
+      "run": "20261107T193215539361Z-33a0e45cdb16",
+      "candidate": "r2-20261107-193000z-information-first-hb8-shipped",
+      "strategy": "strategies/hybrid_mm_hb8.py",
+      "strategy_source_sha256": "e1cfb6f564f6d8abc7ae9e4710987ee817d3d8d418a66c27240940924250c257",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T193215539361Z-33a0e45cdb16/request.json",
+      "comparison_baseline_runs": [],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "failed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": null,
+        "aggregate_pnl": null,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "fixed",
+        "folds": []
+      }
+    },
+    {
+      "run": "20261107T193215558228Z-61b6fd905731",
+      "candidate": "r2-20261107-193000z-information-first-hb8-ronly-th085",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb8_ronly_th085.py",
+      "strategy_source_sha256": "0d7eb941c1bde9ceba23fcf4126e174d95b8fded507615caa600c9ac2b479826",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T193215558228Z-61b6fd905731/request.json",
+      "comparison_baseline_runs": [],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "failed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": null,
+        "aggregate_pnl": null,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "fixed",
+        "folds": []
+      }
+    },
+    {
+      "run": "20261107T193230405313Z-2219743f3fc6",
+      "candidate": "r2-20261107-193000z-information-first-hb8-ronly-th085",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb8_ronly_th085.py",
+      "strategy_source_sha256": "0d7eb941c1bde9ceba23fcf4126e174d95b8fded507615caa600c9ac2b479826",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T193230405313Z-2219743f3fc6/request.json",
+      "comparison_baseline_runs": [],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 14498.87,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "fixed",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 16207.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -27092.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": -10118.13,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 13082.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 22420.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T193230405380Z-56e89ae94031",
+      "candidate": "r2-20261107-193000z-information-first-hb5-fixed",
+      "strategy": "strategies/hybrid_mm_hb5.py",
+      "strategy_source_sha256": "f2747b98c75305e9d73efcecb9fdb62bce862259ee73be3e5bfa43cc7609bd58",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T193230405380Z-56e89ae94031/request.json",
+      "comparison_baseline_runs": [],
+      "full_tape": {
+        "pnl": -57925.74,
+        "status": "completed-historical-fixed-source",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "continuous-flat-start-eof-drain",
+        "reason": null,
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit.",
+        "request": "experiments/r2-20261107-183000z-top-three/runs/full-20261107T184256Z-hb5/request.json",
+        "outcome": "experiments/r2-20261107-183000z-top-three/runs/full-20261107T184256Z-hb5/outcome.json",
+        "fit": "fixed-existing-source-weights-no-Round-2-refit"
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 14498.87,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "fixed",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 16207.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -27092.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": -10118.13,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 13082.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 22420.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T193230469893Z-b22c6cc70358",
+      "candidate": "r2-20261107-193000z-information-first-hb8-uonly-th085",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb8_uonly_th085.py",
+      "strategy_source_sha256": "b2b90fd4d7c00da74207e430f2fc6fd7e146337248c80618cc4c2450ff4e4d90",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T193230469893Z-b22c6cc70358/request.json",
+      "comparison_baseline_runs": [],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 13495.87,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "fixed",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 17161.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -25899.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": -10051.13,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 11649.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 20636.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T193230485059Z-a74229826d35",
+      "candidate": "r2-20261107-193000z-information-first-hb8-shipped",
+      "strategy": "strategies/hybrid_mm_hb8.py",
+      "strategy_source_sha256": "e1cfb6f564f6d8abc7ae9e4710987ee817d3d8d418a66c27240940924250c257",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T193230485059Z-a74229826d35/request.json",
+      "comparison_baseline_runs": [],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 9324.23,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "fixed",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 11353.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -25763.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": -8962.77,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 11867.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 20830.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T193230518496Z-08cd319b1d46",
+      "candidate": "r2-20261107-193000z-information-first-hb8-ur-th085",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb8_ur_th085.py",
+      "strategy_source_sha256": "44bd9f306fffa409c6871f1bcf5b21e43bea7e9a388e17eb453dfc1687513888",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T193230518496Z-08cd319b1d46/request.json",
+      "comparison_baseline_runs": [],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 8903.87,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "fixed",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 12569.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -25899.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": -10051.13,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 11649.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 20636.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T195628230357Z-949dfb2f93e2",
+      "candidate": "r2-20261107-193000z-information-first-hb5-cal0",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb5_cal0.py",
+      "strategy_source_sha256": "1bd99f1e8a3bcd1464717ae855bf0e0400af9eba38b1328e7a390d77e086e4b6",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T195628230357Z-949dfb2f93e2/request.json",
+      "comparison_baseline_runs": [],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 25447.87,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "fixed",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 17366.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -27092.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": -8056.13,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 15019.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 28211.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T195628235477Z-9c3748aa9b77",
+      "candidate": "r2-20261107-193000z-information-first-hb5-oppq0",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb5_oppq0.py",
+      "strategy_source_sha256": "cc5f6dc28e6e342a3cea21785e1aa2e02036581729934d02d6721944bf44d28d",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T195628235477Z-9c3748aa9b77/request.json",
+      "comparison_baseline_runs": [],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 14103.87,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "fixed",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 16041.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -26956.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": -10154.13,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 12753.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 22420.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T195628249786Z-b97c04caa0f2",
+      "candidate": "r2-20261107-193000z-information-first-hb5-tsl0",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb5_tsl0.py",
+      "strategy_source_sha256": "b8670795715e95f9b3661968795b8f2523d4f50c3fcf58d3c57565eb17e0706c",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T195628249786Z-b97c04caa0f2/request.json",
+      "comparison_baseline_runs": [],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 27052.35,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "fixed",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 16299.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -20411.65,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": -3752.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 12711.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 22206.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T195702898932Z-9e1013ab1377",
+      "candidate": "r2-20261107-193000z-information-first-hb5-oppq0",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb5_oppq0.py",
+      "strategy_source_sha256": "cc5f6dc28e6e342a3cea21785e1aa2e02036581729934d02d6721944bf44d28d",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T195702898932Z-9e1013ab1377/request.json",
+      "comparison_baseline_runs": [],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 14103.87,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "fixed",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 16041.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -26956.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": -10154.13,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 12753.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 22420.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T195702939875Z-76063101075c",
+      "candidate": "r2-20261107-193000z-information-first-hb5-tsl0",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb5_tsl0.py",
+      "strategy_source_sha256": "b8670795715e95f9b3661968795b8f2523d4f50c3fcf58d3c57565eb17e0706c",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T195702939875Z-76063101075c/request.json",
+      "comparison_baseline_runs": [],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 27052.35,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "fixed",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 16299.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -20411.65,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": -3752.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 12711.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 22206.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T195702941161Z-33519dfd54a3",
+      "candidate": "r2-20261107-193000z-information-first-hb5-cal0",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb5_cal0.py",
+      "strategy_source_sha256": "1bd99f1e8a3bcd1464717ae855bf0e0400af9eba38b1328e7a390d77e086e4b6",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T195702941161Z-33519dfd54a3/request.json",
+      "comparison_baseline_runs": [],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 25447.87,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "fixed",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 17366.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -27092.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": -8056.13,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 15019.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 28211.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T195721509522Z-23b03c962304",
+      "candidate": "r2-20261107-193000z-information-first-hb5-zeropred",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb5_zeropred.py",
+      "strategy_source_sha256": "25cff8d08e58991f6cfe5444d4d2b3e7baaa45aade3bdef1c6557849670cc0bc",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T195721509522Z-23b03c962304/request.json",
+      "comparison_baseline_runs": [],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": -27842.1,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "fixed",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": -1161.51,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -39580.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": -13635.59,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 9655.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 16880.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T195721509694Z-cfb76df3ec60",
+      "candidate": "r2-20261107-193000z-information-first-hb5-edgered0",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb5_edgered0.py",
+      "strategy_source_sha256": "dc33044b9de28c30d41671b115d8463c51e429004d577fe2b5057b4c893b54a4",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T195721509694Z-cfb76df3ec60/request.json",
+      "comparison_baseline_runs": [],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 14718.87,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "fixed",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 16820.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -27774.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": -8959.13,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 13390.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 21242.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T195721517284Z-aca7ee7d5ea0",
+      "candidate": "r2-20261107-193000z-information-first-hb5-noskew",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb5_noskew.py",
+      "strategy_source_sha256": "029b693d7f25f338670da86f92595546679a0d4928d08063cdf9d93ed690d208",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T195721517284Z-aca7ee7d5ea0/request.json",
+      "comparison_baseline_runs": [],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": -21242.16,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "fixed",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": -1430.4399999999991,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -34674.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": -12253.72,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 9940.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 17176.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T195759349413Z-35654b6f5ec5",
+      "candidate": "r2-20261107-193000z-information-first-hb5-zeropred",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb5_zeropred.py",
+      "strategy_source_sha256": "25cff8d08e58991f6cfe5444d4d2b3e7baaa45aade3bdef1c6557849670cc0bc",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T195759349413Z-35654b6f5ec5/request.json",
+      "comparison_baseline_runs": [],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": -27842.1,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "fixed",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": -1161.51,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -39580.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": -13635.59,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 9655.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 16880.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T195759389055Z-e2ca34312c5d",
+      "candidate": "r2-20261107-193000z-information-first-hb5-noskew",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb5_noskew.py",
+      "strategy_source_sha256": "029b693d7f25f338670da86f92595546679a0d4928d08063cdf9d93ed690d208",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T195759389055Z-e2ca34312c5d/request.json",
+      "comparison_baseline_runs": [],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": -21242.16,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "fixed",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": -1430.4399999999991,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -34674.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": -12253.72,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 9940.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 17176.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T195759389136Z-648cd4291256",
+      "candidate": "r2-20261107-193000z-information-first-hb5-edgered0",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb5_edgered0.py",
+      "strategy_source_sha256": "dc33044b9de28c30d41671b115d8463c51e429004d577fe2b5057b4c893b54a4",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T195759389136Z-648cd4291256/request.json",
+      "comparison_baseline_runs": [],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 14718.87,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "fixed",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 16820.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -27774.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": -8959.13,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 13390.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 21242.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T200006509819Z-b38a80e7a648",
+      "candidate": "r2-20261107-193000z-information-first-tsl0-cal0",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb5_tsl0_cal0.py",
+      "strategy_source_sha256": "5f0e65e80011850b8a0d79c8ffc13703c91b5a8317b5c1200ffb87877d5f7ced",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T200006509819Z-b38a80e7a648/request.json",
+      "comparison_baseline_runs": [],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 39882.35,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "fixed",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 17953.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -20411.65,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": -1579.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 15638.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 28282.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T200006509977Z-7942d7b11774",
+      "candidate": "r2-20261107-193000z-information-first-g-fixed",
+      "strategy": "strategies/hybrid_mm_g.py",
+      "strategy_source_sha256": "789af5578a7263c87ea8512d464797de083825e2d17347ae8a1eb5aeee5cd85d",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T200006509977Z-7942d7b11774/request.json",
+      "comparison_baseline_runs": [],
+      "full_tape": {
+        "pnl": -10336.1,
+        "status": "completed-historical-fixed-source",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "continuous-flat-start-eof-drain",
+        "reason": null,
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit.",
+        "request": "experiments/r2-20261107-183000z-top-three/runs/full-20261107T184256Z-g/request.json",
+        "outcome": "experiments/r2-20261107-183000z-top-three/runs/full-20261107T184256Z-g/outcome.json",
+        "fit": "fixed-existing-source-weights-no-Round-2-refit"
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 36278.97,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "fixed",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 16407.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -20267.65,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": -1549.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 14457.62,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 27231.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T200006541291Z-19ced110392f",
+      "candidate": "r2-20261107-193000z-information-first-gates0",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb5_gates0.py",
+      "strategy_source_sha256": "c35b1898e98fc9ad0126ae0d3bc9b43d11527bc6ac3e5df2b4109f3e6cf6bd65",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T200006541291Z-19ced110392f/request.json",
+      "comparison_baseline_runs": [],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 38815.97,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "fixed",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 17676.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -20070.65,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": -1927.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 15360.62,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 27777.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T200152542433Z-bfbd6d936858",
+      "candidate": "r2-20261107-193000z-information-first-tc-depth1",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/tc_depth1.py",
+      "strategy_source_sha256": "2b25ce5bac405c19d95cabb029fd7685d4319737da841331b601b9d28462462b",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T200152542433Z-bfbd6d936858/request.json",
+      "comparison_baseline_runs": [],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 39693.35,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "fixed",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 17764.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -20411.65,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": -1579.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 15638.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 28282.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T200152543792Z-c07f08dd9953",
+      "candidate": "r2-20261107-193000z-information-first-tc-depth0",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/tc_depth0.py",
+      "strategy_source_sha256": "d0d65c0d300b3a9abae0aeff8801a29641ab80dc44e711378c1682b336eaae31",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T200152543792Z-c07f08dd9953/request.json",
+      "comparison_baseline_runs": [],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 27333.35,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "fixed",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 14552.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -20757.65,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": -2537.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 12673.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 23403.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T200311672107Z-2b87775cc9c5",
+      "candidate": "r2-20261107-193000z-information-first-tsl0-cal0",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb5_tsl0_cal0.py",
+      "strategy_source_sha256": "5f0e65e80011850b8a0d79c8ffc13703c91b5a8317b5c1200ffb87877d5f7ced",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T200311672107Z-2b87775cc9c5/request.json",
+      "comparison_baseline_runs": [
+        "20261107T183344112005Z-a7af836057c5",
+        "20261107T200419379116Z-856547763c07"
+      ],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 17418.72,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "hb25-ols-v1",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 18704.16,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -16037.17,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": -5070.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 6587.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 13234.73,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T200419369590Z-36bbfc3af02b",
+      "candidate": "r2-20261107-193000z-information-first-hb5-cal0",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb5_cal0.py",
+      "strategy_source_sha256": "1bd99f1e8a3bcd1464717ae855bf0e0400af9eba38b1328e7a390d77e086e4b6",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T200419369590Z-36bbfc3af02b/request.json",
+      "comparison_baseline_runs": [
+        "20261107T183344112005Z-a7af836057c5",
+        "20261107T200419379116Z-856547763c07"
+      ],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 4934.469999999999,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "hb25-ols-v1",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 19180.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -33078.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": -11001.53,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 11396.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 18438.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T200419379116Z-856547763c07",
+      "candidate": "r2-20261107-193000z-information-first-hb5-tsl0",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb5_tsl0.py",
+      "strategy_source_sha256": "b8670795715e95f9b3661968795b8f2523d4f50c3fcf58d3c57565eb17e0706c",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T200419379116Z-856547763c07/request.json",
+      "comparison_baseline_runs": [
+        "20261107T183344112005Z-a7af836057c5"
+      ],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 31497.52,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "hb25-ols-v1",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 18230.16,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -16090.17,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": 546.53,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 11446.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 17365.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T200543668713Z-5aceeae7d5c8",
+      "candidate": "r2-20261107-193000z-information-first-tsl0-sizek",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_sizek.py",
+      "strategy_source_sha256": "91172a9b55930e6af0b376ad1400e36984e31aec94cfc5693fa15987c007c2b4",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T200543668713Z-5aceeae7d5c8/request.json",
+      "comparison_baseline_runs": [],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 28027.06,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "fixed",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 16491.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -18121.94,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": -3733.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 12382.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 21009.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T200543671846Z-28eccd0cbf74",
+      "candidate": "r2-20261107-193000z-information-first-tsl0-size100",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_size100.py",
+      "strategy_source_sha256": "f7e731c6f83901352c180a96234cf8c45f956697a1cc78d7ecea3088785e62d2",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T200543671846Z-28eccd0cbf74/request.json",
+      "comparison_baseline_runs": [],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 25871.35,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "fixed",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 15801.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -19286.65,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": -4493.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 12525.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 21325.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T200914760734Z-bfdb92a2692a",
+      "candidate": "r2-20261107-193000z-information-first-tsl0-vol21",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_vol21.py",
+      "strategy_source_sha256": "d0dd49d0312a65dbd86162713886daa742ea68f5e288e99d962bb9221577b495",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T200914760734Z-bfdb92a2692a/request.json",
+      "comparison_baseline_runs": [],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 49542.0,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "fixed",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 18324.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -8008.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": 6358.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 13072.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 19796.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T200914766696Z-cacbe697918a",
+      "candidate": "r2-20261107-193000z-information-first-tsl0-vol21",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_vol21.py",
+      "strategy_source_sha256": "d0dd49d0312a65dbd86162713886daa742ea68f5e288e99d962bb9221577b495",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T200914766696Z-cacbe697918a/request.json",
+      "comparison_baseline_runs": [
+        "20261107T183344112005Z-a7af836057c5",
+        "20261107T200419379116Z-856547763c07"
+      ],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 75271.16,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "hb25-ols-v1",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 21907.16,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": 11496.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": 13922.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 9823.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 18123.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T201043727753Z-2581dacea96a",
+      "candidate": "r2-20261107-193000z-information-first-tsl0-vol18",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_vol18.py",
+      "strategy_source_sha256": "1f20409bdcc73a4038638dbce1c7a6c19dd7162311d2cb36c38462659669b5da",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T201043727753Z-2581dacea96a/request.json",
+      "comparison_baseline_runs": [
+        "20261107T183344112005Z-a7af836057c5",
+        "20261107T200419379116Z-856547763c07"
+      ],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 65181.16,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "hb25-ols-v1",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 18295.16,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": 10738.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": 11592.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 8504.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 16052.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T201043729007Z-578727910e56",
+      "candidate": "r2-20261107-193000z-information-first-tsl0-vol36",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_vol36.py",
+      "strategy_source_sha256": "a15593016ef5abe65cef8f604fe64d4d8d7b64ba41a0eb12c74784bf652193ae",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T201043729007Z-578727910e56/request.json",
+      "comparison_baseline_runs": [],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 53932.0,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "fixed",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 17586.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -6458.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": 7057.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 14380.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 21367.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T201043729251Z-72e5c9f7b4e1",
+      "candidate": "r2-20261107-193000z-information-first-tsl0-vol18",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_vol18.py",
+      "strategy_source_sha256": "1f20409bdcc73a4038638dbce1c7a6c19dd7162311d2cb36c38462659669b5da",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T201043729251Z-72e5c9f7b4e1/request.json",
+      "comparison_baseline_runs": [],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 44587.0,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "fixed",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 15089.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -8850.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": 7451.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 12853.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 18044.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T201043749903Z-575900e47ab0",
+      "candidate": "r2-20261107-193000z-information-first-tsl0-vol36",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_vol36.py",
+      "strategy_source_sha256": "a15593016ef5abe65cef8f604fe64d4d8d7b64ba41a0eb12c74784bf652193ae",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T201043749903Z-575900e47ab0/request.json",
+      "comparison_baseline_runs": [
+        "20261107T183344112005Z-a7af836057c5",
+        "20261107T200419379116Z-856547763c07"
+      ],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 75868.16,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "hb25-ols-v1",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 22365.16,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": 13463.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": 13729.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 11338.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 14973.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T201938388318Z-a4d861aef464",
+      "candidate": "r2-20261107-193000z-information-first-tsl0-rand20",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_rand20.py",
+      "strategy_source_sha256": "bf9602adcd6c8a2ffa46cc4aaa2487c35714d407d5d3a75223ec4347b50e1ee6",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T201938388318Z-a4d861aef464/request.json",
+      "comparison_baseline_runs": [
+        "20261107T183344112005Z-a7af836057c5",
+        "20261107T200419379116Z-856547763c07"
+      ],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 24497.44,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "hb25-ols-v1",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 20143.16,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -12896.17,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": -1544.47,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 6421.92,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 12373.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T202128285890Z-5d361cd5c752",
+      "candidate": "r2-20261107-193000z-information-first-tsl0-vol21-red",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_vol21_red.py",
+      "strategy_source_sha256": "777cde6adc2fd49ae433dc6b2b9df5e3a090deb295ba79c31335806e35460b18",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T202128285890Z-5d361cd5c752/request.json",
+      "comparison_baseline_runs": [
+        "20261107T183344112005Z-a7af836057c5",
+        "20261107T200419379116Z-856547763c07"
+      ],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 67491.15,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "hb25-ols-v1",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 22301.16,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": 7051.85,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": 13535.14,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 9636.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 14967.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T202128294173Z-35f0d29c0168",
+      "candidate": "r2-20261107-193000z-information-first-tsl0-vol21-inc",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_vol21_inc.py",
+      "strategy_source_sha256": "bd466b3ea26deffc0173b6d923d44fc0922c4b58903aaf2850e0d0b3fad9a42f",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T202128294173Z-35f0d29c0168/request.json",
+      "comparison_baseline_runs": [
+        "20261107T183344112005Z-a7af836057c5",
+        "20261107T200419379116Z-856547763c07"
+      ],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 39552.99,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "hb25-ols-v1",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 19768.16,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -12380.17,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": 2946.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 11663.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 17556.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T202913430924Z-283e0ac760ad",
+      "candidate": "r2-20261107-193000z-information-first-tsl0-e2",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_e2.py",
+      "strategy_source_sha256": "3252f9ebfbf1f7ea1bcf29bf973a06498b58f11b71aa3a9bdd99477178df9677",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T202913430924Z-283e0ac760ad/request.json",
+      "comparison_baseline_runs": [
+        "20261107T183344112005Z-a7af836057c5",
+        "20261107T200419379116Z-856547763c07"
+      ],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 54420.87,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "hb25-ols-v1",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 19707.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -2158.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": 7534.87,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 13454.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 15883.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T202913449699Z-f4362ab1a83e",
+      "candidate": "r2-20261107-193000z-information-first-tsl0-e2-vol21",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_e2_vol21.py",
+      "strategy_source_sha256": "e39803a721d86f6b80489d8b70da507a93b905106af5b7b3ba13d0e00333ae97",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T202913449699Z-f4362ab1a83e/request.json",
+      "comparison_baseline_runs": [
+        "20261107T183344112005Z-a7af836057c5",
+        "20261107T200419379116Z-856547763c07"
+      ],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 83142.0,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "hb25-ols-v1",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 20973.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": 21196.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": 13021.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 12938.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 15014.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T202913449788Z-8c457a36963d",
+      "candidate": "r2-20261107-193000z-information-first-tsl0-e2-vol21s1",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_e2_vol21s1.py",
+      "strategy_source_sha256": "8120ce13520d70a111f2aacc27ffd1762278ba1f7716f6728f88550eb4118b83",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T202913449788Z-8c457a36963d/request.json",
+      "comparison_baseline_runs": [
+        "20261107T183344112005Z-a7af836057c5",
+        "20261107T200419379116Z-856547763c07"
+      ],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 68657.0,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "hb25-ols-v1",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 20225.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": 9431.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": 11015.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 12946.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 15040.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T203153574355Z-022cc5b6d2f3",
+      "candidate": "r2-20261107-193000z-information-first-e2-10",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_e2_10.py",
+      "strategy_source_sha256": "bcdf0dd7e72ddd1687f65817eccfc34e1966b537b9b5eac9f492c65016718b24",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T203153574355Z-022cc5b6d2f3/request.json",
+      "comparison_baseline_runs": [
+        "20261107T183344112005Z-a7af836057c5",
+        "20261107T200419379116Z-856547763c07"
+      ],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 48496.63,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "hb25-ols-v1",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 19943.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -9111.24,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": 4487.87,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 15009.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 18168.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T203153591851Z-d4a9dd8c5bf4",
+      "candidate": "r2-20261107-193000z-information-first-e2-20",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_e2_20.py",
+      "strategy_source_sha256": "c0cb3f9558a189c3f8deeb9ae444d86941c7d643c078448757e53149befa364f",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T203153591851Z-d4a9dd8c5bf4/request.json",
+      "comparison_baseline_runs": [
+        "20261107T183344112005Z-a7af836057c5",
+        "20261107T200419379116Z-856547763c07"
+      ],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 55233.79,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "hb25-ols-v1",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 20504.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -833.0799999999999,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": 8968.87,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 12745.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 13849.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T203153598964Z-69663c116eac",
+      "candidate": "r2-20261107-193000z-information-first-hb5-e2",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb5_e2.py",
+      "strategy_source_sha256": "c33e2fd4036d1c0bd2005d56dc13dd64e8bedb91ed7df16d87ea23a9e3e3a4d9",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T203153598964Z-69663c116eac/request.json",
+      "comparison_baseline_runs": [
+        "20261107T183344112005Z-a7af836057c5",
+        "20261107T200419379116Z-856547763c07"
+      ],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 30682.17,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "hb25-ols-v1",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 21248.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -22214.83,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": -1627.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 15477.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 17799.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T203153618504Z-e8bc1853f0eb",
+      "candidate": "r2-20261107-193000z-information-first-trend80",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_trend80.py",
+      "strategy_source_sha256": "f7383b46fcfe6136c21bac4ef204ed738061ff0298aeb9224bcf04176c18c1af",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T203153618504Z-e8bc1853f0eb/request.json",
+      "comparison_baseline_runs": [
+        "20261107T183344112005Z-a7af836057c5",
+        "20261107T200419379116Z-856547763c07"
+      ],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 58628.03,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "hb25-ols-v1",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 20240.16,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": 5054.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": 9643.87,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 9264.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 14426.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T203420218950Z-f2a5f31afd7b",
+      "candidate": "r2-20261107-193000z-information-first-tsl0-e2",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_e2.py",
+      "strategy_source_sha256": "3252f9ebfbf1f7ea1bcf29bf973a06498b58f11b71aa3a9bdd99477178df9677",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T203420218950Z-f2a5f31afd7b/request.json",
+      "comparison_baseline_runs": [],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "purged-kfold-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          67,
+          3600000000
+        ],
+        "aggregate_pnl": 78662.87,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "hb25-ols-v1",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              67,
+              720000053
+            ],
+            "pnl": 26582.58,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              720000053,
+              1440000040
+            ],
+            "pnl": 15273.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              1440000040,
+              2160000026
+            ],
+            "pnl": 11672.29,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2160000026,
+              2880000013
+            ],
+            "pnl": 7460.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              2880000013,
+              3600000000
+            ],
+            "pnl": 17675.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T203420219138Z-8a64a5153a93",
+      "candidate": "r2-20261107-193000z-information-first-tsl0-e2-vol21",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_e2_vol21.py",
+      "strategy_source_sha256": "e39803a721d86f6b80489d8b70da507a93b905106af5b7b3ba13d0e00333ae97",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T203420219138Z-8a64a5153a93/request.json",
+      "comparison_baseline_runs": [],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "purged-kfold-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          67,
+          3600000000
+        ],
+        "aggregate_pnl": 118630.48000000001,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "hb25-ols-v1",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              67,
+              720000053
+            ],
+            "pnl": 32266.58,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              720000053,
+              1440000040
+            ],
+            "pnl": 14453.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              1440000040,
+              2160000026
+            ],
+            "pnl": 45059.9,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2160000026,
+              2880000013
+            ],
+            "pnl": 9981.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              2880000013,
+              3600000000
+            ],
+            "pnl": 16870.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T203420243873Z-54d732f88709",
+      "candidate": "r2-20261107-193000z-information-first-tsl0-noimp",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_noimp.py",
+      "strategy_source_sha256": "472b73fedd19943340e3718edeca2be0967829c6df0ed57c48c1e50e87f51811",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T203420243873Z-54d732f88709/request.json",
+      "comparison_baseline_runs": [
+        "20261107T183344112005Z-a7af836057c5",
+        "20261107T200419379116Z-856547763c07"
+      ],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 56524.409999999996,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "hb25-ols-v1",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 15776.66,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -11607.17,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": 11673.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 19642.92,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 21039.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T203420278396Z-1ad9f4ac86ea",
+      "candidate": "r2-20261107-193000z-information-first-tsl0-vol21",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_vol21.py",
+      "strategy_source_sha256": "d0dd49d0312a65dbd86162713886daa742ea68f5e288e99d962bb9221577b495",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T203420278396Z-1ad9f4ac86ea/request.json",
+      "comparison_baseline_runs": [],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "purged-kfold-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          67,
+          3600000000
+        ],
+        "aggregate_pnl": 122202.3,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "hb25-ols-v1",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              67,
+              720000053
+            ],
+            "pnl": 29526.58,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              720000053,
+              1440000040
+            ],
+            "pnl": 22772.18,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              1440000040,
+              2160000026
+            ],
+            "pnl": 32629.66,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2160000026,
+              2880000013
+            ],
+            "pnl": 15219.88,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              2880000013,
+              3600000000
+            ],
+            "pnl": 22054.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T203420287788Z-d80db8b68069",
+      "candidate": "r2-20261107-193000z-information-first-hb5-tsl0",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb5_tsl0.py",
+      "strategy_source_sha256": "b8670795715e95f9b3661968795b8f2523d4f50c3fcf58d3c57565eb17e0706c",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T203420287788Z-d80db8b68069/request.json",
+      "comparison_baseline_runs": [],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "purged-kfold-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          67,
+          3600000000
+        ],
+        "aggregate_pnl": 75119.06,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "hb25-ols-v1",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              67,
+              720000053
+            ],
+            "pnl": 13974.58,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              720000053,
+              1440000040
+            ],
+            "pnl": 25009.18,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              1440000040,
+              2160000026
+            ],
+            "pnl": 3401.1800000000003,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2160000026,
+              2880000013
+            ],
+            "pnl": 6686.12,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              2880000013,
+              3600000000
+            ],
+            "pnl": 26048.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T203420301136Z-ee5998f6c1be",
+      "candidate": "r2-20261107-193000z-information-first-hb5-fixed",
+      "strategy": "strategies/hybrid_mm_hb5.py",
+      "strategy_source_sha256": "f2747b98c75305e9d73efcecb9fdb62bce862259ee73be3e5bfa43cc7609bd58",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T203420301136Z-ee5998f6c1be/request.json",
+      "comparison_baseline_runs": [],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "purged-kfold-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          67,
+          3600000000
+        ],
+        "aggregate_pnl": 52799.06,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "hb25-ols-v1",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              67,
+              720000053
+            ],
+            "pnl": 5692.0599999999995,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              720000053,
+              1440000040
+            ],
+            "pnl": 31395.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              1440000040,
+              2160000026
+            ],
+            "pnl": -15931.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2160000026,
+              2880000013
+            ],
+            "pnl": 2749.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              2880000013,
+              3600000000
+            ],
+            "pnl": 28894.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T203702487195Z-07a8e40ec06a",
+      "candidate": "r2-20261107-193000z-information-first-tsl0-noimp",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_noimp.py",
+      "strategy_source_sha256": "472b73fedd19943340e3718edeca2be0967829c6df0ed57c48c1e50e87f51811",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T203702487195Z-07a8e40ec06a/request.json",
+      "comparison_baseline_runs": [],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "purged-kfold-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          67,
+          3600000000
+        ],
+        "aggregate_pnl": 98944.76000000001,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "hb25-ols-v1",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              67,
+              720000053
+            ],
+            "pnl": 17372.58,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              720000053,
+              1440000040
+            ],
+            "pnl": 27976.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              1440000040,
+              2160000026
+            ],
+            "pnl": 4223.18,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2160000026,
+              2880000013
+            ],
+            "pnl": 23206.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              2880000013,
+              3600000000
+            ],
+            "pnl": 26167.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T203702488759Z-2606e9e4d4b5",
+      "candidate": "r2-20261107-193000z-information-first-tsl0-noflip-hi",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_noflip_hi.py",
+      "strategy_source_sha256": "7d45d1e9d8d4a99c986213265bbfab83c27efdce337d7d645bf02997837830e3",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T203702488759Z-2606e9e4d4b5/request.json",
+      "comparison_baseline_runs": [],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "purged-kfold-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          67,
+          3600000000
+        ],
+        "aggregate_pnl": 99665.06,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "hb25-ols-v1",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              67,
+              720000053
+            ],
+            "pnl": 21412.43,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              720000053,
+              1440000040
+            ],
+            "pnl": 26144.18,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              1440000040,
+              2160000026
+            ],
+            "pnl": 16282.66,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2160000026,
+              2880000013
+            ],
+            "pnl": 10955.79,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              2880000013,
+              3600000000
+            ],
+            "pnl": 24870.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T203702510241Z-f76ae8ee306f",
+      "candidate": "r2-20261107-193000z-information-first-tsl0-noflip-hi",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_noflip_hi.py",
+      "strategy_source_sha256": "7d45d1e9d8d4a99c986213265bbfab83c27efdce337d7d645bf02997837830e3",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T203702510241Z-f76ae8ee306f/request.json",
+      "comparison_baseline_runs": [
+        "20261107T183344112005Z-a7af836057c5",
+        "20261107T200419379116Z-856547763c07"
+      ],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 49032.95,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "hb25-ols-v1",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 21027.16,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": -6154.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": 6191.79,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 10820.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 17148.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T203857191109Z-b9b484338227",
+      "candidate": "r2-20261107-193000z-information-first-tsl0-noimp-noflip",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_noimp_noflip.py",
+      "strategy_source_sha256": "0c8f58b784d9a9cebfc4c5ec7969fed2c540abc1a4a2b2b78b0d4afa8b5291cd",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T203857191109Z-b9b484338227/request.json",
+      "comparison_baseline_runs": [],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "purged-kfold-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          67,
+          3600000000
+        ],
+        "aggregate_pnl": 124420.84,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "hb25-ols-v1",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              67,
+              720000053
+            ],
+            "pnl": 22065.43,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              720000053,
+              1440000040
+            ],
+            "pnl": 27420.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              1440000040,
+              2160000026
+            ],
+            "pnl": 17349.66,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2160000026,
+              2880000013
+            ],
+            "pnl": 31267.75,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              2880000013,
+              3600000000
+            ],
+            "pnl": 26318.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T203857195521Z-9384d1d9921f",
+      "candidate": "r2-20261107-193000z-information-first-tsl0-noimp-noflip",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_noimp_noflip.py",
+      "strategy_source_sha256": "0c8f58b784d9a9cebfc4c5ec7969fed2c540abc1a4a2b2b78b0d4afa8b5291cd",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T203857195521Z-9384d1d9921f/request.json",
+      "comparison_baseline_runs": [
+        "20261107T183344112005Z-a7af836057c5",
+        "20261107T200419379116Z-856547763c07"
+      ],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "expanding-walk-forward-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          1350000041,
+          3600000000
+        ],
+        "aggregate_pnl": 69160.34999999999,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "hb25-ols-v1",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              1350000041,
+              1800000032
+            ],
+            "pnl": 12664.66,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              1800000032,
+              2250000024
+            ],
+            "pnl": 661.79,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              2250000024,
+              2700000016
+            ],
+            "pnl": 15569.98,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2700000016,
+              3150000008
+            ],
+            "pnl": 19755.92,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              3150000008,
+              3600000000
+            ],
+            "pnl": 20508.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    },
+    {
+      "run": "20261107T205417000973Z-ff88833c3cf6",
+      "candidate": "r2-20261107-193000z-information-first-tsl0-e2-vol21s1-r14",
+      "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_e2_vol21s1.py",
+      "strategy_source_sha256": "8120ce13520d70a111f2aacc27ffd1762278ba1f7716f6728f88550eb4118b83",
+      "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "request": "experiments/runs/20261107T205417000973Z-ff88833c3cf6/request.json",
+      "comparison_baseline_runs": [
+        "20261107T203420218950Z-f2a5f31afd7b"
+      ],
+      "full_tape": {
+        "pnl": null,
+        "status": "unavailable",
+        "interval_us": [
+          67,
+          5999996014
+        ],
+        "account_mode": "one-continuous-replay",
+        "reason": "No matched continuous replay for this captured policy/fit. Authorized remote API currently supports train expanding folds only.",
+        "authorization": "experiments/evidence/r2-jump-risk/full-tape-authorization.json",
+        "independent_holdout": false,
+        "planned_fit": "For R2-refit policies: freeze common hb25-ols-v1 fit on [67,3600000000) before the continuous replay; fitted prefix is in-sample. Historical fixed-R1 policies require their original frozen fit."
+      },
+      "measured_segment": {
+        "status": "completed",
+        "protocol": "purged-kfold-v1",
+        "account_mode": "independent-reset-per-fold",
+        "measurement": "standalone-section-replays; not deltas inside a continuous replay",
+        "interval_us": [
+          67,
+          3600000000
+        ],
+        "aggregate_pnl": 95922.48000000001,
+        "aggregate_is_continuous_pnl": false,
+        "fit": "hb25-ols-v1",
+        "folds": [
+          {
+            "fold": 1,
+            "interval_us": [
+              67,
+              720000053
+            ],
+            "pnl": 28256.58,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 2,
+            "interval_us": [
+              720000053,
+              1440000040
+            ],
+            "pnl": 14239.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 3,
+            "interval_us": [
+              1440000040,
+              2160000026
+            ],
+            "pnl": 26904.9,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 4,
+            "interval_us": [
+              2160000026,
+              2880000013
+            ],
+            "pnl": 9762.0,
+            "account_mode": "independent-reset-replay"
+          },
+          {
+            "fold": 5,
+            "interval_us": [
+              2880000013,
+              3600000000
+            ],
+            "pnl": 16760.0,
+            "account_mode": "independent-reset-replay"
+          }
+        ]
+      }
+    }
+  ]
+}

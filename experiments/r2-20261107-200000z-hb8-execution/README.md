@@ -5,14 +5,11 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: olexamatej · gpt-6.1-sol · medium.
+Kdo / model / reasoning effort: neuvedeno.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
-| --- | --- | --- | --- | --- | ---: | ---: | ---: |
-| [20261107T194720184543Z-8e01a5afc85d](../runs/20261107T194720184543Z-8e01a5afc85d/request.json) | r2-20261107-200000z-hb8-execution-hb8 | olexamatej · gpt-6.1-sol · medium | 88ff641e / train / walk-forward | Nedokončeno | — | — | — |
-| [20261107T194810714728Z-110eb5c11592](../runs/20261107T194810714728Z-110eb5c11592/request.json) | r2-20261107-200000z-hb8-execution-cap50 | olexamatej · gpt-6.1-sol · medium | 88ff641e / train / walk-forward | Nedokončeno | — | — | — |
+V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
