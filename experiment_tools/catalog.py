@@ -5,6 +5,8 @@ import os.path
 from pathlib import Path
 import re
 
+from .models import Attribution, BackfilledAttribution
+
 BEGIN = '<!-- experiment-catalog:begin -->'
 END = '<!-- experiment-catalog:end -->'
 PHASES = (('prepare', 'Příprava'), ('measure', 'Měření'),
@@ -55,6 +57,28 @@ def runs_by_experiment(root):
     return result
 
 
+def attributions(root, runs):
+    """Per experiment: backfilled entries, then every distinct attribution its runs recorded."""
+    path = root / 'experiments/attribution.json'
+    backfill = read(path) if path.exists() else {}
+    result = {identifier: [BackfilledAttribution.model_validate(e) for e in entries]
+              for identifier, entries in backfill.items()}
+    for identifier, experiment_runs in runs.items():
+        for _, request, _ in experiment_runs:
+            if request.get('attribution'):
+                result.setdefault(identifier, []).append(Attribution.model_validate(request['attribution']))
+    return result
+
+
+def who(attribution):
+    label = f'{attribution.member} · {attribution.model} · {attribution.reasoning_effort}'
+    return label + (' (odhad)' if getattr(attribution, 'confidence', None) == 'guess' else '')
+
+
+def who_cell(entries):
+    return cell('; '.join(dict.fromkeys(who(e) for e in entries)) or 'neuvedeno')
+
+
 def campaigns(root):
     result = {}
     for path in sorted((root / 'research').glob('*/runtime.json')):
@@ -92,9 +116,16 @@ def phase_cell(root, node, parent):
     return label
 
 
-def render_report(root, report, campaign, runs):
+def render_report(root, report, campaign, runs, attributed):
     lines = [BEGIN, '## Aktuální stav a uložené běhy', '',
-             'Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.', '']
+             'Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.', '',
+             f'Kdo / model / reasoning effort: {who_cell(attributed)}.']
+    backfilled = [e for e in attributed if isinstance(e, BackfilledAttribution)]
+    if backfilled:
+        sources = '; '.join(dict.fromkeys(e.source for e in backfilled))
+        lines[-1] += (f' Zpětně doplněno v {link(root / "experiments/attribution.json", "attribution.json", report.parent)}'
+                      f': {cell(sources)}.')
+    lines.append('')
     if campaign:
         path, code, nodes = campaign
         lines += [f'Stav práce přebíráme z {link(path, "evidence kampaně", report.parent)}.', '',
@@ -105,14 +136,16 @@ def render_report(root, report, campaign, runs):
     else:
         lines += ['Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.', '']
     if runs:
-        lines += ['| Běh | Kandidát | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |',
-                  '| --- | --- | --- | --- | ---: | ---: | ---: |']
+        lines += ['| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |',
+                  '| --- | --- | --- | --- | --- | ---: | ---: | ---: |']
         for directory, request, outcome in runs:
             metrics = (outcome.get('metrics') or {}) if outcome['status'] == 'completed' else {}
             status = {'completed': 'Dokončeno', 'failed': 'Selhalo', 'unfinished': 'Nedokončeno'}.get(
                 outcome['status'], outcome['status'])
             target = directory / ('outcome.json' if (directory / 'outcome.json').exists() else 'request.json')
+            recorded = [Attribution.model_validate(request['attribution'])] if request.get('attribution') else []
             values = [link(target, directory.name, report.parent), cell(request['candidate']['candidate']),
+                      who_cell(recorded) if recorded else '—',
                       cell(request['candidate']['dataset'][:8] + ' / ' + request['segment']['name']), status]
             values += [f'{metrics[key]:g}' if key in metrics else '—'
                        for key in ('pnl', 'drawdown_sampled', 'breach_penalty')]
@@ -128,20 +161,21 @@ def render_report(root, report, campaign, runs):
 def catalog(root, write=False):
     root = Path(root)
     ownership, runs = campaigns(root), runs_by_experiment(root)
+    attributed = attributions(root, runs)
     reports = sorted((root / 'experiments').glob('*/README.md'))
     fragments = list((root / 'experiments').glob('*/index-row.md'))
     if fragments:
         raise ValueError('Remove obsolete index-row.md files; run python experiment.py catalog --write')
     known = {p.parent.name for p in reports}
-    missing = (set(ownership) | set(runs)) - known
+    missing = (set(ownership) | set(runs) | set(attributed)) - known
     if missing:
         raise ValueError(f'Missing experiment reports: {", ".join(sorted(missing))}')
     index = root / 'experiments/README.md'
     lines = [BEGIN, '## Přehled experimentů', '',
              'Generováno z evidence kampaní a uložených běhů. '
              'Odkaz na report obsahuje všechny dostupné vývojové běhy a jejich výsledky.', '',
-             '| Report | Příprava | Měření | Vyhodnocení | Začlenění | Běhy runneru |',
-             '| --- | --- | --- | --- | --- | ---: |']
+             '| Report | Příprava | Měření | Vyhodnocení | Začlenění | Kdo / model / effort | Běhy runneru |',
+             '| --- | --- | --- | --- | --- | --- | ---: |']
     updates = {}
     for report in reports:
         identifier = report.parent.name
@@ -155,8 +189,10 @@ def catalog(root, write=False):
             phases = [phase_cell(root, nodes.get(f'{code}.{phase}', {}), index.parent) for phase, _ in PHASES]
         else:
             phases = ['Mimo kampaň', 'Viz report', 'Viz report', 'Viz report']
-        lines.append('| ' + ' | '.join([link(report, title, index.parent), *phases, str(len(experiment_runs))]) + ' |')
-        generated = render_report(root, report, campaign, experiment_runs)
+        entries = attributed.get(identifier, [])
+        lines.append('| ' + ' | '.join([link(report, title, index.parent), *phases, who_cell(entries),
+                                        str(len(experiment_runs))]) + ' |')
+        generated = render_report(root, report, campaign, experiment_runs, entries)
         # Remove the obsolete live status fields, not historical results or claims.
         cleaned = OLD_STATUS.sub('', original)
         updates[report] = block(cleaned, generated).rstrip() + '\n'

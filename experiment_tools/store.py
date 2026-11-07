@@ -206,11 +206,12 @@ class Store:
         publish(self.base / 'configs' / f'{candidate.candidate}.json', json_bytes(candidate.model_dump()))
         return candidate
 
-    def add_note(self, run_id, *, text, conclusion):
+    def add_note(self, run_id, *, text, conclusion, attribution):
         self.request(run_id)
         if not text.strip() or conclusion not in ('supported', 'refuted', 'inconclusive', 'comment'):
             raise ValueError('A note needs text and a valid conclusion')
-        note = {'run': run_id, 'created_utc': utc_now(), 'text': text, 'conclusion': conclusion}
+        note = {'run': run_id, 'created_utc': utc_now(), 'text': text, 'conclusion': conclusion,
+                'attribution': attribution.model_dump()}
         publish(self.run_dir(run_id) / 'notes' / f'{new_id()}.json', json_bytes(note))
         return note
 
@@ -225,7 +226,8 @@ class Store:
                 candidate = request['candidate']
                 row.update(candidate=candidate['candidate'], hypothesis=candidate['hypothesis_revision'],
                            dataset=candidate['dataset'], split=request['segment']['name'],
-                           parent=request['parent'], status='unfinished')
+                           parent=request['parent'], attribution=request.get('attribution'),
+                           status='unfinished')
                 outcome_path = directory / 'outcome.json'
                 if outcome_path.exists():
                     outcome = read_json(outcome_path)
