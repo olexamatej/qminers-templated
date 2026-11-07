@@ -1,0 +1,83 @@
+{
+  "counts": {
+    "sends": 2,
+    "accepted": 2,
+    "rejected": 0,
+    "canceled": 0,
+    "filled_orders": 2,
+    "fill_matches": 2,
+    "entry_sends": 1,
+    "exit_sends": 1
+  },
+  "requests": {
+    "u000000001": {
+      "sent_us": 1000,
+      "purpose": "entry",
+      "requested_quantity": 1,
+      "limit_price": 102,
+      "decision_best": 102,
+      "filled_quantity": 1,
+      "terminal": "filled",
+      "terminal_us": 6000
+    },
+    "u000000002": {
+      "sent_us": 300000,
+      "purpose": "exit",
+      "requested_quantity": 1,
+      "limit_price": 100,
+      "decision_best": 100,
+      "filled_quantity": 1,
+      "terminal": "filled",
+      "terminal_us": 305000
+    }
+  },
+  "matches": [
+    {
+      "timestamp_us": 6000,
+      "order_id": "u000000001",
+      "purpose": "entry",
+      "sign": 1,
+      "quantity": 1,
+      "price": 102,
+      "decision_best": 102,
+      "adverse_entry_drift_ticks": 0,
+      "wait_us": 5000,
+      "executable_markout_ticks": -2.0,
+      "markout_observed_us": 300000
+    },
+    {
+      "timestamp_us": 305000,
+      "order_id": "u000000002",
+      "purpose": "exit",
+      "sign": -1,
+      "quantity": 1,
+      "price": 100,
+      "decision_best": 100,
+      "adverse_entry_drift_ticks": 0,
+      "wait_us": 5000,
+      "executable_markout_ticks": null,
+      "markout_observed_us": null
+    }
+  ],
+  "round_trips": [
+    {
+      "pnl": -2,
+      "holding_us": 299000
+    }
+  ],
+  "entry_order_fill_probability": 1.0,
+  "entry_quantity_fill_ratio": 1.0,
+  "entry_executable_markout_hit_rate": 0.0,
+  "mean_entry_executable_markout_ticks": -2.0,
+  "markout_missing": 1,
+  "completed_round_trip_hit_rate": 0.0,
+  "notional_turnover": 202,
+  "maker_quantity": 0,
+  "taker_quantity": 2,
+  "inventory": 0,
+  "penalty": 0.0,
+  "ledger_parity": true,
+  "terminal_open_round_trip": false,
+  "interpretation": "IOC-only private matches include EOF. Executable markouts use first valid visible market-side public book in/after fill+250ms; observed timestamp retained. These are counterfactual markouts, separate from actual cash round trips. Missing depth/EOF censored.",
+  "cli_result_parity": true
+}
