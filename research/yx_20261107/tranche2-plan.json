@@ -1,0 +1,1095 @@
+{
+  "created_utc": "2026-11-07T21:21:28.235586+00:00",
+  "main": 76,
+  "controls": 9,
+  "rows": [
+    {
+      "family": "Yx7",
+      "label": "Yx7-T2-01",
+      "params": {
+        "FAMILY": "vol",
+        "H0": 0.8,
+        "K": -0.15
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx7",
+      "label": "Yx7-T2-02",
+      "params": {
+        "FAMILY": "vol",
+        "H0": 0.8,
+        "K": 0
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx7",
+      "label": "Yx7-T2-03",
+      "params": {
+        "FAMILY": "vol",
+        "H0": 0.8,
+        "K": 0.15
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx7",
+      "label": "Yx7-T2-04",
+      "params": {
+        "FAMILY": "vol",
+        "H0": 0.8,
+        "K": 0.3
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx7",
+      "label": "Yx7-T2-05",
+      "params": {
+        "FAMILY": "vol",
+        "H0": 0.9,
+        "K": -0.15
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx7",
+      "label": "Yx7-T2-06",
+      "params": {
+        "FAMILY": "vol",
+        "H0": 0.9,
+        "K": 0
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx7",
+      "label": "Yx7-T2-07",
+      "params": {
+        "FAMILY": "vol",
+        "H0": 0.9,
+        "K": 0.15
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx7",
+      "label": "Yx7-T2-08",
+      "params": {
+        "FAMILY": "vol",
+        "H0": 0.9,
+        "K": 0.3
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx7",
+      "label": "Yx7-T2-09",
+      "params": {
+        "FAMILY": "vol",
+        "H0": 1.0,
+        "K": -0.15
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx7",
+      "label": "Yx7-T2-10",
+      "params": {
+        "FAMILY": "vol",
+        "H0": 1.0,
+        "K": 0
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx7",
+      "label": "Yx7-T2-11",
+      "params": {
+        "FAMILY": "vol",
+        "H0": 1.0,
+        "K": 0.15
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx7",
+      "label": "Yx7-T2-12",
+      "params": {
+        "FAMILY": "vol",
+        "H0": 1.0,
+        "K": 0.3
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx8",
+      "label": "Yx8-T2-01",
+      "params": {
+        "FAMILY": "scale",
+        "H0": 0.8,
+        "K": -0.15
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx8",
+      "label": "Yx8-T2-02",
+      "params": {
+        "FAMILY": "scale",
+        "H0": 0.8,
+        "K": 0.15
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx8",
+      "label": "Yx8-T2-03",
+      "params": {
+        "FAMILY": "scale",
+        "H0": 0.9,
+        "K": -0.15
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx8",
+      "label": "Yx8-T2-04",
+      "params": {
+        "FAMILY": "scale",
+        "H0": 0.9,
+        "K": 0.15
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx8",
+      "label": "Yx8-T2-05",
+      "params": {
+        "FAMILY": "scale",
+        "H0": 1.0,
+        "K": -0.15
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx8",
+      "label": "Yx8-T2-06",
+      "params": {
+        "FAMILY": "scale",
+        "H0": 1.0,
+        "K": 0.15
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx9",
+      "label": "Yx9-T2-01",
+      "params": {
+        "FAMILY": "hybrid",
+        "H0": 0.85,
+        "DISCOUNT": 0,
+        "VOL_ADD": 0
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx9",
+      "label": "Yx9-T2-02",
+      "params": {
+        "FAMILY": "hybrid",
+        "H0": 0.85,
+        "DISCOUNT": 0,
+        "VOL_ADD": 0.15
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx9",
+      "label": "Yx9-T2-03",
+      "params": {
+        "FAMILY": "hybrid",
+        "H0": 0.85,
+        "DISCOUNT": 0.1,
+        "VOL_ADD": 0
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx9",
+      "label": "Yx9-T2-04",
+      "params": {
+        "FAMILY": "hybrid",
+        "H0": 0.85,
+        "DISCOUNT": 0.1,
+        "VOL_ADD": 0.15
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx9",
+      "label": "Yx9-T2-05",
+      "params": {
+        "FAMILY": "hybrid",
+        "H0": 0.85,
+        "DISCOUNT": 0.2,
+        "VOL_ADD": 0
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx9",
+      "label": "Yx9-T2-06",
+      "params": {
+        "FAMILY": "hybrid",
+        "H0": 0.85,
+        "DISCOUNT": 0.2,
+        "VOL_ADD": 0.15
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx9",
+      "label": "Yx9-T2-07",
+      "params": {
+        "FAMILY": "hybrid",
+        "H0": 0.95,
+        "DISCOUNT": 0,
+        "VOL_ADD": 0
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx9",
+      "label": "Yx9-T2-08",
+      "params": {
+        "FAMILY": "hybrid",
+        "H0": 0.95,
+        "DISCOUNT": 0,
+        "VOL_ADD": 0.15
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx9",
+      "label": "Yx9-T2-09",
+      "params": {
+        "FAMILY": "hybrid",
+        "H0": 0.95,
+        "DISCOUNT": 0.1,
+        "VOL_ADD": 0
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx9",
+      "label": "Yx9-T2-10",
+      "params": {
+        "FAMILY": "hybrid",
+        "H0": 0.95,
+        "DISCOUNT": 0.1,
+        "VOL_ADD": 0.15
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx9",
+      "label": "Yx9-T2-11",
+      "params": {
+        "FAMILY": "hybrid",
+        "H0": 0.95,
+        "DISCOUNT": 0.2,
+        "VOL_ADD": 0
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx9",
+      "label": "Yx9-T2-12",
+      "params": {
+        "FAMILY": "hybrid",
+        "H0": 0.95,
+        "DISCOUNT": 0.2,
+        "VOL_ADD": 0.15
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx14",
+      "label": "Yx14-T2-01",
+      "params": {
+        "FAMILY": "size",
+        "DRIVER": "confidence",
+        "STRENGTH": 0.25
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx14",
+      "label": "Yx14-T2-02",
+      "params": {
+        "FAMILY": "size",
+        "DRIVER": "confidence",
+        "STRENGTH": 0.5
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx14",
+      "label": "Yx14-T2-03",
+      "params": {
+        "FAMILY": "size",
+        "DRIVER": "confidence",
+        "STRENGTH": 1.0
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx14",
+      "label": "Yx14-T2-04",
+      "params": {
+        "FAMILY": "size",
+        "DRIVER": "inventory",
+        "STRENGTH": 0.25
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx14",
+      "label": "Yx14-T2-05",
+      "params": {
+        "FAMILY": "size",
+        "DRIVER": "inventory",
+        "STRENGTH": 0.5
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx14",
+      "label": "Yx14-T2-06",
+      "params": {
+        "FAMILY": "size",
+        "DRIVER": "inventory",
+        "STRENGTH": 1.0
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx14",
+      "label": "Yx14-T2-07",
+      "params": {
+        "FAMILY": "size",
+        "DRIVER": "kelly",
+        "STRENGTH": 0.25
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx14",
+      "label": "Yx14-T2-08",
+      "params": {
+        "FAMILY": "size",
+        "DRIVER": "kelly",
+        "STRENGTH": 0.5
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx14",
+      "label": "Yx14-T2-09",
+      "params": {
+        "FAMILY": "size",
+        "DRIVER": "kelly",
+        "STRENGTH": 1.0
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx15",
+      "label": "Yx15-T2-01",
+      "params": {
+        "FAMILY": "deep",
+        "DEPTH": 1,
+        "SURPLUS": 0.1
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx15",
+      "label": "Yx15-T2-02",
+      "params": {
+        "FAMILY": "deep",
+        "DEPTH": 1,
+        "SURPLUS": 0.3
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx15",
+      "label": "Yx15-T2-03",
+      "params": {
+        "FAMILY": "deep",
+        "DEPTH": 2,
+        "SURPLUS": 0.1
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx15",
+      "label": "Yx15-T2-04",
+      "params": {
+        "FAMILY": "deep",
+        "DEPTH": 2,
+        "SURPLUS": 0.3
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx15",
+      "label": "Yx15-T2-05",
+      "params": {
+        "FAMILY": "deep",
+        "DEPTH": 3,
+        "SURPLUS": 0.1
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx15",
+      "label": "Yx15-T2-06",
+      "params": {
+        "FAMILY": "deep",
+        "DEPTH": 3,
+        "SURPLUS": 0.3
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx18",
+      "label": "Yx18-T2-01",
+      "params": {
+        "FAMILY": "retain",
+        "RETAIN": "retain"
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx18",
+      "label": "Yx18-T2-02",
+      "params": {
+        "FAMILY": "retain",
+        "RETAIN": "wait"
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx29",
+      "label": "Yx29-T2-01",
+      "params": {
+        "FAMILY": "fair",
+        "DRIVER": "vol",
+        "GAIN": 0.25
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx29",
+      "label": "Yx29-T2-02",
+      "params": {
+        "FAMILY": "fair",
+        "DRIVER": "vol",
+        "GAIN": 0.5
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx29",
+      "label": "Yx29-T2-03",
+      "params": {
+        "FAMILY": "fair",
+        "DRIVER": "vol",
+        "GAIN": 0.75
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx29",
+      "label": "Yx29-T2-04",
+      "params": {
+        "FAMILY": "fair",
+        "DRIVER": "confidence",
+        "GAIN": 0.25
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx29",
+      "label": "Yx29-T2-05",
+      "params": {
+        "FAMILY": "fair",
+        "DRIVER": "confidence",
+        "GAIN": 0.5
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx29",
+      "label": "Yx29-T2-06",
+      "params": {
+        "FAMILY": "fair",
+        "DRIVER": "confidence",
+        "GAIN": 0.75
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx29",
+      "label": "Yx29-T2-07",
+      "params": {
+        "FAMILY": "fair",
+        "DRIVER": "queue",
+        "GAIN": 0.25
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx29",
+      "label": "Yx29-T2-08",
+      "params": {
+        "FAMILY": "fair",
+        "DRIVER": "queue",
+        "GAIN": 0.5
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx29",
+      "label": "Yx29-T2-09",
+      "params": {
+        "FAMILY": "fair",
+        "DRIVER": "queue",
+        "GAIN": 0.75
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx30",
+      "label": "Yx30-T2-01",
+      "params": {
+        "FAMILY": "toxic",
+        "DRIVER": "pred",
+        "QUANTILE": 0.75
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx30",
+      "label": "Yx30-T2-02",
+      "params": {
+        "FAMILY": "toxic",
+        "DRIVER": "pred",
+        "QUANTILE": 0.9
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx30",
+      "label": "Yx30-T2-03",
+      "params": {
+        "FAMILY": "toxic",
+        "DRIVER": "queue",
+        "QUANTILE": 0.75
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx30",
+      "label": "Yx30-T2-04",
+      "params": {
+        "FAMILY": "toxic",
+        "DRIVER": "queue",
+        "QUANTILE": 0.9
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx30",
+      "label": "Yx30-T2-05",
+      "params": {
+        "FAMILY": "toxic",
+        "DRIVER": "flow",
+        "QUANTILE": 0.75
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx30",
+      "label": "Yx30-T2-06",
+      "params": {
+        "FAMILY": "toxic",
+        "DRIVER": "flow",
+        "QUANTILE": 0.9
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx34",
+      "label": "Yx34-T2-01",
+      "params": {
+        "DRIVER": "forecast",
+        "STRENGTH": 0.25
+      },
+      "stage": "main",
+      "fit": "fixed",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx34-asymmetric-ladder/strategy.py"
+    },
+    {
+      "family": "Yx34",
+      "label": "Yx34-T2-02",
+      "params": {
+        "DRIVER": "forecast",
+        "STRENGTH": 0.5
+      },
+      "stage": "main",
+      "fit": "fixed",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx34-asymmetric-ladder/strategy.py"
+    },
+    {
+      "family": "Yx34",
+      "label": "Yx34-T2-03",
+      "params": {
+        "DRIVER": "inventory",
+        "STRENGTH": 0.25
+      },
+      "stage": "main",
+      "fit": "fixed",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx34-asymmetric-ladder/strategy.py"
+    },
+    {
+      "family": "Yx34",
+      "label": "Yx34-T2-04",
+      "params": {
+        "DRIVER": "inventory",
+        "STRENGTH": 0.5
+      },
+      "stage": "main",
+      "fit": "fixed",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx34-asymmetric-ladder/strategy.py"
+    },
+    {
+      "family": "Yx35",
+      "label": "Yx35-T2-01",
+      "params": {
+        "FAMILY": "capacity",
+        "DRIVER": "vol",
+        "BAND": 50
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx35",
+      "label": "Yx35-T2-02",
+      "params": {
+        "FAMILY": "capacity",
+        "DRIVER": "vol",
+        "BAND": 75
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx35",
+      "label": "Yx35-T2-03",
+      "params": {
+        "FAMILY": "capacity",
+        "DRIVER": "drift",
+        "BAND": 50
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx35",
+      "label": "Yx35-T2-04",
+      "params": {
+        "FAMILY": "capacity",
+        "DRIVER": "drift",
+        "BAND": 75
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx35",
+      "label": "Yx35-T2-05",
+      "params": {
+        "FAMILY": "capacity",
+        "DRIVER": "confidence",
+        "BAND": 50
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx35",
+      "label": "Yx35-T2-06",
+      "params": {
+        "FAMILY": "capacity",
+        "DRIVER": "confidence",
+        "BAND": 75
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx36",
+      "label": "Yx36-T2-01",
+      "params": {
+        "FAMILY": "target",
+        "DRIVER": "drift",
+        "TARGET": 25
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx36",
+      "label": "Yx36-T2-02",
+      "params": {
+        "FAMILY": "target",
+        "DRIVER": "drift",
+        "TARGET": 50
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx36",
+      "label": "Yx36-T2-03",
+      "params": {
+        "FAMILY": "target",
+        "DRIVER": "alpha",
+        "TARGET": 25
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx36",
+      "label": "Yx36-T2-04",
+      "params": {
+        "FAMILY": "target",
+        "DRIVER": "alpha",
+        "TARGET": 50
+      },
+      "stage": "main",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx2",
+      "label": "hb8",
+      "params": {},
+      "stage": "controls",
+      "fit": "fixed",
+      "observe": true,
+      "strategy": "strategies/hybrid_mm_hb8.py"
+    },
+    {
+      "family": "Yx2",
+      "label": "hb5",
+      "params": {},
+      "stage": "controls",
+      "fit": "fixed",
+      "observe": true,
+      "strategy": "strategies/hybrid_mm_hb5.py"
+    },
+    {
+      "family": "Yx2",
+      "label": "hb5-r2ref",
+      "params": {},
+      "stage": "controls",
+      "fit": "fixed",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-191000z-hb8-params/hb5_r2ref.py"
+    },
+    {
+      "family": "Yx2",
+      "label": "hb5-strict",
+      "params": {
+        "OVERSUB": false,
+        "TAKE_OVERSUB": false,
+        "TAKE_CANCEL": true
+      },
+      "stage": "controls",
+      "fit": "fixed",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx2-measurement-contract/hb5_probe.py"
+    },
+    {
+      "family": "Yx2",
+      "label": "policy",
+      "params": {},
+      "stage": "controls",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx2",
+      "label": "ladder",
+      "params": {
+        "TOUCH_FRACTION": 0.5,
+        "GAP": 2
+      },
+      "stage": "controls",
+      "fit": "fixed",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx33-passive-ladder/strategy.py"
+    },
+    {
+      "family": "Yx2",
+      "label": "ladder-copy",
+      "params": {},
+      "stage": "controls",
+      "fit": "fixed",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx34-asymmetric-ladder/strategy.py"
+    },
+    {
+      "family": "Yx2",
+      "label": "static-50",
+      "params": {
+        "STATIC_BAND": 50
+      },
+      "stage": "controls",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    },
+    {
+      "family": "Yx2",
+      "label": "static-75",
+      "params": {
+        "STATIC_BAND": 75
+      },
+      "stage": "controls",
+      "fit": "yx-policy-v1",
+      "observe": true,
+      "strategy": "experiments/r2-20261107-204823z-yx7-vol-hurdle/strategy.py"
+    }
+  ],
+  "scope": "Default expanding 5 folds / .375, R2 locked train [67,3600000000)us only. Historical HB5 forecast fixed with documented availability 67us; new yx-policy-v1 fits only reference scalars/quantiles from complete HB25 feature/label intervals contained by Fold.training_mask. Horizon 1s, activation5ms, history>=60s including stale last-change anchors, embargo0. Minimum100 eligible rows; otherwise fail, no later-prefix fallback. Scales warm start at their prefix reference; EWMA15s half-life updates with elapsed time, same timestamp weight0. Account/orders/online state reset; market FIFO rebuilt without trading. Fit scalars/source/cache artifacts remain in central runner records. Fixed HB5/HB8/HB5-R2ref and strict HB5 controls remeasured under same evaluator/environment. No validation/test/full tape. This is a development grid on an already explored public market, not independent hyperparameter confirmation. All error/timeout outcomes retained;900s/candidate. Historical fixed coefficients are not claimed OOS to fitting. Policy economic parent is strict HB5 (OVERSUB=False,TAKE_OVERSUB=False,TAKE_CANCEL=True), which lost money in tranche1; improvement against it alone cannot promote HB5/HB8.",
+  "criteria": ">=1% aggregate improvement using abs(parent PnL), >=4/5 positive paired fold deltas, no higher penalty, no worse worst fold. >5% sampled drawdown deterioration is an explicit tradeoff. Report HB5/HB8 and HB5-R2ref independently; passing isolated probe does not authorize promotion."
+}

@@ -1,0 +1,18 @@
+{
+  "member": "Dominik Huml",
+  "model": "gpt-6.1-sol",
+  "effort": "low",
+  "prereg_commit": "c41973b953f5709ef14ee738e884fd337bb07bea",
+  "L_head": "9d938a12c93c86b4599e7dd86e6749e786179f35",
+  "data_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+  "source_hashes": {
+    "research/r2_opus_d_edge2_20261107/PREREG.md": "cf2e74a9ad55b4d446dd0b9d00a10b7bb63a37f0b2d8a4310447d0fe30451870",
+    "research/r2_opus_d_edge2_20261107/README.md": "b6725894b01f6d8365051ee077b30d76ca761f86ad0e83ce2ed2eb934f72a46d",
+    "research/r2_opus_d_edge2_20261107/d_base.py": "2d2bdca816fbf1beb7bbb76004e3dd8b19541b75cbc2ecfa58de14b2bab21fa6",
+    "research/r2_information_first_20261107/instrument.py": "02ebd7ddd5270573a8f8cc66585fb8d5923d4579e027b73c16c7955fb1d2de4c"
+  },
+  "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=<worktree>:L L/.venv/bin/python research/r2_edge2_placebo_20261107/run.py <base|A|seed1..seed10> <1..5>",
+  "workers": 4,
+  "native_build": "L/.venv/bin/python build_native.py (local worktree only)",
+  "git_identity": "Dominik Huml <ramsayofbolton@gmail.com> 1794084874 +0000"
+}

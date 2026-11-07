@@ -1,0 +1,31 @@
+{
+  "candidate_vol21_r1fixed.py": {
+    "bytes": 30467,
+    "sha256": "d0dd49d0312a65dbd86162713886daa742ea68f5e288e99d962bb9221577b495",
+    "imports": [
+      "math",
+      "simulator.models",
+      "simulator.strategy"
+    ],
+    "errors": [],
+    "classes": 1
+  },
+  "candidate_vol21_r2fit.py": {
+    "bytes": 30706,
+    "sha256": "ed00d082c5c1eea72b68acc7052ac8867accb4c4efb8f4c5d0f7e070fef37886",
+    "imports": [
+      "math",
+      "simulator.models",
+      "simulator.strategy"
+    ],
+    "errors": [],
+    "classes": 1
+  },
+  "only_coef_intercept_changed": true,
+  "math_allowance": "Restricted stdlib; math is not prohibited in supplied briefing; complete server allowlist unavailable. Strict scientific-only import interpretation would reject math.",
+  "strict_user_import_list": {
+    "status": "FAIL",
+    "reason": "math is outside the explicitly enumerated numpy/pandas/scipy/sklearn + simulator imports. Repo says restricted stdlib but complete organizer allowlist is unavailable."
+  },
+  "r2fit_load_and_constructor": "PASS"
+}

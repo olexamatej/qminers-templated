@@ -1,0 +1,21 @@
+{
+  "kind": "supplementary-market-diagnostic-not-economic-benchmark",
+  "attribution": {
+    "member": "Dominik Huml",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "xhigh"
+  },
+  "command": "PYTHONPATH=. OPENBLAS_NUM_THREADS=1 .venv/bin/python research/r2_jump_risk_20261107/diagnose.py --extract",
+  "exit_code": 0,
+  "source_sha256": {
+    "diagnose.py": "c16b72398bef1e802922498800a5d13874a4554805b5520f601453ba39c7f95a",
+    "diagnose-measured.py": "a310523590c303f4b225f8b30264a5055d3205819d0a0d41b41ce251f36750a7"
+  },
+  "dataset": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+  "scope_us": [
+    67,
+    3600000000
+  ],
+  "cache_sha256": "80b55db2594cdeb576f7374ee669b15053e58e3a898160b3738d4ca134151cb5",
+  "limitations": "No economic replay; actual fill matching differs from no-order tape; cache includes all callbacks and invalid books."
+}

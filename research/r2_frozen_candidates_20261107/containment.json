@@ -1,0 +1,40 @@
+{
+  "extraction": {
+    "end_exclusive_us": 3600000000,
+    "feature_order": [
+      "qi",
+      "qi3",
+      "qi_sp2",
+      "qi2",
+      "f100",
+      "f1s",
+      "f10s",
+      "dm1",
+      "dm10",
+      "dm60",
+      "half",
+      "qid",
+      "ni",
+      "f300",
+      "f3s",
+      "v1s",
+      "tsl",
+      "lastdir",
+      "lastdir_tsl",
+      "qi_f1s",
+      "sp2",
+      "lbq",
+      "laq",
+      "dm100",
+      "dm300"
+    ],
+    "first_us": 23793,
+    "last_us": 3599997532,
+    "rows": 1313134,
+    "source": "market-only parent observe.py + cv_fit.py, no holdout replay"
+  },
+  "market_max_us": 3599997532,
+  "mask_sha256": "95b1af98824c5b965db3cc37212af05825755bfecd10b96aa1c0247c3a9ea7ce",
+  "max_training_information_end_us": 3599995512,
+  "min_training_information_start_us": 857
+}

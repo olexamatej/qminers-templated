@@ -1,0 +1,10 @@
+{
+  "id": "r2-20261107-195500z-take-gates",
+  "revision": 1,
+  "claim": "Does HB5 lose profit by refusing takes? Remove each take gate separately.",
+  "rationale": "Isolate TSL, opposite queue size, and online calibration with frozen historical forecast and ENTRY unchanged. V/G differences do not identify the gate.",
+  "success_criterion": "Matched fixed HB5 five expanding train folds init .375, available 67: higher total PnL, at least 3 paired wins, no worse worst fold or total penalty. Otherwise defer; all outcomes retained.",
+  "parent": null,
+  "change_reason": null,
+  "based_on_runs": []
+}

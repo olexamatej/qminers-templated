@@ -1,0 +1,7 @@
+{
+  "source_commit": "4301be7c6739a965ef3ae77ea122e29e2ead1414",
+  "bundle_sha256": "5d26f6093b59fd5eafdaf395c718c3a66910e023bc5834d1ccb4804b4d10cd3b",
+  "slurm_allocation": "50934",
+  "remote_directory": "/scratch/project/atr-26-7/xwitpe00/qminers-runner/zx/r2-20261107-211218z-zx6-hb8-refit",
+  "command": "python3 launch.py; existing runner sandbox_command + srun; bootstrap invokes experiment.py"
+}

@@ -1,0 +1,12 @@
+{
+  "completed_folds": 0,
+  "error": {
+    "message": "[Errno 2] No such file or directory: '/home/lufy/hackathons/qminers/.worktrees/qminers-templated/pnl-max/data/snapshots/88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4.csv'",
+    "type": "FileNotFoundError"
+  },
+  "exit_code": null,
+  "finished_utc": "2026-11-07T20:57:24.668366+00:00",
+  "planned_folds": 5,
+  "runtime_seconds": 0.39582206681370735,
+  "status": "failed"
+}

@@ -5,20 +5,24 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: LufyCZ · gpt-6-astra · xhigh.
 
 Stav práce přebíráme z [evidence kampaně](../../research/yx_20261107/runtime.json).
 
 | Fáze | Stav |
 | --- | --- |
-| Příprava | Čeká |
-| Měření | Čeká |
-| Vyhodnocení | Čeká |
-| Začlenění | Čeká |
+| Příprava | [Hotovo](../../research/yx_20261107/queue.json) |
+| Měření | [Hotovo](../../research/yx_20261107/surface.json) |
+| Vyhodnocení | [Hotovo](../../research/yx_20261107/surface.json) |
+| Začlenění | [Začleněno](../../research/yx_20261107/CHECKPOINT.md) |
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T205751748674Z-ab69fecffc0d](../runs/20261107T205751748674Z-ab69fecffc0d/outcome.json) | r2-20261107-204823z-yx3-early-crash-hb5-prefix | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 30924.3 | 32566 | 1250.65 |
+| [20261107T205751748820Z-f8b04b2afe50](../runs/20261107T205751748820Z-f8b04b2afe50/outcome.json) | r2-20261107-204823z-yx3-early-crash-hb8 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 51546.7 | 32580 | 655.32 |
+| [20261107T205751748937Z-4b0484bfc710](../runs/20261107T205751748937Z-4b0484bfc710/outcome.json) | r2-20261107-204823z-yx3-early-crash-hb5 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 54245.9 | 33719 | 695.13 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -50,3 +54,17 @@ Not run at registration. Decision pending; no family-wide conclusion is implied 
 | UTC / attempt | Member / model / effort | Action | Outcome |
 | --- | --- | --- | --- |
 | 2026-11-07T20:48:23.639021+00:00 / registration | LufyCZ / gpt-6-astra / xhigh | Reserve user ID and freeze stated scope | not run |
+
+### Early-window evidence, separate from the default benchmark
+
+Three / three registered remote 20-fold batches completed. Score starts at 180000063 us, each score block is approximately 171s, and ends at 3600000000 us. Exact score/reset and fit windows are in [early plan](../../research/yx_20261107/plan-early-fixed.json) and each run. The first 180s are unscored. Twenty account resets cannot establish continuous inventory carry through a crash/recovery. No cascade artifact was verified, so no cascade result is claimed.
+
+| Control / actual fit | Total reset PnL | Worst fold | Penalty | Run |
+| --- | ---: | ---: | ---: | --- |
+| hb5 / fixed | 54245.87 | -29086.00 | 695.13 | [20261107T205751748937Z-4b0484bfc710](../runs/20261107T205751748937Z-4b0484bfc710/outcome.json) |
+| hb8 / fixed | 51546.68 | -29522.00 | 655.32 | [20261107T205751748820Z-f8b04b2afe50](../runs/20261107T205751748820Z-f8b04b2afe50/outcome.json) |
+| hb5-prefix / hb25-ols-v1 | 30924.35 | -29968.00 | 1250.65 | [20261107T205751748674Z-ab69fecffc0d](../runs/20261107T205751748674Z-ab69fecffc0d/outcome.json) |
+
+The first HB25 prefix fit has 43555 training rows, rank 26, first/last feature timestamps 60000857/178995025 us, nominal 60s history and 1.005s label endpoint; its complete information intervals are contained in [67,180000063). No fallback or later-prefix weights were needed. Every subsequent fit is retained per fold. Fixed controls keep original R1 weights and still update their causal online state after each reset.
+
+[Guarded crash comparison](../../research/yx_20261107/comparisons/Yx3-crash.json). Fixed controls have higher total PnL than the prefix-refitted HB5 in this exposed train schedule; that is not a proof about an unscored opening or a new market. Workflow archive diagnostic evidence; no promotion.

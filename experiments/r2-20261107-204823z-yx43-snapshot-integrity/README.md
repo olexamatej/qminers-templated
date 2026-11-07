@@ -11,10 +11,10 @@ Stav práce přebíráme z [evidence kampaně](../../research/yx_20261107/runtim
 
 | Fáze | Stav |
 | --- | --- |
-| Příprava | Čeká |
-| Měření | Čeká |
-| Vyhodnocení | Čeká |
-| Začlenění | Čeká |
+| Příprava | [Hotovo](../../research/yx_20261107/audit.json) |
+| Měření | [Hotovo](../../research/yx_20261107/audit.json) |
+| Vyhodnocení | [Hotovo](../../research/yx_20261107/audit.json) |
+| Začlenění | [Začleněno](../../research/yx_20261107/CHECKPOINT.md) |
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
@@ -50,3 +50,9 @@ Not run at registration. Decision pending; no family-wide conclusion is implied 
 | UTC / attempt | Member / model / effort | Action | Outcome |
 | --- | --- | --- | --- |
 | 2026-11-07T20:48:23.639021+00:00 / registration | LufyCZ / gpt-6-astra / xhigh | Reserve user ID and freeze stated scope | not run |
+
+### Audit checkpoint
+
+Mechanical scope supported: existing snapshot/geometry tests pass, plus the new future-perturbation and fold-label containment test. Default label horizon is 5s at 1s sampling; 1s needs explicit horizon=1. The feature whitelist excludes provenance/targets. No snapshot-compatible model was fitted and no augmentation economic effect was measured; Yx44–46/55 remain not evaluated. Snapshot order counts/volumes cannot supply original HB8 event/ID flow features. Time/path changes require re-label, and each fold/config needs a unique output path.
+
+Evidence: [audit.json](../../research/yx_20261107/audit.json), [mechanical tests](../../tests/test_yx_campaign.py). Decision: archive this technical evidence; economic family claims remain untested.

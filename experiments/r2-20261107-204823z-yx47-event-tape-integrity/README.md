@@ -11,10 +11,10 @@ Stav práce přebíráme z [evidence kampaně](../../research/yx_20261107/runtim
 
 | Fáze | Stav |
 | --- | --- |
-| Příprava | Čeká |
-| Měření | Čeká |
-| Vyhodnocení | Čeká |
-| Začlenění | Čeká |
+| Příprava | [Hotovo](../../research/yx_20261107/audit.json) |
+| Měření | [Hotovo](../../research/yx_20261107/audit.json) |
+| Vyhodnocení | [Hotovo](../../research/yx_20261107/audit.json) |
+| Začlenění | [Začleněno](../../research/yx_20261107/CHECKPOINT.md) |
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
@@ -50,3 +50,9 @@ Not run at registration. Decision pending; no family-wide conclusion is implied 
 | UTC / attempt | Member / model / effort | Action | Outcome |
 | --- | --- | --- | --- |
 | 2026-11-07T20:48:23.639021+00:00 / registration | LufyCZ / gpt-6-astra / xhigh | Reserve user ID and freeze stated scope | not run |
+
+### Audit checkpoint
+
+Mechanical scope supported by existing native fixture contracts: original FIFO/trades/callbacks, compressed latency, initial bootstrap, ID incarnation remapping and unknown cancel preservation. The existing generator is reused unchanged. No Round 1 market replay and no new R2 economic synthetic stress was run here. R2 generation must specify --train-end 3600 (or fit-prefix cutoff), and strategy start_us=1 excludes bootstrap trading. G size scaling includes marketable LIMIT; F does not cover all aggression. Yx48–57 are not implemented by this integrity test.
+
+Evidence: [audit.json](../../research/yx_20261107/audit.json), [mechanical tests](../../tests/test_yx_campaign.py). Decision: archive this technical evidence; economic family claims remain untested.

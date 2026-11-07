@@ -87,8 +87,8 @@ def comparison_context(request, outcome):
     if request.get('evaluation'):
         plan = request['evaluation']
         execution_modules = {'experiment.py', 'build_native.py', 'experiment_tools/evaluation.py',
-                             'experiment_tools/hb25.py', 'experiment_tools/time_splits.py',
-                             'experiment_tools/execution_observer.py',
+                             'experiment_tools/hb25.py', 'experiment_tools/hb8.py', 'experiment_tools/tox.py', 'experiment_tools/cache.py', 'experiment_tools/time_splits.py',
+                             'experiment_tools/execution_observer.py', 'experiment_tools/forecast_observer.py',
                              'experiment_tools/runner.py'}
         execution_source = {k: v for k, v in request['candidate']['source_sha256'].items()
                             if k.startswith('simulator/') or k in execution_modules}
