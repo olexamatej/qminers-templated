@@ -1,0 +1,9 @@
+Time,Operation,OrderId,Side,Volume,Price,Lifespan
+0,Insert,bid,B,2,99,G
+0,Insert,ask,A,2,101,G
+0.006,Insert,clock,B,1,1,F
+0.008,Insert,sell,A,3,99,F
+0.014,Insert,bid2,B,3,99,G
+0.020,Insert,buy,B,3,101,F
+0.026,Insert,ask2,A,3,101,G
+0.032,Insert,clock2,B,1,1,F
