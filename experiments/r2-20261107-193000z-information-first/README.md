@@ -358,3 +358,6 @@ Nový výslovný pokyn uživatele otevírá celou veřejnou R2 `[67,5999996014)`
 Návrh budoucího continuous benchmarku pro R2-refit kohortu: stejný HB25 fit na celém train `[67,3600000000)` pro kandidáta i baseline, poté souvislý účet přes celou pásku. Fit prefix bude in-sample; budoucí OOS fold váhy se do něj nepřenášejí. Toto je plán, nikoli provedené měření. Konkrétní požadavek vlastníkovi runneru je [issue #2](https://github.com/olexamatej/qminers-templated/issues/2); koordinaci následné podpory přebírá jeden infrastrukturní vlastník.
 
 Aktuální integrace uchovává celé information-first i jump-risk historie přes `--no-ff`; vlastní původní větve jsou také uložené na remote. Nová implementační práce IFJ fit adaptéru bude oddělená a žádné staré výsledky zde nepřeznačí na IFJ benchmark.
+
+
+**Novější pokyn uživatele: full replay odložen.** Dřívější výjimka a reporting zůstávají v evidenci, ale full/continuous mód se nyní neimplementuje a nové full joby se nespouštějí. Chybějící PnL zůstává unavailable. Požadavek issue #2 byl uzavřen jako odložený. IFJ prefix-fit adaptér pokračuje nezávisle pro stávajících pět train WF foldů.

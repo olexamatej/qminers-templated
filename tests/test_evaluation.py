@@ -320,6 +320,13 @@ class Evaluation(unittest.TestCase):
 
     def test_complete_hb8_recipe_archives_all_experts_for_each_reset_fold(self):
         source = (fixtures.PROJECT/'strategies/hybrid_mm_hb8.py').read_text()
+        self._verify_complete_hb8_fit(source, 'hb8-ols-v1', {})
+
+    def test_normalized_hb8_recipe_runs_all_folds_with_transformed_artifact(self):
+        source = (fixtures.PROJECT/'experiments/r2-20261107-211854z-zx7-flow-ewma/strategy.py').read_text()
+        self._verify_complete_hb8_fit(source, 'hb8-flow-ewma-v1', {'flow_normalize': True})
+
+    def _verify_complete_hb8_fit(self, source, recipe, params):
         self.strategy.write_text(source)
         rows = ['Time,Operation,OrderId,Side,Volume,Price,Lifespan',
                 '0,Insert,b,B,200,99,G', '0.000067,Insert,a,A,150,100,G']
@@ -329,11 +336,14 @@ class Evaluation(unittest.TestCase):
                          for name,a,b in [('train',0,40000000),('validation',40000000,42000000),
                                           ('check',42000000,44000001)]]
         self.register()
-        run = self.evaluate(spec=EvaluationSpec(fit='hb8-ols-v1'))
+        self.store.add_candidate({'candidate':'C002','hypothesis_revision':'H001-r1',
+            'dataset':self.dataset.id,'strategy':'strategies/probe.py','params':params})
+        self.config = self.store.base/'configs/C002.json'
+        run = self.evaluate(spec=EvaluationSpec(fit=recipe))
         self.assertEqual(self.outcome(run)['status'], 'completed', self.outcome(run))
         for number in range(1,6):
             fitted = read_json(self.store.run_dir(run)/f'folds/{number}/fit.json')
-            self.assertEqual(fitted['mode'],'hb8-ols-v1')
+            self.assertEqual(fitted['mode'],recipe)
             self.assertEqual(len(fitted['weights']['U_ECOEF']),105)
             self.assertLess(fitted['information_end_us'],fitted['fold']['validation'][0])
             self.assertEqual(fitted['information_start_us'],0)

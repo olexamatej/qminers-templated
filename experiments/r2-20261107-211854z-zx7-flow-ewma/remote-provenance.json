@@ -1,0 +1,7 @@
+{
+  "source_commit": "ace3e13ea83f16fef06f09e56d88d15e1b2294bc",
+  "bundle_sha256": "0cee857db2eeeb0e4008fd04ae688b66756b13d91ae6b54d3aa8aad0c10863c4",
+  "slurm_allocation": "50934",
+  "remote_directory": "/scratch/project/atr-26-7/xwitpe00/qminers-runner/zx/r2-20261107-211854z-zx7-flow-ewma",
+  "command": "python3 launch.py; existing runner sandbox_command + srun; bootstrap invokes experiment.py"
+}
