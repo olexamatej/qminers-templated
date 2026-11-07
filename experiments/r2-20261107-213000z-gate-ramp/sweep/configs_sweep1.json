@@ -1,0 +1,14 @@
+[
+  {"name": "ramp5M_c0",   "params": {"EDGE2": 1.0, "RAMP_US": 5000000,  "RAMP_CAP0": 0}},
+  {"name": "ramp5M_c25",  "params": {"EDGE2": 1.0, "RAMP_US": 5000000,  "RAMP_CAP0": 25}},
+  {"name": "ramp5M_c50",  "params": {"EDGE2": 1.0, "RAMP_US": 5000000,  "RAMP_CAP0": 50}},
+  {"name": "ramp15M_c0",  "params": {"EDGE2": 1.0, "RAMP_US": 15000000, "RAMP_CAP0": 0}},
+  {"name": "ramp15M_c25", "params": {"EDGE2": 1.0, "RAMP_US": 15000000, "RAMP_CAP0": 25}},
+  {"name": "ramp15M_c50", "params": {"EDGE2": 1.0, "RAMP_US": 15000000, "RAMP_CAP0": 50}},
+  {"name": "ramp30M_c0",  "params": {"EDGE2": 1.0, "RAMP_US": 30000000, "RAMP_CAP0": 0}},
+  {"name": "ramp30M_c25", "params": {"EDGE2": 1.0, "RAMP_US": 30000000, "RAMP_CAP0": 25}},
+  {"name": "ramp30M_c50", "params": {"EDGE2": 1.0, "RAMP_US": 30000000, "RAMP_CAP0": 50}},
+  {"name": "ramp60M_c0",  "params": {"EDGE2": 1.0, "RAMP_US": 60000000, "RAMP_CAP0": 0}},
+  {"name": "ramp60M_c25", "params": {"EDGE2": 1.0, "RAMP_US": 60000000, "RAMP_CAP0": 25}},
+  {"name": "ramp60M_c50", "params": {"EDGE2": 1.0, "RAMP_US": 60000000, "RAMP_CAP0": 50}}
+]
