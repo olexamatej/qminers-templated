@@ -1,0 +1,58 @@
+{
+  "utc": "2026-11-07T21:10:08.374171+00:00",
+  "model": "gpt-6.1-sol",
+  "effort": "high",
+  "processes": [
+    {
+      "pid": 196648,
+      "ppid": 196645,
+      "args": "python3 batch.py jobs_a1cal.json 8"
+    },
+    {
+      "pid": 208422,
+      "ppid": 196648,
+      "args": "/home/dev/.t3/worktrees/qminers-templated/research-r2-information-first/.venv/bin/python /home/dev/.t3/worktrees/qminers-templated/t3-25f8ba54/research/r2_opus_e_k1_20261107/run.py {\"MAX_IMPROVE\": 1, \"NOFLIP_HI\": 0, \"PL_P2\": 0.05, \"PL_PV\": 0.55, \"PL_SEED\": 14} wf 3 /home/dev/.t3/worktrees/qminers-templated/t3-25f8ba54/research/r2_opus_e_k1_20261107/results/a1c_0.05_0.55_s14__wf3.json"
+    },
+    {
+      "pid": 208473,
+      "ppid": 196648,
+      "args": "/home/dev/.t3/worktrees/qminers-templated/research-r2-information-first/.venv/bin/python /home/dev/.t3/worktrees/qminers-templated/t3-25f8ba54/research/r2_opus_e_k1_20261107/run.py {\"MAX_IMPROVE\": 1, \"NOFLIP_HI\": 0, \"PL_P2\": 0.05, \"PL_PV\": 0.55, \"PL_SEED\": 14} wf 4 /home/dev/.t3/worktrees/qminers-templated/t3-25f8ba54/research/r2_opus_e_k1_20261107/results/a1c_0.05_0.55_s14__wf4.json"
+    },
+    {
+      "pid": 208517,
+      "ppid": 196648,
+      "args": "/home/dev/.t3/worktrees/qminers-templated/research-r2-information-first/.venv/bin/python /home/dev/.t3/worktrees/qminers-templated/t3-25f8ba54/research/r2_opus_e_k1_20261107/run.py {\"MAX_IMPROVE\": 1, \"NOFLIP_HI\": 0, \"PL_P2\": 0.05, \"PL_PV\": 0.55, \"PL_SEED\": 14} wf 5 /home/dev/.t3/worktrees/qminers-templated/t3-25f8ba54/research/r2_opus_e_k1_20261107/results/a1c_0.05_0.55_s14__wf5.json"
+    },
+    {
+      "pid": 208540,
+      "ppid": 196648,
+      "args": "/home/dev/.t3/worktrees/qminers-templated/research-r2-information-first/.venv/bin/python /home/dev/.t3/worktrees/qminers-templated/t3-25f8ba54/research/r2_opus_e_k1_20261107/run.py {\"MAX_IMPROVE\": 1, \"NOFLIP_HI\": 0, \"PL_P2\": 0.05, \"PL_PV\": 0.55, \"PL_SEED\": 15} wf 1 /home/dev/.t3/worktrees/qminers-templated/t3-25f8ba54/research/r2_opus_e_k1_20261107/results/a1c_0.05_0.55_s15__wf1.json"
+    },
+    {
+      "pid": 208565,
+      "ppid": 196648,
+      "args": "/home/dev/.t3/worktrees/qminers-templated/research-r2-information-first/.venv/bin/python /home/dev/.t3/worktrees/qminers-templated/t3-25f8ba54/research/r2_opus_e_k1_20261107/run.py {\"MAX_IMPROVE\": 1, \"NOFLIP_HI\": 0, \"PL_P2\": 0.05, \"PL_PV\": 0.55, \"PL_SEED\": 15} wf 2 /home/dev/.t3/worktrees/qminers-templated/t3-25f8ba54/research/r2_opus_e_k1_20261107/results/a1c_0.05_0.55_s15__wf2.json"
+    },
+    {
+      "pid": 208729,
+      "ppid": 196648,
+      "args": "/home/dev/.t3/worktrees/qminers-templated/research-r2-information-first/.venv/bin/python /home/dev/.t3/worktrees/qminers-templated/t3-25f8ba54/research/r2_opus_e_k1_20261107/run.py {\"MAX_IMPROVE\": 1, \"NOFLIP_HI\": 0, \"PL_P2\": 0.05, \"PL_PV\": 0.55, \"PL_SEED\": 15} wf 3 /home/dev/.t3/worktrees/qminers-templated/t3-25f8ba54/research/r2_opus_e_k1_20261107/results/a1c_0.05_0.55_s15__wf3.json"
+    },
+    {
+      "pid": 209143,
+      "ppid": 196648,
+      "args": "/home/dev/.t3/worktrees/qminers-templated/research-r2-information-first/.venv/bin/python /home/dev/.t3/worktrees/qminers-templated/t3-25f8ba54/research/r2_opus_e_k1_20261107/run.py {\"MAX_IMPROVE\": 1, \"NOFLIP_HI\": 0, \"PL_P2\": 0.05, \"PL_PV\": 0.55, \"PL_SEED\": 15} wf 4 /home/dev/.t3/worktrees/qminers-templated/t3-25f8ba54/research/r2_opus_e_k1_20261107/results/a1c_0.05_0.55_s15__wf4.json"
+    },
+    {
+      "pid": 209350,
+      "ppid": 196648,
+      "args": "/home/dev/.t3/worktrees/qminers-templated/research-r2-information-first/.venv/bin/python /home/dev/.t3/worktrees/qminers-templated/t3-25f8ba54/research/r2_opus_e_k1_20261107/run.py {\"MAX_IMPROVE\": 1, \"NOFLIP_HI\": 0, \"PL_P2\": 0.05, \"PL_PV\": 0.55, \"PL_SEED\": 15} wf 5 /home/dev/.t3/worktrees/qminers-templated/t3-25f8ba54/research/r2_opus_e_k1_20261107/results/a1c_0.05_0.55_s15__wf5.json"
+    },
+    {
+      "pid": 209384,
+      "ppid": 868411,
+      "args": "/bin/bash -c python3 - <<'PY' import subprocess,json,os,signal,pathlib,datetime rows=[] for ln in subprocess.check_output(['ps','-eo','pid=,ppid=,args='],text=True).splitlines():  a=ln.strip().split(None,2)  if len(a)<3:continue  pid,ppid,args=a  if args=='python3 batch.py jobs_a1cal.json 8' or ('/.venv/bin/python ' in args and '/r2_opus_e_k1_20261107/run.py ' in args):rows.append(dict(pid=int(pid),ppid=int(ppid),args=args)) p=pathlib.Path('/home/dev/.t3/worktrees/qminers-templated/t3-25f8ba54/research/r2_opus_e_k1_20261107/results/dispatch_stop.json') p.write_text(json.dumps({'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'model':'gpt-6.1-sol','effort':'high','processes':rows,'action':'SIGTERM dispatcher only; active workers preserved'},indent=2)) print(json.dumps(rows,indent=2)) for r in rows:  if r['args']=='python3 batch.py jobs_a1cal.json 8':os.kill(r['pid'],signal.SIGTERM);print('Stopped dispatcher only',r['pid']) PY"
+    }
+  ],
+  "action": "SIGTERM dispatcher only; active workers preserved"
+}
