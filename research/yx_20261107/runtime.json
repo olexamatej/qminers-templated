@@ -1,0 +1,883 @@
+{
+  "version": 1,
+  "dataset": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+  "created_utc": "2026-11-07T20:48:23.639021+00:00",
+  "attribution": {
+    "member": "LufyCZ",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "xhigh"
+  },
+  "experiment_ids": {
+    "Yx1": "r2-20261107-204823z-yx1-audit",
+    "Yx2": "r2-20261107-204823z-yx2-measurement-contract",
+    "Yx3": "r2-20261107-204823z-yx3-early-crash",
+    "Yx4": "r2-20261107-204823z-yx4-regime-attribution",
+    "Yx5": "r2-20261107-204823z-yx5-forecast-scale",
+    "Yx6": "r2-20261107-204823z-yx6-execution-stress",
+    "Yx7": "r2-20261107-204823z-yx7-vol-hurdle",
+    "Yx8": "r2-20261107-204823z-yx8-forecast-hurdle",
+    "Yx9": "r2-20261107-204823z-yx9-hybrid-hurdle",
+    "Yx10": "r2-20261107-204823z-yx10-logistic-takes",
+    "Yx11": "r2-20261107-204823z-yx11-quantile-takes",
+    "Yx12": "r2-20261107-204823z-yx12-distribution-table",
+    "Yx13": "r2-20261107-204823z-yx13-edge-sizing",
+    "Yx14": "r2-20261107-204823z-yx14-confidence-sizing",
+    "Yx15": "r2-20261107-204823z-yx15-deep-ioc",
+    "Yx16": "r2-20261107-204823z-yx16-persistence-cooldown",
+    "Yx17": "r2-20261107-204823z-yx17-freshness",
+    "Yx18": "r2-20261107-204823z-yx18-pending-risk",
+    "Yx19": "r2-20261107-204823z-yx19-feature-ablation",
+    "Yx20": "r2-20261107-204823z-yx20-fixed-u-mix",
+    "Yx21": "r2-20261107-204823z-yx21-adaptive-blend",
+    "Yx22": "r2-20261107-204823z-yx22-skill-gain",
+    "Yx23": "r2-20261107-204823z-yx23-robust-gain",
+    "Yx24": "r2-20261107-204823z-yx24-three-experts",
+    "Yx25": "r2-20261107-204823z-yx25-expert-warmup",
+    "Yx26": "r2-20261107-204823z-yx26-robust-target",
+    "Yx27": "r2-20261107-204823z-yx27-rolling-refit",
+    "Yx28": "r2-20261107-204823z-yx28-recursive-fit",
+    "Yx29": "r2-20261107-204823z-yx29-conditional-fair",
+    "Yx30": "r2-20261107-204823z-yx30-toxic-l2",
+    "Yx31": "r2-20261107-204823z-yx31-entry-interval",
+    "Yx32": "r2-20261107-204823z-yx32-entry-shift",
+    "Yx33": "r2-20261107-204823z-yx33-passive-ladder",
+    "Yx34": "r2-20261107-204823z-yx34-asymmetric-ladder",
+    "Yx35": "r2-20261107-204823z-yx35-conditional-capacity",
+    "Yx36": "r2-20261107-204823z-yx36-inventory-target",
+    "Yx37": "r2-20261107-204823z-yx37-conditional-unwind",
+    "Yx38": "r2-20261107-204823z-yx38-online-hurdle",
+    "Yx39": "r2-20261107-204823z-yx39-bandit",
+    "Yx40": "r2-20261107-204823z-yx40-disagreement-gate",
+    "Yx41": "r2-20261107-204823z-yx41-uncertainty",
+    "Yx42": "r2-20261107-204823z-yx42-policy-scheduler",
+    "Yx43": "r2-20261107-204823z-yx43-snapshot-integrity",
+    "Yx44": "r2-20261107-204823z-yx44-snapshot-augmentation",
+    "Yx45": "r2-20261107-204823z-yx45-volume-augmentation",
+    "Yx46": "r2-20261107-204823z-yx46-path-time-augmentation",
+    "Yx47": "r2-20261107-204823z-yx47-event-tape-integrity",
+    "Yx48": "r2-20261107-204823z-yx48-event-block-bootstrap",
+    "Yx49": "r2-20261107-204823z-yx49-queue-reactive-generator",
+    "Yx50": "r2-20261107-204823z-yx50-directional-stresses",
+    "Yx51": "r2-20261107-204823z-yx51-liquidity-stresses",
+    "Yx52": "r2-20261107-204823z-yx52-regime-transitions",
+    "Yx53": "r2-20261107-204823z-yx53-generator-fidelity",
+    "Yx54": "r2-20261107-204823z-yx54-synthetic-ranking",
+    "Yx55": "r2-20261107-204823z-yx55-synthetic-training",
+    "Yx56": "r2-20261107-204823z-yx56-synthetic-confirmation",
+    "Yx57": "r2-20261107-204823z-yx57-reactive-agents",
+    "Yx58": "r2-20261107-204823z-yx58-synthetic-verdict",
+    "Yx59": "r2-20261107-204823z-yx59-method-ranking",
+    "Yx60": "r2-20261107-204823z-yx60-composition",
+    "Yx61": "r2-20261107-204823z-yx61-frozen-artifact"
+  },
+  "nodes": {
+    "Yx1.prepare": {
+      "state": "planned"
+    },
+    "Yx1.measure": {
+      "state": "planned"
+    },
+    "Yx1.evaluate": {
+      "state": "planned"
+    },
+    "Yx1.integrate": {
+      "state": "planned"
+    },
+    "Yx2.prepare": {
+      "state": "planned"
+    },
+    "Yx2.measure": {
+      "state": "planned"
+    },
+    "Yx2.evaluate": {
+      "state": "planned"
+    },
+    "Yx2.integrate": {
+      "state": "planned"
+    },
+    "Yx3.prepare": {
+      "state": "planned"
+    },
+    "Yx3.measure": {
+      "state": "planned"
+    },
+    "Yx3.evaluate": {
+      "state": "planned"
+    },
+    "Yx3.integrate": {
+      "state": "planned"
+    },
+    "Yx4.prepare": {
+      "state": "planned"
+    },
+    "Yx4.measure": {
+      "state": "planned"
+    },
+    "Yx4.evaluate": {
+      "state": "planned"
+    },
+    "Yx4.integrate": {
+      "state": "planned"
+    },
+    "Yx5.prepare": {
+      "state": "planned"
+    },
+    "Yx5.measure": {
+      "state": "planned"
+    },
+    "Yx5.evaluate": {
+      "state": "planned"
+    },
+    "Yx5.integrate": {
+      "state": "planned"
+    },
+    "Yx6.prepare": {
+      "state": "planned"
+    },
+    "Yx6.measure": {
+      "state": "planned"
+    },
+    "Yx6.evaluate": {
+      "state": "planned"
+    },
+    "Yx6.integrate": {
+      "state": "planned"
+    },
+    "Yx7.prepare": {
+      "state": "planned"
+    },
+    "Yx7.measure": {
+      "state": "planned"
+    },
+    "Yx7.evaluate": {
+      "state": "planned"
+    },
+    "Yx7.integrate": {
+      "state": "planned"
+    },
+    "Yx8.prepare": {
+      "state": "planned"
+    },
+    "Yx8.measure": {
+      "state": "planned"
+    },
+    "Yx8.evaluate": {
+      "state": "planned"
+    },
+    "Yx8.integrate": {
+      "state": "planned"
+    },
+    "Yx9.prepare": {
+      "state": "planned"
+    },
+    "Yx9.measure": {
+      "state": "planned"
+    },
+    "Yx9.evaluate": {
+      "state": "planned"
+    },
+    "Yx9.integrate": {
+      "state": "planned"
+    },
+    "Yx10.prepare": {
+      "state": "planned"
+    },
+    "Yx10.measure": {
+      "state": "planned"
+    },
+    "Yx10.evaluate": {
+      "state": "planned"
+    },
+    "Yx10.integrate": {
+      "state": "planned"
+    },
+    "Yx11.prepare": {
+      "state": "planned"
+    },
+    "Yx11.measure": {
+      "state": "planned"
+    },
+    "Yx11.evaluate": {
+      "state": "planned"
+    },
+    "Yx11.integrate": {
+      "state": "planned"
+    },
+    "Yx12.prepare": {
+      "state": "planned"
+    },
+    "Yx12.measure": {
+      "state": "planned"
+    },
+    "Yx12.evaluate": {
+      "state": "planned"
+    },
+    "Yx12.integrate": {
+      "state": "planned"
+    },
+    "Yx13.prepare": {
+      "state": "planned"
+    },
+    "Yx13.measure": {
+      "state": "planned"
+    },
+    "Yx13.evaluate": {
+      "state": "planned"
+    },
+    "Yx13.integrate": {
+      "state": "planned"
+    },
+    "Yx14.prepare": {
+      "state": "planned"
+    },
+    "Yx14.measure": {
+      "state": "planned"
+    },
+    "Yx14.evaluate": {
+      "state": "planned"
+    },
+    "Yx14.integrate": {
+      "state": "planned"
+    },
+    "Yx15.prepare": {
+      "state": "planned"
+    },
+    "Yx15.measure": {
+      "state": "planned"
+    },
+    "Yx15.evaluate": {
+      "state": "planned"
+    },
+    "Yx15.integrate": {
+      "state": "planned"
+    },
+    "Yx16.prepare": {
+      "state": "planned"
+    },
+    "Yx16.measure": {
+      "state": "planned"
+    },
+    "Yx16.evaluate": {
+      "state": "planned"
+    },
+    "Yx16.integrate": {
+      "state": "planned"
+    },
+    "Yx17.prepare": {
+      "state": "planned"
+    },
+    "Yx17.measure": {
+      "state": "planned"
+    },
+    "Yx17.evaluate": {
+      "state": "planned"
+    },
+    "Yx17.integrate": {
+      "state": "planned"
+    },
+    "Yx18.prepare": {
+      "state": "planned"
+    },
+    "Yx18.measure": {
+      "state": "planned"
+    },
+    "Yx18.evaluate": {
+      "state": "planned"
+    },
+    "Yx18.integrate": {
+      "state": "planned"
+    },
+    "Yx19.prepare": {
+      "state": "planned"
+    },
+    "Yx19.measure": {
+      "state": "planned"
+    },
+    "Yx19.evaluate": {
+      "state": "planned"
+    },
+    "Yx19.integrate": {
+      "state": "planned"
+    },
+    "Yx20.prepare": {
+      "state": "planned"
+    },
+    "Yx20.measure": {
+      "state": "planned"
+    },
+    "Yx20.evaluate": {
+      "state": "planned"
+    },
+    "Yx20.integrate": {
+      "state": "planned"
+    },
+    "Yx21.prepare": {
+      "state": "planned"
+    },
+    "Yx21.measure": {
+      "state": "planned"
+    },
+    "Yx21.evaluate": {
+      "state": "planned"
+    },
+    "Yx21.integrate": {
+      "state": "planned"
+    },
+    "Yx22.prepare": {
+      "state": "planned"
+    },
+    "Yx22.measure": {
+      "state": "planned"
+    },
+    "Yx22.evaluate": {
+      "state": "planned"
+    },
+    "Yx22.integrate": {
+      "state": "planned"
+    },
+    "Yx23.prepare": {
+      "state": "planned"
+    },
+    "Yx23.measure": {
+      "state": "planned"
+    },
+    "Yx23.evaluate": {
+      "state": "planned"
+    },
+    "Yx23.integrate": {
+      "state": "planned"
+    },
+    "Yx24.prepare": {
+      "state": "planned"
+    },
+    "Yx24.measure": {
+      "state": "planned"
+    },
+    "Yx24.evaluate": {
+      "state": "planned"
+    },
+    "Yx24.integrate": {
+      "state": "planned"
+    },
+    "Yx25.prepare": {
+      "state": "planned"
+    },
+    "Yx25.measure": {
+      "state": "planned"
+    },
+    "Yx25.evaluate": {
+      "state": "planned"
+    },
+    "Yx25.integrate": {
+      "state": "planned"
+    },
+    "Yx26.prepare": {
+      "state": "planned"
+    },
+    "Yx26.measure": {
+      "state": "planned"
+    },
+    "Yx26.evaluate": {
+      "state": "planned"
+    },
+    "Yx26.integrate": {
+      "state": "planned"
+    },
+    "Yx27.prepare": {
+      "state": "planned"
+    },
+    "Yx27.measure": {
+      "state": "planned"
+    },
+    "Yx27.evaluate": {
+      "state": "planned"
+    },
+    "Yx27.integrate": {
+      "state": "planned"
+    },
+    "Yx28.prepare": {
+      "state": "planned"
+    },
+    "Yx28.measure": {
+      "state": "planned"
+    },
+    "Yx28.evaluate": {
+      "state": "planned"
+    },
+    "Yx28.integrate": {
+      "state": "planned"
+    },
+    "Yx29.prepare": {
+      "state": "planned"
+    },
+    "Yx29.measure": {
+      "state": "planned"
+    },
+    "Yx29.evaluate": {
+      "state": "planned"
+    },
+    "Yx29.integrate": {
+      "state": "planned"
+    },
+    "Yx30.prepare": {
+      "state": "planned"
+    },
+    "Yx30.measure": {
+      "state": "planned"
+    },
+    "Yx30.evaluate": {
+      "state": "planned"
+    },
+    "Yx30.integrate": {
+      "state": "planned"
+    },
+    "Yx31.prepare": {
+      "state": "planned"
+    },
+    "Yx31.measure": {
+      "state": "planned"
+    },
+    "Yx31.evaluate": {
+      "state": "planned"
+    },
+    "Yx31.integrate": {
+      "state": "planned"
+    },
+    "Yx32.prepare": {
+      "state": "planned"
+    },
+    "Yx32.measure": {
+      "state": "planned"
+    },
+    "Yx32.evaluate": {
+      "state": "planned"
+    },
+    "Yx32.integrate": {
+      "state": "planned"
+    },
+    "Yx33.prepare": {
+      "state": "planned"
+    },
+    "Yx33.measure": {
+      "state": "planned"
+    },
+    "Yx33.evaluate": {
+      "state": "planned"
+    },
+    "Yx33.integrate": {
+      "state": "planned"
+    },
+    "Yx34.prepare": {
+      "state": "planned"
+    },
+    "Yx34.measure": {
+      "state": "planned"
+    },
+    "Yx34.evaluate": {
+      "state": "planned"
+    },
+    "Yx34.integrate": {
+      "state": "planned"
+    },
+    "Yx35.prepare": {
+      "state": "planned"
+    },
+    "Yx35.measure": {
+      "state": "planned"
+    },
+    "Yx35.evaluate": {
+      "state": "planned"
+    },
+    "Yx35.integrate": {
+      "state": "planned"
+    },
+    "Yx36.prepare": {
+      "state": "planned"
+    },
+    "Yx36.measure": {
+      "state": "planned"
+    },
+    "Yx36.evaluate": {
+      "state": "planned"
+    },
+    "Yx36.integrate": {
+      "state": "planned"
+    },
+    "Yx37.prepare": {
+      "state": "planned"
+    },
+    "Yx37.measure": {
+      "state": "planned"
+    },
+    "Yx37.evaluate": {
+      "state": "planned"
+    },
+    "Yx37.integrate": {
+      "state": "planned"
+    },
+    "Yx38.prepare": {
+      "state": "planned"
+    },
+    "Yx38.measure": {
+      "state": "planned"
+    },
+    "Yx38.evaluate": {
+      "state": "planned"
+    },
+    "Yx38.integrate": {
+      "state": "planned"
+    },
+    "Yx39.prepare": {
+      "state": "planned"
+    },
+    "Yx39.measure": {
+      "state": "planned"
+    },
+    "Yx39.evaluate": {
+      "state": "planned"
+    },
+    "Yx39.integrate": {
+      "state": "planned"
+    },
+    "Yx40.prepare": {
+      "state": "planned"
+    },
+    "Yx40.measure": {
+      "state": "planned"
+    },
+    "Yx40.evaluate": {
+      "state": "planned"
+    },
+    "Yx40.integrate": {
+      "state": "planned"
+    },
+    "Yx41.prepare": {
+      "state": "planned"
+    },
+    "Yx41.measure": {
+      "state": "planned"
+    },
+    "Yx41.evaluate": {
+      "state": "planned"
+    },
+    "Yx41.integrate": {
+      "state": "planned"
+    },
+    "Yx42.prepare": {
+      "state": "planned"
+    },
+    "Yx42.measure": {
+      "state": "planned"
+    },
+    "Yx42.evaluate": {
+      "state": "planned"
+    },
+    "Yx42.integrate": {
+      "state": "planned"
+    },
+    "Yx43.prepare": {
+      "state": "planned"
+    },
+    "Yx43.measure": {
+      "state": "planned"
+    },
+    "Yx43.evaluate": {
+      "state": "planned"
+    },
+    "Yx43.integrate": {
+      "state": "planned"
+    },
+    "Yx44.prepare": {
+      "state": "planned"
+    },
+    "Yx44.measure": {
+      "state": "planned"
+    },
+    "Yx44.evaluate": {
+      "state": "planned"
+    },
+    "Yx44.integrate": {
+      "state": "planned"
+    },
+    "Yx45.prepare": {
+      "state": "planned"
+    },
+    "Yx45.measure": {
+      "state": "planned"
+    },
+    "Yx45.evaluate": {
+      "state": "planned"
+    },
+    "Yx45.integrate": {
+      "state": "planned"
+    },
+    "Yx46.prepare": {
+      "state": "planned"
+    },
+    "Yx46.measure": {
+      "state": "planned"
+    },
+    "Yx46.evaluate": {
+      "state": "planned"
+    },
+    "Yx46.integrate": {
+      "state": "planned"
+    },
+    "Yx47.prepare": {
+      "state": "planned"
+    },
+    "Yx47.measure": {
+      "state": "planned"
+    },
+    "Yx47.evaluate": {
+      "state": "planned"
+    },
+    "Yx47.integrate": {
+      "state": "planned"
+    },
+    "Yx48.prepare": {
+      "state": "planned"
+    },
+    "Yx48.measure": {
+      "state": "planned"
+    },
+    "Yx48.evaluate": {
+      "state": "planned"
+    },
+    "Yx48.integrate": {
+      "state": "planned"
+    },
+    "Yx49.prepare": {
+      "state": "planned"
+    },
+    "Yx49.measure": {
+      "state": "planned"
+    },
+    "Yx49.evaluate": {
+      "state": "planned"
+    },
+    "Yx49.integrate": {
+      "state": "planned"
+    },
+    "Yx50.prepare": {
+      "state": "planned"
+    },
+    "Yx50.measure": {
+      "state": "planned"
+    },
+    "Yx50.evaluate": {
+      "state": "planned"
+    },
+    "Yx50.integrate": {
+      "state": "planned"
+    },
+    "Yx51.prepare": {
+      "state": "planned"
+    },
+    "Yx51.measure": {
+      "state": "planned"
+    },
+    "Yx51.evaluate": {
+      "state": "planned"
+    },
+    "Yx51.integrate": {
+      "state": "planned"
+    },
+    "Yx52.prepare": {
+      "state": "planned"
+    },
+    "Yx52.measure": {
+      "state": "planned"
+    },
+    "Yx52.evaluate": {
+      "state": "planned"
+    },
+    "Yx52.integrate": {
+      "state": "planned"
+    },
+    "Yx53.prepare": {
+      "state": "planned"
+    },
+    "Yx53.measure": {
+      "state": "planned"
+    },
+    "Yx53.evaluate": {
+      "state": "planned"
+    },
+    "Yx53.integrate": {
+      "state": "planned"
+    },
+    "Yx54.prepare": {
+      "state": "planned"
+    },
+    "Yx54.measure": {
+      "state": "planned"
+    },
+    "Yx54.evaluate": {
+      "state": "planned"
+    },
+    "Yx54.integrate": {
+      "state": "planned"
+    },
+    "Yx55.prepare": {
+      "state": "planned"
+    },
+    "Yx55.measure": {
+      "state": "planned"
+    },
+    "Yx55.evaluate": {
+      "state": "planned"
+    },
+    "Yx55.integrate": {
+      "state": "planned"
+    },
+    "Yx56.prepare": {
+      "state": "planned"
+    },
+    "Yx56.measure": {
+      "state": "planned"
+    },
+    "Yx56.evaluate": {
+      "state": "planned"
+    },
+    "Yx56.integrate": {
+      "state": "planned"
+    },
+    "Yx57.prepare": {
+      "state": "planned"
+    },
+    "Yx57.measure": {
+      "state": "planned"
+    },
+    "Yx57.evaluate": {
+      "state": "planned"
+    },
+    "Yx57.integrate": {
+      "state": "planned"
+    },
+    "Yx58.prepare": {
+      "state": "planned"
+    },
+    "Yx58.measure": {
+      "state": "planned"
+    },
+    "Yx58.evaluate": {
+      "state": "planned"
+    },
+    "Yx58.integrate": {
+      "state": "planned"
+    },
+    "Yx59.prepare": {
+      "state": "planned"
+    },
+    "Yx59.measure": {
+      "state": "planned"
+    },
+    "Yx59.evaluate": {
+      "state": "planned"
+    },
+    "Yx59.integrate": {
+      "state": "planned"
+    },
+    "Yx60.prepare": {
+      "state": "planned"
+    },
+    "Yx60.measure": {
+      "state": "planned"
+    },
+    "Yx60.evaluate": {
+      "state": "planned"
+    },
+    "Yx60.integrate": {
+      "state": "planned"
+    },
+    "Yx61.prepare": {
+      "state": "planned"
+    },
+    "Yx61.measure": {
+      "state": "planned"
+    },
+    "Yx61.evaluate": {
+      "state": "planned"
+    },
+    "Yx61.integrate": {
+      "state": "planned"
+    }
+  },
+  "budget": {
+    "campaign_main_limit": 400,
+    "subfamily_limit": 24,
+    "first_tranche_main": 45,
+    "allocation": {
+      "Yx1": 0,
+      "Yx2": 0,
+      "Yx3": 0,
+      "Yx4": 0,
+      "Yx5": 0,
+      "Yx6": 0,
+      "Yx7": 0,
+      "Yx8": 0,
+      "Yx9": 0,
+      "Yx10": 0,
+      "Yx11": 0,
+      "Yx12": 0,
+      "Yx13": 12,
+      "Yx14": 0,
+      "Yx15": 0,
+      "Yx16": 3,
+      "Yx17": 0,
+      "Yx18": 0,
+      "Yx19": 0,
+      "Yx20": 4,
+      "Yx21": 0,
+      "Yx22": 3,
+      "Yx23": 0,
+      "Yx24": 0,
+      "Yx25": 8,
+      "Yx26": 0,
+      "Yx27": 0,
+      "Yx28": 0,
+      "Yx29": 0,
+      "Yx30": 0,
+      "Yx31": 9,
+      "Yx32": 0,
+      "Yx33": 6,
+      "Yx34": 0,
+      "Yx35": 0,
+      "Yx36": 0,
+      "Yx37": 0,
+      "Yx38": 0,
+      "Yx39": 0,
+      "Yx40": 0,
+      "Yx41": 0,
+      "Yx42": 0,
+      "Yx43": 0,
+      "Yx44": 0,
+      "Yx45": 0,
+      "Yx46": 0,
+      "Yx47": 0,
+      "Yx48": 0,
+      "Yx49": 0,
+      "Yx50": 0,
+      "Yx51": 0,
+      "Yx52": 0,
+      "Yx53": 0,
+      "Yx54": 0,
+      "Yx55": 0,
+      "Yx56": 0,
+      "Yx57": 0,
+      "Yx58": 0,
+      "Yx59": 0,
+      "Yx60": 0,
+      "Yx61": 0
+    },
+    "unallocated_main_reserve": 355,
+    "controls_max": 9,
+    "early_crash_max": 3,
+    "forecast_stress_max": 8,
+    "candidate_workers": 4,
+    "fold_workers": 5,
+    "timeout_seconds": 900,
+    "rule": "First 45-candidate tranche is frozen before results. Remaining 355 require a recorded premeasurement allocation; no automatic widening."
+  }
+}
