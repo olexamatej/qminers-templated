@@ -21,6 +21,21 @@ curl --fail-with-body "$RUNNER_URL/jobs" \
   --data-binary @strategy.py
 ```
 
+Open `RUNNER_URL` in a browser for the live dashboard. It refreshes every two
+seconds with node CPU usage, per-thread activity, memory, load and saved jobs.
+The table scrolls within the screen; search or filter it, then select a job for
+its metadata, live fold progress, metrics, errors and available timing profiles.
+Pause stops refreshes while inspecting a row. CPU and memory describe the whole
+allocated node, including compilation and preparation, rather than one strategy.
+`GET /status` provides the same authenticated telemetry as JSON.
+
+The dashboard is a gateway on compute-node loopback port 8767. It proxies the
+unchanged upload/result API to the evaluator; deploying it does not restart jobs.
+The current allocation uses upstream 8766; fresh `start.sh` deployments use 8765.
+The latest evaluator code from main is copied for new uploads; existing frozen
+jobs retain their original code. Evaluation caches remain isolated per upload;
+this deployment does not mount a writable cache shared by uploaded strategies.
+
 The response is HTTP 202 with `job` and `poll`. Read the result with:
 
 ```sh
@@ -29,8 +44,11 @@ curl --fail-with-body "$RUNNER_URL/health"
 ```
 
 Poll until `outcome.status` becomes `completed` or `failed`. Completed results
-include aggregate metrics and each fold's metrics. One evaluation runs at a time;
-HTTP 409 means retry later. Files must be valid Python and at most 1 MiB. Missing
+include aggregate metrics and each fold's metrics. Up to 32 evaluations run at a
+time, with five fold workers each (160 fold processes on the 192-CPU node).
+HTTP 409 means all 32 slots are occupied; retry later. `/health` reports
+`active_evaluations` and `max_parallel_evaluations`. Files must be valid Python
+and at most 1 MiB. Missing
 attribution or hypothesis headers return 400. Keep the URL secret: anyone holding
 it can execute a strategy and read results by job ID. Do not put it in Git.
 
@@ -49,6 +67,8 @@ containing `repo/` (this source plus `data/round2.csv.gz`), `tools/cloudflared`,
 must also live under `runtime/`, so it is visible within the sandbox. Start inside
 a Slurm allocation, account `atr-26-7`, partition `qcpu`, one CPU node, 16 hours.
 The allocated job starts this script after environment preparation.
+The service defaults to `--workers 32`; lower it for smaller allocations. Native
+compilation and training also consume CPU, so the remaining cores provide headroom.
 
 The script checks the dataset hash, builds the native backend and asserts it is
 active before starting the API. On the login node, run
@@ -84,3 +104,13 @@ infrastructure only. Attribution: LufyCZ / gpt-6.1-sol / high, detected from the
 local Git identity and current Codex session. Job `50933` failed during startup
 because the initial build command used the wrong working directory; `50934`
 uses the corrected command. No live URL or secret is stored in this repository.
+
+The parallel upgrade retained the same public tunnel and allocation. Eight
+simultaneous public uploads completed all 40 native folds (worker times
+7.34–7.44 seconds); the 32-slot maximum has not been stress-tested. Job IDs are
+retained in `parallel-smoke-jobs.json` in the deployment directory. The live
+upgrade runs the parallel backend on port 8766 (`service-parallel.log`), reached
+by the SSH forward and tunnel on `login2.barbora2.it4i.cz`. An idle original
+listener on 8765 keeps the existing batch script alive; new allocations use
+`start.sh` and its normal port 8765. The `barbora2` SSH alias can select either
+login node, so target login2 when inspecting the live ingress processes.
