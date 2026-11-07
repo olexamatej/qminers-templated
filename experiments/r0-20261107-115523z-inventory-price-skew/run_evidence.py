@@ -5,7 +5,7 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 run=HERE/'runs'/sys.argv[1];run.mkdir(parents=True,exist_ok=False)
-for name in ('strategy.py','test_strategy.py','calibrate.py'):
+for name in ('strategy.py','test_strategy.py','calibrate.py','diagnostics.py'):
     if (HERE/name).exists():shutil.copy2(HERE/name,run/name)
 cmd=[sys.executable,str(run/'test_strategy.py')]
 (run/'command.txt').write_text('PYTHONPATH='+str(ROOT)+' '+shlex.join(cmd)+'\n')
