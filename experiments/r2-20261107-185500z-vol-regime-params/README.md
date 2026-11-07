@@ -59,7 +59,23 @@ Proposed, not yet verified: fair = mid + queue adjustment + FAIR_K·pred − INV
 
 ## 3. Results
 
-Not run at registration.
+### Pre-registered sweep and check, 2026-11-07 18:55–19:00 UTC
+
+Measured with [tools/sweep.py](tools/sweep.py) on unchanged HB5 source (`f2747b98…bd58`), with class-constant overrides only. Native engine, standard CLI risk settings, one cold-start continuous account per configuration. Compact outputs: [stage 1](sweep/stage1_train.jsonl) (20 configurations), [stage 2](sweep/stage2_train.jsonl) (36), [check window](sweep/check_window.jsonl) and [full tape](sweep/check_full.jsonl). Configuration lists are kept beside them. In total, 56 train configurations were used, within the budget of 80.
+
+**Stage 1 (train, HB5 base 55424, 4/6 positive blocks):** wider spread-1 edges are strongly worse: (0.4,0.3) 29679, (0.6,0.5) −6526, (0.8,0.7) −45554. INV_SKEW 0.003/0.006 also worsens PnL: 25811/−13281. TAKE_TH off gives 22989 and 1.2 gives 26238, so the 0.85 takes contribute about +32k. Improvers are PULL_TH 0.4 (67546) and 0.2 (65485), MAX_POS 50 (63752) and EDGE2 1.0 (59872). MAX_POS 25 gives 48488, but all 6 blocks are positive with zero penalty. FAIR_K, ORDER_SIZE and STEP_TH change PnL by ≤1.1k.
+
+**Stage 2 (train factorial MAX_POS × PULL_TH × EDGE2, + STEP_TH probes):** the selection rule picks **PULL_TH 0.6 + EDGE2 1.0** (79853, 5/6 positive, penalty 683). The runner-up is **PULL_TH 0.4 + EDGE2 1.0** (77565, 5/6, penalty 560). MAX_POS 25–50 configurations have lower totals (38–66k) but smaller worst blocks; most have 6/6 positive blocks.
+
+**Check [3600,6000) s and full tape (pre-registered three):**
+
+| Configuration | Train | Check window | Check blocks (k) | Full tape | Full penalty |
+| --- | ---: | ---: | --- | ---: | ---: |
+| HB5 base | 55424 | −112850 | −89.9, +1.8, +21.6, −46.3 | −57926 | 938 |
+| Selected PULL 0.6 / EDGE2 1.0 | 79853 | −68115 | −55.3, +4.6, +12.7, −30.2 | +11160 | 1565 |
+| Runner-up PULL 0.4 / EDGE2 1.0 | 77565 | −55008 | −52.7, +5.4, +19.5, −27.1 | +20918 | 1065 |
+
+**Criterion outcome:** (a) beats HB5 on train — pass. (b) positive on the check window — **fail** (−68115). (c) beats HB5 in ≥3/4 check blocks — pass (3/4). (d) positive full tape with penalty ≤5000 — pass (+11160, 1565). Because (b) fails, the pre-registered answer is that **this parameter-only retune is not enough**. It roughly halves the loss in the crash and the last block, but does not make them positive. The full-tape total is positive only because train profit outweighs the check loss.
 
 ## Progress
 
