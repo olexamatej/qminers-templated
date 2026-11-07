@@ -34,7 +34,7 @@ class EvaluationSpec(Record):
     initial_train_fraction: float = Field(default=0.375, gt=0, lt=1)
     training_window_us: int | None = Field(default=None, gt=0)
     embargo_us: int = Field(default=0, ge=0)
-    fit: Literal['auto', 'fixed', 'hb25-ols-v1', 'hb8-ols-v1', 'hb8-flow-ewma-v1', 'yx-policy-v1', 'yx-model-v1'] = 'auto'
+    fit: Literal['auto', 'fixed', 'hb25-ols-v1', 'hb8-ols-v1', 'hb8-flow-ewma-v1', 'hb8-winsor-v1', 'yx-policy-v1', 'yx-model-v1'] = 'auto'
     observe_execution: bool = False
     observe_forecast: bool = False
     # Required for explicitly frozen learned models; no coefficient-OOS claim.
@@ -67,7 +67,7 @@ def resolve_fit(source, spec):
             raise ValueError('Historical policy forecast needs model availability provenance')
         validate_source(source)
         return spec.fit
-    if spec.fit in ('hb8-ols-v1', 'hb8-flow-ewma-v1'):
+    if spec.fit in ('hb8-ols-v1', 'hb8-flow-ewma-v1', 'hb8-winsor-v1'):
         from .hb8 import validate_source
         if spec.protocol != PROTOCOL:
             raise ValueError('HB8 full-prefix feature history supports expanding fits only')
@@ -117,7 +117,7 @@ def run_evaluation(store, *, config, attribution, spec=None, timeout=900, fold_w
         from .yx_policy import FIELDS
         if any(k in candidate.params for k in (*FIELDS, 'COEF', 'INTERCEPT', 'COEF2')):
             raise ValueError('Policy calibration conflicts with fitted or forecast overrides')
-    if fit in ('hb8-ols-v1', 'hb8-flow-ewma-v1'):
+    if fit in ('hb8-ols-v1', 'hb8-flow-ewma-v1', 'hb8-winsor-v1'):
         from .hb8 import ARTIFACT_FIELDS
         if any(k in candidate.params for k in (*ARTIFACT_FIELDS, 'USE_R', 'USE_U', 'COEF2')):
             raise ValueError('HB8 fitting conflicts with explicit learned-parameter overrides')
@@ -256,7 +256,7 @@ def _run_fold(index):
         if fitted_path != target:
             publish(target / 'fit.json', (fitted_path / 'fit.json').read_bytes())
         yx_policy.apply(strategy, read_json(target / 'fit.json'))
-    elif plan['fit'] in ('hb8-ols-v1', 'hb8-flow-ewma-v1'):
+    elif plan['fit'] in ('hb8-ols-v1', 'hb8-flow-ewma-v1', 'hb8-winsor-v1'):
         from . import hb8
         fitted_path, fit_cache = materialize('hb8-fit',
             {'training': fingerprint(context['training_inputs']), 'fold': fold.to_dict()},
@@ -358,7 +358,7 @@ def worker(request_path, data_path, logs):
         cache, caches['training'] = materialize('hb25-training', training_inputs,
             lambda target: hb25.prepare(Path(data_path), target, end_us), fallback=cache)
         seconds['prepare'] = time.perf_counter() - started
-    elif plan['fit'] in ('hb8-ols-v1', 'hb8-flow-ewma-v1'):
+    elif plan['fit'] in ('hb8-ols-v1', 'hb8-flow-ewma-v1', 'hb8-winsor-v1'):
         from . import hb8
         start_us = min(lo for f in folds for lo, hi in f.training)
         end_us = max(hi for f in folds for lo, hi in f.training)
