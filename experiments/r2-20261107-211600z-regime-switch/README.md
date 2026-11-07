@@ -301,3 +301,16 @@ Frozen [final/regime_ifj_joint6.py](final/regime_ifj_joint6.py) is byte-identica
 On the user's request, Padi142 / gpt-6.1-sol / high imported the seven frozen selections' existing HTTP evaluation responses into the dashboard registry: [import manifest](dashboard-import.json). Their original attribution remains **LufyCZ / claude-opus-5-5 / xhigh**. [Whole-tape audit records](whole-dataset-results.json) attach the already recorded continuous PnL separately from five-fold PnL, including the latest `regime-ifj-joint5` at **181305.64 WF / 493117.83 full tape** and the original `regime-mm-selected` at **125877 / 416001.52**.
 
 The full-tape JSONL records identify a base source plus class-constant overrides. For each selection the import verified that base SHA-256 and materialized its recorded overrides with `tools/runner_client.py`; the resulting bytes matched both the frozen file and the recorded runner upload hash. No new evaluation or submission was made. HTTP receipts remain partial evidence without complete worker source bundles or fold curves; all full-tape results include already-explored public data.
+
+### Arena submission of the round-7 selection (user-requested, 2026-11-07 23:09 UTC)
+
+On the user's explicit request ("push up and submit"), local main was merged with origin/main (`--no-ff`; the README conflict with the dashboard-publication note was resolved by keeping both sections) and pushed (`8541f5e4..0b18141f`). Pre-upload checks on [final/regime_ifj_joint6.py](final/regime_ifj_joint6.py):
+- SHA-256 `1d9c33c2a5b30aadfb3c16cf7286706fa8ad68f1566db360999a097df3dbb780`, byte-identical to runner upload `20261107T230449575556Z-a7e76b9dd630`; CLI full tape 495302.83.
+- Static scan: imports only `math`, `simulator.models` and `simulator.strategy`; no prohibited names or dunders except `__init__`; one class (`InsertFairMM`); 37832 bytes.
+- The no-argument constructor loads with the selected constants.
+
+Authenticated `GET /api/rounds/current` at 23:09:14 reported submissions open (deadline 23:15:00 UTC), no evaluation in progress and 9/15 public submissions used. The file was then submitted with `submit_strategy.py`, with the token taken from the gitignored `.env` and never printed. The arena returned `evaluationId` **`48e3a0ce-3e9e-4fae-9919-71066459e741`** at 23:09:14 UTC. Local success does not prove server sandbox acceptance. Per the dashboard rules, the latest successful submission becomes the default Round 2 final. **The evaluation outcome and final selection must be checked on the dashboard.**
+
+| UTC / attempt | Member / model / effort | Action | Result |
+| --- | --- | --- | --- |
+| 2026-11-07 23:09 / push + arena submission | LufyCZ / claude-opus-5-5 / xhigh | Merge origin/main, push; upload regime_ifj_joint6.py (1d9c33c2…) | evaluationId 48e3a0ce-3e9e-4fae-9919-71066459e741; outcome pending on dashboard |
