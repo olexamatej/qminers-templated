@@ -14,39 +14,47 @@ V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Ana
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
 
-| Pole | Hodnota |
-| --- | --- |
-| ID / kolo / autor | r1-20261107-131000z-maker-validation-pair / Round 1 / Matyas + Claude agent (na pokyn Matyase) |
-| Vetva | `experiments/r1-20261107-131000z-maker-validation-pair` |
-| Vytvorené | 2026-11-07 13:10 UTC |
-| Parent | Zmrazené train běhy C001 [`…e23134dc6c55`](../runs/20261107T123523886847Z-e23134dc6c55/outcome.json) a A2 [`…0f40e9192f74`](../runs/20261107T125746134776Z-0f40e9192f74/outcome.json) |
-| Baseline | C001 na stejném validation bloku |
+Importováno ze zachovaných Git objektů bez změny původních větví. Vybraná verze: `9ce05c3a6a1259fb88c65a533f4150af4cfd631d` z `refs/remotes/origin/main`; výběr podle nejnovějšího timestampu commitu, všechny ostatní verze zachovány.
 
-## 1. Hypotéza
+## Hypotéza
 
 **Pokud A2 (stažení ohrožené strany při |pred| > 0.5) skutečně přidává hodnotu, pak na validation `[7200, 9600) s` vydělá víc než C001, obě bez penalizace a s kladným PnL.**
 
-- Spuštění: `experiment.py run --from <train-run> --split validation` – přesně uložený kód, parametry a prostředí, bez úprav.
-- Validation rozpočet: tyto 2 konfigurace jsou první 2 z týmových 12. Jiné Round 1 validation běhy přes runner zatím neexistují.
-- Pravidlo výběru (předem): obě penalty 0 a PnL > 0; vyšší validation PnL vyhrává, při rozdílu < 2 % se volí jednodušší C001.
-- **Doplněno po běhu (13:20 UTC):** souběžně koordinátor kampaně zmrazil vlastní validační kohortu tří konfigurací (T17-C002, T20-C002, inventory-mm-audit-C004 = cap 20); ještě neběžela. S našimi dvěma běhy jde o 5 z 12 konfigurací. Pokus queue-mm mezitím mimo runner spustil InventoryMarketMaker i na testu, takže test už pro tuto strategii není neviděný.
-- Omezení předem: validation není týmově neprohlédnutá – [mm-capacity](../r1-20261107-123500z-mm-capacity/README.md) dříve vyhodnotil 75 % tohoto bloku (jiná strategie) a archivovaná větev analyzovala celý soubor. Výběr C001/A2 ale validation nepoužil. Test se neotevírá.
+Přesné původní kritérium a původní závěry: [nezměněný archiv](archive/20261107-before-train-eval.md).
 
-## 2. Čo funguje a ako to funguje
+## Mechanismus
 
-Beze změny kódu; viz parent reporty.
+Typ: `paired-strategy-replay`. Zdrojové varianty, závislosti, parametry a fit/test entrypointy jsou v [konkrétním manifestu](../../research/train_eval_20261107/imports/r1-20261107-131000z-maker-validation-pair/manifest.json). Historická implementace není automaticky potvrzený predikční signál.
 
-## 3. Výsledky po spustení
+## Podmínky a metriky
 
-Spuštěno 13:12 UTC přes `experiment.py run --from <train-run> --split validation`: uložený kód/parametry/prostředí parentů, flat cold start s knihou z prefixu, EOF drain. Python 3.13.9, Python reference engine (zachycený zdroj parentů). [compare-validation.md](compare-validation.md), [diagnostics-validation.json](diagnostics-validation.json).
+Společný Round 1 dataset `362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940`; train `[8661,7200000000)` µs, eval/validation `[7200000000,9600000000)` µs. Fit, scaling a výběr parametrů pouze na train; vyhodnocení zmrazeného artefaktu na eval. Přímo autorizované vyhodnocení všech metod nahrazuje dřívější limit12 eval konfigurací. Test `[9600000000,11999999026)` µs se neotevírá.
 
-| Run | Kandidát (parent) | PnL | Δ vs C001 | DD | Penalty | Fills / objem | Konc. inventory | Bloky 20 min | Markout 1 s / 10 s | Runtime |
-| --- | --- | ---: | ---: | ---: | ---: | --- | ---: | --- | --- | ---: |
-| [`…ca3f34244fe9`](../runs/20261107T131215916157Z-ca3f34244fe9/outcome.json) | C001 (`…e23134dc6c55`) | **88 384** | — | 697 | 0 | 5 956 / 528 506 | −100 | 43 908 · 44 476 | 0.153 / 0.165 | 17 s |
-| [`…8d575f266205`](../runs/20261107T131215916157Z-8d575f266205/outcome.json) | A2 (`…0f40e9192f74`) | 88 123 | −261 (−0.3 %) | 678 | 0 | 5 289 / 483 182 | −100 | 42 722 · 45 401 | 0.172 / 0.194 | 27 s |
+Trading: stejný nativní engine a společné účetnictví; PnL, drawdown, penalty, fills/matche/lots, pozice, runtime a explicitní risk. Predikce navíc vyžaduje label/horizont, počty, missing/purge a naivní baseline. Technické kontroly nemají smyšlený obchodní PnL. Oracle se označuje jako nekauzální reference; nepovažuje se za strategii.
 
-### Záver a rozhodnutie
+## Výsledky a závěr
 
-- Obě podmínky splněny (penalty 0, PnL > 0). A2 nevydělal víc než C001 → hypotéza o přínosu A2 **vyvrácena** na validation; rozdíl < 2 % → pravidlo vybírá jednodušší C001.
-- C001 drží tempo z train (train ~41 k / 20 min, validation ~44 k / 20 min). A2 má lepší markout na lot, ale menší objem; čistý efekt nulový.
-- Rozhodnutí: C001 (`strategies/inventory_market_maker.py`) je vybraný kandidát Round 1 podle validation; A2 archivovat. Použity 2 z 12 validačních konfigurací. Test neotevřen; jeho otevření (`final`) je samostatné rozhodnutí týmu a validation/test nejsou týmově neprohlédnuté.
+<!-- train-eval-canonical:begin -->
+Aktuální kanonické TRAIN → EVAL vyhodnocení; historické alternativy jsou archivované.
+
+Typ: `paired-strategy-replay`; kandidát: `r1-20261107-135300z-imported-replays-I119`; parametry `{"pull_theta": 0.5}`.
+
+| Část | Stav / konkrétní důkaz | PnL | DD sampled | Penalty | Fills ID / matche / lots | Koncová I | Runtime s |
+| --- | --- | ---: | ---: | ---: | --- | ---: | ---: |
+| TRAIN | [completed](../runs/20261107T140614039229Z-c0773f6d78b9/outcome.json) | 248473 | 1017 | 0 | 16108 / 27060 / 1455843 | 49 | 46.7561 |
+| EVAL | [completed](../runs/20261107T140702650287Z-467f1d514a1c/outcome.json) | 88123 | 678 | 0 | 5289 / 8882 / 483182 | -100 | 22.1045 |
+
+Naměřený PnL TRAIN **248473**, EVAL **88123**. Jde o různě dlouhá pevná okna; absolutní PnL mezi okny neurčuje zlepšení strategie. Žádné doladění na EVAL.
+
+[Úplné metriky a evidence všech 78 ID](../../research/train_eval_20261107/results.json) · [Společný přehled](../../research/train_eval_20261107/README.md). EVAL je `[7200,9600)` s; žádný reserved TEST. Historický full-tape přístup je doložen, nejde o unseen garanci.
+<!-- train-eval-canonical:end -->
+
+## Historie a důkazy
+
+- [Souběžný report z remote main před sloučením](archive/20261107-remote-before-train-eval-merge.md); zachován v původním znění.
+
+- [Původní report](archive/20261107-before-train-eval.md); SHA-256 `036307585d17b3f3f114dcc3fa53681f85860c99961b1db75d0970406a20f8e8`.
+- Všechny další zachované verze jsou v `archive/version-<git-blob>.md`.
+- [Přesné importované zdroje, konfigurace a původ](../../research/train_eval_20261107/imports/r1-20261107-131000z-maker-validation-pair/manifest.json).
+- [Všechny importované metody](../../research/train_eval_20261107/imports/runnable-inventory.json).
+- Relativní cesty uvnitř přesných archivů se vztahují k původnímu adresáři experimentu.

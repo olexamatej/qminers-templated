@@ -1,0 +1,10 @@
+{
+  "status": "failed",
+  "finished_utc": "2026-11-07T14:01:25.365815+00:00",
+  "exit_code": 130,
+  "runtime_seconds": null,
+  "error": {
+    "type": "CoordinatorInterrupted",
+    "message": "Execution session interrupted by coordinator with Ctrl-C after concurrent replay capacity check; observed session exit130. No successful run result asserted."
+  }
+}

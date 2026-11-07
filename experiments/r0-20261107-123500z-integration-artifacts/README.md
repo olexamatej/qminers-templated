@@ -9,31 +9,59 @@ Kdo / model / reasoning effort: neuvedeno.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T140458239745Z-93b4553554fe](../runs/20261107T140458239745Z-93b4553554fe/outcome.json) | r1-20261107-135300z-imported-replays-I111 | — | 362e8208 / train | Dokončeno | 2927 | 85 | 0 |
+| [20261107T140458919720Z-05d484d7c6ba](../runs/20261107T140458919720Z-05d484d7c6ba/outcome.json) | r1-20261107-135300z-imported-replays-I093 | — | 362e8208 / train | Dokončeno | 3280 | 47 | 0 |
+| [20261107T140601175842Z-a79ba349f408](../runs/20261107T140601175842Z-a79ba349f408/outcome.json) | r1-20261107-135300z-imported-replays-I111 | — | 362e8208 / validation | Dokončeno | 1054 | 55 | 0 |
+| [20261107T140612366058Z-a5bbe6364a6b](../runs/20261107T140612366058Z-a5bbe6364a6b/outcome.json) | r1-20261107-135300z-imported-replays-I093 | — | 362e8208 / validation | Dokončeno | 1113 | 31 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
 
-Status: completed / archive (functional prototype; economics pending). Registered on isolated local integration main before measurements.
-Parent: r0-20261107-121533z-integration-artifacts (unimplemented handoff registration); integration parent: handoff 01–08.
+Importováno ze zachovaných Git objektů bez změny původních větví. Vybraná verze: `b4bddcb49484a7be420e79ad054beb7d9eeb32d6` z `refs/remotes/origin/experiments/finalization-09-12-20261107`; výběr podle nejnovějšího timestampu commitu, všechny ostatní verze zachovány.
 
-## Hypothesis
+## Hypotéza
+
 Functional integration-artifacts can meet the handoff technical contract. Economic acceptance requires positive matched deltas on two preregistered future-data validation blocks and zero penalty. No promotion before that evidence.
 
-## Mechanism and protocol
-Synthetic engineering data only now. No Round 1 or historical validation access. Fixed ridge alpha=1, horizon=50ms after 5ms, no grid; max top3 occupied-price ranks with common visible-price intersection deltas and missing masks. Midpoint last-observation at target, max staleness=10ms; censor beyond split or empty book. Train-only standardization. QAS qty1/H90/soft25 slopes .025/.120, hysteresis .30 and optional QI .65*spread*QI/2 clipped 2.5. GLFT audit H20/qty1, fixed-arrival fallback; no ODE or new intensity fitting. Paired controls share execution and cap. Integration candidate inventory-only QAS provisionally, fallback frozen soft25.
+Přesné původní kritérium a původní závěry: [nezměněný archiv](archive/20261107-before-train-eval.md).
 
-All new-data runs require manifest, origin/archive+CSV hash, access disclosure, chronological locked train/validation/final, purged labels, trial budget 1/model, prefix reconstruction and standard EOF drain. Final stays closed until shortlist frozen.
+## Mechanismus
 
-## Actual results
-NOT RUN. Technical tests and actual-engine synthetic smoke pending. Economic new-data comparison NOT RUN. Full production resource limits and server sandbox unverified. No submission or push authorized.
+Typ: `strategy`. Zdrojové varianty, závislosti, parametry a fit/test entrypointy jsou v [konkrétním manifestu](../../research/train_eval_20261107/imports/r0-20261107-123500z-integration-artifacts/manifest.json). Historická implementace není automaticky potvrzený predikční signál.
 
-## Implemented mechanism and actual technical results
+## Podmínky a metriky
 
-Working candidate: inventory-only QAS (`candidate.py`), fallback frozen soft25 (`fallback.py`). Selection is provisional engineering readiness, not promotion or a final submission selection. Candidate source SHA256 2a0502c723ec278fe17f1fce97f5fb9310574ac9c3326b226b7891be520c3b3a; fallback b61ef37ac768bb4a4e4e4cd2c51446f488b6faa7782c64a927ce891ecb8faec7. Both byte-identical to tested sources. Shortlist with full source hashes: `shortlist.json`. 86 existing tests PASS after portable integration fixes. New suites:4 learning +17QAS inventory +17QAS alpha +4GLFT PASS; two unsafe-cap skips. Fifteen actual official CLI runs in final technical04 (6 learned,2inventory,2alpha,3GLFT,2integration), with original result/metadata, immutable strategies, provenance/settings/hash/source commit, stdout/stderr/runtime, comparison and endpoint parity. Synthetic penalties0. New-data CLI prepare including gzip/archive identity and validation-score paths PASS. Test runs technical01–04 retained, including entry-point correction history; original-audit01 retains the four expected original failures. The first unarchived learning unit invocation had a wrong staleness expectation (5ms is valid under10ms), corrected before final evidence. Existing-suite-before retains the missing accelerator-import and dashboard EOF failures; existing-suite-after is86PASS. Source engine is unchanged. No production resource test or server sandbox acceptance; no live submission/API/token/final-selection work. Read NEW-DATA.md for commands.
+Společný Round 1 dataset `362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940`; train `[8661,7200000000)` µs, eval/validation `[7200000000,9600000000)` µs. Fit, scaling a výběr parametrů pouze na train; vyhodnocení zmrazeného artefaktu na eval. Přímo autorizované vyhodnocení všech metod nahrazuje dřívější limit12 eval konfigurací. Test `[9600000000,11999999026)` µs se neotevírá.
 
-Evidence: [integration technical04](../r0-20261107-123500z-integration-artifacts/evidence/technical-04/summary.json). Economic results on forthcoming user data: **NOT RUN**. No promotion.
+Trading: stejný nativní engine a společné účetnictví; PnL, drawdown, penalty, fills/matche/lots, pozice, runtime a explicitní risk. Predikce navíc vyžaduje label/horizont, počty, missing/purge a naivní baseline. Technické kontroly nemají smyšlený obchodní PnL. Oracle se označuje jako nekauzální reference; nepovažuje se za strategii.
 
-## Round 1 retest 2026-11-07
+## Výsledky a závěr
 
-Aktuálne merania, kontroly a obmedzenia: [prevzatie plánov 01–12](../r1-20261107-133000z-plans-evaluation/README.md), [úplná train tabuľka](../r1-20261107-133000z-plans-evaluation/results.md). Pôvodná evidencia vyššie zostáva historická; žiadna nová promotion tohto artefaktu.
+<!-- train-eval-canonical:begin -->
+Aktuální kanonické TRAIN → EVAL vyhodnocení; historické alternativy jsou archivované.
+
+Typ: `aggregate-source-artifacts`; kandidát: `r1-20261107-135300z-imported-replays-I093`; parametry `{}`.
+
+| Část | Stav / konkrétní důkaz | PnL | DD sampled | Penalty | Fills ID / matche / lots | Koncová I | Runtime s |
+| --- | --- | ---: | ---: | ---: | --- | ---: | ---: |
+| TRAIN | [completed](../../research/train_eval_20261107/imports/import-verification.json) | N/A | N/A | N/A | N/A / N/A / N/A | N/A | N/A |
+| EVAL | [completed](../../research/train_eval_20261107/imports/import-verification.json) | N/A | N/A | N/A | N/A / N/A / N/A | N/A | N/A |
+
+Obě pevná okna byla skutečně vyhodnocena; analytické metriky jsou v odkazovaných receipts. N/A v tradingových sloupcích neznamená nulové PnL.
+
+- Source integration receipt; economic results belong to the named GLFT/QAS/linear/MLOFI reports, not an independent strategy.
+
+[Úplné metriky a evidence všech 78 ID](../../research/train_eval_20261107/results.json) · [Společný přehled](../../research/train_eval_20261107/README.md). EVAL je `[7200,9600)` s; žádný reserved TEST. Historický full-tape přístup je doložen, nejde o unseen garanci.
+<!-- train-eval-canonical:end -->
+
+## Historie a důkazy
+
+- [Souběžný report z remote main před sloučením](archive/20261107-remote-before-train-eval-merge.md); zachován v původním znění.
+
+- [Původní report](archive/20261107-before-train-eval.md); SHA-256 `f69e755a98b96d423050ba860d7a0ae18e2a09156b3f6b0a082b6b9c73b95568`.
+- Všechny další zachované verze jsou v `archive/version-<git-blob>.md`.
+- [Přesné importované zdroje, konfigurace a původ](../../research/train_eval_20261107/imports/r0-20261107-123500z-integration-artifacts/manifest.json).
+- [Všechny importované metody](../../research/train_eval_20261107/imports/runnable-inventory.json).
+- Relativní cesty uvnitř přesných archivů se vztahují k původnímu adresáři experimentu.

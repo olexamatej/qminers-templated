@@ -1,0 +1,12 @@
+{
+  "experiment": "r1-20261107-135748z-c004-standalone",
+  "parent_run": "20261107T132925000872Z-c686eaefeacb",
+  "parent_strategy_sha256": "1b1fbfda3ed7c1e5c6f224258e82425960d818a0d76893c7c7f6f7c87d27fe6e",
+  "standalone_sha256": "ab0441c64f70784de35f579dd338d77ec738a36a605dd844f674e3b8996d8f26",
+  "only_two_constructor_defaults_changed": true,
+  "local_only": true,
+  "train_only": true,
+  "new_replays_planned": 2,
+  "baseline_reused": true,
+  "other_active_thread": "3c0c3e5b-57a6-4504-a9c6-15b6cafbdb58"
+}

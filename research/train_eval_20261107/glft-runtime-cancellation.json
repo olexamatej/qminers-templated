@@ -1,0 +1,20 @@
+{
+  "created_utc": "2026-11-07T14:11:18.990382+00:00",
+  "candidate": "r1-20261107-135300z-imported-replays-I140",
+  "run": "20261107T140411326649Z-a93b6df199ed",
+  "status": "cancelled-runtime-budget",
+  "worker_pid": 591102,
+  "elapsed_seconds_observed": 425,
+  "cpu_percent_observed": 99.8,
+  "last_market_time_seconds_observed": 2002.406976,
+  "progress_observation_time": "approximately5m40s after start; latest event/trade log row, not a completed engine result",
+  "train_window_seconds": [
+    0.008661,
+    7200
+  ],
+  "reason": "Explicit user elapsed-runtime budget correction; policy progressing but too slow. Terminated only this worker before900s timeout.",
+  "eval_status": "not-run-after-train-cancellation",
+  "partial_logs": "logs/experiments/20261107T140411326649Z-a93b6df199ed",
+  "source": "experiments/runs/20261107T140411326649Z-a93b6df199ed/source",
+  "economic_metrics": "not available; no completed result fabricated"
+}

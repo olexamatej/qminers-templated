@@ -1,0 +1,10 @@
+warning: running on simulator.simulator; build the native engine for speed
+tape: 4,411,336 events, 28,890 taker slots, 71,576 maker opportunities (28s)
+iteration 0: planning value 2,445,555  simulator PnL 1,960,277  penalty 15,655  maker shortfall 335,014 lots
+
+Maximum gain found: 1,960,276.90  (simulator PnL, iteration 0)
+  cash 2,116,352, final inventory -14, penalty 15,655.10, 41,571 filled orders, 2,602,438 lots
+  planning-model value of that plan: 2,445,555
+  PnL at 7200 s: 1,174,983   at 9600 s: 1,570,394
+  84s on simulator.simulator
+exit 0

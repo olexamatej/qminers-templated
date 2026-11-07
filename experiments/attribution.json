@@ -426,5 +426,14 @@
       "confidence": "evidence",
       "source": "resolve_attribution read the active local Codex session/config and Git identity on 2026-11-07; measurements predate attribution integration; immutable requests were preserved."
     }
+  ],
+  "r1-20261107-140335z-oracle-max-gain": [
+    {
+      "member": "LufyCZ",
+      "model": "claude-opus-5-5",
+      "reasoning_effort": "xhigh",
+      "confidence": "evidence",
+      "source": "Detected from the Claude Code session by experiment_tools.attribution.claude_code"
+    }
   ]
 }

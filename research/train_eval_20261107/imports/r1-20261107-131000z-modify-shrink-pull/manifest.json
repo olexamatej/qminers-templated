@@ -1,0 +1,718 @@
+{
+  "id": "r1-20261107-131000z-modify-shrink-pull",
+  "chosen_ref": "refs/remotes/origin/main",
+  "chosen_commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+  "selection": "newest cached owning-ref commit timestamp, then SHA/ref lexical order",
+  "report_versions": [
+    {
+      "original_path": "experiments/r1-20261107-131000z-modify-shrink-pull/README.md",
+      "git_blob": "1c70c9f1e2a2bdc9e03d2d1f7bd790a59bdb5408",
+      "sha256": "54066c848cdc132bc8e7b4934e5b879eefe385ea7e5931c53557a6da21736d09",
+      "path": "research/train_eval_20261107/imports/r1-20261107-131000z-modify-shrink-pull/versions/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-131000z-modify-shrink-pull/README.md",
+      "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+      "refs": [
+        "refs/remotes/origin/main",
+        "refs/remotes/origin/HEAD"
+      ],
+      "bytes": 6192
+    },
+    {
+      "original_path": "experiments/r1-20261107-131000z-modify-shrink-pull/README.md",
+      "git_blob": "61dc12a6543d28d6b6367c2ea95900b95bf3f191",
+      "sha256": "f7f06e0ad44e348401141d4eb3e17777e3c7179a588fba1b0291c260dc38c341",
+      "path": "research/train_eval_20261107/imports/r1-20261107-131000z-modify-shrink-pull/versions/ab032bb31df4f5e6e0b0ff269c471df9c2074777/experiments/r1-20261107-131000z-modify-shrink-pull/README.md",
+      "commit": "ab032bb31df4f5e6e0b0ff269c471df9c2074777",
+      "refs": [
+        "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull"
+      ],
+      "bytes": 4555
+    },
+    {
+      "original_path": "experiments/r1-20261107-131000z-modify-shrink-pull/README.md",
+      "git_blob": "e8888eaf8e02220246349dafabeabc2834f9ff25",
+      "sha256": "5b26b9c28f348a41ee6f904b9b9fa730aa9d622225f8cc5dc23848cf22b369c7",
+      "path": "research/train_eval_20261107/imports/r1-20261107-131000z-modify-shrink-pull/versions/fb8fef18e4111a20df2d126f641dbe94b6c32666/experiments/r1-20261107-131000z-modify-shrink-pull/README.md",
+      "commit": "fb8fef18e4111a20df2d126f641dbe94b6c32666",
+      "refs": [
+        "refs/remotes/origin/experiments/r1-20261107-131000z-maker-validation-pair"
+      ],
+      "bytes": 1800
+    }
+  ],
+  "files": [
+    {
+      "original_path": "experiments/r1-20261107-131000z-modify-shrink-pull/README.md",
+      "git_blob": "1c70c9f1e2a2bdc9e03d2d1f7bd790a59bdb5408",
+      "sha256": "54066c848cdc132bc8e7b4934e5b879eefe385ea7e5931c53557a6da21736d09",
+      "path": "research/train_eval_20261107/imports/r1-20261107-131000z-modify-shrink-pull/versions/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-131000z-modify-shrink-pull/README.md",
+      "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+      "refs": [
+        "refs/remotes/origin/main",
+        "refs/remotes/origin/HEAD"
+      ],
+      "bytes": 6192
+    },
+    {
+      "original_path": "experiments/r1-20261107-131000z-modify-shrink-pull/candidate-B0.json",
+      "git_blob": "faa226086b224f6f71b97f08b6adeb3aa5285c5e",
+      "sha256": "ef0443a3ef09ff3b202ae82322fc1f2c36bfb4b46e24978a3fe42f3ac17a95b5",
+      "path": "research/train_eval_20261107/imports/r1-20261107-131000z-modify-shrink-pull/versions/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-131000z-modify-shrink-pull/candidate-B0.json",
+      "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+      "refs": [
+        "refs/remotes/origin/main",
+        "refs/remotes/origin/HEAD",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull"
+      ],
+      "bytes": 326,
+      "config": {
+        "artifacts": [],
+        "candidate": "r1-20261107-131000z-modify-shrink-pull-B0",
+        "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+        "hypothesis_revision": "r1-20261107-131000z-modify-shrink-pull-r1",
+        "params": {},
+        "seed": 0,
+        "strategy": "experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py"
+      }
+    },
+    {
+      "original_path": "experiments/r1-20261107-131000z-modify-shrink-pull/candidate-B1.json",
+      "git_blob": "d79e6ed649849657456214baa09b9b6ff0956f1e",
+      "sha256": "13ecb7006a2027ba4c9be601a596c8f45b816530c6c2e0c16f1286a566ba995b",
+      "path": "research/train_eval_20261107/imports/r1-20261107-131000z-modify-shrink-pull/versions/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-131000z-modify-shrink-pull/candidate-B1.json",
+      "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+      "refs": [
+        "refs/remotes/origin/main",
+        "refs/remotes/origin/HEAD",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull"
+      ],
+      "bytes": 343,
+      "config": {
+        "artifacts": [],
+        "candidate": "r1-20261107-131000z-modify-shrink-pull-B1",
+        "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+        "hypothesis_revision": "r1-20261107-131000z-modify-shrink-pull-r1",
+        "params": {
+          "pull_theta": 0.5
+        },
+        "seed": 0,
+        "strategy": "experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py"
+      }
+    },
+    {
+      "original_path": "experiments/r1-20261107-131000z-modify-shrink-pull/candidate-S0.json",
+      "git_blob": "3cf59f2f96208b0a43b4dc293df7ee6fe6bea6fc",
+      "sha256": "4c649bbcc70bbc3b6d42b6439541eed094be9938b2048e216a8f47fe4fec0cb9",
+      "path": "research/train_eval_20261107/imports/r1-20261107-131000z-modify-shrink-pull/versions/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-131000z-modify-shrink-pull/candidate-S0.json",
+      "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+      "refs": [
+        "refs/remotes/origin/main",
+        "refs/remotes/origin/HEAD",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull"
+      ],
+      "bytes": 388,
+      "config": {
+        "artifacts": [],
+        "candidate": "r1-20261107-131000z-modify-shrink-pull-S0",
+        "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+        "hypothesis_revision": "r1-20261107-131000z-modify-shrink-pull-r1",
+        "params": {
+          "pull_theta": 0.5,
+          "pull_action": "shrink",
+          "shrink_frac": 0.0
+        },
+        "seed": 0,
+        "strategy": "experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py"
+      }
+    },
+    {
+      "original_path": "experiments/r1-20261107-131000z-modify-shrink-pull/candidate-S50.json",
+      "git_blob": "d08c15f4a770a517b41e9863861fd0337d152ac2",
+      "sha256": "08b8a851b38c0e783f5f94e149028a24b7bf8a66b5b20adbdaab8467ec0fbec0",
+      "path": "research/train_eval_20261107/imports/r1-20261107-131000z-modify-shrink-pull/versions/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-131000z-modify-shrink-pull/candidate-S50.json",
+      "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+      "refs": [
+        "refs/remotes/origin/main",
+        "refs/remotes/origin/HEAD",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull"
+      ],
+      "bytes": 389,
+      "config": {
+        "artifacts": [],
+        "candidate": "r1-20261107-131000z-modify-shrink-pull-S50",
+        "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+        "hypothesis_revision": "r1-20261107-131000z-modify-shrink-pull-r1",
+        "params": {
+          "pull_theta": 0.5,
+          "pull_action": "shrink",
+          "shrink_frac": 0.5
+        },
+        "seed": 0,
+        "strategy": "experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py"
+      }
+    },
+    {
+      "original_path": "experiments/r1-20261107-131000z-modify-shrink-pull/diagnostics.py",
+      "git_blob": "4fd3cb6d35e71720ee2031488ac9aad7830ced19",
+      "sha256": "2b5359c4386a7e07632934138f97c21897a1b57127619b6a3a3676d455a7f558",
+      "path": "research/train_eval_20261107/imports/r1-20261107-131000z-modify-shrink-pull/versions/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-131000z-modify-shrink-pull/diagnostics.py",
+      "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+      "refs": [
+        "refs/remotes/origin/main",
+        "refs/remotes/origin/HEAD",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull"
+      ],
+      "bytes": 2594,
+      "imports": [
+        "import bisect",
+        "import csv",
+        "import json",
+        "import sys",
+        "from pathlib import Path"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r1-20261107-131000z-modify-shrink-pull/hypothesis.json",
+      "git_blob": "241a9e81da4aa264fb75b7fc4db86b75e377b1f6",
+      "sha256": "b152837bfa3b336410fd4cb35a667c598f5e8ebae95cee91199b85adbba44e3e",
+      "path": "research/train_eval_20261107/imports/r1-20261107-131000z-modify-shrink-pull/versions/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-131000z-modify-shrink-pull/hypothesis.json",
+      "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+      "refs": [
+        "refs/remotes/origin/main",
+        "refs/remotes/origin/HEAD",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull"
+      ],
+      "bytes": 609,
+      "hypothesis": {
+        "id": "r1-20261107-131000z-modify-shrink-pull",
+        "revision": 1,
+        "claim": "Shrinking the threatened side via modify (queue priority kept) instead of canceling when |pred_1s| > 0.5 earns more than cancel-pull A2 on Round 1 train blocks 5-6.",
+        "rationale": "alpha-mm-combos: direction worth ~11k vs random side, canceling costs ~8k of queue position. Modify keeps priority for the retained size.",
+        "success_criterion": "Blocks 5-6 (train 80-120 min) PnL of S0 or S50 > B1 (cancel pull) on the same engine; penalty 0; cap +-100; runtime <= 900 s. B1-B0 should match the earlier +3246 as engine parity check."
+      }
+    },
+    {
+      "original_path": "experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py",
+      "git_blob": "a4541d85fead7a02e4ba21ba13dae9dff2fc4644",
+      "sha256": "c0148d6f144e3a118630316ad9a1a9a8cc06aeaf04bf95206b466e23f3ac2905",
+      "path": "research/train_eval_20261107/imports/r1-20261107-131000z-modify-shrink-pull/versions/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py",
+      "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+      "refs": [
+        "refs/remotes/origin/main",
+        "refs/remotes/origin/HEAD",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull"
+      ],
+      "bytes": 11976,
+      "imports": [
+        "from math import ceil, exp, floor",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "AlphaMarketMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r1-20261107-131000z-modify-shrink-pull/test_strategy.py",
+      "git_blob": "8ac81e70e3aa5f1bcc9c467f66d9c73d7da31164",
+      "sha256": "3f6214ff75d2f4da19aa7a013b895d92d17caa67ac5a769eade85891c5d06cbb",
+      "path": "research/train_eval_20261107/imports/r1-20261107-131000z-modify-shrink-pull/versions/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-131000z-modify-shrink-pull/test_strategy.py",
+      "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+      "refs": [
+        "refs/remotes/origin/main",
+        "refs/remotes/origin/HEAD",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull"
+      ],
+      "bytes": 4379,
+      "imports": [
+        "import importlib.util",
+        "import unittest",
+        "from pathlib import Path",
+        "from types import SimpleNamespace as O",
+        "from simulator.models import OrderStatus, PrivateOrderEvent, Side"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r1-20261107-131000z-modify-shrink-pull/README.md",
+      "git_blob": "61dc12a6543d28d6b6367c2ea95900b95bf3f191",
+      "sha256": "f7f06e0ad44e348401141d4eb3e17777e3c7179a588fba1b0291c260dc38c341",
+      "path": "research/train_eval_20261107/imports/r1-20261107-131000z-modify-shrink-pull/versions/ab032bb31df4f5e6e0b0ff269c471df9c2074777/experiments/r1-20261107-131000z-modify-shrink-pull/README.md",
+      "commit": "ab032bb31df4f5e6e0b0ff269c471df9c2074777",
+      "refs": [
+        "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull"
+      ],
+      "bytes": 4555
+    },
+    {
+      "original_path": "experiments/r1-20261107-131000z-modify-shrink-pull/README.md",
+      "git_blob": "e8888eaf8e02220246349dafabeabc2834f9ff25",
+      "sha256": "5b26b9c28f348a41ee6f904b9b9fa730aa9d622225f8cc5dc23848cf22b369c7",
+      "path": "research/train_eval_20261107/imports/r1-20261107-131000z-modify-shrink-pull/versions/fb8fef18e4111a20df2d126f641dbe94b6c32666/experiments/r1-20261107-131000z-modify-shrink-pull/README.md",
+      "commit": "fb8fef18e4111a20df2d126f641dbe94b6c32666",
+      "refs": [
+        "refs/remotes/origin/experiments/r1-20261107-131000z-maker-validation-pair"
+      ],
+      "bytes": 1800
+    }
+  ],
+  "strategy_variants": [
+    {
+      "original_path": "experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py",
+      "git_blob": "a4541d85fead7a02e4ba21ba13dae9dff2fc4644",
+      "sha256": "c0148d6f144e3a118630316ad9a1a9a8cc06aeaf04bf95206b466e23f3ac2905",
+      "path": "research/train_eval_20261107/imports/r1-20261107-131000z-modify-shrink-pull/versions/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py",
+      "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+      "refs": [
+        "refs/remotes/origin/main",
+        "refs/remotes/origin/HEAD",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull"
+      ],
+      "bytes": 11976,
+      "imports": [
+        "from math import ceil, exp, floor",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "AlphaMarketMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py",
+      "seed": 0
+    }
+  ],
+  "scripts": [
+    {
+      "original_path": "experiments/r1-20261107-131000z-modify-shrink-pull/diagnostics.py",
+      "git_blob": "4fd3cb6d35e71720ee2031488ac9aad7830ced19",
+      "sha256": "2b5359c4386a7e07632934138f97c21897a1b57127619b6a3a3676d455a7f558",
+      "path": "research/train_eval_20261107/imports/r1-20261107-131000z-modify-shrink-pull/versions/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-131000z-modify-shrink-pull/diagnostics.py",
+      "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+      "refs": [
+        "refs/remotes/origin/main",
+        "refs/remotes/origin/HEAD",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull"
+      ],
+      "bytes": 2594,
+      "imports": [
+        "import bisect",
+        "import csv",
+        "import json",
+        "import sys",
+        "from pathlib import Path"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r1-20261107-131000z-modify-shrink-pull/test_strategy.py",
+      "git_blob": "8ac81e70e3aa5f1bcc9c467f66d9c73d7da31164",
+      "sha256": "3f6214ff75d2f4da19aa7a013b895d92d17caa67ac5a769eade85891c5d06cbb",
+      "path": "research/train_eval_20261107/imports/r1-20261107-131000z-modify-shrink-pull/versions/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-131000z-modify-shrink-pull/test_strategy.py",
+      "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+      "refs": [
+        "refs/remotes/origin/main",
+        "refs/remotes/origin/HEAD",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull"
+      ],
+      "bytes": 4379,
+      "imports": [
+        "import importlib.util",
+        "import unittest",
+        "from pathlib import Path",
+        "from types import SimpleNamespace as O",
+        "from simulator.models import OrderStatus, PrivateOrderEvent, Side"
+      ],
+      "strategy_classes": []
+    }
+  ],
+  "configs": [
+    {
+      "original_path": "experiments/r1-20261107-131000z-modify-shrink-pull/candidate-B0.json",
+      "git_blob": "faa226086b224f6f71b97f08b6adeb3aa5285c5e",
+      "sha256": "ef0443a3ef09ff3b202ae82322fc1f2c36bfb4b46e24978a3fe42f3ac17a95b5",
+      "path": "research/train_eval_20261107/imports/r1-20261107-131000z-modify-shrink-pull/versions/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-131000z-modify-shrink-pull/candidate-B0.json",
+      "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+      "refs": [
+        "refs/remotes/origin/main",
+        "refs/remotes/origin/HEAD",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull"
+      ],
+      "bytes": 326,
+      "config": {
+        "artifacts": [],
+        "candidate": "r1-20261107-131000z-modify-shrink-pull-B0",
+        "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+        "hypothesis_revision": "r1-20261107-131000z-modify-shrink-pull-r1",
+        "params": {},
+        "seed": 0,
+        "strategy": "experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py"
+      }
+    },
+    {
+      "original_path": "experiments/r1-20261107-131000z-modify-shrink-pull/candidate-B1.json",
+      "git_blob": "d79e6ed649849657456214baa09b9b6ff0956f1e",
+      "sha256": "13ecb7006a2027ba4c9be601a596c8f45b816530c6c2e0c16f1286a566ba995b",
+      "path": "research/train_eval_20261107/imports/r1-20261107-131000z-modify-shrink-pull/versions/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-131000z-modify-shrink-pull/candidate-B1.json",
+      "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+      "refs": [
+        "refs/remotes/origin/main",
+        "refs/remotes/origin/HEAD",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull"
+      ],
+      "bytes": 343,
+      "config": {
+        "artifacts": [],
+        "candidate": "r1-20261107-131000z-modify-shrink-pull-B1",
+        "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+        "hypothesis_revision": "r1-20261107-131000z-modify-shrink-pull-r1",
+        "params": {
+          "pull_theta": 0.5
+        },
+        "seed": 0,
+        "strategy": "experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py"
+      }
+    },
+    {
+      "original_path": "experiments/r1-20261107-131000z-modify-shrink-pull/candidate-S0.json",
+      "git_blob": "3cf59f2f96208b0a43b4dc293df7ee6fe6bea6fc",
+      "sha256": "4c649bbcc70bbc3b6d42b6439541eed094be9938b2048e216a8f47fe4fec0cb9",
+      "path": "research/train_eval_20261107/imports/r1-20261107-131000z-modify-shrink-pull/versions/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-131000z-modify-shrink-pull/candidate-S0.json",
+      "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+      "refs": [
+        "refs/remotes/origin/main",
+        "refs/remotes/origin/HEAD",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull"
+      ],
+      "bytes": 388,
+      "config": {
+        "artifacts": [],
+        "candidate": "r1-20261107-131000z-modify-shrink-pull-S0",
+        "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+        "hypothesis_revision": "r1-20261107-131000z-modify-shrink-pull-r1",
+        "params": {
+          "pull_theta": 0.5,
+          "pull_action": "shrink",
+          "shrink_frac": 0.0
+        },
+        "seed": 0,
+        "strategy": "experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py"
+      }
+    },
+    {
+      "original_path": "experiments/r1-20261107-131000z-modify-shrink-pull/candidate-S50.json",
+      "git_blob": "d08c15f4a770a517b41e9863861fd0337d152ac2",
+      "sha256": "08b8a851b38c0e783f5f94e149028a24b7bf8a66b5b20adbdaab8467ec0fbec0",
+      "path": "research/train_eval_20261107/imports/r1-20261107-131000z-modify-shrink-pull/versions/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-131000z-modify-shrink-pull/candidate-S50.json",
+      "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+      "refs": [
+        "refs/remotes/origin/main",
+        "refs/remotes/origin/HEAD",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull"
+      ],
+      "bytes": 389,
+      "config": {
+        "artifacts": [],
+        "candidate": "r1-20261107-131000z-modify-shrink-pull-S50",
+        "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+        "hypothesis_revision": "r1-20261107-131000z-modify-shrink-pull-r1",
+        "params": {
+          "pull_theta": 0.5,
+          "pull_action": "shrink",
+          "shrink_frac": 0.5
+        },
+        "seed": 0,
+        "strategy": "experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py"
+      }
+    }
+  ],
+  "hypotheses": [
+    {
+      "original_path": "experiments/r1-20261107-131000z-modify-shrink-pull/hypothesis.json",
+      "git_blob": "241a9e81da4aa264fb75b7fc4db86b75e377b1f6",
+      "sha256": "b152837bfa3b336410fd4cb35a667c598f5e8ebae95cee91199b85adbba44e3e",
+      "path": "research/train_eval_20261107/imports/r1-20261107-131000z-modify-shrink-pull/versions/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-131000z-modify-shrink-pull/hypothesis.json",
+      "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+      "refs": [
+        "refs/remotes/origin/main",
+        "refs/remotes/origin/HEAD",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull"
+      ],
+      "bytes": 609,
+      "hypothesis": {
+        "id": "r1-20261107-131000z-modify-shrink-pull",
+        "revision": 1,
+        "claim": "Shrinking the threatened side via modify (queue priority kept) instead of canceling when |pred_1s| > 0.5 earns more than cancel-pull A2 on Round 1 train blocks 5-6.",
+        "rationale": "alpha-mm-combos: direction worth ~11k vs random side, canceling costs ~8k of queue position. Modify keeps priority for the retained size.",
+        "success_criterion": "Blocks 5-6 (train 80-120 min) PnL of S0 or S50 > B1 (cancel pull) on the same engine; penalty 0; cap +-100; runtime <= 900 s. B1-B0 should match the earlier +3246 as engine parity check."
+      }
+    }
+  ],
+  "status": "imported-not-run",
+  "kind": "strategy",
+  "unresolved": [],
+  "execution_root": "research/train_eval_20261107/imports/snapshots/9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+  "dependency_manifest": "research/train_eval_20261107/imports/snapshots/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/source-manifest.json",
+  "registered_configs": [
+    {
+      "original_path": "experiments/configs/r1-20261107-131000z-modify-shrink-pull-B0.json",
+      "path": "research/train_eval_20261107/imports/snapshots/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/configs/r1-20261107-131000z-modify-shrink-pull-B0.json",
+      "git_blob": "d34c7de976b9f683b3d094907c6335d89b5f73ba",
+      "sha256": "1f85b59b4b3e178a8ccaa1d6897a8553e242fb58d33b3fbd8a0a9248483a9993",
+      "bytes": 1908,
+      "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+      "json": {
+        "artifacts": [],
+        "candidate": "r1-20261107-131000z-modify-shrink-pull-B0",
+        "created_utc": "2026-11-07T13:14:36.735710+00:00",
+        "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+        "hypothesis_revision": "r1-20261107-131000z-modify-shrink-pull-r1",
+        "params": {},
+        "seed": 0,
+        "source_sha256": {
+          "experiment.py": "63c860c1931f0358fb7fa9b269e93453f840a8d1c356db543ae61cda32979409",
+          "experiment_tools/__init__.py": "f894e59a85654d2c402e141ad70fcbbff21863a72f8d5e6b01f37b2807bf413a",
+          "experiment_tools/models.py": "f0d1f9381f57f8556d2ac28d3f9cfc786317bb8bbf9b71d04a5192825a3c4716",
+          "experiment_tools/runner.py": "b58360db2ba55dc7232223e7a04d77f21bc0cc53b70d90c863860006767e8cf3",
+          "experiment_tools/store.py": "a289cf48c7ae8767aad7ca4ba0b9e2a0d5e0f178469e6310e7c5df2ba37ba618",
+          "experiment_tools/workflow.py": "4328ac2d834525458e3172c38c776f012538f36afc1ca5b1d27d5865943122d7",
+          "experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py": "c0148d6f144e3a118630316ad9a1a9a8cc06aeaf04bf95206b466e23f3ac2905",
+          "pyproject.toml": "d278a8b9888bd880a8768208985042f6228502caa9af86a6682f3c7b5e594e46",
+          "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+          "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+          "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+          "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+          "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+          "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+          "uv.lock": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0"
+        },
+        "strategy": "experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py"
+      },
+      "resolved_strategy_path": "research/train_eval_20261107/imports/snapshots/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py",
+      "params": {},
+      "seed": 0,
+      "artifacts": []
+    },
+    {
+      "original_path": "experiments/configs/r1-20261107-131000z-modify-shrink-pull-B1.json",
+      "path": "research/train_eval_20261107/imports/snapshots/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/configs/r1-20261107-131000z-modify-shrink-pull-B1.json",
+      "git_blob": "b676a70b335ef9d9d300ba39209672fa0686fbf0",
+      "sha256": "922d7f3f46898a538623b3935cee9efb21bc84a5ca3df36c51929b26f034b9dd",
+      "bytes": 1933,
+      "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+      "json": {
+        "artifacts": [],
+        "candidate": "r1-20261107-131000z-modify-shrink-pull-B1",
+        "created_utc": "2026-11-07T13:14:36.884979+00:00",
+        "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+        "hypothesis_revision": "r1-20261107-131000z-modify-shrink-pull-r1",
+        "params": {
+          "pull_theta": 0.5
+        },
+        "seed": 0,
+        "source_sha256": {
+          "experiment.py": "63c860c1931f0358fb7fa9b269e93453f840a8d1c356db543ae61cda32979409",
+          "experiment_tools/__init__.py": "f894e59a85654d2c402e141ad70fcbbff21863a72f8d5e6b01f37b2807bf413a",
+          "experiment_tools/models.py": "f0d1f9381f57f8556d2ac28d3f9cfc786317bb8bbf9b71d04a5192825a3c4716",
+          "experiment_tools/runner.py": "b58360db2ba55dc7232223e7a04d77f21bc0cc53b70d90c863860006767e8cf3",
+          "experiment_tools/store.py": "a289cf48c7ae8767aad7ca4ba0b9e2a0d5e0f178469e6310e7c5df2ba37ba618",
+          "experiment_tools/workflow.py": "4328ac2d834525458e3172c38c776f012538f36afc1ca5b1d27d5865943122d7",
+          "experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py": "c0148d6f144e3a118630316ad9a1a9a8cc06aeaf04bf95206b466e23f3ac2905",
+          "pyproject.toml": "d278a8b9888bd880a8768208985042f6228502caa9af86a6682f3c7b5e594e46",
+          "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+          "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+          "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+          "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+          "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+          "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+          "uv.lock": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0"
+        },
+        "strategy": "experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py"
+      },
+      "resolved_strategy_path": "research/train_eval_20261107/imports/snapshots/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py",
+      "params": {
+        "pull_theta": 0.5
+      },
+      "seed": 0,
+      "artifacts": []
+    },
+    {
+      "original_path": "experiments/configs/r1-20261107-131000z-modify-shrink-pull-S0.json",
+      "path": "research/train_eval_20261107/imports/snapshots/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/configs/r1-20261107-131000z-modify-shrink-pull-S0.json",
+      "git_blob": "804cac22720eed21752f60bba1a149eeb9d0c702",
+      "sha256": "ec087c69051a12ceb6632b2d372045bb468f4a489ab3b28c2422508c5130eced",
+      "bytes": 1986,
+      "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+      "json": {
+        "artifacts": [],
+        "candidate": "r1-20261107-131000z-modify-shrink-pull-S0",
+        "created_utc": "2026-11-07T13:14:36.996490+00:00",
+        "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+        "hypothesis_revision": "r1-20261107-131000z-modify-shrink-pull-r1",
+        "params": {
+          "pull_action": "shrink",
+          "pull_theta": 0.5,
+          "shrink_frac": 0.0
+        },
+        "seed": 0,
+        "source_sha256": {
+          "experiment.py": "63c860c1931f0358fb7fa9b269e93453f840a8d1c356db543ae61cda32979409",
+          "experiment_tools/__init__.py": "f894e59a85654d2c402e141ad70fcbbff21863a72f8d5e6b01f37b2807bf413a",
+          "experiment_tools/models.py": "f0d1f9381f57f8556d2ac28d3f9cfc786317bb8bbf9b71d04a5192825a3c4716",
+          "experiment_tools/runner.py": "b58360db2ba55dc7232223e7a04d77f21bc0cc53b70d90c863860006767e8cf3",
+          "experiment_tools/store.py": "a289cf48c7ae8767aad7ca4ba0b9e2a0d5e0f178469e6310e7c5df2ba37ba618",
+          "experiment_tools/workflow.py": "4328ac2d834525458e3172c38c776f012538f36afc1ca5b1d27d5865943122d7",
+          "experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py": "c0148d6f144e3a118630316ad9a1a9a8cc06aeaf04bf95206b466e23f3ac2905",
+          "pyproject.toml": "d278a8b9888bd880a8768208985042f6228502caa9af86a6682f3c7b5e594e46",
+          "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+          "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+          "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+          "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+          "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+          "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+          "uv.lock": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0"
+        },
+        "strategy": "experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py"
+      },
+      "resolved_strategy_path": "research/train_eval_20261107/imports/snapshots/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py",
+      "params": {
+        "pull_action": "shrink",
+        "pull_theta": 0.5,
+        "shrink_frac": 0.0
+      },
+      "seed": 0,
+      "artifacts": []
+    },
+    {
+      "original_path": "experiments/configs/r1-20261107-131000z-modify-shrink-pull-S50.json",
+      "path": "research/train_eval_20261107/imports/snapshots/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/configs/r1-20261107-131000z-modify-shrink-pull-S50.json",
+      "git_blob": "25d6d7c6af146ad5fcd61d9fbb2acdf3907db141",
+      "sha256": "998aea666e0783dbdd063ae747eee12a6fddeb8d046d63c288a22bde0025817b",
+      "bytes": 1987,
+      "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+      "json": {
+        "artifacts": [],
+        "candidate": "r1-20261107-131000z-modify-shrink-pull-S50",
+        "created_utc": "2026-11-07T13:14:37.107126+00:00",
+        "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+        "hypothesis_revision": "r1-20261107-131000z-modify-shrink-pull-r1",
+        "params": {
+          "pull_action": "shrink",
+          "pull_theta": 0.5,
+          "shrink_frac": 0.5
+        },
+        "seed": 0,
+        "source_sha256": {
+          "experiment.py": "63c860c1931f0358fb7fa9b269e93453f840a8d1c356db543ae61cda32979409",
+          "experiment_tools/__init__.py": "f894e59a85654d2c402e141ad70fcbbff21863a72f8d5e6b01f37b2807bf413a",
+          "experiment_tools/models.py": "f0d1f9381f57f8556d2ac28d3f9cfc786317bb8bbf9b71d04a5192825a3c4716",
+          "experiment_tools/runner.py": "b58360db2ba55dc7232223e7a04d77f21bc0cc53b70d90c863860006767e8cf3",
+          "experiment_tools/store.py": "a289cf48c7ae8767aad7ca4ba0b9e2a0d5e0f178469e6310e7c5df2ba37ba618",
+          "experiment_tools/workflow.py": "4328ac2d834525458e3172c38c776f012538f36afc1ca5b1d27d5865943122d7",
+          "experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py": "c0148d6f144e3a118630316ad9a1a9a8cc06aeaf04bf95206b466e23f3ac2905",
+          "pyproject.toml": "d278a8b9888bd880a8768208985042f6228502caa9af86a6682f3c7b5e594e46",
+          "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+          "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+          "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+          "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+          "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+          "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+          "uv.lock": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0"
+        },
+        "strategy": "experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py"
+      },
+      "resolved_strategy_path": "research/train_eval_20261107/imports/snapshots/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py",
+      "params": {
+        "pull_action": "shrink",
+        "pull_theta": 0.5,
+        "shrink_frac": 0.5
+      },
+      "seed": 0,
+      "artifacts": []
+    }
+  ],
+  "registered_hypotheses": [
+    {
+      "original_path": "experiments/hypotheses/r1-20261107-131000z-modify-shrink-pull/r1.json",
+      "path": "research/train_eval_20261107/imports/snapshots/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/hypotheses/r1-20261107-131000z-modify-shrink-pull/r1.json",
+      "git_blob": "d0e2af6393da875b33f8e5a5235c65579de66a23",
+      "sha256": "84f086bc9019fb38c8d368f5c2e0e9baee8a8793e71a185d81dda958bbdcf55b",
+      "bytes": 737,
+      "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+      "json": {
+        "based_on_runs": [],
+        "change_reason": null,
+        "claim": "Shrinking the threatened side via modify (queue priority kept) instead of canceling when |pred_1s| > 0.5 earns more than cancel-pull A2 on Round 1 train blocks 5-6.",
+        "created_utc": "2026-11-07T13:14:36.508524+00:00",
+        "id": "r1-20261107-131000z-modify-shrink-pull",
+        "parent": null,
+        "rationale": "alpha-mm-combos: direction worth ~11k vs random side, canceling costs ~8k of queue position. Modify keeps priority for the retained size.",
+        "revision": 1,
+        "success_criterion": "Blocks 5-6 (train 80-120 min) PnL of S0 or S50 > B1 (cancel pull) on the same engine; penalty 0; cap +-100; runtime <= 900 s. B1-B0 should match the earlier +3246 as engine parity check."
+      }
+    }
+  ],
+  "unique_runnable_variants": [
+    {
+      "original_path": "experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py",
+      "git_blob": "a4541d85fead7a02e4ba21ba13dae9dff2fc4644",
+      "sha256": "c0148d6f144e3a118630316ad9a1a9a8cc06aeaf04bf95206b466e23f3ac2905",
+      "path": "research/train_eval_20261107/imports/r1-20261107-131000z-modify-shrink-pull/versions/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py",
+      "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+      "refs": [
+        "refs/remotes/origin/main",
+        "refs/remotes/origin/HEAD",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull"
+      ],
+      "bytes": 11976,
+      "imports": [
+        "from math import ceil, exp, floor",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "AlphaMarketMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r1-20261107-131000z-modify-shrink-pull",
+          "path": "experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py",
+          "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d"
+        }
+      ]
+    }
+  ],
+  "technical_entrypoints": [
+    {
+      "path": "research/train_eval_20261107/imports/snapshots/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-131000z-modify-shrink-pull/test_strategy.py",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "research/train_eval_20261107/imports/snapshots/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-131000z-modify-shrink-pull",
+        "-p",
+        "test_strategy.py",
+        "-v"
+      ],
+      "status": "not-run"
+    }
+  ],
+  "train_fit_commands": [],
+  "aliases_to_other_implementations": []
+}

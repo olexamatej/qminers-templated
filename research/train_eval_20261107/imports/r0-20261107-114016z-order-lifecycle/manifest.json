@@ -1,0 +1,815 @@
+{
+  "id": "r0-20261107-114016z-order-lifecycle",
+  "chosen_ref": "refs/remotes/origin/experiments/finalization-09-12-20261107",
+  "chosen_commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+  "selection": "newest cached owning-ref commit timestamp, then SHA/ref lexical order",
+  "report_versions": [
+    {
+      "original_path": "experiments/r0-20261107-114016z-order-lifecycle/README.md",
+      "git_blob": "f6fb03dfc2a0973c7c90f83f590d71aee7d1b783",
+      "sha256": "46f5b1e0f9fab787633553c928b3e3950b50f171d6863bb2c624526f0dc1c0af",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-order-lifecycle/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/README.md",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 8728
+    }
+  ],
+  "files": [
+    {
+      "original_path": "experiments/r0-20261107-114016z-order-lifecycle/README.md",
+      "git_blob": "f6fb03dfc2a0973c7c90f83f590d71aee7d1b783",
+      "sha256": "46f5b1e0f9fab787633553c928b3e3950b50f171d6863bb2c624526f0dc1c0af",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-order-lifecycle/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/README.md",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 8728
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-order-lifecycle/run_evidence.py",
+      "git_blob": "aac42558279495fdec3aa1077b3e20441671df2e",
+      "sha256": "c5a70545024f7ef479a5a32d365696c4ed4f732c54aaf755dd9e06ac21ba903f",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-order-lifecycle/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/run_evidence.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 2480,
+      "imports": [
+        "from datetime import datetime, timezone",
+        "import hashlib",
+        "import json",
+        "import os",
+        "from pathlib import Path",
+        "import shutil",
+        "import subprocess",
+        "import sys",
+        "import time"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-order-lifecycle/run_smoke.py",
+      "git_blob": "c54ff9cc2425b037dbf67dd75b83ec818f12b8fa",
+      "sha256": "d96a6b0c6d16356e350bbacc6e509e70ed7fb276e2dde060d418abb12555264b",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-order-lifecycle/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/run_smoke.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 2877,
+      "imports": [
+        "from datetime import datetime, timezone",
+        "import hashlib",
+        "import json",
+        "import os",
+        "from pathlib import Path",
+        "import shutil",
+        "import subprocess",
+        "import sys",
+        "import time"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-order-lifecycle/runs/contract-01/strategy.py",
+      "git_blob": "c79411f029687ba09af96d1486e6d42d35f89dd2",
+      "sha256": "ee393f116bd64799b008e4062635c669de658998e0e5a0c1df58b82a0a86e912",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-order-lifecycle/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/runs/contract-01/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 7254,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "LifecycleStrategy"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-order-lifecycle/runs/contract-01/test_lifecycle.py",
+      "git_blob": "d49c4fb0c1494f7962c3c520fb561d6d400f2525",
+      "sha256": "ac0429adde0f562c54d054dc8def5cfb9e8e0a6c670f5c3608154d44f435bbde",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-order-lifecycle/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/runs/contract-01/test_lifecycle.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 13672,
+      "imports": [
+        "import ast",
+        "import hashlib",
+        "import importlib.util",
+        "import json",
+        "from pathlib import Path",
+        "import tempfile",
+        "import unittest",
+        "from simulator.models import OrderStatus, OrderType, Side",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-order-lifecycle/runs/contract-01/traces.json",
+      "git_blob": "576b56634c0aa22a6fc73ef213eea0205f4a2704",
+      "sha256": "18833bd6caa0da370210a06c4e9ccfcbbb06c51398460313db9012368e9b92ff",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-order-lifecycle/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/runs/contract-01/traces.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 302815
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-order-lifecycle/runs/contract-02/strategy.py",
+      "git_blob": "c79411f029687ba09af96d1486e6d42d35f89dd2",
+      "sha256": "ee393f116bd64799b008e4062635c669de658998e0e5a0c1df58b82a0a86e912",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-order-lifecycle/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/runs/contract-02/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 7254,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "LifecycleStrategy"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-order-lifecycle/runs/contract-02/test_lifecycle.py",
+      "git_blob": "9f5742eebee498d98799432a4c1acbcb30138269",
+      "sha256": "3d7634f47831cc476c4b4d9fbdbb3af03023bc5d5b66123ff9f2b80fc1c9c472",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-order-lifecycle/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/runs/contract-02/test_lifecycle.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 13766,
+      "imports": [
+        "import ast",
+        "import hashlib",
+        "import importlib.util",
+        "import json",
+        "from pathlib import Path",
+        "import tempfile",
+        "import unittest",
+        "from simulator.models import OrderStatus, OrderType, Side",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-order-lifecycle/runs/contract-02/traces.json",
+      "git_blob": "a560d24ffb975f11a46b1fae825f93ea9c457037",
+      "sha256": "c5041f390ded6808b8dec26583ffef06f166a68893a746162eb37590db142db7",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-order-lifecycle/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/runs/contract-02/traces.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 323893
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-order-lifecycle/runs/contract-03/strategy.py",
+      "git_blob": "c79411f029687ba09af96d1486e6d42d35f89dd2",
+      "sha256": "ee393f116bd64799b008e4062635c669de658998e0e5a0c1df58b82a0a86e912",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-order-lifecycle/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/runs/contract-03/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 7254,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "LifecycleStrategy"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-order-lifecycle/runs/contract-03/test_lifecycle.py",
+      "git_blob": "35b9743654ebff9050338fb703e2f356853b94fd",
+      "sha256": "9159e40bbe7fcb32cca9bafe3e54e1215bf58948f8e28e5c4e65474035951564",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-order-lifecycle/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/runs/contract-03/test_lifecycle.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 14935,
+      "imports": [
+        "import ast",
+        "import hashlib",
+        "import importlib.util",
+        "import json",
+        "from pathlib import Path",
+        "import tempfile",
+        "import unittest",
+        "from simulator.models import OrderStatus, OrderType, Side",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-order-lifecycle/runs/contract-03/traces.json",
+      "git_blob": "91701a082e1091bafb0ec4f86bcc3d9a46bb8cb1",
+      "sha256": "0edb483da54c3c52e27fce00f878874f26c25fb774865bd1de419984d91f4e74",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-order-lifecycle/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/runs/contract-03/traces.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 333554
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-order-lifecycle/runs/smoke-baseline-01/strategy.py",
+      "git_blob": "7a57bd3e0c28c70662b90d4804a22cc6fde651ce",
+      "sha256": "f6513d77cd9d83a6e5f8ab817ea196aa678b5ec6431f287872724da76ed9d2f3",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-order-lifecycle/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/runs/smoke-baseline-01/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1357,
+      "imports": [
+        "from __future__ import annotations",
+        "from simulator.models import OrderBookSnapshot, PrivateOrderEvent, Trade",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "TemplateStrategy"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-order-lifecycle/runs/smoke-candidate-01/strategy.py",
+      "git_blob": "c79411f029687ba09af96d1486e6d42d35f89dd2",
+      "sha256": "ee393f116bd64799b008e4062635c669de658998e0e5a0c1df58b82a0a86e912",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-order-lifecycle/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/runs/smoke-candidate-01/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 7254,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "LifecycleStrategy"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-order-lifecycle/strategy.py",
+      "git_blob": "c79411f029687ba09af96d1486e6d42d35f89dd2",
+      "sha256": "ee393f116bd64799b008e4062635c669de658998e0e5a0c1df58b82a0a86e912",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-order-lifecycle/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 7254,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "LifecycleStrategy"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-order-lifecycle/test_lifecycle.py",
+      "git_blob": "35b9743654ebff9050338fb703e2f356853b94fd",
+      "sha256": "9159e40bbe7fcb32cca9bafe3e54e1215bf58948f8e28e5c4e65474035951564",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-order-lifecycle/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/test_lifecycle.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 14935,
+      "imports": [
+        "import ast",
+        "import hashlib",
+        "import importlib.util",
+        "import json",
+        "from pathlib import Path",
+        "import tempfile",
+        "import unittest",
+        "from simulator.models import OrderStatus, OrderType, Side",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig"
+      ],
+      "strategy_classes": []
+    }
+  ],
+  "strategy_variants": [
+    {
+      "original_path": "experiments/r0-20261107-114016z-order-lifecycle/runs/contract-01/strategy.py",
+      "git_blob": "c79411f029687ba09af96d1486e6d42d35f89dd2",
+      "sha256": "ee393f116bd64799b008e4062635c669de658998e0e5a0c1df58b82a0a86e912",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-order-lifecycle/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/runs/contract-01/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 7254,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "LifecycleStrategy"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/runs/contract-01/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-order-lifecycle/runs/contract-02/strategy.py",
+      "git_blob": "c79411f029687ba09af96d1486e6d42d35f89dd2",
+      "sha256": "ee393f116bd64799b008e4062635c669de658998e0e5a0c1df58b82a0a86e912",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-order-lifecycle/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/runs/contract-02/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 7254,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "LifecycleStrategy"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/runs/contract-02/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-order-lifecycle/runs/contract-03/strategy.py",
+      "git_blob": "c79411f029687ba09af96d1486e6d42d35f89dd2",
+      "sha256": "ee393f116bd64799b008e4062635c669de658998e0e5a0c1df58b82a0a86e912",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-order-lifecycle/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/runs/contract-03/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 7254,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "LifecycleStrategy"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/runs/contract-03/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-order-lifecycle/runs/smoke-baseline-01/strategy.py",
+      "git_blob": "7a57bd3e0c28c70662b90d4804a22cc6fde651ce",
+      "sha256": "f6513d77cd9d83a6e5f8ab817ea196aa678b5ec6431f287872724da76ed9d2f3",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-order-lifecycle/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/runs/smoke-baseline-01/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1357,
+      "imports": [
+        "from __future__ import annotations",
+        "from simulator.models import OrderBookSnapshot, PrivateOrderEvent, Trade",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "TemplateStrategy"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/runs/smoke-baseline-01/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-order-lifecycle/runs/smoke-candidate-01/strategy.py",
+      "git_blob": "c79411f029687ba09af96d1486e6d42d35f89dd2",
+      "sha256": "ee393f116bd64799b008e4062635c669de658998e0e5a0c1df58b82a0a86e912",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-order-lifecycle/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/runs/smoke-candidate-01/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 7254,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "LifecycleStrategy"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/runs/smoke-candidate-01/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-order-lifecycle/strategy.py",
+      "git_blob": "c79411f029687ba09af96d1486e6d42d35f89dd2",
+      "sha256": "ee393f116bd64799b008e4062635c669de658998e0e5a0c1df58b82a0a86e912",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-order-lifecycle/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 7254,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "LifecycleStrategy"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/strategy.py",
+      "seed": 0
+    }
+  ],
+  "scripts": [
+    {
+      "original_path": "experiments/r0-20261107-114016z-order-lifecycle/run_evidence.py",
+      "git_blob": "aac42558279495fdec3aa1077b3e20441671df2e",
+      "sha256": "c5a70545024f7ef479a5a32d365696c4ed4f732c54aaf755dd9e06ac21ba903f",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-order-lifecycle/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/run_evidence.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 2480,
+      "imports": [
+        "from datetime import datetime, timezone",
+        "import hashlib",
+        "import json",
+        "import os",
+        "from pathlib import Path",
+        "import shutil",
+        "import subprocess",
+        "import sys",
+        "import time"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-order-lifecycle/run_smoke.py",
+      "git_blob": "c54ff9cc2425b037dbf67dd75b83ec818f12b8fa",
+      "sha256": "d96a6b0c6d16356e350bbacc6e509e70ed7fb276e2dde060d418abb12555264b",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-order-lifecycle/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/run_smoke.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 2877,
+      "imports": [
+        "from datetime import datetime, timezone",
+        "import hashlib",
+        "import json",
+        "import os",
+        "from pathlib import Path",
+        "import shutil",
+        "import subprocess",
+        "import sys",
+        "import time"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-order-lifecycle/runs/contract-01/test_lifecycle.py",
+      "git_blob": "d49c4fb0c1494f7962c3c520fb561d6d400f2525",
+      "sha256": "ac0429adde0f562c54d054dc8def5cfb9e8e0a6c670f5c3608154d44f435bbde",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-order-lifecycle/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/runs/contract-01/test_lifecycle.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 13672,
+      "imports": [
+        "import ast",
+        "import hashlib",
+        "import importlib.util",
+        "import json",
+        "from pathlib import Path",
+        "import tempfile",
+        "import unittest",
+        "from simulator.models import OrderStatus, OrderType, Side",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-order-lifecycle/runs/contract-02/test_lifecycle.py",
+      "git_blob": "9f5742eebee498d98799432a4c1acbcb30138269",
+      "sha256": "3d7634f47831cc476c4b4d9fbdbb3af03023bc5d5b66123ff9f2b80fc1c9c472",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-order-lifecycle/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/runs/contract-02/test_lifecycle.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 13766,
+      "imports": [
+        "import ast",
+        "import hashlib",
+        "import importlib.util",
+        "import json",
+        "from pathlib import Path",
+        "import tempfile",
+        "import unittest",
+        "from simulator.models import OrderStatus, OrderType, Side",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-order-lifecycle/runs/contract-03/test_lifecycle.py",
+      "git_blob": "35b9743654ebff9050338fb703e2f356853b94fd",
+      "sha256": "9159e40bbe7fcb32cca9bafe3e54e1215bf58948f8e28e5c4e65474035951564",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-order-lifecycle/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/runs/contract-03/test_lifecycle.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 14935,
+      "imports": [
+        "import ast",
+        "import hashlib",
+        "import importlib.util",
+        "import json",
+        "from pathlib import Path",
+        "import tempfile",
+        "import unittest",
+        "from simulator.models import OrderStatus, OrderType, Side",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-order-lifecycle/test_lifecycle.py",
+      "git_blob": "35b9743654ebff9050338fb703e2f356853b94fd",
+      "sha256": "9159e40bbe7fcb32cca9bafe3e54e1215bf58948f8e28e5c4e65474035951564",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-order-lifecycle/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/test_lifecycle.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 14935,
+      "imports": [
+        "import ast",
+        "import hashlib",
+        "import importlib.util",
+        "import json",
+        "from pathlib import Path",
+        "import tempfile",
+        "import unittest",
+        "from simulator.models import OrderStatus, OrderType, Side",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig"
+      ],
+      "strategy_classes": []
+    }
+  ],
+  "configs": [],
+  "hypotheses": [],
+  "status": "imported-not-run",
+  "kind": "strategy",
+  "unresolved": [],
+  "execution_root": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+  "dependency_manifest": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/source-manifest.json",
+  "registered_configs": [],
+  "registered_hypotheses": [],
+  "unique_runnable_variants": [
+    {
+      "original_path": "experiments/r0-20261107-114016z-order-lifecycle/runs/contract-01/strategy.py",
+      "git_blob": "c79411f029687ba09af96d1486e6d42d35f89dd2",
+      "sha256": "ee393f116bd64799b008e4062635c669de658998e0e5a0c1df58b82a0a86e912",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-order-lifecycle/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/runs/contract-01/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 7254,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "LifecycleStrategy"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/runs/contract-01/strategy.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-114016z-order-lifecycle",
+          "path": "experiments/r0-20261107-114016z-order-lifecycle/runs/contract-01/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-114016z-order-lifecycle",
+          "path": "experiments/r0-20261107-114016z-order-lifecycle/runs/contract-02/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-114016z-order-lifecycle",
+          "path": "experiments/r0-20261107-114016z-order-lifecycle/runs/contract-03/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-114016z-order-lifecycle",
+          "path": "experiments/r0-20261107-114016z-order-lifecycle/runs/smoke-candidate-01/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-114016z-order-lifecycle",
+          "path": "experiments/r0-20261107-114016z-order-lifecycle/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-order-lifecycle/runs/smoke-baseline-01/strategy.py",
+      "git_blob": "7a57bd3e0c28c70662b90d4804a22cc6fde651ce",
+      "sha256": "f6513d77cd9d83a6e5f8ab817ea196aa678b5ec6431f287872724da76ed9d2f3",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-order-lifecycle/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/runs/smoke-baseline-01/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1357,
+      "imports": [
+        "from __future__ import annotations",
+        "from simulator.models import OrderBookSnapshot, PrivateOrderEvent, Trade",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "TemplateStrategy"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/runs/smoke-baseline-01/strategy.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-114016z-order-lifecycle",
+          "path": "experiments/r0-20261107-114016z-order-lifecycle/runs/smoke-baseline-01/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    }
+  ],
+  "technical_entrypoints": [
+    {
+      "path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/runs/contract-01/test_lifecycle.py",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/runs/contract-01",
+        "-p",
+        "test_lifecycle.py",
+        "-v"
+      ],
+      "status": "not-run"
+    },
+    {
+      "path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/runs/contract-02/test_lifecycle.py",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/runs/contract-02",
+        "-p",
+        "test_lifecycle.py",
+        "-v"
+      ],
+      "status": "not-run"
+    },
+    {
+      "path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/runs/contract-03/test_lifecycle.py",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/runs/contract-03",
+        "-p",
+        "test_lifecycle.py",
+        "-v"
+      ],
+      "status": "not-run"
+    },
+    {
+      "path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/test_lifecycle.py",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle",
+        "-p",
+        "test_lifecycle.py",
+        "-v"
+      ],
+      "status": "not-run"
+    }
+  ],
+  "train_fit_commands": [],
+  "aliases_to_other_implementations": [],
+  "technical_kind": "synthetic/engine contract controls plus source policy replay where applicable; not standalone predictive edge"
+}

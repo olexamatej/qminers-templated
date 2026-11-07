@@ -1,0 +1,11 @@
+{
+  "based_on_runs": [],
+  "change_reason": null,
+  "claim": "Reproduce the preserved executable variants of r1-20261107-130600z-queue-mm under common train/evaluation conditions.",
+  "created_utc": "2026-11-07T13:53:25.153167+00:00",
+  "id": "r1-20261107-130600z-queue-mm",
+  "parent": null,
+  "rationale": "Original historical research statements remain in archived report versions; this registration makes no invented historical success claim. Source report: research/train_eval_20261107/imports/r1-20261107-130600z-queue-mm/versions/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-130600z-queue-mm/README.md",
+  "revision": 1,
+  "success_criterion": "Measure every preserved concrete source/parameter variant on Round1 train then validation with identical engine/accounting and all16metrics; disclose failures and risk differences. No retuning or reserved test."
+}

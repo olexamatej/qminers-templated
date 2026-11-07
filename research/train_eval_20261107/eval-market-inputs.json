@@ -1,0 +1,163 @@
+{
+  "schema": "train-eval-market-inputs-v1",
+  "status": "completed",
+  "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+  "split": "eval",
+  "runner_split_name": "validation",
+  "interval_us": [
+    7200000000,
+    9600000000
+  ],
+  "producer_source": "research/round1_execution_20261107/causal.py",
+  "producer_sha256": "16aec388108ecf02c698816a180b19a3523c959fbd784967bbaefff82df5404b",
+  "adapter_sha256": "ab0e8b4e039bc20e3e50849cd8ac23e2b56e4c4318132afa9cb729d51db426f1",
+  "backend": "simulator._engine_native",
+  "prefix_reconstructed": true,
+  "summary": {
+    "schema_version": 1,
+    "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+    "interval_us": [
+      7200000000,
+      9600000000
+    ],
+    "grid_us": 100000,
+    "grid_alignment": "epoch multiples; [start,end); last source row <=t including all equal-time rows",
+    "receipt": {
+      "prefix_rows": 2646627,
+      "train_rows": 882283,
+      "stop_reason": "end_time_token_before_economic_payload",
+      "last_included_timestamp_us": 9599990128,
+      "first_excluded_timestamp_us": 9600001505,
+      "allowed_csv_prefix_sha256": "7a78354433f453a87204b95047aded21d57ded6132b7765d63fc77b1a7e2632c",
+      "excluded_economic_rows_parsed": 0
+    },
+    "events_checked": 3528910,
+    "match_records_checked": 300217,
+    "conservation_events": 3528910,
+    "conservation_residual": 0,
+    "full_and_public_book_checkpoints": 4528,
+    "grid_rows": 24000,
+    "missing_grid_rows": 5,
+    "grid_semantic_sha256": "0cccda6dd026a7c133084e6fb920bb228cb67aff06bf91905b579b443cc80fc9",
+    "volume_ledger": {
+      "inserted": 136537901,
+      "matched": 10787086,
+      "cancelled": 113331446,
+      "ioc_discarded": 1628174,
+      "terminal_resting": 4109
+    },
+    "schema": {
+      "grid": [
+        "timestamp_us",
+        "source_timestamp_us",
+        "mid",
+        "bid",
+        "ask",
+        "bid_qty",
+        "ask_qty",
+        "bid_depth_1",
+        "bid_depth_2",
+        "bid_depth_3",
+        "bid_depth_4",
+        "bid_depth_5",
+        "ask_depth_1",
+        "ask_depth_2",
+        "ask_depth_3",
+        "ask_depth_4",
+        "ask_depth_5",
+        "ofi_cumulative",
+        "signed_volume_cumulative",
+        "bid_missing",
+        "ask_missing",
+        "ofi_valid_transitions"
+      ],
+      "events": [
+        "sequence",
+        "timestamp_us",
+        "operation",
+        "order_id",
+        "side",
+        "volume",
+        "price",
+        "lifespan",
+        "removed_side",
+        "removed_price",
+        "removed_quantity",
+        "created_timestamp_us",
+        "cancel_age_us",
+        "matched_quantity",
+        "match_count",
+        "signed_volume",
+        "ioc_discarded",
+        "insert_resting_quantity",
+        "mid_before",
+        "mid",
+        "bid",
+        "ask",
+        "bid_qty",
+        "ask_qty",
+        "bid_total_qty",
+        "ask_total_qty",
+        "bid_public_qty",
+        "ask_public_qty",
+        "ofi_cumulative",
+        "signed_volume_cumulative"
+      ],
+      "missing": "Empty numeric cell; explicit grid side flags. Never backfill.",
+      "depth": "Cumulative lots over first k occupied PUBLIC price levels (within 20 ticks); saturates when fewer levels.",
+      "ofi": "Sum of per-event Cont BBO changes only for consecutive two-sided states; omitted transitions counted via ofi_valid_transitions.",
+      "signed_volume": "Market-market match quantity: aggressive buy positive, sell negative; cumulative from tape prefix.",
+      "events_description": "One row per TRAIN market event, source sequence order. Cancel metadata from live order before removal.",
+      "terminal_orders": "Live TRAIN-end orders, right censored at end_us; source identity string retained."
+    },
+    "engine_settings": {
+      "latency_ms": 5,
+      "fifo": true,
+      "fees": 0,
+      "public_depth_ticks": 20,
+      "accounting": "flat-cold-start-market-history-eof-drain-v1",
+      "scope": "Market-only matching path; no user actions, strategy runs or PnL."
+    },
+    "python": "3.13.15",
+    "elapsed_seconds": 109.81031715899007,
+    "source_commit": "90e526cb059f0d69126a38fb4123cc1d0b18e8d9",
+    "source_sha256": {
+      "research/round1_execution_20261107/causal.py": "16aec388108ecf02c698816a180b19a3523c959fbd784967bbaefff82df5404b",
+      "research/data_recheck_20261107/recheck.py": "b085b0ea329a8762351a2905820cbede32441188e094cb0ebd9a62c8bc2e95a9",
+      "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+      "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d"
+    },
+    "input": {
+      "path": "/home/dev/projects/personal/qminers-templated/data/round1.csv.gz",
+      "bytes": 36332583,
+      "identity": "Locked manifest identity supplied by coordinator; full source hash not recomputed across closed suffix."
+    },
+    "artifacts": {
+      "checkpoints.csv": {
+        "path": "/home/dev/projects/personal/qminers-templated/logs/train-eval-20261107/d02-eval/checkpoints.csv",
+        "bytes": 434203,
+        "sha256": "568a7ac6a9001cb15391190e12574c0833afa8dba72598d2e4937d50ed0febc9"
+      },
+      "events.csv.gz": {
+        "path": "/home/dev/projects/personal/qminers-templated/logs/train-eval-20261107/d02-eval/events.csv.gz",
+        "bytes": 23098725,
+        "sha256": "77748ac2d26cb29c5d59dce38c4ee2960d7be64cdfae68055decacb298ac71e9"
+      },
+      "grid_100ms.csv": {
+        "path": "/home/dev/projects/personal/qminers-templated/logs/train-eval-20261107/d02-eval/grid_100ms.csv",
+        "bytes": 2986140,
+        "sha256": "31cef0f8c724a94f2b83a6bc845e4bf90ec39c68c914a76acf97129ed68fad62"
+      },
+      "terminal_orders.csv": {
+        "path": "/home/dev/projects/personal/qminers-templated/logs/train-eval-20261107/d02-eval/terminal_orders.csv",
+        "bytes": 3161,
+        "sha256": "b01ab1afff26049f34a373e327e6ff4d2966787b6233fb87a4f7389053c49deb"
+      }
+    }
+  },
+  "d04_prefix_records": {
+    "path": "/home/dev/projects/personal/qminers-templated/logs/train-eval-20261107/eval-prefix-d04.csv.gz",
+    "sha256": "e61cfa8ac59f5ee9544ab397b967c28a9968ccd032f4f6d411531262c1725b69"
+  },
+  "runtime_seconds": 109.90366213204106
+}

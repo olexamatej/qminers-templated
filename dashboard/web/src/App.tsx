@@ -17,6 +17,8 @@ import { BlocksView } from '@/views/BlocksView'
 import { CompareView } from '@/views/CompareView'
 import { ResearchView } from '@/views/ResearchView'
 import { RunSheet } from '@/views/RunSheet'
+import { TopRuns } from '@/views/TopRuns'
+import { MEDALS, topRuns } from '@/lib/ranking'
 
 const MAX = 8
 
@@ -51,6 +53,10 @@ export default function App() {
   const selected = useMemo(() => url.runs.map((id) => inSplit.find((r) => r.id === id)).filter((r): r is Run => !!r), [url.runs, inSplit])
   // Colour is assigned by selection order and kept while the run stays selected.
   const colors = useMemo(() => Object.fromEntries(selected.map((r, i) => [r.id, seriesColor(i, dark)])), [selected, dark])
+  const [distinct, setDistinct] = useState(() => localStorage.getItem('topDistinct') !== 'false')
+  useEffect(() => localStorage.setItem('topDistinct', String(distinct)), [distinct])
+  const top = useMemo(() => topRuns(inSplit, distinct), [inSplit, distinct])
+  const rank = useMemo(() => Object.fromEntries(top.map((r, i) => [r.id, i])), [top])
 
   useEffect(() => {
     if (!dataset || !split) return
@@ -138,6 +144,7 @@ export default function App() {
                         <Checkbox checked={on} disabled={disabled} onCheckedChange={() => toggle(r.id)} aria-label={`Vybrat ${r.candidate}`}
                           style={on ? { background: colors[r.id], borderColor: colors[r.id] } : undefined} />
                         <button className="min-w-0 flex-1 truncate text-left" onClick={() => !disabled && toggle(r.id)} title={r.candidate}>
+                          {rank[r.id] !== undefined && <span className="mr-1" title={`Top ${rank[r.id] + 1}`}>{MEDALS[rank[r.id]]}</span>}
                           {shortName(r.candidate).replace(experiment.replace(/^r\d-\d{8}-\d{6}z-/, '') + '-', '')}
                           {r.curve && r.curve !== 'ověřeno' && <span className="text-muted-foreground ml-1 text-[10px]">bez křivky</span>}
                           {disabled && <Badge variant="destructive" className="ml-1 h-4 px-1 text-[10px]">{r.status}</Badge>}
@@ -161,6 +168,10 @@ export default function App() {
 
           <main className="min-w-0 flex-1 overflow-y-auto">
             <div className="mx-auto flex max-w-[1600px] flex-col gap-4 p-5">
+              {dataset && runs.length > 0 && (
+                <TopRuns top={top} distinct={distinct} onDistinct={setDistinct} selected={selected.map((r) => r.id)} colors={colors}
+                  onToggle={toggle} onOpen={setDetail} onCompare={(ids) => update({ runs: ids, view: 'compare' })} />
+              )}
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <Tabs value={url.view} onValueChange={(v) => update({ view: v as View })}>
                   <TabsList>

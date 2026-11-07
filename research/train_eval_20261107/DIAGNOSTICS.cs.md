@@ -1,0 +1,15 @@
+# Diagnostiky TRAIN → EVAL
+
+Všech 16 původních tržních a technických diagnostik D01–D08/S09–S16 má nové dvojice výsledků v `market-diagnostics-attempt1/index.json` (32 dokončených záznamů). Původních 25 obchodních kandidátů má R29/R30/R30M pro TRAIN i EVAL v `existing-cohort-{train,eval}-diagnostics/index.json` (50 dokončených záznamů; každý obsahuje všechny tři diagnostiky).
+
+Společný dataset má SHA-256 `362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940`. TRAIN je `[8661,7200000000)` µs se třemi 40min bloky; EVAL je `[7200000000,9600000000)` µs s jedním 40min blokem. Grid je 100 ms; predikční horizonty 100 ms / 1 s / 5 s. Chybějící přesný cílový bod se nenahrazuje pozdějším. Nominální cíl i jeho zdroj musí ležet před koncem bloku. Ekonomické řádky TEST od 9600 s nebyly touto novou tržní rekonstrukcí parsovány.
+
+`eval-market-inputs.json` dokládá nezávislou FIFO/native shodu: 3 528 910 událostí včetně historického prefixu, 882 283 událostí uvnitř EVAL, 24 000 gridových řádků a nulový reziduál objemové konzervace. Historický prefix rekonstruuje veřejný trh; strategie v každém splitu začíná s nulovým účtem.
+
+S15 fituje OLS pouze na TRAIN s očištěnými štítky na hranicích bloků; EVAL používá přesně stejné koeficienty. TRAIN hodnoty jsou výslovně in-sample pro tento nový zmrazený model. Původní expanding-fold měření zůstalo samostatně archivované. S16 fituje medián volatility pouze na TRAIN a pro EVAL používá stejný práh. Minulost pro klouzavé prediktory se ohřívá uvnitř měřeného splitu; ceny se nedoplňují z budoucnosti.
+
+D05 přesný časový integrál nepozoruje interval mezi začátkem splitu a prvním měřeným eventem, protože adaptér nepředává předchozí skalární stav; tato mezera je explicitní v obou výsledcích. Gridové metriky využívají rekonstruovaný prefix. D08 je technická kontrola životního cyklu a účetních faktů, nikoliv obchodní strategie s vlastním výnosem. Tržní korelace, hypotetické poplatky, PnL a technické testy mají rozdílný význam; společný obal neslučuje jejich jednotky.
+
+Zmrazený R25 EVAL stres a retrospektivní R32 EVAL ablace jsou v `risk-eval/20261107T135837269017Z-95d4a9c398db`. T18 PnL při latenci 5/10/20/25/50 ms je 1281 / 1089 / 1176 / 784 / 445; všechny pokuty jsou nula. R25 původní kritérium 10/20 ms na tomto EVAL splňuje. Latence je explicitní zásah mimo společnou 5ms kohortu. R32 uvádí všech osm původních variant, bez výběru vítěze a bez tvrzení o faktoriálním rozkladu či statistické významnosti.
+
+`diagnostic-verification.json` obsahuje 50 nezávislých účetních reconciliací proti runner outcome: nulový poplatek = původní PnL, součet příspěvků bloků = PnL, objem/cash/inventory z fill ledgeru = runner a konečné ocenění = PnL. Šest nových testů ověřuje hranice, chybějící přesné cíle, neměnnost fitu při změně EVAL štítků a shodu 82 hashů; další čtyři původní adaptérové testy prošly. Historický audit expozice v předchozím archivu prokazuje dřívější zpracování celé stejné pásky včetně nynějšího TEST; toto EVAL proto nedokládá historicky neviděný trh.

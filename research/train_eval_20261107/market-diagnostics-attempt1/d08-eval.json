@@ -1,0 +1,246 @@
+{
+  "schema": "train-eval-diagnostic-v1",
+  "experiment": "d08",
+  "kind": "technical",
+  "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+  "split": "eval",
+  "runner_split_name": "validation",
+  "interval_us": [
+    7200000000,
+    9600000000
+  ],
+  "block_edges_us": [
+    7200000000,
+    9600000000
+  ],
+  "horizons_us": [
+    100000,
+    1000000,
+    5000000
+  ],
+  "inputs_sha256": {
+    "grid_100ms.csv": "31cef0f8c724a94f2b83a6bc845e4bf90ec39c68c914a76acf97129ed68fad62",
+    "events.csv.gz": "77748ac2d26cb29c5d59dce38c4ee2960d7be64cdfae68055decacb298ac71e9"
+  },
+  "driver_sha256": "3a2df8e0a42601b28f5bce6aaa880a174f5b43de25e7b6895ad3b1b392c2fd86",
+  "status": "completed",
+  "metrics": {
+    "technical_command": [
+      "/home/dev/projects/personal/qminers-templated/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/home/dev/projects/personal/qminers-templated/experiments/r1-20261107-121500z-d08",
+      "-p",
+      "test_order_core.py"
+    ],
+    "exit_code": 0,
+    "test_output": "....................\n----------------------------------------------------------------------\nRan 20 tests in 0.047s\n\nOK\n",
+    "slice_accounting_facts": [
+      {
+        "candidate": "r1-20261107-132300z-alignment-A001",
+        "run": "20261107T134802220028Z-7ad4b55dbcea",
+        "cash": 0,
+        "inventory": 0,
+        "traded_volume": 0,
+        "penalty": 0.0
+      },
+      {
+        "candidate": "r1-20261107-132300z-alignment-A002",
+        "run": "20261107T134802184628Z-65ac01db76c5",
+        "cash": 90755,
+        "inventory": -9,
+        "traded_volume": 3645,
+        "penalty": 0.0
+      },
+      {
+        "candidate": "r1-20261107-132300z-alignment-A003",
+        "run": "20261107T134802185916Z-b304403b494b",
+        "cash": -38388,
+        "inventory": 4,
+        "traded_volume": 11414,
+        "penalty": 0.0
+      },
+      {
+        "candidate": "r1-20261107-132300z-alignment-A004",
+        "run": "20261107T134802238342Z-8ca11c025902",
+        "cash": -19156,
+        "inventory": 2,
+        "traded_volume": 5736,
+        "penalty": 0.0
+      },
+      {
+        "candidate": "r1-20261107-132300z-alignment-A005",
+        "run": "20261107T134802178290Z-957818106d87",
+        "cash": 140125,
+        "inventory": -14,
+        "traded_volume": 1606,
+        "penalty": 0.0
+      },
+      {
+        "candidate": "r1-20261107-132300z-alignment-A006",
+        "run": "20261107T134802194545Z-1477fd17d592",
+        "cash": -170814,
+        "inventory": 17,
+        "traded_volume": 1661,
+        "penalty": 0.0
+      },
+      {
+        "candidate": "r1-20261107-132300z-alignment-A007",
+        "run": "20261107T134802220757Z-d185f070c1fe",
+        "cash": -130137,
+        "inventory": 13,
+        "traded_volume": 1695,
+        "penalty": 0.0
+      },
+      {
+        "candidate": "r1-20261107-132300z-alignment-A008",
+        "run": "20261107T134802218153Z-d1f47579ddbd",
+        "cash": -118755,
+        "inventory": 12,
+        "traded_volume": 5876,
+        "penalty": 0.0
+      },
+      {
+        "candidate": "r1-20261107-132300z-alignment-A009",
+        "run": "20261107T134814724193Z-95438ea88f7f",
+        "cash": -139073,
+        "inventory": 14,
+        "traded_volume": 898,
+        "penalty": 0.0
+      },
+      {
+        "candidate": "r1-20261107-132300z-alignment-A010",
+        "run": "20261107T134820053486Z-684c634da7c6",
+        "cash": 10869,
+        "inventory": -1,
+        "traded_volume": 5527,
+        "penalty": 0.0
+      },
+      {
+        "candidate": "r1-20261107-132300z-alignment-A011",
+        "run": "20261107T134820827801Z-cb929f332f09",
+        "cash": -69866,
+        "inventory": 7,
+        "traded_volume": 909,
+        "penalty": 0.0
+      },
+      {
+        "candidate": "r1-20261107-132300z-alignment-A012",
+        "run": "20261107T134821692262Z-4df930f20382",
+        "cash": -30292,
+        "inventory": 3,
+        "traded_volume": 695,
+        "penalty": 0.0
+      },
+      {
+        "candidate": "r1-20261107-132300z-alignment-A013",
+        "run": "20261107T134822974024Z-9b7de37ec905",
+        "cash": 1088784,
+        "inventory": -100,
+        "traded_volume": 528506,
+        "penalty": 0.0
+      },
+      {
+        "candidate": "r1-20261107-132300z-alignment-A014",
+        "run": "20261107T134823644914Z-00324a7d0924",
+        "cash": 230528,
+        "inventory": -20,
+        "traded_volume": 134058,
+        "penalty": 0.0
+      },
+      {
+        "candidate": "r1-20261107-132300z-alignment-A015",
+        "run": "20261107T134824883145Z-bda5760dfad6",
+        "cash": 1047980,
+        "inventory": -100,
+        "traded_volume": 467432,
+        "penalty": 0.0
+      },
+      {
+        "candidate": "r1-20261107-132300z-alignment-A016",
+        "run": "20261107T134827617031Z-7b74c763e393",
+        "cash": 532069,
+        "inventory": -49,
+        "traded_volume": 198881,
+        "penalty": 0.0
+      },
+      {
+        "candidate": "r1-20261107-132300z-alignment-A017",
+        "run": "20261107T134837857866Z-063f34f92e9a",
+        "cash": 725559,
+        "inventory": -66,
+        "traded_volume": 296582,
+        "penalty": 0.0
+      },
+      {
+        "candidate": "r1-20261107-132300z-alignment-A018",
+        "run": "20261107T134839251792Z-42cb8b6dfdbc",
+        "cash": 1088784,
+        "inventory": -100,
+        "traded_volume": 528506,
+        "penalty": 0.0
+      },
+      {
+        "candidate": "r1-20261107-132300z-alignment-A019",
+        "run": "20261107T134842011156Z-2a893aa9e0ca",
+        "cash": -10348,
+        "inventory": 1,
+        "traded_volume": 599,
+        "penalty": 0.0
+      },
+      {
+        "candidate": "r1-20261107-132300z-alignment-A020",
+        "run": "20261107T134842496107Z-ee9105172ad0",
+        "cash": 9106,
+        "inventory": -1,
+        "traded_volume": 1631,
+        "penalty": 0.0
+      },
+      {
+        "candidate": "r1-20261107-132300z-alignment-A021",
+        "run": "20261107T134843636423Z-c9045d42850c",
+        "cash": 152455,
+        "inventory": -15,
+        "traded_volume": 5321,
+        "penalty": 0.0
+      },
+      {
+        "candidate": "r1-20261107-132300z-alignment-A022",
+        "run": "20261107T134843941802Z-4af45d5de6f7",
+        "cash": 725559,
+        "inventory": -66,
+        "traded_volume": 296582,
+        "penalty": 0.0
+      },
+      {
+        "candidate": "r1-20261107-132300z-alignment-A023",
+        "run": "20261107T134843961699Z-5c4f7d237170",
+        "cash": 0,
+        "inventory": 0,
+        "traded_volume": 0,
+        "penalty": 0.0
+      },
+      {
+        "candidate": "r1-20261107-132300z-alignment-A024",
+        "run": "20261107T134844729581Z-58425dcda9e1",
+        "cash": -93,
+        "inventory": 0,
+        "traded_volume": 186,
+        "penalty": 0.0
+      },
+      {
+        "candidate": "r1-20261107-132300z-alignment-A025",
+        "run": "20261107T134855048052Z-24794e628c89",
+        "cash": 768074,
+        "inventory": -71,
+        "traded_volume": 387525,
+        "penalty": 0.0
+      }
+    ],
+    "accounting_reconciliation": "Per-fill cash/inventory and terminal sweep reconciliation is performed for every candidate by R30M, separately retained.",
+    "scope": "Synthetic lifecycle/races tests plus actual slice accounting facts; no separate fictitious D08 trading strategy."
+  },
+  "runtime_seconds": 0.16434394399402663
+}

@@ -9,14 +9,28 @@ Kdo / model / reasoning effort: neuvedeno.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T135902096836Z-69500d64aa81](../runs/20261107T135902096836Z-69500d64aa81/outcome.json) | r1-20261107-135300z-imported-replays-I004 | — | 362e8208 / train | Dokončeno | 153 | 177 | 0 |
+| [20261107T135902118559Z-a178dfc81142](../runs/20261107T135902118559Z-a178dfc81142/outcome.json) | r1-20261107-135300z-imported-replays-I007 | — | 362e8208 / train | Dokončeno | 0 | 0 | 0 |
+| [20261107T135902136970Z-50cb46296d59](../runs/20261107T135902136970Z-50cb46296d59/outcome.json) | r1-20261107-135300z-imported-replays-I005 | — | 362e8208 / train | Dokončeno | 153 | 177 | 0 |
+| [20261107T135902178893Z-e8c49c0d6c0c](../runs/20261107T135902178893Z-e8c49c0d6c0c/outcome.json) | r1-20261107-135300z-imported-replays-I003 | — | 362e8208 / train | Dokončeno | 0 | 0 | 0 |
+| [20261107T135902180591Z-8d572d012fb2](../runs/20261107T135902180591Z-8d572d012fb2/outcome.json) | r1-20261107-135300z-imported-replays-I002 | — | 362e8208 / train | Dokončeno | 0 | 0 | 0 |
+| [20261107T135902187896Z-5acc8ac3855f](../runs/20261107T135902187896Z-5acc8ac3855f/outcome.json) | r1-20261107-135300z-imported-replays-I006 | — | 362e8208 / train | Dokončeno | 0 | 0 | 0 |
+| [20261107T135915872040Z-4ea880c95641](../runs/20261107T135915872040Z-4ea880c95641/outcome.json) | r1-20261107-135300z-imported-replays-I004 | — | 362e8208 / validation | Dokončeno | 0 | 0 | 0 |
+| [20261107T135918229394Z-5a861a03925a](../runs/20261107T135918229394Z-5a861a03925a/outcome.json) | r1-20261107-135300z-imported-replays-I006 | — | 362e8208 / validation | Dokončeno | 0 | 0 | 0 |
+| [20261107T135918570622Z-bbb868e5ba1f](../runs/20261107T135918570622Z-bbb868e5ba1f/outcome.json) | r1-20261107-135300z-imported-replays-I003 | — | 362e8208 / validation | Dokončeno | 0 | 0 | 0 |
+| [20261107T135919976648Z-0b7f580671c2](../runs/20261107T135919976648Z-0b7f580671c2/outcome.json) | r1-20261107-135300z-imported-replays-I007 | — | 362e8208 / validation | Dokončeno | 0 | 0 | 0 |
+| [20261107T135921129911Z-04504f665ed1](../runs/20261107T135921129911Z-04504f665ed1/outcome.json) | r1-20261107-135300z-imported-replays-I002 | — | 362e8208 / validation | Dokončeno | 0 | 0 | 0 |
+| [20261107T135925760270Z-ab3130818c2e](../runs/20261107T135925760270Z-ab3130818c2e/outcome.json) | r1-20261107-135300z-imported-replays-I005 | — | 362e8208 / validation | Dokončeno | 0 | 0 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
-ID: r0-20261107-114016z-validation-harness; branch: experiments/r0-20261107-114016z-validation-harness; author: Codex; playground; created UTC 2026-11-07 11:40.
-Status: completed / archive (validated technical harness, no trading strategy promotion). Parent: starter template at 02a8a82; baseline: strategies/template_strategy.py.
 
-## 1. Hypotéza
+Importováno ze zachovaných Git objektů bez změny původních větví. Vybraná verze: `b4bddcb49484a7be420e79ad054beb7d9eeb32d6` z `refs/remotes/origin/experiments/finalization-09-12-20261107`; výběr podle nejnovějšího timestampu commitu, všechny ostatní verze zachovány.
+
+## Hypotéza
+
 Prefix reconstruction and identical EOF drain scoring reproduce official CLI accounting.
 Technical, no alpha hypothesis. Acceptance: no-trade zero ledger, retained prefix orders,
 two matches counted as one filled ID, executable sweep -56, EOF fill and CLI parity,
@@ -26,152 +40,41 @@ Freeze chronological splits at 40/60/80 percent of time span before measurements
 train, validation1, validation2, reserved final. Final never run by default.
 Synthetic fixtures establish mechanics; development sample establishes no-trade integration.
 
-## 2. Čo funguje a ako
-Proposed: local CLI runner, manifest, gated callbacks preserving feature warmup and
-zero preactivation ledger; independent runs from beginning through inclusive E.
-Standard EOF drain is part of score, not continuous live performance.
-No production engine edits or submission. Advanced diagnostics may be marked not implemented.
+Přesné původní kritérium a původní závěry: [nezměněný archiv](archive/20261107-before-train-eval.md).
 
-## 3. Výsledky
-Completed 2026-11-07 UTC. Fixed controls passed on commit c9c195d.
+## Mechanismus
 
-### Priebežný pokus 2026-11-07 11:47 UTC
-Initial evidence collection failed at comparison: simulator_commit differed because harness
-commits were made while development replays were running. All six initial run directories
-are retained, including the intentional failing process. Individual zero no-trade results
-are observations, but the mismatched pair is not accepted as matched evidence. Re-run fixed
-controls after freezing HEAD. Initial contract tests: 5 passed; first run exposed unclosed
-CSV handles, corrected before evidence runs.
+Typ: `strategy`. Zdrojové varianty, závislosti, parametry a fit/test entrypointy jsou v [konkrétním manifestu](../../research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/manifest.json). Historická implementace není automaticky potvrzený predikční signál.
 
-## Použitie a kontrakt
+## Podmínky a metriky
 
-Local harness: [harness.py](harness.py); [manifest schema](SCHEMA.md);
-[diagnostics](diagnostics.py); [scoring observer](observer.py).
-Only standard library is needed in the harness; engine requires the repository environment.
-The runner invokes the official CLI as `python -m simulator.main`, with explicit
-`--public-depth 20`; the verified CLI sets 5 ms/100/1000/10,000.
-No simulator source changes. No continuous replay or production strategy promotion.
+Společný Round 1 dataset `362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940`; train `[8661,7200000000)` µs, eval/validation `[7200000000,9600000000)` µs. Fit, scaling a výběr parametrů pouze na train; vyhodnocení zmrazeného artefaktu na eval. Přímo autorizované vyhodnocení všech metod nahrazuje dřívější limit12 eval konfigurací. Test `[9600000000,11999999026)` µs se neotevírá.
 
-From the main checkout (paths exist on this machine after merge):
+Trading: stejný nativní engine a společné účetnictví; PnL, drawdown, penalty, fills/matche/lots, pozice, runtime a explicitní risk. Predikce navíc vyžaduje label/horizont, počty, missing/purge a naivní baseline. Technické kontroly nemají smyšlený obchodní PnL. Oracle se označuje jako nekauzální reference; nepovažuje se za strategii.
 
-```bash
-cd /home/metju/qminers-templated
-exp=experiments/r0-20261107-114016z-validation-harness
-PYTHONPATH=. .venv/bin/python -m unittest discover -s "$exp" -p 'test_*.py' -v
-.venv/bin/python "$exp/harness.py" run "$exp/development-plan.json" validation1 "$exp/strategy.py" "$exp/runs"
-PYTHONPATH=. .venv/bin/python "$exp/record_evidence.py"
-```
+## Výsledky a závěr
 
-The last command creates six new unique runs and regenerates the evidence summary.
-For a new original CSV/gzip, create a new plan file before tuning:
+<!-- train-eval-canonical:begin -->
+Aktuální kanonické TRAIN → EVAL vyhodnocení; historické alternativy jsou archivované.
 
-```bash
-.venv/bin/python "$exp/harness.py" plan /home/metju/qminers-templated/data/sample.csv.gz /tmp/qminers-new-plan.json --origin "bundled development sample; provenance unresolved"
-```
+Typ: `strategy`; kandidát: `r1-20261107-135300z-imported-replays-I002`; parametry `{}`.
 
-For comparison use `harness.py compare <baseline-run-directory> <candidate-run-directory>`.
-For debug add `--diagnostic` to a bounded run. It performs an independent direct-API
-replay of the saved snapshot with all competition settings explicit and verifies
-exact result equality against the official CLI; its before/after EOF scoring state
-and runtime are saved in endpoint-observer.json. Strategies receive only normal
-public snapshots and private events. This observer replay is additional diagnostic
-work, excluded from the original CLI runtime.
+| Část | Stav / konkrétní důkaz | PnL | DD sampled | Penalty | Fills ID / matche / lots | Koncová I | Runtime s |
+| --- | --- | ---: | ---: | ---: | --- | ---: | ---: |
+| TRAIN | [completed](../runs/20261107T135902180591Z-8d572d012fb2/outcome.json) | 0 | 0 | 0 | 0 / 0 / 0 | 0 | 16.8668 |
+| EVAL | [completed](../runs/20261107T135921129911Z-04504f665ed1/outcome.json) | 0 | 0 | 0 | 0 / 0 / 0 | 0 | 12.2327 |
 
-Every local source must define `on_warmup(snapshot, trades)`: update causal feature
-state there; use `pass` for strategies without features. The active callback is never
-called before S. Sending, canceling or modifying during warmup raises an error.
-Do not mutate trading state during warmup or use warmup as fitting on validation.
-The no-trade control demonstrates this contract. The runner deliberately rejects
-missing warmup hooks, multiple direct subclasses and order API overrides.
-These snapshots are measurement artifacts, not submission files.
+Naměřený PnL TRAIN **0**, EVAL **0**. Jde o různě dlouhá pevná okna; absolutní PnL mezi okny neurčuje zlepšení strategie. Žádné doladění na EVAL.
 
-Before S: zero ledger/orders; causal book and feature reconstruction. At S: same
-instance, trading enabled, no inventory reset. All rows through E replayed in input
-order. Final PnL includes standard engine EOF drain. The chart's final point is at
-the last included market row, though internal time can extend beyond it. The
-boundary observer exposes that difference and the drain PnL contribution.
-Do not interpret this score as continuous live performance.
+[Úplné metriky a evidence všech 78 ID](../../research/train_eval_20261107/results.json) · [Společný přehled](../../research/train_eval_20261107/README.md). EVAL je `[7200,9600)` s; žádný reserved TEST. Historický full-tape přístup je doložen, nejde o unseen garanci.
+<!-- train-eval-canonical:end -->
 
-### Diagnostics and limits
+## Historie a důkazy
 
-- Maker/taker match count and volume come from trades.csv; distinct filled orders
-  remain the engine's separate `fills` metric.
-- Actual accepted/rejected/canceled/fill statuses come from debug private events,
-  not `events.csv:add`. Send-to-match wait uses the private fill timestamp.
-- Midpoint markouts are signed per match, unweighted, sampled at the first public
-  snapshot at or after target time; maximum observation delay, coverage and
-  censoring are reported. Missing sides and beyond-EOF horizons are censored.
-- Queue ahead at entry/fill and executable sweep forward markouts: **not implemented**.
-  Downstream FIFO/queue hypotheses must extend diagnostics before measurement.
-- Continuous boundary scoring: **not implemented**. Only isolated windows supported.
-- Engine inventory quantiles include the zero-inventory prefix. They are preserved
-  as engine metrics, not advertised as window-only quantiles. Drawdown is calculated
-  after activation, with implicit initial PnL zero, using sampled exported points.
-- Debug diagnostics retain snapshots in memory and are intended for bounded small
-  prefixes. Full debug logs and prefixes remain local ignored logs, while summaries,
-  original results and curves are archived. Data archives are never modified.
-- Reserved final is excluded from default analysis/runs. Hashing/counting the input
-  necessarily reads its bytes. Prior sample aggregate access prevents any private
-  holdout claim. Explicit final opt-in is for an already frozen shortlist.
-- Source classes and engine source are trusted local research code. This harness is
-  not a sandbox checker. No Arena submissions or publication were performed.
-- Repository privacy and antoninkriz Read access remain unverified.
+- [Souběžný report z remote main před sloučením](archive/20261107-remote-before-train-eval-merge.md); zachován v původním znění.
 
-### Verified sources
-
-Engine reference: simulator/main.py CLI constants/configuration and serializer;
-simulator/simulator.py run, iter_backtest, pnl_curve, _mark_out_value, _private_notify,
-OrderEventLogger and TradeLogger. Organizer sweep example: core §7 / original PDF
-p.36. Source review: core §4.2, §5, §7, §8, §10.3/10.4. Relevant behavior is already
-documented in core; this experiment adds executable evidence rather than new
-organizer claims. Plan 01 is a technical hypothesis; no alpha is asserted.
-
-
-### Konečné merania a rozhodnutie
-
-**Hypotéza technicky podporená**, ekonomický edge sa netestoval.
-Rozhodnutie: **archive** ako znovupoužiteľný lokálny harness; žiadna stratégia
-nebola povýšená. Záporný syntetický PnL je očakávaný ručný kontrolný výsledok.
-
-| Dataset / rola | PnL | Δ oproti baseline | Penalty | Fills / volume | Inventory | Runtime s |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Synthetic baseline | 0.0 | — | 0.0 | 0 / 0 | 0 | 0.228 |
-| Synthetic candidate | -56.0 | -56.0 | 0.0 | 1 / 30 | 30 | 0.228 |
-| Development validation1 baseline | 0.0 | — | 0.0 | 0 / 0 | 0 | 17.607 |
-| Development validation1 candidate | 0.0 | 0.0 | 0.0 | 0 / 0 | 0 | 18.535 |
-| Development validation2 no-trade | 0 | — | 0 | 0 / 0 | 0 | 23.692 |
-
-Exact runs (all hashes, commands, outcomes and curves are under each link):
-
-- synthetic_baseline: [runs/20261107T114728-29a63639a9](runs/20261107T114728-29a63639a9/provenance.json)
-- synthetic_candidate: [runs/20261107T114729-90a6b18370](runs/20261107T114729-90a6b18370/provenance.json)
-- intentional_failure: [runs/20261107T114729-c8864a8d28](runs/20261107T114729-c8864a8d28/provenance.json)
-- development_baseline: [runs/20261107T114729-a50fd23e50](runs/20261107T114729-a50fd23e50/provenance.json)
-- development_candidate: [runs/20261107T114747-18a269bb4d](runs/20261107T114747-18a269bb4d/provenance.json)
-- development_later: [runs/20261107T114806-5144c6c685](runs/20261107T114806-5144c6c685/provenance.json)
-
-
-[Machine-readable comparison](evidence.json); [test output](test-results.txt).
-All five contract tests passed on final code:
-prefix retention versus broken truncated replay; tied-E inclusion and warmup;
-manual sweep -56, two matches/one distinct filled ID, own-order exclusion and
-empty-opposite fallback; delayed EOF CLI parity; zero no-trade and unique runs;
-failure stderr/status without fake result; timeout retention; final guard;
-gzip/CSV identities; mismatched comparison rejection.
-
-Synthetic control: buy 30 @10001 gives cash -300030, executable liquidation 299974,
-inventory 30, penalty 0 and PnL -56. All 30 fills occur in two taker matches after
-E=10000us at 15000us; endpoint-observer.json records pre-drain PnL 0, post-drain -56.
-pnl.csv still places the final point at E. Midpoint forward markouts have no
-coverage for these EOF fills and are censored, rather than invented.
-
-Development sample: 2,000,000 records, origin/round unknown. No-trade cash,
-inventory, penalty, volume and PnL were explicitly checked zero in both later
-validation blocks. Matched validation1 pair has ΔPnL 0; validation2 is a further
-integration control. Reserved final was not traded or diagnosed. Absolute
-inventory quantiles and drawdown are zero. Runtime includes prefix preparation,
-hashing and the child CLI; it is local wall time, not server benchmark evidence.
-
-Initial mismatched-revision runs remain archived separately (11:46 UTC run IDs);
-the accepted controls above all share c9c195d. Later report-only commits do not
-change measured snapshots. New retests must use new run IDs.
+- [Původní report](archive/20261107-before-train-eval.md); SHA-256 `ea0a00c3fdf7dc537af4e4e7d2585d611b1bd3cdae3e08c17098ded6ad710089`.
+- Všechny další zachované verze jsou v `archive/version-<git-blob>.md`.
+- [Přesné importované zdroje, konfigurace a původ](../../research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/manifest.json).
+- [Všechny importované metody](../../research/train_eval_20261107/imports/runnable-inventory.json).
+- Relativní cesty uvnitř přesných archivů se vztahují k původnímu adresáři experimentu.

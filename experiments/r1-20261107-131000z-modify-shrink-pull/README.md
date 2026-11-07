@@ -15,47 +15,53 @@ Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou
 | [20261107T131437537553Z-780f6b3e63d1](../runs/20261107T131437537553Z-780f6b3e63d1/outcome.json) | r1-20261107-131000z-modify-shrink-pull-S0 | — | 362e8208 / train | Dokončeno | 247435 | 1069 | 0 |
 | [20261107T131437542114Z-f090920f9ade](../runs/20261107T131437542114Z-f090920f9ade/outcome.json) | r1-20261107-131000z-modify-shrink-pull-S50 | — | 362e8208 / train | Dokončeno | 247099 | 993 | 0 |
 | [20261107T131437542271Z-e0604f396d7f](../runs/20261107T131437542271Z-e0604f396d7f/outcome.json) | r1-20261107-131000z-modify-shrink-pull-B0 | — | 362e8208 / train | Dokončeno | 245851 | 899 | 0 |
+| [20261107T140630070585Z-a24361f42cff](../runs/20261107T140630070585Z-a24361f42cff/outcome.json) | r1-20261107-135300z-imported-replays-I136 | — | 362e8208 / train | Dokončeno | 245851 | 899 | 0 |
+| [20261107T140714967294Z-ede31d37c877](../runs/20261107T140714967294Z-ede31d37c877/outcome.json) | r1-20261107-135300z-imported-replays-I136 | — | 362e8208 / validation | Dokončeno | 88384 | 697 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
 
-| Pole | Hodnota |
-| --- | --- |
-| ID / kolo / autor | r1-20261107-131000z-modify-shrink-pull / Round 1 / Matyas + Claude agent |
-| Vetva | `experiments/r1-20261107-131000z-modify-shrink-pull` |
-| Vytvorené | 2026-11-07 13:10 UTC |
-| Parent | [alpha-mm-combos](../r1-20261107-125300z-alpha-mm-combos/README.md) A2/P05 (`strategy_r2.py`), predikce z [ridge-mid-signal](../r1-20261107-125300z-ridge-mid-signal/README.md) |
-| Baseline | Nově změřené na sloučeném enginu: B0 = C001 chování (všechny flagy vypnuté), B1 = A2 (pull θ 0.5 se zrušením). Staré běhy nejsou porovnatelné, protože se změnil zdroj simulátoru. |
+Importováno ze zachovaných Git objektů bez změny původních větví. Vybraná verze: `9ce05c3a6a1259fb88c65a533f4150af4cfd631d` z `refs/remotes/origin/main`; výběr podle nejnovějšího timestampu commitu, všechny ostatní verze zachovány.
 
-## 1. Hypotéza
+## Hypotéza
 
 **Pokud maker při |pred| > 0.5 ticku ohroženou objednávku pouze zmenší přes `modify` (zachovává prioritu ve frontě), místo aby ji zrušil, pak v posledních 40 min train vydělá víc než B1, protože si ponechá část místa ve frontě a stále sníží toxické fills.**
 
-- Mechanismus: v alpha-mm-combos stálo samotné rušení ~8 k (ztráta fronty), směr predikce přinesl ~11 k.
-- Kandidáti (pevné předem): S0 – zmenšit na 1 lot; S50 – zmenšit na polovinu zbytku (min 1). Během signálu se na ohrožené straně neposílají nové objednávky; po jeho skončení se kapacita doplní novou objednávkou jako u C001.
-- Kritérium: PnL bloků 5–6 (80–120 min train) S0 nebo S50 > B1; penalty 0; cap ±100; runtime ≤ 900 s. Zároveň B1 − B0 má odpovídat dřívějšímu rozdílu (+3 246) jako kontrola parity enginu.
-- Data: Round 1 train, nic dalšího.
+Přesné původní kritérium a původní závěry: [nezměněný archiv](archive/20261107-before-train-eval.md).
 
-## 2. Čo funguje a ako to funguje
+## Mechanismus
 
-- [strategy.py](strategy.py): kopie `strategy_r2.py` z alpha-mm-combos + `pull_action="shrink"` a `shrink_frac`. Při signálu se ohrožené objednávky zmenší přes `modify` na `max(1, floor(zbytek·frac))`; rezervace kapacity drží starou velikost až do `MODIFIED`; během signálu se na ohrožené straně neposílá nic nového.
-- Životní cyklus: `REJECTED` po `ACCEPTED` = odmítnutý modify, objednávka zůstává živá se svým zbytkem; `REJECTED` bez `ACCEPTED` = odmítnutý send, objednávka se zahodí. (Původní kód by živou objednávku při odmítnutém modify ztratil ze sledování.)
-- [test_strategy.py](test_strategy.py): 4 testy – vynucený signál vede k modify místo cancel, žádný duplicitní modify ani nový send na ohrožené straně, rezervace do potvrzení; režim cancel beze změny; odmítnutý modify vs odmítnutý send; fill během čekajícího modify započten jednou. PASS.
-- Engine: sloučený `main` s nativním backendem, ale bez kompilace → Python reference. B0/B1 přesně reprodukují dřívější C001/A2 (245 851 / 248 473) → parita enginu potvrzena.
+Typ: `strategy`. Zdrojové varianty, závislosti, parametry a fit/test entrypointy jsou v [konkrétním manifestu](../../research/train_eval_20261107/imports/r1-20261107-131000z-modify-shrink-pull/manifest.json). Historická implementace není automaticky potvrzený predikční signál.
 
-## 3. Výsledky po spustení
+## Podmínky a metriky
 
-Round 1 train, 13:14 UTC, [compare-train.md](compare-train.md), [diagnostics-train.json](diagnostics-train.json).
+Společný Round 1 dataset `362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940`; train `[8661,7200000000)` µs, eval/validation `[7200000000,9600000000)` µs. Fit, scaling a výběr parametrů pouze na train; vyhodnocení zmrazeného artefaktu na eval. Přímo autorizované vyhodnocení všech metod nahrazuje dřívější limit12 eval konfigurací. Test `[9600000000,11999999026)` µs se neotevírá.
 
-| Kandidát | Run | Celý train | b5+b6 | Δ b5+b6 vs B1 | Fills / objem | Markout 1 s / 10 s | Penalty |
-| --- | --- | ---: | ---: | ---: | --- | --- | ---: |
-| B0 (C001) | [`…e0604f396d7f`](../runs/20261107T131437542271Z-e0604f396d7f/outcome.json) | 245 851 | 85 608 | −3 246 | 17 800 / 1 571 277 | 0.128 / 0.145 | 0 |
-| B1 (A2 cancel) | [`…8cf46b665f5c`](../runs/20261107T131437533803Z-8cf46b665f5c/outcome.json) | 248 473 | 88 854 | — | 16 108 / 1 455 840 | 0.149 / 0.160 | 0 |
-| S0 shrink na 1 lot | [`…780f6b3e63d1`](../runs/20261107T131437537553Z-780f6b3e63d1/outcome.json) | 247 435 | 88 874 | +20 | 18 029 / 1 447 410 | 0.148 / 0.160 | 0 |
-| S50 shrink na polovinu | [`…f090920f9ade`](../runs/20261107T131437542114Z-f090920f9ade/outcome.json) | 247 099 | 88 430 | −424 | 18 064 / 1 451 210 | 0.147 / 0.159 | 0 |
+Trading: stejný nativní engine a společné účetnictví; PnL, drawdown, penalty, fills/matche/lots, pozice, runtime a explicitní risk. Predikce navíc vyžaduje label/horizont, počty, missing/purge a naivní baseline. Technické kontroly nemají smyšlený obchodní PnL. Oracle se označuje jako nekauzální reference; nepovažuje se za strategii.
 
-### Záver a rozhodnutie
+## Výsledky a závěr
 
-- Formálně S0 > B1 o 20 (0,02 %), což je v šumu; na celém train je S0 pod B1 a S50 pod B1 v obou metrikách. Hypotéza, že zachování fronty přes modify přidá hodnotu, **není podpořena**: zmenšení ≈ zrušení.
-- Vysvětlení (nepotvrzené): zachovaný zbytek stojí na čele fronty právě před predikovaným nepříznivým pohybem, takže priorita, kterou drží, je ta toxická; nová kapacita po signálu jde stejně na konec fronty.
-- [Validation](../r1-20261107-131000z-maker-validation-pair/README.md) navíc ukázala, že celá rodina „pull“ (A2) nepřidává nad C001. Rozhodnutí: `archive`. Znovupoužitelné: korektní obsluha `modify`/`REJECTED` a testy.
+<!-- train-eval-canonical:begin -->
+Aktuální kanonické TRAIN → EVAL vyhodnocení; historické alternativy jsou archivované.
+
+Typ: `strategy`; kandidát: `r1-20261107-135300z-imported-replays-I136`; parametry `{}`.
+
+| Část | Stav / konkrétní důkaz | PnL | DD sampled | Penalty | Fills ID / matche / lots | Koncová I | Runtime s |
+| --- | --- | ---: | ---: | ---: | --- | ---: | ---: |
+| TRAIN | [completed](../runs/20261107T140630070585Z-a24361f42cff/outcome.json) | 245851 | 899 | 0 | 17800 / 29853 / 1571277 | 49 | 42.6517 |
+| EVAL | [completed](../runs/20261107T140714967294Z-ede31d37c877/outcome.json) | 88384 | 697 | 0 | 5956 / 9939 / 528506 | -100 | 25.0709 |
+
+Naměřený PnL TRAIN **245851**, EVAL **88384**. Jde o různě dlouhá pevná okna; absolutní PnL mezi okny neurčuje zlepšení strategie. Žádné doladění na EVAL.
+
+[Úplné metriky a evidence všech 78 ID](../../research/train_eval_20261107/results.json) · [Společný přehled](../../research/train_eval_20261107/README.md). EVAL je `[7200,9600)` s; žádný reserved TEST. Historický full-tape přístup je doložen, nejde o unseen garanci.
+<!-- train-eval-canonical:end -->
+
+## Historie a důkazy
+
+- [Souběžný report z remote main před sloučením](archive/20261107-remote-before-train-eval-merge.md); zachován v původním znění.
+
+- [Původní report](archive/20261107-before-train-eval.md); SHA-256 `54066c848cdc132bc8e7b4934e5b879eefe385ea7e5931c53557a6da21736d09`.
+- Všechny další zachované verze jsou v `archive/version-<git-blob>.md`.
+- [Přesné importované zdroje, konfigurace a původ](../../research/train_eval_20261107/imports/r1-20261107-131000z-modify-shrink-pull/manifest.json).
+- [Všechny importované metody](../../research/train_eval_20261107/imports/runnable-inventory.json).
+- Relativní cesty uvnitř přesných archivů se vztahují k původnímu adresáři experimentu.

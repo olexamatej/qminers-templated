@@ -1,0 +1,1346 @@
+{
+  "id": "r0-20261107-114338z-passive-inventory-skew",
+  "chosen_ref": "refs/remotes/origin/experiments/finalization-09-12-20261107",
+  "chosen_commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+  "selection": "newest cached owning-ref commit timestamp, then SHA/ref lexical order",
+  "report_versions": [
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/README.md",
+      "git_blob": "435ba9d190b8cc3b2344e62d436cb0533ffebc47",
+      "sha256": "9ce9e498f2a2cc504e4a52f4209c9f3d36408e58b70850c62077f0c21ba3044f",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/README.md",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 9176
+    }
+  ],
+  "files": [
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/README.md",
+      "git_blob": "435ba9d190b8cc3b2344e62d436cb0533ffebc47",
+      "sha256": "9ce9e498f2a2cc504e4a52f4209c9f3d36408e58b70850c62077f0c21ba3044f",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/README.md",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 9176
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/batch.py",
+      "git_blob": "a100b07d3c227849d1873499553172b1e17878c1",
+      "sha256": "dd11c63fb5fc06d016edbae22a9471c4e6abb8fea810c5fbce27feaa38333c9c",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/batch.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 611,
+      "imports": [
+        "import argparse",
+        "import json",
+        "from pathlib import Path",
+        "import subprocess",
+        "import sys",
+        "from harness import run, dump",
+        "from observe import observe"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/comparisons.json",
+      "git_blob": "83e3237c7af6a8df2779f61753c46c61cc254ef7",
+      "sha256": "ab8d3270ba9eae261ca13939afabccb3a76dc3ea1520d6a08ce99e47db7de1c5",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/comparisons.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1488
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/final-audit.json",
+      "git_blob": "db37951270635f335168f1394ddbef9df30c5144",
+      "sha256": "e0a885e3a2664bb703de6bbe1f9fa1ff64fd23f4a28736f5ca0b36cb16ca5dad",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/final-audit.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 546
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/harness.py",
+      "git_blob": "7308c9234c5fc639bfe7823d845506b83cc436a0",
+      "sha256": "5018fc51cce99aa14b859ae207c9abf3b9b70ffd32306e264c57ec69be7d2ee2",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/harness.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 12111,
+      "imports": [
+        "from __future__ import annotations",
+        "import argparse",
+        "import ast",
+        "import csv",
+        "import gzip",
+        "import hashlib",
+        "import json",
+        "import os",
+        "from pathlib import Path",
+        "import shlex",
+        "import shutil",
+        "import subprocess",
+        "import sys",
+        "import time",
+        "from datetime import datetime, timezone",
+        "from uuid import uuid4"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/observe.py",
+      "git_blob": "4ed2cf07277ca0034209621d3362af9c92b1beff",
+      "sha256": "0bd97e2a50fd5457f039153c03e98e663aec36446db5d382c1e576bfc0826eb1",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/observe.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 7641,
+      "imports": [
+        "from collections import Counter",
+        "import heapq",
+        "import json",
+        "from pathlib import Path",
+        "import time",
+        "from simulator.main import load_strategy_from_file",
+        "from simulator.models import Side",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from harness import SETTINGS, dump"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115509-6f5acebbbf/plan.json",
+      "git_blob": "0c2676be07953202b8848f7320ba26c8c58cf31e",
+      "sha256": "47ce722fa26731905f577ad32fb2caa0d72501dedabfa6cf71c0c740010748fa",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115509-6f5acebbbf/plan.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1110
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115509-6f5acebbbf/source.py",
+      "git_blob": "9bcc507d4da7c885f256731a9db52b2b28b79632",
+      "sha256": "b61ef37ac768bb4a4e4e4cd2c51446f488b6faa7782c64a927ce891ecb8faec7",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115509-6f5acebbbf/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3828,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115509-6f5acebbbf/status.json",
+      "git_blob": "f83a1037fdf609f65f5960ae95c5584fbb82948f",
+      "sha256": "0ffb7fdcc228da4ef1a6df5253269f5117720901b797a8bed54f11e4910f29f0",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115509-6f5acebbbf/status.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 78
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115509-6f5acebbbf/strategy.py",
+      "git_blob": "78302cf8885186d094cb82121582ef73fa6baaeb",
+      "sha256": "60520e313b4f4d7f07a174a461f8bbcf92a5dd5699ee5e2009f837e84ecd11a8",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115509-6f5acebbbf/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 4456,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115522-90c1182101/plan.json",
+      "git_blob": "0c2676be07953202b8848f7320ba26c8c58cf31e",
+      "sha256": "47ce722fa26731905f577ad32fb2caa0d72501dedabfa6cf71c0c740010748fa",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115522-90c1182101/plan.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1110
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115522-90c1182101/source.py",
+      "git_blob": "09631f20bc0f6559183613fb39d2b8f962d3fa42",
+      "sha256": "7f70e250b00c30cbf0f42ab32b0d8f4f476222bf57aa21f97c56ff712424308c",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115522-90c1182101/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3828,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115522-90c1182101/status.json",
+      "git_blob": "307efc4280b3a05e73045a985974f0a18c11e722",
+      "sha256": "1b4a855c7b1ab448bb392348db1f8acdf555fb43b102752e24c306c502410ec1",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115522-90c1182101/status.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 78
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115522-90c1182101/strategy.py",
+      "git_blob": "b7c34ac6d2c3b399dfda583c6ccbc3fe5d38b5bd",
+      "sha256": "03a8787c67253daa64ef5d9a963d8a1a8803ca5d9cf1ddebfaccbae81f25b889",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115522-90c1182101/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 4456,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115524-191cce9a5a/plan.json",
+      "git_blob": "0c2676be07953202b8848f7320ba26c8c58cf31e",
+      "sha256": "47ce722fa26731905f577ad32fb2caa0d72501dedabfa6cf71c0c740010748fa",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115524-191cce9a5a/plan.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1110
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115524-191cce9a5a/source.py",
+      "git_blob": "abdf62828f8a336130bad92d740fe6015043531e",
+      "sha256": "7a7c487aabc712fa2a637003701ee815f35c9124ef778eb08c72c5a030ee402d",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115524-191cce9a5a/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3828,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115524-191cce9a5a/status.json",
+      "git_blob": "5335dfc00a20adf768ae83fe4d0f1294de73b3b8",
+      "sha256": "43fd4922f528cf7ae60fa57166ba6dbc6fd141afa6ebca1aa99f9de82d0a0e9b",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115524-191cce9a5a/status.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 78
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115524-191cce9a5a/strategy.py",
+      "git_blob": "cd7ffe8f95640ca8122bac684bd7614c10dd1b55",
+      "sha256": "1a43898d136c17d905618a8359572e1363b9826942282301f408541b2153952b",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115524-191cce9a5a/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 4456,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121201-153f240ac7/plan.json",
+      "git_blob": "0c2676be07953202b8848f7320ba26c8c58cf31e",
+      "sha256": "47ce722fa26731905f577ad32fb2caa0d72501dedabfa6cf71c0c740010748fa",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121201-153f240ac7/plan.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1110
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121201-153f240ac7/source.py",
+      "git_blob": "9bcc507d4da7c885f256731a9db52b2b28b79632",
+      "sha256": "b61ef37ac768bb4a4e4e4cd2c51446f488b6faa7782c64a927ce891ecb8faec7",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121201-153f240ac7/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3828,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121201-153f240ac7/status.json",
+      "git_blob": "f5ab81d4048a4de63bb0fd333aaec5383aca6332",
+      "sha256": "b074e298d82a474da01c70721c2176250de8a465a679d4c9c537bfde0ed1187b",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121201-153f240ac7/status.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 77
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121201-153f240ac7/strategy.py",
+      "git_blob": "08402875805c1056e5c5be9b8a7f9a8a93b3401f",
+      "sha256": "e9c9999be142fc7d6d2aa79aeedfdc32e2ec01dea71936e4e8399928c00ea406",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121201-153f240ac7/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 4471,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121238-f01a5cfa87/plan.json",
+      "git_blob": "0c2676be07953202b8848f7320ba26c8c58cf31e",
+      "sha256": "47ce722fa26731905f577ad32fb2caa0d72501dedabfa6cf71c0c740010748fa",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121238-f01a5cfa87/plan.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1110
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121238-f01a5cfa87/source.py",
+      "git_blob": "9bcc507d4da7c885f256731a9db52b2b28b79632",
+      "sha256": "b61ef37ac768bb4a4e4e4cd2c51446f488b6faa7782c64a927ce891ecb8faec7",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121238-f01a5cfa87/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3828,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121238-f01a5cfa87/status.json",
+      "git_blob": "37fad50ba5aa8fc1d0c70c391cff956a4a45c7d2",
+      "sha256": "a5f9ec0fda5688fcf57f2d893ee39388135da6094c885c17d2aa4fc8b8b6c20e",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121238-f01a5cfa87/status.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 77
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121238-f01a5cfa87/strategy.py",
+      "git_blob": "54e8820462f4ef697844ebb51484ebbc62e2c125",
+      "sha256": "74ebb9b461a4a2b95875315125ade5226338cb2c9c7167b4edc19fe5990e60db",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121238-f01a5cfa87/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 4471,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/selection.json",
+      "git_blob": "ac4e0afb1bdb270038c82d88f242958d47dee417",
+      "sha256": "b050e312eb03dbc76e2042de6c695a3459e56adf5f32448864b2c942b7d0033e",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/selection.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 553
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/soft25.py",
+      "git_blob": "9bcc507d4da7c885f256731a9db52b2b28b79632",
+      "sha256": "b61ef37ac768bb4a4e4e4cd2c51446f488b6faa7782c64a927ce891ecb8faec7",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/soft25.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3828,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/soft50.py",
+      "git_blob": "09631f20bc0f6559183613fb39d2b8f962d3fa42",
+      "sha256": "7f70e250b00c30cbf0f42ab32b0d8f4f476222bf57aa21f97c56ff712424308c",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/soft50.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3828,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/soft75.py",
+      "git_blob": "abdf62828f8a336130bad92d740fe6015043531e",
+      "sha256": "7a7c487aabc712fa2a637003701ee815f35c9124ef778eb08c72c5a030ee402d",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/soft75.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3828,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/split-plan.json",
+      "git_blob": "0c2676be07953202b8848f7320ba26c8c58cf31e",
+      "sha256": "47ce722fa26731905f577ad32fb2caa0d72501dedabfa6cf71c0c740010748fa",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/split-plan.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1110
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/strategy.py",
+      "git_blob": "9bcc507d4da7c885f256731a9db52b2b28b79632",
+      "sha256": "b61ef37ac768bb4a4e4e4cd2c51446f488b6faa7782c64a927ce891ecb8faec7",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3828,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    }
+  ],
+  "strategy_variants": [
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115509-6f5acebbbf/source.py",
+      "git_blob": "9bcc507d4da7c885f256731a9db52b2b28b79632",
+      "sha256": "b61ef37ac768bb4a4e4e4cd2c51446f488b6faa7782c64a927ce891ecb8faec7",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115509-6f5acebbbf/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3828,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115509-6f5acebbbf/source.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115509-6f5acebbbf/strategy.py",
+      "git_blob": "78302cf8885186d094cb82121582ef73fa6baaeb",
+      "sha256": "60520e313b4f4d7f07a174a461f8bbcf92a5dd5699ee5e2009f837e84ecd11a8",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115509-6f5acebbbf/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 4456,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115509-6f5acebbbf/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115522-90c1182101/source.py",
+      "git_blob": "09631f20bc0f6559183613fb39d2b8f962d3fa42",
+      "sha256": "7f70e250b00c30cbf0f42ab32b0d8f4f476222bf57aa21f97c56ff712424308c",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115522-90c1182101/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3828,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115522-90c1182101/source.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115522-90c1182101/strategy.py",
+      "git_blob": "b7c34ac6d2c3b399dfda583c6ccbc3fe5d38b5bd",
+      "sha256": "03a8787c67253daa64ef5d9a963d8a1a8803ca5d9cf1ddebfaccbae81f25b889",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115522-90c1182101/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 4456,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115522-90c1182101/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115524-191cce9a5a/source.py",
+      "git_blob": "abdf62828f8a336130bad92d740fe6015043531e",
+      "sha256": "7a7c487aabc712fa2a637003701ee815f35c9124ef778eb08c72c5a030ee402d",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115524-191cce9a5a/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3828,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115524-191cce9a5a/source.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115524-191cce9a5a/strategy.py",
+      "git_blob": "cd7ffe8f95640ca8122bac684bd7614c10dd1b55",
+      "sha256": "1a43898d136c17d905618a8359572e1363b9826942282301f408541b2153952b",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115524-191cce9a5a/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 4456,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115524-191cce9a5a/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121201-153f240ac7/source.py",
+      "git_blob": "9bcc507d4da7c885f256731a9db52b2b28b79632",
+      "sha256": "b61ef37ac768bb4a4e4e4cd2c51446f488b6faa7782c64a927ce891ecb8faec7",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121201-153f240ac7/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3828,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121201-153f240ac7/source.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121201-153f240ac7/strategy.py",
+      "git_blob": "08402875805c1056e5c5be9b8a7f9a8a93b3401f",
+      "sha256": "e9c9999be142fc7d6d2aa79aeedfdc32e2ec01dea71936e4e8399928c00ea406",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121201-153f240ac7/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 4471,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121201-153f240ac7/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121238-f01a5cfa87/source.py",
+      "git_blob": "9bcc507d4da7c885f256731a9db52b2b28b79632",
+      "sha256": "b61ef37ac768bb4a4e4e4cd2c51446f488b6faa7782c64a927ce891ecb8faec7",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121238-f01a5cfa87/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3828,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121238-f01a5cfa87/source.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121238-f01a5cfa87/strategy.py",
+      "git_blob": "54e8820462f4ef697844ebb51484ebbc62e2c125",
+      "sha256": "74ebb9b461a4a2b95875315125ade5226338cb2c9c7167b4edc19fe5990e60db",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121238-f01a5cfa87/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 4471,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121238-f01a5cfa87/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/soft25.py",
+      "git_blob": "9bcc507d4da7c885f256731a9db52b2b28b79632",
+      "sha256": "b61ef37ac768bb4a4e4e4cd2c51446f488b6faa7782c64a927ce891ecb8faec7",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/soft25.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3828,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/soft25.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/soft50.py",
+      "git_blob": "09631f20bc0f6559183613fb39d2b8f962d3fa42",
+      "sha256": "7f70e250b00c30cbf0f42ab32b0d8f4f476222bf57aa21f97c56ff712424308c",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/soft50.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3828,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/soft50.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/soft75.py",
+      "git_blob": "abdf62828f8a336130bad92d740fe6015043531e",
+      "sha256": "7a7c487aabc712fa2a637003701ee815f35c9124ef778eb08c72c5a030ee402d",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/soft75.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3828,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/soft75.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/strategy.py",
+      "git_blob": "9bcc507d4da7c885f256731a9db52b2b28b79632",
+      "sha256": "b61ef37ac768bb4a4e4e4cd2c51446f488b6faa7782c64a927ce891ecb8faec7",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3828,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/strategy.py",
+      "seed": 0
+    }
+  ],
+  "scripts": [
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/batch.py",
+      "git_blob": "a100b07d3c227849d1873499553172b1e17878c1",
+      "sha256": "dd11c63fb5fc06d016edbae22a9471c4e6abb8fea810c5fbce27feaa38333c9c",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/batch.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 611,
+      "imports": [
+        "import argparse",
+        "import json",
+        "from pathlib import Path",
+        "import subprocess",
+        "import sys",
+        "from harness import run, dump",
+        "from observe import observe"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/harness.py",
+      "git_blob": "7308c9234c5fc639bfe7823d845506b83cc436a0",
+      "sha256": "5018fc51cce99aa14b859ae207c9abf3b9b70ffd32306e264c57ec69be7d2ee2",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/harness.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 12111,
+      "imports": [
+        "from __future__ import annotations",
+        "import argparse",
+        "import ast",
+        "import csv",
+        "import gzip",
+        "import hashlib",
+        "import json",
+        "import os",
+        "from pathlib import Path",
+        "import shlex",
+        "import shutil",
+        "import subprocess",
+        "import sys",
+        "import time",
+        "from datetime import datetime, timezone",
+        "from uuid import uuid4"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/observe.py",
+      "git_blob": "4ed2cf07277ca0034209621d3362af9c92b1beff",
+      "sha256": "0bd97e2a50fd5457f039153c03e98e663aec36446db5d382c1e576bfc0826eb1",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/observe.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 7641,
+      "imports": [
+        "from collections import Counter",
+        "import heapq",
+        "import json",
+        "from pathlib import Path",
+        "import time",
+        "from simulator.main import load_strategy_from_file",
+        "from simulator.models import Side",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from harness import SETTINGS, dump"
+      ],
+      "strategy_classes": []
+    }
+  ],
+  "configs": [],
+  "hypotheses": [],
+  "status": "imported-not-run",
+  "kind": "strategy",
+  "unresolved": [],
+  "execution_root": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+  "dependency_manifest": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/source-manifest.json",
+  "registered_configs": [],
+  "registered_hypotheses": [],
+  "unique_runnable_variants": [
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115509-6f5acebbbf/source.py",
+      "git_blob": "9bcc507d4da7c885f256731a9db52b2b28b79632",
+      "sha256": "b61ef37ac768bb4a4e4e4cd2c51446f488b6faa7782c64a927ce891ecb8faec7",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115509-6f5acebbbf/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3828,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115509-6f5acebbbf/source.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-114338z-passive-inventory-skew",
+          "path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115509-6f5acebbbf/source.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-114338z-passive-inventory-skew",
+          "path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121201-153f240ac7/source.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-114338z-passive-inventory-skew",
+          "path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121238-f01a5cfa87/source.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-114338z-passive-inventory-skew",
+          "path": "experiments/r0-20261107-114338z-passive-inventory-skew/soft25.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-114338z-passive-inventory-skew",
+          "path": "experiments/r0-20261107-114338z-passive-inventory-skew/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115509-6f5acebbbf/strategy.py",
+      "git_blob": "78302cf8885186d094cb82121582ef73fa6baaeb",
+      "sha256": "60520e313b4f4d7f07a174a461f8bbcf92a5dd5699ee5e2009f837e84ecd11a8",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115509-6f5acebbbf/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 4456,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115509-6f5acebbbf/strategy.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-114338z-passive-inventory-skew",
+          "path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115509-6f5acebbbf/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115522-90c1182101/source.py",
+      "git_blob": "09631f20bc0f6559183613fb39d2b8f962d3fa42",
+      "sha256": "7f70e250b00c30cbf0f42ab32b0d8f4f476222bf57aa21f97c56ff712424308c",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115522-90c1182101/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3828,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115522-90c1182101/source.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-114338z-passive-inventory-skew",
+          "path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115522-90c1182101/source.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-114338z-passive-inventory-skew",
+          "path": "experiments/r0-20261107-114338z-passive-inventory-skew/soft50.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115522-90c1182101/strategy.py",
+      "git_blob": "b7c34ac6d2c3b399dfda583c6ccbc3fe5d38b5bd",
+      "sha256": "03a8787c67253daa64ef5d9a963d8a1a8803ca5d9cf1ddebfaccbae81f25b889",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115522-90c1182101/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 4456,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115522-90c1182101/strategy.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-114338z-passive-inventory-skew",
+          "path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115522-90c1182101/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115524-191cce9a5a/source.py",
+      "git_blob": "abdf62828f8a336130bad92d740fe6015043531e",
+      "sha256": "7a7c487aabc712fa2a637003701ee815f35c9124ef778eb08c72c5a030ee402d",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115524-191cce9a5a/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3828,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115524-191cce9a5a/source.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-114338z-passive-inventory-skew",
+          "path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115524-191cce9a5a/source.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-114338z-passive-inventory-skew",
+          "path": "experiments/r0-20261107-114338z-passive-inventory-skew/soft75.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115524-191cce9a5a/strategy.py",
+      "git_blob": "cd7ffe8f95640ca8122bac684bd7614c10dd1b55",
+      "sha256": "1a43898d136c17d905618a8359572e1363b9826942282301f408541b2153952b",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115524-191cce9a5a/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 4456,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115524-191cce9a5a/strategy.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-114338z-passive-inventory-skew",
+          "path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115524-191cce9a5a/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121201-153f240ac7/strategy.py",
+      "git_blob": "08402875805c1056e5c5be9b8a7f9a8a93b3401f",
+      "sha256": "e9c9999be142fc7d6d2aa79aeedfdc32e2ec01dea71936e4e8399928c00ea406",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121201-153f240ac7/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 4471,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121201-153f240ac7/strategy.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-114338z-passive-inventory-skew",
+          "path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121201-153f240ac7/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121238-f01a5cfa87/strategy.py",
+      "git_blob": "54e8820462f4ef697844ebb51484ebbc62e2c125",
+      "sha256": "74ebb9b461a4a2b95875315125ade5226338cb2c9c7167b4edc19fe5990e60db",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-passive-inventory-skew/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121238-f01a5cfa87/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 4471,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121238-f01a5cfa87/strategy.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-114338z-passive-inventory-skew",
+          "path": "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121238-f01a5cfa87/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    }
+  ],
+  "technical_entrypoints": [],
+  "train_fit_commands": [
+    {
+      "script": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-passive-inventory-skew/batch.py",
+      "status": "requires-boundary-review",
+      "scope": "train-only fit, never oldsample model reused as Round1 fit"
+    }
+  ],
+  "aliases_to_other_implementations": []
+}

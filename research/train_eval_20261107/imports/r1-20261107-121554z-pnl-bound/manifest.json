@@ -1,0 +1,53 @@
+{
+  "id": "r1-20261107-121554z-pnl-bound",
+  "chosen_ref": "refs/remotes/origin/experiments/finalization-09-12-20261107",
+  "chosen_commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+  "selection": "newest cached owning-ref commit timestamp, then SHA/ref lexical order",
+  "report_versions": [
+    {
+      "original_path": "experiments/r1-20261107-121554z-pnl-bound/README.md",
+      "git_blob": "a724cc07c7910f7bf0d408cdebe648e7405c7c7c",
+      "sha256": "fc9c0bd7c15f496bf57ca255c2988774611805a89a30f5fb703ee7f688f14f13",
+      "path": "research/train_eval_20261107/imports/r1-20261107-121554z-pnl-bound/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r1-20261107-121554z-pnl-bound/README.md",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107"
+      ],
+      "bytes": 5189
+    }
+  ],
+  "files": [
+    {
+      "original_path": "experiments/r1-20261107-121554z-pnl-bound/README.md",
+      "git_blob": "a724cc07c7910f7bf0d408cdebe648e7405c7c7c",
+      "sha256": "fc9c0bd7c15f496bf57ca255c2988774611805a89a30f5fb703ee7f688f14f13",
+      "path": "research/train_eval_20261107/imports/r1-20261107-121554z-pnl-bound/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r1-20261107-121554z-pnl-bound/README.md",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107"
+      ],
+      "bytes": 5189
+    }
+  ],
+  "strategy_variants": [],
+  "scripts": [],
+  "configs": [],
+  "hypotheses": [],
+  "status": "imported-not-run",
+  "kind": "oracle-reference",
+  "unresolved": [],
+  "execution_root": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+  "dependency_manifest": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/source-manifest.json",
+  "registered_configs": [],
+  "registered_hypotheses": [],
+  "unique_runnable_variants": [],
+  "technical_entrypoints": [],
+  "train_fit_commands": [],
+  "aliases_to_other_implementations": [],
+  "oracle_entrypoint": {
+    "script": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/pnl_upper_bound.py",
+    "mode": "flat-ending relaxed volume bound",
+    "causal": false,
+    "requires_adapter": "Bound CSV event iterator to selected train/eval window; do not scan test; retains lifetime/time relaxation disclaimer."
+  }
+}

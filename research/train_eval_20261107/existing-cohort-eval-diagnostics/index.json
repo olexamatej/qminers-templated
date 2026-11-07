@@ -1,0 +1,184 @@
+{
+  "schema": "train-eval-diagnostic-index-v1",
+  "split": "eval",
+  "source_index": "research/train_eval_20261107/existing-cohort-eval.json",
+  "source_index_sha256": "bafd343d87e5244f5fc84575fcaf2391f7e9dc1ebdecb4f25866ca742ec966f0",
+  "all_completed": true,
+  "results": [
+    {
+      "candidate": "r1-20261107-132300z-alignment-A001",
+      "run": "20261107T134802220028Z-7ad4b55dbcea",
+      "status": "completed",
+      "path": "research/train_eval_20261107/existing-cohort-eval-diagnostics/20261107T134802220028Z-7ad4b55dbcea.json",
+      "sha256": "ce138cfa4cdafa53e782277233579721c2968ce31abfb17aaaea744a5ecd4afb"
+    },
+    {
+      "candidate": "r1-20261107-132300z-alignment-A004",
+      "run": "20261107T134802238342Z-8ca11c025902",
+      "status": "completed",
+      "path": "research/train_eval_20261107/existing-cohort-eval-diagnostics/20261107T134802238342Z-8ca11c025902.json",
+      "sha256": "453210c9ffaa413dfb087a00e8232c7b1639bba15b40e3d427dc4b936c21eb7f"
+    },
+    {
+      "candidate": "r1-20261107-132300z-alignment-A002",
+      "run": "20261107T134802184628Z-65ac01db76c5",
+      "status": "completed",
+      "path": "research/train_eval_20261107/existing-cohort-eval-diagnostics/20261107T134802184628Z-65ac01db76c5.json",
+      "sha256": "741d7e3296504afb0a11268e203f17afedd9243ddba2e5b845ee70742013bcf5"
+    },
+    {
+      "candidate": "r1-20261107-132300z-alignment-A003",
+      "run": "20261107T134802185916Z-b304403b494b",
+      "status": "completed",
+      "path": "research/train_eval_20261107/existing-cohort-eval-diagnostics/20261107T134802185916Z-b304403b494b.json",
+      "sha256": "42390879b539773c5696ccebb4177b5589a8be74ebf8e15a566976eff54a225b"
+    },
+    {
+      "candidate": "r1-20261107-132300z-alignment-A005",
+      "run": "20261107T134802178290Z-957818106d87",
+      "status": "completed",
+      "path": "research/train_eval_20261107/existing-cohort-eval-diagnostics/20261107T134802178290Z-957818106d87.json",
+      "sha256": "8ca8743d19b0d801f4daff1f177408e60f227eec510887a38f5535a235e713a3"
+    },
+    {
+      "candidate": "r1-20261107-132300z-alignment-A006",
+      "run": "20261107T134802194545Z-1477fd17d592",
+      "status": "completed",
+      "path": "research/train_eval_20261107/existing-cohort-eval-diagnostics/20261107T134802194545Z-1477fd17d592.json",
+      "sha256": "60191fdda82f2856bea65448ccdd07abe598b719a52ecba00800ac1c0be75451"
+    },
+    {
+      "candidate": "r1-20261107-132300z-alignment-A007",
+      "run": "20261107T134802220757Z-d185f070c1fe",
+      "status": "completed",
+      "path": "research/train_eval_20261107/existing-cohort-eval-diagnostics/20261107T134802220757Z-d185f070c1fe.json",
+      "sha256": "79d90afc901f8c6b0310b480200efe0fe0f11fdf3aa2f0bd6dd571d63a76b0a1"
+    },
+    {
+      "candidate": "r1-20261107-132300z-alignment-A008",
+      "run": "20261107T134802218153Z-d1f47579ddbd",
+      "status": "completed",
+      "path": "research/train_eval_20261107/existing-cohort-eval-diagnostics/20261107T134802218153Z-d1f47579ddbd.json",
+      "sha256": "06e930169fd3a3f2fc92c23437d3764ef5215259ac9edf4c0da55b1405b9f7d9"
+    },
+    {
+      "candidate": "r1-20261107-132300z-alignment-A009",
+      "run": "20261107T134814724193Z-95438ea88f7f",
+      "status": "completed",
+      "path": "research/train_eval_20261107/existing-cohort-eval-diagnostics/20261107T134814724193Z-95438ea88f7f.json",
+      "sha256": "bcefeb9f1eef1cc5047846b1b5de6967da533605daaaa030e45eb619f5bb9a39"
+    },
+    {
+      "candidate": "r1-20261107-132300z-alignment-A010",
+      "run": "20261107T134820053486Z-684c634da7c6",
+      "status": "completed",
+      "path": "research/train_eval_20261107/existing-cohort-eval-diagnostics/20261107T134820053486Z-684c634da7c6.json",
+      "sha256": "1e2c931e50b53043c6924b373ad80832a531d872b28916f9f6d69f71b005959d"
+    },
+    {
+      "candidate": "r1-20261107-132300z-alignment-A012",
+      "run": "20261107T134821692262Z-4df930f20382",
+      "status": "completed",
+      "path": "research/train_eval_20261107/existing-cohort-eval-diagnostics/20261107T134821692262Z-4df930f20382.json",
+      "sha256": "f6bfea83f7d69a04ef27ea10574c4874259af22969dc2f56355089fec78c1e9b"
+    },
+    {
+      "candidate": "r1-20261107-132300z-alignment-A011",
+      "run": "20261107T134820827801Z-cb929f332f09",
+      "status": "completed",
+      "path": "research/train_eval_20261107/existing-cohort-eval-diagnostics/20261107T134820827801Z-cb929f332f09.json",
+      "sha256": "800fcca75ca063205c231744487d962d3f7fffc8059c23fe78423d9cdc75df00"
+    },
+    {
+      "candidate": "r1-20261107-132300z-alignment-A013",
+      "run": "20261107T134822974024Z-9b7de37ec905",
+      "status": "completed",
+      "path": "research/train_eval_20261107/existing-cohort-eval-diagnostics/20261107T134822974024Z-9b7de37ec905.json",
+      "sha256": "8d4d21573e7d0f42a418ddec367ab08baf20c4443e5caf9b5e33aff8fea12bc5"
+    },
+    {
+      "candidate": "r1-20261107-132300z-alignment-A014",
+      "run": "20261107T134823644914Z-00324a7d0924",
+      "status": "completed",
+      "path": "research/train_eval_20261107/existing-cohort-eval-diagnostics/20261107T134823644914Z-00324a7d0924.json",
+      "sha256": "a2f3e193b1b8c2dc28ff1d8a13ee1e0e212052d1256f3d361febe0eaa647b6c4"
+    },
+    {
+      "candidate": "r1-20261107-132300z-alignment-A015",
+      "run": "20261107T134824883145Z-bda5760dfad6",
+      "status": "completed",
+      "path": "research/train_eval_20261107/existing-cohort-eval-diagnostics/20261107T134824883145Z-bda5760dfad6.json",
+      "sha256": "8e462282f5ecaad536df98bbfe5a8e34658b4bf9ec3401efb5e22379f229ddec"
+    },
+    {
+      "candidate": "r1-20261107-132300z-alignment-A016",
+      "run": "20261107T134827617031Z-7b74c763e393",
+      "status": "completed",
+      "path": "research/train_eval_20261107/existing-cohort-eval-diagnostics/20261107T134827617031Z-7b74c763e393.json",
+      "sha256": "6bc5f7047675df3d901ef71d794b6a356882c9b7c4cc6db60a0e97e104e68f11"
+    },
+    {
+      "candidate": "r1-20261107-132300z-alignment-A017",
+      "run": "20261107T134837857866Z-063f34f92e9a",
+      "status": "completed",
+      "path": "research/train_eval_20261107/existing-cohort-eval-diagnostics/20261107T134837857866Z-063f34f92e9a.json",
+      "sha256": "3b22d591c3fc2ad377ce7196863cbe9fcf8e8d0ffb16d24b7eeee32e3c6c7ff0"
+    },
+    {
+      "candidate": "r1-20261107-132300z-alignment-A019",
+      "run": "20261107T134842011156Z-2a893aa9e0ca",
+      "status": "completed",
+      "path": "research/train_eval_20261107/existing-cohort-eval-diagnostics/20261107T134842011156Z-2a893aa9e0ca.json",
+      "sha256": "5f9cb3f4844ec92fce983bc72b7b9a879d265480931afad1fdc75bbbb0757b71"
+    },
+    {
+      "candidate": "r1-20261107-132300z-alignment-A020",
+      "run": "20261107T134842496107Z-ee9105172ad0",
+      "status": "completed",
+      "path": "research/train_eval_20261107/existing-cohort-eval-diagnostics/20261107T134842496107Z-ee9105172ad0.json",
+      "sha256": "f990d3acec30951577579ba37e62fa912a1412a5e3bccedeae274b02cf6933c7"
+    },
+    {
+      "candidate": "r1-20261107-132300z-alignment-A018",
+      "run": "20261107T134839251792Z-42cb8b6dfdbc",
+      "status": "completed",
+      "path": "research/train_eval_20261107/existing-cohort-eval-diagnostics/20261107T134839251792Z-42cb8b6dfdbc.json",
+      "sha256": "6309cfd670b99f8e0e8c10f69bad6d227f74e10f38e0e6a73f310cd53dcb96a1"
+    },
+    {
+      "candidate": "r1-20261107-132300z-alignment-A021",
+      "run": "20261107T134843636423Z-c9045d42850c",
+      "status": "completed",
+      "path": "research/train_eval_20261107/existing-cohort-eval-diagnostics/20261107T134843636423Z-c9045d42850c.json",
+      "sha256": "8cf96be18d4d7e32cec850ba3f8dc4db4ea586b144265f74019fb023a83a0ecc"
+    },
+    {
+      "candidate": "r1-20261107-132300z-alignment-A023",
+      "run": "20261107T134843961699Z-5c4f7d237170",
+      "status": "completed",
+      "path": "research/train_eval_20261107/existing-cohort-eval-diagnostics/20261107T134843961699Z-5c4f7d237170.json",
+      "sha256": "237044a10c8f83da3ba9d0a74da08e403ebdda77806daf41218e61614283cdbe"
+    },
+    {
+      "candidate": "r1-20261107-132300z-alignment-A024",
+      "run": "20261107T134844729581Z-58425dcda9e1",
+      "status": "completed",
+      "path": "research/train_eval_20261107/existing-cohort-eval-diagnostics/20261107T134844729581Z-58425dcda9e1.json",
+      "sha256": "303d5e89de428e39c6cc70ea5f3c0f506f04317414ceb1d786f335b49c9e13da"
+    },
+    {
+      "candidate": "r1-20261107-132300z-alignment-A022",
+      "run": "20261107T134843941802Z-4af45d5de6f7",
+      "status": "completed",
+      "path": "research/train_eval_20261107/existing-cohort-eval-diagnostics/20261107T134843941802Z-4af45d5de6f7.json",
+      "sha256": "25761bfbb4b02c1dc8a92774f452128d3717ded7e3a7bab0d9cf51d699b6a6fe"
+    },
+    {
+      "candidate": "r1-20261107-132300z-alignment-A025",
+      "run": "20261107T134855048052Z-24794e628c89",
+      "status": "completed",
+      "path": "research/train_eval_20261107/existing-cohort-eval-diagnostics/20261107T134855048052Z-24794e628c89.json",
+      "sha256": "0baab312016ceced6f489b8dd2348aff544e498bcf6275aa50114e3ea2e8cbe5"
+    }
+  ]
+}

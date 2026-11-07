@@ -14,11 +14,9 @@ V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Ana
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
 
-Status: completed / archive (reusable analysis tool). Created 2026-11-07 UTC.
-Branch: `experiments/r1-20261107-121554z-pnl-bound`.
-Parent: no prior oracle; baseline is the zero-trading strategy (PnL 0).
+Importováno ze zachovaných Git objektů bez změny původních větví. Vybraná verze: `b4bddcb49484a7be420e79ad054beb7d9eeb32d6` z `refs/remotes/origin/experiments/finalization-09-12-20261107`; výběr podle nejnovějšího timestampu commitu, všechny ostatní verze zachovány.
 
-## 1. Hypothesis
+## Hypotéza
 
 An offline volume-conserving relaxation can provide a reproducible upper bound
 on **flat-ending** strategy PnL without solving counterfactual order-book paths.
@@ -26,80 +24,48 @@ Success means agreement with exhaustive tiny examples and a finite result on
 Round 1. This is analysis tooling, not a candidate trading strategy or prediction
 experiment. The full tape is deliberately inspected; it is not a holdout.
 
-## 2. Mechanism
+Přesné původní kritérium a původní závěry: [nezměněný archiv](archive/20261107-before-train-eval.md).
 
-Every inserted market ask supplies its original volume at its limit price;
-every inserted market bid supplies demand at its limit price. Ignore time,
-cancels, IOC expiry, market-market consumption, latency, queues, intermediate
-inventory and penalties. Match lowest asks with highest bids while profitable.
-Each original lot is used at most once. This maximizes cash with zero ending
-inventory in the relaxed market, and bounds actual flat-ending PnL: actual buys
-cost at least the counterparty ask limit and actual sells receive at most the
-counterparty bid limit. Penalties can only lower actual PnL.
+## Mechanismus
 
-This is **not** the exact simulator maximum. Nonzero ending inventory is excluded;
-the simulator's sweep/fallback valuation needs separate treatment. No strategy
-promotion or submission is intended. No fitting, split selection or sweeps.
+Typ: `oracle-reference`. Zdrojové varianty, závislosti, parametry a fit/test entrypointy jsou v [konkrétním manifestu](../../research/train_eval_20261107/imports/r1-20261107-121554z-pnl-bound/manifest.json). Historická implementace není automaticky potvrzený predikční signál.
 
-## 3. Actual results
+## Podmínky a metriky
 
+Společný Round 1 dataset `362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940`; train `[8661,7200000000)` µs, eval/validation `[7200000000,9600000000)` µs. Fit, scaling a výběr parametrů pouze na train; vyhodnocení zmrazeného artefaktu na eval. Přímo autorizované vyhodnocení všech metod nahrazuje dřívější limit12 eval konfigurací. Test `[9600000000,11999999026)` µs se neotevírá.
 
-### Measured result — 2026-11-07 UTC
+Trading: stejný nativní engine a společné účetnictví; PnL, drawdown, penalty, fills/matche/lots, pozice, runtime a explicitní risk. Predikce navíc vyžaduje label/horizont, počty, missing/purge a naivní baseline. Technické kontroly nemají smyšlený obchodní PnL. Oracle se označuje jako nekauzální reference; nepovažuje se za strategii.
 
-Completed / archive as a benchmark, with the reusable script retained at
-[`pnl_upper_bound.py`](../../pnl_upper_bound.py). No strategy is promoted.
+## Výsledky a závěr
 
-- **Flat-ending PnL upper bound: 1,543,548,883 ticks × lots.**
-- Relaxation pairs 40,926,623 lots (81,853,246 user-side traded lots).
-- No-trading baseline is algebraically 0; no simulator baseline run is needed.
-- 4,411,336 events, including 2,253,745 inserts, from 0.008661 to
-  11999.999025 seconds; 85,338,363 bid lots and 85,265,168 ask lots inserted.
-- CSV SHA-256: `362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940`.
-  This matches the briefing's current Round 1 identity.
-- Script commit: `300f467`; exact script SHA-256 and input path are in the
-  [original JSON result](result.json). Runtime: 8.256650757 seconds; exit 0.
-- Python 3.13.6; standard library only. No simulator modules are imported, so
-  concurrent uncommitted engine/native-backend changes do not affect this result.
-- Four unit tests passed, including 100 seeded small-market exhaustive optima,
-  partial volumes, CSV/gzip identity, cancel/IOC relaxation, and malformed inputs.
-  [Tests](../../tests/test_pnl_upper_bound.py).
-- `experiment.py doctor` returned exit 1 because the catalog still references a
-  missing old dataset snapshot `dd4e00e...`; Python/dependency checks passed.
-  This standalone whole-tape analysis does not use that catalog or its partitions.
+<!-- train-eval-canonical:begin -->
+Aktuální kanonické TRAIN → EVAL vyhodnocení; historické alternativy jsou archivované.
 
-Commands (from the repository root; the measured implementation was run from the
-isolated `pnl-bound` worktree with this checkout's absolute data/Python paths):
+Typ: `oracle-reference`; kandidát: `N/A`; parametry `{}`.
 
-```bash
-.venv/bin/python -m unittest discover -s tests -p test_pnl_upper_bound.py -v
-.venv/bin/python pnl_upper_bound.py data/round1.csv.gz --output /tmp/round1-pnl-bound.json
-```
+| Část | Stav / konkrétní důkaz | PnL | DD sampled | Penalty | Fills ID / matche / lots | Koncová I | Runtime s |
+| --- | --- | ---: | ---: | ---: | --- | ---: | ---: |
+| TRAIN | [completed](../../research/train_eval_20261107/oracles/train/outcome.json) | 179816 | 600 | 0 | 1332 / 3334 / 120526 | 0 | 22.2334 |
+| EVAL | [completed](../../research/train_eval_20261107/oracles/eval/outcome.json) | 53739 | 551 | 0 | 351 / 902 / 39022 | 0 | 32.8388 |
 
-Both CSV and gzip are accepted. JSON includes the model, limitations, byte hashes,
-counts and timing. `--output` exclusively creates a file to preserve prior results.
+| Rozsah | Feasible hindsight lower | Relaxed flat-ending upper |
+| --- | ---: | ---: |
+| TRAIN | 179816 | 996286997 |
+| EVAL | 53739 | 186756508 |
 
-### Why this bounds flat-ending simulator PnL
+Naměřený PnL TRAIN **179816**, EVAL **53739**. Jde o různě dlouhá pevná okna; absolutní PnL mezi okny neurčuje zlepšení strategie. Žádné doladění na EVAL.
 
-The observed matching code executes at the maker's price. Against a market ask,
-our buying price is either that ask's own price (we take) or a price at least as
-high (we make). Against a market bid, our selling price is either that bid's price
-or a price no higher. Each counterparty's inserted volume can fill us only once;
-market-market consumption only reduces available volume. These statements follow
-from `ExchangeSimulator._execute_taker` and `_process_market_event` in
-[`simulator/simulator.py`](../../simulator/simulator.py).
+- Future information only within named slice; feasible hindsight lower bound and relaxed flat-ending upper bound. Global nonflat maximum proof is NOT established.
 
-For a flat-ending strategy, the number bought equals the number sold. Replacing
-its fills with their counterparty limits can only increase cash; making every
-insert available at once and removing risk costs can only improve that optimum.
-For any fixed number of pairs, cheapest asks and highest bids maximize profit.
-Their marginal spread is nonincreasing, so pairing stops when it becomes
-nonpositive. This is the exact static relaxed optimum and therefore bounds every
-flat-ending strategy on a valid tape. It is not a midpoint-variation heuristic.
+[Úplné metriky a evidence všech 78 ID](../../research/train_eval_20261107/results.json) · [Společný přehled](../../research/train_eval_20261107/README.md). EVAL je `[7200,9600)` s; žádný reserved TEST. Historický full-tape přístup je doložen, nejde o unseen garanci.
+<!-- train-eval-canonical:end -->
 
-The actual simulator supports nonzero final inventory and uses an opposite-book
-sweep with last-price fallback (`_mark_out_value`), so that broader objective is
-**not bounded by the claim above**. Nor is there an attainment proof under the
-100/1000 inventory limits, 5 ms action delays, FIFO and counterfactual matching.
-All timing and intermediate inventory are deliberately relaxed; the number may
-be much larger than any executable PnL. A sharper/exact oracle is future work.
-This analysis has inspected the entire Round 1 tape; no unseen-data claim applies.
+## Historie a důkazy
+
+- [Souběžný report z remote main před sloučením](archive/20261107-remote-before-train-eval-merge.md); zachován v původním znění.
+
+- [Původní report](archive/20261107-before-train-eval.md); SHA-256 `fc9c0bd7c15f496bf57ca255c2988774611805a89a30f5fb703ee7f688f14f13`.
+- Všechny další zachované verze jsou v `archive/version-<git-blob>.md`.
+- [Přesné importované zdroje, konfigurace a původ](../../research/train_eval_20261107/imports/r1-20261107-121554z-pnl-bound/manifest.json).
+- [Všechny importované metody](../../research/train_eval_20261107/imports/runnable-inventory.json).
+- Relativní cesty uvnitř přesných archivů se vztahují k původnímu adresáři experimentu.
