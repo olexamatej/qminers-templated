@@ -20,6 +20,8 @@ Počet nezávislých obchodních cyklů zatím neznáme a počet eventů jej nen
 
 **Dosavadní přístup:** import deklaruje pouze schéma, počet řádků a byte integrity. Při zamykání jsme četli hlavičku, Time, monotonicitu, přiřazení časů do bloků a hashe; žádné ceny, LOB, příznaky ani výsledky strategií. `initial_exposure: uninspected` znamená ekonomicky neprozkoumané podle dostupných záznamů. Není to audit všech členů týmu nebo všech kopií a jiný hash neprokazuje nepřekrývání se staršími tržními daty. Případné dřívější prohlížení/vyhodnocení rezervy či známý překryv musí tým oznámit před final; pak o ní nelze tvrdit, že je unseen. Původní manifest nepřepisovat.
 
+**Hlášená expozice (7. 11. 2026, 13:00 UTC):** experiment [r1-20261107-123500z-mm-capacity](r1-20261107-123500z-mm-capacity/README.md) vznikl před tím, než se tento zámek dostal do jeho checkoutu. Používal lokální registraci téhož hashe s hranicemi 6000/9000 s. Na `[0, 6000 s)` (train) proběhlo asi 100 konfigurací market_maker a statistiky knihy. Na `[6000, 9000 s)` bylo vyhodnoceno 6 konfigurací market_maker a 2 runner běhy, tedy **`[7200, 9000 s)` validation, 75 % bloku**. Test `[9600 s, konec)` nebyl čten ani backtestován. Manifest se nemění.
+
 **Pravidla práce:**
 
 - Běžný výzkum, grafy a hledání příznaků pouze na train. Žádná celosouborová analýza Round 1 ani plný `exchange-simulator` při uzavřeném testu.

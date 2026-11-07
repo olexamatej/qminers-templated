@@ -63,8 +63,11 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [T23: Obchodování ve směru cenového pohybu](r1-20261107-121500z-t23/README.md) | [Hotovo](r1-20261107-121500z-t23/handoff.adapter.json) | Čeká | Čeká | Čeká | 0 |
 | [T24: Obchodování na návrat ceny](r1-20261107-121500z-t24/README.md) | [Hotovo](r1-20261107-121500z-t24/handoff.adapter.json) | Čeká | Čeká | Čeká | 0 |
 | [Round 1: přehled train a posouzení splitů](r1-20261107-122600z-overview-splits/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [Audit týmového InventoryMarketMaker na Round 1 train](r1-20261107-123100z-inventory-mm-audit/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 4 |
+| [Audit týmového InventoryMarketMaker na Round 1 train](r1-20261107-123100z-inventory-mm-audit/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 5 |
+| [market maker using the full inventory budget](r1-20261107-123500z-mm-capacity/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 3 |
 | [R30M: skutečné fill markouty z replay logů](r1-20261107-125500z-r30m/README.md) | Čeká | Čeká | Čeká | Čeká | 0 |
+| [Certified maximum-PnL interval](r1-20261107-125829z-certified-pnl/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
+| [Legacy market maker versus current replenishment on Round 1 train](r1-20261107-125907z-legacy-mm/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
 <!-- experiment-catalog:end -->
 
 ## Strategie v repozitáři

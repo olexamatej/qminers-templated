@@ -6,6 +6,11 @@
 
 ```
 strategies/   standalone strategies and starter examples; see the index for evidence and known issues
+              market_maker.py, a passive quoter joining the touch, skewed by inventory
+              as_market_maker.py, Avellaneda-Stoikov quoting with online volatility and a markout-driven adverse-selection gate
+              signal_taker.py, cost-gated IOC taker on a mean-reversion / momentum / microprice forecast
+tools/        compare.py, backtests strategies x data files x parameter grids in parallel, ranked by pnl and pnl/se
+              markouts.py, what the mid did 0.1 s, 1 s, ... after each of your fills, from a full-logs run
 experiments/  central index, report template and reproducible archives of all attempts
 skills/       repository-local agent research workflow
 data/         round1.csv.gz and downloaded round inputs; confirm provenance in CORE_KNOWLEDGE.md
@@ -145,6 +150,15 @@ The earlier two-million-event tape measured **9.21 → 1.71 seconds (5.37×)**;
 its complete public/private callback and trade trace also matched the reference.
 [Recorded timings, configuration, and input/source hashes](benchmarks/trend_follower.json)
 make the measurement reproducible; other strategies and logging modes can differ.
+
+To compare strategies or sweep a strategy's `params` dataclass over every data file at once:
+
+```bash
+uv run python tools/compare.py -s strategies/*.py -d data/*.csv
+uv run python tools/compare.py -s strategies/market_maker.py -d data/*.csv --set edge=1,2,3 --set flow_skew=0,0.5
+```
+
+For an out-of-sample check, tune on a prefix of the tape and add `--after SECONDS` on the full tape: it reports the PnL earned after that point only.
 
 ## Exploring a backtest
 
