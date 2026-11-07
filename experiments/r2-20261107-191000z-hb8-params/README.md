@@ -48,7 +48,9 @@ Proposed, not verified. This is the same as the parent: PULL_TH removes the side
 
 ## 3. Results
 
-Not run at registration.
+### Selection, recorded before the check (2026-11-07 19:40 UTC)
+
+Baselines on the required runner walk-forward (`--fit fixed --model-available-us 67`, plan `4f4e3444…`) total HB8 **9324** (folds 11353, −25763, −8963, 11867, 20830; penalty 438) and HB5 **14499** (16207, −27092, −10118, 13082, 22420; penalty 545). Both are 3/5 positive folds. Under frozen weights, HB8 is below HB5 on Round 2 train. The params-`{}` copy equals HB8 exactly. The selection rule picks **MAX_POS 50 + PULL_TH 0.6**: 28264, 4/5 positive, penalty 533. It is within 2 % of the top eligible configuration, MAX_POS 50 + PULL_TH 0.6 + EDGE2 1.0 (28701, 4/5, penalty 238), and changes fewer constants. That configuration is the runner-up.
 
 ## Progress
 
