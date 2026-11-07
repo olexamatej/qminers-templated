@@ -155,6 +155,24 @@ class HybridTakeReplace(BaseStrategy):
     K_REF = 0.9
     CAL_RMIN = 0.3
     FAIR_KF = 0.0             # fair += FAIR_KF * fast
+    # ---- CAL2: online calibration of the forecast weight used by the PASSIVE decisions
+    # (r2-20261107-201000z-passive-calibration; CAL2_MODE 0 and CAL2_SKEW_K 0 = off) ----
+    CAL2_MODE = 0             # 1 = calibrated weight on the fair-value skew only (2 also scales the pull)
+    CAL2_HL = 1200.0          # half-life, seconds, of the exponentially weighted moments; plateau 600-2400
+    CAL2_N0 = 0.0             # pseudo-observations of the prior slope 1 (ridge shrinkage)
+    CAL2_LO = 0.0             # lower clip on slope_hat
+    CAL2_HI = 1.5             # upper clip on slope_hat
+    CAL2_GAP_US = 100000      # minimum spacing between calibration samples
+    CAL2_H_US = 1000000       # label horizon (the forecast horizon), us
+    CAL2_SPREAD1 = False      # only sample calibration points at spread 1
+    CAL2_PULL_TH = 0.0        # use pred_eff against this threshold instead of PULL_TH (0 = use PULL_TH)
+    CAL2_SKEW_K = 0.0         # fair += FAIR_K * (1 - K + K * slope_hat) * pred; 0 = no calibration effect
+    # Trust gate: while the same regression says the forecast stopped working, cap passive exposure.
+    CAL2_CAP = 0              # per-side passive limit while gated (negative = quote neither side); 0 = off
+    CAL2_TRUST_TH = 0.0       # slope_hat below this triggers the gate (0 = off)
+    CAL2_VHL = 60.0           # half-life, seconds, of the slow EWMA over the same lagged labels
+    CAL2_VTH = 0.0            # unexplained 1 s move SD above this triggers the gate (ticks; 0 = off)
+    CAL2_HOLD_US = 0          # keep the gate on this long after the last trigger
     # ---- R2 volatility regime controls (all 0/False -> HB5-R2 unchanged) ----
     VG_WIN_US = 10000000
     VG_TH = 1.5
@@ -250,6 +268,26 @@ class HybridTakeReplace(BaseStrategy):
         self.cal_sxy = self.CAL_PRIOR_N * self.K_REF * 0.5625
         self.cal_sxx = self.CAL_PRIOR_N * 0.5625
         self.cal_r = 1.0
+        # CAL2 state: pending (due_us, pred, base_mid) samples plus exponentially weighted moments.
+        self.c2_q = []
+        self.c2_i = 0
+        self.c2_last = -10**18
+        self.c2_t = 0
+        self.c2_w = 0.0
+        self.c2_mx = 0.0
+        self.c2_my = 0.0
+        self.c2_mxx = 0.0
+        self.c2_mxy = 0.0
+        self.c2_slope = 1.0
+        self.c2_n = 0
+        self.c2_wv = 0.0
+        self.c2_myv = 0.0
+        self.c2_myyv = 0.0
+        self.c2_tv = 0
+        self.c2_res = 0.0
+        self.c2_until = -1
+        self.c2_on = False
+        self.n_c2gate = 0
         self.vol = 0.0
         self.vg_q = []
         self.vg_i = 0
@@ -431,6 +469,8 @@ class HybridTakeReplace(BaseStrategy):
         mid = (a1 + b1) * 0.5
         if self.CAL_MODE:
             self._calib(now, mid, spread, pred)
+        if self.CAL2_MODE or self.CAL2_CAP or self.CAL2_TRUST_TH or self.CAL2_VTH:
+            self._cal2(now, mid, spread, pred)
         if self.VG_TH or self.VG_JUMP or self.VS_REF or self.VE_K:
             self._vol(now, mid)
         if self.SG_TICKS or self.SG_LVLS or self.SG_LOTS:
@@ -448,8 +488,20 @@ class HybridTakeReplace(BaseStrategy):
             pc = self.PRED_CLIP
             pred = pc if pred > pc else (-pc if pred < -pc else pred)
         fk = self.FAIR_K if (spread == 1 or self.FAIR_K_S2 is None) else self.FAIR_K_S2
+        # Online-calibrated forecast for the passive decisions: pred_eff = slope_hat * pred.
+        skew = pull = pred
+        pth = self.PULL_TH
+        if self.CAL2_MODE:
+            s2 = self.c2_slope
+            if self.CAL2_MODE & 1:
+                k = self.CAL2_SKEW_K
+                skew = pred if not k else (1.0 - k + k * s2) * pred
+            if self.CAL2_MODE & 2:
+                pull = s2 * pred
+                if self.CAL2_PULL_TH:
+                    pth = self.CAL2_PULL_TH
         if fk:
-            fair += fk * pred
+            fair += fk * skew
         if self.FAIR_K2:
             fair += self.FAIR_K2 * self.pred2
         if self.FAIR_KF:
@@ -488,10 +540,10 @@ class HybridTakeReplace(BaseStrategy):
         sell = max(b1 + 1, a1 - self.MAX_IMPROVE, ceil(fair - us + es))
         if sell > a1 + self.MAX_DEPTH:
             sell = 0
-        if self.PULL_TH:
-            if pred < -self.PULL_TH:
+        if pth:
+            if pull < -pth:
                 buy = 0
-            elif pred > self.PULL_TH:
+            elif pull > pth:
                 sell = 0
         if self.QAWARE:
             if buy == b1 and pred < self.QA_PRED_TH and self._ahead(1, b1, bq) > self.AHEAD_TH:
@@ -538,6 +590,16 @@ class HybridTakeReplace(BaseStrategy):
             ls = int(mp * fs)
         else:
             lb = ls = mp
+        if self.CAL2_CAP and self._cal2_gate(now):
+            c = self.CAL2_CAP
+            if c < 0:
+                buy = 0
+                sell = 0
+            else:
+                if lb > c:
+                    lb = c
+                if ls > c:
+                    ls = c
         if self.VS_REF and self.vol > self.VS_REF:
             f = self.VS_REF / self.vol
             lb = int(lb * f)
@@ -808,6 +870,97 @@ class HybridTakeReplace(BaseStrategy):
                 q.append((now + self.CAL_H_US, 1 if pred > 0 else -1, mid, ap))
                 self.cal_last = now
 
+    def _cal2(self, now, mid, spread, pred):
+        """Online slope of the realised CAL2_H_US mid change on pred; only labels that fully elapsed are used.
+
+        Exponentially weighted (half-life CAL2_HL s) centered moments give slope_raw = cov/var, ridge-shrunk
+        toward the prior slope 1 with CAL2_N0 pseudo-observations and clipped to [CAL2_LO, CAL2_HI]. Causal:
+        a label is consumed only once its horizon has elapsed.
+        """
+        q = self.c2_q
+        i = self.c2_i
+        if i < len(q) and q[i][0] <= now:
+            hl = self.CAL2_HL * 1_000_000
+            w = self.c2_w
+            mx = self.c2_mx
+            my = self.c2_my
+            mxx = self.c2_mxx
+            mxy = self.c2_mxy
+            wv = self.c2_wv
+            myv = self.c2_myv
+            myyv = self.c2_myyv
+            hlv = self.CAL2_VHL * 1_000_000
+            ltv = self.c2_tv
+            lt = self.c2_t
+            while i < len(q) and q[i][0] <= now:
+                e = q[i]
+                wd = w if not w else w * 0.5 ** ((e[0] - lt) / hl)   # mass after forgetting
+                b = 1.0 / (wd + 1.0)
+                a = 1.0 - b
+                w = wd + 1.0
+                x = e[1]
+                y = mid - e[2]
+                mx = a * mx + b * x
+                my = a * my + b * y
+                mxx = a * mxx + b * x * x
+                mxy = a * mxy + b * x * y
+                wv = wv * 0.5 ** ((e[0] - ltv) / hlv) + 1.0
+                bv = 1.0 / wv
+                av = 1.0 - bv
+                myv = av * myv + bv * y
+                myyv = av * myyv + bv * y * y
+                ltv = e[0]
+                lt = e[0]
+                i += 1
+            self.c2_t = lt
+            self.c2_w = w
+            self.c2_mx = mx
+            self.c2_my = my
+            self.c2_mxx = mxx
+            self.c2_mxy = mxy
+            self.c2_wv = wv
+            self.c2_myv = myv
+            self.c2_myyv = myyv
+            self.c2_tv = ltv
+            self.c2_n += 1
+            var = mxx - mx * mx
+            s = (mxy - mx * my) / var if w > 2.0 and var > 1e-9 else 1.0
+            n0 = self.CAL2_N0
+            if n0:
+                s = (w * s + n0) / (w + n0)
+            hi = self.CAL2_HI
+            if s > hi:
+                s = hi
+            lo = self.CAL2_LO
+            self.c2_slope = lo if s < lo else s
+            if self.CAL2_CAP or self.CAL2_TRUST_TH or self.CAL2_VTH:
+                # unexplained label SD = total label SD minus what the calibrated forecast accounts for
+                vtot = myyv - myv * myv
+                vexp = s * s * var if var > 0 else 0.0
+                self.c2_res = (vtot - vexp) ** 0.5 if vtot > vexp else 0.0
+            if i > 20_000:
+                del q[:i]
+                i = 0
+            self.c2_i = i
+        if not self.CAL2_SPREAD1 or spread == 1:
+            if now - self.c2_last >= self.CAL2_GAP_US:
+                self.c2_last = now
+                q.append((now + self.CAL2_H_US, pred, mid))
+
+    def _cal2_gate(self, now):
+        """True while the online calibration says the near future is not forecastable (see _cal2)."""
+        on = (self.CAL2_TRUST_TH and self.c2_slope < self.CAL2_TRUST_TH) or \
+             (self.CAL2_VTH and self.c2_res > self.CAL2_VTH)
+        if on:
+            self.c2_until = now + self.CAL2_HOLD_US
+            if not self.c2_on:
+                self.c2_on = True
+                self.n_c2gate += 1
+                self._cancel_all()      # re-quote under the gated limit
+        elif now >= self.c2_until:
+            self.c2_on = False
+        return self.c2_on
+
     def _ahead(self, sign, price, queue):
         """Market quantity ahead of our best-placed order at `price`, or the whole queue for a new order."""
         best = queue
@@ -1015,4 +1168,6 @@ class HybridTakeReplace(BaseStrategy):
                 'open_orders': len(self.orders), 'inventory': self.inv, 'cal_r': round(self.cal_r, 3),
                 'gate_activations': self.n_vg, 'flattens': self.n_flat,
                 'shocks': self.n_sg, 'shock_mid': self.n_sg_mid, 'shock_sweep': self.n_sg_sweep,
-                'shock_flats': self.n_sgflat, 'shock_flat_vol': self.sgflat_vol}
+                'shock_flats': self.n_sgflat, 'shock_flat_vol': self.sgflat_vol,
+                'cal2_slope': round(self.c2_slope, 3), 'cal2_res': round(self.c2_res, 2),
+                'cal2_gates': self.n_c2gate}
