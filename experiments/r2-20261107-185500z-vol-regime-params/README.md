@@ -1,0 +1,69 @@
+# r2-20261107-185500z-vol-regime-params — Round 2 loss diagnosis and HB5 parameter-only retune
+
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Kdo / model / reasoning effort: neuvedeno.
+
+Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
+
+V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
+
+| Field | Value |
+| --- | --- |
+| ID / round | r2-20261107-185500z-vol-regime-params / 2 |
+| Team member / model / reasoning effort | LufyCZ / claude-opus-5-5 / xhigh |
+| Branch | `experiments/r2-20261107-185500z-vol-regime-params` |
+| Created | 2026-11-07 18:55 UTC |
+| Parent | [Round 2 top three](../r2-20261107-183000z-top-three/README.md) (full-tape losses; its diagnostic follow-up was registered by gpt-6.1-sol at 18:48 UTC and is not superseded by this report) |
+| Baseline | [HB5](../../strategies/hybrid_mm_hb5.py) SHA-256 `f2747b98…bd58`, unchanged constants and original Round 1 coefficients |
+| Experimental code | HB5 source unchanged; only existing class constants are overridden per run |
+
+## Diagnosis already observed (before this registration)
+
+The user asked why HB5/V/G lose on Round 2 and whether a simple parameter adjustment suffices. An observation-only instrumented replay of unchanged HB5 and G over the full tape reproduced the recorded full runs exactly (HB5 −57925.74, G −10336.10; identical fills, volume, inventory, penalty). It sampled market-only touch, inventory, forecast and online calibration every 100 ms and recorded every fill.
+
+- **Regime:** Round 2 1 s midpoint SD per 10-minute block is 1.3–6.0 ticks, versus 0.93 documented for Round 1 train. Mean spread is 1.1–1.5 ticks and mean touch queue is about 1100–1250 lots per side, similar to Round 1. Price range is about 9480–9945, including −363 ticks in [3600,4200) s.
+- **Inventory:** HB5 sends 200-lot quotes under a 100-lot cap. Most passive fills flip the position from one band edge to the other. Mean |inventory| is about 77 in every block, and |inventory| ≥ 95 holds 55–60 % of the time.
+- **Attribution (100 ms mid-marked):** inventory carry is negative in every 10-minute block, summing to about −383k for blocks 1–9. The residual spread/edge component is +28k to +48k per block, similar in scale to Round 1 profit rates. Most of the full-tape loss occurs in [3600,4200) (−90.6k) and [5400,6000) (−47.0k); train [0,3600) is +55.4k.
+- **Fill markouts (HB5, quantity-weighted, market-only mid):** passive fills are +0.337 ticks/lot at 0.1 s, −0.129 at 1 s and −0.136 at 30 s. Takes are −0.285 at 0.1 s, +0.651 at 1 s and +0.984 at 30 s. The 30 s markouts (passive −163k, takes +106k) account for nearly all of the total.
+- **Forecast still sorts fills:** passive fills with `side*pred > 0.1` make +0.156/lot at 1 s, neutral `|side*pred| ≤ 0.1` −0.205, and against `< −0.1` −0.613. The frozen Round 1 forecast's realized-on-predicted slope is 0.59 overall (tail slope 0.49), but nearly 0 in [3600,4200).
+
+Interpretation (hypothesis, not proof): the quoting rule keeps both sides at the touch unless the forecast is strongly adverse. Round 2's larger moves make neutral and adverse passive fills cost more than the roughly half-tick entry edge.
+
+## 1. Hypothesis
+
+If HB5 quotes the touch only when the forecast supports the fill and/or caps inventory exposure, Round 2 PnL improves over HB5 using only existing constants. Candidate mechanisms are wider spread-1 edges, higher forecast skew, forecast pull, smaller size/cap, inventory skew, and take thresholds. The mechanism is avoiding neutral and adverse passive fills whose 1 s markout is negative at Round 2 volatility.
+
+- Prediction target: unchanged HB5 forecast (1 s midpoint change), original Round 1 coefficients, no refit.
+- Changes: only existing HB5 class constants; no code changes.
+- **Success criterion ("simple adjustment is enough"):** the selected configuration (a) beats HB5 on train [67,3600e6) µs, (b) is positive on the check window [3600e6,6000e6) µs, (c) beats HB5 in at least 3 of the 4 check-window 10-minute blocks, and (d) is positive on the full continuous tape with penalty ≤ 5000. Failure of (b) or (d) means that parameter tuning is not enough; mechanism work is then needed.
+- Data and exposure: Round 2 public CSV `88ff641e…f9f4`. The whole tape was already economically exposed (parent full replays and the diagnosis above, including per-block HB5 outcomes on the check window). Therefore, the check window is **not an untouched holdout**. It is only a window not used for parameter selection.
+
+## Protocol
+
+- **Selection data:** train [67, 3600000000) µs only, one continuous cold-start account per configuration, native engine, standard CLI settings (5 ms, depth 20, ±100 penalty-free, 1000 hard limit, 10000/s penalty). Report total, penalty, fills/volume and the six 10-minute block PnLs.
+- **Sweep, stage 1 (one factor at a time around HB5):** EDGE_INC/EDGE_RED ∈ {(0.2,0.1) base, (0.4,0.3), (0.6,0.5), (0.8,0.7)}; EDGE2 ∈ {0.5 base, 1.0}; FAIR_K ∈ {0.5, 0.75 base, 1.0, 1.5}; MAX_POS ∈ {100 base, 50, 25}; ORDER_SIZE ∈ {200 base, 100, 50}; PULL_TH ∈ {0 base, 0.2, 0.4}; TAKE_TH ∈ {0 off, 0.6, 0.85 base, 1.2}; INV_SKEW ∈ {0 base, 0.003, 0.006}; STEP_TH ∈ {0 base, 0.3}. **Stage 2:** small factorial over the stage-1 improvers; total budget at most 80 train configurations. Every configuration and outcome is recorded.
+- **Selection rule (fixed now):** maximum train PnL among configurations with at least 4 of 6 positive 10-minute train blocks and penalty ≤ HB5 train penalty + 2000. If tied within 2 %, choose the one with fewer changed constants.
+- **Check:** only the selected configuration, the runner-up and HB5 run on [3600000000, 6000000000) µs (market-only prefix replay, cold strategy start) and on the full continuous tape. No further changes after the check; any later change is a new attempt recorded as such.
+- Runner comparability: if a configuration passes, also run it through `experiment.py run` (default expanding walk-forward, `--fit auto`). This is comparable to the parent HB5 run `20261107T183344112005Z-a7af836057c5`.
+
+## 2. Mechanism
+
+Proposed, not yet verified: fair = mid + queue adjustment + FAIR_K·pred − INV_SKEW·inventory. The spread-1 bid is `floor(fair − edge)`, so a larger edge moves the quote one tick behind the touch unless the forecast is supportive. PULL_TH removes the side the forecast opposes. MAX_POS/ORDER_SIZE limit the flip size and carry. TAKE_TH controls IOC takes, which have positive 1 s markout here.
+
+## 3. Results
+
+Not run at registration.
+
+## Progress
+
+| UTC / attempt | Member / model / effort | Action | Result |
+| --- | --- | --- | --- |
+| 2026-11-07 18:50 / diagnosis | LufyCZ / claude-opus-5-5 / xhigh | Observation-only instrumented full replay of HB5 and G; exact parity with the parent full runs | Diagnosis above; scripts and compact outputs to be committed with the experiment |
+| 2026-11-07 18:55 / registration | LufyCZ / claude-opus-5-5 / xhigh | Register parameter-only sweep, selection rule and check | not run |
