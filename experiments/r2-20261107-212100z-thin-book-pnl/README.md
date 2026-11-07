@@ -33,8 +33,8 @@ This is a new economic ablation after the diagnostic's failure, not a retroactiv
 - Protocol: HTTP service executes `experiment.py run --config` with five expanding folds, initial fraction 0.375, HB25 prefix refit, reconstructed market prefix, reset account per scored fold. Native backend is checked by the existing service before accepting work.
 - Thin side: sum market-owned quantity at prices strictly less than 5 ticks from that side's best market price. Threshold D5 ∈ {50,100,250} lots. Snapshot is the only input. No future event schedule or fitted jump labels enter the strategy.
 - Three actions: cancel that passive side; move that passive target one tick behind market touch; allow only reductions of existing inventory on that side. IOC take and unwind logic remains unchanged. No extra hold time in this first ablation.
-- Budget: baseline, default-off parity, 9 action/threshold combinations, and at most 2 matched random controls for the selected setting. All attempts, sources and job IDs are retained. No retries of a POST after an ambiguous transport failure.
-- Success fixed before PnL: ≥3% and ≥2000 total PnL improvement over the remeasured baseline, ≥3/5 paired fold wins, penalty ≤baseline+2000. An adjacent tested D5 threshold must retain ≥50% of the gain. The selected rule must beat both deterministic random-withdrawal controls, with side duty rates taken from the parent's measured time shares. These controls approximate exposure reduction and do not reproduce the exact state-dependent gate duration.
+- Budget: baseline, default-off parity, 9 action/threshold combinations, and at most 2 matched random-action controls for the selected setting. All attempts, sources and job IDs are retained. No retries of a POST after an ambiguous transport failure.
+- Success fixed before PnL: ≥3% and ≥2000 total PnL improvement over the remeasured baseline, ≥3/5 paired fold wins, penalty ≤baseline+2000. An adjacent tested D5 threshold must retain ≥50% of the gain. The selected rule must beat both deterministic random-action controls, with side duty rates taken from the parent's measured time shares. These controls approximate exposure reduction and do not reproduce the exact state-dependent gate duration.
 - Selection: maximum total PnL among settings satisfying those constraints. When within 1%, prefer one-tick retreat over cancellation, then the narrower threshold. If no setting passes, report the failure and reassess the next mechanism instead of interpreting it as completion of the broader research task.
 
 ## 2. Mechanism and verification
@@ -52,3 +52,5 @@ Not run at registration. No submission is authorized.
 | Attempt | Member / model / effort | Result |
 | --- | --- | --- |
 | Registration after diagnostic | Dominik Huml / gpt-6.1-sol / high | Hypothesis and bounded economic test fixed before PnL. |
+
+Pre-upload verification: eight checks passed, including public callback order/cancel behavior, default-off order-stream parity, lost acknowledgement, and a disposable client process killed after its external-effect fixture. The latter tests local reservation recovery, not server-side exactly-once delivery. Random controls apply the selected action, not necessarily withdrawal.

@@ -1,0 +1,95 @@
+[
+  {
+    "name": "baseline",
+    "params": {},
+    "source": "uploads/baseline.py",
+    "sha256": "1c3f9358d1cbae937015b5cf5c00bb3c2b5fadb0d8b6409b8c53e89edd7caa2c"
+  },
+  {
+    "name": "disabled_parity",
+    "params": {},
+    "source": "uploads/disabled_parity.py",
+    "sha256": "fc417ae7551ab6e23e314c54eff972f777db0e7fcb0d9998aeab9521ff1bdef9"
+  },
+  {
+    "name": "m1_d50",
+    "params": {
+      "TG_MODE": 1,
+      "TG_D5": 50
+    },
+    "source": "uploads/m1_d50.py",
+    "sha256": "7eee5f0819fec8b4a6364f4f306bbe2cb653b191ded53927422e219b1f182cfc"
+  },
+  {
+    "name": "m1_d100",
+    "params": {
+      "TG_MODE": 1,
+      "TG_D5": 100
+    },
+    "source": "uploads/m1_d100.py",
+    "sha256": "8c9fbd91fd5281106179874693f34715223d8f82c1c70038b309ff056b7489d6"
+  },
+  {
+    "name": "m1_d250",
+    "params": {
+      "TG_MODE": 1,
+      "TG_D5": 250
+    },
+    "source": "uploads/m1_d250.py",
+    "sha256": "a496fcc07e9bb67b7704771ec8428c4ffe58ef9e2c329b04343e2540ae8d3b4f"
+  },
+  {
+    "name": "m2_d50",
+    "params": {
+      "TG_MODE": 2,
+      "TG_D5": 50
+    },
+    "source": "uploads/m2_d50.py",
+    "sha256": "ce107d79d372ef37332a51d6c3d1c4a984e9e4fb293ad124dd3d335f146e3b35"
+  },
+  {
+    "name": "m2_d100",
+    "params": {
+      "TG_MODE": 2,
+      "TG_D5": 100
+    },
+    "source": "uploads/m2_d100.py",
+    "sha256": "881bf056cb94aa3f5fd0c01a868b568ef21c7b137b824921fd0e98ef512dbab2"
+  },
+  {
+    "name": "m2_d250",
+    "params": {
+      "TG_MODE": 2,
+      "TG_D5": 250
+    },
+    "source": "uploads/m2_d250.py",
+    "sha256": "40f8a8110a26073a0b613e3a4c08bec45903bac50e39de733966f6ecad8b94c2"
+  },
+  {
+    "name": "m3_d50",
+    "params": {
+      "TG_MODE": 3,
+      "TG_D5": 50
+    },
+    "source": "uploads/m3_d50.py",
+    "sha256": "deed426f59e1eea0338c0d10818e754dc36ef00dce9e7e0fb7d2f205e7b5ff66"
+  },
+  {
+    "name": "m3_d100",
+    "params": {
+      "TG_MODE": 3,
+      "TG_D5": 100
+    },
+    "source": "uploads/m3_d100.py",
+    "sha256": "79de2592feca6d44ba8787663513a78b1e1f0ce998ff9ceaa75671951bb4f008"
+  },
+  {
+    "name": "m3_d250",
+    "params": {
+      "TG_MODE": 3,
+      "TG_D5": 250
+    },
+    "source": "uploads/m3_d250.py",
+    "sha256": "fc4317e2ecad4e436baf0844b8ea26547341bd9ea1eb16f5cedb965944b2239e"
+  }
+]
