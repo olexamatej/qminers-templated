@@ -85,14 +85,13 @@ def scaffold(store, identifier, dataset_id, attribution, baseline=None):
 
 def comparison_context(request, outcome):
     if request.get('evaluation'):
-        from .evaluation import PROTOCOL
         plan = request['evaluation']
         execution_modules = {'experiment.py', 'build_native.py', 'experiment_tools/evaluation.py',
                              'experiment_tools/hb25.py', 'experiment_tools/time_splits.py',
                              'experiment_tools/runner.py'}
         execution_source = {k: v for k, v in request['candidate']['source_sha256'].items()
                             if k.startswith('simulator/') or k in execution_modules}
-        return {'protocol': PROTOCOL, 'dataset': request['dataset']['id'],
+        return {'protocol': plan['protocol'], 'dataset': request['dataset']['id'],
                 'plan_sha256': plan['plan_sha256'], 'account_mode': request['account_mode'],
                 'environment': request['environment'], 'backend': outcome['backend'],
                 'execution_config': outcome['execution_config'], 'execution_source': execution_source}
@@ -145,7 +144,7 @@ def compare(store, runs, baseline):
 
 def comparison_table(result):
     context = result['context']
-    if context['protocol'] == 'expanding-walk-forward-v1':
+    if 'plan_sha256' in context:
         lines = [f'Dataset {context["dataset"]}; {context["protocol"]}; train-only, reset account per fold.',
                  f'Baseline: {result["baseline"]}. Historical single-window PnL is not comparable.', '',
                  '| Candidate | Fit | Total PnL | Δ baseline | PnL/s | Worst fold | Penalty |',

@@ -74,10 +74,10 @@ class Api:
 
     def view_segments(self, dataset):
         segments = list(dataset['segments'])
-        if any(r.request.get('evaluation') for r in self.sources.runs({dataset['id']: dataset})
-               if r.dataset == dataset['id']):
-            train = dataset['segments'][0]
-            segments.append({**train, 'name': 'walk-forward'})
+        labels = {r.split for r in self.sources.runs({dataset['id']: dataset})
+                  if r.dataset == dataset['id'] and r.request.get('evaluation')}
+        train = dataset['segments'][0]
+        segments.extend({**train, 'name': label} for label in sorted(labels))
         return segments
 
     def runs(self, datasets, dataset):

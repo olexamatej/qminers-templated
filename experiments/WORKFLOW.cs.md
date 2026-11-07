@@ -1,5 +1,7 @@
 # Zamknutá data → hypotéza → kandidát → běh → interpretace
 
+Volitelné [trénovací protokoly](TRAINING.cs.md) jsou nadstavbou stejného evaluátoru; `--plan-only` pouze ukáže plán a nic nespouští.
+
 Nové experimenty používají [výchozí walk-forward](WALK_FORWARD.cs.md): `python experiment.py run --config <candidate.json>` bez `--split`. Níže uvedené explicitní `--split` příkazy zůstávají pro historické replaye a potvrzení konkrétního frozen modelu. Staré výsledky se s novým protokolem nemíchají.
 
 [Katalog](README.md) a reporty vysvětlují výzkum. `experiment.py` k nim ukládá neměnné vstupy a výsledky. Je to jeden workflow: report odkazuje na záznamy runneru, nic ručně nekopíruj do druhého archivu. Existující ruční běhy zůstávají platné podle své doložené evidence.
@@ -162,7 +164,7 @@ Za koncem bloku se nepoužijí další market eventy. Zachovává se původní E
 
 Pro ML patří scaler, výběr příznaků i fit modelu **jen na train**. Např. label „cena za 5 s“ u příkladu z času 99 s nesmí do train končícího v 100 s: potřebuje budoucnost do 104 s. Vyřaď každý příklad, jehož skutečný konec labelu dosáhne dalšího bloku; u proměnlivých horizontů kontroluj skutečný konec každého labelu. Runner labely nezná a purge za tebe neprovede.
 
-Walk-forward lze předem naplánovat **uvnitř train**: fit na starším prefixu → skóre na následujícím bloku → posunout čas vpřed, znovu fit pouze na tehdejší minulosti. Předchozí bloky mohou později vstoupit do fitu. Počet kroků a horizonty zapiš před výsledky, na každé hranici purge; validation a test tím nevyčerpej. Tento CLI zatím nemá automatický ML/walk-forward runner.
+Walk-forward lze předem naplánovat **uvnitř train**: fit na starším prefixu → skóre na následujícím bloku → posunout čas vpřed, znovu fit pouze na tehdejší minulosti. Předchozí bloky mohou později vstoupit do fitu. Počet kroků a horizonty zapiš před výsledky, na každé hranici purge; validation a test tím nevyčerpej. Centrální evaluátor nyní podporuje expanding, rolling a purged K-fold; volby a omezení fit adaptérů jsou v [návodu k trénování](TRAINING.cs.md). Výchozí walk-forward je dostupný bez `--split`; explicitní `--split` zachovává původní single-window cestu.
 
 ## Final a soutěžní skóre
 

@@ -38,6 +38,11 @@ uv run exchange-simulator --strategy strategies/<name>.py \
 
 **Later access disclosure:** archived whole-tape hindsight reports exist for the same Round 1 hash; team-wide unseen validation/test status is not certified. Keep the locked boundaries and do not open the suffix for ordinary research. Read the [source-backed discrepancy](CORE_KNOWLEDGE.md#current-data--round-1-november-7-2026) before making holdout claims or final selections.
 
+## Choosing training protocols
+
+- Shared evaluator: expanding (default), rolling walk-forward (`--training-method rolling`), or supplementary purged K-fold (`--training-method purged-kfold`). Inspect with `--plan-only`; all remain inside the registered `train` segment. [Training guide](experiments/TRAINING.cs.md) explains flags, fit adapters, purging, embargo and comparable baselines. Changing the method does not open validation/test.
+- [HB5 historical CV](experiments/r1-20261107-165500z-hb5-cross-validation/COMPARISON.md): all 15 requested folds completed under a separately authorized [0,9600) protocol. Expanding beat rolling in four paired folds, one tie. [Continuous full replay](experiments/r1-20261107-165500z-hb5-cross-validation/FULL_REPLAY.md) of the selected configuration: 694498.73 PnL over all 4411336 events. These are exposed public-data observations with different windows, not the default train-only benchmark or untouched holdout evidence. Reuse the records; no rerun is needed for documentation or protocol selection.
+
 ## Submission constraints
 
 - **Python 3.13; one file ≤1 MiB; 1 CPU; 2 GB RAM; 15 minutes; no network.** Keep state and callback cost bounded.
