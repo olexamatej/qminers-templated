@@ -60,7 +60,7 @@ def main():
     run.add_argument('--training-window-us', type=int, help='Fixed rolling training duration; default: first training window')
     run.add_argument('--embargo-us', type=int, default=0, help='Extra gap beyond actual information-interval purging')
     run.add_argument('--plan-only', action='store_true', help='Print fold timestamps without fitting, replay or run records')
-    run.add_argument('--fit', choices=('auto', 'fixed', 'hb25-ols-v1', 'hb25-ols-v1+tox-v1'), default='auto')
+    run.add_argument('--fit', choices=('auto', 'fixed', 'hb25-ols-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2'), default='auto')
     run.add_argument('--folds', type=int, default=5)
     run.add_argument('--initial-train-fraction', type=float, default=0.375)
     run.add_argument('--model-available-us', type=int, default=0,
