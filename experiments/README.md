@@ -119,3 +119,7 @@ Zástupné hodnoty nahraď skutočnými cestami. Nový výsledok zaznamenaj ako 
 | [r1-20261107-121500z-r30](r1-20261107-121500z-r30/README.md) | R30: Stabilita v čase; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
 | [r1-20261107-121500z-r31](r1-20261107-121500z-r31/README.md) | R31: Náhodný filtr; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
 | [r1-20261107-121500z-r32](r1-20261107-121500z-r32/README.md) | R32: Odebrání složek; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+
+## Samostatné experimenty Round 1
+
+| [r1-20261107-123100z-inventory-mm-audit](r1-20261107-123100z-inventory-mm-audit/README.md) | Audit týmového InventoryMarketMaker (C001) + cap20 (C002) + skew0.02 (C003); parent: strategies/inventory_market_maker.py ff12c8d5; baseline: no-trade C000 | `experiments/r1-20261107-123100z-inventory-mm-audit` | planned / pending | not run | — |
