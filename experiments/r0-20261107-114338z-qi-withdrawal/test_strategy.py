@@ -31,6 +31,12 @@ class GateTests(unittest.TestCase):
         self.event('u1',OrderStatus.FILLED,0,1,100)
         self.event('u1',OrderStatus.REJECTED)
         self.assertEqual(self.s.inventory,1);self.assertEqual(self.s.cash,-100);self.assertNotIn('u1',self.s.orders)
+    def test_own_only_top_does_not_create_pressure(self):
+        self.m.TAU_OFF=-.5;self.m.TAU_ADD=.2
+        snap=self.snapshot(10,10)
+        snap.bids.insert(0,BookOrderView('own',Side.BUY,101,100000,'user'))
+        self.s.on_order_book_change(snap,[])
+        self.assertEqual(self.sent,[])
     def test_empty_unknown_cancels_and_cap(self):
         self.m.QI_ENABLED=False
         self.s.inventory=90

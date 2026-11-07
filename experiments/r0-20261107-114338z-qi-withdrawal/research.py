@@ -83,7 +83,7 @@ def summarize_series(t,mid,qi,spread,start,end):
                 if mask.any():
                     xx=x[mask];yy=y[mask]
                     groups.append(dict(spread=sp,sign=sign,n=int(mask.sum()),mean_return=float(yy.mean()),
-                                       mean_signed_return=float((np.sign(xx)*yy).mean()),zero_naive_mse=float((yy*yy).mean()),
+                                       mean_signed_return=float((np.sign(xx)*yy).mean()),direction_accuracy=float((np.sign(xx[yy!=0])==np.sign(yy[yy!=0])).mean()) if np.any(yy!=0) else None,zero_naive_mse=float((yy*yy).mean()),
                                        correlation=float(np.corrcoef(xx,yy)[0,1]) if xx.std()>0 and yy.std()>0 else None))
         buckets=[]
         for lo,hi in zip((-1.000001,-.6,-.2,.2,.6),(-.6,-.2,.2,.6,1.000001)):
