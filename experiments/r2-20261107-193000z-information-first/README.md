@@ -269,3 +269,18 @@ Předem dané kritérium **prošlo**:
 Všech 5 expanding foldů je kladných (nejhorší +662). Proti TSL0 vyhrává 4/5 foldů (F1 −5565). Celkově je kombinace nižší než C (83142), ale C neprošlo kontrolami mimo discovery okna, kdežto tato kombinace ano.
 
 Omezení: oba mechanismy vznikly po prohlédnutí výsledků na stejném R2 train (celkem ~45 variant); PK je doplňková diagnostika s fitem z budoucích bloků. Vývojová selekce, ne potvrzení.
+
+### Revize 14: volatilitní gating při spreadu 1 mimo epizodu ve F2 (výsledek 20:57 UTC, purged K-fold, R2 refit)
+
+Návrh přišel z kampaně toxicity (`research/r2-toxicity-model` 4ceb64ea). Její Opus-B rozložil VOL21 − TSL0 na A +22.9k, B − A +14.2k (81 % ve F2) a VOL21 − B +6.6k.
+
+B (A + VOL21 jen při spreadu 1) PK `20261107T205417000973Z-ff88833c3cf6`: 95922.48, bloky [28257, 14239, 26905, 9762, 16760], penalta 745.52. B − A (PK A `…f2a5f31afd7b`) po blocích: [+1674, −1034, +15233, +2302, −915].
+- Mimo blok 3, který obsahuje epizodu 2040–2160 s: součet +2027, kladné 2 ze 4 bloků.
+- Podle předem daného pravidla jde o **nerozhodný výsledek**: není to artefakt (součet > 0), ale ani robustní přínos (méně než 3/4 bloků).
+- Převážná část efektu volatility při spreadu 1 leží v bloku s epizodou.
+
+Integrováno 20:50–20:57 UTC:
+- **Sol12 (`0cd734e3`):** zmrazené kandidátní soubory s jedním kauzálním HB25 fitem na [67,3600000000) µs. Nejpozdější informace končí v 3599995512 µs. Hashe jsou v `research/r2_frozen_candidates_20261107/manifest.json`. Jeho F5 sanity je uvnitř vzorku, protože fit zahrnuje F5.
+- **Sol13:** refit logy pro K1, MAX_IMPROVE 0, NOFLIP a A (20/20 shodných s WF).
+- **Připravené, nespuštěné varianty:** Sol14 K1 + EDGE2 jen při spreadu ≥ 3, Sol15 K1 + blokace po vlastním take.
+- **Luna4 a Luna5:** HTML graf a koncept rozhodovacích podkladů.
