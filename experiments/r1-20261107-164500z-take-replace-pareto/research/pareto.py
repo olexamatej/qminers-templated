@@ -37,6 +37,7 @@ STRATS = {
     'gstress': HERE / 'gstress.py',
     'g': ROOT / 'experiments/r1-20261107-151500z-take-replace/strategy.py',
     'hb2f': ROOT / 'experiments/r1-20261107-151500z-take-replace/baseline_hb2_fairk.py',
+    'gcalm': HERE.parent / 'strategy_gcalm.py',
 }
 R1W = {'a': (0, 2400 * S), 'b': (2400 * S, 4800 * S), 'c': (4800 * S, 7200 * S)}
 OLDW = {'old_train': (0, 2874961923), 'old_val': (2874961923, 4312429164),

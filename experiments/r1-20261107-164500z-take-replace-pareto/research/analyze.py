@@ -16,6 +16,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 STRESS = ['old_train', 'old_val', 'old_check', 'pm13', 'pm16', 'lat10', 'flow2']
+if __import__('os').environ.get('PARETO_FAST') == '1':  # time-boxed run: Round 1 stresses on window c only
+    STRESS = ['old_train', 'old_val', 'old_check', 'pm13_c', 'pm16_c', 'lat10_c', 'flow2_c']
 G_LABEL = 'T0.85_M200_I0'
 
 
@@ -247,7 +249,7 @@ def main() -> None:
             f"| {'●' if m['label'] in fl else ''} | {m['profit']:,.0f} | {m['profit'] - g.get('profit', 0):+,.0f} "
             f"| {m['worst']:+,.0f} ({m['worst_scen']}) | {m['mean']:+,.0f} "
             f"| {d.get('old_train', 0):+,.0f} / {d.get('old_val', 0):+,.0f} / {d.get('old_check', 0):+,.0f} "
-            f"| {d.get('pm13', 0):+,.0f} / {d.get('pm16', 0):+,.0f} | {d.get('lat10', 0):+,.0f} | {d.get('flow2', 0):+,.0f} "
+            f"| {d.get('pm13', d.get('pm13_c', 0)):+,.0f} / {d.get('pm16', d.get('pm16_c', 0)):+,.0f} | {d.get('lat10', d.get('lat10_c', 0)):+,.0f} | {d.get('flow2', d.get('flow2_c', 0)):+,.0f} "
             f"| {m['takes']:,} | {m['take_vol']:,} | {m['take_share']:.1%} | {m['penalty']:,.0f} |".replace(',', ' '))
     Path(a.md).write_text('\n'.join(rows) + '\n')
     named = {'G': ms.get(G_LABEL), 'vypnuto': ms.get('off')}
