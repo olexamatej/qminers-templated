@@ -34,6 +34,7 @@ _CANCELED = OrderStatus.CANCELED
 _REJECTED = OrderStatus.REJECTED
 _MODIFIED = OrderStatus.MODIFIED
 _UNWIND = 9
+_PROBE = 7
 _TAKE = 8
 
 
@@ -84,6 +85,16 @@ class HybridMarketMaker(BaseStrategy):
     FAIR_K = 0.0
     INV_SKEW = 0.0            # fair -= INV_SKEW * inventory (ticks per lot)
     FAIR_K3 = 0.0             # extra cubic forecast shift: fair += FAIR_K3 * pred**3
+    TRANS_TH = 0.0            # >0: also step back a touch quote when P(touch moves away within H) > TRANS_TH
+    COEF_TB = None            # linear-probability model: bid drops (on the v3 feature vector)
+    INT_TB = 0.0
+    COEF_TA = None            # ask rises
+    INT_TA = 0.0
+    RESERVE = 0               # >0: rest this many lots at unreachable prices so the exchange's 1000-lot
+                              # admission check enforces inv + resting <= 100 per side (e.g. 900)
+    RES_ASK_MULT = 10         # reservation ask price = first ask * this; reservation bid price = 1
+    PROBE_Q = 0               # with reservations: while a side has no room, keep sending this many lots
+    PROBE_EVERY_US = 2_000    # ... at most this often; the exchange rejects them unless room opened
     BAND_EXT = 0              # extra lots per side allowed beyond the +-100 band during a two-sided burst
     BURST_US = 50_000         # burst window
     BURST_VOL = 150           # aggressive volume needed on BOTH sides inside the window
@@ -119,6 +130,12 @@ class HybridMarketMaker(BaseStrategy):
         self.pred2 = 0.0
         self.x = ()
         self.n23 = (0, 0, 0, 0)
+        self.res_ids = {}         # reservation order id -> sign
+        self.res_live = 0
+        self.now = 0
+        self.last_probe = {1: -10**18, -1: -10**18}
+        self.n_probe = 0
+        self.n_probe_ok = 0
         self.bq_ev = []           # (ts, buy vol, sell vol) for the burst window
         self.bq_i = 0
         self.bq_b = 0
@@ -290,6 +307,12 @@ class HybridMarketMaker(BaseStrategy):
                     na3 += 1
                 else:
                     break
+        self.now = now
+        if self.RESERVE and not self.res_ids and b1 and a1:
+            for sign, price in ((1, 1), (-1, a1 * self.RES_ASK_MULT)):
+                rid = self.send_order(OrderRequest(side=_BUY if sign > 0 else _SELL, price=price,
+                                                   quantity=self.RESERVE, order_type=_LIMIT))
+                self.res_ids[rid] = sign
         if self.TRACK_AHEAD or self.QAWARE or self.KEEP_AHEAD >= 0:
             ahead = self.ahead
             ahead.clear()
@@ -399,6 +422,20 @@ class HybridMarketMaker(BaseStrategy):
             if hs and sell == a1 and self._has_at(-1, a1 + 1) and not self._has_at(-1, a1):
                 if ceil(fs + es + hs) > a1:
                     sell = a1 + 1
+        if self.TRANS_TH and spread == 1:
+            x = self.x
+            if buy == b1:
+                pb = self.INT_TB
+                for c, xi in zip(self.COEF_TB, x):
+                    pb += c * xi
+                if pb > self.TRANS_TH:
+                    buy = b1 - 1
+            if sell == a1:
+                pa = self.INT_TA
+                for c, xi in zip(self.COEF_TA, x):
+                    pa += c * xi
+                if pa > self.TRANS_TH:
+                    sell = a1 + 1
         if self.FILL_MODE and spread == 1:
             x = self.x
             mb = self.INT_FB
@@ -496,8 +533,12 @@ class HybridMarketMaker(BaseStrategy):
         active = 0
         expo = 0
         over = sign * self.inv >= self.MAX_POS + (self.BAND_EXT if self.burst else 0)
+        probe_pending = False
         for oid, o in self.orders.items():
             if o[0] != sign:
+                continue
+            if o[4] == _PROBE:
+                probe_pending = True
                 continue
             if o[4] == _UNWIND or o[4] == _TAKE:
                 expo += o[2]
@@ -528,6 +569,14 @@ class HybridMarketMaker(BaseStrategy):
             self.n_burst_quotes += 1
         qty = self.ORDER_SIZE if self.ORDER_SIZE < cap else cap
         if qty < 1:
+            if (self.PROBE_Q and self.res_live == 2 and not probe_pending
+                    and self.now - self.last_probe[sign] >= self.PROBE_EVERY_US):
+                # Exchange-checked probe: accepted only if our other side filled before it lands.
+                oid = self.send_order(OrderRequest(side=_BUY if sign > 0 else _SELL, price=target,
+                                                   quantity=self.PROBE_Q, order_type=_LIMIT))
+                self.orders[oid] = [sign, target, self.PROBE_Q, 0, _PROBE]
+                self.last_probe[sign] = self.now
+                self.n_probe += 1
             return
         oid = self.send_order(OrderRequest(side=_BUY if sign > 0 else _SELL, price=target,
                                            quantity=qty, order_type=_LIMIT))
@@ -599,7 +648,7 @@ class HybridMarketMaker(BaseStrategy):
         live = []
         expo = 0
         for oid, o in self.orders.items():
-            if o[0] != sign or o[3] == 2 or o[4] == _UNWIND:
+            if o[0] != sign or o[3] == 2 or o[4] == _UNWIND or o[4] == _PROBE:
                 continue
             expo += self.mod_pending.get(oid, o[2]) if self.GUARD_SHRINK else o[2]
             if o[4] != _TAKE:
@@ -674,6 +723,14 @@ class HybridMarketMaker(BaseStrategy):
         oid = event.order_id
         o = self.orders.get(oid)
         if o is None:
+            rs = self.res_ids.get(oid)
+            if rs is not None:
+                if event.status is _ACCEPTED:
+                    self.res_live += 1
+                elif event.status is _PART or event.status is _FILLED:
+                    self.inv += rs * event.filled_quantity   # should never happen; keep books right
+                elif event.status is _CANCELED or event.status is _REJECTED:
+                    self.res_live -= 1 if event.status is _CANCELED else 0
             return
         status = event.status
         if status is _PART or status is _FILLED:
@@ -705,6 +762,9 @@ class HybridMarketMaker(BaseStrategy):
         elif status is _ACCEPTED:
             if o[3] == 0:
                 o[3] = 1
+            if o[4] == _PROBE:
+                o[4] = 0
+                self.n_probe_ok += 1
             if o[4] == _TAKE and self.TAKE_LIMIT:
                 # Any remainder after crossing rests as an ordinary quote at this price.
                 o[4] = 0
@@ -726,5 +786,6 @@ class HybridMarketMaker(BaseStrategy):
     def stats(self):
         return {'sent': self.n_sent, 'cancels': self.n_cancel, 'unwinds': self.n_unwind,
                 'takes': self.n_take, 'take_vol': self.take_vol, 'stale_fill_vol': self.stale_fill_vol,
-                'burst_quotes': self.n_burst_quotes,
+                'burst_quotes': self.n_burst_quotes, 'probes': self.n_probe, 'probes_ok': self.n_probe_ok,
+                'reservations_live': self.res_live,
                 'open_orders': len(self.orders), 'inventory': self.inv}
