@@ -5,3 +5,5 @@ Aktivní modely určuje [active.json](active.json). Pět samostatných souborů 
 Staré modely jsou v [archivu Round 1](archive/round1/README.md). Jejich kód se při přesunu nezměnil. Původní experimenty, run records a source snapshoty zůstávají na původních místech.
 
 Začni [key findings](../experiments/KEY_FINDINGS.cs.md), [společnými baseline výsledky](../experiments/r1-20261107-175800z-walk-forward-baselines/RESULTS.cs.md) a [výchozí evaluací](../experiments/WALK_FORWARD.cs.md).
+
+[Round 2 PnL maximizer](hybrid_mm_r2_pnlmax.py): highest aggregate PnL among 47 train expanding-WF settings, 107900 vs 97133 baseline. [Evidence and selection limits](../experiments/r2-20261107-210000z-pnl-max/README.md). Public-data overfitting accepted; private performance unmeasured.
