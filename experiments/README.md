@@ -165,6 +165,7 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [Společné walk-forward baseline po migraci evaluátoru](r1-20261107-175800z-walk-forward-baselines/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Dominik Huml · gpt-6.1-sol · low | 5 |
 | [Crypto exchange-scale stress test](r1-20261107-crypto-native-scale/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [BTC and ETH transfer stress test](r1-20261107-crypto-transfer/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Round 2: top three carried-over strategies](r2-20261107-183000z-top-three/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->
 
