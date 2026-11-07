@@ -59,6 +59,7 @@ Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou
 | [20261107T113331338003Z-b3c6a6ecd6aa](../runs/20261107T113331338003Z-b3c6a6ecd6aa/outcome.json) | r0-tracker-smoke-C001 | dd4e00e2 / validation | Dokončeno | 0 | 0 | 0 |
 | [20261107T113400378375Z-42d66bd98399](../runs/20261107T113400378375Z-42d66bd98399/outcome.json) | r0-tracker-smoke-C001 | dd4e00e2 / check | Dokončeno | 0 | 0 | 0 |
 | [20261107T132848833821Z-654d9030eca3](../runs/20261107T132848833821Z-654d9030eca3/outcome.json) | r1-20261107-132300z-alignment-A001 | 362e8208 / train | Dokončeno | 0 | 0 | 0 |
+| [20261107T134802220028Z-7ad4b55dbcea](../runs/20261107T134802220028Z-7ad4b55dbcea/outcome.json) | r1-20261107-132300z-alignment-A001 | 362e8208 / validation | Dokončeno | 0 | 0 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->

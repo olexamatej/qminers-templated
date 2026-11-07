@@ -1,0 +1,78 @@
+{
+  "levels": 1,
+  "alpha": 1.0,
+  "mean": [
+    -0.001052188552188539,
+    -0.8115790324675007,
+    -0.0010448810068324655
+  ],
+  "scale": [
+    0.22323464025692938,
+    0.6495331763689025,
+    0.3679894780295579
+  ],
+  "coefficients": [
+    -0.007710495720332386,
+    0.04621620354820534,
+    -0.24936242071658532
+  ],
+  "intercept": 0.046875,
+  "train_export_sha256": "3d88b7ab337444e2fe699794e1508e75a37bd85c4882b8e1c12dedb3ba95c881",
+  "meta": {
+    "plan": {
+      "schema_version": 1,
+      "data": {
+        "schema_version": 1,
+        "path": "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/fin-integration-artifacts/experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-02/synthetic.csv",
+        "origin": "deterministic generated engineering fixture; verify_finalization.py",
+        "round": "playground",
+        "archive_sha256": null,
+        "csv_sha256": "e113799c614d9fd5191259e61d4ba65d1c625474bec6d552a5a2ac4c570b8867",
+        "row_count": 2435,
+        "first_us": 0,
+        "last_us": 2000000,
+        "units": "microseconds",
+        "access": "synthetic, fully known"
+      },
+      "endpoint": "isolated prefix inclusive E; standard engine EOF pending drain",
+      "windows": {
+        "train": {
+          "start_us": 0,
+          "end_us": 799999,
+          "reserved": false
+        },
+        "validation1": {
+          "start_us": 800000,
+          "end_us": 1199999,
+          "reserved": false
+        },
+        "validation2": {
+          "start_us": 1200000,
+          "end_us": 1599999,
+          "reserved": false
+        },
+        "final": {
+          "start_us": 1600000,
+          "end_us": 2000000,
+          "reserved": true
+        }
+      },
+      "trial_budget": {
+        "alpha": 1.0,
+        "fits_per_family": 1
+      }
+    },
+    "segment": "train",
+    "levels": 1,
+    "csv_sha256": "3d88b7ab337444e2fe699794e1508e75a37bd85c4882b8e1c12dedb3ba95c881",
+    "label": "mid(t+55ms)-mid(t+5ms); last observation <= target; stale<=10ms; censor empty/boundary",
+    "feature_source_sha256": "4fca7fa957f5ea87e46234c1889f494bf4a9ee946fbd367b2285e7a18e1182a9"
+  },
+  "train_mse": {
+    "ridge": 21.71278249914613,
+    "zero": 21.770833333333332,
+    "qi": 21.768632113781564
+  },
+  "qi_coefficient": 0.001983290221415258,
+  "parity_max_abs": 1.1102230246251565e-16
+}

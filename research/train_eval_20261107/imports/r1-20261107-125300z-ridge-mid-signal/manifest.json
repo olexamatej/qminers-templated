@@ -1,0 +1,381 @@
+{
+  "id": "r1-20261107-125300z-ridge-mid-signal",
+  "chosen_ref": "refs/remotes/origin/main",
+  "chosen_commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+  "selection": "newest cached owning-ref commit timestamp, then SHA/ref lexical order",
+  "report_versions": [
+    {
+      "original_path": "experiments/r1-20261107-125300z-ridge-mid-signal/README.md",
+      "git_blob": "927035e29b5c516780959fd0678033c0c1f5dc23",
+      "sha256": "9c848a6ca4fdf7d8a49d165b02f9c0c96f2d9ba5e04a511d4a41b1625e7ee557",
+      "path": "research/train_eval_20261107/imports/r1-20261107-125300z-ridge-mid-signal/versions/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-125300z-ridge-mid-signal/README.md",
+      "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+      "refs": [
+        "refs/remotes/origin/main",
+        "refs/remotes/origin/HEAD"
+      ],
+      "bytes": 6845
+    },
+    {
+      "original_path": "experiments/r1-20261107-125300z-ridge-mid-signal/README.md",
+      "git_blob": "67472e3e0122012c36a87fa49f9d38fe2b0a3d6f",
+      "sha256": "868be15e15868c9dbefe5a289af22f614c65de5cc403ce7b441e8eca7f8fd08b",
+      "path": "research/train_eval_20261107/imports/r1-20261107-125300z-ridge-mid-signal/versions/ab032bb31df4f5e6e0b0ff269c471df9c2074777/experiments/r1-20261107-125300z-ridge-mid-signal/README.md",
+      "commit": "ab032bb31df4f5e6e0b0ff269c471df9c2074777",
+      "refs": [
+        "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-maker-validation-pair",
+        "refs/remotes/origin/experiments/r1-20261107-125300z-alpha-mm-combos"
+      ],
+      "bytes": 6073
+    },
+    {
+      "original_path": "experiments/r1-20261107-125300z-ridge-mid-signal/README.md",
+      "git_blob": "ca1db51d8a22517dc35258a5cd2ac7bb127d288a",
+      "sha256": "0435fcae7e9af69f4445e9216ed5ffba75d8128533f8219d073501d031f2d4d3",
+      "path": "research/train_eval_20261107/imports/r1-20261107-125300z-ridge-mid-signal/versions/4ecc70fa698de3da27d56bdd7757f6da35dae7be/experiments/r1-20261107-125300z-ridge-mid-signal/README.md",
+      "commit": "4ecc70fa698de3da27d56bdd7757f6da35dae7be",
+      "refs": [
+        "refs/remotes/origin/experiments/r1-20261107-125300z-ridge-mid-signal"
+      ],
+      "bytes": 5711
+    }
+  ],
+  "files": [
+    {
+      "original_path": "experiments/r1-20261107-125300z-ridge-mid-signal/README.md",
+      "git_blob": "927035e29b5c516780959fd0678033c0c1f5dc23",
+      "sha256": "9c848a6ca4fdf7d8a49d165b02f9c0c96f2d9ba5e04a511d4a41b1625e7ee557",
+      "path": "research/train_eval_20261107/imports/r1-20261107-125300z-ridge-mid-signal/versions/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-125300z-ridge-mid-signal/README.md",
+      "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+      "refs": [
+        "refs/remotes/origin/main",
+        "refs/remotes/origin/HEAD"
+      ],
+      "bytes": 6845
+    },
+    {
+      "original_path": "experiments/r1-20261107-125300z-ridge-mid-signal/features.py",
+      "git_blob": "a88afdc9aa683f5cff03c0447f9fc9a3b8547670",
+      "sha256": "f652d970057ddce88797e012b2492940558cf175692a51f96a127e67b90b759a",
+      "path": "research/train_eval_20261107/imports/r1-20261107-125300z-ridge-mid-signal/versions/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-125300z-ridge-mid-signal/features.py",
+      "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+      "refs": [
+        "refs/remotes/origin/main",
+        "refs/remotes/origin/HEAD",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-maker-validation-pair",
+        "refs/remotes/origin/experiments/r1-20261107-125300z-alpha-mm-combos",
+        "refs/remotes/origin/experiments/r1-20261107-125300z-ridge-mid-signal"
+      ],
+      "bytes": 4201,
+      "imports": [
+        "from math import exp"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r1-20261107-125300z-ridge-mid-signal/fit-report.json",
+      "git_blob": "3c904b321fffea5fa281ef343c701572021cfe77",
+      "sha256": "cc1779df3e362931bdda4aed6e6d2fe13c762ebe1d0b440f96f3a9519ccb86eb",
+      "path": "research/train_eval_20261107/imports/r1-20261107-125300z-ridge-mid-signal/versions/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-125300z-ridge-mid-signal/fit-report.json",
+      "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+      "refs": [
+        "refs/remotes/origin/main",
+        "refs/remotes/origin/HEAD",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-maker-validation-pair",
+        "refs/remotes/origin/experiments/r1-20261107-125300z-alpha-mm-combos",
+        "refs/remotes/origin/experiments/r1-20261107-125300z-ridge-mid-signal"
+      ],
+      "bytes": 4082
+    },
+    {
+      "original_path": "experiments/r1-20261107-125300z-ridge-mid-signal/fit.py",
+      "git_blob": "5e32041dee319c7ba7557bd319df36a385baa880",
+      "sha256": "919b2f6b6bb43839266a21043f6d03829900724755aafbaf9305825a8e9d4f04",
+      "path": "research/train_eval_20261107/imports/r1-20261107-125300z-ridge-mid-signal/versions/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-125300z-ridge-mid-signal/fit.py",
+      "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+      "refs": [
+        "refs/remotes/origin/main",
+        "refs/remotes/origin/HEAD",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-maker-validation-pair",
+        "refs/remotes/origin/experiments/r1-20261107-125300z-alpha-mm-combos",
+        "refs/remotes/origin/experiments/r1-20261107-125300z-ridge-mid-signal"
+      ],
+      "bytes": 2867,
+      "imports": [
+        "import json",
+        "import sys",
+        "import numpy as np",
+        "from features import FEATURES"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r1-20261107-125300z-ridge-mid-signal/hypothesis.json",
+      "git_blob": "dea9e245c0c8dfa92174e04d82dee00d85b11525",
+      "sha256": "b1a22c4f19e7eabeed6289b4e46220da0ed1767f07d7c60ab83487ae923fbe70",
+      "path": "research/train_eval_20261107/imports/r1-20261107-125300z-ridge-mid-signal/versions/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-125300z-ridge-mid-signal/hypothesis.json",
+      "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+      "refs": [
+        "refs/remotes/origin/main",
+        "refs/remotes/origin/HEAD",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-maker-validation-pair",
+        "refs/remotes/origin/experiments/r1-20261107-125300z-alpha-mm-combos",
+        "refs/remotes/origin/experiments/r1-20261107-125300z-ridge-mid-signal"
+      ],
+      "bytes": 129,
+      "hypothesis": {
+        "claim": "",
+        "id": "r1-20261107-125300z-ridge-mid-signal",
+        "rationale": "",
+        "revision": 1,
+        "success_criterion": ""
+      }
+    },
+    {
+      "original_path": "experiments/r1-20261107-125300z-ridge-mid-signal/record.py",
+      "git_blob": "22dba90d3787b2fa76b22da15640d582b78138be",
+      "sha256": "003db24bf482100e69ab33a9c91b3cbd1aada1ee95554d3ba91cb5d9a11f942c",
+      "path": "research/train_eval_20261107/imports/r1-20261107-125300z-ridge-mid-signal/versions/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-125300z-ridge-mid-signal/record.py",
+      "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+      "refs": [
+        "refs/remotes/origin/main",
+        "refs/remotes/origin/HEAD",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-maker-validation-pair",
+        "refs/remotes/origin/experiments/r1-20261107-125300z-alpha-mm-combos",
+        "refs/remotes/origin/experiments/r1-20261107-125300z-ridge-mid-signal"
+      ],
+      "bytes": 1942,
+      "imports": [
+        "import sys",
+        "from pathlib import Path",
+        "import numpy as np",
+        "from features import FeatureState",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "Recorder"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r1-20261107-125300z-ridge-mid-signal/test_features.py",
+      "git_blob": "02753faa4dd808a1469979d15103750d48a61fcd",
+      "sha256": "6257729dd69b424454be3afe382ec1e49a1ac91b65bb5e7df1ead462c24a759d",
+      "path": "research/train_eval_20261107/imports/r1-20261107-125300z-ridge-mid-signal/versions/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-125300z-ridge-mid-signal/test_features.py",
+      "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+      "refs": [
+        "refs/remotes/origin/main",
+        "refs/remotes/origin/HEAD",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-maker-validation-pair",
+        "refs/remotes/origin/experiments/r1-20261107-125300z-alpha-mm-combos",
+        "refs/remotes/origin/experiments/r1-20261107-125300z-ridge-mid-signal"
+      ],
+      "bytes": 2522,
+      "imports": [
+        "import unittest",
+        "from types import SimpleNamespace as O",
+        "from features import FeatureState, _levels"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r1-20261107-125300z-ridge-mid-signal/README.md",
+      "git_blob": "67472e3e0122012c36a87fa49f9d38fe2b0a3d6f",
+      "sha256": "868be15e15868c9dbefe5a289af22f614c65de5cc403ce7b441e8eca7f8fd08b",
+      "path": "research/train_eval_20261107/imports/r1-20261107-125300z-ridge-mid-signal/versions/ab032bb31df4f5e6e0b0ff269c471df9c2074777/experiments/r1-20261107-125300z-ridge-mid-signal/README.md",
+      "commit": "ab032bb31df4f5e6e0b0ff269c471df9c2074777",
+      "refs": [
+        "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-maker-validation-pair",
+        "refs/remotes/origin/experiments/r1-20261107-125300z-alpha-mm-combos"
+      ],
+      "bytes": 6073
+    },
+    {
+      "original_path": "experiments/r1-20261107-125300z-ridge-mid-signal/README.md",
+      "git_blob": "ca1db51d8a22517dc35258a5cd2ac7bb127d288a",
+      "sha256": "0435fcae7e9af69f4445e9216ed5ffba75d8128533f8219d073501d031f2d4d3",
+      "path": "research/train_eval_20261107/imports/r1-20261107-125300z-ridge-mid-signal/versions/4ecc70fa698de3da27d56bdd7757f6da35dae7be/experiments/r1-20261107-125300z-ridge-mid-signal/README.md",
+      "commit": "4ecc70fa698de3da27d56bdd7757f6da35dae7be",
+      "refs": [
+        "refs/remotes/origin/experiments/r1-20261107-125300z-ridge-mid-signal"
+      ],
+      "bytes": 5711
+    }
+  ],
+  "strategy_variants": [
+    {
+      "original_path": "experiments/r1-20261107-125300z-ridge-mid-signal/record.py",
+      "git_blob": "22dba90d3787b2fa76b22da15640d582b78138be",
+      "sha256": "003db24bf482100e69ab33a9c91b3cbd1aada1ee95554d3ba91cb5d9a11f942c",
+      "path": "research/train_eval_20261107/imports/r1-20261107-125300z-ridge-mid-signal/versions/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-125300z-ridge-mid-signal/record.py",
+      "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+      "refs": [
+        "refs/remotes/origin/main",
+        "refs/remotes/origin/HEAD",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-maker-validation-pair",
+        "refs/remotes/origin/experiments/r1-20261107-125300z-alpha-mm-combos",
+        "refs/remotes/origin/experiments/r1-20261107-125300z-ridge-mid-signal"
+      ],
+      "bytes": 1942,
+      "imports": [
+        "import sys",
+        "from pathlib import Path",
+        "import numpy as np",
+        "from features import FeatureState",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "Recorder"
+      ],
+      "method_kind": "diagnostic-observer",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-125300z-ridge-mid-signal/record.py",
+      "seed": 0
+    }
+  ],
+  "scripts": [
+    {
+      "original_path": "experiments/r1-20261107-125300z-ridge-mid-signal/features.py",
+      "git_blob": "a88afdc9aa683f5cff03c0447f9fc9a3b8547670",
+      "sha256": "f652d970057ddce88797e012b2492940558cf175692a51f96a127e67b90b759a",
+      "path": "research/train_eval_20261107/imports/r1-20261107-125300z-ridge-mid-signal/versions/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-125300z-ridge-mid-signal/features.py",
+      "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+      "refs": [
+        "refs/remotes/origin/main",
+        "refs/remotes/origin/HEAD",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-maker-validation-pair",
+        "refs/remotes/origin/experiments/r1-20261107-125300z-alpha-mm-combos",
+        "refs/remotes/origin/experiments/r1-20261107-125300z-ridge-mid-signal"
+      ],
+      "bytes": 4201,
+      "imports": [
+        "from math import exp"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r1-20261107-125300z-ridge-mid-signal/fit.py",
+      "git_blob": "5e32041dee319c7ba7557bd319df36a385baa880",
+      "sha256": "919b2f6b6bb43839266a21043f6d03829900724755aafbaf9305825a8e9d4f04",
+      "path": "research/train_eval_20261107/imports/r1-20261107-125300z-ridge-mid-signal/versions/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-125300z-ridge-mid-signal/fit.py",
+      "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+      "refs": [
+        "refs/remotes/origin/main",
+        "refs/remotes/origin/HEAD",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-maker-validation-pair",
+        "refs/remotes/origin/experiments/r1-20261107-125300z-alpha-mm-combos",
+        "refs/remotes/origin/experiments/r1-20261107-125300z-ridge-mid-signal"
+      ],
+      "bytes": 2867,
+      "imports": [
+        "import json",
+        "import sys",
+        "import numpy as np",
+        "from features import FEATURES"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r1-20261107-125300z-ridge-mid-signal/test_features.py",
+      "git_blob": "02753faa4dd808a1469979d15103750d48a61fcd",
+      "sha256": "6257729dd69b424454be3afe382ec1e49a1ac91b65bb5e7df1ead462c24a759d",
+      "path": "research/train_eval_20261107/imports/r1-20261107-125300z-ridge-mid-signal/versions/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-125300z-ridge-mid-signal/test_features.py",
+      "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+      "refs": [
+        "refs/remotes/origin/main",
+        "refs/remotes/origin/HEAD",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-maker-validation-pair",
+        "refs/remotes/origin/experiments/r1-20261107-125300z-alpha-mm-combos",
+        "refs/remotes/origin/experiments/r1-20261107-125300z-ridge-mid-signal"
+      ],
+      "bytes": 2522,
+      "imports": [
+        "import unittest",
+        "from types import SimpleNamespace as O",
+        "from features import FeatureState, _levels"
+      ],
+      "strategy_classes": []
+    }
+  ],
+  "configs": [],
+  "hypotheses": [
+    {
+      "original_path": "experiments/r1-20261107-125300z-ridge-mid-signal/hypothesis.json",
+      "git_blob": "dea9e245c0c8dfa92174e04d82dee00d85b11525",
+      "sha256": "b1a22c4f19e7eabeed6289b4e46220da0ed1767f07d7c60ab83487ae923fbe70",
+      "path": "research/train_eval_20261107/imports/r1-20261107-125300z-ridge-mid-signal/versions/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-125300z-ridge-mid-signal/hypothesis.json",
+      "commit": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+      "refs": [
+        "refs/remotes/origin/main",
+        "refs/remotes/origin/HEAD",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-maker-validation-pair",
+        "refs/remotes/origin/experiments/r1-20261107-125300z-alpha-mm-combos",
+        "refs/remotes/origin/experiments/r1-20261107-125300z-ridge-mid-signal"
+      ],
+      "bytes": 129,
+      "hypothesis": {
+        "claim": "",
+        "id": "r1-20261107-125300z-ridge-mid-signal",
+        "rationale": "",
+        "revision": 1,
+        "success_criterion": ""
+      }
+    }
+  ],
+  "status": "imported-not-run",
+  "kind": "prediction-analysis",
+  "unresolved": [
+    "Adapt record.py to bounded train/eval feed; fit scalers/ridge only train, score frozen coefficients on eval; current fit.py assumes internal80min split."
+  ],
+  "execution_root": "research/train_eval_20261107/imports/snapshots/9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+  "dependency_manifest": "research/train_eval_20261107/imports/snapshots/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/source-manifest.json",
+  "registered_configs": [],
+  "registered_hypotheses": [],
+  "unique_runnable_variants": [],
+  "technical_entrypoints": [
+    {
+      "path": "research/train_eval_20261107/imports/snapshots/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-125300z-ridge-mid-signal/test_features.py",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "research/train_eval_20261107/imports/snapshots/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-125300z-ridge-mid-signal",
+        "-p",
+        "test_features.py",
+        "-v"
+      ],
+      "status": "not-run"
+    }
+  ],
+  "train_fit_commands": [
+    {
+      "script": "research/train_eval_20261107/imports/snapshots/9ce05c3a6a1259fb88c65a533f4150af4cfd631d/experiments/r1-20261107-125300z-ridge-mid-signal/fit.py",
+      "status": "requires-boundary-review",
+      "scope": "train-only fit, never oldsample model reused as Round1 fit"
+    }
+  ],
+  "training_requirement": "Review train_fit_commands and refit only Round1 train; preserved historical embedded weights/thresholds are historical variants, not newly fitted Round1 models.",
+  "aliases_to_other_implementations": []
+}

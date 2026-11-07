@@ -65,6 +65,7 @@ Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 | Běh | Kandidát | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
 | --- | --- | --- | --- | ---: | ---: | ---: |
 | [20261107T132949294571Z-9db90c46660d](../runs/20261107T132949294571Z-9db90c46660d/outcome.json) | r1-20261107-132300z-alignment-A020 | 362e8208 / train | Dokončeno | -2639 | 2639 | 0 |
+| [20261107T134842496107Z-ee9105172ad0](../runs/20261107T134842496107Z-ee9105172ad0/outcome.json) | r1-20261107-132300z-alignment-A020 | 362e8208 / validation | Dokončeno | -898 | 898 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->

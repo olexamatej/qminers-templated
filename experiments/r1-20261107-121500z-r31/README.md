@@ -73,6 +73,9 @@ Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 | [20261107T132848878787Z-1b67b1b5244c](../runs/20261107T132848878787Z-1b67b1b5244c/outcome.json) | r1-20261107-132300z-alignment-A006 | 362e8208 / train | Dokončeno | 722 | 788 | 0 |
 | [20261107T132848879743Z-261d51694b32](../runs/20261107T132848879743Z-261d51694b32/outcome.json) | r1-20261107-132300z-alignment-A005 | 362e8208 / train | Dokončeno | -325 | 833 | 0 |
 | [20261107T132848892309Z-bdc895d4cdb7](../runs/20261107T132848892309Z-bdc895d4cdb7/outcome.json) | r1-20261107-132300z-alignment-A007 | 362e8208 / train | Dokončeno | 8 | 834 | 0 |
+| [20261107T134802178290Z-957818106d87](../runs/20261107T134802178290Z-957818106d87/outcome.json) | r1-20261107-132300z-alignment-A005 | 362e8208 / validation | Dokončeno | 69 | 717 | 0 |
+| [20261107T134802194545Z-1477fd17d592](../runs/20261107T134802194545Z-1477fd17d592/outcome.json) | r1-20261107-132300z-alignment-A006 | 362e8208 / validation | Dokončeno | -763 | 1091 | 0 |
+| [20261107T134802220757Z-d185f070c1fe](../runs/20261107T134802220757Z-d185f070c1fe/outcome.json) | r1-20261107-132300z-alignment-A007 | 362e8208 / validation | Dokončeno | -98 | 600 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->

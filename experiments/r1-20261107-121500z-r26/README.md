@@ -66,6 +66,7 @@ Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 | --- | --- | --- | --- | ---: | ---: | ---: |
 | [20261107T130012496288Z-d48249baba1e](../runs/20261107T130012496288Z-d48249baba1e/outcome.json) | r1-20261107-121500z-r26-C001 | 362e8208 / train | Dokončeno | 2818 | 514 | 0 |
 | [20261107T132848835463Z-cc24c0b33faa](../runs/20261107T132848835463Z-cc24c0b33faa/outcome.json) | r1-20261107-132300z-alignment-A002 | 362e8208 / train | Dokončeno | 2818 | 514 | 0 |
+| [20261107T134802184628Z-65ac01db76c5](../runs/20261107T134802184628Z-65ac01db76c5/outcome.json) | r1-20261107-132300z-alignment-A002 | 362e8208 / validation | Dokončeno | 719 | 594 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->

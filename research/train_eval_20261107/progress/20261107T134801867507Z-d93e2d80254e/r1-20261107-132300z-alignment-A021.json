@@ -1,0 +1,105 @@
+{
+  "aliases": [
+    {
+      "hypothesis_revision": "r1-20261107-132300z-alignment-r1",
+      "kind": "standalone-strategy",
+      "label": "strategies/as_market_maker.py",
+      "original_strategy": "strategies/as_market_maker.py",
+      "params": {},
+      "recovered_from": "strategies/as_market_maker.py",
+      "seed": 0
+    }
+  ],
+  "candidate": "r1-20261107-132300z-alignment-A021",
+  "effective_params": {},
+  "outcome": {
+    "actual_end_us": 9599990128,
+    "backend": "simulator._engine_native",
+    "execution_config": {
+      "book_delta_log_path": "/home/dev/projects/personal/qminers-templated/logs/experiments/20261107T134843636423Z-c9045d42850c/book_deltas.csv",
+      "event_log_path": "/home/dev/projects/personal/qminers-templated/logs/experiments/20261107T134843636423Z-c9045d42850c/events.csv",
+      "max_position": 100,
+      "max_potential_position": 1000,
+      "min_log_level": "INFO",
+      "order_accept_delay_ms": 5,
+      "position_breach_penalty_per_second": 10000.0,
+      "progress_fd": 2,
+      "public_depth": 20,
+      "run_log_path": "/home/dev/projects/personal/qminers-templated/logs/experiments/20261107T134843636423Z-c9045d42850c/run.jsonl",
+      "show_progress": false,
+      "trade_log_path": "/home/dev/projects/personal/qminers-templated/logs/experiments/20261107T134843636423Z-c9045d42850c/trades.csv"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-11-07T13:49:04.766144+00:00",
+    "last_market_event_us": 9599990128,
+    "measured_events": 882283,
+    "metrics": {
+      "abs_inventory_q50": 5,
+      "abs_inventory_q68": 9,
+      "abs_inventory_q95": 15,
+      "abs_inventory_q997": 20,
+      "breach_penalty": 0.0,
+      "cash": 152455,
+      "closed_position_cycles": 259,
+      "drawdown_sampled": 177.0,
+      "fills": 1082,
+      "inventory": -15,
+      "mark_price": 10004.0,
+      "own_fill_events": 1089,
+      "pnl": 2395.0,
+      "pnl_se": 410.54744874747536,
+      "terminal_markout": -150060.0,
+      "traded_volume": 5321
+    },
+    "output_sha256": {
+      "book_deltas.csv": "6722c2eb0571e97b4b6c361456188ced075f149d77adfd2591ae5b3440296f96",
+      "events.csv": "1179db3d0836a9d09089d54f6472dc14c6895511060b283389e7361d35b8b891",
+      "fills.csv": "641a5c4b4a2528091e1af2ec0b753f563578d057b09d51b2f2d5a4b099f8d72e",
+      "metadata.json": "28e440a9a8e9beeb7a5c4e9180b56ec48a8f70c72e5f81dc45d1c3f56dfc623c",
+      "pnl.csv": "041b4c654265ca919e8caabd9db23741d093cc1c8b0987db1fe270d0aa29d9d2",
+      "result.json": "4a8c2b18a996347d28eb6628216ce0f1e709554546a8a7736dfcb6a40d47d1af",
+      "run.jsonl": "bc19e842993e03d3863c77546ef1438bfc5a09aa0cf0b47d4d221a26fd52b268",
+      "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trades.csv": "b750f4c72d78fb35ff06fe9d803dc7147cc469d5c4f0ac8300fc58819543347b",
+      "worker_result.json": "53c0a246a46d5438c41a983e878df0d137553d6b5c70f9dd87cef334889ea69e"
+    },
+    "runtime_seconds": 21.209714895987418,
+    "status": "completed",
+    "strategy_class": "ASMarketMakerStrategy"
+  },
+  "outcome_sha256": "aa14038b6aafcfa51fda857c393e37f7a02d732d04910b2e53a62baeacd9eea8",
+  "params": {},
+  "pnl_per_traded_lot": 0.4501033640293178,
+  "request_sha256": "8bbb51a1351a8eb5f1f78cc7d49f2a47f82ecb6fce213878374ed1bbcf7073ac",
+  "resolved_strategy_settings": {
+    "class_constants": {},
+    "dataclasses": {
+      "params": {
+        "flow_halflife_s": 0.6,
+        "flow_skew": 0.0,
+        "gamma": 0.02,
+        "hard_limit": 95,
+        "imbalance_weight": 0.0,
+        "k": 1.0,
+        "markout_halflife_fills": 20.0,
+        "markout_horizon_s": 1.0,
+        "markout_widen": 1.0,
+        "max_half_spread": 10.0,
+        "max_improve": 1,
+        "min_half_spread": 1.0,
+        "quote_size": 5,
+        "requote_ticks": 1,
+        "sigma2_prior": 1.0,
+        "soft_limit": 50,
+        "tau_s": 2.0,
+        "vol_halflife_s": 60.0,
+        "vol_sample_s": 0.5
+      }
+    },
+    "module_constants": {}
+  },
+  "run": "20261107T134843636423Z-c9045d42850c",
+  "status": "completed",
+  "train_run": "20261107T132952500775Z-45ba715ee94f"
+}

@@ -1,0 +1,3357 @@
+{
+  "id": "r0-20261107-114338z-market-trade-flow",
+  "chosen_ref": "refs/remotes/origin/experiments/finalization-09-12-20261107",
+  "chosen_commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+  "selection": "newest cached owning-ref commit timestamp, then SHA/ref lexical order",
+  "report_versions": [
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/README.md",
+      "git_blob": "a1a0c2391100f090837f291b16913ca92fe4cfa6",
+      "sha256": "7c3af18b498983b0e2f49ae219bfcb44a3f159507e8f1e750f4da35de1dffae9",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/README.md",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 13349
+    }
+  ],
+  "files": [
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/README.md",
+      "git_blob": "a1a0c2391100f090837f291b16913ca92fe4cfa6",
+      "sha256": "7c3af18b498983b0e2f49ae219bfcb44a3f159507e8f1e750f4da35de1dffae9",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/README.md",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 13349
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/candidate-tau1000000.py",
+      "git_blob": "e0cda48bd5287e4929efd42a219ac2026d60475b",
+      "sha256": "751a188fcf55c9c27b48159e0f2dbc8920c215a75dcf4ba6ec684ce373142653",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/candidate-tau1000000.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6428,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/candidate-tau250000.py",
+      "git_blob": "73bb457fff45cd3f1e51f540de45d39d8f1a23f8",
+      "sha256": "6f0935d17d7108826e0b717bb6f3b2166ff4768193b3722149b3a135ebf08c8f",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/candidate-tau250000.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6428,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/candidate-tau50000.py",
+      "git_blob": "d5393e901ec1c694edaf67ce1391d4eadd0e5079",
+      "sha256": "9a4024c20882fd689243c9f5b7976390c3aca073a68c951d99e58b85ccead3aa",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/candidate-tau50000.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6430,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/diagnostics.py",
+      "git_blob": "16eb28eae860a78d8739f42bda49a2105f9aaead",
+      "sha256": "d4d35be6652288fcf152f70294fab035498b809b47a1a4895fcf20aa6710317d",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/diagnostics.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3662,
+      "imports": [
+        "import argparse",
+        "import bisect",
+        "from collections import Counter",
+        "import csv",
+        "import json",
+        "from pathlib import Path"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/features.py",
+      "git_blob": "be097169c909e074367f1033eef65b6e5e354234",
+      "sha256": "6987becad5662be105860b187f2cdd8a6d3df2bddce80207ec92e3207cb12d2d",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/features.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 2085,
+      "imports": [
+        "import math"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/fit.json",
+      "git_blob": "09aa414790e3f9fc581df08f65de1db4201a3fe1",
+      "sha256": "10b1eee7c78ff65ed3ae1a8820614804f1bc6b3211e5fe59d73312d9c748fa21",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/fit.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 4949
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/fit_batch.py",
+      "git_blob": "2c461d3d059308f137e7985f33e459df8ffe61b8",
+      "sha256": "129a462f0c7e0b37727a8ebe54df344445987973db898add9a1388ed2cc19933",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/fit_batch.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1878,
+      "imports": [
+        "from pathlib import Path",
+        "import subprocess, os, time, json, hashlib, datetime, shutil, sys"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/harness.py",
+      "git_blob": "7308c9234c5fc639bfe7823d845506b83cc436a0",
+      "sha256": "5018fc51cce99aa14b859ae207c9abf3b9b70ffd32306e264c57ec69be7d2ee2",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/harness.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 12111,
+      "imports": [
+        "from __future__ import annotations",
+        "import argparse",
+        "import ast",
+        "import csv",
+        "import gzip",
+        "import hashlib",
+        "import json",
+        "import os",
+        "from pathlib import Path",
+        "import shlex",
+        "import shutil",
+        "import subprocess",
+        "import sys",
+        "import time",
+        "from datetime import datetime, timezone",
+        "from uuid import uuid4"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/observer.py",
+      "git_blob": "a252cb1022663e6d402357311a0683ba6e3a5a90",
+      "sha256": "7f6bec4b54a8fe4948712418fc05868c9d1015cca431bb00fc0bd86a57eac679",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/observer.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1937,
+      "imports": [
+        "import json",
+        "from pathlib import Path",
+        "import sys",
+        "import time",
+        "from simulator.main import load_strategy_from_file",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from harness import SETTINGS, dump"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/off-tau1000000.py",
+      "git_blob": "3b88ecc88c449041b75bd76571cc58b8e9082764",
+      "sha256": "ef486c998b6c655206cee62679be41767ec5785debc86e2be1fb95457ea83632",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/off-tau1000000.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6429,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/off-tau250000.py",
+      "git_blob": "344919b46569fdc97d806b4aaed5ebbf2e6e4a7a",
+      "sha256": "0e5359016854a415a32cf31bc8aade32e61b3ba4517307820afb6b32a6cfaad4",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/off-tau250000.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6429,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/off-tau50000.py",
+      "git_blob": "611ce81c179b1f9f2bb24d67ca9d15761f81f1c4",
+      "sha256": "9867dc4d4c7bb1650933b039cf299438c527d7967dd165964a7815dc9e119b2f",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/off-tau50000.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6431,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/parent.py",
+      "git_blob": "4bf39fb3e594ee04b64cd096c5946bf42686f9ff",
+      "sha256": "f024068be460063d3a53580167afaf24ff606a5f80512de42398f7dbaf7785a9",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/parent.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3827,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/prepare_new_data.py",
+      "git_blob": "295d0c36ce554fc9af39ae8a0baa7f6da9bfac74",
+      "sha256": "4b6d4bde62adfe1368e550727f890e7816536c27d104646fa928895bbdd34605",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/prepare_new_data.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 4729,
+      "imports": [
+        "import argparse",
+        "import json",
+        "from pathlib import Path",
+        "import shutil",
+        "import sys",
+        "import harness as h"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/research.py",
+      "git_blob": "69f6ff9b652a26fa81ce2c814cead9033f3de3d8",
+      "sha256": "8fd236b21873216b3cc23b80320e1550af9d2d6570f6d37fd4974001ccf8b6de",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/research.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 10868,
+      "imports": [
+        "from pathlib import Path",
+        "import argparse, bisect, collections, hashlib, json, math, shutil, sys, time",
+        "from array import array",
+        "import numpy as np",
+        "from simulator.main import load_strategy_from_file",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from simulator.strategy import BaseStrategy",
+        "from features import FlowFeature, market_top",
+        "import harness as h"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120825-c8366b1cec/plan.json",
+      "git_blob": "0c2676be07953202b8848f7320ba26c8c58cf31e",
+      "sha256": "47ce722fa26731905f577ad32fb2caa0d72501dedabfa6cf71c0c740010748fa",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120825-c8366b1cec/plan.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1110
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120825-c8366b1cec/source.py",
+      "git_blob": "344919b46569fdc97d806b4aaed5ebbf2e6e4a7a",
+      "sha256": "0e5359016854a415a32cf31bc8aade32e61b3ba4517307820afb6b32a6cfaad4",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120825-c8366b1cec/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6429,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120825-c8366b1cec/status.json",
+      "git_blob": "a17b5a82bc11f3db8a7ffeceb868bfb16cf28283",
+      "sha256": "e824b212703b1171f477b5aa4a7961847efa14fa45a60a9759d22bbf4e674415",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120825-c8366b1cec/status.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 77
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120825-c8366b1cec/strategy.py",
+      "git_blob": "0d2bf86acd653afdb6dd891598c38559558670a0",
+      "sha256": "fd8c24351fadad172aece14ee6cb83db9d7a117e278a0a5ae43a5ae51350bbad",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120825-c8366b1cec/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 7113,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120905-e65ad5a5f4/plan.json",
+      "git_blob": "0c2676be07953202b8848f7320ba26c8c58cf31e",
+      "sha256": "47ce722fa26731905f577ad32fb2caa0d72501dedabfa6cf71c0c740010748fa",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120905-e65ad5a5f4/plan.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1110
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120905-e65ad5a5f4/source.py",
+      "git_blob": "d5393e901ec1c694edaf67ce1391d4eadd0e5079",
+      "sha256": "9a4024c20882fd689243c9f5b7976390c3aca073a68c951d99e58b85ccead3aa",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120905-e65ad5a5f4/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6430,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120905-e65ad5a5f4/status.json",
+      "git_blob": "6fbe68faea913679d7c41e6ec468d15d29e528f4",
+      "sha256": "15fa7ead7e13b98a595e4839d361ff57d25fddf323a30e5239d66df4dc467bc4",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120905-e65ad5a5f4/status.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 77
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120905-e65ad5a5f4/strategy.py",
+      "git_blob": "b3daf00b1db0c6656140997d906dad73bc666a8a",
+      "sha256": "c838e8a631ba58f338a49c2df54e45b8fc8b8fbbc3185ec0e6adcf6974f6b600",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120905-e65ad5a5f4/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 7114,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120950-cc231a765d/plan.json",
+      "git_blob": "0c2676be07953202b8848f7320ba26c8c58cf31e",
+      "sha256": "47ce722fa26731905f577ad32fb2caa0d72501dedabfa6cf71c0c740010748fa",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120950-cc231a765d/plan.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1110
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120950-cc231a765d/source.py",
+      "git_blob": "73bb457fff45cd3f1e51f540de45d39d8f1a23f8",
+      "sha256": "6f0935d17d7108826e0b717bb6f3b2166ff4768193b3722149b3a135ebf08c8f",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120950-cc231a765d/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6428,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120950-cc231a765d/status.json",
+      "git_blob": "69df6afa6d04ba44e68710b6e5db12b69627c438",
+      "sha256": "f12745d89c025ca2b4725e1c3bf07d7977a6ac1baa77cfef01c10b4d5f220317",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120950-cc231a765d/status.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 77
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120950-cc231a765d/strategy.py",
+      "git_blob": "7d3c14d112309a03bc2008231e8174fff0e0d8df",
+      "sha256": "180a6dabf7a6f18a9182652c51bd3dda06ce1bcdcbec0333ec2eb46469f575f2",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120950-cc231a765d/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 7112,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121037-213fe24763/plan.json",
+      "git_blob": "0c2676be07953202b8848f7320ba26c8c58cf31e",
+      "sha256": "47ce722fa26731905f577ad32fb2caa0d72501dedabfa6cf71c0c740010748fa",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121037-213fe24763/plan.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1110
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121037-213fe24763/source.py",
+      "git_blob": "e0cda48bd5287e4929efd42a219ac2026d60475b",
+      "sha256": "751a188fcf55c9c27b48159e0f2dbc8920c215a75dcf4ba6ec684ce373142653",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121037-213fe24763/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6428,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121037-213fe24763/status.json",
+      "git_blob": "edbbfd2e88f52eede7f0e88662bc3ec21643a0f4",
+      "sha256": "e5493ef442e69641af289bd10db32cb8d67cf513886155f5a21786e34dff9d84",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121037-213fe24763/status.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 77
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121037-213fe24763/strategy.py",
+      "git_blob": "e865eca6000d3555ef8d024cd32b66480cda6513",
+      "sha256": "81eca9bd095b10f8724603a728229fa3f49d6d814b9a3c27ec40b7aa67aedb64",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121037-213fe24763/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 7112,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121243-d8eb8063c1/observer-source.py",
+      "git_blob": "69f6ff9b652a26fa81ce2c814cead9033f3de3d8",
+      "sha256": "8fd236b21873216b3cc23b80320e1550af9d2d6570f6d37fd4974001ccf8b6de",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121243-d8eb8063c1/observer-source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 10868,
+      "imports": [
+        "from pathlib import Path",
+        "import argparse, bisect, collections, hashlib, json, math, shutil, sys, time",
+        "from array import array",
+        "import numpy as np",
+        "from simulator.main import load_strategy_from_file",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from simulator.strategy import BaseStrategy",
+        "from features import FlowFeature, market_top",
+        "import harness as h"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121243-d8eb8063c1/plan.json",
+      "git_blob": "0c2676be07953202b8848f7320ba26c8c58cf31e",
+      "sha256": "47ce722fa26731905f577ad32fb2caa0d72501dedabfa6cf71c0c740010748fa",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121243-d8eb8063c1/plan.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1110
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121243-d8eb8063c1/source.py",
+      "git_blob": "344919b46569fdc97d806b4aaed5ebbf2e6e4a7a",
+      "sha256": "0e5359016854a415a32cf31bc8aade32e61b3ba4517307820afb6b32a6cfaad4",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121243-d8eb8063c1/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6429,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121243-d8eb8063c1/status.json",
+      "git_blob": "8caddfc81927e4db88574525cf01ba7a9f8036e3",
+      "sha256": "082ed4a02082688731353b62820b402aaf6a29d922432d29560b0a7e87186269",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121243-d8eb8063c1/status.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 77
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121243-d8eb8063c1/strategy.py",
+      "git_blob": "23e6ddc21a9c05e1e54e2998af35e3adc05060b5",
+      "sha256": "5700dc127dc4d2be182b6c3bc96a299bcbaa70a81d3a6a85531b76704869c995",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121243-d8eb8063c1/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 7128,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121244-933d32aecc/observer-source.py",
+      "git_blob": "69f6ff9b652a26fa81ce2c814cead9033f3de3d8",
+      "sha256": "8fd236b21873216b3cc23b80320e1550af9d2d6570f6d37fd4974001ccf8b6de",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121244-933d32aecc/observer-source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 10868,
+      "imports": [
+        "from pathlib import Path",
+        "import argparse, bisect, collections, hashlib, json, math, shutil, sys, time",
+        "from array import array",
+        "import numpy as np",
+        "from simulator.main import load_strategy_from_file",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from simulator.strategy import BaseStrategy",
+        "from features import FlowFeature, market_top",
+        "import harness as h"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121244-933d32aecc/plan.json",
+      "git_blob": "0c2676be07953202b8848f7320ba26c8c58cf31e",
+      "sha256": "47ce722fa26731905f577ad32fb2caa0d72501dedabfa6cf71c0c740010748fa",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121244-933d32aecc/plan.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1110
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121244-933d32aecc/source.py",
+      "git_blob": "344919b46569fdc97d806b4aaed5ebbf2e6e4a7a",
+      "sha256": "0e5359016854a415a32cf31bc8aade32e61b3ba4517307820afb6b32a6cfaad4",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121244-933d32aecc/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6429,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121244-933d32aecc/status.json",
+      "git_blob": "31dbf7fee501971d3fb1c1afd9b4fc7e8bc9c14f",
+      "sha256": "43130e6bb040158eace23dab784046ad808c05561cf30408d782b2f363e5667c",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121244-933d32aecc/status.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 77
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121244-933d32aecc/strategy.py",
+      "git_blob": "9554eb26ab64c43f11ba2b8a5403f435d12745fd",
+      "sha256": "54784780c7c806b39144672754f65c0c22c921dbfa69389c64f0ffca92adf6b2",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121244-933d32aecc/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 7128,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121408-381c393b15/observer-source.py",
+      "git_blob": "69f6ff9b652a26fa81ce2c814cead9033f3de3d8",
+      "sha256": "8fd236b21873216b3cc23b80320e1550af9d2d6570f6d37fd4974001ccf8b6de",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121408-381c393b15/observer-source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 10868,
+      "imports": [
+        "from pathlib import Path",
+        "import argparse, bisect, collections, hashlib, json, math, shutil, sys, time",
+        "from array import array",
+        "import numpy as np",
+        "from simulator.main import load_strategy_from_file",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from simulator.strategy import BaseStrategy",
+        "from features import FlowFeature, market_top",
+        "import harness as h"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121408-381c393b15/plan.json",
+      "git_blob": "0c2676be07953202b8848f7320ba26c8c58cf31e",
+      "sha256": "47ce722fa26731905f577ad32fb2caa0d72501dedabfa6cf71c0c740010748fa",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121408-381c393b15/plan.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1110
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121408-381c393b15/source.py",
+      "git_blob": "73bb457fff45cd3f1e51f540de45d39d8f1a23f8",
+      "sha256": "6f0935d17d7108826e0b717bb6f3b2166ff4768193b3722149b3a135ebf08c8f",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121408-381c393b15/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6428,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121408-381c393b15/status.json",
+      "git_blob": "0c52c4797b658b04ce80e362964cb2485766efe4",
+      "sha256": "c2f5f58c30907719264678d4d39efcfcd274dd395a74e0edb428e7fd90e429d2",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121408-381c393b15/status.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 78
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121408-381c393b15/strategy.py",
+      "git_blob": "f77bde3bf7782557bfd6f8254a90666a1299b609",
+      "sha256": "e3fffde00566bdcef8a51bd1739e90e1435dceb0db2836866631c5de686c6274",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121408-381c393b15/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 7127,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121425-c2f8959bbe/observer-source.py",
+      "git_blob": "69f6ff9b652a26fa81ce2c814cead9033f3de3d8",
+      "sha256": "8fd236b21873216b3cc23b80320e1550af9d2d6570f6d37fd4974001ccf8b6de",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121425-c2f8959bbe/observer-source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 10868,
+      "imports": [
+        "from pathlib import Path",
+        "import argparse, bisect, collections, hashlib, json, math, shutil, sys, time",
+        "from array import array",
+        "import numpy as np",
+        "from simulator.main import load_strategy_from_file",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from simulator.strategy import BaseStrategy",
+        "from features import FlowFeature, market_top",
+        "import harness as h"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121425-c2f8959bbe/plan.json",
+      "git_blob": "0c2676be07953202b8848f7320ba26c8c58cf31e",
+      "sha256": "47ce722fa26731905f577ad32fb2caa0d72501dedabfa6cf71c0c740010748fa",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121425-c2f8959bbe/plan.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1110
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121425-c2f8959bbe/source.py",
+      "git_blob": "73bb457fff45cd3f1e51f540de45d39d8f1a23f8",
+      "sha256": "6f0935d17d7108826e0b717bb6f3b2166ff4768193b3722149b3a135ebf08c8f",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121425-c2f8959bbe/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6428,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121425-c2f8959bbe/status.json",
+      "git_blob": "56edf76fb6b930ec8d737d01d988c4a58b0f5b38",
+      "sha256": "4c3dd553d076d15b86bf1f709cd745e81c7a78e2ec2432f2c780958656e8e804",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121425-c2f8959bbe/status.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 77
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121425-c2f8959bbe/strategy.py",
+      "git_blob": "47789be0c7bf6a1f160d56ce738611cebbad3d26",
+      "sha256": "5daa2aeee898dce019e15085735913de777cdecd34c2263cdbe02d994d318dc9",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121425-c2f8959bbe/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 7127,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/selection.json",
+      "git_blob": "1c0c04e3d5c1efd06ffc7864ee0a5032e2e526ee",
+      "sha256": "4177fb4f791574d400cce432fc7d319c1cb4d53a20d35f969d4e7573269ac814",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/selection.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3596
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/signal-runs/train-fit-01/features.py",
+      "git_blob": "be097169c909e074367f1033eef65b6e5e354234",
+      "sha256": "6987becad5662be105860b187f2cdd8a6d3df2bddce80207ec92e3207cb12d2d",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/signal-runs/train-fit-01/features.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 2085,
+      "imports": [
+        "import math"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/signal-runs/train-fit-01/fit.json",
+      "git_blob": "09aa414790e3f9fc581df08f65de1db4201a3fe1",
+      "sha256": "10b1eee7c78ff65ed3ae1a8820614804f1bc6b3211e5fe59d73312d9c748fa21",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/signal-runs/train-fit-01/fit.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 4949
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/signal-runs/train-fit-01/research.py",
+      "git_blob": "f00c1dcceb143488df3d1ce02af5f3bf7f9a434b",
+      "sha256": "ac7d3a2ad3e2981ab952f4b973b407399ff7f70078507ba2029f51f9c283c365",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/signal-runs/train-fit-01/research.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 10795,
+      "imports": [
+        "from pathlib import Path",
+        "import argparse, bisect, collections, hashlib, json, math, shutil, sys, time",
+        "from array import array",
+        "import numpy as np",
+        "from simulator.main import load_strategy_from_file",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from simulator.strategy import BaseStrategy",
+        "from features import FlowFeature, market_top",
+        "import harness as h"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/signal-runs/train-fit-01/split-plan.json",
+      "git_blob": "0c2676be07953202b8848f7320ba26c8c58cf31e",
+      "sha256": "47ce722fa26731905f577ad32fb2caa0d72501dedabfa6cf71c0c740010748fa",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/signal-runs/train-fit-01/split-plan.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1110
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/signal-runs/train-fit-01/status.json",
+      "git_blob": "702f067e4200ffc7d69e91d238fc207639b32b85",
+      "sha256": "0d6fc2cfbca46b4cdf654434cee52c1ee03f25d9b7ae8beb48766d13e332638b",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/signal-runs/train-fit-01/status.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 48
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/signal-runs/validation-01/features.py",
+      "git_blob": "be097169c909e074367f1033eef65b6e5e354234",
+      "sha256": "6987becad5662be105860b187f2cdd8a6d3df2bddce80207ec92e3207cb12d2d",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/signal-runs/validation-01/features.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 2085,
+      "imports": [
+        "import math"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/signal-runs/validation-01/fit.json",
+      "git_blob": "09aa414790e3f9fc581df08f65de1db4201a3fe1",
+      "sha256": "10b1eee7c78ff65ed3ae1a8820614804f1bc6b3211e5fe59d73312d9c748fa21",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/signal-runs/validation-01/fit.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 4949
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/signal-runs/validation-01/research.py",
+      "git_blob": "69f6ff9b652a26fa81ce2c814cead9033f3de3d8",
+      "sha256": "8fd236b21873216b3cc23b80320e1550af9d2d6570f6d37fd4974001ccf8b6de",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/signal-runs/validation-01/research.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 10868,
+      "imports": [
+        "from pathlib import Path",
+        "import argparse, bisect, collections, hashlib, json, math, shutil, sys, time",
+        "from array import array",
+        "import numpy as np",
+        "from simulator.main import load_strategy_from_file",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from simulator.strategy import BaseStrategy",
+        "from features import FlowFeature, market_top",
+        "import harness as h"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/signal-runs/validation-01/selection.json",
+      "git_blob": "1c0c04e3d5c1efd06ffc7864ee0a5032e2e526ee",
+      "sha256": "4177fb4f791574d400cce432fc7d319c1cb4d53a20d35f969d4e7573269ac814",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/signal-runs/validation-01/selection.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3596
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/signal-runs/validation-01/signal-validation.json",
+      "git_blob": "a0d732fe2ce16bda1b4e881b0e196e77ac9145bf",
+      "sha256": "c666743f9982f1b1af75ac56190939df66e72e0e2e1e2fe26462d880e2102128",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/signal-runs/validation-01/signal-validation.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 4913
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/signal-runs/validation-01/split-plan.json",
+      "git_blob": "0c2676be07953202b8848f7320ba26c8c58cf31e",
+      "sha256": "47ce722fa26731905f577ad32fb2caa0d72501dedabfa6cf71c0c740010748fa",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/signal-runs/validation-01/split-plan.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1110
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/signal-runs/validation-01/status.json",
+      "git_blob": "b49c1b3afe845c9c3519412a2142bbfc37395fd8",
+      "sha256": "e7d395f174465e1d68e9e3e7536487caff0487606d8ead07463be751092fa316",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/signal-runs/validation-01/status.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 49
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/signal-validation.json",
+      "git_blob": "a0d732fe2ce16bda1b4e881b0e196e77ac9145bf",
+      "sha256": "c666743f9982f1b1af75ac56190939df66e72e0e2e1e2fe26462d880e2102128",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/signal-validation.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 4913
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/signal_validation_batch.py",
+      "git_blob": "958b17c8f3043844ab1863a213565c10d7272ddf",
+      "sha256": "c17661357d119712d562f781af4d86df960a32494ed06c14e129a9135c52ebe5",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/signal_validation_batch.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 2078,
+      "imports": [
+        "from pathlib import Path",
+        "import subprocess, os, time, json, hashlib, datetime, shutil, sys"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/sources.json",
+      "git_blob": "5a624dc02e73d84b10a013a542ad34fbf9621f35",
+      "sha256": "ff9001c1fa12a24e0d8e0bc9c00226090b25dde2cbe7724aded7902ce4a8f1a3",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/sources.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 2142
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/split-plan.json",
+      "git_blob": "0c2676be07953202b8848f7320ba26c8c58cf31e",
+      "sha256": "47ce722fa26731905f577ad32fb2caa0d72501dedabfa6cf71c0c740010748fa",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/split-plan.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1110
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/strategy.py",
+      "git_blob": "73bb457fff45cd3f1e51f540de45d39d8f1a23f8",
+      "sha256": "6f0935d17d7108826e0b717bb6f3b2166ff4768193b3722149b3a135ebf08c8f",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6428,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/test_features.py",
+      "git_blob": "e5d16c9e67aeb57acfbcb3fe912222e0a3b4dac4",
+      "sha256": "af6f907326c8dd33974c1abe23c1ce0305e25029e977bdd73be798b85ce94112",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/test_features.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 2683,
+      "imports": [
+        "import math",
+        "import unittest",
+        "from types import SimpleNamespace as N",
+        "from features import FlowFeature, market_top"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/test_new_data.py",
+      "git_blob": "fc22fe37926c9cfc72b6a9b9cec02dcbe6c2acf8",
+      "sha256": "9e0b5b8bd83f22216b4373000f473566739a48697a08e2ffda29cbbb4d59b530",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/test_new_data.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1761,
+      "imports": [
+        "import json",
+        "from pathlib import Path",
+        "import tempfile",
+        "import subprocess",
+        "import sys",
+        "import unittest",
+        "import prepare_new_data as prep"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/test_policy.py",
+      "git_blob": "7fef537b697c1108c56ce45502fd7d86b7a2484f",
+      "sha256": "693b9820e3accb4cb95eca17294fd6a3aa7956148ca3c588e019f6574685263a",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/test_policy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1295,
+      "imports": [
+        "import unittest",
+        "from simulator.models import Side",
+        "import research"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/train-trials.json",
+      "git_blob": "e95cdd90e6e6759fff3a90cacfbb9ad4891829ca",
+      "sha256": "f79eaa0f89e83c1889ce2e84f63ae474a48a52b8b79db9484efe83b233017202",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/train-trials.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 2925
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/train_batch.py",
+      "git_blob": "358007d6bda137678c0e266b3c6f234d29c2f9c8",
+      "sha256": "64f70ca28d41af0913374cd21c002d1544f5044bbc20c0963ffc1fc8a79ce12d",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/train_batch.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 855,
+      "imports": [
+        "from pathlib import Path",
+        "import json, sys",
+        "import harness as h"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/validate_batch.py",
+      "git_blob": "d83f35f1caa732c053b90e11bfc27539f8540022",
+      "sha256": "b18cf351b74115a6c570582747934a36585d3f626c6fc21bb73e28f373af3ca2",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/validate_batch.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 829,
+      "imports": [
+        "from pathlib import Path",
+        "import sys, json",
+        "import harness as h",
+        "import research"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/validation1-comparison.json",
+      "git_blob": "6bb018ea3cc6e4ae1902a7aac81af72643453da5",
+      "sha256": "d96cc620faa309d8fa318beb127c1ab349c7e6f6b3965dd13b6d31e2408415e5",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/validation1-comparison.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1129,
+      "config": {
+        "baseline": {
+          "fills": 2148,
+          "traded_volume": 2148,
+          "inventory": -12,
+          "cash": 121025.0,
+          "mark_price": 9979.0,
+          "breach_penalty": 0.0,
+          "pnl": 1277.0,
+          "pnl_se": 276.226153814305,
+          "abs_inventory_q50": 0,
+          "abs_inventory_q68": 1,
+          "abs_inventory_q95": 21,
+          "abs_inventory_q997": 25,
+          "runtime_s": 81.76426164000077,
+          "sampled_max_drawdown": 182.0,
+          "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+          "sample_intervals_s": [
+            0.91753,
+            1.0
+          ]
+        },
+        "candidate": {
+          "fills": 1146,
+          "traded_volume": 1146,
+          "inventory": -4,
+          "cash": 40583.0,
+          "mark_price": 9979.0,
+          "breach_penalty": 0.0,
+          "pnl": 667.0,
+          "pnl_se": 334.66795626602214,
+          "abs_inventory_q50": 0,
+          "abs_inventory_q68": 3,
+          "abs_inventory_q95": 20,
+          "abs_inventory_q997": 25,
+          "runtime_s": 62.539227827001014,
+          "sampled_max_drawdown": 204.0,
+          "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+          "sample_intervals_s": [
+            0.91753,
+            1.0
+          ]
+        },
+        "delta_pnl": -610.0
+      }
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/validation1-trials.json",
+      "git_blob": "d52286fc1926009e8620f08fccbab6842b845c5c",
+      "sha256": "062d4c2cdc508928b10a873fe9424148e2b8c9228a106c76d94d551c81695fe6",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/validation1-trials.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1419
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/validation2-comparison.json",
+      "git_blob": "fd7f427c6d9e9ce2c70601920d2e54d88f2a5abb",
+      "sha256": "2e9693a5ea3461a0f5485cbb6763816cdc94a9834da0684e99bb54bc7ef01c83",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/validation2-comparison.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1129,
+      "config": {
+        "baseline": {
+          "fills": 2184,
+          "traded_volume": 2184,
+          "inventory": 4,
+          "cash": -38684.0,
+          "mark_price": 9998.0,
+          "breach_penalty": 0.0,
+          "pnl": 1308.0,
+          "pnl_se": 209.54022972448098,
+          "abs_inventory_q50": 0,
+          "abs_inventory_q68": 0,
+          "abs_inventory_q95": 13,
+          "abs_inventory_q997": 21,
+          "runtime_s": 98.10783475800054,
+          "sampled_max_drawdown": 64.0,
+          "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+          "sample_intervals_s": [
+            0.895083,
+            1.0
+          ]
+        },
+        "candidate": {
+          "fills": 1116,
+          "traded_volume": 1116,
+          "inventory": 22,
+          "cash": -219141.0,
+          "mark_price": 9998.0,
+          "breach_penalty": 0.0,
+          "pnl": 815.0,
+          "pnl_se": 221.2025439800476,
+          "abs_inventory_q50": 0,
+          "abs_inventory_q68": 0,
+          "abs_inventory_q95": 13,
+          "abs_inventory_q997": 24,
+          "runtime_s": 73.34032209799989,
+          "sampled_max_drawdown": 82.0,
+          "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+          "sample_intervals_s": [
+            0.895083,
+            1.0
+          ]
+        },
+        "delta_pnl": -493.0
+      }
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/validation2-trials.json",
+      "git_blob": "4f27eeeb4850ed20526f3285e8ccd57ddd2c1f5e",
+      "sha256": "6040b4dbdf9e4201b5a0fcf07631159ea85fbe8d6020e63078557f5ad20f17ff",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/validation2-trials.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1419
+    }
+  ],
+  "strategy_variants": [
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/candidate-tau1000000.py",
+      "git_blob": "e0cda48bd5287e4929efd42a219ac2026d60475b",
+      "sha256": "751a188fcf55c9c27b48159e0f2dbc8920c215a75dcf4ba6ec684ce373142653",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/candidate-tau1000000.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6428,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/candidate-tau1000000.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/candidate-tau250000.py",
+      "git_blob": "73bb457fff45cd3f1e51f540de45d39d8f1a23f8",
+      "sha256": "6f0935d17d7108826e0b717bb6f3b2166ff4768193b3722149b3a135ebf08c8f",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/candidate-tau250000.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6428,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/candidate-tau250000.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/candidate-tau50000.py",
+      "git_blob": "d5393e901ec1c694edaf67ce1391d4eadd0e5079",
+      "sha256": "9a4024c20882fd689243c9f5b7976390c3aca073a68c951d99e58b85ccead3aa",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/candidate-tau50000.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6430,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/candidate-tau50000.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/off-tau1000000.py",
+      "git_blob": "3b88ecc88c449041b75bd76571cc58b8e9082764",
+      "sha256": "ef486c998b6c655206cee62679be41767ec5785debc86e2be1fb95457ea83632",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/off-tau1000000.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6429,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/off-tau1000000.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/off-tau250000.py",
+      "git_blob": "344919b46569fdc97d806b4aaed5ebbf2e6e4a7a",
+      "sha256": "0e5359016854a415a32cf31bc8aade32e61b3ba4517307820afb6b32a6cfaad4",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/off-tau250000.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6429,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/off-tau250000.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/off-tau50000.py",
+      "git_blob": "611ce81c179b1f9f2bb24d67ca9d15761f81f1c4",
+      "sha256": "9867dc4d4c7bb1650933b039cf299438c527d7967dd165964a7815dc9e119b2f",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/off-tau50000.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6431,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/off-tau50000.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/parent.py",
+      "git_blob": "4bf39fb3e594ee04b64cd096c5946bf42686f9ff",
+      "sha256": "f024068be460063d3a53580167afaf24ff606a5f80512de42398f7dbaf7785a9",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/parent.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3827,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/parent.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120825-c8366b1cec/source.py",
+      "git_blob": "344919b46569fdc97d806b4aaed5ebbf2e6e4a7a",
+      "sha256": "0e5359016854a415a32cf31bc8aade32e61b3ba4517307820afb6b32a6cfaad4",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120825-c8366b1cec/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6429,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120825-c8366b1cec/source.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120825-c8366b1cec/strategy.py",
+      "git_blob": "0d2bf86acd653afdb6dd891598c38559558670a0",
+      "sha256": "fd8c24351fadad172aece14ee6cb83db9d7a117e278a0a5ae43a5ae51350bbad",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120825-c8366b1cec/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 7113,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120825-c8366b1cec/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120905-e65ad5a5f4/source.py",
+      "git_blob": "d5393e901ec1c694edaf67ce1391d4eadd0e5079",
+      "sha256": "9a4024c20882fd689243c9f5b7976390c3aca073a68c951d99e58b85ccead3aa",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120905-e65ad5a5f4/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6430,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120905-e65ad5a5f4/source.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120905-e65ad5a5f4/strategy.py",
+      "git_blob": "b3daf00b1db0c6656140997d906dad73bc666a8a",
+      "sha256": "c838e8a631ba58f338a49c2df54e45b8fc8b8fbbc3185ec0e6adcf6974f6b600",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120905-e65ad5a5f4/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 7114,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120905-e65ad5a5f4/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120950-cc231a765d/source.py",
+      "git_blob": "73bb457fff45cd3f1e51f540de45d39d8f1a23f8",
+      "sha256": "6f0935d17d7108826e0b717bb6f3b2166ff4768193b3722149b3a135ebf08c8f",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120950-cc231a765d/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6428,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120950-cc231a765d/source.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120950-cc231a765d/strategy.py",
+      "git_blob": "7d3c14d112309a03bc2008231e8174fff0e0d8df",
+      "sha256": "180a6dabf7a6f18a9182652c51bd3dda06ce1bcdcbec0333ec2eb46469f575f2",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120950-cc231a765d/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 7112,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120950-cc231a765d/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121037-213fe24763/source.py",
+      "git_blob": "e0cda48bd5287e4929efd42a219ac2026d60475b",
+      "sha256": "751a188fcf55c9c27b48159e0f2dbc8920c215a75dcf4ba6ec684ce373142653",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121037-213fe24763/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6428,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121037-213fe24763/source.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121037-213fe24763/strategy.py",
+      "git_blob": "e865eca6000d3555ef8d024cd32b66480cda6513",
+      "sha256": "81eca9bd095b10f8724603a728229fa3f49d6d814b9a3c27ec40b7aa67aedb64",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121037-213fe24763/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 7112,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121037-213fe24763/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121243-d8eb8063c1/source.py",
+      "git_blob": "344919b46569fdc97d806b4aaed5ebbf2e6e4a7a",
+      "sha256": "0e5359016854a415a32cf31bc8aade32e61b3ba4517307820afb6b32a6cfaad4",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121243-d8eb8063c1/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6429,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121243-d8eb8063c1/source.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121243-d8eb8063c1/strategy.py",
+      "git_blob": "23e6ddc21a9c05e1e54e2998af35e3adc05060b5",
+      "sha256": "5700dc127dc4d2be182b6c3bc96a299bcbaa70a81d3a6a85531b76704869c995",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121243-d8eb8063c1/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 7128,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121243-d8eb8063c1/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121244-933d32aecc/source.py",
+      "git_blob": "344919b46569fdc97d806b4aaed5ebbf2e6e4a7a",
+      "sha256": "0e5359016854a415a32cf31bc8aade32e61b3ba4517307820afb6b32a6cfaad4",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121244-933d32aecc/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6429,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121244-933d32aecc/source.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121244-933d32aecc/strategy.py",
+      "git_blob": "9554eb26ab64c43f11ba2b8a5403f435d12745fd",
+      "sha256": "54784780c7c806b39144672754f65c0c22c921dbfa69389c64f0ffca92adf6b2",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121244-933d32aecc/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 7128,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121244-933d32aecc/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121408-381c393b15/source.py",
+      "git_blob": "73bb457fff45cd3f1e51f540de45d39d8f1a23f8",
+      "sha256": "6f0935d17d7108826e0b717bb6f3b2166ff4768193b3722149b3a135ebf08c8f",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121408-381c393b15/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6428,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121408-381c393b15/source.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121408-381c393b15/strategy.py",
+      "git_blob": "f77bde3bf7782557bfd6f8254a90666a1299b609",
+      "sha256": "e3fffde00566bdcef8a51bd1739e90e1435dceb0db2836866631c5de686c6274",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121408-381c393b15/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 7127,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121408-381c393b15/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121425-c2f8959bbe/source.py",
+      "git_blob": "73bb457fff45cd3f1e51f540de45d39d8f1a23f8",
+      "sha256": "6f0935d17d7108826e0b717bb6f3b2166ff4768193b3722149b3a135ebf08c8f",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121425-c2f8959bbe/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6428,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121425-c2f8959bbe/source.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121425-c2f8959bbe/strategy.py",
+      "git_blob": "47789be0c7bf6a1f160d56ce738611cebbad3d26",
+      "sha256": "5daa2aeee898dce019e15085735913de777cdecd34c2263cdbe02d994d318dc9",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121425-c2f8959bbe/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 7127,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121425-c2f8959bbe/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/strategy.py",
+      "git_blob": "73bb457fff45cd3f1e51f540de45d39d8f1a23f8",
+      "sha256": "6f0935d17d7108826e0b717bb6f3b2166ff4768193b3722149b3a135ebf08c8f",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6428,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/strategy.py",
+      "seed": 0
+    }
+  ],
+  "scripts": [
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/diagnostics.py",
+      "git_blob": "16eb28eae860a78d8739f42bda49a2105f9aaead",
+      "sha256": "d4d35be6652288fcf152f70294fab035498b809b47a1a4895fcf20aa6710317d",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/diagnostics.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3662,
+      "imports": [
+        "import argparse",
+        "import bisect",
+        "from collections import Counter",
+        "import csv",
+        "import json",
+        "from pathlib import Path"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/features.py",
+      "git_blob": "be097169c909e074367f1033eef65b6e5e354234",
+      "sha256": "6987becad5662be105860b187f2cdd8a6d3df2bddce80207ec92e3207cb12d2d",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/features.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 2085,
+      "imports": [
+        "import math"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/fit_batch.py",
+      "git_blob": "2c461d3d059308f137e7985f33e459df8ffe61b8",
+      "sha256": "129a462f0c7e0b37727a8ebe54df344445987973db898add9a1388ed2cc19933",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/fit_batch.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1878,
+      "imports": [
+        "from pathlib import Path",
+        "import subprocess, os, time, json, hashlib, datetime, shutil, sys"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/harness.py",
+      "git_blob": "7308c9234c5fc639bfe7823d845506b83cc436a0",
+      "sha256": "5018fc51cce99aa14b859ae207c9abf3b9b70ffd32306e264c57ec69be7d2ee2",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/harness.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 12111,
+      "imports": [
+        "from __future__ import annotations",
+        "import argparse",
+        "import ast",
+        "import csv",
+        "import gzip",
+        "import hashlib",
+        "import json",
+        "import os",
+        "from pathlib import Path",
+        "import shlex",
+        "import shutil",
+        "import subprocess",
+        "import sys",
+        "import time",
+        "from datetime import datetime, timezone",
+        "from uuid import uuid4"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/observer.py",
+      "git_blob": "a252cb1022663e6d402357311a0683ba6e3a5a90",
+      "sha256": "7f6bec4b54a8fe4948712418fc05868c9d1015cca431bb00fc0bd86a57eac679",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/observer.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1937,
+      "imports": [
+        "import json",
+        "from pathlib import Path",
+        "import sys",
+        "import time",
+        "from simulator.main import load_strategy_from_file",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from harness import SETTINGS, dump"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/prepare_new_data.py",
+      "git_blob": "295d0c36ce554fc9af39ae8a0baa7f6da9bfac74",
+      "sha256": "4b6d4bde62adfe1368e550727f890e7816536c27d104646fa928895bbdd34605",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/prepare_new_data.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 4729,
+      "imports": [
+        "import argparse",
+        "import json",
+        "from pathlib import Path",
+        "import shutil",
+        "import sys",
+        "import harness as h"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/research.py",
+      "git_blob": "69f6ff9b652a26fa81ce2c814cead9033f3de3d8",
+      "sha256": "8fd236b21873216b3cc23b80320e1550af9d2d6570f6d37fd4974001ccf8b6de",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/research.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 10868,
+      "imports": [
+        "from pathlib import Path",
+        "import argparse, bisect, collections, hashlib, json, math, shutil, sys, time",
+        "from array import array",
+        "import numpy as np",
+        "from simulator.main import load_strategy_from_file",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from simulator.strategy import BaseStrategy",
+        "from features import FlowFeature, market_top",
+        "import harness as h"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121243-d8eb8063c1/observer-source.py",
+      "git_blob": "69f6ff9b652a26fa81ce2c814cead9033f3de3d8",
+      "sha256": "8fd236b21873216b3cc23b80320e1550af9d2d6570f6d37fd4974001ccf8b6de",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121243-d8eb8063c1/observer-source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 10868,
+      "imports": [
+        "from pathlib import Path",
+        "import argparse, bisect, collections, hashlib, json, math, shutil, sys, time",
+        "from array import array",
+        "import numpy as np",
+        "from simulator.main import load_strategy_from_file",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from simulator.strategy import BaseStrategy",
+        "from features import FlowFeature, market_top",
+        "import harness as h"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121244-933d32aecc/observer-source.py",
+      "git_blob": "69f6ff9b652a26fa81ce2c814cead9033f3de3d8",
+      "sha256": "8fd236b21873216b3cc23b80320e1550af9d2d6570f6d37fd4974001ccf8b6de",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121244-933d32aecc/observer-source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 10868,
+      "imports": [
+        "from pathlib import Path",
+        "import argparse, bisect, collections, hashlib, json, math, shutil, sys, time",
+        "from array import array",
+        "import numpy as np",
+        "from simulator.main import load_strategy_from_file",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from simulator.strategy import BaseStrategy",
+        "from features import FlowFeature, market_top",
+        "import harness as h"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121408-381c393b15/observer-source.py",
+      "git_blob": "69f6ff9b652a26fa81ce2c814cead9033f3de3d8",
+      "sha256": "8fd236b21873216b3cc23b80320e1550af9d2d6570f6d37fd4974001ccf8b6de",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121408-381c393b15/observer-source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 10868,
+      "imports": [
+        "from pathlib import Path",
+        "import argparse, bisect, collections, hashlib, json, math, shutil, sys, time",
+        "from array import array",
+        "import numpy as np",
+        "from simulator.main import load_strategy_from_file",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from simulator.strategy import BaseStrategy",
+        "from features import FlowFeature, market_top",
+        "import harness as h"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121425-c2f8959bbe/observer-source.py",
+      "git_blob": "69f6ff9b652a26fa81ce2c814cead9033f3de3d8",
+      "sha256": "8fd236b21873216b3cc23b80320e1550af9d2d6570f6d37fd4974001ccf8b6de",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121425-c2f8959bbe/observer-source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 10868,
+      "imports": [
+        "from pathlib import Path",
+        "import argparse, bisect, collections, hashlib, json, math, shutil, sys, time",
+        "from array import array",
+        "import numpy as np",
+        "from simulator.main import load_strategy_from_file",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from simulator.strategy import BaseStrategy",
+        "from features import FlowFeature, market_top",
+        "import harness as h"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/signal-runs/train-fit-01/features.py",
+      "git_blob": "be097169c909e074367f1033eef65b6e5e354234",
+      "sha256": "6987becad5662be105860b187f2cdd8a6d3df2bddce80207ec92e3207cb12d2d",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/signal-runs/train-fit-01/features.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 2085,
+      "imports": [
+        "import math"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/signal-runs/train-fit-01/research.py",
+      "git_blob": "f00c1dcceb143488df3d1ce02af5f3bf7f9a434b",
+      "sha256": "ac7d3a2ad3e2981ab952f4b973b407399ff7f70078507ba2029f51f9c283c365",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/signal-runs/train-fit-01/research.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 10795,
+      "imports": [
+        "from pathlib import Path",
+        "import argparse, bisect, collections, hashlib, json, math, shutil, sys, time",
+        "from array import array",
+        "import numpy as np",
+        "from simulator.main import load_strategy_from_file",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from simulator.strategy import BaseStrategy",
+        "from features import FlowFeature, market_top",
+        "import harness as h"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/signal-runs/validation-01/features.py",
+      "git_blob": "be097169c909e074367f1033eef65b6e5e354234",
+      "sha256": "6987becad5662be105860b187f2cdd8a6d3df2bddce80207ec92e3207cb12d2d",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/signal-runs/validation-01/features.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 2085,
+      "imports": [
+        "import math"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/signal-runs/validation-01/research.py",
+      "git_blob": "69f6ff9b652a26fa81ce2c814cead9033f3de3d8",
+      "sha256": "8fd236b21873216b3cc23b80320e1550af9d2d6570f6d37fd4974001ccf8b6de",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/signal-runs/validation-01/research.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 10868,
+      "imports": [
+        "from pathlib import Path",
+        "import argparse, bisect, collections, hashlib, json, math, shutil, sys, time",
+        "from array import array",
+        "import numpy as np",
+        "from simulator.main import load_strategy_from_file",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from simulator.strategy import BaseStrategy",
+        "from features import FlowFeature, market_top",
+        "import harness as h"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/signal_validation_batch.py",
+      "git_blob": "958b17c8f3043844ab1863a213565c10d7272ddf",
+      "sha256": "c17661357d119712d562f781af4d86df960a32494ed06c14e129a9135c52ebe5",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/signal_validation_batch.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 2078,
+      "imports": [
+        "from pathlib import Path",
+        "import subprocess, os, time, json, hashlib, datetime, shutil, sys"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/test_features.py",
+      "git_blob": "e5d16c9e67aeb57acfbcb3fe912222e0a3b4dac4",
+      "sha256": "af6f907326c8dd33974c1abe23c1ce0305e25029e977bdd73be798b85ce94112",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/test_features.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 2683,
+      "imports": [
+        "import math",
+        "import unittest",
+        "from types import SimpleNamespace as N",
+        "from features import FlowFeature, market_top"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/test_new_data.py",
+      "git_blob": "fc22fe37926c9cfc72b6a9b9cec02dcbe6c2acf8",
+      "sha256": "9e0b5b8bd83f22216b4373000f473566739a48697a08e2ffda29cbbb4d59b530",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/test_new_data.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1761,
+      "imports": [
+        "import json",
+        "from pathlib import Path",
+        "import tempfile",
+        "import subprocess",
+        "import sys",
+        "import unittest",
+        "import prepare_new_data as prep"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/test_policy.py",
+      "git_blob": "7fef537b697c1108c56ce45502fd7d86b7a2484f",
+      "sha256": "693b9820e3accb4cb95eca17294fd6a3aa7956148ca3c588e019f6574685263a",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/test_policy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1295,
+      "imports": [
+        "import unittest",
+        "from simulator.models import Side",
+        "import research"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/train_batch.py",
+      "git_blob": "358007d6bda137678c0e266b3c6f234d29c2f9c8",
+      "sha256": "64f70ca28d41af0913374cd21c002d1544f5044bbc20c0963ffc1fc8a79ce12d",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/train_batch.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 855,
+      "imports": [
+        "from pathlib import Path",
+        "import json, sys",
+        "import harness as h"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/validate_batch.py",
+      "git_blob": "d83f35f1caa732c053b90e11bfc27539f8540022",
+      "sha256": "b18cf351b74115a6c570582747934a36585d3f626c6fc21bb73e28f373af3ca2",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/validate_batch.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 829,
+      "imports": [
+        "from pathlib import Path",
+        "import sys, json",
+        "import harness as h",
+        "import research"
+      ],
+      "strategy_classes": []
+    }
+  ],
+  "configs": [
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/validation1-comparison.json",
+      "git_blob": "6bb018ea3cc6e4ae1902a7aac81af72643453da5",
+      "sha256": "d96cc620faa309d8fa318beb127c1ab349c7e6f6b3965dd13b6d31e2408415e5",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/validation1-comparison.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1129,
+      "config": {
+        "baseline": {
+          "fills": 2148,
+          "traded_volume": 2148,
+          "inventory": -12,
+          "cash": 121025.0,
+          "mark_price": 9979.0,
+          "breach_penalty": 0.0,
+          "pnl": 1277.0,
+          "pnl_se": 276.226153814305,
+          "abs_inventory_q50": 0,
+          "abs_inventory_q68": 1,
+          "abs_inventory_q95": 21,
+          "abs_inventory_q997": 25,
+          "runtime_s": 81.76426164000077,
+          "sampled_max_drawdown": 182.0,
+          "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+          "sample_intervals_s": [
+            0.91753,
+            1.0
+          ]
+        },
+        "candidate": {
+          "fills": 1146,
+          "traded_volume": 1146,
+          "inventory": -4,
+          "cash": 40583.0,
+          "mark_price": 9979.0,
+          "breach_penalty": 0.0,
+          "pnl": 667.0,
+          "pnl_se": 334.66795626602214,
+          "abs_inventory_q50": 0,
+          "abs_inventory_q68": 3,
+          "abs_inventory_q95": 20,
+          "abs_inventory_q997": 25,
+          "runtime_s": 62.539227827001014,
+          "sampled_max_drawdown": 204.0,
+          "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+          "sample_intervals_s": [
+            0.91753,
+            1.0
+          ]
+        },
+        "delta_pnl": -610.0
+      }
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/validation2-comparison.json",
+      "git_blob": "fd7f427c6d9e9ce2c70601920d2e54d88f2a5abb",
+      "sha256": "2e9693a5ea3461a0f5485cbb6763816cdc94a9834da0684e99bb54bc7ef01c83",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/validation2-comparison.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1129,
+      "config": {
+        "baseline": {
+          "fills": 2184,
+          "traded_volume": 2184,
+          "inventory": 4,
+          "cash": -38684.0,
+          "mark_price": 9998.0,
+          "breach_penalty": 0.0,
+          "pnl": 1308.0,
+          "pnl_se": 209.54022972448098,
+          "abs_inventory_q50": 0,
+          "abs_inventory_q68": 0,
+          "abs_inventory_q95": 13,
+          "abs_inventory_q997": 21,
+          "runtime_s": 98.10783475800054,
+          "sampled_max_drawdown": 64.0,
+          "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+          "sample_intervals_s": [
+            0.895083,
+            1.0
+          ]
+        },
+        "candidate": {
+          "fills": 1116,
+          "traded_volume": 1116,
+          "inventory": 22,
+          "cash": -219141.0,
+          "mark_price": 9998.0,
+          "breach_penalty": 0.0,
+          "pnl": 815.0,
+          "pnl_se": 221.2025439800476,
+          "abs_inventory_q50": 0,
+          "abs_inventory_q68": 0,
+          "abs_inventory_q95": 13,
+          "abs_inventory_q997": 24,
+          "runtime_s": 73.34032209799989,
+          "sampled_max_drawdown": 82.0,
+          "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+          "sample_intervals_s": [
+            0.895083,
+            1.0
+          ]
+        },
+        "delta_pnl": -493.0
+      }
+    }
+  ],
+  "hypotheses": [],
+  "status": "imported-not-run",
+  "kind": "strategy",
+  "unresolved": [],
+  "execution_root": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+  "dependency_manifest": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/source-manifest.json",
+  "registered_configs": [],
+  "registered_hypotheses": [],
+  "unique_runnable_variants": [
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/candidate-tau1000000.py",
+      "git_blob": "e0cda48bd5287e4929efd42a219ac2026d60475b",
+      "sha256": "751a188fcf55c9c27b48159e0f2dbc8920c215a75dcf4ba6ec684ce373142653",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/candidate-tau1000000.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6428,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/candidate-tau1000000.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-114338z-market-trade-flow",
+          "path": "experiments/r0-20261107-114338z-market-trade-flow/candidate-tau1000000.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-114338z-market-trade-flow",
+          "path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121037-213fe24763/source.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/candidate-tau250000.py",
+      "git_blob": "73bb457fff45cd3f1e51f540de45d39d8f1a23f8",
+      "sha256": "6f0935d17d7108826e0b717bb6f3b2166ff4768193b3722149b3a135ebf08c8f",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/candidate-tau250000.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6428,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/candidate-tau250000.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-114338z-market-trade-flow",
+          "path": "experiments/r0-20261107-114338z-market-trade-flow/candidate-tau250000.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-114338z-market-trade-flow",
+          "path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120950-cc231a765d/source.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-114338z-market-trade-flow",
+          "path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121408-381c393b15/source.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-114338z-market-trade-flow",
+          "path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121425-c2f8959bbe/source.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-114338z-market-trade-flow",
+          "path": "experiments/r0-20261107-114338z-market-trade-flow/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/candidate-tau50000.py",
+      "git_blob": "d5393e901ec1c694edaf67ce1391d4eadd0e5079",
+      "sha256": "9a4024c20882fd689243c9f5b7976390c3aca073a68c951d99e58b85ccead3aa",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/candidate-tau50000.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6430,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/candidate-tau50000.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-114338z-market-trade-flow",
+          "path": "experiments/r0-20261107-114338z-market-trade-flow/candidate-tau50000.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-114338z-market-trade-flow",
+          "path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120905-e65ad5a5f4/source.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/off-tau1000000.py",
+      "git_blob": "3b88ecc88c449041b75bd76571cc58b8e9082764",
+      "sha256": "ef486c998b6c655206cee62679be41767ec5785debc86e2be1fb95457ea83632",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/off-tau1000000.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6429,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/off-tau1000000.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-114338z-market-trade-flow",
+          "path": "experiments/r0-20261107-114338z-market-trade-flow/off-tau1000000.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/off-tau250000.py",
+      "git_blob": "344919b46569fdc97d806b4aaed5ebbf2e6e4a7a",
+      "sha256": "0e5359016854a415a32cf31bc8aade32e61b3ba4517307820afb6b32a6cfaad4",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/off-tau250000.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6429,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/off-tau250000.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-114338z-market-trade-flow",
+          "path": "experiments/r0-20261107-114338z-market-trade-flow/off-tau250000.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-114338z-market-trade-flow",
+          "path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120825-c8366b1cec/source.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-114338z-market-trade-flow",
+          "path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121243-d8eb8063c1/source.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-114338z-market-trade-flow",
+          "path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121244-933d32aecc/source.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/off-tau50000.py",
+      "git_blob": "611ce81c179b1f9f2bb24d67ca9d15761f81f1c4",
+      "sha256": "9867dc4d4c7bb1650933b039cf299438c527d7967dd165964a7815dc9e119b2f",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/off-tau50000.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6431,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/off-tau50000.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-114338z-market-trade-flow",
+          "path": "experiments/r0-20261107-114338z-market-trade-flow/off-tau50000.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/parent.py",
+      "git_blob": "4bf39fb3e594ee04b64cd096c5946bf42686f9ff",
+      "sha256": "f024068be460063d3a53580167afaf24ff606a5f80512de42398f7dbaf7785a9",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/parent.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3827,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/parent.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-114338z-market-trade-flow",
+          "path": "experiments/r0-20261107-114338z-market-trade-flow/parent.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120825-c8366b1cec/strategy.py",
+      "git_blob": "0d2bf86acd653afdb6dd891598c38559558670a0",
+      "sha256": "fd8c24351fadad172aece14ee6cb83db9d7a117e278a0a5ae43a5ae51350bbad",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120825-c8366b1cec/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 7113,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120825-c8366b1cec/strategy.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-114338z-market-trade-flow",
+          "path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120825-c8366b1cec/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120905-e65ad5a5f4/strategy.py",
+      "git_blob": "b3daf00b1db0c6656140997d906dad73bc666a8a",
+      "sha256": "c838e8a631ba58f338a49c2df54e45b8fc8b8fbbc3185ec0e6adcf6974f6b600",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120905-e65ad5a5f4/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 7114,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120905-e65ad5a5f4/strategy.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-114338z-market-trade-flow",
+          "path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120905-e65ad5a5f4/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120950-cc231a765d/strategy.py",
+      "git_blob": "7d3c14d112309a03bc2008231e8174fff0e0d8df",
+      "sha256": "180a6dabf7a6f18a9182652c51bd3dda06ce1bcdcbec0333ec2eb46469f575f2",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120950-cc231a765d/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 7112,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120950-cc231a765d/strategy.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-114338z-market-trade-flow",
+          "path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120950-cc231a765d/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121037-213fe24763/strategy.py",
+      "git_blob": "e865eca6000d3555ef8d024cd32b66480cda6513",
+      "sha256": "81eca9bd095b10f8724603a728229fa3f49d6d814b9a3c27ec40b7aa67aedb64",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121037-213fe24763/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 7112,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121037-213fe24763/strategy.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-114338z-market-trade-flow",
+          "path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121037-213fe24763/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121243-d8eb8063c1/strategy.py",
+      "git_blob": "23e6ddc21a9c05e1e54e2998af35e3adc05060b5",
+      "sha256": "5700dc127dc4d2be182b6c3bc96a299bcbaa70a81d3a6a85531b76704869c995",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121243-d8eb8063c1/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 7128,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121243-d8eb8063c1/strategy.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-114338z-market-trade-flow",
+          "path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121243-d8eb8063c1/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121244-933d32aecc/strategy.py",
+      "git_blob": "9554eb26ab64c43f11ba2b8a5403f435d12745fd",
+      "sha256": "54784780c7c806b39144672754f65c0c22c921dbfa69389c64f0ffca92adf6b2",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121244-933d32aecc/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 7128,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121244-933d32aecc/strategy.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-114338z-market-trade-flow",
+          "path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121244-933d32aecc/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121408-381c393b15/strategy.py",
+      "git_blob": "f77bde3bf7782557bfd6f8254a90666a1299b609",
+      "sha256": "e3fffde00566bdcef8a51bd1739e90e1435dceb0db2836866631c5de686c6274",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121408-381c393b15/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 7127,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121408-381c393b15/strategy.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-114338z-market-trade-flow",
+          "path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121408-381c393b15/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121425-c2f8959bbe/strategy.py",
+      "git_blob": "47789be0c7bf6a1f160d56ce738611cebbad3d26",
+      "sha256": "5daa2aeee898dce019e15085735913de777cdecd34c2263cdbe02d994d318dc9",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114338z-market-trade-flow/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121425-c2f8959bbe/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 7127,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121425-c2f8959bbe/strategy.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-114338z-market-trade-flow",
+          "path": "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121425-c2f8959bbe/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    }
+  ],
+  "technical_entrypoints": [
+    {
+      "path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/test_features.py",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow",
+        "-p",
+        "test_features.py",
+        "-v"
+      ],
+      "status": "not-run"
+    },
+    {
+      "path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/test_new_data.py",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow",
+        "-p",
+        "test_new_data.py",
+        "-v"
+      ],
+      "status": "not-run"
+    },
+    {
+      "path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/test_policy.py",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow",
+        "-p",
+        "test_policy.py",
+        "-v"
+      ],
+      "status": "not-run"
+    }
+  ],
+  "train_fit_commands": [
+    {
+      "script": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/fit_batch.py",
+      "status": "requires-boundary-review",
+      "scope": "train-only fit, never oldsample model reused as Round1 fit"
+    },
+    {
+      "script": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114338z-market-trade-flow/prepare_new_data.py",
+      "status": "requires-boundary-review",
+      "scope": "train-only fit, never oldsample model reused as Round1 fit"
+    }
+  ],
+  "training_requirement": "Review train_fit_commands and refit only Round1 train; preserved historical embedded weights/thresholds are historical variants, not newly fitted Round1 models.",
+  "aliases_to_other_implementations": []
+}

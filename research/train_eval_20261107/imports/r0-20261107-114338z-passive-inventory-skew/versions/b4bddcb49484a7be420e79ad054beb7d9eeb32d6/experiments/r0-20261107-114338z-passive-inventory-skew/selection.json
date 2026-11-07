@@ -1,0 +1,29 @@
+{
+  "rule": "highest train PnL, tie lower q95, smaller soft; frozen before validation",
+  "outcomes": [
+    {
+      "soft": 25,
+      "run": "20261107T115509-6f5acebbbf",
+      "pnl": 2619.0,
+      "q95": 24
+    },
+    {
+      "soft": 50,
+      "run": "20261107T115522-90c1182101",
+      "pnl": 2261.0,
+      "q95": 48
+    },
+    {
+      "soft": 75,
+      "run": "20261107T115524-191cce9a5a",
+      "pnl": 1856.0,
+      "q95": 68
+    }
+  ],
+  "selected": {
+    "soft": 25,
+    "run": "20261107T115509-6f5acebbbf",
+    "pnl": 2619.0,
+    "q95": 24
+  }
+}
