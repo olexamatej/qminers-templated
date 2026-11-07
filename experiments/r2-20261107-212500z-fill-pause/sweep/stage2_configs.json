@@ -1,0 +1,169 @@
+[
+{
+"name": "m1_t3_w300_c500",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 1,
+"FP_WIN_US": 300000,
+"FP_COOL_US": 500000,
+"FP_TICKS": 3
+}
+},
+{
+"name": "m1_t3_w500_c500",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 1,
+"FP_WIN_US": 500000,
+"FP_COOL_US": 500000,
+"FP_TICKS": 3
+}
+},
+{
+"name": "m1_t3_w700_c500",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 1,
+"FP_WIN_US": 700000,
+"FP_COOL_US": 500000,
+"FP_TICKS": 3
+}
+},
+{
+"name": "m1_t3_w1000_c500",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 1,
+"FP_WIN_US": 1000000,
+"FP_COOL_US": 500000,
+"FP_TICKS": 3
+}
+},
+{
+"name": "m1_t3_w500_c500",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 1,
+"FP_WIN_US": 500000,
+"FP_COOL_US": 500000,
+"FP_TICKS": 3
+}
+},
+{
+"name": "m1_t3_w500_c750",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 1,
+"FP_WIN_US": 500000,
+"FP_COOL_US": 750000,
+"FP_TICKS": 3
+}
+},
+{
+"name": "m1_t3_w500_c1500",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 1,
+"FP_WIN_US": 500000,
+"FP_COOL_US": 1500000,
+"FP_TICKS": 3
+}
+},
+{
+"name": "m1_t3_w200_c500",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 1,
+"FP_WIN_US": 200000,
+"FP_COOL_US": 500000,
+"FP_TICKS": 3
+}
+},
+{
+"name": "m1_t3_w200_c1500",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 1,
+"FP_WIN_US": 200000,
+"FP_COOL_US": 1500000,
+"FP_TICKS": 3
+}
+},
+{
+"name": "m1_t3_w1000_c500",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 1,
+"FP_WIN_US": 1000000,
+"FP_COOL_US": 500000,
+"FP_TICKS": 3
+}
+},
+{
+"name": "m1_t3_w1000_c1500",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 1,
+"FP_WIN_US": 1000000,
+"FP_COOL_US": 1500000,
+"FP_TICKS": 3
+}
+},
+{
+"name": "m1_t4_w500_c1000",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 1,
+"FP_WIN_US": 500000,
+"FP_COOL_US": 1000000,
+"FP_TICKS": 4
+}
+},
+{
+"name": "m1_t5_w500_c1000",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 1,
+"FP_WIN_US": 500000,
+"FP_COOL_US": 1000000,
+"FP_TICKS": 5
+}
+},
+{
+"name": "m1_t4_w500_c500",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 1,
+"FP_WIN_US": 500000,
+"FP_COOL_US": 500000,
+"FP_TICKS": 4
+}
+},
+{
+"name": "m2_t0_w100_c250",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 2,
+"FP_WIN_US": 100000,
+"FP_COOL_US": 250000
+}
+},
+{
+"name": "m2_t0_w200_c250",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 2,
+"FP_WIN_US": 200000,
+"FP_COOL_US": 250000
+}
+},
+{
+"name": "m2_t0_w100_c500",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 2,
+"FP_WIN_US": 100000,
+"FP_COOL_US": 500000
+}
+}
+]
