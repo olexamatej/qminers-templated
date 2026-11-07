@@ -22,6 +22,9 @@ Track V changes to the take-replace overlay (everything else is HB4-take unchang
               pseudo-observations, then clip to [CAL2_LO, CAL2_HI]. pred_eff = slope_hat * pred replaces pred in
               the FAIR_K fair-value skew (bit 1) and in the PULL_TH decision (bit 2); CAL2_MODE = 3 is both and 0
               leaves the reference behaviour untouched. Takes keep using their own CAL_* ratio.
+              Extension on the same labels: a separate EWMA (half-life CAL2_VHL) of the realised move gives the
+              unexplained 1 s SD; while it exceeds CAL2_RES_TH passive quoting stops on the inventory-increasing
+              side (both sides with CAL2_RES_BOTH).
 
 Base: Track G candidate G1 = HB1 + spread-1 take-replace IOC + E4 fair/edge params.
 
@@ -163,6 +166,10 @@ class HybridTakeReplace(BaseStrategy):
     CAL2_GAP_US = 100_000     # minimum spacing between calibration samples
     CAL2_H_US = 1_000_000     # label horizon (the forecast horizon), us
     CAL2_SPREAD1 = False      # only sample calibration points at spread 1
+    # ---- extension: same regression, used as a participation gate (0 = off) ----
+    CAL2_VHL = 120.0          # half-life, seconds, of the separate EWMA over the same (lagged) labels
+    CAL2_RES_TH = 0.0         # stop passive quoting while the unexplained 1 s move SD exceeds this (ticks)
+    CAL2_RES_BOTH = False     # ... on both sides (False: only the side that increases |inventory|)
 
     def __init__(self):
         super().__init__()
@@ -219,6 +226,12 @@ class HybridTakeReplace(BaseStrategy):
         self.c2_my = 0.0
         self.c2_mxx = 0.0
         self.c2_mxy = 0.0
+        self.c2_myy = 0.0
+        self.c2_wv = 0.0
+        self.c2_myv = 0.0
+        self.c2_myyv = 0.0
+        self.c2_tv = 0
+        self.c2_res = 0.0
         self.c2_slope = 1.0
         self.c2_n = 0
         self.c2_t = 0
@@ -379,7 +392,7 @@ class HybridTakeReplace(BaseStrategy):
         mid = (a1 + b1) * 0.5
         if self.CAL_MODE:
             self._calib(now, mid, spread, pred)
-        if self.CAL2_MODE:
+        if self.CAL2_MODE or self.CAL2_RES_TH:
             self._cal2(now, mid, spread, pred)
         fair = mid
         if self.USE_QMM_FAIR:
@@ -439,6 +452,16 @@ class HybridTakeReplace(BaseStrategy):
             if pull < -self.PULL_TH:
                 buy = 0
             elif pull > self.PULL_TH:
+                sell = 0
+        if self.CAL2_RES_TH and self.c2_res > self.CAL2_RES_TH:
+            # The online calibration says the next second is essentially unpredictable: passive quoting is then
+            # pure adverse selection, so step out of the side that adds inventory (or out of the market).
+            if self.CAL2_RES_BOTH:
+                buy = 0
+                sell = 0
+            elif self.inv < 0:
+                buy = 0
+            elif self.inv > 0:
                 sell = 0
         if self.QAWARE:
             if buy == b1 and pred < self.QA_PRED_TH and self._ahead(1, b1, bq) > self.AHEAD_TH:
@@ -572,11 +595,17 @@ class HybridTakeReplace(BaseStrategy):
         i = self.c2_i
         if i < len(q) and q[i][0] <= now:
             hl = self.CAL2_HL * 1_000_000
+            hlv = self.CAL2_VHL * 1_000_000
             w = self.c2_w
             mx = self.c2_mx
             my = self.c2_my
             mxx = self.c2_mxx
             mxy = self.c2_mxy
+            myy = self.c2_myy
+            wv = self.c2_wv
+            myv = self.c2_myv
+            myyv = self.c2_myyv
+            ltv = self.c2_tv
             lt = self.c2_t
             while i < len(q) and q[i][0] <= now:
                 e = q[i]
@@ -590,14 +619,26 @@ class HybridTakeReplace(BaseStrategy):
                 my = a * my + b * y
                 mxx = a * mxx + b * x * x
                 mxy = a * mxy + b * x * y
+                myy = a * myy + b * y * y
+                wv = wv * 0.5 ** ((e[0] - ltv) / hlv) + 1.0
+                bv = 1.0 / wv
+                av = 1.0 - bv
+                myv = av * myv + bv * y
+                myyv = av * myyv + bv * y * y
+                ltv = e[0]
                 lt = e[0]
                 i += 1
             self.c2_t = lt
+            self.c2_tv = ltv
+            self.c2_wv = wv
+            self.c2_myv = myv
+            self.c2_myyv = myyv
             self.c2_w = w
             self.c2_mx = mx
             self.c2_my = my
             self.c2_mxx = mxx
             self.c2_mxy = mxy
+            self.c2_myy = myy
             self.c2_n += 1
             var = mxx - mx * mx
             s = (mxy - mx * my) / var if w > 2.0 and var > 1e-9 else 1.0
@@ -609,6 +650,11 @@ class HybridTakeReplace(BaseStrategy):
                 s = hi
             lo = self.CAL2_LO
             self.c2_slope = lo if s < lo else s
+            if self.CAL2_RES_TH:
+                # Unexplained label SD = total label SD minus the part the calibrated forecast accounts for.
+                vtot = myyv - myv * myv
+                vexp = s * s * var if var > 0 else 0.0
+                self.c2_res = (vtot - vexp) ** 0.5 if vtot > vexp else 0.0
             if i > 20_000:
                 del q[:i]
                 i = 0
@@ -798,4 +844,4 @@ class HybridTakeReplace(BaseStrategy):
         return {'sent': self.n_sent, 'cancels': self.n_cancel, 'unwinds': self.n_unwind,
                 'takes': self.n_take, 'take_vol': self.take_vol,
                 'open_orders': len(self.orders), 'inventory': self.inv, 'cal_r': round(self.cal_r, 3),
-                'cal2_slope': round(self.c2_slope, 3), 'c2n': self.c2_n}
+                'cal2_slope': round(self.c2_slope, 3), 'cal2_res': round(self.c2_res, 2), 'c2n': self.c2_n}
