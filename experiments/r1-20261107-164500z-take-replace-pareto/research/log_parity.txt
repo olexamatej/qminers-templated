@@ -1,0 +1,8 @@
+6 jobs to run, workers=2
+G                      old_check  pnl=  68798.00 pen=    0.0 takes=   70 tvol=   3575 share=0.034 vol= 104118 t=11.9s
+G                      r1c        pnl= 137109.97 pen=  168.0 takes=  625 tvol=  74286 share=0.153 vol= 486386 t=16.8s
+off                    old_check  pnl=  70192.00 pen=    0.0 takes=    0 tvol=      0 share=0.000 vol= 101481 t=11.0s
+off                    r1c        pnl= 122593.00 pen=    0.0 takes=    0 tvol=      0 share=0.000 vol= 422866 t=21.5s
+hb2f_file              old_check  pnl=  70192.00 pen=    0.0 takes=    0 tvol=      0 share=0.000 vol= 101481 t=10.2s
+hb2f_file              r1c        pnl= 122593.00 pen=    0.0 takes=    0 tvol=      0 share=0.000 vol= 422866 t=16.3s
+elapsed 44 s

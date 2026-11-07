@@ -126,6 +126,7 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [Basket one-book execution control](r1-20261107-160800z-native-port-basket-execution/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | olexamatej · gpt-6.1-sol · medium | 2 |
 | [DeepLOB-lite frozen import](r1-20261107-160800z-native-port-deeplob-lite/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | olexamatej · gpt-6.1-sol · medium | 2 |
 | [GLFT/AS + OFI](r1-20261107-160800z-native-port-glft-ofi/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | olexamatej · gpt-6.1-sol · medium | 5 |
+| [Pareto front take-replace G: zisk × riziko × agresivita](r1-20261107-164500z-take-replace-pareto/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Dominik Huml · claude-opus-5-5 · high | 1 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->
 
