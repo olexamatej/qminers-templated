@@ -1,0 +1,6 @@
+{
+  "status": "unavailable",
+  "reason": "HTTP client receipts cannot substitute for original worker requests.",
+  "original_error": "KeyError('plan_sha256')",
+  "scope": "Compare was attempted only on train-only control runs; no holdout opened."
+}

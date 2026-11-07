@@ -10,7 +10,7 @@ import { TooltipProvider } from '@/components/ui/tooltip'
 import { get, type Run, type Series, type State } from '@/lib/api'
 import { clock, fmt } from '@/lib/format'
 import { seriesColor } from '@/lib/palette'
-import { readUrl, writeUrl, type UrlState, type View } from '@/lib/url'
+import { readUrl, resolveSplit, writeUrl, type UrlState, type View } from '@/lib/url'
 import { FoldCurves } from '@/views/FoldCurves'
 import { MarketView } from '@/views/MarketView'
 import { BlocksView } from '@/views/BlocksView'
@@ -53,7 +53,7 @@ export default function App() {
 
   const dataset = state?.datasets.find((d) => d.id === url.dataset) ?? state?.datasets[0]
   const openSegments = dataset?.segments.filter((s) => !s.locked) ?? []
-  const split = openSegments.find((s) => s.name === url.split)?.name ?? openSegments[0]?.name
+  const split = resolveSplit(url.split, openSegments)
 
   useEffect(() => {
     if (!dataset || transfer) return
@@ -62,6 +62,7 @@ export default function App() {
 
   // Keep only runs that belong to the current dataset and split.
   const inSplit = useMemo(() => runs.filter((r) => r.split === split), [runs, split])
+  const walkForwardCount = runs.filter((r) => r.split === 'walk-forward' && r.status === 'completed').length
   const selected = useMemo(() => url.runs.map((id) => inSplit.find((r) => r.id === id)).filter((r): r is Run => !!r), [url.runs, inSplit])
   const selectedIds = useMemo(() => selected.map((r) => r.id), [selected])
   // Colour is assigned by selection order and kept while the run stays selected.
@@ -83,6 +84,7 @@ export default function App() {
   const list = split && (
     <RunList runs={inSplit} split={split} selected={selectedIds} max={MAX} colors={colors} rank={rank}
       query={query} onQuery={setQuery} sort={sort} onSort={setSort}
+      walkForwardCount={walkForwardCount} onShowWalkForward={() => update({ split: 'walk-forward', runs: [], t0: undefined, t1: undefined })}
       onToggle={toggle} onClear={() => update({ runs: [] })} onOpen={setDetail} />
   )
 

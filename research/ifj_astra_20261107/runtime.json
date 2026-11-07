@@ -1,0 +1,52 @@
+{
+  "attribution": {
+    "member": "Dominik Huml",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "high"
+  },
+  "budget": 360,
+  "experiment_ids": {
+    "A": "r2-20261107-213200z-ifj-reachable-edge",
+    "B": "r2-20261107-213200z-ifj-online-margin",
+    "C": "r2-20261107-213200z-ifj-signal-timing"
+  },
+  "nodes": {
+    "A.prepare": {
+      "state": "planned"
+    },
+    "A.measure": {
+      "state": "planned"
+    },
+    "A.evaluate": {
+      "state": "planned"
+    },
+    "A.integrate": {
+      "state": "planned"
+    },
+    "B.prepare": {
+      "state": "planned"
+    },
+    "B.measure": {
+      "state": "planned"
+    },
+    "B.evaluate": {
+      "state": "planned"
+    },
+    "B.integrate": {
+      "state": "planned"
+    },
+    "C.prepare": {
+      "state": "planned"
+    },
+    "C.measure": {
+      "state": "planned"
+    },
+    "C.evaluate": {
+      "state": "planned"
+    },
+    "C.integrate": {
+      "state": "planned"
+    }
+  },
+  "full_tape_exception": "User explicitly authorized/requested continuous full R2 reporting; remote API currently WF only; selection remains train WF."
+}

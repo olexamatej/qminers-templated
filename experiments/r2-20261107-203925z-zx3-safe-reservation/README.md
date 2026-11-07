@@ -5,11 +5,16 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: LufyCZ · gpt-6-astra · xhigh.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T204324347959Z-deb90e9c078e](../runs/20261107T204324347959Z-deb90e9c078e/outcome.json) | r2-20261107-203925z-zx3-safe-reservation-Zx3-hb8 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 9324.23 | 41813 | 437.77 |
+| [20261107T204342937689Z-d504b0fb25aa](../runs/20261107T204342937689Z-d504b0fb25aa/outcome.json) | r2-20261107-203925z-zx3-safe-reservation-Zx3-hb5 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 14498.9 | 42910 | 545.13 |
+| [20261107T204353047902Z-3466d848dc53](../runs/20261107T204353047902Z-3466d848dc53/outcome.json) | r2-20261107-203925z-zx3-safe-reservation-Zx3-off | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 9324.23 | 41813 | 437.77 |
+| [20261107T204411614380Z-e5df31a37328](../runs/20261107T204411614380Z-e5df31a37328/outcome.json) | r2-20261107-203925z-zx3-safe-reservation-Zx3-safe | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | -9676 | 44019 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -38,10 +43,29 @@ Remote HTTP HB8 job e1bb44c45a6e454d9170b03e75ae13fe skončil pred run alokácio
 
 ## 3. Výsledky po spustení
 
-**NEPOTVRDENÉ / not run.** Rozhodnutie pending; runner vlastní výsledky. R/U refit ani normalizácia do tejto safety úlohy nepatria.
+**Zx3 dokončené: archive, non-inferiority vyvrátená.** runner vlastní výsledky. R/U refit ani normalizácia do tejto safety úlohy nepatria.
 
 ### Priebežné pokusy
 
 | UTC | Člen / model / effort | Pokus | Výsledok |
 | --- | --- | --- | --- |
 | 2026-11-07T20:39:26.127499+00:00 | LufyCZ / gpt-6-astra / xhigh | Registrácia mechanizmu a budgetu | not run |
+
+### Skutočné výsledky
+
+Všetky štyri remote batche dokončené v alokácii 50934, native backend, Python 3.13.18. [Run IDs](remote-runs.json), [zdrojový commit/bundle SHA](remote-provenance.json), [bootstrap](remote-bootstrap.py), [izolovaný launcher](remote-launch.py). Bez lokálneho ekonomického behu. HTTP služba sa nemenila.
+
+[Safe vs pôvodný HB8](compare-safe.json): PnL **−9676.00 vs +9324.23**, penalty **0 vs 437.77**, najhorší fold **−30602 vs −25763**, max fold drawdown **44019 vs 41813**. Bezpečnejšia rezervácia odstránila pokutu, ale nesplnila vopred určenú non-inferiority; drawdown sa zhoršil o 5.27 %. **Archive**, žiadna promotion. Užitočný mechanizmus zostáva za `safe_reservation`; ďalšie nezávislé hypotézy používajú pôvodný HB8, nie zamietnutý safe parent.
+
+[Flag-off](compare-off.json) sa presne rovná pôvodnému HB8 vo všetkých piatich result.json. [HB5 referencia](compare-hb5.json) 14498.87, penalty 545.13. Source/data/plán/prostredie v rámci tejto štvorice sú kompatibilné; pôvodné lokálne výsledky sa reprodukujú, ale remote environment zostáva samostatne archivovaný. Súčet resetovaných účtov nie je súvislý PnL.
+
+Šesť mechanických testov prešlo: pending-new/live/modify/cancel budget, fill pred modify/cancel, reject modify, duplicitný či oneskorený partial/full fill, pôvodná politika pri vypnutom flage. Hypotéza eliminácie kapacitného race je podporená mechanikou a nulovou penalizáciou v tomto batchi; netvrdíme globálnu bezpečnosť pre ľubovoľnú externú modifikáciu stratégie. Výsledok nepreukazuje private prínos. Celý rozpočet 4/4, bez ekonomického retry.
+
+Ďalší krok: Zx4 diagnostika predikčnej škály na pôvodnom HB8, bez zmeny politiky. Zx3 safe mechanizmus môže slúžiť ako explicitná bezpečnostná kontrola pri neskoršej kompozícii, nie ako automatický nový parent.
+
+| UTC / run | Člen / model / effort | Pokus | Výsledok |
+| --- | --- | --- | --- |
+| 2026-11-07 20:43–20:44 / [20261107T204324347959Z-deb90e9c078e](../runs/20261107T204324347959Z-deb90e9c078e/outcome.json) | LufyCZ / gpt-6-astra / xhigh | remote fixed hb8 | completed 5/5; control |
+| 2026-11-07 20:43–20:44 / [20261107T204342937689Z-d504b0fb25aa](../runs/20261107T204342937689Z-d504b0fb25aa/outcome.json) | LufyCZ / gpt-6-astra / xhigh | remote fixed hb5 | completed 5/5; control |
+| 2026-11-07 20:43–20:44 / [20261107T204353047902Z-3466d848dc53](../runs/20261107T204353047902Z-3466d848dc53/outcome.json) | LufyCZ / gpt-6-astra / xhigh | remote fixed off | completed 5/5; control |
+| 2026-11-07 20:43–20:44 / [20261107T204411614380Z-e5df31a37328](../runs/20261107T204411614380Z-e5df31a37328/outcome.json) | LufyCZ / gpt-6-astra / xhigh | remote fixed safe | completed 5/5; archive |

@@ -12,7 +12,7 @@ import re
 import stat
 
 from experiment_tools.models import Candidate, Dataset, Hypothesis
-from experiment_tools.evaluation import EVALUATION_SEGMENTS
+from experiment_tools.evaluation import EVALUATION_SEGMENTS, EvaluationSpec, make_plan
 
 JSON_LIMIT = 2 * 1024 * 1024
 SERIES_LIMIT = 50 * 1024 * 1024
@@ -22,6 +22,7 @@ METRICS = ('pnl cash inventory terminal_markout breach_penalty drawdown_sampled 
            'abs_inventory_q68 abs_inventory_q95 abs_inventory_q997 pnl_se').split()
 RISK = ('public_depth', 'order_accept_delay_ms', 'max_position', 'max_potential_position',
         'position_breach_penalty_per_second')
+REMOTE_RECEIPT = 'remote-http-client-receipt-v1'
 
 
 def checked_id(value):
@@ -211,6 +212,9 @@ class Sources:
             raise ValueError('Segment nebo dataset nesouhlasí')
         if not isinstance(value['final'], bool):
             raise ValueError('Neplatný final příznak')
+        if value.get('evidence_origin') == REMOTE_RECEIPT:
+            self.remote_receipt(value)
+            return value
         if not isinstance(value['environment'], dict) or not isinstance(value['environment']['packages'], dict):
             raise ValueError('Chybí prostředí')
         if not value['environment'].get('python') or not value.get('account_mode'):
@@ -224,6 +228,36 @@ class Sources:
         datetime.fromisoformat(value['created_utc'])
         checked_id(value['bundle'])
         return value
+
+    def remote_receipt(self, value):
+        """Accept exported upload evidence without inventing the missing worker provenance."""
+        dataset = Dataset.model_validate(value['dataset'])
+        evaluation = value['evaluation']
+        if (value['final'] or value['segment']['name'] != 'train'
+                or evaluation['scope'] != 'train-only'
+                or evaluation['protocol'] != 'expanding-walk-forward-v1'
+                or fingerprint(evaluation['folds']) != fingerprint(
+                    [fold.to_dict() for fold in make_plan(dataset, EvaluationSpec())])):
+            raise ValueError('Remote receipt vyžaduje výchozí train-only walk-forward')
+        if (not isinstance(value['environment'], dict)
+                or value['environment'].get('remote_environment_not_exported') is not True
+                or not value.get('account_mode')
+                or not re.fullmatch('[a-f0-9]{32}', value['remote_job'])
+                or not re.fullmatch('[a-f0-9]{40}', value['local_source_commit'])):
+            raise ValueError('Neplatný remote receipt')
+        datetime.fromisoformat(value['created_utc'])
+        directory = self.base / 'runs' / value['id']
+        candidate = value['candidate']
+        uploaded = read_bytes(directory / 'source/strategy.py', 1024 * 1024)
+        if hashlib.sha256(uploaded).hexdigest() != candidate['source_sha256'].get(candidate['strategy']):
+            raise ValueError('Nesouhlasí hash odeslané strategie')
+        response = read_json(directory / 'remote-response.json')
+        outcome = read_json(directory / 'outcome.json')
+        if response['run'] != value['id'] or response['outcome'] != outcome:
+            raise ValueError('Remote odpověď nesouhlasí s uloženým výsledkem')
+        if outcome['status'] == 'completed':
+            if [fold['validation'] for fold in outcome['folds']] != [fold['validation'] for fold in evaluation['folds']]:
+                raise ValueError('Remote foldy nesouhlasí s plánem')
 
     def opening(self, dataset):
         """Validate opening + frozen payload + authorization, fail closed."""
@@ -290,6 +324,8 @@ class Sources:
                     if not self.authorized(request, dataset):
                         continue
                 run.request = request
+                if request.get('evidence_origin') == REMOTE_RECEIPT:
+                    run.warnings.append('Remote HTTP upload: metriky z API; úplná provenance a PnL křivky nejsou dostupné.')
                 run.status = 'unfinished'
                 if (directory / 'outcome.json').exists() or (directory / 'outcome.json').is_symlink():
                     outcome = read_json(directory / 'outcome.json')

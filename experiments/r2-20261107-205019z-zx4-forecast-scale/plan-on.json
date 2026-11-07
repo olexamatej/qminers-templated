@@ -1,0 +1,88 @@
+{
+  "protocol": "expanding-walk-forward-v1",
+  "scope": "train-only",
+  "dataset": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+  "spec": {
+    "protocol": "expanding-walk-forward-v1",
+    "folds": 5,
+    "initial_train_fraction": 0.375,
+    "training_window_us": null,
+    "embargo_us": 0,
+    "fit": "fixed",
+    "observe_execution": false,
+    "observe_forecast": true,
+    "model_available_us": 67
+  },
+  "folds": [
+    {
+      "method": "expanding",
+      "fold": 1,
+      "training": [
+        [
+          67,
+          1350000041
+        ]
+      ],
+      "validation": [
+        1350000041,
+        1800000032
+      ]
+    },
+    {
+      "method": "expanding",
+      "fold": 2,
+      "training": [
+        [
+          67,
+          1800000032
+        ]
+      ],
+      "validation": [
+        1800000032,
+        2250000024
+      ]
+    },
+    {
+      "method": "expanding",
+      "fold": 3,
+      "training": [
+        [
+          67,
+          2250000024
+        ]
+      ],
+      "validation": [
+        2250000024,
+        2700000016
+      ]
+    },
+    {
+      "method": "expanding",
+      "fold": 4,
+      "training": [
+        [
+          67,
+          2700000016
+        ]
+      ],
+      "validation": [
+        2700000016,
+        3150000008
+      ]
+    },
+    {
+      "method": "expanding",
+      "fold": 5,
+      "training": [
+        [
+          67,
+          3150000008
+        ]
+      ],
+      "validation": [
+        3150000008,
+        3600000000
+      ]
+    }
+  ]
+}

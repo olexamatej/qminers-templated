@@ -1,0 +1,328 @@
+{
+  "baseline": "20261107T205633856166Z-afaa45400868",
+  "context": {
+    "account_mode": "flat-cold-start-market-history-eof-drain-v1",
+    "backend": "simulator._engine_native",
+    "dataset": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+    "environment": {
+      "implementation": "CPython",
+      "packages": {
+        "annotated-types": "0.8.0",
+        "blinker": "1.9.0",
+        "certifi": "2026.10.23",
+        "charset-normalizer": "3.5.2",
+        "click": "8.5.0",
+        "cloudpickle": "3.1.2",
+        "comm": "0.2.3",
+        "cython": "3.3.1",
+        "dash": "4.5.0",
+        "flask": "3.1.3",
+        "idna": "3.20",
+        "importlib-metadata": "10.1.0",
+        "itsdangerous": "2.2.0",
+        "janus": "2.0.0",
+        "jinja2": "3.1.6",
+        "joblib": "1.6.0",
+        "markupsafe": "3.0.4",
+        "narwhals": "2.28.0",
+        "nest-asyncio": "1.6.0",
+        "numpy": "2.5.4",
+        "orjson": "3.13.0",
+        "packaging": "26.3",
+        "pandas": "3.0.6",
+        "plotly": "6.9.0",
+        "plotly-resampler": "0.11.1",
+        "pydantic": "2.14.3",
+        "pydantic-core": "2.50.4",
+        "pydantic_core": "2.50.4",
+        "python-dateutil": "4.0.0",
+        "pytz": "2026.6",
+        "requests": "2.34.2",
+        "retrying": "1.4.2",
+        "scikit-learn": "1.9.1",
+        "scipy": "1.18.1",
+        "setuptools": "84.2.1",
+        "threadpoolctl": "3.8.0",
+        "tsdownsample": "0.1.5.1",
+        "typing-extensions": "4.16.0",
+        "typing-inspection": "0.4.5",
+        "tzdata": "2026.6",
+        "urllib3": "2.8.0",
+        "werkzeug": "3.1.9",
+        "zipp": "4.1.2"
+      },
+      "python": "3.13.18"
+    },
+    "execution_config": {
+      "book_delta_log_path": null,
+      "event_log_path": null,
+      "max_position": 100,
+      "max_potential_position": 1000,
+      "min_log_level": "INFO",
+      "order_accept_delay_ms": 5,
+      "position_breach_penalty_per_second": 10000.0,
+      "progress_fd": 2,
+      "public_depth": 20,
+      "run_log_path": null,
+      "show_progress": false,
+      "trade_log_path": null
+    },
+    "execution_source": {
+      "build_native.py": "ec30d473878208719b91cee904950be3961db71e40aa954fd93269411cfe32f6",
+      "experiment.py": "31c9d201b28b0ad981ad88ab8763e26ba8d8687a0b1c5121b87cf3b1d4a3fb14",
+      "experiment_tools/evaluation.py": "95ecf90a9ccb9103a0652c80d63af3c16a1506a12610fda8f1aa84077f3bd7da",
+      "experiment_tools/execution_observer.py": "eaa95c4d07af37e4bc569f1d66d7db1346945191f91d14d28c59a3f468b1cfed",
+      "experiment_tools/hb25.py": "e79435d4388a159596f19ae049ed3199d953e0eead2daef99b72e70495b9f873",
+      "experiment_tools/runner.py": "7eea37eaf300d0687d171ecfb9d42722934b773b5f6290bd6d34bdb725e36255",
+      "experiment_tools/time_splits.py": "9f9ba2c840e5597439890f56727f778994372f424fcd5f7825dd0936e2e361a9",
+      "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+      "simulator/_engine_native.pxd": "524c7b522cf3689102997ba358b81210df1c58cccacd25cc2a40d53bfc061cbf",
+      "simulator/_engine_native_helpers.pxi": "f343bc86b2b1861be1484033a422cb71ab7f1ea6263275c558a05c9b4fec64f8",
+      "simulator/_models_native.pxd": "3f31d27a5304bf2e83c48e41376ccede014c7c7273e180b2998d048508d100aa",
+      "simulator/_strategy_native.pyx": "8b7513fc82d17d6175853e4a8431fe7f74dc7def85e05ce56630d6b57e04c3e6",
+      "simulator/_trend_native.pyx": "27e255e81c360be22eddbf877508c9b2c0958e9a48ebbc31bd1c08e22ee5272f",
+      "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+      "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+      "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+      "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+      "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5"
+    },
+    "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+    "protocol": "expanding-walk-forward-v1"
+  },
+  "rows": [
+    {
+      "actual_end_us": null,
+      "candidate": "r2-20261107-204823z-yx2-measurement-contract-hb8",
+      "delta_pnl": 0.0,
+      "fit": "fixed",
+      "folds": [
+        {
+          "delta_pnl": 0.0,
+          "fold": 1,
+          "pnl": 11353.0
+        },
+        {
+          "delta_pnl": 0.0,
+          "fold": 2,
+          "pnl": -25763.0
+        },
+        {
+          "delta_pnl": 0.0,
+          "fold": 3,
+          "pnl": -8962.77
+        },
+        {
+          "delta_pnl": 0.0,
+          "fold": 4,
+          "pnl": 11867.0
+        },
+        {
+          "delta_pnl": 0.0,
+          "fold": 5,
+          "pnl": 20830.0
+        }
+      ],
+      "metrics": {
+        "breach_penalty": 437.77,
+        "drawdown_sampled": 41813.0,
+        "fills": 4348,
+        "pnl": 9324.23,
+        "pnl_per_second": 4.144102297736975,
+        "traded_volume": 424058,
+        "worst_fold_pnl": -25763.0
+      },
+      "params": {},
+      "run": "20261107T205633856166Z-afaa45400868",
+      "runtime_seconds": 19.075082590105012
+    },
+    {
+      "actual_end_us": null,
+      "candidate": "r2-20261107-204823z-yx5-forecast-scale-hb8-scale-0p5",
+      "delta_pnl": -11043.82,
+      "fit": "fixed",
+      "folds": [
+        {
+          "delta_pnl": -1978.0,
+          "fold": 1,
+          "pnl": 9375.0
+        },
+        {
+          "delta_pnl": -8551.0,
+          "fold": 2,
+          "pnl": -34314.0
+        },
+        {
+          "delta_pnl": 348.1800000000003,
+          "fold": 3,
+          "pnl": -8614.59
+        },
+        {
+          "delta_pnl": -583.0,
+          "fold": 4,
+          "pnl": 11284.0
+        },
+        {
+          "delta_pnl": -280.0,
+          "fold": 5,
+          "pnl": 20550.0
+        }
+      ],
+      "metrics": {
+        "breach_penalty": 271.59,
+        "drawdown_sampled": 45778.0,
+        "fills": 5083,
+        "pnl": -1719.5900000000001,
+        "pnl_per_second": -0.7642622361487785,
+        "traded_volume": 463427,
+        "worst_fold_pnl": -34314.0
+      },
+      "params": {
+        "FORECAST_SCALE": 0.5
+      },
+      "run": "20261107T205729684894Z-4c6f174f6e25",
+      "runtime_seconds": 19.762944386107847
+    },
+    {
+      "actual_end_us": null,
+      "candidate": "r2-20261107-204823z-yx5-forecast-scale-hb8-scale-1p3",
+      "delta_pnl": -989.1899999999987,
+      "fit": "fixed",
+      "folds": [
+        {
+          "delta_pnl": -929.0,
+          "fold": 1,
+          "pnl": 10424.0
+        },
+        {
+          "delta_pnl": 1800.2900000000009,
+          "fold": 2,
+          "pnl": -23962.71
+        },
+        {
+          "delta_pnl": -3386.4799999999996,
+          "fold": 3,
+          "pnl": -12349.25
+        },
+        {
+          "delta_pnl": 1620.0,
+          "fold": 4,
+          "pnl": 13487.0
+        },
+        {
+          "delta_pnl": -94.0,
+          "fold": 5,
+          "pnl": 20736.0
+        }
+      ],
+      "metrics": {
+        "breach_penalty": 681.96,
+        "drawdown_sampled": 40246.71,
+        "fills": 4054,
+        "pnl": 8335.04,
+        "pnl_per_second": 3.7044622897257575,
+        "traded_volume": 410342,
+        "worst_fold_pnl": -23962.71
+      },
+      "params": {
+        "FORECAST_SCALE": 1.3
+      },
+      "run": "20261107T205729684824Z-02ba396fb288",
+      "runtime_seconds": 19.812282944098115
+    },
+    {
+      "actual_end_us": null,
+      "candidate": "r2-20261107-204823z-yx5-forecast-scale-hb8-scale-minus1",
+      "delta_pnl": -94518.23,
+      "fit": "fixed",
+      "folds": [
+        {
+          "delta_pnl": -16917.0,
+          "fold": 1,
+          "pnl": -5564.0
+        },
+        {
+          "delta_pnl": -25192.0,
+          "fold": 2,
+          "pnl": -50955.0
+        },
+        {
+          "delta_pnl": -19725.23,
+          "fold": 3,
+          "pnl": -28688.0
+        },
+        {
+          "delta_pnl": -13848.0,
+          "fold": 4,
+          "pnl": -1981.0
+        },
+        {
+          "delta_pnl": -18836.0,
+          "fold": 5,
+          "pnl": 1994.0
+        }
+      ],
+      "metrics": {
+        "breach_penalty": 150.0,
+        "drawdown_sampled": 53382.0,
+        "fills": 4399,
+        "pnl": -85194.0,
+        "pnl_per_second": -37.86400068996623,
+        "traded_volume": 429035,
+        "worst_fold_pnl": -50955.0
+      },
+      "params": {
+        "FORECAST_SCALE": -1
+      },
+      "run": "20261107T205729685234Z-6d4a76fc7ea9",
+      "runtime_seconds": 19.896557485917583
+    },
+    {
+      "actual_end_us": null,
+      "candidate": "r2-20261107-204823z-yx5-forecast-scale-hb8-scale-1p6",
+      "delta_pnl": 2169.930000000002,
+      "fit": "fixed",
+      "folds": [
+        {
+          "delta_pnl": -800.0,
+          "fold": 1,
+          "pnl": 10553.0
+        },
+        {
+          "delta_pnl": 2852.290000000001,
+          "fold": 2,
+          "pnl": -22910.71
+        },
+        {
+          "delta_pnl": -2044.3599999999988,
+          "fold": 3,
+          "pnl": -11007.13
+        },
+        {
+          "delta_pnl": 2213.0,
+          "fold": 4,
+          "pnl": 14080.0
+        },
+        {
+          "delta_pnl": -51.0,
+          "fold": 5,
+          "pnl": 20779.0
+        }
+      ],
+      "metrics": {
+        "breach_penalty": 348.84,
+        "drawdown_sampled": 38549.71,
+        "fills": 3789,
+        "pnl": 11494.160000000002,
+        "pnl_per_second": 5.1085156486440635,
+        "traded_volume": 392119,
+        "worst_fold_pnl": -22910.71
+      },
+      "params": {
+        "FORECAST_SCALE": 1.6
+      },
+      "run": "20261107T205730059124Z-946a6fa3ed23",
+      "runtime_seconds": 19.747966503957286
+    }
+  ]
+}
