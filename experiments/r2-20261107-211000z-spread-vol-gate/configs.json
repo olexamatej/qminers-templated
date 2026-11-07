@@ -1,0 +1,109 @@
+[
+  {
+    "name": "baseline",
+    "params": {},
+    "base": "strategies/hybrid_mm_hb5_r2vol.py"
+  },
+  {
+    "name": "disabled",
+    "params": {
+      "SPREAD_WEIGHT": 0.0
+    }
+  },
+  {
+    "name": "spread-00",
+    "params": {
+      "SPREAD_WEIGHT": 0.25,
+      "SPREAD_CAP": 1.5,
+      "VG_TH": 1.25
+    }
+  },
+  {
+    "name": "spread-01",
+    "params": {
+      "SPREAD_WEIGHT": 0.25,
+      "SPREAD_CAP": 1.5,
+      "VG_TH": 1.5
+    }
+  },
+  {
+    "name": "spread-02",
+    "params": {
+      "SPREAD_WEIGHT": 0.25,
+      "SPREAD_CAP": 2.0,
+      "VG_TH": 1.25
+    }
+  },
+  {
+    "name": "spread-03",
+    "params": {
+      "SPREAD_WEIGHT": 0.25,
+      "SPREAD_CAP": 2.0,
+      "VG_TH": 1.5
+    }
+  },
+  {
+    "name": "spread-04",
+    "params": {
+      "SPREAD_WEIGHT": 0.5,
+      "SPREAD_CAP": 1.5,
+      "VG_TH": 1.25
+    }
+  },
+  {
+    "name": "spread-05",
+    "params": {
+      "SPREAD_WEIGHT": 0.5,
+      "SPREAD_CAP": 1.5,
+      "VG_TH": 1.5
+    }
+  },
+  {
+    "name": "spread-06",
+    "params": {
+      "SPREAD_WEIGHT": 0.5,
+      "SPREAD_CAP": 2.0,
+      "VG_TH": 1.25
+    }
+  },
+  {
+    "name": "spread-07",
+    "params": {
+      "SPREAD_WEIGHT": 0.5,
+      "SPREAD_CAP": 2.0,
+      "VG_TH": 1.5
+    }
+  },
+  {
+    "name": "spread-08",
+    "params": {
+      "SPREAD_WEIGHT": 1.0,
+      "SPREAD_CAP": 1.5,
+      "VG_TH": 1.25
+    }
+  },
+  {
+    "name": "spread-09",
+    "params": {
+      "SPREAD_WEIGHT": 1.0,
+      "SPREAD_CAP": 1.5,
+      "VG_TH": 1.5
+    }
+  },
+  {
+    "name": "spread-10",
+    "params": {
+      "SPREAD_WEIGHT": 1.0,
+      "SPREAD_CAP": 2.0,
+      "VG_TH": 1.25
+    }
+  },
+  {
+    "name": "spread-11",
+    "params": {
+      "SPREAD_WEIGHT": 1.0,
+      "SPREAD_CAP": 2.0,
+      "VG_TH": 1.5
+    }
+  }
+]
