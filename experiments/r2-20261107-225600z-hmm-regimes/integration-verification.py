@@ -4,8 +4,8 @@ from pathlib import Path
 import sys
 import numpy as np
 
-sys.path.insert(0,'/home/dev/projects/personal/qminers-templated')
-root=Path('/tmp/qminers-hmm-regimes/experiments/r2-20261107-225600z-hmm-regimes')
+root=Path(__file__).resolve().parent
+sys.path.insert(0,str(root.parents[1]))
 def load(path,name):
     s=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
 t=load(root/'training.py','hmm_training_verified')
@@ -14,7 +14,7 @@ data=t.prepare_data(cache['rec'],cache['mids'],t.baseline_constants((root/'basel
 models=json.loads((root/'fit/models.json').read_text())
 checks=[]
 for name,model in models.items():
-    cls=load(Path('/tmp/qminers-hmm-ready-20261107')/(name+'.py'),'actual_'+name).InsertFairMM
+    cls=load((root/'uploads')/(name+'.py'),'actual_'+name).InsertFairMM
     s=cls();values=[];preds=[]
     for row,p in zip(cache['rec'],data['pred']):
         preds.append(s._hmm_prediction(int(row[0]),row[5:],row[2],row[3],row[4],float(p)))

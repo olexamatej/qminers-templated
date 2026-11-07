@@ -1,0 +1,14 @@
+{
+  "transport": "HTTPS",
+  "method": "POST",
+  "route": "/jobs",
+  "headers": {
+    "Content-Type": "text/x-python",
+    "X-Member": "Dominik Huml",
+    "X-Model": "gpt-6.1-sol",
+    "X-Reasoning-Effort": "xhigh",
+    "X-Hypothesis": "r2-20261107-225600z-hmm-regimes: a02_iid; frozen HMM contract v1"
+  },
+  "source_sha256": "b2a1d765d2e0ced27566dd59e948822b86e70cd79b6680b15ae1548e8868e517",
+  "secret_url": "intentionally omitted"
+}
