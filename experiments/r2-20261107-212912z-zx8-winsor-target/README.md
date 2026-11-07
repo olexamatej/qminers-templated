@@ -34,7 +34,7 @@ R2 SHA88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4 locked tr
 
 Proposed explicit hb8-winsor-v1: share complete Zx5 fit, preserve raw labels in cache, clip eligible y only at fit time, save clipped count, raw/fit means and training diagnostics on raw and clipped labels. Score observer retains unclipped labels/MSE/tails, never applies fit clipping to evaluation targets. No model fitted on changed units with old coefficients.
 
-Evaluator-only ExecutionObserver extension reports signed net fill markout side*(last valid market-only mid at fill_time+1s - fill_price), event- and lot-weighted, by submission type IOC/LIMIT. LIMIT is not assumed passive. Include all same-timestamp market callbacks before maturing strictly after endpoint. No second spread subtraction. EOF incomplete labels excluded and counted, no fold carryover. Missing prices/mids explicitly unavailable. Original order/private digests remain; four-fold-batch control includes full five-fold off/on result/PnL/digest verification. Synthetic native/reference order traces also verify instrumentation does not affect policy. This diagnostic addition does not itself claim alpha.
+Evaluator-only ExecutionObserver extension reports signed net fill markout side*(last valid market-only mid at fill_time+1s - fill_price), event- and lot-weighted, by submission type IOC/LIMIT. LIMIT is not assumed passive. Include all same-timestamp market callbacks before maturing strictly after endpoint. No second spread subtraction. EOF incomplete labels excluded and counted, no fold carryover. Missing prices/mids explicitly unavailable. Original order/private digests remain; control batch includes five-fold off/on result/PnL verification; two additional frozen first-score-window diagnostic replays verify order/trade logs byte-for-byte. Synthetic native/reference order traces also verify instrumentation does not affect policy. This diagnostic addition does not itself claim alpha.
 
 ## 3. Actual results
 
@@ -43,3 +43,5 @@ Evaluator-only ExecutionObserver extension reports signed net fill markout side*
 | UTC | Member / model / effort | Attempt | Result |
 | --- | --- | --- | --- |
 | 2026-11-07T21:29:12.949410+00:00 | LufyCZ / gpt-6-astra / xhigh | Preregistration | not run |
+
+Premeasurement technical budget clarification: four five-fold economic batches plus two frozen first-score-window off/on full-log diagnostic replays on the identical score interval; no expanded market window or policy tuning.
