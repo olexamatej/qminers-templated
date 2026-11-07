@@ -19,7 +19,7 @@ Registrované technické experimenty sú uvedené nižšie. Štartovacie príkla
 
 | ID / report | Metóda a parent / baseline | Vetva / kód | Stav / rozhodnutie | Výsledok a dôkazy | Povýšená stratégia |
 | --- | --- | --- | --- | --- | --- |
-| [r0-20261107-114016z-validation-harness](r0-20261107-114016z-validation-harness/README.md) | Validation harness; baseline: template 02a8a82 | experiments/r0-20261107-114016z-validation-harness | planned / pending | not run | — |
+| [r0-20261107-114016z-validation-harness](r0-20261107-114016z-validation-harness/README.md) | Isolated prefix validation; baseline: no-trade / manual sweep | experiments/r0-20261107-114016z-validation-harness; [runner](r0-20261107-114016z-validation-harness/harness.py) | completed / archive | [5 tests; no-trade 0; sweep −56; CLI parity](r0-20261107-114016z-validation-harness/evidence.json) | — |
 
 Pre nový riadok použi tento formát a nahraď všetky zástupné hodnoty:
 
