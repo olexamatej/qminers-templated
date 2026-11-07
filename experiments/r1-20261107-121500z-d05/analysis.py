@@ -1,4 +1,4 @@
-"""Time-weighted book depth diagnostics for the D05 preparation phase."""
+"""Time-weighted reconstructed book diagnostics for D05."""
 
 from __future__ import annotations
 

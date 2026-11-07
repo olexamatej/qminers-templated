@@ -8,12 +8,17 @@ import sys
 from experiment_tools.runner import run_candidate, worker
 from experiment_tools.store import Store, read_json
 from experiment_tools.workflow import compare, comparison_table, doctor, scaffold
+from experiment_tools.catalog import catalog
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parent)
     sub = parser.add_subparsers(dest='command', required=True)
+    overview = sub.add_parser('catalog', help='Generate or check experiment views from existing records')
+    mode = overview.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--write', action='store_true', help='Refresh generated index and report sections')
+    mode.add_argument('--check', action='store_true', help='Fail if generated views are stale')
     health = sub.add_parser('doctor', help='Check Python, imports, dependency versions and cached locked data')
     health.add_argument('--dataset', help='Check only this registered dataset; default checks all')
     new = sub.add_parser('new', help='Create editable report/strategy/JSON drafts without registering or running')
@@ -55,7 +60,15 @@ def main():
     args = parser.parse_args()
     store = Store(args.root)
     try:
-        if args.command == 'doctor':
+        if args.command == 'catalog':
+            stale = catalog(store.root, write=args.write)
+            if stale and args.check:
+                print('Stale experiment views: ' + ', '.join(stale) +
+                      '\nRun: python experiment.py catalog --write', file=sys.stderr)
+                return 1
+            print(json.dumps({'updated' if args.write else 'stale': stale}, ensure_ascii=False))
+            return 0
+        elif args.command == 'doctor':
             result = doctor(store, args.dataset)
             print(json.dumps(result, ensure_ascii=False, indent=2))
             return 0 if result['ready'] else 1

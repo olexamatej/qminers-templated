@@ -1,0 +1,174 @@
+{
+  "baseline": "20261107T123924222920Z-86e76db35419",
+  "context": {
+    "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+    "segment": {
+      "end_us": 7200000000,
+      "initial_exposure": "uninspected",
+      "name": "train",
+      "start_us": 8661
+    },
+    "account_mode": "flat-cold-start-market-history-eof-drain-v1",
+    "environment": {
+      "implementation": "CPython",
+      "packages": {
+        "annotated-types": "0.8.0",
+        "blinker": "1.9.0",
+        "certifi": "2026.10.23",
+        "charset-normalizer": "3.5.2",
+        "click": "8.5.0",
+        "cloudpickle": "3.1.2",
+        "comm": "0.2.3",
+        "dash": "4.5.0",
+        "flask": "3.1.3",
+        "idna": "3.20",
+        "importlib-metadata": "10.1.0",
+        "itsdangerous": "2.2.0",
+        "janus": "2.0.0",
+        "jinja2": "3.1.6",
+        "joblib": "1.6.0",
+        "markupsafe": "3.0.4",
+        "narwhals": "2.28.0",
+        "nest-asyncio": "1.6.0",
+        "numpy": "2.5.4",
+        "orjson": "3.13.0",
+        "packaging": "26.3",
+        "pandas": "3.0.6",
+        "plotly": "6.9.0",
+        "plotly-resampler": "0.11.1",
+        "pydantic": "2.14.3",
+        "pydantic-core": "2.50.4",
+        "pydantic_core": "2.50.4",
+        "python-dateutil": "4.0.0",
+        "pytz": "2026.6",
+        "qminers-algo-arena": "0.1.0",
+        "requests": "2.34.2",
+        "retrying": "1.4.2",
+        "scikit-learn": "1.9.1",
+        "scipy": "1.18.1",
+        "setuptools": "84.2.1",
+        "threadpoolctl": "3.8.0",
+        "tsdownsample": "0.1.5.1",
+        "typing-extensions": "4.16.0",
+        "typing-inspection": "0.4.5",
+        "tzdata": "2026.6",
+        "urllib3": "2.8.0",
+        "werkzeug": "3.1.9",
+        "zipp": "4.1.2"
+      },
+      "python": "3.13.15"
+    },
+    "execution_config": {
+      "max_position": 100,
+      "max_potential_position": 1000,
+      "order_accept_delay_ms": 5,
+      "position_breach_penalty_per_second": 10000.0,
+      "public_depth": 20
+    },
+    "execution_source": {
+      "experiment_tools/runner.py": "b58360db2ba55dc7232223e7a04d77f21bc0cc53b70d90c863860006767e8cf3",
+      "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+      "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+      "simulator/models.py": "d66d6155376fae92285dae5d749a5c0d58b94a8f1e5dc01a37da6d0ac6974f63",
+      "simulator/simulator.py": "2510c1df8577ec5207e74b9dd4e3f89edf7c42e951cf1cbff9f0af3b8e5da422",
+      "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5"
+    },
+    "measured_events": 2646627,
+    "last_market_event_us": 7199997241
+  },
+  "rows": [
+    {
+      "run": "20261107T123924222920Z-86e76db35419",
+      "candidate": "r1-20261107-121500z-t18-C001",
+      "params": {
+        "position_limit": 20,
+        "quantity": 1,
+        "quote_offset": 0,
+        "refresh_us": 100000
+      },
+      "metrics": {
+        "abs_inventory_q50": 10,
+        "abs_inventory_q68": 14,
+        "abs_inventory_q95": 19,
+        "abs_inventory_q997": 20,
+        "breach_penalty": 0.0,
+        "cash": 22942,
+        "closed_position_cycles": 455,
+        "drawdown_sampled": 532.0,
+        "fills": 17572,
+        "inventory": -2,
+        "mark_price": 10053.0,
+        "own_fill_events": 17572,
+        "pnl": 2836.0,
+        "pnl_se": 957.2773142350056,
+        "terminal_markout": -20106.0,
+        "traded_volume": 17572
+      },
+      "delta_pnl": 0.0,
+      "runtime_seconds": 30.777010104968213,
+      "actual_end_us": 7199997241
+    },
+    {
+      "run": "20261107T125519628183Z-ea8aed8cea8e",
+      "candidate": "r1-20261107-121500z-t20-C001",
+      "params": {
+        "position_limit": 20,
+        "quantity": 1,
+        "quote_offset": 0,
+        "refresh_us": 100000
+      },
+      "metrics": {
+        "abs_inventory_q50": 3,
+        "abs_inventory_q68": 4,
+        "abs_inventory_q95": 5,
+        "abs_inventory_q997": 7,
+        "breach_penalty": 0.0,
+        "cash": -18514,
+        "closed_position_cycles": 1633,
+        "drawdown_sampled": 68.0,
+        "fills": 16440,
+        "inventory": 2,
+        "mark_price": 10052.0,
+        "own_fill_events": 16440,
+        "pnl": 1590.0,
+        "pnl_se": 289.26190384081843,
+        "terminal_markout": 20104.0,
+        "traded_volume": 16440
+      },
+      "delta_pnl": -1246.0,
+      "runtime_seconds": 31.676148830039892,
+      "actual_end_us": 7199997241
+    },
+    {
+      "run": "20261107T125520781258Z-7582baa6c91c",
+      "candidate": "r1-20261107-121500z-t21-C001",
+      "params": {
+        "position_limit": 20,
+        "quantity": 1,
+        "quote_offset": 0,
+        "refresh_us": 100000
+      },
+      "metrics": {
+        "abs_inventory_q50": 8,
+        "abs_inventory_q68": 13,
+        "abs_inventory_q95": 19,
+        "abs_inventory_q997": 20,
+        "breach_penalty": 0.0,
+        "cash": -129599,
+        "closed_position_cycles": 75,
+        "drawdown_sampled": 644.0,
+        "fills": 2647,
+        "inventory": 13,
+        "mark_price": 10052.0,
+        "own_fill_events": 2647,
+        "pnl": 1077.0,
+        "pnl_se": 890.9445208346784,
+        "terminal_markout": 130676.0,
+        "traded_volume": 2647
+      },
+      "delta_pnl": -1759.0,
+      "runtime_seconds": 38.88146834098734,
+      "actual_end_us": 7199997241
+    }
+  ]
+}

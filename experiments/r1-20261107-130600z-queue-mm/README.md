@@ -1,10 +1,21 @@
 # r1-20261107-130600z-queue-mm — Market maker využívající celé pásmo pozice a pořadí ve frontě
 
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
+
+V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
+
 | Pole | Hodnota |
 | --- | --- |
 | ID / kolo / autor | r1-20261107-130600z-queue-mm / Round 1 (vývoj i na sample_v2) / agent Claude pro LufyCZ |
 | Větev | `experiments/r1-20261107-130600z-queue-mm` |
-| Stav / rozhodnutí | `completed` / `pending`: rozhodne tým, viz upozornění níže |
 | Vytvořeno / aktualizováno | práce 11:56–13:06 UTC 7. 11. 2026; **registrováno zpětně** 13:06 UTC |
 | Parent a zdroje | týmový `InventoryMarketMaker`: původní verze `5641a49c…` a pozdější verze (kopie ~12:00 UTC, logikou shodná se současným `strategies/inventory_market_maker.py`); zdrojový kód simulátoru `3414b72` |
 | Baseline | [`research/baseline_imm.py`](research/baseline_imm.py) a [`research/baseline_imm_v2.py`](research/baseline_imm_v2.py), přidána jen brána `TRADE_START_US` |

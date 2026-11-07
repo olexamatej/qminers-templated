@@ -30,6 +30,8 @@ class Workflow(unittest.TestCase):
         result = scaffold(self.store, 'new-hypothesis', self.dataset.id)
         directory = Path(result['directory'])
         self.assertFalse(result['registered'])
+        self.assertFalse((directory / 'index-row.md').exists())
+        self.assertTrue(any('catalog --write' in step for step in result['next']))
         self.assertFalse((self.store.base / 'hypotheses/new-hypothesis').exists())
         original = (directory / 'README.md').read_bytes()
         with self.assertRaises(FileExistsError):

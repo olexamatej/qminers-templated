@@ -6,7 +6,6 @@ Toto je šablóna, nie vykonaný experiment. Pri kopírovaní túto vetu odstrá
 | --- | --- |
 | ID / kolo / autor | <id> / <round alebo playground> / <autor alebo agent> |
 | Vetva | `experiments/<id>` |
-| Stav / rozhodnutie | `planned` / `pending` |
 | Vytvorené / aktualizované | <UTC časy> |
 | Parent a zdroje | <odkazy na staršie reporty, konkrétny zdroj a revíziu, prípadne paper + strana> |
 | Baseline | <súbor, commit/hash a parametre; žiadny tichý výber podľa výsledku> |
@@ -39,7 +38,7 @@ Pred spustením označ mechanizmus ako **navrhnutý, zatiaľ neoverený**. Po sp
 
 ## 3. Výsledky po spustení
 
-**not run** — až po skutočnom spustení nahraď meraniami a odkazmi. Pri chybe zapíš `failed`, exit status, stderr a čo sa tým podarilo/nepodarilo overiť.
+Běhy a metriky zobrazí generovaná část po `python experiment.py catalog --write`. Zde vysvětli, co skutečný výsledek znamená a co se nepodařilo ověřit.
 
 ### Reprodukcia a dôkazy
 
@@ -55,10 +54,6 @@ Při použití [runneru](WORKFLOW.cs.md) odkazuj na společné `../runs/<run-id>
 Nespoliehaj sa na to, že `HEAD` alebo `strategy.py` stále ukazuje na meranú verziu. Zdrojový snapshot a hashe identifikujú skutočne spustený kód; code commit identifikuje simulátor a zvyšok prostredia. Ak simulátor alebo závislosti mali lokálne zmeny, uchovaj ich presný diff alebo ich najprv commitni.
 
 ### Merania
-
-| Dataset / split / run | PnL baseline | PnL candidate | Δ PnL | Breach penalty | Fills / objem | Koncová inventory / abs q95 | Runtime |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| not run | — | — | — | — | — | — | — |
 
 Pri predikcii navyše uveď metriky cieľa podľa horizontu (napr. MAE, koreláciu či kalibráciu), počet príkladov a jednoduchý naivný predictor. Vždy ukáž aj výsledok obchodnej politiky; lepšia predikcia sama nepotvrdzuje lepší PnL. `pnl_se` z lokálneho simulátora nie je dôkaz významnosti. Nevykonané/nepodporované metriky označ, nevymýšľaj ich.
 

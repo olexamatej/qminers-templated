@@ -1,4 +1,27 @@
-# r1-20261107-121500z-t19 — Širší kotace
+# r1-20261107-121500z-t19 — Kotování dál od nejlepší ceny
+
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_20261107/runtime.json).
+
+| Fáze | Stav |
+| --- | --- |
+| Příprava | [Hotovo](../configs/r1-20261107-121500z-t19-C001.json) |
+| Měření | [Hotovo](../runs/20261107T125725154616Z-aa3dbd14595a/outcome.json) |
+| Vyhodnocení | Čeká |
+| Začlenění | Čeká |
+
+Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
+
+| Běh | Kandidát | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T125725154616Z-aa3dbd14595a](../runs/20261107T125725154616Z-aa3dbd14595a/outcome.json) | r1-20261107-121500z-t19-C001 | 362e8208 / train | Dokončeno | 2643 | 765 | 0 |
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
 
 ## 1. Hypotéza
 
@@ -14,8 +37,6 @@ DAG: T19; tracking: runner; parent: research/next_round_campaign_20261107. Jedin
 
 ## 2. Mechanismus a ověření
 
-planned; not run. Implementace, přesné parametry a ověření budou připojeny před měřením. Engine 5 ms, FIFO, explicitní fees 0, public depth 20; flat-cold-start-market-history-eof-drain-v1. Pending cancel rezervuje kapacitu až do potvrzení.
+
 
 ## 3. Výsledky a rozhodnutí
-
-not run / pending. Zdrojové request/outcome zůstanou v trackeru, analytické malé výstupy v tomto reportu. Žádné tvrzení o unseen výhodě.

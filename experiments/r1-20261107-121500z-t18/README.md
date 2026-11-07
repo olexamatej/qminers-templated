@@ -1,4 +1,27 @@
-# r1-20261107-121500z-t18 — Základní maker
+# r1-20261107-121500z-t18 — Základní pasivní kotování
+
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_20261107/runtime.json).
+
+| Fáze | Stav |
+| --- | --- |
+| Příprava | [Hotovo](handoff.adapter.json) |
+| Měření | [Hotovo](../runs/20261107T123924222920Z-86e76db35419/outcome.json) |
+| Vyhodnocení | [Hotovo](coordinator-verification.json) |
+| Začlenění | [Začleněno](coordinator-verification.json) |
+
+Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
+
+| Běh | Kandidát | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T123924222920Z-86e76db35419](../runs/20261107T123924222920Z-86e76db35419/outcome.json) | r1-20261107-121500z-t18-C001 | 362e8208 / train | Dokončeno | 2836 | 532 | 0 |
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
 
 ## 1. Hypotéza
 

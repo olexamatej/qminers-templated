@@ -34,7 +34,8 @@
     "R29": "r1-20261107-121500z-r29",
     "R30": "r1-20261107-121500z-r30",
     "R31": "r1-20261107-121500z-r31",
-    "R32": "r1-20261107-121500z-r32"
+    "R32": "r1-20261107-121500z-r32",
+    "R30M": "r1-20261107-125500z-r30m"
   },
   "limits": {
     "luna": 40,
@@ -488,7 +489,7 @@
     },
     "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Acad9b4b0-04e7-4213-9af9-58768446a203": {
       "experiment": "T21",
-      "status": "running",
+      "status": "completed",
       "model": "gpt-6.1-sol",
       "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Acad9b4b0-04e7-4213-9af9-58768446a203",
       "options": [
@@ -584,7 +585,7 @@
     },
     "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Aa9755daa-cbe9-41ac-9d37-e1dc16c88be0": {
       "experiment": "T19R26",
-      "status": "running",
+      "status": "completed",
       "model": "gpt-6.1-sol",
       "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Aa9755daa-cbe9-41ac-9d37-e1dc16c88be0",
       "options": [
@@ -600,7 +601,7 @@
     },
     "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A89a72642-5aae-4e6a-a15b-e90f59b435f8": {
       "experiment": "R27",
-      "status": "running",
+      "status": "completed",
       "model": "gpt-6.1-sol",
       "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A89a72642-5aae-4e6a-a15b-e90f59b435f8",
       "options": [
@@ -616,7 +617,7 @@
     },
     "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A7ee08fe1-618f-4508-bb80-d236aac6288c": {
       "experiment": "R28",
-      "status": "running",
+      "status": "completed",
       "model": "gpt-6.1-sol",
       "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A7ee08fe1-618f-4508-bb80-d236aac6288c",
       "options": [
@@ -731,16 +732,22 @@
       "verification": "Coordinator reran 10 focused tests: PASS; corrected public cutoff before measure"
     },
     "D05.measure": {
-      "state": "result_available",
-      "model": "gpt-6-luna",
-      "reserved_slot": false,
-      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A5953928e-763f-4a8d-93b6-9c3bf24e910c"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-d05/results.measure.json",
+      "verification": "Coordinator reran14 targeted tests from correct experiment cwd; source/artifact inspected; TRAIN only"
     },
     "D05.evaluate": {
-      "state": "planned"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-d05/results.measure.json",
+      "verification": "Coordinator reran14 targeted tests from correct experiment cwd; source/artifact inspected; TRAIN only"
     },
     "D05.integrate": {
-      "state": "planned"
+      "state": "integrated",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-d05/results.measure.json",
+      "verification": "Coordinator reran14 targeted tests from correct experiment cwd; source/artifact inspected; TRAIN only"
     },
     "D06.prepare": {
       "state": "done",
@@ -856,15 +863,22 @@
       "verification": "Coordinator reran 10 focused synthetic tests: PASS; no economic measurement"
     },
     "S11.measure": {
-      "state": "result_available",
-      "valid": false,
-      "reason": "Completion received; coordinator source/result acceptance pending"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-s11/analysis-d02-train-v1.json",
+      "verification": "Coordinator read paired actual result, reran15checks PASS; no trading promotion"
     },
     "S11.evaluate": {
-      "state": "planned"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-s11/analysis-d02-train-v1.json",
+      "verification": "Coordinator read paired actual result, reran15checks PASS; no trading promotion"
     },
     "S11.integrate": {
-      "state": "planned"
+      "state": "integrated",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-s11/analysis-d02-train-v1.json",
+      "verification": "Coordinator read paired actual result, reran15checks PASS; no trading promotion"
     },
     "S12.prepare": {
       "state": "done",
@@ -956,8 +970,9 @@
       "state": "done",
       "valid": true,
       "run": "20261107T122828140921Z-bffc725b80ee",
+      "candidate": "r1-20261107-121500z-t17-C001",
       "evidence": "experiments/runs/20261107T122828140921Z-bffc725b80ee/outcome.json",
-      "verification": "Coordinator actual request/outcome assertions: 8 zero account metrics, 2646627 events, expected hash/train/account"
+      "resource_reserved": null
     },
     "T17.evaluate": {
       "state": "done",
@@ -985,8 +1000,8 @@
       "valid": true,
       "run": "20261107T123924222920Z-86e76db35419",
       "candidate": "r1-20261107-121500z-t18-C001",
-      "evidence": "experiments/r1-20261107-121500z-t18/coordinator-verification.json",
-      "verification": "Actual request/outcome/source/compatible compare checked; every fill independently reconstructed; maximum abs inventory20; PnL2836/penalty0; TRAIN only"
+      "evidence": "experiments/runs/20261107T123924222920Z-86e76db35419/outcome.json",
+      "resource_reserved": null
     },
     "T18.evaluate": {
       "state": "done",
@@ -1005,13 +1020,18 @@
       "verification": "Actual request/outcome/source/compatible compare checked; every fill independently reconstructed; maximum abs inventory20; PnL2836/penalty0; TRAIN only"
     },
     "T19.prepare": {
-      "state": "running",
-      "model": "gpt-6.1-sol",
-      "reserved_slot": true,
-      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Aa9755daa-cbe9-41ac-9d37-e1dc16c88be0"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/configs/r1-20261107-121500z-t19-C001.json",
+      "verification": "Reuse exact T18 verified standalone source and supported fixed params; no additional test replay"
     },
     "T19.measure": {
-      "state": "planned"
+      "state": "done",
+      "valid": true,
+      "run": "20261107T125725154616Z-aa3dbd14595a",
+      "candidate": "r1-20261107-121500z-t19-C001",
+      "evidence": "experiments/runs/20261107T125725154616Z-aa3dbd14595a/outcome.json",
+      "resource_reserved": null
     },
     "T19.evaluate": {
       "state": "planned"
@@ -1020,13 +1040,19 @@
       "state": "planned"
     },
     "T20.prepare": {
-      "state": "result_available",
-      "reserved_slot": false,
-      "model": "gpt-6.1-sol",
-      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Ac302cb23-c42e-4933-bfe2-8ca8e2901f5b"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-t20/handoff.prepare.json",
+      "verification": "Coordinator inspected actual source; 20 targeted tests PASS; exact D08 prefix",
+      "sha256": "a788119444739762ea7d6ae6a5b7ac58844ba56fa12c840099144c0e8b511a55"
     },
     "T20.measure": {
-      "state": "planned"
+      "state": "done",
+      "valid": true,
+      "run": "20261107T125519628183Z-ea8aed8cea8e",
+      "candidate": "r1-20261107-121500z-t20-C001",
+      "evidence": "experiments/runs/20261107T125519628183Z-ea8aed8cea8e/outcome.json",
+      "resource_reserved": null
     },
     "T20.evaluate": {
       "state": "planned"
@@ -1035,13 +1061,19 @@
       "state": "planned"
     },
     "T21.prepare": {
-      "state": "running",
-      "reserved_slot": true,
-      "model": "gpt-6.1-sol",
-      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Acad9b4b0-04e7-4213-9af9-58768446a203"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-t21/handoff.prepare.json",
+      "verification": "Coordinator inspected actual source; 20 targeted tests PASS; exact D08 prefix",
+      "sha256": "8e922472fe2321b30efcac673d1e51536cdccb2a3222dba2405d596dfae6021a"
     },
     "T21.measure": {
-      "state": "planned"
+      "state": "done",
+      "valid": true,
+      "run": "20261107T125520781258Z-7582baa6c91c",
+      "candidate": "r1-20261107-121500z-t21-C001",
+      "evidence": "experiments/runs/20261107T125520781258Z-7582baa6c91c/outcome.json",
+      "resource_reserved": null
     },
     "T21.evaluate": {
       "state": "planned"
@@ -1050,13 +1082,19 @@
       "state": "planned"
     },
     "T22.prepare": {
-      "state": "result_available",
-      "reserved_slot": false,
-      "model": "gpt-6.1-sol",
-      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A47aa2893-f8a0-4586-8147-212f7c81d22c"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-t22/handoff.prepare.json",
+      "verification": "Coordinator inspected actual source; 16 targeted tests PASS; exact D08 prefix",
+      "sha256": "20d13739f13a80abd841a6a423b974612a4cbbfd6214ec79dab9318da21fcb62"
     },
     "T22.measure": {
-      "state": "planned"
+      "state": "done",
+      "valid": true,
+      "run": "20261107T125627781749Z-74ceb63b207e",
+      "candidate": "r1-20261107-121500z-t22-C001",
+      "evidence": "experiments/runs/20261107T125627781749Z-74ceb63b207e/outcome.json",
+      "resource_reserved": null
     },
     "T22.evaluate": {
       "state": "planned"
@@ -1124,13 +1162,18 @@
       "state": "planned"
     },
     "R27.prepare": {
-      "state": "running",
-      "model": "gpt-6.1-sol",
-      "reserved_slot": true,
-      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A89a72642-5aae-4e6a-a15b-e90f59b435f8"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/configs/r1-20261107-121500z-r27-C001.json",
+      "verification": "Reuse exact T18 verified standalone source and supported fixed params; no additional test replay"
     },
     "R27.measure": {
-      "state": "planned"
+      "state": "done",
+      "valid": true,
+      "run": "20261107T125806381402Z-d078c1701bb1",
+      "candidate": "r1-20261107-121500z-r27-C001",
+      "evidence": "experiments/runs/20261107T125806381402Z-d078c1701bb1/outcome.json",
+      "resource_reserved": null
     },
     "R27.evaluate": {
       "state": "planned"
@@ -1139,13 +1182,18 @@
       "state": "planned"
     },
     "R28.prepare": {
-      "state": "running",
-      "model": "gpt-6.1-sol",
-      "reserved_slot": true,
-      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A7ee08fe1-618f-4508-bb80-d236aac6288c"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/configs/r1-20261107-121500z-r28-C001.json",
+      "verification": "Reuse exact T18 verified standalone source and supported fixed params; no additional test replay"
     },
     "R28.measure": {
-      "state": "planned"
+      "state": "done",
+      "valid": true,
+      "run": "20261107T125851072737Z-bf4d5d98c215",
+      "candidate": "r1-20261107-121500z-r28-C001",
+      "evidence": "experiments/runs/20261107T125851072737Z-bf4d5d98c215/outcome.json",
+      "resource_reserved": null
     },
     "R28.evaluate": {
       "state": "planned"
@@ -1195,9 +1243,11 @@
       "state": "planned"
     },
     "R31.prepare": {
-      "state": "result_available",
-      "valid": false,
-      "reason": "Completion received; coordinator source/result acceptance pending"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-r31/handoff.prepare.json",
+      "verification": "Coordinator inspected actual source; 24 targeted tests PASS; exact D08 prefix",
+      "sha256": "62e2c0c3311cb343b0c9bcb665ca61ca375ee67ba85c843afaff460543eb7590"
     },
     "R31.measure": {
       "state": "planned"
@@ -1224,6 +1274,18 @@
       "state": "done",
       "valid": true,
       "evidence": "6f1d726:experiments/ROUND1_SPLITS.cs.md; inherited split handoff, not new measurement"
+    },
+    "R30M.prepare": {
+      "state": "planned"
+    },
+    "R30M.measure": {
+      "state": "planned"
+    },
+    "R30M.evaluate": {
+      "state": "planned"
+    },
+    "R30M.integrate": {
+      "state": "planned"
     }
   },
   "environment": {
@@ -1278,5 +1340,7 @@
   "baseline_train_run": "20261107T122828140921Z-bffc725b80ee",
   "resource_policy_note": "2026-11-07: allow two additional bounded 8.9MB grid consumers; retain max2 event-stream scans and max2 replay processes. Host reports 43.5GB available RAM and58GB free disk; ps namespace is not a host CPU audit. All compute threads1.",
   "maker_train_run": "20261107T123924222920Z-86e76db35419",
-  "overview_alignment": "research/round1_execution_20261107/OVERVIEW_ALIGNMENT.cs.md"
+  "overview_alignment": "research/round1_execution_20261107/OVERVIEW_ALIGNMENT.cs.md",
+  "user_priority": "measure ready frozen strategies first; no repeated tests; R33/T34 postponed; ledger diagnostics parallel",
+  "dag_revision": "research/round1_execution_20261107/dag.revision2.json"
 }
