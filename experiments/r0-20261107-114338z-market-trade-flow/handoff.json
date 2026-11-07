@@ -1,0 +1,17 @@
+{
+  "strategy_sha256": "6f0935d17d7108826e0b717bb6f3b2166ff4768193b3722149b3a135ebf08c8f",
+  "strategy_bytes": 6428,
+  "one_direct_base_strategy_subclass": true,
+  "selection": 250000,
+  "settings": {
+    "q": 1,
+    "H": 90,
+    "soft": 25
+  },
+  "validation_parity": true,
+  "final_run": false,
+  "decision": "archive",
+  "reason": "negative incremental PnL in both later validation blocks",
+  "new_data_interface": "prepare_new_data.py --data /absolute/new.csv --output /fresh/nonexistent/workspace",
+  "tests": "10 synthetic feature/policy/newdata tests pass; launcher smoke tested; no additional oldsample runs after user steering"
+}

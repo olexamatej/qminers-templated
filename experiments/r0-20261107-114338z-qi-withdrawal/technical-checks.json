@@ -1,0 +1,14 @@
+{
+  "bytes": 4362,
+  "classes": [
+    "QIMaker"
+  ],
+  "imports": [
+    "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+    "from simulator.strategy import BaseStrategy"
+  ],
+  "final_source_sha256": "e330e562e0fa85930c71874376280354f646b88dfdb3ac934b7483c304a9cf5a",
+  "candidate_sha256": "e330e562e0fa85930c71874376280354f646b88dfdb3ac934b7483c304a9cf5a",
+  "standalone": "no local helper imports; no-argument constructor; one BaseStrategy subclass",
+  "caveat": "static checks and local simulator tests; not server sandbox acceptance"
+}

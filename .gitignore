@@ -12,3 +12,5 @@ data/*
 logs/*
 !logs/.gitkeep
 experiments/**/.publish-*
+# Local implementation briefs for delegated research
+/olexa-plan/
