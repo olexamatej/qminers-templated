@@ -1,0 +1,14 @@
+{
+  "prefix_fit_sha256": "28c7ca07d42d64c52e8fd0cc52e8997c701b7c18543481b5f6fb921622a63750",
+  "label_endpoint_us": 1349998568,
+  "declared_available_us": 1350000000,
+  "strategies": {
+    "strategy.py": "be98c2fd8fe85e89ee6340716d85efc371b7973395d723f69a74523e27b59c53",
+    "hb-off.py": "9a8329410de1a63b9bb0021e42810f399654625a1ddc881173392d2893b469ac",
+    "hb-agree.py": "fd48b965fa388e7c47794acd9ca892489f74b1df1b61a8bef42aff0e597598b0",
+    "sparse.py": "4631b0e68fcfc34e8f61a7f209f9decb3b2e26c73dd593665f3468015727e3e9"
+  },
+  "hb_features_unchanged_except_compaction_guard": true,
+  "ifj_original_recipe_mismatch_unresolved": true,
+  "baseline_ast_only_hb_literals_and_prune_guard": true
+}
