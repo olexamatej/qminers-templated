@@ -1,0 +1,40 @@
+# Round 2 IOC hindsight — target 1.3 million
+
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Kdo / model / reasoning effort: neuvedeno.
+
+Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
+
+V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
+
+Member / model / effort: LufyCZ / gpt-6.1-sol / high. 2026-11-07 21:21 UTC.
+Branch: `experiments/r2-20261107-212100z-oracle-impact`.
+Parent: [full-tape IOC oracle](../r2-20261107-210700z-oracle-ioc/README.md).
+Baseline: `strategies/round2_hindsight_ioc.py`, SHA-256 `5d6ca9774ea768843db82698347e19673877fb49db7f45959210ae1c06c32f01`, net PnL 1137360.42, flat ending; original source/result retained in parent band-1000-dense-p2.
+
+## Hypothesis
+
+Replanning IOC paths against actual replayed books, instead of only the market-only reference, reduces execution shortfalls and costly inventory holds enough to reach at least 1300000 net PnL. All future full Round 2 tape knowledge remains explicitly authorized by the user. This is a full-tape oracle diagnostic overriding the usual train-only causal benchmark; no untouched holdout or submission claim.
+
+Dataset `88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4`, all 2193064 events. Same native simulator, 5 ms latency, depth 20, free band ±100, hard potential ±1000, actual penalty 10000/s. Only IOC orders. Baseline is freshly reconciled through the collection pass.
+
+## Proposed mechanism
+
+Reuse parent penalty-aware DP and export helper. Replay the selected schedule, capture aggregated market depth immediately before each reference action opportunity (public callback at event i-1 for activation before event i), then replan using those conditional reference books. Keep true execution and account state in the simulator; do not treat planning values as achieved PnL. Try planning-penalty weights around the prior winner and retain all attempts. Iteratively use improvements as new references. Supplement with schedule edits if impact iteration stalls. Exact parameter choices and iterations will be logged before each measured batch. Require exported strategy parity and improvement over baseline; target >=1.3m. No global optimum claim.
+
+## Results
+
+Not run. Preserve all failed/no-gain attempts. Promote only an actually higher replayed net PnL.
+
+## Progress
+
+| UTC | Member / model / effort | Attempt | Result |
+| --- | --- | --- | --- |
+| 21:21 | LufyCZ / gpt-6.1-sol / high | Register full-tape impact refinement toward 1.3m | not run |

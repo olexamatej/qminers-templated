@@ -11,10 +11,10 @@ Stav práce přebíráme z [evidence kampaně](../../research/yx_20261107/runtim
 
 | Fáze | Stav |
 | --- | --- |
-| Příprava | Čeká |
-| Měření | Čeká |
-| Vyhodnocení | Čeká |
-| Začlenění | Čeká |
+| Příprava | [Hotovo](../../research/yx_20261107/audit.json) |
+| Měření | [Hotovo](../../research/yx_20261107/audit.json) |
+| Vyhodnocení | [Hotovo](../../research/yx_20261107/audit.json) |
+| Začlenění | [Začleněno](../../research/yx_20261107/CHECKPOINT.md) |
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
@@ -50,3 +50,9 @@ Not run at registration. Decision pending; no family-wide conclusion is implied 
 | UTC / attempt | Member / model / effort | Action | Outcome |
 | --- | --- | --- | --- |
 | 2026-11-07T20:48:23.639021+00:00 / registration | LufyCZ / gpt-6-astra / xhigh | Reserve user ID and freeze stated scope | not run |
+
+### Audit checkpoint
+
+Evidence audit completed; the missing Zx plan was recovered from the original user message in a shared session, with preserved hash. It is a plan, not results. Zx1/2 controls and observer, newly completed Zx3 negative safety result, ordinary IOC ablations, parameter study and both generator contracts were inspected. Exact reuse and unknown ZB8x overlap are in audit.json. This is a checkpoint of known evidence, not proof that all prior attempts are available. Yx17 reuses the existing exact freshness ablation; no duplicate is queued.
+
+Evidence: [audit.json](../../research/yx_20261107/audit.json), [mechanical tests](../../tests/test_yx_campaign.py). Decision: archive this technical evidence; economic family claims remain untested.

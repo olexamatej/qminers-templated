@@ -1,0 +1,101 @@
+{
+  "cache": {
+    "fits": [
+      {
+        "key": "322b0e68a8b8b729bb44de53d690316a67b6fa4bd60ca66c5349873f33134c08",
+        "status": "miss"
+      },
+      {
+        "key": "2ad0c36ac8886f47e9b5957827b72914c0a809688f3fb0e5e2a2e1a325567163",
+        "status": "miss"
+      },
+      {
+        "key": "a463f193d5b3c5f50faa2502ce11f5b224b8969a4e0a7a784b77fdfefd95f762",
+        "status": "miss"
+      },
+      {
+        "key": "8ed3dae18918af00eda3132e2c1fadd9332e7d2a6be377437c8dfb1fd1a79dbb",
+        "status": "miss"
+      },
+      {
+        "key": "e894d1a7b31c5ded731055a92471f4b83e5fcd81a9e9724abba09ae90e7e7e64",
+        "status": "miss"
+      },
+      {
+        "key": "3a71d9d88bbabcdafb706ccb6ffae3fbc5ca5a5fce4c88e49c856b0d84b19497",
+        "status": "miss"
+      },
+      {
+        "key": "58f3937ef2ad7e642ce9bc183255050e2d79b7b847fade979a38eaaa21c9d1d4",
+        "status": "miss"
+      },
+      {
+        "key": "9f7a0dfd9593575b9650f3b44753c603be7b0e43ac82deed07dea1e640805ec4",
+        "status": "miss"
+      },
+      {
+        "key": "23f0b6c23e4f5e4b3e81b1b7af6b4c7114e4947ed258690d2041235c611184a5",
+        "status": "miss"
+      },
+      {
+        "key": "266161678bb867aa10f2b4e4f5ca817194f11cdc27337642f24265323892f303",
+        "status": "miss"
+      },
+      {
+        "key": "7bcdd5bc87003bbeafa83836cd24ce4abb003661d3912b2b848f6bdae0eeea0d",
+        "status": "miss"
+      },
+      {
+        "key": "0d51961952c3f6c2c4b08bf8a9a2fc24801382692ba2fbe1a28d1d7b8d26e55a",
+        "status": "miss"
+      },
+      {
+        "key": "093e9ccadba0057967888579424b853d5f01aea5cccf3f2e3b10c1f2637d6785",
+        "status": "miss"
+      },
+      {
+        "key": "76e0930d9ed8ea623609d0be9d40b9bbaf511c8ca90c767cd5b31b5fac6ea6b3",
+        "status": "miss"
+      },
+      {
+        "key": "e5cc64ff517d9ce3b1424a25ca7c103bd105f6e9872274a3285265036853c9fb",
+        "status": "miss"
+      },
+      {
+        "key": "d807796d7762c164039f5e6fc08babcd9ad9b4cdc46130ecfc80af58a1d6eb11",
+        "status": "miss"
+      },
+      {
+        "key": "d9d4ae5181b5867ba1cb370ccde98612b2734f2c7d42419efa0b01a88c5634ea",
+        "status": "miss"
+      },
+      {
+        "key": "b5a9c8abb8188eb07d447b0127d6edf26e8d6302e74451d4fb17c0adae9eec68",
+        "status": "miss"
+      },
+      {
+        "key": "b6a4581d51550a73496dbab1a57ba737dfa0d3d34b6ea2972ff117d5558413ba",
+        "status": "miss"
+      },
+      {
+        "key": "6014988b17a72d43962c62b06a4107855f9d5ecc7354db7a5664a7b03749eec9",
+        "status": "miss"
+      }
+    ],
+    "native": {
+      "status": "managed-by-build-native"
+    },
+    "training": {
+      "key": "879d9a3dac5eb905d2394a66b4e64ca3999060a33b3d6a35b259ae0b76e4056a",
+      "status": "miss"
+    }
+  },
+  "fold_workers": 5,
+  "seconds": {
+    "backend": 1.9298765000421554,
+    "fit": 10.150239136070013,
+    "folds_wall": 14.263728783931583,
+    "prepare": 12.48912266199477,
+    "replay": 50.64336859132163
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "based_on_runs": [],
+  "change_reason": null,
+  "claim": "Zx5: an explicit causal HB8 fit recipe can refit all audited 25+105 feature experts without future information or silently substituting the HB25-only fitter. Technical task, no PnL claim.",
+  "created_utc": "2026-11-07T21:11:07.545355+00:00",
+  "id": "r2-20261107-210707z-zx5-hb8-fit",
+  "parent": null,
+  "rationale": "Use actual frozen online feature code in a market-only recorder. Fit the complete base/U/R parameter artifact inside each Fold.training_mask with full-prefix history and activation+label endpoints.",
+  "revision": 1,
+  "success_criterion": "Synthetic online/offline feature equality, future perturbation invariance, same-timestamp endpoint handling, cross-boundary training rejection, complete artifact application and unchanged fixed/HB25 evaluator regression tests pass. No public-market measurement in Zx5; Zx6 must separately register the refit comparison."
+}

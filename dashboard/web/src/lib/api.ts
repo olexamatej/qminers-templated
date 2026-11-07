@@ -5,7 +5,9 @@ export type Dataset = {
 }
 export type State = { datasets: Dataset[]; errors: string[]; definitions: Record<string, string>; metrics: string[]; eof: string }
 export type Metrics = Record<string, number | null>
-export type Author = { member: string; model: string; reasoning_effort: string; estimated: boolean }
+export type Credit = { member: string; model: string; reasoning_effort: string; estimated: boolean }
+/** `credited` is the original author when someone else ran the measurement. */
+export type Author = Credit & { credited: Credit | null }
 export type Run = {
   author: Author | null
   id: string; name: string; candidate: string; experiment: string; revision: string; claim: string

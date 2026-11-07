@@ -60,9 +60,10 @@ def main():
     run.add_argument('--training-method', choices=('expanding', 'rolling', 'purged-kfold'), help='Default: expanding')
     run.add_argument('--training-window-us', type=int, help='Fixed rolling training duration; default: first training window')
     run.add_argument('--embargo-us', type=int, default=0, help='Extra gap beyond actual information-interval purging')
+    run.add_argument('--observe-forecast', action='store_true', help='Store causal HB8 forecast-scale diagnostics')
     run.add_argument('--observe-execution', action='store_true', help='Store compact per-fold execution counts and digests')
     run.add_argument('--plan-only', action='store_true', help='Print fold timestamps without fitting, replay or run records')
-    run.add_argument('--fit', choices=('auto', 'fixed', 'hb25-ols-v1'), default='auto')
+    run.add_argument('--fit', choices=('auto', 'fixed', 'hb25-ols-v1', 'hb8-ols-v1', 'hb8-flow-ewma-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2'), default='auto')
     run.add_argument('--folds', type=int, default=5)
     run.add_argument('--initial-train-fraction', type=float, default=0.375)
     run.add_argument('--model-available-us', type=int, default=0,
@@ -138,7 +139,7 @@ def main():
                 spec = EvaluationSpec(protocol=protocol, fit=args.fit, folds=args.folds,
                             initial_train_fraction=args.initial_train_fraction,
                             training_window_us=args.training_window_us, embargo_us=args.embargo_us,
-                            model_available_us=args.model_available_us, observe_execution=args.observe_execution)
+                            model_available_us=args.model_available_us, observe_execution=args.observe_execution, observe_forecast=args.observe_forecast)
                 if args.plan_only:
                     candidate = read_json(args.config)
                     dataset = store.dataset(candidate['dataset'])
@@ -153,7 +154,7 @@ def main():
                 return 0 if result['outcome']['status'] == 'completed' else 1
             if args.command == 'run':
                 if (args.training_method is not None or args.training_window_us is not None
-                        or args.embargo_us or args.plan_only or args.observe_execution):
+                        or args.embargo_us or args.plan_only or args.observe_execution or args.observe_forecast):
                     raise ValueError('Training-method options cannot be combined with legacy --split')
                 print('protocol: legacy-single-window-v1 (explicit --split); not comparable to walk-forward',
                       file=sys.stderr)

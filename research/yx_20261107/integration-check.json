@@ -1,0 +1,19 @@
+{
+  "created_utc": "2026-11-07T21:11:00.051088+00:00",
+  "integrated_commit": "02d00dfe5055f50559e89930a2fc2eb0f44f39ea",
+  "native_regression_tests": 65,
+  "native_regression_passed": true,
+  "concurrent_forecast_tests": 4,
+  "concurrent_forecast_passed": true,
+  "combined_observers_native_fixture": {
+    "identical_result_action_private_digests": true,
+    "forecast_samples_nonzero": true
+  },
+  "archive_sha256": "1190d7a0d80d2f9601890304bd366acf08aa62234f79d43fda66d90b1cbff403",
+  "strategy_sha256": {
+    "hybrid_mm_hb5.py": "f2747b98c75305e9d73efcecb9fdb62bce862259ee73be3e5bfa43cc7609bd58",
+    "hybrid_mm_hb8.py": "e1cfb6f564f6d8abc7ae9e4710987ee817d3d8d418a66c27240940924250c257"
+  },
+  "byte_preservation": "Original runner pnl.csv CRLF and captured historical source bytes were retained; they were not whitespace-normalized because output/source hashes are evidence.",
+  "concurrent_evidence": "Zx4 completed after Yx freeze: experiments/r2-20261107-205019z-zx4-forecast-scale/README.md. Sampled tail-scale criterion supported in 5/5 folds; no net fill-markout or causal regime claim. Its forecast observer is now on main, but Yx measured records retain their original evaluator source identity."
+}

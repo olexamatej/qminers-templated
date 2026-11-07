@@ -11,10 +11,10 @@ Stav práce přebíráme z [evidence kampaně](../../research/yx_20261107/runtim
 
 | Fáze | Stav |
 | --- | --- |
-| Příprava | Čeká |
+| Příprava | [Hotovo](../r2-20261107-201000z-ordinary-ablations/README.md) |
 | Měření | Čeká |
 | Vyhodnocení | Čeká |
-| Začlenění | Čeká |
+| Začlenění | [Začleněno](../../research/yx_20261107/CHECKPOINT.md) |
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
@@ -50,3 +50,7 @@ Not run at registration. Decision pending; no family-wide conclusion is implied 
 | UTC / attempt | Member / model / effort | Action | Outcome |
 | --- | --- | --- | --- |
 | 2026-11-07T20:48:23.639021+00:00 / registration | LufyCZ / gpt-6-astra / xhigh | Reserve user ID and freeze stated scope | not run |
+
+### Reused evidence
+
+The exact fixed HB5-R2ref freshness-off ablation is already measured as I-TIME in [ordinary ablations](../r2-20261107-201000z-ordinary-ablations/README.md): 36922 versus 32702.87 on that source/plan. This is reused historical development evidence, not a new Yx run or an independent confirmation. The rest of the delay/exemption grid is not evaluated.

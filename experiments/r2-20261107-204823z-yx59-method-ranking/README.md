@@ -11,7 +11,7 @@ Stav práce přebíráme z [evidence kampaně](../../research/yx_20261107/runtim
 
 | Fáze | Stav |
 | --- | --- |
-| Příprava | Čeká |
+| Příprava | [Běží](../../research/yx_20261107/ranking.json) |
 | Měření | Čeká |
 | Vyhodnocení | Čeká |
 | Začlenění | Čeká |
@@ -50,3 +50,7 @@ Not run at registration. Decision pending; no family-wide conclusion is implied 
 | UTC / attempt | Member / model / effort | Action | Outcome |
 | --- | --- | --- | --- |
 | 2026-11-07T20:48:23.639021+00:00 / registration | LufyCZ / gpt-6-astra / xhigh | Reserve user ID and freeze stated scope | not run |
+
+### First-tranche ranking
+
+[Evidence checkpoint and complete coverage](../../research/yx_20261107/CHECKPOINT.md). Seven main families measured; this is not the final campaign-wide ranking. Entire surfaces, paired criteria, negative results and unmeasured families are retained. Broader crash/stress/causal-regime robustness ranking is still unavailable.

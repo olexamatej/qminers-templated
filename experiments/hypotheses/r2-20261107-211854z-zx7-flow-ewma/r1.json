@@ -1,0 +1,11 @@
+{
+  "based_on_runs": [],
+  "change_reason": null,
+  "claim": "Zx7: causal own-scale normalization of unbounded flow-volume/count inputs improves complete HB8 refitting while preserving all bounded inputs.",
+  "created_utc": "2026-11-07T21:21:57.614818+00:00",
+  "id": "r2-20261107-211854z-zx7-flow-ewma",
+  "parent": null,
+  "rationale": "All signed flow inputs in the audited artifact are already tanh-bounded. Preserve those; normalize only log1p(volume1s) and the five log1p(robust trade counts) by their own time-weighted RMS with half-life120s and floor1. Refit all weights on the exact transformed online features.",
+  "revision": 1,
+  "success_criterion": "Against original fixed HB8: >=1% aggregate PnL, >=4/5 positive paired deltas, penalty no larger, worst fold no lower, drawdown deterioration<=5%. Also isolate normalization against raw Zx6-recipe refit: delta>=1% of abs(raw PnL), >=4/5 positive deltas, no higher penalty or worse worst fold. Raw refit remains rejected, not a promoted parent. Budget three remote batches (HB8 fixed, raw refit, normalized refit); no sweep."
+}

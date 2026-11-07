@@ -1,0 +1,9 @@
+test_disabled_parity_and_enabled_bounded_feature_preservation (test_hb8_flow_scale.FlowScale.test_disabled_parity_and_enabled_bounded_feature_preservation) ... ok
+test_disabled_variant_preserves_native_order_trade_trace (test_hb8_flow_scale.FlowScale.test_disabled_variant_preserves_native_order_trade_trace) ... ok
+test_exact_half_life_same_timestamp_floor_and_reset (test_hb8_flow_scale.FlowScale.test_exact_half_life_same_timestamp_floor_and_reset) ... ok
+test_recipe_is_explicit_and_source_checked (test_hb8_flow_scale.FlowScale.test_recipe_is_explicit_and_source_checked) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.070s
+
+OK

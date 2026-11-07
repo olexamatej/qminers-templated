@@ -22,7 +22,8 @@ Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky t
 | Created | 2026-11-07 20:52 UTC |
 | Parents | [HB5-R2-VOL volatility gate](../r2-20261107-202500z-hb5-vol-extension/README.md) (current R2 candidate), [HB5 loss diagnosis](../r2-20261107-185500z-vol-regime-params/README.md) |
 | Baseline | [strategies/hybrid_mm_hb5_r2vol.py](../../strategies/hybrid_mm_hb5_r2vol.py) SHA-256 `1c3f9358…a2c`: runner WF 97133 (run `20261107T203736609544Z-4c7205a264db`), local full tape 232308.75, check [3600,6000) 81452.17 |
-| Experimental code | new standalone strategy on the experiment branch (not an overlay of HB5) |
+| Experimental code | [strategy.py](strategy.py) (all flags); frozen selection [final/ifj_selected.py](final/ifj_selected.py) SHA-256 `425774f3…7823` |
+| Decision | **promote as candidate**: all pre-registered criteria pass; [strategies/insert_fair_mm.py](../../strategies/insert_fair_mm.py) is byte-identical to the frozen selection; no submission by this report (a separate user-requested submission is recorded below) |
 
 ## Pre-measurement market analysis (descriptive, market-only replay; no strategy run)
 
@@ -64,10 +65,77 @@ Done before registration with offline scripts (to be committed under `tools/`), 
 
 ## 3. Results
 
-Not run at registration.
+Not run at registration. Results below were added after measurement (2026-11-07 22:20 UTC).
+
+### Forecast (record-only replay of the strategy's own features, OLS on [60, 1350−H) s)
+
+[fit_v1.json](results/fit_v1.json). Out-of-sample corr at H = 0.5 s: 0.203 on [1350,3600) and 0.168 on [3600,6000), versus 0.136 and 0.121 without the insert features. When |pred| > 1, the realized move in the predicted direction is 1.6–1.7 ticks. H = 1 s overfits (slope 0.6). A fit on [0,3600) instead of [0,1350) gives the same late-tape corr, so the coefficients are stable. Nonlinear (GBM) and volatility-interacted fits overfit. The extended 33-feature set ([fit_v2.json](results/fit_v2.json)) raises offline corr by about 0.005–0.015 but not runner PnL.
+
+### Runner walk-forward (identical plan; 1,117 configurations across [stages 0–8](results/), all recorded)
+
+| Configuration | WF PnL | Folds | Penalty |
+| --- | ---: | --- | ---: |
+| HB5-R2-VOL baseline (re-measured) | 97133 | 29014, 25885, 13601, 13091, 15542 | 250 |
+| v1 defaults | 128713 | 28178, 46069, 22303, 14992, 17171 | 300 |
+| stage-2 best (no inside-spread improvement, 2 s gate, pull 0.45–0.6, FAIR_K 0.6) | 161931 | 29376, 49054, 33749, 24021, 25731 | 250 |
+| + gated take margin `TAKE_TH_G` 0.1 | 171682 | 31793, 51006, 40462, 23242, 25179 | 250 |
+| **selected: + `TAKE_SLIP_TH` 1.5** | **173027** | 31808, 52505, 40641, 23242, 24831 | 250 |
+| runner-up (extended features, family 2) | 171102 | 30565, 53281, 40620, 23895, 22741 | 200 |
+
+Ablations of the reference (171682, [stage 8](results/stage8.jsonl)):
+
+| Ablation | WF PnL |
+| --- | ---: |
+| No volatility gate | 130326 |
+| No insert features (refit without them) | 115227 |
+| Taker only (no quotes) | 105785 |
+| Maker only (no takes) | 91934 |
+| No forecast | 83365 |
+| Naive stale-side jump sniper (36 variants) | −0.1M to −4.7M |
+
+### Check window and full tape (cold-start continuous accounts; [results/check/](results/check/))
+
+| Strategy | Check [3600,6000) | 10-min blocks (k) | Full tape | Full penalty |
+| --- | ---: | --- | ---: | ---: |
+| HB5-R2-VOL | 81452 | 24.7, 28.4, 23.4, 4.9 | 232309 | 1147 |
+| **Selected** | **220172** | 99.0, 34.4, 39.9, 46.8 | **470459** | 917 |
+| Runner-up | 226405 | 103.8, 34.7, 39.0, 48.9 | 476522 | 750 |
+
+All ten full-tape 10-minute blocks of the selected strategy are positive (41.7, 27.1, 40.3, 64.9, 45.8, 30.5, 99.1, 34.1, 37.4, 49.4 k). Criterion outcome:
+- (a) Pass: 173027 ≥ 106846, 5/5 positive folds, penalty 250, 4/5 paired fold wins.
+- (b) Pass: check window 220172, positive and above 81452.
+- (c) Pass: full tape 470459 with penalty 917.
+
+The runner-up scores slightly higher on the check window and full tape. It is not selected because the rule uses WF only.
+
+**Exposure:** an earlier stage-2/`TAKE_TH_G` version was run on the full tape at the user's explicit request (side agent, 21:18 UTC) before this check. The check window is therefore not untouched for this family; it was never used for parameter selection.
+
+### Conclusion
+
+- **What worked:**
+  - The insert-price fair value is a robust, stable short-horizon signal.
+  - Combining prediction-driven IOC takes (the main engine, about +0.8 ticks/lot at 5 s, +2.2 while the volatility gate is on) with forecast-skewed passive quotes is nearly additive over either alone.
+  - A fast (2 s) realized-volatility gate pulls passive quotes while takes continue with a lower margin.
+- **Jumps:**
+  - The 20 large jumps are re-quotes. The stale side is cancelled over 10–30 ms, and the move does not continue afterwards.
+  - Thin visible depth predicts jump *risk* (about 20× the base rate of >10-tick moves within 0.5 s) but not direction.
+  - At the moment stale liquidity is still hittable, the forecast is not aligned with the jump, so a precise sniper was not achievable and every naive version lost heavily.
+  - The selected strategy is roughly neutral across jumps. Its largest gains come from gated takes in the volatile periods around them.
+- **Binding constraint:** 88 % of take-signal callbacks have no room inside ±100. Exceeding the band costs 10000/s, far above the ~1–2 tick/lot edge, so further gains need better recycling or a better forecast, not size.
+- **Not established:**
+  - Private-tape performance.
+  - Statistical significance on one path.
+  - Behavior if the private tape's order IDs are non-numeric (the fallback runs, with a degraded insert detector; smoke-tested).
+  - The 1M target was not reached. The team's IOC hindsight oracle reaches about 1.14M with perfect foresight; this causal strategy reaches 0.47M.
+- Runtime: about 30–40 s full tape locally, 45 MB RSS. Imports are limited to `math`, `simulator.models` and `simulator.strategy`.
 
 ## Progress
 
 | UTC / attempt | Member / model / effort | Action | Result |
 | --- | --- | --- | --- |
 | 2026-11-07 20:52 / registration | LufyCZ / claude-opus-5-5 / xhigh | Descriptive tape analysis; register hypothesis, fit window, runner protocol and criteria | not run |
+| 2026-11-07 20:58 / runner stage 0 | LufyCZ / claude-opus-5-5 / xhigh | v1 defaults vs re-measured HB5-R2-VOL on identical runner plan | v1 128713 (5/5, pen 300) vs baseline 97133 (5/5, pen 250); runs `20261107T205802568913Z-e4b979adcd9b`, `20261107T205802555155Z-97c8fac226ad` |
+| 2026-11-07 21:00–21:45 / runner stages 1–5 | LufyCZ / claude-opus-5-5 / xhigh | 111 + 320 + 26 + 26 + 260 configurations ([results/](results/)); flags: thin-book gate, separate take horizons, inventory skew, reduce-only gate, gated take margin, take slip, naive jump sniper | Plateau 170–173k WF; `TAKE_TH_G 0.1` +9.7k; naive sniper −0.1M to −4.7M (precision impossible: forecast not aligned with jump direction at the snipe moment); thin gate, inventory skew, reduce-only gated quotes, other horizons do not help. 8 stage-5 submits failed with HTTP 429 |
+| 2026-11-07 21:18 / user-requested full tape + arena submission (side agent) | LufyCZ / claude-opus-5-5 / xhigh | Full continuous tape at the user's explicit request (exposes [3600,6000) for these configs) and submission `175d5a58-6e7b-48dd-bab4-d80b95b9c872` | 432116 (stage-2 best) / 469088 (+`TAKE_TH_G` 0.1), every 10-min block positive; see [submission/](submission/) and [results/full/](results/full/) |
+| 2026-11-07 21:45 / offline diagnostics | LufyCZ / claude-opus-5-5 / xhigh | Extended linear features, GBM, insert subgroups, vol-interacted forecast, take-room binding | 88 % of take-signal callbacks have no band room; gated takes +2.19 ticks/lot at 5 s vs +0.81; GBM and vol interactions overfit; extra linear features +0.012 WF corr. Work continues |
+| 2026-11-07 21:50–22:20 / stages 6–8, selection, check, promotion | LufyCZ / claude-opus-5-5 / xhigh | Wide gated quoting, rate-limited retries, extended 33-feature forecast (72 configs), ablations; frozen selection and runner-up on check window and full tape; compliance scan | Selected 173027 WF / 220172 check / 470459 full; all criteria pass; promoted as `strategies/insert_fair_mm.py` (candidate) |

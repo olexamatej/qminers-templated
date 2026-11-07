@@ -34,8 +34,9 @@ class EvaluationSpec(Record):
     initial_train_fraction: float = Field(default=0.375, gt=0, lt=1)
     training_window_us: int | None = Field(default=None, gt=0)
     embargo_us: int = Field(default=0, ge=0)
-    fit: Literal['auto', 'fixed', 'hb25-ols-v1'] = 'auto'
+    fit: Literal['auto', 'fixed', 'hb25-ols-v1', 'hb8-ols-v1', 'hb8-flow-ewma-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2'] = 'auto'
     observe_execution: bool = False
+    observe_forecast: bool = False
     # Required for explicitly frozen learned models; no coefficient-OOS claim.
     model_available_us: int = Field(default=0, ge=0)
 
@@ -54,6 +55,12 @@ def make_plan(dataset, spec):
 
 def resolve_fit(source, spec):
     """Recognize the existing HB25 contract; arbitrary learned models need a recipe."""
+    if spec.fit in ('hb8-ols-v1', 'hb8-flow-ewma-v1'):
+        from .hb8 import validate_source
+        if spec.protocol != PROTOCOL:
+            raise ValueError('HB8 full-prefix feature history supports expanding fits only')
+        validate_source(source, spec.fit)
+        return spec.fit
     from .hb25 import FEATURES
     tree = ast.parse(source)
     features_method = next((n for n in ast.walk(tree)
@@ -66,7 +73,7 @@ def resolve_fit(source, spec):
     if spec.fit != 'auto':
         if spec.fit == 'fixed' and declared is not None and not spec.model_available_us:
             raise ValueError('A fixed learned model needs --model-available-us provenance')
-        if spec.fit == 'hb25-ols-v1' and tuple(declared or ()) != FEATURES:
+        if spec.fit in ('hb25-ols-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2') and tuple(declared or ()) != FEATURES:
             raise ValueError('HB25 fitter requires the exact supported 25-feature contract')
         if spec.fit == 'fixed':
             return spec.fit
@@ -77,7 +84,7 @@ def resolve_fit(source, spec):
     expected = '620bbb2752228f7b03c64c9d2fda6878b9c01de52d7749df03badff790e5e06f'
     if features_method is None or hashlib.sha256(ast.dump(features_method, include_attributes=False).encode()).hexdigest() != expected:
         raise ValueError('HB25 feature computation changed; update and verify its training adapter')
-    return 'hb25-ols-v1'
+    return spec.fit if spec.fit in ('hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2') else 'hb25-ols-v1'
 
 
 def run_evaluation(store, *, config, attribution, spec=None, timeout=900, fold_workers=None):
@@ -90,8 +97,12 @@ def run_evaluation(store, *, config, attribution, spec=None, timeout=900, fold_w
     dataset = store.dataset(candidate.dataset)
     folds = make_plan(dataset, spec)
     fit = resolve_fit(relative_file(store.root, candidate.strategy).read_text(), spec)
-    if fit == 'hb25-ols-v1' and any(k in candidate.params for k in ('COEF', 'INTERCEPT', 'COEF2')):
+    if fit in ('hb25-ols-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2') and any(k in candidate.params for k in ('COEF', 'INTERCEPT', 'COEF2')):
         raise ValueError('HB25 fitting conflicts with explicit coefficient overrides')
+    if fit in ('hb8-ols-v1', 'hb8-flow-ewma-v1'):
+        from .hb8 import ARTIFACT_FIELDS
+        if any(k in candidate.params for k in (*ARTIFACT_FIELDS, 'USE_R', 'USE_U', 'COEF2')):
+            raise ValueError('HB8 fitting conflicts with explicit learned-parameter overrides')
     # Check before allocating an attempt: old candidate bundles must be recaptured.
     for name, expected in candidate.source_sha256.items():
         if digest(relative_file(store.root, name)) != expected:
@@ -198,7 +209,7 @@ def _run_fold(index):
     strategy = load_strategy_from_file(candidate.strategy, parameters=candidate.params)
     started = time.perf_counter()
     fit_cache = {'status': 'not-required'}
-    if plan['fit'] == 'hb25-ols-v1':
+    if plan['fit'] in ('hb25-ols-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2'):
         if tuple(strategy.FEATS) != hb25.FEATURES or getattr(strategy, 'COEF2', None) is not None:
             raise ValueError('HB25 fitting requires unchanged feature order and no second forecast')
         fitted_path, fit_cache = materialize('hb25-fit',
@@ -208,15 +219,32 @@ def _run_fold(index):
             publish(target / 'fit.json', (fitted_path / 'fit.json').read_bytes())
         fitted = read_json(target / 'fit.json')
         strategy.COEF, strategy.INTERCEPT = tuple(fitted['coef']), fitted['intercept']
+    elif plan['fit'] in ('hb8-ols-v1', 'hb8-flow-ewma-v1'):
+        from . import hb8
+        fitted_path, fit_cache = materialize('hb8-fit',
+            {'training': fingerprint(context['training_inputs']), 'fold': fold.to_dict()},
+            lambda output: hb8.fit(fold, context['cache'], output, plan['fit']), fallback=target)
+        if fitted_path != target:
+            publish(target / 'fit.json', (fitted_path / 'fit.json').read_bytes())
+        hb8.apply(strategy, read_json(target / 'fit.json'))
     else:
         publish(target / 'fit.json', json_bytes({'mode': 'fixed',
                 'model_available_us': plan['model_available_us'], 'coefficient_oos_claim': False}))
+    if plan['fit'] in ('hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2'):
+        from . import tox
+        toxicity = (tox.fit_v2 if plan['fit'] == 'hb25-ols-v1+tox-v2' else tox.fit)(fold, context['cache'], target)
+        for key in ('coef', 'intercept', 'mu', 'sd', 'tau'):
+            setattr(strategy, 'TOX_' + key.upper(), toxicity[key])
     engine = ExchangeSimulator(strategy, config)
     fit_seconds = time.perf_counter() - started
     observer = None
     if plan['requested_spec'].get('observe_execution', False):
         from .execution_observer import ExecutionObserver
         observer = ExecutionObserver(strategy)
+    forecast = None
+    if plan['requested_spec'].get('observe_forecast', False):
+        from .forecast_observer import ForecastObserver
+        forecast = ForecastObserver(strategy, fold.validation)
     started = time.perf_counter()
     result = engine.run(context['data_path'], start_us=fold.validation[0], end_us=fold.validation[1])
     replay_seconds = time.perf_counter() - started
@@ -245,6 +273,11 @@ def _run_fold(index):
                 'run': context['request_id'], 'fold': fold.fold, 'score_interval_us': fold.validation,
                 'source_sha256': candidate.source_sha256}))
         row['output_sha256']['execution.json'] = digest(target / 'execution.json')
+    if forecast is not None:
+        publish(target / 'forecast.json', json_bytes({**forecast.result(),
+                'run': context['request_id'], 'fold': fold.fold, 'score_interval_us': fold.validation,
+                'source_sha256': candidate.source_sha256}))
+        row['output_sha256']['forecast.json'] = digest(target / 'forecast.json')
     publish(target / 'outcome.json', json_bytes({'status': 'completed', **row}))
     publish(target / 'performance.json', json_bytes({'fit_seconds': fit_seconds,
             'replay_seconds': replay_seconds, 'fit_cache': fit_cache}))
@@ -272,7 +305,7 @@ def worker(request_path, data_path, logs):
     cache = Path(logs) / 'training'
     caches = {'native': {'status': 'managed-by-build-native'}}
     training_inputs = None
-    if plan['fit'] == 'hb25-ols-v1':
+    if plan['fit'] in ('hb25-ols-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2'):
         end_us = max(hi for f in folds for lo, hi in f.training)
         toolchain_inputs = None
         if 'build_native.py' in candidate.source_sha256:
@@ -288,6 +321,22 @@ def worker(request_path, data_path, logs):
         started = time.perf_counter()
         cache, caches['training'] = materialize('hb25-training', training_inputs,
             lambda target: hb25.prepare(Path(data_path), target, end_us), fallback=cache)
+        seconds['prepare'] = time.perf_counter() - started
+    elif plan['fit'] in ('hb8-ols-v1', 'hb8-flow-ewma-v1'):
+        from . import hb8
+        start_us = min(lo for f in folds for lo, hi in f.training)
+        end_us = max(hi for f in folds for lo, hi in f.training)
+        toolchain_inputs = None
+        if 'build_native.py' in candidate.source_sha256:
+            from build_native import toolchain
+            toolchain_inputs = toolchain()
+        training_inputs = {'dataset': request['dataset']['id'], 'start_us': start_us, 'end_us': end_us,
+            'recipe': plan['fit'], 'backend': request['expected_backend'], 'toolchain': toolchain_inputs,
+            'environment': request['environment'], 'python': sys.version,
+            'sources': candidate.source_sha256, 'params': candidate.params, 'seed': candidate.seed}
+        started = time.perf_counter()
+        cache, caches['training'] = materialize('hb8-training', training_inputs,
+            lambda target: hb8.prepare(Path(data_path), target, start_us, end_us, candidate, plan['fit']), fallback=cache)
         seconds['prepare'] = time.perf_counter() - started
     config = SimulationConfig(public_depth=20, order_accept_delay_ms=5, max_position=100,
                               max_potential_position=1000, position_breach_penalty_per_second=10000.)
