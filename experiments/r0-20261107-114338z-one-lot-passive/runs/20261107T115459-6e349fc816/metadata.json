@@ -1,0 +1,10 @@
+{
+  "trader": "metju",
+  "trader_class": "PassiveMaker",
+  "data_file": "/tmp/qminers-r0-20261107-114338z-one-lot-passive/logs/20261107T115459-6e349fc816/prefix.csv",
+  "latency": 0.005,
+  "position_limit": 100,
+  "max_potential_position": 1000,
+  "position_breach_penalty_per_second": 10000.0,
+  "run_timestamp": "2026-11-07T12:54:59.734376"
+}

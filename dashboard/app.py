@@ -98,6 +98,20 @@ class Api:
         return self._logs[key]
 
     # -- views -----------------------------------------------------------------------
+    def author(self, run):
+        """Who did the run: its own recorded attribution, else the experiment's backfilled entry (may be a guess)."""
+        recorded = run.request.get('attribution')
+        if isinstance(recorded, dict):
+            entry, estimated = recorded, False
+        else:
+            entries = self.sources.backfilled_attribution().get(run.request.get('hypothesis', {}).get('id'))
+            if not entries:
+                return None
+            entry = entries[0]
+            estimated = entry.get('confidence') == 'guess'
+        return {'member': entry.get('member'), 'model': entry.get('model'),
+                'reasoning_effort': entry.get('reasoning_effort'), 'estimated': estimated}
+
     def summary(self, run, with_curve=True):
         candidate = run.request.get('candidate', {})
         hypothesis = run.request.get('hypothesis', {})
@@ -105,7 +119,7 @@ class Api:
         return {
             'id': run.id, 'name': run_name(run), 'candidate': candidate.get('candidate'),
             'experiment': hypothesis.get('id'), 'revision': candidate.get('hypothesis_revision'),
-            'claim': hypothesis.get('claim'), 'split': run.split, 'status': run.status,
+            'claim': hypothesis.get('claim'), 'author': self.author(run), 'split': run.split, 'status': run.status,
             'created': run.request.get('created_utc'), 'params': candidate.get('params', {}),
             'strategy': candidate.get('strategy'), 'metrics': run.metrics,
             'note': {'conclusion': note['conclusion'], 'text': note['text']} if note else None,

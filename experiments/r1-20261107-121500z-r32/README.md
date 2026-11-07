@@ -25,15 +25,22 @@ Obchodní politika nebo její parametrická varianta. Přesný původní postup,
 
 ## Výsledky a závěr
 
-<!-- alignment-evidence:begin -->
-Aktuální společné vyhodnocení 7. 11. 2026; původní hypotéza a všechny historické výsledky zůstávají v nezměněném archivu.
+<!-- train-eval-canonical:begin -->
+Aktuální kanonické TRAIN → EVAL vyhodnocení; historické alternativy jsou archivované.
 
-Nový stav: **completed**. Retrospektivní train ablace osmi kontrol/variant; nejde o factorial rozklad kombinované strategie ani unseen důkaz. Autoritativní r32-v2.json opravuje textový popis OFI okna na100ms; původní receipt zůstává neměnný.
+Typ: `retrospective-ablation`; kandidát: `N/A`; parametry `{}`.
 
-Důkaz: [r32-v2.json](../../research/experiment_alignment_20261107/risk-checks/20261107T133411022787Z-a47cb2b24790/r32-v2.json).
+| Část | Stav / konkrétní důkaz | PnL | DD sampled | Penalty | Fills ID / matche / lots | Koncová I | Runtime s |
+| --- | --- | ---: | ---: | ---: | --- | ---: | ---: |
+| TRAIN | [completed](../../research/experiment_alignment_20261107/risk-checks/20261107T133411022787Z-a47cb2b24790/r32-v2.json) | N/A | N/A | N/A | N/A / N/A / N/A | N/A | N/A |
+| EVAL | [completed](../../research/train_eval_20261107/risk-eval/20261107T135837269017Z-95d4a9c398db/r32.json) | N/A | N/A | N/A | N/A / N/A / N/A | N/A | N/A |
 
-Společné podmínky, definice metrik a omezení: [úplný audit](../../research/experiment_alignment_20261107/REPORT.cs.md). Train evidence není unseen výhoda, významnost ani nové povýšení.
-<!-- alignment-evidence:end -->
+Obě pevná okna byla skutečně vyhodnocena; analytické metriky jsou v odkazovaných receipts. N/A v tradingových sloupcích neznamená nulové PnL.
+
+- Intentional treatment differences; not pooled with common 5 ms strategy cohort. R32 is retrospective, not factorial attribution.
+
+[Úplné metriky a evidence všech 78 ID](../../research/train_eval_20261107/results.json) · [Společný přehled](../../research/train_eval_20261107/README.md). EVAL je `[7200,9600)` s; žádný reserved TEST. Historický full-tape přístup je doložen, nejde o unseen garanci.
+<!-- train-eval-canonical:end -->
 
 ## Historie a důkazy
 
@@ -46,6 +53,8 @@ Společné podmínky, definice metrik a omezení: [úplný audit](../../research
 ## Aktuální stav a uložené běhy
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Kdo / model / reasoning effort: Dominik Huml · gpt-6.1-sol · high (odhad). Zpětně doplněno v [attribution.json](../attribution.json): Campaign experiment without a recorded delegate; coordinator model and effort assumed.
 
 Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_20261107/runtime.json).
 

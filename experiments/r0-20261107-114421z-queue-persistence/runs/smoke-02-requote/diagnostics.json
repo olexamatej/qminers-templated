@@ -1,0 +1,93 @@
+{
+  "quoted_order_us": 60000,
+  "pnl_per_quoted_order_second": 0.0,
+  "last_observed_queue_bucket_us": {
+    "front": 0,
+    "back": 40000,
+    "unknown": 20000
+  },
+  "counts": {
+    "sends": 3,
+    "cancel_requests": 1,
+    "cancel_confirmations": 1,
+    "cancel_failures": 0,
+    "modify_requests": 0,
+    "modify_confirmations": 0,
+    "modify_failures": 0,
+    "send_rejections": 0,
+    "fill_matches": 0,
+    "queue_observations": 15,
+    "unknown_observations": 4
+  },
+  "quotes": {
+    "u000000001": {
+      "accepted_us": 7000,
+      "end_us": 16000,
+      "filled_quantity": 0,
+      "entry_queue": {
+        "market_ahead": 8,
+        "market_behind": 7,
+        "total_ahead": 8
+      },
+      "entry_observed_us": 8000,
+      "entry_observation_delay_us": 1000,
+      "right_censored": false,
+      "terminal_status": "canceled"
+    },
+    "u000000002": {
+      "accepted_us": 7000,
+      "end_us": 40000,
+      "filled_quantity": 0,
+      "entry_queue": {
+        "market_ahead": 20,
+        "market_behind": 0,
+        "total_ahead": 20
+      },
+      "entry_observed_us": 8000,
+      "entry_observation_delay_us": 1000,
+      "right_censored": true
+    },
+    "u000000003": {
+      "accepted_us": 22000,
+      "end_us": 40000,
+      "filled_quantity": 0,
+      "entry_queue": {
+        "market_ahead": 4,
+        "market_behind": 0,
+        "total_ahead": 4
+      },
+      "entry_observed_us": 40000,
+      "entry_observation_delay_us": 18000,
+      "right_censored": true
+    }
+  },
+  "matches": [],
+  "markout_missing": 0,
+  "bucket_markouts": {
+    "front": {
+      "matches": 0,
+      "missing": 0,
+      "measured_quantity": 0,
+      "mean_markout_ticks": null
+    },
+    "back": {
+      "matches": 0,
+      "missing": 0,
+      "measured_quantity": 0,
+      "mean_markout_ticks": null
+    },
+    "unknown": {
+      "matches": 0,
+      "missing": 0,
+      "measured_quantity": 0,
+      "mean_markout_ticks": null
+    }
+  },
+  "markout_horizon_us": 10000,
+  "maker_taker_quantity": {
+    "maker_quantity": 0,
+    "taker_quantity": 0
+  },
+  "queue_interpretation": "last public observation; may be stale within a sweep",
+  "cli_result_parity": true
+}

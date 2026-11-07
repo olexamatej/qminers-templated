@@ -129,6 +129,25 @@ class Sources:
         self.base = self.root / 'experiments'
         self.logs_roots = tuple(Path(p).absolute() for p in logs_roots)
         self.errors = []
+        self._backfill = None
+
+    def backfilled_attribution(self):
+        """experiments/attribution.json: per experiment, who did work recorded before runs captured it.
+
+        Cached on file identity, so a deploy that rewrites the file is picked up without a restart."""
+        path = self.base / 'attribution.json'
+        try:
+            info = path.stat()
+        except OSError:
+            return {}
+        identity = (info.st_mtime_ns, info.st_size)
+        if self._backfill is None or self._backfill[0] != identity:
+            try:
+                self._backfill = (identity, read_json(path))
+            except (ValueError, OSError) as error:
+                self.errors.append(f'attribution.json: {error}')
+                self._backfill = (identity, {})
+        return self._backfill[1]
 
     def datasets(self):
         result = {}
@@ -287,7 +306,8 @@ class Sources:
         return result
 
     def log_paths(self, run):
-        paths = [self.root / 'logs' / 'experiments' / run.id]
+        # Committed curves (pnl.csv + fills.csv) of pinned baselines come first, so every checkout has them.
+        paths = [self.base / 'baseline-curves' / run.id, self.root / 'logs' / 'experiments' / run.id]
         command = run.request.get('worker_command', [])
         if isinstance(command, list) and command and isinstance(command[-1], str) and Path(command[-1]).is_absolute():
             path = Path(command[-1])
@@ -322,7 +342,8 @@ class Sources:
                     raise ValueError('Fill účetnictví nesouhlasí')
                 result.update(status='ověřeno', pnl=pnl, fills=fills)
                 return result
-            except FileNotFoundError:
+            except (FileNotFoundError, NotADirectoryError):
+                # A worker path from another machine (e.g. /home/... on macOS) is simply absent here.
                 continue
             except (ValueError, OSError, KeyError, TypeError, UnicodeError) as error:
                 result['status'] = str(error)
@@ -357,6 +378,21 @@ class Sources:
             previous = timestamp
             result.append(value)
         return result
+
+    def pinned_baselines(self):
+        """Team-declared reference run per dataset and split: {dataset: {split: run_id}}.
+
+        The dashboard shows it as the default baseline; a missing file means no default.
+        """
+        try:
+            value = read_json(self.base / 'baselines.json')
+            return {dataset: {split: checked_id(run) for split, run in splits.items()}
+                    for dataset, splits in value.items() if isinstance(splits, dict)}
+        except FileNotFoundError:
+            return {}
+        except (ValueError, OSError, AttributeError) as error:
+            self.errors.append(f'baselines.json nelze načíst: {error}')
+            return {}
 
     def hypotheses(self):
         result = []

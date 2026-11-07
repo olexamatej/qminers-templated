@@ -1,0 +1,16 @@
+test_labels_at_block_and_train_boundaries_are_purged (test_analysis.CausalGridAnalysisTests.test_labels_at_block_and_train_boundaries_are_purged) ... ok
+test_missingness_flag_must_match_value_and_input_order_is_preserved (test_analysis.CausalGridAnalysisTests.test_missingness_flag_must_match_value_and_input_order_is_preserved) ... ok
+test_missingness_is_reported_without_backfill (test_analysis.CausalGridAnalysisTests.test_missingness_is_reported_without_backfill) ... ok
+test_prefix_source_is_allowed_but_train_suffix_is_rejected (test_analysis.CausalGridAnalysisTests.test_prefix_source_is_allowed_but_train_suffix_is_rejected) ... ok
+test_returns_and_acf_use_exact_targets_and_report_pair_counts (test_analysis.CausalGridAnalysisTests.test_returns_and_acf_use_exact_targets_and_report_pair_counts) ... ok
+test_source_after_grid_is_rejected (test_analysis.CausalGridAnalysisTests.test_source_after_grid_is_rejected) ... ok
+test_adapter_rejects_nonfinite_values_and_unknown_flag_encodings (test_measure.D02AdapterTests.test_adapter_rejects_nonfinite_values_and_unknown_flag_encodings) ... ok
+test_maps_timestamps_features_and_empty_cell_missingness (test_measure.D02AdapterTests.test_maps_timestamps_features_and_empty_cell_missingness) ... ok
+test_reader_rejects_truncated_rows_without_confusing_them_for_empty_cells (test_measure.D02AdapterTests.test_reader_rejects_truncated_rows_without_confusing_them_for_empty_cells) ... ok
+test_reader_requires_the_exact_declared_column_order (test_measure.D02AdapterTests.test_reader_requires_the_exact_declared_column_order) ... ok
+test_side_missing_flags_must_match_price_cells (test_measure.D02AdapterTests.test_side_missing_flags_must_match_price_cells) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.003s
+
+OK

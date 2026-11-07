@@ -1,0 +1,284 @@
+[
+  {
+    "suite": "experiments__r1-20261107-125300z-alpha-mm-combos",
+    "tests": 2,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "experiments__r1-20261107-121500z-s12",
+    "tests": 9,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "experiments__r0-20261107-115523z-risk-ioc-valve",
+    "tests": 12,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "experiments__r0-20261107-114338z-one-lot-passive",
+    "tests": 5,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "experiments__r1-20261107-121500z-s14",
+    "tests": 6,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "experiments__r1-20261107-121500z-t18",
+    "tests": 16,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "experiments__r1-20261107-121500z-d06",
+    "tests": 11,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "experiments__r1-20261107-121500z-s11",
+    "tests": 15,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "experiments__r0-20261107-123500z-qas-inventory-price",
+    "tests": 18,
+    "skips": 1,
+    "summary": "OK (skipped=1)"
+  },
+  {
+    "suite": "experiments__r1-20261107-121500z-s15",
+    "tests": 7,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "experiments__r0-20261107-115523z-inventory-participation",
+    "tests": 12,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "experiments__r1-20261107-121500z-d08",
+    "tests": 20,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "experiments__r0-20261107-114016z-validation-harness",
+    "tests": 5,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "experiments__r0-20261107-114338z-market-trade-flow",
+    "tests": 10,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "experiments__r0-20261107-123500z-qas-alpha-price",
+    "tests": 18,
+    "skips": 1,
+    "summary": "OK (skipped=1)"
+  },
+  {
+    "suite": "experiments__r1-20261107-121500z-s16",
+    "tests": 7,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "experiments__r1-20261107-121500z-r31",
+    "tests": 24,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "experiments__r1-20261107-121500z-r29",
+    "tests": 5,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "experiments__r0-20261107-114421z-queue-persistence",
+    "tests": 8,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "experiments__r1-20261107-121500z-t22",
+    "tests": 16,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "experiments__r0-20261107-123500z-glft-correctness-audit",
+    "tests": 4,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "experiments__r1-20261107-121500z-d05__tests",
+    "tests": 2,
+    "skips": 0,
+    "summary": "FAILED (errors=2)"
+  },
+  {
+    "suite": "experiments__r0-20261107-114421z-queue-conditioned-cancel",
+    "tests": 11,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "experiments__r1-20261107-121500z-d03",
+    "tests": 17,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "finalization_tools",
+    "tests": 4,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "experiments__r0-20261107-114338z-qi-withdrawal",
+    "tests": 7,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "experiments__r1-20261107-125300z-ridge-mid-signal",
+    "tests": 4,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "experiments__r0-20261107-115523z-size-robustness",
+    "tests": 12,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "experiments__r1-20261107-121500z-t21",
+    "tests": 20,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "experiments__r1-20261107-121500z-r30",
+    "tests": 7,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "experiments__r0-20261107-114016z-order-lifecycle",
+    "tests": 16,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "experiments__r1-20261107-121500z-t23",
+    "tests": 19,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "experiments__r1-20261107-121500z-t17",
+    "tests": 2,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "experiments__r1-20261107-121500z-t20",
+    "tests": 20,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "experiments__r0-20261107-114338z-l1-ofi",
+    "tests": 10,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "experiments__r1-20261107-130600z-queue-mm__research",
+    "tests": 11,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "tests",
+    "tests": 148,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "experiments__r1-20261107-121500z-t24",
+    "tests": 25,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "experiments__r1-20261107-121500z-s13",
+    "tests": 6,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "experiments__r0-20261107-115622z-cost-gated-ioc",
+    "tests": 12,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "experiments__r1-20261107-131000z-modify-shrink-pull",
+    "tests": 4,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "experiments__r1-20261107-121500z-s10",
+    "tests": 6,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "experiments__r0-20261107-115523z-inventory-price-skew",
+    "tests": 12,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "d05-correct-invocation",
+    "tests": 14,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "experiments__r1-20261107-121500z-d07",
+    "tests": 10,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "experiments__r1-20261107-121500z-s09",
+    "tests": 20,
+    "skips": 0,
+    "summary": "OK"
+  },
+  {
+    "suite": "experiments__r1-20261107-121500z-d04",
+    "tests": 4,
+    "skips": 0,
+    "summary": "OK"
+  }
+]

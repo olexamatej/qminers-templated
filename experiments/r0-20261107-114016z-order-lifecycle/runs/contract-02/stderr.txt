@@ -1,0 +1,19 @@
+test_activatable_passive_and_ioc_policy (__main__.LifecycleTests.test_activatable_passive_and_ioc_policy) ... ok
+test_bounded_active_map_and_terminal_cleanup (__main__.LifecycleTests.test_bounded_active_map_and_terminal_cleanup) ... ok
+test_cutoff_unknown_then_reappears_without_release (__main__.LifecycleTests.test_cutoff_unknown_then_reappears_without_release) ... ok
+test_empty_ioc_residual_frees_slot_and_can_send_again (__main__.LifecycleTests.test_empty_ioc_residual_frees_slot_and_can_send_again) ... ok
+test_fill_during_cancel_latency_and_late_rejection (__main__.LifecycleTests.test_fill_during_cancel_latency_and_late_rejection) ... ok
+test_fill_during_modify_latency_has_no_private_rejection (__main__.LifecycleTests.test_fill_during_modify_latency_has_no_private_rejection) ... ok
+test_identical_partial_matches_and_final_fill (__main__.LifecycleTests.test_identical_partial_matches_and_final_fill) ... ok
+test_large_gap_private_ready_time_before_public (__main__.LifecycleTests.test_large_gap_private_ready_time_before_public) ... ok
+test_modify_confirmed_preserves_fifo (__main__.LifecycleTests.test_modify_confirmed_preserves_fifo) ... ok
+test_modify_partial_race_reject_retains_residual_then_cancel (__main__.LifecycleTests.test_modify_partial_race_reject_retains_residual_then_cancel) ... ok
+test_new_send_rejection (__main__.LifecycleTests.test_new_send_rejection) ... ok
+test_partial_ioc_residual_then_second_trade_and_eof (__main__.LifecycleTests.test_partial_ioc_residual_then_second_trade_and_eof) ... ok
+test_sequential_sends_existing_room_and_both_sides (__main__.LifecycleTests.test_sequential_sends_existing_room_and_both_sides) ... ok
+test_standalone_shape (__main__.LifecycleTests.test_standalone_shape) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.027s
+
+OK

@@ -5,6 +5,8 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
+Kdo / model / reasoning effort: neuvedeno.
+
 Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_20261107/runtime.json).
 
 | Fáze | Stav |
@@ -16,12 +18,12 @@ Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_2
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
-| Běh | Kandidát | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
-| --- | --- | --- | --- | ---: | ---: | ---: |
-| [20261107T135924395456Z-6f296d7bfd08](../runs/20261107T135924395456Z-6f296d7bfd08/outcome.json) | r1-20261107-135748z-c004-standalone-C001 | 362e8208 / train | Selhalo | — | — | — |
-| [20261107T135924446604Z-b59bc78f3cd2](../runs/20261107T135924446604Z-b59bc78f3cd2/outcome.json) | r1-20261107-135748z-c004-standalone-C002 | 362e8208 / train | Selhalo | — | — | — |
-| [20261107T140211006308Z-c500ada30b9a](../runs/20261107T140211006308Z-c500ada30b9a/outcome.json) | r1-20261107-135748z-c004-standalone-C001 | 362e8208 / train | Dokončeno | 87906 | 107 | 0 |
-| [20261107T140312728279Z-6df9a2989470](../runs/20261107T140312728279Z-6df9a2989470/outcome.json) | r1-20261107-135748z-c004-standalone-C002 | 362e8208 / train | Dokončeno | 71439 | 120 | 0 |
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T135924395456Z-6f296d7bfd08](../runs/20261107T135924395456Z-6f296d7bfd08/outcome.json) | r1-20261107-135748z-c004-standalone-C001 | — | 362e8208 / train | Selhalo | — | — | — |
+| [20261107T135924446604Z-b59bc78f3cd2](../runs/20261107T135924446604Z-b59bc78f3cd2/outcome.json) | r1-20261107-135748z-c004-standalone-C002 | — | 362e8208 / train | Selhalo | — | — | — |
+| [20261107T140211006308Z-c500ada30b9a](../runs/20261107T140211006308Z-c500ada30b9a/outcome.json) | r1-20261107-135748z-c004-standalone-C001 | — | 362e8208 / train | Dokončeno | 87906 | 107 | 0 |
+| [20261107T140312728279Z-6df9a2989470](../runs/20261107T140312728279Z-6df9a2989470/outcome.json) | r1-20261107-135748z-c004-standalone-C002 | — | 362e8208 / train | Dokončeno | 71439 | 120 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -68,4 +70,4 @@ Lot10 zachoval 81.27% PnL lot20. PnL kleslo o16 467 (18.73%), objem o12.40%; sam
 - Ověření: AST shoda policy kromě dvou defaultů; import a no-arg konstrukce; dva skutečné nativní TRAIN replaye; strict compare s přesným kontextem; account/fill/cancel/remaining reconciliation a audit každého sendu. Široké starší testy nebyly opakovány.
 - Native moduly byly ověřeny proti neměnnému A014 snapshotu a zkopírovány pouze do ignorované části tohoto worktree. Sdílená `.venv` se používala pro čtení, bez uv sync, instalace nebo rebuild na main.
 - První dva starty byly přerušeny koordinátorem po zjištění souběžných replayů: exit130, bez úspěšného outcome/PnL tvrzení. Pokusy jsou v trackeru zachovány. Následné úspěšné běhy proběhly sériově s nice19 a jedním compute threadem.
-- Změny a registry zůstávají pouze na lokální větvi `research/round1-dag-execution-20261107`; main, běhy druhého vlákna a jeho reporty nebyly tímto doplňkem měněny. Žádný nový eval/validation/test, submission ani push.
+- Při dokončení měření změny a registry zůstaly na lokální větvi `research/round1-dag-execution-20261107`. Uživatel následně výslovně autorizoval sloučení přes --no-ff a push do main. Běhy druhého vlákna ani jeho prostředí nebyly měněny. Žádný nový eval/validation/test ani submission.

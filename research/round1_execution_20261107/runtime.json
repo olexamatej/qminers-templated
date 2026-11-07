@@ -1678,7 +1678,7 @@
       "state": "integrated",
       "valid": true,
       "evidence": "experiments/r1-20261107-135748z-c004-standalone/summary.json",
-      "scope": "local worktree commit only; no main integration requested"
+      "scope": "main integration explicitly authorized by subsequent user request"
     }
   },
   "environment": {
@@ -1810,6 +1810,11 @@
     ],
     "summary": "experiments/r1-20261107-135748z-c004-standalone/summary.json",
     "delivery": "strategies/inventory_market_maker_cap20.py",
-    "decision": "retain C004 lot20; standalone verified, lot10 sensitivity documented"
+    "decision": "retain C004 lot20; standalone verified, lot10 sensitivity documented",
+    "publication": {
+      "user_authorized": true,
+      "target": "main",
+      "method": "--no-ff merge and normal push; no squash/rebase/force"
+    }
   }
 }

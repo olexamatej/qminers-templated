@@ -1,0 +1,269 @@
+{
+  "comparison_scope": "Same native5ms engine/account as common eval cohort; size/risk treatments explicit; all variants reported",
+  "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+  "interval_us": [
+    7200000000,
+    9600000000
+  ],
+  "plan_sha256": "68f1bc161d0855f1b53c9685eb560000ad75d835cb410a1542efe40fe37228e3",
+  "retrospective": true,
+  "rows": [
+    {
+      "candidate": "r1-20261107-132300z-alignment-A008",
+      "delta_pnl": 0.0,
+      "mechanism": "T18 market-only touch quotes, lot1 cap20 refresh100ms",
+      "metrics": {
+        "abs_inventory_q50": 8,
+        "abs_inventory_q68": 11,
+        "abs_inventory_q95": 18,
+        "abs_inventory_q997": 20,
+        "breach_penalty": 0.0,
+        "cash": -118755,
+        "closed_position_cycles": 164,
+        "drawdown_sampled": 398.0,
+        "fills": 5876,
+        "inventory": 12,
+        "mark_price": 10003.0,
+        "own_fill_events": 5876,
+        "pnl": 1281.0,
+        "pnl_se": 497.5095289970525,
+        "terminal_markout": 120036.0,
+        "traded_volume": 5876
+      },
+      "params": {
+        "position_limit": 20,
+        "quantity": 1,
+        "quote_offset": 0,
+        "refresh_us": 100000
+      },
+      "pnl_per_traded_lot": 0.21800544588155207,
+      "run": "20261107T134802218153Z-d1f47579ddbd",
+      "treatment": "control"
+    },
+    {
+      "candidate": "r1-20261107-132300z-alignment-A009",
+      "delta_pnl": -312.0,
+      "mechanism": "one tick outward on both sides instead of zero",
+      "metrics": {
+        "abs_inventory_q50": 9,
+        "abs_inventory_q68": 11,
+        "abs_inventory_q95": 17,
+        "abs_inventory_q997": 20,
+        "breach_penalty": 0.0,
+        "cash": -139073,
+        "closed_position_cycles": 15,
+        "drawdown_sampled": 249.0,
+        "fills": 898,
+        "inventory": 14,
+        "mark_price": 10003.0,
+        "own_fill_events": 898,
+        "pnl": 969.0,
+        "pnl_se": 481.72558538689526,
+        "terminal_markout": 140042.0,
+        "traded_volume": 898
+      },
+      "params": {
+        "position_limit": 20,
+        "quantity": 1,
+        "quote_offset": 1,
+        "refresh_us": 100000
+      },
+      "pnl_per_traded_lot": 1.0790645879732739,
+      "run": "20261107T134814724193Z-95438ea88f7f",
+      "treatment": "quote_offset"
+    },
+    {
+      "candidate": "r1-20261107-132300z-alignment-A010",
+      "delta_pnl": -416.0,
+      "mechanism": "outward skew one tick per five lots of same-side inventory",
+      "metrics": {
+        "abs_inventory_q50": 3,
+        "abs_inventory_q68": 3,
+        "abs_inventory_q95": 5,
+        "abs_inventory_q997": 7,
+        "breach_penalty": 0.0,
+        "cash": 10869,
+        "closed_position_cycles": 554,
+        "drawdown_sampled": 48.0,
+        "fills": 5527,
+        "inventory": -1,
+        "mark_price": 10004.0,
+        "own_fill_events": 5527,
+        "pnl": 865.0,
+        "pnl_se": 162.79397224047187,
+        "terminal_markout": -10004.0,
+        "traded_volume": 5527
+      },
+      "params": {
+        "position_limit": 20,
+        "quantity": 1,
+        "quote_offset": 0,
+        "refresh_us": 100000
+      },
+      "pnl_per_traded_lot": 0.1565044327845124,
+      "run": "20261107T134820053486Z-684c634da7c6",
+      "treatment": "inventory_skew"
+    },
+    {
+      "candidate": "r1-20261107-132300z-alignment-A011",
+      "delta_pnl": -1126.0,
+      "mechanism": "market-only touch imbalance zero-threshold side gate",
+      "metrics": {
+        "abs_inventory_q50": 5,
+        "abs_inventory_q68": 7,
+        "abs_inventory_q95": 13,
+        "abs_inventory_q997": 17,
+        "breach_penalty": 0.0,
+        "cash": -69866,
+        "closed_position_cycles": 36,
+        "drawdown_sampled": 300.0,
+        "fills": 909,
+        "inventory": 7,
+        "mark_price": 10003.0,
+        "own_fill_events": 909,
+        "pnl": 155.0,
+        "pnl_se": 311.47113733243293,
+        "terminal_markout": 70021.0,
+        "traded_volume": 909
+      },
+      "params": {
+        "position_limit": 20,
+        "quantity": 1,
+        "quote_offset": 0,
+        "refresh_us": 100000
+      },
+      "pnl_per_traded_lot": 0.1705170517051705,
+      "run": "20261107T134820827801Z-cb929f332f09",
+      "treatment": "touch_filter"
+    },
+    {
+      "candidate": "r1-20261107-132300z-alignment-A012",
+      "delta_pnl": -1564.0,
+      "mechanism": "causal 100ms event OFI sign side gate; snapshot gaps handled by EventOFI",
+      "metrics": {
+        "abs_inventory_q50": 8,
+        "abs_inventory_q68": 14,
+        "abs_inventory_q95": 19,
+        "abs_inventory_q997": 20,
+        "breach_penalty": 0.0,
+        "cash": -30292,
+        "closed_position_cycles": 29,
+        "drawdown_sampled": 563.0,
+        "fills": 695,
+        "inventory": 3,
+        "mark_price": 10003.0,
+        "own_fill_events": 695,
+        "pnl": -283.0,
+        "pnl_se": 522.5724989707812,
+        "terminal_markout": 30009.0,
+        "traded_volume": 695
+      },
+      "params": {
+        "position_limit": 20,
+        "quantity": 1,
+        "quote_offset": 0,
+        "refresh_us": 100000
+      },
+      "pnl_per_traded_lot": -0.4071942446043165,
+      "run": "20261107T134821692262Z-4df930f20382",
+      "treatment": "event_ofi"
+    },
+    {
+      "candidate": "r1-20261107-132300z-alignment-A002",
+      "delta_pnl": -562.0,
+      "mechanism": "refresh500ms instead of100ms; same lot1 cap20",
+      "metrics": {
+        "abs_inventory_q50": 9,
+        "abs_inventory_q68": 14,
+        "abs_inventory_q95": 20,
+        "abs_inventory_q997": 20,
+        "breach_penalty": 0.0,
+        "cash": 90755,
+        "closed_position_cycles": 105,
+        "drawdown_sampled": 594.0,
+        "fills": 3645,
+        "inventory": -9,
+        "mark_price": 10004.0,
+        "own_fill_events": 3645,
+        "pnl": 719.0,
+        "pnl_se": 553.5665579781349,
+        "terminal_markout": -90036.0,
+        "traded_volume": 3645
+      },
+      "params": {
+        "position_limit": 20,
+        "quantity": 1,
+        "quote_offset": 0,
+        "refresh_us": 500000
+      },
+      "pnl_per_traded_lot": 0.19725651577503428,
+      "run": "20261107T134802184628Z-65ac01db76c5",
+      "treatment": "refresh"
+    },
+    {
+      "candidate": "r1-20261107-132300z-alignment-A003",
+      "delta_pnl": 343.0,
+      "mechanism": "lot2 instead of1; cap20; explicit size intervention",
+      "metrics": {
+        "abs_inventory_q50": 10,
+        "abs_inventory_q68": 13,
+        "abs_inventory_q95": 19,
+        "abs_inventory_q997": 20,
+        "breach_penalty": 0.0,
+        "cash": -38388,
+        "closed_position_cycles": 304,
+        "drawdown_sampled": 310.0,
+        "fills": 5717,
+        "inventory": 4,
+        "mark_price": 10003.0,
+        "own_fill_events": 5784,
+        "pnl": 1624.0,
+        "pnl_se": 558.2813904526744,
+        "terminal_markout": 40012.0,
+        "traded_volume": 11414
+      },
+      "params": {
+        "position_limit": 20,
+        "quantity": 2,
+        "quote_offset": 0,
+        "refresh_us": 100000
+      },
+      "pnl_per_traded_lot": 0.14228140879621518,
+      "run": "20261107T134802185916Z-b304403b494b",
+      "treatment": "quantity"
+    },
+    {
+      "candidate": "r1-20261107-132300z-alignment-A004",
+      "delta_pnl": -431.0,
+      "mechanism": "cap10 instead of20; lot1; explicit risk intervention",
+      "metrics": {
+        "abs_inventory_q50": 5,
+        "abs_inventory_q68": 7,
+        "abs_inventory_q95": 10,
+        "abs_inventory_q997": 10,
+        "breach_penalty": 0.0,
+        "cash": -19156,
+        "closed_position_cycles": 269,
+        "drawdown_sampled": 160.0,
+        "fills": 5736,
+        "inventory": 2,
+        "mark_price": 10003.0,
+        "own_fill_events": 5736,
+        "pnl": 850.0,
+        "pnl_se": 284.98478808736616,
+        "terminal_markout": 20006.0,
+        "traded_volume": 5736
+      },
+      "params": {
+        "position_limit": 10,
+        "quantity": 1,
+        "quote_offset": 0,
+        "refresh_us": 100000
+      },
+      "pnl_per_traded_lot": 0.148186889818689,
+      "run": "20261107T134802238342Z-8ca11c025902",
+      "treatment": "cap"
+    }
+  ],
+  "status": "completed"
+}

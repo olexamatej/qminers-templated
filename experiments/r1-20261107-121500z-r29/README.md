@@ -25,13 +25,22 @@ Diagnostika existujícího tradingového běhu. Přesný původní postup, zdroj
 
 ## Výsledky a závěr
 
-<!-- alignment-evidence:begin -->
-Aktuální společné vyhodnocení 7. 11. 2026; původní hypotéza a všechny historické výsledky zůstávají v nezměněném archivu.
+<!-- train-eval-canonical:begin -->
+Aktuální kanonické TRAIN → EVAL vyhodnocení; historické alternativy jsou archivované.
 
-Nové diagnostické receipts konkrétních společných běhů: [20261107T132848833821Z-654d9030eca3/r29.json](../../research/experiment_alignment_20261107/trading-diagnostics/20261107T132848833821Z-654d9030eca3/r29.json) · [20261107T132848835463Z-cc24c0b33faa/r29.json](../../research/experiment_alignment_20261107/trading-diagnostics/20261107T132848835463Z-cc24c0b33faa/r29.json) · [20261107T132848896713Z-2e98185139a4/r29.json](../../research/experiment_alignment_20261107/trading-diagnostics/20261107T132848896713Z-2e98185139a4/r29.json) · [20261107T132848897698Z-6a93523e1155/r29.json](../../research/experiment_alignment_20261107/trading-diagnostics/20261107T132848897698Z-6a93523e1155/r29.json) · [20261107T132848879743Z-261d51694b32/r29.json](../../research/experiment_alignment_20261107/trading-diagnostics/20261107T132848879743Z-261d51694b32/r29.json) · [20261107T132848878787Z-1b67b1b5244c/r29.json](../../research/experiment_alignment_20261107/trading-diagnostics/20261107T132848878787Z-1b67b1b5244c/r29.json) · [20261107T132848892309Z-bdc895d4cdb7/r29.json](../../research/experiment_alignment_20261107/trading-diagnostics/20261107T132848892309Z-bdc895d4cdb7/r29.json) · [20261107T132848879422Z-cbdb20ffbb1b/r29.json](../../research/experiment_alignment_20261107/trading-diagnostics/20261107T132848879422Z-cbdb20ffbb1b/r29.json) · [20261107T132901701673Z-63a5e91b11d7/r29.json](../../research/experiment_alignment_20261107/trading-diagnostics/20261107T132901701673Z-63a5e91b11d7/r29.json) · [20261107T132919411406Z-0d3d2b8ce6e3/r29.json](../../research/experiment_alignment_20261107/trading-diagnostics/20261107T132919411406Z-0d3d2b8ce6e3/r29.json) · [20261107T132921276844Z-dd5cc10d31bd/r29.json](../../research/experiment_alignment_20261107/trading-diagnostics/20261107T132921276844Z-dd5cc10d31bd/r29.json) · [20261107T132922967042Z-77c77132171d/r29.json](../../research/experiment_alignment_20261107/trading-diagnostics/20261107T132922967042Z-77c77132171d/r29.json) · [20261107T132924619294Z-eeae043f0520/r29.json](../../research/experiment_alignment_20261107/trading-diagnostics/20261107T132924619294Z-eeae043f0520/r29.json) · [20261107T132925000872Z-c686eaefeacb/r29.json](../../research/experiment_alignment_20261107/trading-diagnostics/20261107T132925000872Z-c686eaefeacb/r29.json) · [20261107T132925763523Z-7706c086cd9e/r29.json](../../research/experiment_alignment_20261107/trading-diagnostics/20261107T132925763523Z-7706c086cd9e/r29.json) · [20261107T132926978515Z-d59dc4308f35/r29.json](../../research/experiment_alignment_20261107/trading-diagnostics/20261107T132926978515Z-d59dc4308f35/r29.json) · [20261107T132937288320Z-c3c5b3f016b0/r29.json](../../research/experiment_alignment_20261107/trading-diagnostics/20261107T132937288320Z-c3c5b3f016b0/r29.json) · [20261107T132944192393Z-3ba9500b369c/r29.json](../../research/experiment_alignment_20261107/trading-diagnostics/20261107T132944192393Z-3ba9500b369c/r29.json) · [20261107T132945745136Z-68c69d998921/r29.json](../../research/experiment_alignment_20261107/trading-diagnostics/20261107T132945745136Z-68c69d998921/r29.json) · [20261107T132949294571Z-9db90c46660d/r29.json](../../research/experiment_alignment_20261107/trading-diagnostics/20261107T132949294571Z-9db90c46660d/r29.json) · [20261107T132952500775Z-45ba715ee94f/r29.json](../../research/experiment_alignment_20261107/trading-diagnostics/20261107T132952500775Z-45ba715ee94f/r29.json) · [20261107T132958105785Z-860ffc2d38eb/r29.json](../../research/experiment_alignment_20261107/trading-diagnostics/20261107T132958105785Z-860ffc2d38eb/r29.json) · [20261107T132959004155Z-7720d45cd1b5/r29.json](../../research/experiment_alignment_20261107/trading-diagnostics/20261107T132959004155Z-7720d45cd1b5/r29.json) · [20261107T133000639356Z-9093b6b343bb/r29.json](../../research/experiment_alignment_20261107/trading-diagnostics/20261107T133000639356Z-9093b6b343bb/r29.json) · [20261107T133005855650Z-e73127a1a0c7/r29.json](../../research/experiment_alignment_20261107/trading-diagnostics/20261107T133005855650Z-e73127a1a0c7/r29.json). Nejde o další strategický replay ani nezávislý PnL.
+Typ: `trading-postprocess`; kandidát: `N/A`; parametry `{}`.
 
-Společné podmínky, definice metrik a omezení: [úplný audit](../../research/experiment_alignment_20261107/REPORT.cs.md). Train evidence není unseen výhoda, významnost ani nové povýšení.
-<!-- alignment-evidence:end -->
+| Část | Stav / konkrétní důkaz | PnL | DD sampled | Penalty | Fills ID / matche / lots | Koncová I | Runtime s |
+| --- | --- | ---: | ---: | ---: | --- | ---: | ---: |
+| TRAIN | [completed](../../research/train_eval_20261107/existing-cohort-train-diagnostics/20261107T132848879422Z-cbdb20ffbb1b.json) | N/A | N/A | N/A | N/A / N/A / N/A | N/A | 6.25567 |
+| EVAL | [completed](../../research/train_eval_20261107/existing-cohort-eval-diagnostics/20261107T134802218153Z-d1f47579ddbd.json) | N/A | N/A | N/A | N/A / N/A / N/A | N/A | 7.74444 |
+
+Obě pevná okna byla skutečně vyhodnocena; analytické metriky jsou v odkazovaných receipts. N/A v tradingových sloupcích neznamená nulové PnL.
+
+- Canonical T18 diagnostic; all 25 source-policy diagnostics retained in their indices. Fee stress and fill markout are not new strategy PnL.
+
+[Úplné metriky a evidence všech 78 ID](../../research/train_eval_20261107/results.json) · [Společný přehled](../../research/train_eval_20261107/README.md). EVAL je `[7200,9600)` s; žádný reserved TEST. Historický full-tape přístup je doložen, nejde o unseen garanci.
+<!-- train-eval-canonical:end -->
 
 ## Historie a důkazy
 
@@ -44,6 +53,8 @@ Společné podmínky, definice metrik a omezení: [úplný audit](../../research
 ## Aktuální stav a uložené běhy
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Kdo / model / reasoning effort: Dominik Huml · gpt-6-luna · xhigh. Zpětně doplněno v [attribution.json](../attribution.json): Codex delegates recorded in research/round1_execution_20261107/delegations.*.json.
 
 Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_20261107/runtime.json).
 

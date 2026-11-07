@@ -1,0 +1,262 @@
+{
+  "schema": "train-eval-diagnostic-v1",
+  "kind": "trading-postprocess",
+  "status": "completed",
+  "candidate": "r1-20261107-132300z-alignment-A015",
+  "run": "20261107T134824883145Z-bda5760dfad6",
+  "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+  "split": "eval",
+  "runner_split_name": "validation",
+  "interval_us": [
+    7200000000,
+    9600000000
+  ],
+  "block_edges_us": [
+    7200000000,
+    9600000000
+  ],
+  "r29": {
+    "schema_version": 1,
+    "engine_explicit_fee_per_lot": "0",
+    "baseline_pnl": "47580",
+    "match_count": 6241,
+    "filled_lots_by_side": {
+      "buy": 233666,
+      "sell": 233766
+    },
+    "total_filled_lots": 467432,
+    "scenarios": [
+      {
+        "hypothetical_fee_per_lot": "0",
+        "additional_fees": "0",
+        "delta_from_baseline": "0",
+        "stressed_pnl": "47580"
+      },
+      {
+        "hypothetical_fee_per_lot": "0.1",
+        "additional_fees": "46743.2",
+        "delta_from_baseline": "-46743.2",
+        "stressed_pnl": "836.8"
+      },
+      {
+        "hypothetical_fee_per_lot": "0.5",
+        "additional_fees": "233716",
+        "delta_from_baseline": "-233716",
+        "stressed_pnl": "-186136"
+      }
+    ]
+  },
+  "r30": {
+    "schema_version": 1,
+    "source": {
+      "pnl_csv_schema": [
+        "timestamp_us",
+        "elapsed_s",
+        "pnl"
+      ],
+      "fills_csv_schema": [
+        "timestamp_us",
+        "order_id",
+        "side",
+        "price",
+        "quantity",
+        "cash",
+        "inventory"
+      ],
+      "fill_ledger_available": true,
+      "pnl_points": 2401
+    },
+    "train_interval_us": {
+      "start_inclusive": 7200000000,
+      "end_exclusive": 9600000000
+    },
+    "block_edges_us": [
+      7200000000,
+      9600000000
+    ],
+    "terminal": {
+      "last_market_event_us": 9599990128,
+      "curve_timestamp_us": 9599990128,
+      "valuation_coordinate_us": 9599990128,
+      "eof_drain_us": 0,
+      "split_end_us": 9600000000,
+      "post_split_drain_us": 0,
+      "pnl": 47580.0
+    },
+    "blocks": [
+      {
+        "index": 1,
+        "label": "eval_1",
+        "start_us": 7200000000,
+        "end_us_exclusive": 9600000000,
+        "start_curve_timestamp_us": 7200000000,
+        "end_curve_timestamp_us": 9599990128,
+        "start_pnl": 0.0,
+        "end_pnl": 47580.0,
+        "contribution_pnl": 47580.0,
+        "terminal_block": true,
+        "valuation_coordinate_us": 9599990128,
+        "fills": {
+          "fill_event_count": 6241,
+          "unique_order_count": 3849,
+          "traded_volume": 467432,
+          "buy_volume": 233666,
+          "sell_volume": 233766,
+          "start_inventory": 0,
+          "end_inventory": -100,
+          "peak_abs_inventory": 100,
+          "exposure_lot_seconds": 144134.664708,
+          "mean_abs_inventory": 60.05635732681647,
+          "exposure_duration_s": 2399.990128,
+          "post_window_drain_fill_events": 0
+        }
+      }
+    ],
+    "worst_pnl_contribution_block": "train_1",
+    "worst_exposure_block": "train_1",
+    "accounts_summed": false
+  },
+  "r30m": {
+    "run_id": "20261107T134824883145Z-bda5760dfad6",
+    "candidate_id": "r1-20261107-132300z-alignment-A015",
+    "strategy": "research/experiment_alignment_20261107/source/1b1fbfda3ed7c1e5c6f224258e82425960d818a0d76893c7c7f6f7c87d27fe6e.py",
+    "strategy_sha256": "1b1fbfda3ed7c1e5c6f224258e82425960d818a0d76893c7c7f6f7c87d27fe6e",
+    "source_commit": "90e526cb059f0d69126a38fb4123cc1d0b18e8d9",
+    "source_branch": "main",
+    "bundle_sha256": "3dd416d8e3f86f11e94460f383a222fc2d858b6720dd9c5b4c63a08d398c667b",
+    "dataset_id": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+    "segment": {
+      "end_us": 9600000000,
+      "initial_exposure": "uninspected",
+      "name": "validation",
+      "start_us": 7200000000
+    },
+    "account_mode": "flat-cold-start-market-history-eof-drain-v1",
+    "actual_end_us": 9599990128,
+    "measured_events": 882283,
+    "input_hashes": {
+      "request_json": "dbab3a4ef68d3d1d8c498770bb4f706974a870faaf6e71b39f6857d52c3c2b66",
+      "outcome_json": "64acccd53990eeedaca2a4b8aaad60f93c36ff90369e2c60aa95690aff6f424e",
+      "fills_csv": "338dae25bf04d62e8d8a349f378012f0d631372d05f6c0d20e3b031a81d4d7d9",
+      "book_deltas_csv": "d4b655d715133c11ec72caabe6eb51344a086843e3bbe010c713f34a8c4ef782"
+    },
+    "fill_ledger": {
+      "rows": 6241,
+      "quantity": 467432,
+      "cash": 1047980,
+      "inventory": -100,
+      "block_fill_rows": [
+        6241
+      ],
+      "block_quantity": [
+        467432
+      ],
+      "identity": "row-by-row cash -= sign*quantity*price; inventory += sign*quantity"
+    },
+    "terminal_account": {
+      "cash": 1047980,
+      "inventory": -100,
+      "terminal_sweep_markout": -1000400.0,
+      "breach_penalty": 0.0,
+      "pnl": 47580.0,
+      "consistency": "cash + terminal_sweep_markout - breach_penalty == pnl; mark_price*inventory == terminal_sweep_markout"
+    },
+    "delta_reconstruction": {
+      "market_delta_rows_applied": 3544549,
+      "timestamp_groups_applied": 3320548,
+      "user_delta_rows_excluded": 26080
+    },
+    "blocks": [
+      {
+        "block": 1,
+        "block_start_us": 7200000000,
+        "block_end_us": 9600000000,
+        "horizon_us": 100000,
+        "fill_count": 6241,
+        "fill_quantity": 467432,
+        "eligible_count": 6241,
+        "eligible_quantity": 467432,
+        "purged_block_end_count": 0,
+        "purged_block_end_quantity": 0,
+        "censored_actual_end_count": 0,
+        "censored_actual_end_quantity": 0,
+        "missing_mid_count": 2,
+        "missing_mid_quantity": 355,
+        "sum_per_fill": 1640.0,
+        "sum_quantity_weighted": 109498.0,
+        "valid_count": 6239,
+        "valid_quantity": 467077,
+        "cluster_count_60s": 40,
+        "mean_per_fill_ticks": 0.26286263824330824,
+        "se_per_fill_ticks_60s_cluster": 0.007789241310676183,
+        "mean_per_lot_ticks": 0.23443243833457866,
+        "se_per_lot_ticks_60s_cluster": 0.00684008551704138
+      },
+      {
+        "block": 1,
+        "block_start_us": 7200000000,
+        "block_end_us": 9600000000,
+        "horizon_us": 1000000,
+        "fill_count": 6241,
+        "fill_quantity": 467432,
+        "eligible_count": 6238,
+        "eligible_quantity": 467160,
+        "purged_block_end_count": 3,
+        "purged_block_end_quantity": 272,
+        "censored_actual_end_count": 0,
+        "censored_actual_end_quantity": 0,
+        "missing_mid_count": 1,
+        "missing_mid_quantity": 115,
+        "sum_per_fill": 1042.0,
+        "sum_quantity_weighted": 46353.0,
+        "valid_count": 6237,
+        "valid_quantity": 467045,
+        "cluster_count_60s": 40,
+        "mean_per_fill_ticks": 0.16706750040083373,
+        "se_per_fill_ticks_60s_cluster": 0.013677383423195124,
+        "mean_per_lot_ticks": 0.09924739586121252,
+        "se_per_lot_ticks_60s_cluster": 0.009780398069257725
+      },
+      {
+        "block": 1,
+        "block_start_us": 7200000000,
+        "block_end_us": 9600000000,
+        "horizon_us": 5000000,
+        "fill_count": 6241,
+        "fill_quantity": 467432,
+        "eligible_count": 6223,
+        "eligible_quantity": 465929,
+        "purged_block_end_count": 18,
+        "purged_block_end_quantity": 1503,
+        "censored_actual_end_count": 0,
+        "censored_actual_end_quantity": 0,
+        "missing_mid_count": 0,
+        "missing_mid_quantity": 0,
+        "sum_per_fill": 913.0,
+        "sum_quantity_weighted": 45834.0,
+        "valid_count": 6223,
+        "valid_quantity": 465929,
+        "cluster_count_60s": 40,
+        "mean_per_fill_ticks": 0.1467138036316889,
+        "se_per_fill_ticks_60s_cluster": 0.024897876805766057,
+        "mean_per_lot_ticks": 0.09837121106434671,
+        "se_per_lot_ticks_60s_cluster": 0.008013710016765038
+      }
+    ],
+    "notes": [
+      "Mid uses the best market-owned bid and ask after all deltas at or before target_us; owner=user deltas are excluded.",
+      "Each timestamp group is net-applied before querying; market quantities must remain nonnegative after the group.",
+      "Block-end purges take precedence; actual-end censor counts only in-block targets after actual_end_us.",
+      "A missing mid means either market-owned side is empty at the target.",
+      "The replay book contains this candidate's execution impact; no D02 baseline mid or original tape was read.",
+      "The terminal sweep is the immutable outcome metric, not a midpoint estimate."
+    ]
+  },
+  "sources_sha256": {
+    "driver": "e9d72367d4d5cb34ce87cba32ec3f35ef5bf71dc6a6f0ee0feefed8d3e528665",
+    "r29": "a9db47eb6b3bb9f3d6f798a3c7bf9458ef7c7fcaf49b1c1c8a36f284168a99d8",
+    "r30": "6ce72638544c2eb6f2c7c53bd40cc6d291a6199cf01b012e31a2d9147deccac2",
+    "r30m": "21e0024a66d442fd334b78d97894c355543f61ee41a34025d6bc715e38550357"
+  },
+  "runtime_seconds": 7.6000629650079645
+}

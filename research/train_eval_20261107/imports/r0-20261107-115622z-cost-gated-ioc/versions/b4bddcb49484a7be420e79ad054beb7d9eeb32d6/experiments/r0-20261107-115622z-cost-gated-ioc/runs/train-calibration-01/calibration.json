@@ -1,0 +1,147 @@
+{
+  "sampled_decisions": 175249,
+  "missing_or_purged_labels": 4,
+  "bucket_edges": [
+    -1,
+    -0.6,
+    -0.2,
+    0.2,
+    0.6,
+    1
+  ],
+  "buckets": [
+    {
+      "bucket": 0,
+      "prospective_sides": 50321,
+      "entry_fillable": 50302,
+      "entry_fill_probability": 0.9996224240376781,
+      "post_latency_mid_ticks": -0.1803208619935589,
+      "executable_return_ticks": -1.5065007355572344,
+      "paired_cost_ticks": 1.3261798735636754,
+      "mean_spread": 1.1971492187189376,
+      "positive_return_rate": 0.0,
+      "first_exit_fill_probability": 0.9948312194346149,
+      "mean_latency_mid_age_us": 2359.197089578943,
+      "mean_horizon_mid_age_us": 3110.765536161584,
+      "naive_zero_mid_mae": 0.1986899129259274,
+      "fitted_mean_mid_mae": 0.25123540207350775
+    },
+    {
+      "bucket": 1,
+      "prospective_sides": 71587,
+      "entry_fillable": 71566,
+      "entry_fill_probability": 0.9997066506488608,
+      "post_latency_mid_ticks": -0.08069474331386413,
+      "executable_return_ticks": -1.7352234301204483,
+      "paired_cost_ticks": 1.6545286868065843,
+      "mean_spread": 1.695092641757259,
+      "positive_return_rate": 0.0,
+      "first_exit_fill_probability": 0.9978900595254729,
+      "mean_latency_mid_age_us": 2360.059357795601,
+      "mean_horizon_mid_age_us": 3104.102115529721,
+      "naive_zero_mid_mae": 0.1083615124500461,
+      "fitted_mean_mid_mae": 0.15927071040188032
+    },
+    {
+      "bucket": 2,
+      "prospective_sides": 106589,
+      "entry_fillable": 106553,
+      "entry_fill_probability": 0.9996622540787511,
+      "post_latency_mid_ticks": 0.00014077501337362628,
+      "executable_return_ticks": -1.7741311835424625,
+      "paired_cost_ticks": 1.7742719585558362,
+      "mean_spread": 1.8247538783516184,
+      "positive_return_rate": 0.0,
+      "first_exit_fill_probability": 0.9990896549135172,
+      "mean_latency_mid_age_us": 2364.333392771672,
+      "mean_horizon_mid_age_us": 3108.8324683490846,
+      "naive_zero_mid_mae": 0.07822398243127833,
+      "fitted_mean_mid_mae": 0.07834289202114127
+    },
+    {
+      "bucket": 3,
+      "prospective_sides": 71603,
+      "entry_fillable": 71509,
+      "entry_fill_probability": 0.9986872058433306,
+      "post_latency_mid_ticks": 0.08110867163573816,
+      "executable_return_ticks": -1.564726118390692,
+      "paired_cost_ticks": 1.64583479002643,
+      "mean_spread": 1.6958704498734425,
+      "positive_return_rate": 0.0,
+      "first_exit_fill_probability": 0.9985176691045883,
+      "mean_latency_mid_age_us": 2360.6454711994293,
+      "mean_horizon_mid_age_us": 3104.0444978953697,
+      "naive_zero_mid_mae": 0.10830804514117104,
+      "fitted_mean_mid_mae": 0.15942729896867644
+    },
+    {
+      "bucket": 4,
+      "prospective_sides": 50390,
+      "entry_fillable": 49897,
+      "entry_fill_probability": 0.9902163127604684,
+      "post_latency_mid_ticks": 0.18296691183838706,
+      "executable_return_ticks": -1.1285648435777702,
+      "paired_cost_ticks": 1.3115317554161572,
+      "mean_spread": 1.1986892999579133,
+      "positive_return_rate": 0.0,
+      "first_exit_fill_probability": 0.9986973164719322,
+      "mean_latency_mid_age_us": 2368.166923863158,
+      "mean_horizon_mid_age_us": 3108.8434575224965,
+      "naive_zero_mid_mae": 0.19893981602100327,
+      "fitted_mean_mid_mae": 0.251314034947746
+    }
+  ],
+  "mapping": [
+    [
+      -0.1803208619935589,
+      1.3261798735636754,
+      1.1971492187189376,
+      50302
+    ],
+    [
+      -0.08069474331386413,
+      1.6545286868065843,
+      1.695092641757259,
+      71566
+    ],
+    [
+      0.00014077501337362628,
+      1.7742719585558362,
+      1.8247538783516184,
+      106553
+    ],
+    [
+      0.08110867163573816,
+      1.64583479002643,
+      1.6958704498734425,
+      71509
+    ],
+    [
+      0.18296691183838706,
+      1.3115317554161572,
+      1.1986892999579133,
+      49897
+    ]
+  ],
+  "pass_train_gate": false,
+  "horizon_us": 250000,
+  "latency_us": 5000,
+  "purge_us": 260000,
+  "sample_spacing_us": 10000,
+  "interpretation": "No-trade-book prospective one-lot counterfactual. Direct return uses decision entry limit and market exit at first eligible callback+5ms. Entry conditional on fillability; unfilled denominator retained. Exit retries and book impact require actual strategy replay. No profitability claim from these labels.",
+  "no_trade_result": {
+    "fills": 0,
+    "traded_volume": 0,
+    "inventory": 0,
+    "cash": 0.0,
+    "mark_price": 9985.0,
+    "breach_penalty": 0.0,
+    "pnl": 0.0,
+    "pnl_se": 0.0,
+    "abs_inventory_q50": 0,
+    "abs_inventory_q68": 0,
+    "abs_inventory_q95": 0,
+    "abs_inventory_q997": 0
+  },
+  "elapsed_s": 34.33920311899783
+}

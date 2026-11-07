@@ -1,0 +1,249 @@
+{
+  "aliases": [
+    {
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "experiment": "r0-20261107-114016z-order-lifecycle",
+      "hypothesis_revision": "r0-20261107-114016z-order-lifecycle-r1",
+      "imported_path": "research/train_eval_20261107/imports/r0-20261107-114016z-order-lifecycle/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-order-lifecycle/runs/contract-01/strategy.py",
+      "original_candidate": null,
+      "original_path": "experiments/r0-20261107-114016z-order-lifecycle/runs/contract-01/strategy.py",
+      "original_sha256": "ee393f116bd64799b008e4062635c669de658998e0e5a0c1df58b82a0a86e912",
+      "params": {},
+      "seed": 0,
+      "source_aliases": [
+        {
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+          "experiment": "r0-20261107-114016z-order-lifecycle",
+          "path": "experiments/r0-20261107-114016z-order-lifecycle/runs/contract-01/strategy.py"
+        },
+        {
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+          "experiment": "r0-20261107-114016z-order-lifecycle",
+          "path": "experiments/r0-20261107-114016z-order-lifecycle/runs/contract-02/strategy.py"
+        },
+        {
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+          "experiment": "r0-20261107-114016z-order-lifecycle",
+          "path": "experiments/r0-20261107-114016z-order-lifecycle/runs/contract-03/strategy.py"
+        },
+        {
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+          "experiment": "r0-20261107-114016z-order-lifecycle",
+          "path": "experiments/r0-20261107-114016z-order-lifecycle/runs/smoke-candidate-01/strategy.py"
+        },
+        {
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+          "experiment": "r0-20261107-114016z-order-lifecycle",
+          "path": "experiments/r0-20261107-114016z-order-lifecycle/strategy.py"
+        }
+      ]
+    }
+  ],
+  "bulk_archives": {
+    "train": [
+      {
+        "archive_path": "logs/experiments/20261107T135902161661Z-2521acebd193/run.jsonl.gz",
+        "archive_sha256": "b4591f6d4cf56474d06fa3e7644c918052aa0c42abffca4d8a29ffe304291e92",
+        "compressed_bytes": 1717004,
+        "original_path": "logs/experiments/20261107T135902161661Z-2521acebd193/run.jsonl",
+        "original_sha256": "56dedeedcea045bb0808456c126d6efbcc7912a6f0b4bf2c971a44bc98fb6581",
+        "outcome_hash_verified": true,
+        "restore": "gzip -dk <archive_path>; verify original_sha256 before analysis",
+        "uncompressed_bytes": 15664458
+      },
+      {
+        "archive_path": "logs/experiments/20261107T135902161661Z-2521acebd193/events.csv.gz",
+        "archive_sha256": "a562bb9a4340a0c29323228d4fe666be05d4f8e237dcf86c2440200e6c53fcab",
+        "compressed_bytes": 28387964,
+        "original_path": "logs/experiments/20261107T135902161661Z-2521acebd193/events.csv",
+        "original_sha256": "a7689cd12a1da473cfbdb48432a866fd0aeb4aec6d3e7559e303ccef4414e3c8",
+        "outcome_hash_verified": true,
+        "restore": "gzip -dk <archive_path>; verify original_sha256 before analysis",
+        "uncompressed_bytes": 105449513
+      },
+      {
+        "archive_path": "logs/experiments/20261107T135902161661Z-2521acebd193/book_deltas.csv.gz",
+        "archive_sha256": "28e10b54dc18c9873b66d0edebff729a70e1f23c24f8b1372ac1f61bf4b604f2",
+        "compressed_bytes": 21770268,
+        "original_path": "logs/experiments/20261107T135902161661Z-2521acebd193/book_deltas.csv",
+        "original_sha256": "926e68927dd8e5b9855c3d5f645d32c13f04550f82a7485a6ed7ced858136611",
+        "outcome_hash_verified": true,
+        "restore": "gzip -dk <archive_path>; verify original_sha256 before analysis",
+        "uncompressed_bytes": 78650920
+      },
+      {
+        "archive_path": "logs/experiments/20261107T135902161661Z-2521acebd193/trades.csv.gz",
+        "archive_sha256": "668b25a84bfaa9eef6e529e4d10a2cd2292fc7cb3e642628d1bc396c69eb0602",
+        "compressed_bytes": 2628654,
+        "original_path": "logs/experiments/20261107T135902161661Z-2521acebd193/trades.csv",
+        "original_sha256": "dee4a87857838eeb42b0cbefba86c1c661f26f65b6ffebcb15e10b17484f00db",
+        "outcome_hash_verified": true,
+        "restore": "gzip -dk <archive_path>; verify original_sha256 before analysis",
+        "uncompressed_bytes": 12724403
+      }
+    ],
+    "validation": [
+      {
+        "archive_path": "logs/experiments/20261107T135958741347Z-b04c098acb1d/run.jsonl.gz",
+        "archive_sha256": "cf822e9340696e4dcaafde14dedcad3123d5f45fc2595bc183f84a006c6dded9",
+        "compressed_bytes": 571283,
+        "original_path": "logs/experiments/20261107T135958741347Z-b04c098acb1d/run.jsonl",
+        "original_sha256": "57fe8fc75e9a596209022eac386ee77ac73245cdbd7f7df2e936e0481598824a",
+        "outcome_hash_verified": true,
+        "restore": "gzip -dk <archive_path>; verify original_sha256 before analysis",
+        "uncompressed_bytes": 5209428
+      },
+      {
+        "archive_path": "logs/experiments/20261107T135958741347Z-b04c098acb1d/events.csv.gz",
+        "archive_sha256": "cf428f9ed8572ba8213c0092deb76ab81c274cc52b0da1ce44b31c051cdcf3f6",
+        "compressed_bytes": 36874949,
+        "original_path": "logs/experiments/20261107T135958741347Z-b04c098acb1d/events.csv",
+        "original_sha256": "c4e1a983e62ae6cd58f1988b5972b2d0426a707b1015240b647086ed887890f9",
+        "outcome_hash_verified": true,
+        "restore": "gzip -dk <archive_path>; verify original_sha256 before analysis",
+        "uncompressed_bytes": 136752473
+      },
+      {
+        "archive_path": "logs/experiments/20261107T135958741347Z-b04c098acb1d/book_deltas.csv.gz",
+        "archive_sha256": "394707a297f382ccddc92c6a5de2cee6542f5df446b202017a3c193a80d703d0",
+        "compressed_bytes": 28503866,
+        "original_path": "logs/experiments/20261107T135958741347Z-b04c098acb1d/book_deltas.csv",
+        "original_sha256": "d6e84d127011587ac118c9690382037b21510ca8d5744bfb31555bbf50422bc8",
+        "outcome_hash_verified": true,
+        "restore": "gzip -dk <archive_path>; verify original_sha256 before analysis",
+        "uncompressed_bytes": 103211264
+      },
+      {
+        "archive_path": "logs/experiments/20261107T135958741347Z-b04c098acb1d/trades.csv.gz",
+        "archive_sha256": "a917d0808c8daa1a9e449b5f21ebd644cca810277c79c7d2cf7a1c4087439b14",
+        "compressed_bytes": 3219751,
+        "original_path": "logs/experiments/20261107T135958741347Z-b04c098acb1d/trades.csv",
+        "original_sha256": "8e03bc5c92b9ff7ee30c48bb38843f8a9fdfac59127928cb5b1a66355843e0e4",
+        "outcome_hash_verified": true,
+        "restore": "gzip -dk <archive_path>; verify original_sha256 before analysis",
+        "uncompressed_bytes": 15845348
+      }
+    ]
+  },
+  "candidate": "r1-20261107-135300z-imported-replays-I001",
+  "effective_params": {},
+  "eval_outcome": {
+    "actual_end_us": 9599990128,
+    "backend": "simulator._engine_native",
+    "execution_config": {
+      "book_delta_log_path": "/home/dev/projects/personal/qminers-templated/logs/experiments/20261107T135958741347Z-b04c098acb1d/book_deltas.csv",
+      "event_log_path": "/home/dev/projects/personal/qminers-templated/logs/experiments/20261107T135958741347Z-b04c098acb1d/events.csv",
+      "max_position": 100,
+      "max_potential_position": 1000,
+      "min_log_level": "INFO",
+      "order_accept_delay_ms": 5,
+      "position_breach_penalty_per_second": 10000.0,
+      "progress_fd": 2,
+      "public_depth": 20,
+      "run_log_path": "/home/dev/projects/personal/qminers-templated/logs/experiments/20261107T135958741347Z-b04c098acb1d/run.jsonl",
+      "show_progress": false,
+      "trade_log_path": "/home/dev/projects/personal/qminers-templated/logs/experiments/20261107T135958741347Z-b04c098acb1d/trades.csv"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-11-07T14:00:21.224547+00:00",
+    "last_market_event_us": 9599990128,
+    "measured_events": 882283,
+    "metrics": {
+      "abs_inventory_q50": 20,
+      "abs_inventory_q68": 25,
+      "abs_inventory_q95": 41,
+      "abs_inventory_q997": 48,
+      "breach_penalty": 0.0,
+      "cash": -177600,
+      "closed_position_cycles": 78,
+      "drawdown_sampled": 549.0,
+      "fills": 7388,
+      "inventory": 18,
+      "mark_price": 10003.0,
+      "own_fill_events": 7388,
+      "pnl": 2454.0,
+      "pnl_se": 1092.99079398217,
+      "terminal_markout": 180054.0,
+      "traded_volume": 7388
+    },
+    "output_sha256": {
+      "book_deltas.csv": "d6e84d127011587ac118c9690382037b21510ca8d5744bfb31555bbf50422bc8",
+      "events.csv": "c4e1a983e62ae6cd58f1988b5972b2d0426a707b1015240b647086ed887890f9",
+      "fills.csv": "ff7510c3829ec3b20a62629babcd84ac35ccb86bf8a99adce9baf484afd67815",
+      "metadata.json": "7414522bc11354a7ffe47a9db6950debfe26d2b3b0cb91749ebe8dba8111ee41",
+      "pnl.csv": "391b7ad30d15d6177172d354ef413f26057497137b69da4a89ef440039b6c8a7",
+      "result.json": "fe24500fe57709340b0cbd59b9f87714f3ea9a9386e5bff82699c572586c77ff",
+      "run.jsonl": "57fe8fc75e9a596209022eac386ee77ac73245cdbd7f7df2e936e0481598824a",
+      "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trades.csv": "8e03bc5c92b9ff7ee30c48bb38843f8a9fdfac59127928cb5b1a66355843e0e4",
+      "worker_result.json": "3f13160164c45e22ac80654062a236702d907a33332d20c426805f12b9abf4d0"
+    },
+    "runtime_seconds": 22.458531703043263,
+    "status": "completed",
+    "strategy_class": "LifecycleStrategy"
+  },
+  "eval_run": "20261107T135958741347Z-b04c098acb1d",
+  "identity": "334a980f26374effacd25f9157782939e81fdc601363904f57eefc2907a6d0e4",
+  "params": {},
+  "reused": false,
+  "status": "completed",
+  "train_outcome": {
+    "actual_end_us": 7199997241,
+    "backend": "simulator._engine_native",
+    "execution_config": {
+      "book_delta_log_path": "/home/dev/projects/personal/qminers-templated/logs/experiments/20261107T135902161661Z-2521acebd193/book_deltas.csv",
+      "event_log_path": "/home/dev/projects/personal/qminers-templated/logs/experiments/20261107T135902161661Z-2521acebd193/events.csv",
+      "max_position": 100,
+      "max_potential_position": 1000,
+      "min_log_level": "INFO",
+      "order_accept_delay_ms": 5,
+      "position_breach_penalty_per_second": 10000.0,
+      "progress_fd": 2,
+      "public_depth": 20,
+      "run_log_path": "/home/dev/projects/personal/qminers-templated/logs/experiments/20261107T135902161661Z-2521acebd193/run.jsonl",
+      "show_progress": false,
+      "trade_log_path": "/home/dev/projects/personal/qminers-templated/logs/experiments/20261107T135902161661Z-2521acebd193/trades.csv"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-11-07T13:59:56.399381+00:00",
+    "last_market_event_us": 7199997241,
+    "measured_events": 2646627,
+    "metrics": {
+      "abs_inventory_q50": 40,
+      "abs_inventory_q68": 53,
+      "abs_inventory_q95": 85,
+      "abs_inventory_q997": 90,
+      "breach_penalty": 0.0,
+      "cash": -636499,
+      "closed_position_cycles": 139,
+      "drawdown_sampled": 3608.0,
+      "fills": 22264,
+      "inventory": 64,
+      "mark_price": 10052.0,
+      "own_fill_events": 22264,
+      "pnl": 6829.0,
+      "pnl_se": 3856.954419630825,
+      "terminal_markout": 643328.0,
+      "traded_volume": 22264
+    },
+    "output_sha256": {
+      "book_deltas.csv": "926e68927dd8e5b9855c3d5f645d32c13f04550f82a7485a6ed7ced858136611",
+      "events.csv": "a7689cd12a1da473cfbdb48432a866fd0aeb4aec6d3e7559e303ccef4414e3c8",
+      "fills.csv": "eddd161f63cb72e88b7850a7cf04e5095973e0e9f3394980e1ca30593c2618b4",
+      "metadata.json": "cc1e5f3f91e72f0d39e0df3ad8c26ed1351be78f19879553587cf8a183febdd9",
+      "pnl.csv": "fce6d729bf15314789b66dc33bf14cc4bb23b7abe8ba0bc2a861130a052226e2",
+      "result.json": "642173f320737181708d3329e559b762984cb0e0c60ec255d020a84065689391",
+      "run.jsonl": "56dedeedcea045bb0808456c126d6efbcc7912a6f0b4bf2c971a44bc98fb6581",
+      "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trades.csv": "dee4a87857838eeb42b0cbefba86c1c661f26f65b6ffebcb15e10b17484f00db",
+      "worker_result.json": "4a50c2dccd6c8c44394d01eaced9d81fbd2c4cbca1c045db7edefd24204277e8"
+    },
+    "runtime_seconds": 54.17514622799354,
+    "status": "completed",
+    "strategy_class": "LifecycleStrategy"
+  },
+  "train_run": "20261107T135902161661Z-2521acebd193",
+  "training_provenance": "Archived constants/embedded fitted coefficients retained unchanged; this replay does not refit historical models. Validation is a transfer evaluation, not evidence of fresh training."
+}

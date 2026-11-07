@@ -29,15 +29,27 @@ Samostatná analýza; viz původní předregistrace. Přesný původní postup, 
 
 ## Výsledky a závěr
 
-<!-- alignment-evidence:begin -->
-Aktuální společné vyhodnocení 7. 11. 2026; původní hypotéza a všechny historické výsledky zůstávají v nezměněném archivu.
+<!-- train-eval-canonical:begin -->
+Aktuální kanonické TRAIN → EVAL vyhodnocení; historické alternativy jsou archivované.
 
-**not performed**: kompletní proveditelná implementace této otázky není doložena. Původní koncept je zachován v [původní předregistraci](archive/20261107-before-alignment.md). Audit nepřidává smyšlený run, PnL ani certifikát.
+Typ: `oracle-reference`; kandidát: `N/A`; parametry `{}`.
 
-Historický full-Round1 přístup z c7aeb3f je nyní doložen shodným hash datasetu a posledním zpracovaným časem na konci celé pásky; původní prohlášení uninspected není týmovou unseen garancí. Audit nečetl ekonomické výsledky testu. Důkaz: [audit historické expozice](../../research/experiment_alignment_20261107/EXPOSURE_AUDIT.cs.md) a [metadata/source receipt](../../research/experiment_alignment_20261107/exposure-audit.json).
+| Část | Stav / konkrétní důkaz | PnL | DD sampled | Penalty | Fills ID / matche / lots | Koncová I | Runtime s |
+| --- | --- | ---: | ---: | ---: | --- | ---: | ---: |
+| TRAIN | [completed](../../research/train_eval_20261107/oracles/train/outcome.json) | 179816 | 600 | 0 | 1332 / 3334 / 120526 | 0 | 22.2334 |
+| EVAL | [completed](../../research/train_eval_20261107/oracles/eval/outcome.json) | 53739 | 551 | 0 | 351 / 902 / 39022 | 0 | 32.8388 |
 
-Společné podmínky, definice metrik a omezení: [úplný audit](../../research/experiment_alignment_20261107/REPORT.cs.md). Train evidence není unseen výhoda, významnost ani nové povýšení.
-<!-- alignment-evidence:end -->
+| Rozsah | Feasible hindsight lower | Relaxed flat-ending upper |
+| --- | ---: | ---: |
+| TRAIN | 179816 | 996286997 |
+| EVAL | 53739 | 186756508 |
+
+Naměřený PnL TRAIN **179816**, EVAL **53739**. Jde o různě dlouhá pevná okna; absolutní PnL mezi okny neurčuje zlepšení strategie. Žádné doladění na EVAL.
+
+- Future information only within named slice; feasible hindsight lower bound and relaxed flat-ending upper bound. Global nonflat maximum proof is NOT established.
+
+[Úplné metriky a evidence všech 78 ID](../../research/train_eval_20261107/results.json) · [Společný přehled](../../research/train_eval_20261107/README.md). EVAL je `[7200,9600)` s; žádný reserved TEST. Historický full-tape přístup je doložen, nejde o unseen garanci.
+<!-- train-eval-canonical:end -->
 
 ## Historie a důkazy
 
@@ -50,6 +62,8 @@ Společné podmínky, definice metrik a omezení: [úplný audit](../../research
 ## Aktuální stav a uložené běhy
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Kdo / model / reasoning effort: LufyCZ · gpt-6.1-sol · high (odhad). Zpětně doplněno v [attribution.json](../attribution.json): Registered by LufyCZ; model and effort assumed (LufyCZ used Codex for legacy-mm).
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 

@@ -1,0 +1,13 @@
+{
+  "scope": "38 imported experiment reports and all recovered experiment-local Git blobs",
+  "methods": 38,
+  "verified_git_objects": 999,
+  "exact_report_archives": 38,
+  "uniform_reports": 38,
+  "total_reports_now": 78,
+  "git_object_identity": "Every recovered experiment-local object was checked using git hash-object --stdin against its original Git blob; every SHA256 checked; all selected report archives exact bytes.",
+  "frozen_runnable_inventory_sha256": "2512ce86ec3ae4e0c1993643e48ce5843ff0e9af6b08b40a5a8d4afa5f167cc0",
+  "raw_data_read": false,
+  "experiments_run": false,
+  "limitation": "Only retained refs/Git source/config variants. Ignored historical queue sweep ledgers not present locally; no untracked past trial enumeration claim."
+}

@@ -1,0 +1,75 @@
+{
+  "cli_parity": true,
+  "ledger_parity": true,
+  "lifecycle": {
+    "accepted": 2603,
+    "canceled": 1238,
+    "filled": 1363,
+    "rejected": 2
+  },
+  "operations": {
+    "send": 2603,
+    "cancel": 1240
+  },
+  "matches": {
+    "maker": 1363
+  },
+  "volume": {
+    "maker": 1363
+  },
+  "fill_wait_mean_us": 668626.7865003669,
+  "fill_wait_max_us": 3357569,
+  "markouts": [
+    {
+      "horizon_us": 5000,
+      "covered": 1363,
+      "censored": 0,
+      "mean_ticks": 0.5799706529713866,
+      "maker_mean_ticks": 0.5799706529713866,
+      "taker_mean_ticks": null,
+      "max_staleness_us": 5000
+    },
+    {
+      "horizon_us": 50000,
+      "covered": 1363,
+      "censored": 0,
+      "mean_ticks": 0.6221570066030815,
+      "maker_mean_ticks": 0.6221570066030815,
+      "taker_mean_ticks": null,
+      "max_staleness_us": 40044
+    },
+    {
+      "horizon_us": 250000,
+      "covered": 1363,
+      "censored": 0,
+      "mean_ticks": 0.6669112252384446,
+      "maker_mean_ticks": 0.6669112252384446,
+      "taker_mean_ticks": null,
+      "max_staleness_us": 26182
+    }
+  ],
+  "before_drain": {
+    "timestamp_us": 4599922524,
+    "cash": -89259.0,
+    "inventory": 9,
+    "sweep": 89982.0,
+    "penalty": 0.0,
+    "pnl": 723.0
+  },
+  "after_drain": {
+    "timestamp_us": 4599922524,
+    "cash": -89259.0,
+    "inventory": 9,
+    "sweep": 89982.0,
+    "penalty": 0.0,
+    "pnl": 723.0
+  },
+  "eof_delta_pnl": 0.0,
+  "actual_final_internal_us": 4599922524,
+  "runtime_s": 53.96474540700001,
+  "fill_rate": 0.52362658470995,
+  "cancel_rate": 0.47637341529004995,
+  "max_time_outside_hard_band": "zero when penalty=0; exact maximum not recorded",
+  "quote_spread_at_fill": "not implemented; midpoint markouts include realized spread",
+  "queue_ahead": "not implemented"
+}

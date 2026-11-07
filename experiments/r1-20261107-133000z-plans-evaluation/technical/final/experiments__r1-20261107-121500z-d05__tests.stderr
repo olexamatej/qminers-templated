@@ -1,0 +1,19 @@
+test_rejects_nonpositive_lots (test_analysis.AggregatePriceLevelsTests.test_rejects_nonpositive_lots) ... ok
+test_sums_same_price_and_keeps_own_size_separate (test_analysis.AggregatePriceLevelsTests.test_sums_same_price_and_keeps_own_size_separate) ... ok
+test_empty_sides_are_counted_and_have_zero_depth (test_analysis.TimeWeightedAnalysisTests.test_empty_sides_are_counted_and_have_zero_depth) ... ok
+test_level_conservation_holds_for_full_and_public_views (test_analysis.TimeWeightedAnalysisTests.test_level_conservation_holds_for_full_and_public_views) ... ok
+test_missing_source_and_unobserved_prefix_are_distinct_from_empty_book (test_analysis.TimeWeightedAnalysisTests.test_missing_source_and_unobserved_prefix_are_distinct_from_empty_book) ... ok
+test_prefix_state_is_clipped_to_train_start_and_final_duration_to_end (test_analysis.TimeWeightedAnalysisTests.test_prefix_state_is_clipped_to_train_start_and_final_duration_to_end) ... ok
+test_public20_excludes_exact_twenty_tick_boundary_like_engine (test_analysis.TimeWeightedAnalysisTests.test_public20_excludes_exact_twenty_tick_boundary_like_engine) ... ok
+test_rejects_out_of_order_and_non_train_rows (test_analysis.TimeWeightedAnalysisTests.test_rejects_out_of_order_and_non_train_rows) ... ok
+test_static_state_average_is_invariant_to_interval_splitting (test_analysis.TimeWeightedAnalysisTests.test_static_state_average_is_invariant_to_interval_splitting) ... ok
+test_unequal_intervals_weight_spread_depth_and_touch_queue (test_analysis.TimeWeightedAnalysisTests.test_unequal_intervals_weight_spread_depth_and_touch_queue) ... ok
+test_leading_unknown_and_empty_states_have_distinct_coverage (test_stream_adapter.EventScalarAdapterTests.test_leading_unknown_and_empty_states_have_distinct_coverage) ... ok
+test_scalar_weighting_matches_fullbook_with_cutoff_gaps_and_empty_side (test_stream_adapter.EventScalarAdapterTests.test_scalar_weighting_matches_fullbook_with_cutoff_gaps_and_empty_side) ... ok
+test_grid_depth_values_are_cumulative_and_sampled_separately (test_stream_adapter.GridDepthAdapterTests.test_grid_depth_values_are_cumulative_and_sampled_separately) ... ok
+test_no_source_grid_time_is_not_misreported_as_empty_book (test_stream_adapter.GridDepthAdapterTests.test_no_source_grid_time_is_not_misreported_as_empty_book) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.002s
+
+OK

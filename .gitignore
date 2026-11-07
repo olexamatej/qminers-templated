@@ -17,5 +17,8 @@ experiments/**/.publish-*
 build/
 simulator/_native_manifest.py
 
+# Local implementation briefs for delegated research
+/olexa-plan/
+
 # Dashboard frontend dependencies (built bundle in dashboard/static is committed)
 dashboard/web/node_modules/

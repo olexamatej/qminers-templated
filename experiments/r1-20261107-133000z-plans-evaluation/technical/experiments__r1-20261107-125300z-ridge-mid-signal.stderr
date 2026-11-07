@@ -1,0 +1,9 @@
+test_decay_halves_flow_after_one_half_life (test_features.FeatureTests.test_decay_halves_flow_after_one_half_life) ... ok
+test_levels_aggregate_by_price_and_skip_user (test_features.FeatureTests.test_levels_aggregate_by_price_and_skip_user) ... ok
+test_ofi_signs_follow_cont (test_features.FeatureTests.test_ofi_signs_follow_cont) ... ok
+test_own_orders_do_not_change_imbalance_and_flow_sign (test_features.FeatureTests.test_own_orders_do_not_change_imbalance_and_flow_sign) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK

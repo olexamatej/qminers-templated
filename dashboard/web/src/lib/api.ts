@@ -5,7 +5,9 @@ export type Dataset = {
 }
 export type State = { datasets: Dataset[]; errors: string[]; definitions: Record<string, string>; metrics: string[]; eof: string }
 export type Metrics = Record<string, number | null>
+export type Author = { member: string; model: string; reasoning_effort: string; estimated: boolean }
 export type Run = {
+  author: Author | null
   id: string; name: string; candidate: string; experiment: string; revision: string; claim: string
   split: string; status: string; created: string; params: Record<string, unknown>; strategy: string
   metrics: Metrics; note: { conclusion: string; text: string } | null; warnings: string[]; error: string

@@ -1,0 +1,6 @@
+{
+  "conclusion": "supported",
+  "created_utc": "2026-11-07T13:23:48.846959+00:00",
+  "run": "20261107T132307761848Z-5d55461aa6db",
+  "text": "Requested regular-protocol reproduction: unchanged maker on Round 1 train [8661,7200000000) us, PnL 245851, inventory 49, penalty 0, native captured worker. Exact prior train metrics reproduced. The 422391 figure was a full-file outcome on a different time window; not comparable as the same test score. Validation and reserved test were not run in this reproduction."
+}

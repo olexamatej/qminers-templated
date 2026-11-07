@@ -1,0 +1,14 @@
+{
+  "based_on_runs": [
+    "20261107T125746134776Z-0f40e9192f74",
+    "20261107T123523886847Z-e23134dc6c55"
+  ],
+  "change_reason": "A2 pull passed (blocks 5-6 88854 vs 85608) but pulling also cuts activity. Pre-registered R31-style control: same pull timing with the side flipped or chosen at random isolates direction information. Theta curve 0.3/0.7/1.0 added as an explicitly post-hoc sweep on the already-used evaluation block.",
+  "claim": "The A2 gain comes from the predicted direction: signal pull beats C001 on train blocks 5-6 while flip-side and random-side pulls with identical timing do not.",
+  "created_utc": "2026-11-07T13:00:09.861690+00:00",
+  "id": "r1-20261107-125300z-alpha-mm-combos",
+  "parent": "r1-20261107-125300z-alpha-mm-combos-r1",
+  "rationale": "If fills right before predicted adverse moves are toxic, removing the threatened side helps, removing the other side hurts (it is the favourable side), random is in between.",
+  "revision": 2,
+  "success_criterion": "Blocks 5-6 PnL: P05 reproduces A2 (88854); P05 > R05 > F05 and F05 < C001 85608. Penalty 0. Theta sweep reported as post-hoc, no selection claim without validation."
+}

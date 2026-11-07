@@ -1,0 +1,156 @@
+{
+  "id": "r0-20261107-123500z-linear-l1-alpha",
+  "chosen_ref": "refs/remotes/origin/experiments/finalization-09-12-20261107",
+  "chosen_commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+  "selection": "newest cached owning-ref commit timestamp, then SHA/ref lexical order",
+  "report_versions": [
+    {
+      "original_path": "experiments/r0-20261107-123500z-linear-l1-alpha/README.md",
+      "git_blob": "5d47e6741e54ac6ac0698f4b69a0dda80f78e7a4",
+      "sha256": "842d4e087fb6ed6d120760107b770d02abfc88c569dee0880f5158e085f622e8",
+      "path": "research/train_eval_20261107/imports/r0-20261107-123500z-linear-l1-alpha/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-123500z-linear-l1-alpha/README.md",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107"
+      ],
+      "bytes": 2947
+    }
+  ],
+  "files": [
+    {
+      "original_path": "experiments/r0-20261107-123500z-linear-l1-alpha/README.md",
+      "git_blob": "5d47e6741e54ac6ac0698f4b69a0dda80f78e7a4",
+      "sha256": "842d4e087fb6ed6d120760107b770d02abfc88c569dee0880f5158e085f622e8",
+      "path": "research/train_eval_20261107/imports/r0-20261107-123500z-linear-l1-alpha/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-123500z-linear-l1-alpha/README.md",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107"
+      ],
+      "bytes": 2947
+    },
+    {
+      "original_path": "experiments/r0-20261107-123500z-linear-l1-alpha/template.py",
+      "git_blob": "5b7129c904ac74ec79f41a5b01aae4ea675090e2",
+      "sha256": "7b98584b292c0bbd97e33031f33d6cb4fa5fcccc1a4e9c8bdc872b4bcf2ba55c",
+      "path": "research/train_eval_20261107/imports/r0-20261107-123500z-linear-l1-alpha/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-123500z-linear-l1-alpha/template.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107"
+      ],
+      "bytes": 7853,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "QASMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    }
+  ],
+  "strategy_variants": [
+    {
+      "original_path": "experiments/r0-20261107-123500z-linear-l1-alpha/template.py",
+      "git_blob": "5b7129c904ac74ec79f41a5b01aae4ea675090e2",
+      "sha256": "7b98584b292c0bbd97e33031f33d6cb4fa5fcccc1a4e9c8bdc872b4bcf2ba55c",
+      "path": "research/train_eval_20261107/imports/r0-20261107-123500z-linear-l1-alpha/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-123500z-linear-l1-alpha/template.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107"
+      ],
+      "bytes": 7853,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "QASMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-123500z-linear-l1-alpha/template.py",
+      "seed": 0
+    }
+  ],
+  "scripts": [],
+  "configs": [],
+  "hypotheses": [],
+  "status": "imported-not-run",
+  "kind": "train-fit-export",
+  "unresolved": [
+    "Source and exporter preserved; fit/export requires existing train/eval split adapter, not a missing model implementation."
+  ],
+  "execution_root": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+  "dependency_manifest": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/source-manifest.json",
+  "registered_configs": [],
+  "registered_hypotheses": [],
+  "unique_runnable_variants": [
+    {
+      "original_path": "experiments/r0-20261107-123500z-linear-l1-alpha/template.py",
+      "git_blob": "5b7129c904ac74ec79f41a5b01aae4ea675090e2",
+      "sha256": "7b98584b292c0bbd97e33031f33d6cb4fa5fcccc1a4e9c8bdc872b4bcf2ba55c",
+      "path": "research/train_eval_20261107/imports/r0-20261107-123500z-linear-l1-alpha/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-123500z-linear-l1-alpha/template.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107"
+      ],
+      "bytes": 7853,
+      "imports": [
+        "import math",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "QASMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-123500z-linear-l1-alpha/template.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-123500z-linear-l1-alpha",
+          "path": "experiments/r0-20261107-123500z-linear-l1-alpha/template.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    }
+  ],
+  "technical_entrypoints": [],
+  "train_fit_commands": [
+    {
+      "script": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/finalization_tools/learn.py",
+      "levels": 1,
+      "mode_variants": [
+        "ridge",
+        "zero",
+        "qi"
+      ],
+      "template": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-123500z-linear-l1-alpha/template.py",
+      "steps": [
+        "bounded export of fixed train and eval with locked Round1 manifest",
+        "fit <TRAIN features> <model.json>",
+        "runtime <model.json> <template.py> <new strategy.py> --mode ridge|zero|qi",
+        "score frozen model on eval only after train fit"
+      ],
+      "status": "requires bounded export adapter: do not call legacy prepare or change locked splits",
+      "fit_params": {
+        "ridge_alpha": 1.0,
+        "label_us": 55000,
+        "order_delay_us": 5000
+      }
+    }
+  ],
+  "training_requirement": "Review train_fit_commands and refit only Round1 train; preserved historical embedded weights/thresholds are historical variants, not newly fitted Round1 models.",
+  "aliases_to_other_implementations": []
+}

@@ -25,13 +25,22 @@ Samostatná analýza; viz původní předregistrace. Přesný původní postup, 
 
 ## Výsledky a závěr
 
-<!-- alignment-evidence:begin -->
-Aktuální společné vyhodnocení 7. 11. 2026; původní hypotéza a všechny historické výsledky zůstávají v nezměněném archivu.
+<!-- train-eval-canonical:begin -->
+Aktuální kanonické TRAIN → EVAL vyhodnocení; historické alternativy jsou archivované.
 
-Nové diagnostické receipts konkrétních společných běhů: [20261107T132924619294Z-eeae043f0520/r30m.json](../../research/experiment_alignment_20261107/trading-diagnostics/20261107T132924619294Z-eeae043f0520/r30m.json) · [20261107T132925000872Z-c686eaefeacb/r30m.json](../../research/experiment_alignment_20261107/trading-diagnostics/20261107T132925000872Z-c686eaefeacb/r30m.json) · [20261107T132919411406Z-0d3d2b8ce6e3/r30m.json](../../research/experiment_alignment_20261107/trading-diagnostics/20261107T132919411406Z-0d3d2b8ce6e3/r30m.json) · [20261107T132848879422Z-cbdb20ffbb1b/r30m.json](../../research/experiment_alignment_20261107/trading-diagnostics/20261107T132848879422Z-cbdb20ffbb1b/r30m.json) · [20261107T132944192393Z-3ba9500b369c/r30m.json](../../research/experiment_alignment_20261107/trading-diagnostics/20261107T132944192393Z-3ba9500b369c/r30m.json) · [20261107T133005855650Z-e73127a1a0c7/r30m.json](../../research/experiment_alignment_20261107/trading-diagnostics/20261107T133005855650Z-e73127a1a0c7/r30m.json). Nejde o další strategický replay ani nezávislý PnL.
+Typ: `trading-postprocess`; kandidát: `N/A`; parametry `{}`.
 
-Společné podmínky, definice metrik a omezení: [úplný audit](../../research/experiment_alignment_20261107/REPORT.cs.md). Train evidence není unseen výhoda, významnost ani nové povýšení.
-<!-- alignment-evidence:end -->
+| Část | Stav / konkrétní důkaz | PnL | DD sampled | Penalty | Fills ID / matche / lots | Koncová I | Runtime s |
+| --- | --- | ---: | ---: | ---: | --- | ---: | ---: |
+| TRAIN | [completed](../../research/train_eval_20261107/existing-cohort-train-diagnostics/20261107T132848879422Z-cbdb20ffbb1b.json) | N/A | N/A | N/A | N/A / N/A / N/A | N/A | 6.25567 |
+| EVAL | [completed](../../research/train_eval_20261107/existing-cohort-eval-diagnostics/20261107T134802218153Z-d1f47579ddbd.json) | N/A | N/A | N/A | N/A / N/A / N/A | N/A | 7.74444 |
+
+Obě pevná okna byla skutečně vyhodnocena; analytické metriky jsou v odkazovaných receipts. N/A v tradingových sloupcích neznamená nulové PnL.
+
+- Canonical T18 diagnostic; all 25 source-policy diagnostics retained in their indices. Fee stress and fill markout are not new strategy PnL.
+
+[Úplné metriky a evidence všech 78 ID](../../research/train_eval_20261107/results.json) · [Společný přehled](../../research/train_eval_20261107/README.md). EVAL je `[7200,9600)` s; žádný reserved TEST. Historický full-tape přístup je doložen, nejde o unseen garanci.
+<!-- train-eval-canonical:end -->
 
 ## Historie a důkazy
 
@@ -44,6 +53,8 @@ Společné podmínky, definice metrik a omezení: [úplný audit](../../research
 ## Aktuální stav a uložené běhy
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Kdo / model / reasoning effort: Dominik Huml · gpt-6.1-sol · high (odhad). Zpětně doplněno v [attribution.json](../attribution.json): Campaign experiment without a recorded delegate; coordinator model and effort assumed.
 
 Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_20261107/runtime.json).
 
