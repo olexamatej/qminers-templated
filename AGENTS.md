@@ -10,6 +10,7 @@
 - Before long runs, verify the optimized backend is active: `uv run python -c "from simulator.simulator import ExchangeSimulator; assert ExchangeSimulator.__module__ == 'simulator._engine_native'"`. A missing or stale build falls back to Python; rebuild before continuing.
 - Reserve `QMINERS_PYTHON=1` for reference/parity checks. Normal CLI commands and Python imports select the native engine automatically. Use `--no-logs` for searches; retain full logs when inspecting the explorer.
 - Preserve Python-reference equivalence, replay-window support and source-hash invalidation when optimizing. Build and benchmark details are in [the native-backtest instructions](README.md#optional-native-backtests).
+- Before using, deploying or troubleshooting the HTTP strategy upload runner, read [the runner guide](runner/README.md) for the API, required attribution, Round 2 evaluation protocol and Barbora2 lifecycle.
 
 ## Strategy research
 
