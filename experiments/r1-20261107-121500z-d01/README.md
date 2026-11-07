@@ -25,17 +25,20 @@ Technická kontrola nebo kontrolní baseline. Přesný původní postup, zdroj a
 
 ## Výsledky a závěr
 
-<!-- alignment-evidence:begin -->
-Aktuální společné vyhodnocení 7. 11. 2026; původní hypotéza a všechny historické výsledky zůstávají v nezměněném archivu.
+<!-- train-eval-canonical:begin -->
+Aktuální kanonické TRAIN → EVAL vyhodnocení; historické alternativy jsou archivované.
 
-Původní metadata a hranice zachovány; tato kontrola není ekonomické měření.
+Typ: `market-or-technical-diagnostic`; kandidát: `N/A`; parametry `{}`.
 
-Důkaz: [ROUND1_SPLITS.cs.md](../ROUND1_SPLITS.cs.md).
+| Část | Stav / konkrétní důkaz | PnL | DD sampled | Penalty | Fills ID / matche / lots | Koncová I | Runtime s |
+| --- | --- | ---: | ---: | ---: | --- | ---: | ---: |
+| TRAIN | [completed](../../research/train_eval_20261107/market-diagnostics-attempt1/d01-train.json) | N/A | N/A | N/A | N/A / N/A / N/A | N/A | 0.12964 |
+| EVAL | [completed](../../research/train_eval_20261107/market-diagnostics-attempt1/d01-eval.json) | N/A | N/A | N/A | N/A / N/A / N/A | N/A | 0.0441577 |
 
-Historický full-Round1 přístup z c7aeb3f je nyní doložen shodným hash datasetu a posledním zpracovaným časem na konci celé pásky; původní prohlášení uninspected není týmovou unseen garancí. Audit nečetl ekonomické výsledky testu. Důkaz: [audit historické expozice](../../research/experiment_alignment_20261107/EXPOSURE_AUDIT.cs.md) a [metadata/source receipt](../../research/experiment_alignment_20261107/exposure-audit.json).
+Obě pevná okna byla skutečně vyhodnocena; analytické metriky jsou v odkazovaných receipts. N/A v tradingových sloupcích neznamená nulové PnL.
 
-Společné podmínky, definice metrik a omezení: [úplný audit](../../research/experiment_alignment_20261107/REPORT.cs.md). Train evidence není unseen výhoda, významnost ani nové povýšení.
-<!-- alignment-evidence:end -->
+[Úplné metriky a evidence všech 78 ID](../../research/train_eval_20261107/results.json) · [Společný přehled](../../research/train_eval_20261107/README.md). EVAL je `[7200,9600)` s; žádný reserved TEST. Historický full-tape přístup je doložen, nejde o unseen garanci.
+<!-- train-eval-canonical:end -->
 
 ## Historie a důkazy
 

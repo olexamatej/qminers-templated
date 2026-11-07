@@ -7,7 +7,10 @@ Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručn
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T140610177789Z-a1d8fb63dc6f](../runs/20261107T140610177789Z-a1d8fb63dc6f/outcome.json) | r1-20261107-135300z-imported-replays-I135 | 362e8208 / train | Dokončeno | 243941 | 899 | 0 |
+| [20261107T140702101279Z-cb8e23d04914](../runs/20261107T140702101279Z-cb8e23d04914/outcome.json) | r1-20261107-135300z-imported-replays-I135 | 362e8208 / validation | Dokončeno | 88099 | 705 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -32,7 +35,20 @@ Trading: stejný nativní engine a společné účetnictví; PnL, drawdown, pena
 
 ## Výsledky a závěr
 
-Nové train/eval měření tohoto importu zatím `not run`. Import zdrojů ani historické výsledky nejsou novým změřením. Konkrétní vstupy a stav proveditelnosti: [manifest tohoto experimentu](../../research/train_eval_20261107/imports/r1-20261107-131000z-improve-ablation/manifest.json).
+<!-- train-eval-canonical:begin -->
+Aktuální kanonické TRAIN → EVAL vyhodnocení; historické alternativy jsou archivované.
+
+Typ: `paired-strategy-replay`; kandidát: `r1-20261107-135300z-imported-replays-I135`; parametry `{"improve": 0}`.
+
+| Část | Stav / konkrétní důkaz | PnL | DD sampled | Penalty | Fills ID / matche / lots | Koncová I | Runtime s |
+| --- | --- | ---: | ---: | ---: | --- | ---: | ---: |
+| TRAIN | [completed](../runs/20261107T140610177789Z-a1d8fb63dc6f/outcome.json) | 243941 | 899 | 0 | 17746 / 29791 / 1567375 | 49 | 49.5698 |
+| EVAL | [completed](../runs/20261107T140702101279Z-cb8e23d04914/outcome.json) | 88099 | 705 | 0 | 5956 / 9930 / 527992 | -100 | 20.483 |
+
+Naměřený PnL TRAIN **243941**, EVAL **88099**. Jde o různě dlouhá pevná okna; absolutní PnL mezi okny neurčuje zlepšení strategie. Žádné doladění na EVAL.
+
+[Úplné metriky a evidence všech 78 ID](../../research/train_eval_20261107/results.json) · [Společný přehled](../../research/train_eval_20261107/README.md). EVAL je `[7200,9600)` s; žádný reserved TEST. Historický full-tape přístup je doložen, nejde o unseen garanci.
+<!-- train-eval-canonical:end -->
 
 ## Historie a důkazy
 

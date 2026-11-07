@@ -32,9 +32,24 @@ Trading: stejný nativní engine a společné účetnictví; PnL, drawdown, pena
 
 ## Výsledky a závěr
 
-Nové train/eval měření tohoto importu zatím `not run`. Import zdrojů ani historické výsledky nejsou novým změřením. Konkrétní vstupy a stav proveditelnosti: [manifest tohoto experimentu](../../research/train_eval_20261107/imports/r0-20261107-120000z-deeplob-lite/manifest.json).
+<!-- train-eval-canonical:begin -->
+Aktuální kanonické TRAIN → EVAL vyhodnocení; historické alternativy jsou archivované.
+
+Typ: `archived-no-implementation`; kandidát: `N/A`; parametry `{}`.
+
+| Část | Stav / konkrétní důkaz | PnL | DD sampled | Penalty | Fills ID / matche / lots | Koncová I | Runtime s |
+| --- | --- | ---: | ---: | ---: | --- | ---: | ---: |
+| TRAIN | not-run | N/A | N/A | N/A | N/A / N/A / N/A | N/A | N/A |
+
+TRAIN: No delivered model architecture/trainer in cached experiment refs. External /home/metju/my-quant input is not in Git. New explicit implementation required.
+| EVAL | not-run | N/A | N/A | N/A | N/A / N/A / N/A | N/A | N/A |
+
+EVAL: No delivered model architecture/trainer in cached experiment refs. External /home/metju/my-quant input is not in Git. New explicit implementation required.
 
 - No delivered model architecture/trainer in cached experiment refs. External /home/metju/my-quant input is not in Git. New explicit implementation required.
+
+[Úplné metriky a evidence všech 78 ID](../../research/train_eval_20261107/results.json) · [Společný přehled](../../research/train_eval_20261107/README.md). EVAL je `[7200,9600)` s; žádný reserved TEST. Historický full-tape přístup je doložen, nejde o unseen garanci.
+<!-- train-eval-canonical:end -->
 
 ## Historie a důkazy
 

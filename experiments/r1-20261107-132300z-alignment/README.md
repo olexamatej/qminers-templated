@@ -14,9 +14,20 @@ Zmrazení existujících konfigurací, deduplikace přes zdroj/parametry/seed a 
 
 ## Výsledky a závěr
 
-34 vstupů, 25/25 nových dokončených konfigurací, strict compare přijat. Původních 39 reportů přesně archivováno; 15 historických reportů/protokolů inventarizováno. Všechny tři R31 seedy dokončeny. Train evidence, bez nové propagace nebo tvrzení významnosti.
+<!-- train-eval-canonical:begin -->
+Aktuální kanonické TRAIN → EVAL vyhodnocení; historické alternativy jsou archivované.
 
-[Všechny konkrétní nové runy a metriky](../../research/experiment_alignment_20261107/results.json) · [R29/R30/R30M receipts](../../research/experiment_alignment_20261107/trading-diagnostics/index.json).
+Typ: `aggregate-audit`; kandidát: `r1-20261107-132300z-alignment-A018`; parametry `{}`.
+
+| Část | Stav / konkrétní důkaz | PnL | DD sampled | Penalty | Fills ID / matche / lots | Koncová I | Runtime s |
+| --- | --- | ---: | ---: | ---: | --- | ---: | ---: |
+| TRAIN | [completed](../../research/experiment_alignment_20261107/results.json) | N/A | N/A | N/A | N/A / N/A / N/A | N/A | N/A |
+| EVAL | [completed](../../research/train_eval_20261107/existing-cohort-eval.json) | N/A | N/A | N/A | N/A / N/A / N/A | N/A | N/A |
+
+Obě pevná okna byla skutečně vyhodnocena; analytické metriky jsou v odkazovaných receipts. N/A v tradingových sloupcích neznamená nulové PnL.
+
+[Úplné metriky a evidence všech 78 ID](../../research/train_eval_20261107/results.json) · [Společný přehled](../../research/train_eval_20261107/README.md). EVAL je `[7200,9600)` s; žádný reserved TEST. Historický full-tape přístup je doložen, nejde o unseen garanci.
+<!-- train-eval-canonical:end -->
 
 ## Historie a důkazy
 

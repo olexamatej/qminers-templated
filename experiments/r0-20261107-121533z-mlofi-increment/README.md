@@ -32,9 +32,25 @@ Trading: stejný nativní engine a společné účetnictví; PnL, drawdown, pena
 
 ## Výsledky a závěr
 
-Nové train/eval měření tohoto importu zatím `not run`. Import zdrojů ani historické výsledky nejsou novým změřením. Konkrétní vstupy a stav proveditelnosti: [manifest tohoto experimentu](../../research/train_eval_20261107/imports/r0-20261107-121533z-mlofi-increment/manifest.json).
+<!-- train-eval-canonical:begin -->
+Aktuální kanonické TRAIN → EVAL vyhodnocení; historické alternativy jsou archivované.
+
+Typ: `prediction-model`; kandidát: `N/A`; parametry `{}`.
+
+| Část | Stav / konkrétní důkaz | PnL | DD sampled | Penalty | Fills ID / matche / lots | Koncová I | Runtime s |
+| --- | --- | ---: | ---: | ---: | --- | ---: | ---: |
+| TRAIN | [completed](../../research/train_eval_20261107/ml-results.json) | N/A | N/A | N/A | N/A / N/A / N/A | N/A | N/A |
+| EVAL | [completed](../../research/train_eval_20261107/ml-results.json) | N/A | N/A | N/A | N/A / N/A / N/A | N/A | N/A |
+
+| Horizont µs | MSE TRAIN / EVAL | R² TRAIN / EVAL | QI MSE EVAL |
+| ---: | --- | --- | ---: |
+| 55000 | 0.0394977 / 0.0395526 | 0.0523821 / 0.0513036 | 0.0396055 |
 
 - Source and exporter preserved; fit/export requires existing train/eval split adapter, not a missing model implementation.
+- Fresh TRAIN-only fit, frozen EVAL; TRAIN scores are in-sample. Prediction MSE/R²/correlation against QI and zero baselines; no trading PnL. Original historical fits retained separately.
+
+[Úplné metriky a evidence všech 78 ID](../../research/train_eval_20261107/results.json) · [Společný přehled](../../research/train_eval_20261107/README.md). EVAL je `[7200,9600)` s; žádný reserved TEST. Historický full-tape přístup je doložen, nejde o unseen garanci.
+<!-- train-eval-canonical:end -->
 
 ## Historie a důkazy
 

@@ -36,7 +36,27 @@ Trading: stejný nativní engine a společné účetnictví; PnL, drawdown, pena
 
 ## Výsledky a závěr
 
-Nové train/eval měření tohoto importu zatím `not run`. Import zdrojů ani historické výsledky nejsou novým změřením. Konkrétní vstupy a stav proveditelnosti: [manifest tohoto experimentu](../../research/train_eval_20261107/imports/r1-20261107-121554z-pnl-bound/manifest.json).
+<!-- train-eval-canonical:begin -->
+Aktuální kanonické TRAIN → EVAL vyhodnocení; historické alternativy jsou archivované.
+
+Typ: `oracle-reference`; kandidát: `N/A`; parametry `{}`.
+
+| Část | Stav / konkrétní důkaz | PnL | DD sampled | Penalty | Fills ID / matche / lots | Koncová I | Runtime s |
+| --- | --- | ---: | ---: | ---: | --- | ---: | ---: |
+| TRAIN | [completed](../../research/train_eval_20261107/oracles/train/outcome.json) | 179816 | 600 | 0 | 1332 / 3334 / 120526 | 0 | 22.2334 |
+| EVAL | [completed](../../research/train_eval_20261107/oracles/eval/outcome.json) | 53739 | 551 | 0 | 351 / 902 / 39022 | 0 | 32.8388 |
+
+| Rozsah | Feasible hindsight lower | Relaxed flat-ending upper |
+| --- | ---: | ---: |
+| TRAIN | 179816 | 996286997 |
+| EVAL | 53739 | 186756508 |
+
+Naměřený PnL TRAIN **179816**, EVAL **53739**. Jde o různě dlouhá pevná okna; absolutní PnL mezi okny neurčuje zlepšení strategie. Žádné doladění na EVAL.
+
+- Future information only within named slice; feasible hindsight lower bound and relaxed flat-ending upper bound. Global nonflat maximum proof is NOT established.
+
+[Úplné metriky a evidence všech 78 ID](../../research/train_eval_20261107/results.json) · [Společný přehled](../../research/train_eval_20261107/README.md). EVAL je `[7200,9600)` s; žádný reserved TEST. Historický full-tape přístup je doložen, nejde o unseen garanci.
+<!-- train-eval-canonical:end -->
 
 ## Historie a důkazy
 

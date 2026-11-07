@@ -1,5 +1,9 @@
 # Experimenty a výsledky
 
+<!-- canonical-train-eval:pointer -->
+Aktuální jednotné TRAIN → EVAL výsledky všech 78 ID: [společný přehled](../research/train_eval_20261107/README.md) a [strojová evidence](../research/train_eval_20261107/results.json). Historické katalogové tabulky níže zahrnují také starší pokusy.
+<!-- canonical-train-eval:pointer:end -->
+
 Tady najdeš, co jsme zkoušeli, co vyšlo a co zatím čeká na měření. Každý pokus má vlastní report s postupem, kódem a výsledky.
 
 ## Jak číst výsledky
@@ -30,22 +34,22 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | Report | Příprava | Měření | Vyhodnocení | Začlenění | Běhy runneru |
 | --- | --- | --- | --- | --- | ---: |
 | [průchod evidencí bez obchodování](r0-20261107-112900z-tracker-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 5 |
-| [Lifecycle a konzervativní rezervace](r0-20261107-114016z-order-lifecycle/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [r0-20261107-114016z-validation-harness](r0-20261107-114016z-validation-harness/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [Standard L1 OFI](r0-20261107-114338z-l1-ofi/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [Market-market signed flow](r0-20261107-114338z-market-trade-flow/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [One-lot passive maker](r0-20261107-114338z-one-lot-passive/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [Passive inventory participation skew](r0-20261107-114338z-passive-inventory-skew/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [QI filter](r0-20261107-114338z-qi-withdrawal/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [r0-20261107-114421z-queue-conditioned-cancel](r0-20261107-114421z-queue-conditioned-cancel/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [r0-20261107-114421z-queue-persistence](r0-20261107-114421z-queue-persistence/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [r0-20261107-115523z-inventory-participation](r0-20261107-115523z-inventory-participation/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [r0-20261107-115523z-inventory-price-skew](r0-20261107-115523z-inventory-price-skew/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [r0-20261107-115523z-risk-ioc-valve](r0-20261107-115523z-risk-ioc-valve/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
+| [Lifecycle a konzervativní rezervace](r0-20261107-114016z-order-lifecycle/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 2 |
+| [r0-20261107-114016z-validation-harness](r0-20261107-114016z-validation-harness/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 12 |
+| [Standard L1 OFI](r0-20261107-114338z-l1-ofi/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 30 |
+| [Market-market signed flow](r0-20261107-114338z-market-trade-flow/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 21 |
+| [One-lot passive maker](r0-20261107-114338z-one-lot-passive/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 2 |
+| [Passive inventory participation skew](r0-20261107-114338z-passive-inventory-skew/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 4 |
+| [QI filter](r0-20261107-114338z-qi-withdrawal/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 2 |
+| [r0-20261107-114421z-queue-conditioned-cancel](r0-20261107-114421z-queue-conditioned-cancel/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 4 |
+| [r0-20261107-114421z-queue-persistence](r0-20261107-114421z-queue-persistence/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 4 |
+| [r0-20261107-115523z-inventory-participation](r0-20261107-115523z-inventory-participation/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 4 |
+| [r0-20261107-115523z-inventory-price-skew](r0-20261107-115523z-inventory-price-skew/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 2 |
+| [r0-20261107-115523z-risk-ioc-valve](r0-20261107-115523z-risk-ioc-valve/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 2 |
 | [r0-20261107-115523z-size-robustness](r0-20261107-115523z-size-robustness/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [Cost-gated IOC](r0-20261107-115622z-cost-gated-ioc/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
+| [Cost-gated IOC](r0-20261107-115622z-cost-gated-ioc/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 4 |
 | [Small spatial/temporal LOB predictor](r0-20261107-120000z-deeplob-lite/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [Exposure-calibrated GLFT + L1 OFI](r0-20261107-120000z-glft-event-ofi/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
+| [Exposure-calibrated GLFT + L1 OFI](r0-20261107-120000z-glft-event-ofi/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 1 |
 | [Native multi-leg offline basket adapter](r0-20261107-120000z-offline-basket/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
 | [11: GLFT correctness implementation](r0-20261107-121533z-glft-correctness-audit/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
 | [11: executable comparison tooling](r0-20261107-121533z-glft-passive-comparison/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
@@ -53,10 +57,10 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [09: explicit multi-level feature implementation](r0-20261107-121533z-mlofi-increment/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
 | [10: QAS alpha price skew implementation](r0-20261107-121533z-qas-alpha-price/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
 | [10: QAS inventory price skew implementation](r0-20261107-121533z-qas-inventory-price/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [r0-20261107-123500z-glft-correctness-audit](r0-20261107-123500z-glft-correctness-audit/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
+| [r0-20261107-123500z-glft-correctness-audit](r0-20261107-123500z-glft-correctness-audit/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 2 |
 | [r0-20261107-123500z-glft-passive-comparison](r0-20261107-123500z-glft-passive-comparison/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [r0-20261107-123500z-integration-artifacts](r0-20261107-123500z-integration-artifacts/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [r0-20261107-123500z-linear-l1-alpha](r0-20261107-123500z-linear-l1-alpha/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
+| [r0-20261107-123500z-integration-artifacts](r0-20261107-123500z-integration-artifacts/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 4 |
+| [r0-20261107-123500z-linear-l1-alpha](r0-20261107-123500z-linear-l1-alpha/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 2 |
 | [r0-20261107-123500z-mlofi-increment](r0-20261107-123500z-mlofi-increment/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
 | [r0-20261107-123500z-qas-alpha-price](r0-20261107-123500z-qas-alpha-price/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
 | [r0-20261107-123500z-qas-inventory-price](r0-20261107-123500z-qas-inventory-price/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
@@ -97,15 +101,15 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [Round 1: přehled train a posouzení splitů](r1-20261107-122600z-overview-splits/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
 | [Audit týmového InventoryMarketMaker na Round 1 train](r1-20261107-123100z-inventory-mm-audit/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 13 |
 | [market maker using the full inventory budget](r1-20261107-123500z-mm-capacity/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 9 |
-| [Market making s predikcí ceny a kombinace](r1-20261107-125300z-alpha-mm-combos/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
+| [Market making s predikcí ceny a kombinace](r1-20261107-125300z-alpha-mm-combos/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 4 |
 | [Kauzální ridge predikce mid z L1/L3 knihy a toku](r1-20261107-125300z-ridge-mid-signal/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
 | [R30M: skutečné fill markouty z replay logů](r1-20261107-125500z-r30m/README.md) | [Hotovo](r1-20261107-125500z-r30m/markout_measure.json) | [Hotovo](../research/experiment_alignment_20261107/trading-diagnostics/index.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | 0 |
 | [Certified maximum-PnL interval](r1-20261107-125829z-certified-pnl/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
 | [Legacy market maker versus current replenishment on Round 1 train](r1-20261107-125907z-legacy-mm/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [Market maker využívající celé pásmo pozice a pořadí ve frontě](r1-20261107-130600z-queue-mm/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [Přínos zlepšení ceny o tick u InventoryMarketMaker](r1-20261107-131000z-improve-ablation/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
+| [Market maker využívající celé pásmo pozice a pořadí ve frontě](r1-20261107-130600z-queue-mm/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 2 |
+| [Přínos zlepšení ceny o tick u InventoryMarketMaker](r1-20261107-131000z-improve-ablation/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 2 |
 | [Ověření C001 a A2 na validation](r1-20261107-131000z-maker-validation-pair/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [Stažení ohrožené strany zmenšením objednávky místo zrušení](r1-20261107-131000z-modify-shrink-pull/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
+| [Stažení ohrožené strany zmenšením objednávky místo zrušení](r1-20261107-131000z-modify-shrink-pull/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 2 |
 | [Jednotná reprodukce a audit experimentů](r1-20261107-132300z-alignment/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 10 |
 <!-- experiment-catalog:end -->
 

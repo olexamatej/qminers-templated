@@ -7,7 +7,12 @@ Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručn
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T140411336276Z-f269d090339d](../runs/20261107T140411336276Z-f269d090339d/outcome.json) | r1-20261107-135300z-imported-replays-I074 | 362e8208 / train | Dokončeno | 6829 | 3608 | 0 |
+| [20261107T140534982725Z-b425b0404a6b](../runs/20261107T140534982725Z-b425b0404a6b/outcome.json) | r1-20261107-135300z-imported-replays-I074 | 362e8208 / validation | Dokončeno | 2454 | 549 | 0 |
+| [20261107T140721609423Z-3f701f4f38f4](../runs/20261107T140721609423Z-3f701f4f38f4/outcome.json) | r1-20261107-135300z-imported-replays-I071 | 362e8208 / train | Dokončeno | 3870 | 3368 | 0 |
+| [20261107T140839391290Z-bf9954e05d31](../runs/20261107T140839391290Z-bf9954e05d31/outcome.json) | r1-20261107-135300z-imported-replays-I071 | 362e8208 / validation | Dokončeno | 847 | 2103 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -32,7 +37,20 @@ Trading: stejný nativní engine a společné účetnictví; PnL, drawdown, pena
 
 ## Výsledky a závěr
 
-Nové train/eval měření tohoto importu zatím `not run`. Import zdrojů ani historické výsledky nejsou novým změřením. Konkrétní vstupy a stav proveditelnosti: [manifest tohoto experimentu](../../research/train_eval_20261107/imports/r0-20261107-114421z-queue-persistence/manifest.json).
+<!-- train-eval-canonical:begin -->
+Aktuální kanonické TRAIN → EVAL vyhodnocení; historické alternativy jsou archivované.
+
+Typ: `strategy`; kandidát: `r1-20261107-135300z-imported-replays-I071`; parametry `{}`.
+
+| Část | Stav / konkrétní důkaz | PnL | DD sampled | Penalty | Fills ID / matche / lots | Koncová I | Runtime s |
+| --- | --- | ---: | ---: | ---: | --- | ---: | ---: |
+| TRAIN | [completed](../runs/20261107T140721609423Z-3f701f4f38f4/outcome.json) | 3870 | 3368 | 0 | 15367 / 15367 / 15367 | 13 | 75.6891 |
+| EVAL | [completed](../runs/20261107T140839391290Z-bf9954e05d31/outcome.json) | 847 | 2103 | 0 | 5118 / 5118 / 5118 | 42 | 28.6931 |
+
+Naměřený PnL TRAIN **3870**, EVAL **847**. Jde o různě dlouhá pevná okna; absolutní PnL mezi okny neurčuje zlepšení strategie. Žádné doladění na EVAL.
+
+[Úplné metriky a evidence všech 78 ID](../../research/train_eval_20261107/results.json) · [Společný přehled](../../research/train_eval_20261107/README.md). EVAL je `[7200,9600)` s; žádný reserved TEST. Historický full-tape přístup je doložen, nejde o unseen garanci.
+<!-- train-eval-canonical:end -->
 
 ## Historie a důkazy
 

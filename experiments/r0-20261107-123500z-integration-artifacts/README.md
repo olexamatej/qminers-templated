@@ -7,7 +7,12 @@ Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručn
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T140458239745Z-93b4553554fe](../runs/20261107T140458239745Z-93b4553554fe/outcome.json) | r1-20261107-135300z-imported-replays-I111 | 362e8208 / train | Dokončeno | 2927 | 85 | 0 |
+| [20261107T140458919720Z-05d484d7c6ba](../runs/20261107T140458919720Z-05d484d7c6ba/outcome.json) | r1-20261107-135300z-imported-replays-I093 | 362e8208 / train | Dokončeno | 3280 | 47 | 0 |
+| [20261107T140601175842Z-a79ba349f408](../runs/20261107T140601175842Z-a79ba349f408/outcome.json) | r1-20261107-135300z-imported-replays-I111 | 362e8208 / validation | Dokončeno | 1054 | 55 | 0 |
+| [20261107T140612366058Z-a5bbe6364a6b](../runs/20261107T140612366058Z-a5bbe6364a6b/outcome.json) | r1-20261107-135300z-imported-replays-I093 | 362e8208 / validation | Dokončeno | 1113 | 31 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -32,7 +37,22 @@ Trading: stejný nativní engine a společné účetnictví; PnL, drawdown, pena
 
 ## Výsledky a závěr
 
-Nové train/eval měření tohoto importu zatím `not run`. Import zdrojů ani historické výsledky nejsou novým změřením. Konkrétní vstupy a stav proveditelnosti: [manifest tohoto experimentu](../../research/train_eval_20261107/imports/r0-20261107-123500z-integration-artifacts/manifest.json).
+<!-- train-eval-canonical:begin -->
+Aktuální kanonické TRAIN → EVAL vyhodnocení; historické alternativy jsou archivované.
+
+Typ: `aggregate-source-artifacts`; kandidát: `r1-20261107-135300z-imported-replays-I093`; parametry `{}`.
+
+| Část | Stav / konkrétní důkaz | PnL | DD sampled | Penalty | Fills ID / matche / lots | Koncová I | Runtime s |
+| --- | --- | ---: | ---: | ---: | --- | ---: | ---: |
+| TRAIN | [completed](../../research/train_eval_20261107/imports/import-verification.json) | N/A | N/A | N/A | N/A / N/A / N/A | N/A | N/A |
+| EVAL | [completed](../../research/train_eval_20261107/imports/import-verification.json) | N/A | N/A | N/A | N/A / N/A / N/A | N/A | N/A |
+
+Obě pevná okna byla skutečně vyhodnocena; analytické metriky jsou v odkazovaných receipts. N/A v tradingových sloupcích neznamená nulové PnL.
+
+- Source integration receipt; economic results belong to the named GLFT/QAS/linear/MLOFI reports, not an independent strategy.
+
+[Úplné metriky a evidence všech 78 ID](../../research/train_eval_20261107/results.json) · [Společný přehled](../../research/train_eval_20261107/README.md). EVAL je `[7200,9600)` s; žádný reserved TEST. Historický full-tape přístup je doložen, nejde o unseen garanci.
+<!-- train-eval-canonical:end -->
 
 ## Historie a důkazy
 

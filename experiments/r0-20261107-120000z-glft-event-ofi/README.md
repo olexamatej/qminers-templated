@@ -7,7 +7,9 @@ Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručn
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T140411326649Z-a93b6df199ed](../runs/20261107T140411326649Z-a93b6df199ed/outcome.json) | r1-20261107-135300z-imported-replays-I140 | 362e8208 / train | Selhalo | — | — | — |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -32,7 +34,24 @@ Trading: stejný nativní engine a společné účetnictví; PnL, drawdown, pena
 
 ## Výsledky a závěr
 
-Nové train/eval měření tohoto importu zatím `not run`. Import zdrojů ani historické výsledky nejsou novým změřením. Konkrétní vstupy a stav proveditelnosti: [manifest tohoto experimentu](../../research/train_eval_20261107/imports/r0-20261107-120000z-glft-event-ofi/manifest.json).
+<!-- train-eval-canonical:begin -->
+Aktuální kanonické TRAIN → EVAL vyhodnocení; historické alternativy jsou archivované.
+
+Typ: `strategy`; kandidát: `r1-20261107-135300z-imported-replays-I140`; parametry `{}`.
+
+| Část | Stav / konkrétní důkaz | PnL | DD sampled | Penalty | Fills ID / matche / lots | Koncová I | Runtime s |
+| --- | --- | ---: | ---: | ---: | --- | ---: | ---: |
+| TRAIN | [cancelled-runtime-budget](../runs/20261107T140411326649Z-a93b6df199ed/outcome.json) | N/A | N/A | N/A | N/A / N/A / N/A | N/A | 427.52 |
+
+TRAIN: {'message': 'Worker exited with -15; see /home/dev/projects/personal/qminers-templated/logs/experiments/20261107T140411326649Z-a93b6df199ed/stderr.txt', 'type': 'RuntimeError'}
+| EVAL | not-run-after-train-cancellation | N/A | N/A | N/A | N/A / N/A / N/A | N/A | N/A |
+
+EVAL: EVAL not run because canonical TRAIN was cancelled for task runtime budget.
+
+- Actual TRAIN worker cancelled after ~427 s for task runtime budget; not a 900 s engine timeout. Original failed(-15) outcome and cancellation receipt retained; EVAL not run after TRAIN cancellation. No completed metrics invented.
+
+[Úplné metriky a evidence všech 78 ID](../../research/train_eval_20261107/results.json) · [Společný přehled](../../research/train_eval_20261107/README.md). EVAL je `[7200,9600)` s; žádný reserved TEST. Historický full-tape přístup je doložen, nejde o unseen garanci.
+<!-- train-eval-canonical:end -->
 
 ## Historie a důkazy
 

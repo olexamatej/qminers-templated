@@ -25,23 +25,20 @@ Obchodní politika nebo její parametrická varianta. Přesný původní postup,
 
 ## Výsledky a závěr
 
-<!-- alignment-evidence:begin -->
-Aktuální společné vyhodnocení 7. 11. 2026; původní hypotéza a všechny historické výsledky zůstávají v nezměněném archivu.
+<!-- train-eval-canonical:begin -->
+Aktuální kanonické TRAIN → EVAL vyhodnocení; historické alternativy jsou archivované.
 
-Nově dokončeno **3** zmrazených konfigurací na společném nativním Round 1 train; všechny requesty jsou train/!final a strict compare přijal společný kontext.
+Typ: `strategy`; kandidát: `r1-20261107-132300z-alignment-A005`; parametry `{"buy_probability": 0.4994279994279994, "position_limit": 20, "quantity": 1, "quote_offset": 0, "refresh_us": 100000, "seed": 11, "sell_probability": 0.5007150620673875}`.
 
-| Konfigurace / původní označení | Nový run | PnL | Δ no-trade | Δ T18 | DD sampled | Penalty | Fills ID / matche / lots | PnL/lot | Koncová I | abs(I) q50 / q68 / q95 / q99.7 | Cash / terminal sweep | Cykly | Runtime s / exit |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **A005** R31 C001 | [20261107T132848879743Z-261d51694b32](../runs/20261107T132848879743Z-261d51694b32/outcome.json) | -325 | -325 | -3161 | 833 | 0 | 4977 / 4977 / 4977 | -0.0653004 | 19 | 10 / 14 / 19 / 20 | -191313 / 190988 | 147 | 32.219 / 0 |
-| **A006** R31 C002 | [20261107T132848878787Z-1b67b1b5244c](../runs/20261107T132848878787Z-1b67b1b5244c/outcome.json) | 722 | 722 | -2114 | 788 | 0 | 4926 / 4926 / 4926 | 0.146569 | 0 | 11 / 14 / 19 / 20 | 722 / 0 | 160 | 36.660 / 0 |
-| **A007** R31 C003 | [20261107T132848892309Z-bdc895d4cdb7](../runs/20261107T132848892309Z-bdc895d4cdb7/outcome.json) | 8 | 8 | -2828 | 834 | 0 | 4971 / 4971 / 4971 | 0.00160933 | -5 | 10 / 14 / 20 / 20 | 50273 / -50265 | 133 | 30.378 / 0 |
+| Část | Stav / konkrétní důkaz | PnL | DD sampled | Penalty | Fills ID / matche / lots | Koncová I | Runtime s |
+| --- | --- | ---: | ---: | ---: | --- | ---: | ---: |
+| TRAIN | [completed](../runs/20261107T132848879743Z-261d51694b32/outcome.json) | -325 | 833 | 0 | 4977 / 4977 / 4977 | 19 | 32.2189 |
+| EVAL | [completed](../runs/20261107T134802178290Z-957818106d87/outcome.json) | 69 | 717 | 0 | 1606 / 1606 / 1606 | -14 | 22.4838 |
 
-Přesné efektivní parametry a risk: [neměnný plán včetně aliasů](../../research/experiment_alignment_20261107/plan.json). Rozdílné cap/size nejsou izolovaný signál.
+Naměřený PnL TRAIN **-325**, EVAL **69**. Jde o různě dlouhá pevná okna; absolutní PnL mezi okny neurčuje zlepšení strategie. Žádné doladění na EVAL.
 
-Všechny tři seedy 11/23/47 byly dokončeny. Hodnotí se společně, bez výběru vítězného seedu; starý neúplný pokus je historie.
-
-Společné podmínky, definice metrik a omezení: [úplný audit](../../research/experiment_alignment_20261107/REPORT.cs.md). Train evidence není unseen výhoda, významnost ani nové povýšení.
-<!-- alignment-evidence:end -->
+[Úplné metriky a evidence všech 78 ID](../../research/train_eval_20261107/results.json) · [Společný přehled](../../research/train_eval_20261107/README.md). EVAL je `[7200,9600)` s; žádný reserved TEST. Historický full-tape přístup je doložen, nejde o unseen garanci.
+<!-- train-eval-canonical:end -->
 
 ## Historie a důkazy
 

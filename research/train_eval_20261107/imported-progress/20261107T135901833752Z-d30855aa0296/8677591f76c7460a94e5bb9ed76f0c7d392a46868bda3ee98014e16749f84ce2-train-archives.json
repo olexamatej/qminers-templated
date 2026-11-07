@@ -1,0 +1,45 @@
+{
+  "archives": [
+    {
+      "archive_path": "logs/experiments/20261107T135902136970Z-50cb46296d59/run.jsonl.gz",
+      "archive_sha256": "4ff6a3aa68d37caddc04a04bb0417e76e0b3f28942e0514b117a6f4bdaeff176",
+      "compressed_bytes": 722,
+      "original_path": "logs/experiments/20261107T135902136970Z-50cb46296d59/run.jsonl",
+      "original_sha256": "54eb51a53d9747e1b23cca885e9c4ba5b20140cf2fded371e5cd91e89465adef",
+      "outcome_hash_verified": true,
+      "restore": "gzip -dk <archive_path>; verify original_sha256 before analysis",
+      "uncompressed_bytes": 1775
+    },
+    {
+      "archive_path": "logs/experiments/20261107T135902136970Z-50cb46296d59/events.csv.gz",
+      "archive_sha256": "d450836c5672a5651c12714375afd8be867d260f310cfab899dc668f3aaa65dc",
+      "compressed_bytes": 27408698,
+      "original_path": "logs/experiments/20261107T135902136970Z-50cb46296d59/events.csv",
+      "original_sha256": "f2a9a45684357887c8dba31cbe39b2183ad24ad8fc6d3ea6f94e09956823c56f",
+      "outcome_hash_verified": true,
+      "restore": "gzip -dk <archive_path>; verify original_sha256 before analysis",
+      "uncompressed_bytes": 101486747
+    },
+    {
+      "archive_path": "logs/experiments/20261107T135902136970Z-50cb46296d59/book_deltas.csv.gz",
+      "archive_sha256": "331dd821fd9359586f4bda2ef4f7f9387fd28935c125ea41daf3040d3eca1700",
+      "compressed_bytes": 21243267,
+      "original_path": "logs/experiments/20261107T135902136970Z-50cb46296d59/book_deltas.csv",
+      "original_sha256": "ce1bd4361face2822302b614c2797f0e4d65fd4d4965dadb94664cf54bd7d14d",
+      "outcome_hash_verified": true,
+      "restore": "gzip -dk <archive_path>; verify original_sha256 before analysis",
+      "uncompressed_bytes": 76880142
+    },
+    {
+      "archive_path": "logs/experiments/20261107T135902136970Z-50cb46296d59/trades.csv.gz",
+      "archive_sha256": "432753ee7867bbf9b331fd91426b98f0d92faa526d3898b359d1da81e096120e",
+      "compressed_bytes": 2348246,
+      "original_path": "logs/experiments/20261107T135902136970Z-50cb46296d59/trades.csv",
+      "original_sha256": "d686084cf3c4b137e6504443d02311c4205a39b557042e7721821983497cafd0",
+      "outcome_hash_verified": true,
+      "restore": "gzip -dk <archive_path>; verify original_sha256 before analysis",
+      "uncompressed_bytes": 11604011
+    }
+  ],
+  "run": "20261107T135902136970Z-50cb46296d59"
+}

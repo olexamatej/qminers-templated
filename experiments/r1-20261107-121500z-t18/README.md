@@ -25,19 +25,20 @@ Obchodní politika nebo její parametrická varianta. Přesný původní postup,
 
 ## Výsledky a závěr
 
-<!-- alignment-evidence:begin -->
-Aktuální společné vyhodnocení 7. 11. 2026; původní hypotéza a všechny historické výsledky zůstávají v nezměněném archivu.
+<!-- train-eval-canonical:begin -->
+Aktuální kanonické TRAIN → EVAL vyhodnocení; historické alternativy jsou archivované.
 
-Nově dokončeno **1** zmrazených konfigurací na společném nativním Round 1 train; všechny requesty jsou train/!final a strict compare přijal společný kontext.
+Typ: `strategy`; kandidát: `r1-20261107-132300z-alignment-A008`; parametry `{"position_limit": 20, "quantity": 1, "quote_offset": 0, "refresh_us": 100000}`.
 
-| Konfigurace / původní označení | Nový run | PnL | Δ no-trade | Δ T18 | DD sampled | Penalty | Fills ID / matche / lots | PnL/lot | Koncová I | abs(I) q50 / q68 / q95 / q99.7 | Cash / terminal sweep | Cykly | Runtime s / exit |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **A008** T18 C001 | [20261107T132848879422Z-cbdb20ffbb1b](../runs/20261107T132848879422Z-cbdb20ffbb1b/outcome.json) | 2836 | 2836 | 0 | 532 | 0 | 17572 / 17572 / 17572 | 0.161393 | -2 | 10 / 14 / 19 / 20 | 22942 / -20106 | 455 | 35.912 / 0 |
+| Část | Stav / konkrétní důkaz | PnL | DD sampled | Penalty | Fills ID / matche / lots | Koncová I | Runtime s |
+| --- | --- | ---: | ---: | ---: | --- | ---: | ---: |
+| TRAIN | [completed](../runs/20261107T132848879422Z-cbdb20ffbb1b/outcome.json) | 2836 | 532 | 0 | 17572 / 17572 / 17572 | -2 | 35.9115 |
+| EVAL | [completed](../runs/20261107T134802218153Z-d1f47579ddbd/outcome.json) | 1281 | 398 | 0 | 5876 / 5876 / 5876 | 12 | 21.1977 |
 
-Přesné efektivní parametry a risk: [neměnný plán včetně aliasů](../../research/experiment_alignment_20261107/plan.json). Rozdílné cap/size nejsou izolovaný signál.
+Naměřený PnL TRAIN **2836**, EVAL **1281**. Jde o různě dlouhá pevná okna; absolutní PnL mezi okny neurčuje zlepšení strategie. Žádné doladění na EVAL.
 
-Společné podmínky, definice metrik a omezení: [úplný audit](../../research/experiment_alignment_20261107/REPORT.cs.md). Train evidence není unseen výhoda, významnost ani nové povýšení.
-<!-- alignment-evidence:end -->
+[Úplné metriky a evidence všech 78 ID](../../research/train_eval_20261107/results.json) · [Společný přehled](../../research/train_eval_20261107/README.md). EVAL je `[7200,9600)` s; žádný reserved TEST. Historický full-tape přístup je doložen, nejde o unseen garanci.
+<!-- train-eval-canonical:end -->
 
 ## Historie a důkazy
 

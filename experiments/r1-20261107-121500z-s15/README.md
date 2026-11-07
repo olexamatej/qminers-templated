@@ -25,15 +25,22 @@ Analýza predikčního signálu. Přesný původní postup, zdroj a parametry js
 
 ## Výsledky a závěr
 
-<!-- alignment-evidence:begin -->
-Aktuální společné vyhodnocení 7. 11. 2026; původní hypotéza a všechny historické výsledky zůstávají v nezměněném archivu.
+<!-- train-eval-canonical:begin -->
+Aktuální kanonické TRAIN → EVAL vyhodnocení; historické alternativy jsou archivované.
 
-Nově změřen expanding OLS: touch versus touch plus cancel/replenishment. Jde o postupné hodnocení uvnitř train, nikoli rezervovanou validation. Malý MSE přínos není potvrzená obchodní výhoda.
+Typ: `market-or-technical-diagnostic`; kandidát: `N/A`; parametry `{}`.
 
-Důkaz: [s15.json](../../research/experiment_alignment_20261107/diagnostics-results-v3/s15.json).
+| Část | Stav / konkrétní důkaz | PnL | DD sampled | Penalty | Fills ID / matche / lots | Koncová I | Runtime s |
+| --- | --- | ---: | ---: | ---: | --- | ---: | ---: |
+| TRAIN | [completed](../../research/train_eval_20261107/market-diagnostics-attempt1/s15-train.json) | N/A | N/A | N/A | N/A / N/A / N/A | N/A | 15.6279 |
+| EVAL | [completed](../../research/train_eval_20261107/market-diagnostics-attempt1/s15-eval.json) | N/A | N/A | N/A | N/A / N/A / N/A | N/A | 20.2723 |
 
-Společné podmínky, definice metrik a omezení: [úplný audit](../../research/experiment_alignment_20261107/REPORT.cs.md). Train evidence není unseen výhoda, významnost ani nové povýšení.
-<!-- alignment-evidence:end -->
+Obě pevná okna byla skutečně vyhodnocena; analytické metriky jsou v odkazovaných receipts. N/A v tradingových sloupcích neznamená nulové PnL.
+
+- TRAIN is in-sample for newly frozen OLS; EVAL uses unchanged TRAIN-fit coefficients. Historical expanding-fold receipt remains separate.
+
+[Úplné metriky a evidence všech 78 ID](../../research/train_eval_20261107/results.json) · [Společný přehled](../../research/train_eval_20261107/README.md). EVAL je `[7200,9600)` s; žádný reserved TEST. Historický full-tape přístup je doložen, nejde o unseen garanci.
+<!-- train-eval-canonical:end -->
 
 ## Historie a důkazy
 

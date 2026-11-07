@@ -32,9 +32,27 @@ Trading: stejný nativní engine a společné účetnictví; PnL, drawdown, pena
 
 ## Výsledky a závěr
 
-Nové train/eval měření tohoto importu zatím `not run`. Import zdrojů ani historické výsledky nejsou novým změřením. Konkrétní vstupy a stav proveditelnosti: [manifest tohoto experimentu](../../research/train_eval_20261107/imports/r1-20261107-125300z-ridge-mid-signal/manifest.json).
+<!-- train-eval-canonical:begin -->
+Aktuální kanonické TRAIN → EVAL vyhodnocení; historické alternativy jsou archivované.
+
+Typ: `prediction-model`; kandidát: `N/A`; parametry `{}`.
+
+| Část | Stav / konkrétní důkaz | PnL | DD sampled | Penalty | Fills ID / matche / lots | Koncová I | Runtime s |
+| --- | --- | ---: | ---: | ---: | --- | ---: | ---: |
+| TRAIN | [completed](../../research/train_eval_20261107/ml-results.json) | N/A | N/A | N/A | N/A / N/A / N/A | N/A | N/A |
+| EVAL | [completed](../../research/train_eval_20261107/ml-results.json) | N/A | N/A | N/A | N/A / N/A / N/A | N/A | N/A |
+
+| Horizont µs | MSE TRAIN / EVAL | R² TRAIN / EVAL | QI MSE EVAL |
+| ---: | --- | --- | ---: |
+| 200000 | 0.140544 / 0.138224 | 0.172768 / 0.166772 | 0.143975 |
+| 1000000 | 0.78256 / 0.744679 | 0.101632 / 0.0900788 | 0.766385 |
+| 5000000 | 4.31361 / 3.76423 | 0.0218075 / 0.00594261 | 3.75708 |
 
 - Adapt record.py to bounded train/eval feed; fit scalers/ridge only train, score frozen coefficients on eval; current fit.py assumes internal80min split.
+- Fresh TRAIN-only fit, frozen EVAL; TRAIN scores are in-sample. Prediction MSE/R²/correlation against QI and zero baselines; no trading PnL. Original historical fits retained separately.
+
+[Úplné metriky a evidence všech 78 ID](../../research/train_eval_20261107/results.json) · [Společný přehled](../../research/train_eval_20261107/README.md). EVAL je `[7200,9600)` s; žádný reserved TEST. Historický full-tape přístup je doložen, nejde o unseen garanci.
+<!-- train-eval-canonical:end -->
 
 ## Historie a důkazy
 
