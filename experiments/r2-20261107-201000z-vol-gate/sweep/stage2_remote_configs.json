@@ -1,0 +1,264 @@
+[
+{
+"name": "parity-base",
+"params": {}
+},
+{
+"name": "parity-edge2",
+"params": {
+"EDGE2": 1.0
+}
+},
+{
+"name": "A_m1_t1.5_w10",
+"params": {
+"VG_TH": 0.0,
+"G_MODE": 1,
+"G_TH": 1.5,
+"G_WIN": 10,
+"G_MAXPOS": 20
+}
+},
+{
+"name": "A_m1_t1.5_w15",
+"params": {
+"VG_TH": 0.0,
+"G_MODE": 1,
+"G_TH": 1.5,
+"G_WIN": 15,
+"G_MAXPOS": 20
+}
+},
+{
+"name": "A_m1_t1.5_w30",
+"params": {
+"VG_TH": 0.0,
+"G_MODE": 1,
+"G_TH": 1.5,
+"G_WIN": 30,
+"G_MAXPOS": 20
+}
+},
+{
+"name": "A_m1_t2.0_w10",
+"params": {
+"VG_TH": 0.0,
+"G_MODE": 1,
+"G_TH": 2.0,
+"G_WIN": 10,
+"G_MAXPOS": 20
+}
+},
+{
+"name": "A_m1_t2.0_w15",
+"params": {
+"VG_TH": 0.0,
+"G_MODE": 1,
+"G_TH": 2.0,
+"G_WIN": 15,
+"G_MAXPOS": 20
+}
+},
+{
+"name": "A_m1_t2.0_w30",
+"params": {
+"VG_TH": 0.0,
+"G_MODE": 1,
+"G_TH": 2.0,
+"G_WIN": 30,
+"G_MAXPOS": 20
+}
+},
+{
+"name": "A_m1_t2.5_w10",
+"params": {
+"VG_TH": 0.0,
+"G_MODE": 1,
+"G_TH": 2.5,
+"G_WIN": 10,
+"G_MAXPOS": 20
+}
+},
+{
+"name": "A_m1_t2.5_w15",
+"params": {
+"VG_TH": 0.0,
+"G_MODE": 1,
+"G_TH": 2.5,
+"G_WIN": 15,
+"G_MAXPOS": 20
+}
+},
+{
+"name": "A_m1_t2.5_w30",
+"params": {
+"VG_TH": 0.0,
+"G_MODE": 1,
+"G_TH": 2.5,
+"G_WIN": 30,
+"G_MAXPOS": 20
+}
+},
+{
+"name": "A_m3_t1.5_w10",
+"params": {
+"VG_TH": 0.0,
+"G_MODE": 3,
+"G_TH": 1.5,
+"G_WIN": 10,
+"G_MAXPOS": 20
+}
+},
+{
+"name": "A_m3_t1.5_w15",
+"params": {
+"VG_TH": 0.0,
+"G_MODE": 3,
+"G_TH": 1.5,
+"G_WIN": 15,
+"G_MAXPOS": 20
+}
+},
+{
+"name": "A_m3_t1.5_w30",
+"params": {
+"VG_TH": 0.0,
+"G_MODE": 3,
+"G_TH": 1.5,
+"G_WIN": 30,
+"G_MAXPOS": 20
+}
+},
+{
+"name": "A_m3_t2.0_w10",
+"params": {
+"VG_TH": 0.0,
+"G_MODE": 3,
+"G_TH": 2.0,
+"G_WIN": 10,
+"G_MAXPOS": 20
+}
+},
+{
+"name": "A_m3_t2.0_w15",
+"params": {
+"VG_TH": 0.0,
+"G_MODE": 3,
+"G_TH": 2.0,
+"G_WIN": 15,
+"G_MAXPOS": 20
+}
+},
+{
+"name": "A_m3_t2.0_w30",
+"params": {
+"VG_TH": 0.0,
+"G_MODE": 3,
+"G_TH": 2.0,
+"G_WIN": 30,
+"G_MAXPOS": 20
+}
+},
+{
+"name": "A_m3_t2.5_w10",
+"params": {
+"VG_TH": 0.0,
+"G_MODE": 3,
+"G_TH": 2.5,
+"G_WIN": 10,
+"G_MAXPOS": 20
+}
+},
+{
+"name": "A_m3_t2.5_w15",
+"params": {
+"VG_TH": 0.0,
+"G_MODE": 3,
+"G_TH": 2.5,
+"G_WIN": 15,
+"G_MAXPOS": 20
+}
+},
+{
+"name": "A_m3_t2.5_w30",
+"params": {
+"VG_TH": 0.0,
+"G_MODE": 3,
+"G_TH": 2.5,
+"G_WIN": 30,
+"G_MAXPOS": 20
+}
+},
+{
+"name": "A_m2_t1.5_w15",
+"params": {
+"VG_TH": 0.0,
+"G_MODE": 2,
+"G_TH": 1.5,
+"G_WIN": 15
+}
+},
+{
+"name": "A_m2_t2.5_w15",
+"params": {
+"VG_TH": 0.0,
+"G_MODE": 2,
+"G_TH": 2.5,
+"G_WIN": 15
+}
+},
+{
+"name": "B_cap40_t1.0",
+"params": {
+"G_MODE": 1,
+"G_TH": 1.0,
+"G_WIN": 15,
+"G_MAXPOS": 40
+}
+},
+{
+"name": "B_cap40_t1.5",
+"params": {
+"G_MODE": 1,
+"G_TH": 1.5,
+"G_WIN": 15,
+"G_MAXPOS": 40
+}
+},
+{
+"name": "B_cap20_t1.5",
+"params": {
+"G_MODE": 1,
+"G_TH": 1.5,
+"G_WIN": 15,
+"G_MAXPOS": 20
+}
+},
+{
+"name": "C_vg2.0_sp1.5",
+"params": {
+"VG_TH": 2.0,
+"G_MODE": 2,
+"G_TH": 1.5,
+"G_WIN": 15
+}
+},
+{
+"name": "C_vg2.5_sp1.5",
+"params": {
+"VG_TH": 2.5,
+"G_MODE": 2,
+"G_TH": 1.5,
+"G_WIN": 15
+}
+},
+{
+"name": "C_vg2.5_sp2.0",
+"params": {
+"VG_TH": 2.5,
+"G_MODE": 2,
+"G_TH": 2.0,
+"G_WIN": 15
+}
+}
+]
