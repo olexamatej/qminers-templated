@@ -1,6 +1,7 @@
 """Plotly views over validated saved samples."""
 import plotly.graph_objects as go
 
+BASELINE_COLOR = '#ff7a00'
 EOF_TEXT = ('Poslední bod na čase posledního market eventu obsahuje final_pnl VČETNĚ EOF doběhu. '
             'Jde o syntetické přiřazení pro shodu časových vzorků, nikoli čistě kauzální stav v tomto čase. '
             'Pending fills mohou doběhnout až do actual_end_us.')
@@ -31,21 +32,22 @@ def theme(figure, height=500, interval=None):
     return figure
 
 
-def line(figure, points, name, key='pnl', row=None, color='#58a6ff', dash='solid'):
+def line(figure, points, name, key='pnl', row=None, color='#58a6ff', dash='solid', width=1.6):
     trace = go.Scatter(x=[p['timestamp_us'] / 1e6 for p in points], y=[p[key] for p in points],
                        name=name, mode='lines', connectgaps=False,
-                       line=dict(color=color, width=1.6, dash=dash, shape='hv'))
+                       line=dict(color=color, width=width, dash=dash, shape='hv'))
     if row:
         figure.add_trace(trace, row=row, col=1)
     else:
         figure.add_trace(trace)
 
 
-def pnl_chart(logs, baseline_logs=None, interval=None):
+def pnl_chart(logs, baseline_logs=None, interval=None, baseline_name='Baseline'):
+    """Candidate PnL; the baseline is drawn first and wider so it stays visible as an orange halo."""
     figure = go.Figure()
-    line(figure, logs['pnl'], 'Kandidát', color='#287b87')
     if baseline_logs and baseline_logs['status'] == 'ověřeno':
-        line(figure, baseline_logs['pnl'], 'Baseline', color='#88939d', dash='dash')
+        line(figure, baseline_logs['pnl'], baseline_name, color=BASELINE_COLOR, width=2.6)
+    line(figure, logs['pnl'], 'Kandidát', color='#287b87')
     figure.update_yaxes(title_text='PnL · tick·lot')
     if not interval and logs['pnl']:
         interval = (logs['pnl'][0]['timestamp_us'], logs['pnl'][-1]['timestamp_us'])

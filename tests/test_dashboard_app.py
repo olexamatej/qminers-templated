@@ -40,7 +40,7 @@ class AppTests(Fixture):
     def test_a4_explicit_baseline_and_split_mismatch_via_actual_dash_callback(self):
         response = callback(self.client, self.app)
         content = json.dumps(response['content'], ensure_ascii=False)
-        self.assertIn('Baseline není vybrána automaticky', content)
+        self.assertIn('není připnutá baseline', content)
         self.assertNotIn('Δ base"', content)
         self.assertIsNone(response['baseline']['value'])
         response = callback(self.client, self.app, '?split=validation&baseline=a')
@@ -50,6 +50,34 @@ class AppTests(Fixture):
         response = callback(self.client, self.app, '?baseline=a&run=a')
         self.assertIn('Δ base', json.dumps(response['content'], ensure_ascii=False))
         self.assertIn('Detail běhu', json.dumps(response['content'], ensure_ascii=False))
+
+    def test_pinned_baseline_is_split_default_and_can_be_switched_off(self):
+        write(self.root / 'experiments/baselines.json', {self.dataset_id: {'train': 'a'}})
+        response = callback(self.client, self.app, '?run=a')
+        self.assertEqual(response['baseline']['value'], 'a')
+        self.assertEqual(response['ref']['value'], ['on'])
+        self.assertNotIn('baseline=', response['url']['search'])  # implied by the split, not stored
+        self.assertIsNone(callback(self.client, self.app, '?split=validation')['baseline']['value'])
+        explicit = callback(self.client, self.app, '?baseline=a&ref=off')
+        self.assertIsNone(explicit['baseline']['value'])
+        self.assertEqual(explicit['ref']['value'], [])
+        self.assertIn('Baseline je vypnutá', json.dumps(explicit['content'], ensure_ascii=False))
+        toggled = callback(self.client, self.app, '?ref=off', trigger='ref.value', values={'ref': ['on']})
+        self.assertNotIn('ref=', toggled['url']['search'])
+        self.assertEqual(toggled['baseline']['value'], 'a')
+
+    def test_committed_baseline_curve_is_used_without_local_logs(self):
+        directory, request, outcome = self.make_run('pinned')
+        self.make_logs(directory, request, outcome, target=self.root / 'experiments/baseline-curves/pinned')
+        run = next(r for r in Sources(self.root).runs() if r.id == 'pinned')
+        self.assertEqual(Sources(self.root).logs(run)['status'], 'ověřeno')
+
+    def test_baseline_curve_is_orange_under_the_candidate(self):
+        from dashboard import charts
+        logs = {'status': 'ověřeno', 'pnl': [{'timestamp_us': 0, 'pnl': 0}, {'timestamp_us': 10**6, 'pnl': 5}]}
+        figure, _ = charts.pnl_chart(logs, logs, baseline_name='Baseline · x')
+        self.assertEqual([t.line.color for t in figure.data], [charts.BASELINE_COLOR, '#287b87'])
+        self.assertEqual(figure.data[0].name, 'Baseline · x')
 
     def test_a8_every_view_and_callback_are_read_only(self):
         before = snapshot(self.root)

@@ -2,10 +2,13 @@
 from urllib.parse import parse_qs, urlencode
 from .market import visible_end
 
-KEYS = ('tab', 'dataset', 'split', 'baseline', 'run', 't0_us', 't1_us', 'overlay', 'hypothesis', 'problem')
+KEYS = ('tab', 'dataset', 'split', 'baseline', 'ref', 'run', 't0_us', 't1_us', 'overlay', 'hypothesis', 'problem')
 
 
 def encode(state, **changes):
+    """Canonical query string; a pinned default baseline is implied by the split, so it is omitted."""
+    if state.get('pinned') and 'baseline' not in changes:
+        changes['baseline'] = None
     return '?' + urlencode({k: v for k, v in (state | changes).items() if k in KEYS and v is not None and v != ''})
 
 
@@ -43,6 +46,16 @@ def parse(search, sources, datasets, runs, default_baseline=None):
         if key in state and (state[key] not in visible or visible[state[key]].dataset != dataset['id']):
             warnings.append(f'{key}: běh nebyl nalezen nebo není přístupný')
             state.pop(key)
+    if state.get('ref') not in (None, 'off'):
+        state.pop('ref')
+        warnings.append('Neplatný přepínač baseline')
+    if state.get('ref') == 'off':
+        state.pop('baseline', None)
+    elif 'baseline' not in state:
+        # The pinned run is a declared default, not inferred; it stays out of the URL (`pinned` is not a KEY).
+        pinned = visible.get(sources.pinned_baselines().get(dataset['id'], {}).get(state['split']))
+        if pinned and pinned.dataset == dataset['id'] and pinned.split == state['split'] and pinned.status == 'completed':
+            state['baseline'], state['pinned'] = pinned.id, True
     if 'overlay' in state and visible[state['overlay']].status != 'completed':
         state.pop('overlay')
         warnings.append('Overlay vyžaduje dokončený běh')

@@ -39,7 +39,7 @@ class ComparisonTests(Fixture):
             'partition': lambda b: b.request['dataset']['segments'][1].update(end_us=999),
             'segment': lambda b: b.request['segment'].update(end_us=999),
             'account': lambda b: b.request.update(account_mode='other'),
-            'python': lambda b: b.request['environment'].update(python='3.13.99'),
+            'python': lambda b: b.request['environment'].update(python='3.12.0'),
             'implementation': lambda b: b.request['environment'].update(implementation='PyPy'),
             'test': lambda b: b.request['segment'].update(name='test'),
             'final': lambda b: b.request.update(final=True),
@@ -47,8 +47,6 @@ class ComparisonTests(Fixture):
         }
         for name in RISK:
             edits[name] = lambda b, n=name: b.outcome['execution_config'].update({n: b.outcome['execution_config'][n] + 1})
-        for name in [k for k in self.b.request['candidate']['source_sha256'] if k.startswith('simulator/')]:
-            edits[name] = lambda b, n=name: b.request['candidate']['source_sha256'].update({n: 'a' * 64})
         for name in ('numpy', 'pandas', 'scipy', 'scikit-learn'):
             edits[name] = lambda b, n=name: b.request['environment']['packages'].update({n: '9.0'})
             edits[name + ' missing'] = lambda b, n=name: b.request['environment']['packages'].pop(n)
@@ -57,10 +55,13 @@ class ComparisonTests(Fixture):
                 self.assert_hard(change)
 
     def test_a2_soft_differences_are_visible_conditional_warnings(self):
-        for field in ('pydantic', 'experiment.py', 'experiment_tools/runner.py', 'pyproject.toml', 'uv.lock', 'dirty'):
+        simulator = [k for k in self.b.request['candidate']['source_sha256'] if k.startswith('simulator/')]
+        for field in ('pydantic', 'python patch', 'experiment.py', 'experiment_tools/runner.py', 'pyproject.toml', 'uv.lock', 'dirty', *simulator):
             b = copy.deepcopy(self.b)
             if field == 'pydantic':
                 b.request['environment']['packages'][field] = 'different'
+            elif field == 'python patch':
+                b.request['environment']['python'] = '3.13.99'
             elif field == 'dirty':
                 b.request['git']['tracked_changes'] = ' M x'
             else:
