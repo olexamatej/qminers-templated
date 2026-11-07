@@ -175,6 +175,8 @@ class HybridTakeReplace(BaseStrategy):
     RLS_BLEND = 0.0           # pred := (1 - BLEND) * frozen + BLEND * rls
     RLS_STEP_US = 100_000     # sample x for label updates at most once per this many us
     RLS_H_US = 1_005_000      # label horizon: mid(now) - mid(sample) when the label matures
+    RLS_WD = 0.0              # per-update shrinkage of w toward the prior weights (0 = pure forgetting)
+    RLS_TOPK = 0              # adapt only the K largest-|prior| weights (0 = adapt all)
 
     def __init__(self):
         super().__init__()
@@ -237,6 +239,8 @@ class HybridTakeReplace(BaseStrategy):
         self.rls_w = None
         self.rls_P = None
         self.rls_wl = None
+        self.rls_w0 = None
+        self.rls_m = None
         self.rls_q = []       # matured-label queue: (due_us, augmented x, mid at sample)
         self.rls_i = 0
         self.rls_last = -10**18
@@ -245,6 +249,7 @@ class HybridTakeReplace(BaseStrategy):
         self.rls_n = 0
         self.rls_syy = 0.0
         self.rls_see = 0.0
+        self.rls_qfy = [0.0, 0.0, 0.0, 0.0]  # EWMA y*pred, pred^2, y*pred_rls, pred_rls^2 (slope diagnostics)
 
     # ----------------------------------------------------------------- features
     def _features(self, now, b1, a1, bq, aq, bq2, aq2, nb, na, trades):
@@ -438,12 +443,20 @@ class HybridTakeReplace(BaseStrategy):
             self.rls_w = np.array(tuple(float(c) for c in self.COEF) + (float(self.INTERCEPT),))
             self.rls_P = np.eye(self.rls_w.size) * float(self.RLS_P0)
             self.rls_wl = self.rls_w.tolist()
+            self.rls_w0 = self.rls_w.copy()
+            k = int(self.RLS_TOPK)
+            m = np.ones(self.rls_w.size)
+            if 0 < k < self.rls_w.size:
+                m[:] = 0.0
+                m[np.argsort(-np.abs(self.rls_w0))[:k]] = 1.0
+            self.rls_m = m
         xv = self.rls_x
         q = self.rls_q
         i = self.rls_i
         n = len(q)
         if i < n and q[i][0] <= now:
             lam = float(self.RLS_LAM)
+            wd = float(self.RLS_WD)
             w = self.rls_w
             P = self.rls_P
             while i < n and q[i][0] <= now:
@@ -454,13 +467,20 @@ class HybridTakeReplace(BaseStrategy):
                     Px = P @ item[1]
                     den = lam + float(item[1] @ Px)
                     if den > 1e-8:
-                        K = Px / den
+                        K = (Px / den) * self.rls_m
                         w += K * e
                         P = (P - np.outer(K, Px)) / lam
+                        if wd:
+                            w += wd * (self.rls_w0 - w)
                         self.rls_wl = w.tolist()
                         self.rls_n += 1
                         self.rls_syy = lam * self.rls_syy + y * y
                         self.rls_see = lam * self.rls_see + e * e
+                        # Diagnostic quality of the two predictions actually offered at sample time.
+                        self.rls_qfy[0] = lam * self.rls_qfy[0] + y * item[3]
+                        self.rls_qfy[1] = lam * self.rls_qfy[1] + item[3] * item[3]
+                        self.rls_qfy[2] = lam * self.rls_qfy[2] + y * item[4]
+                        self.rls_qfy[3] = lam * self.rls_qfy[3] + item[4] * item[4]
                 i += 1
             self.rls_P = P
             if i > 50000:
@@ -469,15 +489,20 @@ class HybridTakeReplace(BaseStrategy):
             self.rls_i = i
         if now - self.rls_last >= self.RLS_STEP_US:
             self.rls_last = now
-            q.append((now + self.RLS_H_US, xv, mid))
+            q.append((now + self.RLS_H_US, xv, mid, pred, self._rls_pred(xv)))
         a = self.RLS_BLEND
         if a <= 0.0:
             return pred
+        pr = self._rls_pred(xv)
+        return pr if a >= 1.0 else pred + a * (pr - pred)
+
+    def _rls_pred(self, xv):
+        """Forecast of the next RLS_H_US mid move under the current online weights."""
         pr = 0.0
         for c, xi in zip(self.rls_wl, xv):
             pr += c * xi
         self.pred_rls = pr
-        return pr if a >= 1.0 else pred + a * (pr - pred)
+        return pr
 
     # ----------------------------------------------------------------- public
     def on_order_book_change(self, snapshot, trades):
@@ -984,4 +1009,6 @@ class HybridTakeReplace(BaseStrategy):
                 'open_orders': len(self.orders), 'inventory': self.inv, 'cal_r': round(self.cal_r, 3),
                 'gate_activations': self.n_vg, 'flattens': self.n_flat,
                 'rls_updates': self.rls_n,
-                'rls_1mr2': round(1.0 - self.rls_see / self.rls_syy, 3) if self.rls_syy > 0 else None}
+                'rls_1mr2': round(1.0 - self.rls_see / self.rls_syy, 3) if self.rls_syy > 0 else None,
+                'slope_frozen': round(self.rls_qfy[0] / self.rls_qfy[1], 3) if self.rls_qfy[1] > 0 else None,
+                'slope_rls': round(self.rls_qfy[2] / self.rls_qfy[3], 3) if self.rls_qfy[3] > 0 else None}

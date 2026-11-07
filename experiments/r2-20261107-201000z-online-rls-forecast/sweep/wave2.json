@@ -1,0 +1,16 @@
+[
+ {"name": "wd3e-4_lam1_b1", "params": {"RLS_ON": 1, "RLS_BLEND": 1.0, "RLS_LAM": 1.0, "RLS_WD": 0.0003}},
+ {"name": "wd1e-3_lam1_b1", "params": {"RLS_ON": 1, "RLS_BLEND": 1.0, "RLS_LAM": 1.0, "RLS_WD": 0.001}},
+ {"name": "wd3e-3_lam1_b1", "params": {"RLS_ON": 1, "RLS_BLEND": 1.0, "RLS_LAM": 1.0, "RLS_WD": 0.003}},
+ {"name": "wd1e-2_lam1_b1", "params": {"RLS_ON": 1, "RLS_BLEND": 1.0, "RLS_LAM": 1.0, "RLS_WD": 0.01}},
+ {"name": "topk6_lam0.9995_b1", "params": {"RLS_ON": 1, "RLS_BLEND": 1.0, "RLS_LAM": 0.9995, "RLS_TOPK": 6}},
+ {"name": "topk6_lam0.9999_b1", "params": {"RLS_ON": 1, "RLS_BLEND": 1.0, "RLS_LAM": 0.9999, "RLS_TOPK": 6}},
+ {"name": "topk3_lam0.9995_b1", "params": {"RLS_ON": 1, "RLS_BLEND": 1.0, "RLS_LAM": 0.9995, "RLS_TOPK": 3}},
+ {"name": "topk6_wd1e-3_lam1_b1", "params": {"RLS_ON": 1, "RLS_BLEND": 1.0, "RLS_LAM": 1.0, "RLS_TOPK": 6, "RLS_WD": 0.001}},
+ {"name": "topk6_lam0.9995_b0.5", "params": {"RLS_ON": 1, "RLS_BLEND": 0.5, "RLS_LAM": 0.9995, "RLS_TOPK": 6}},
+ {"name": "wd1e-2_lam1_b0.5", "params": {"RLS_ON": 1, "RLS_BLEND": 0.5, "RLS_LAM": 1.0, "RLS_WD": 0.01}},
+ {"name": "wd1e-2_lam1_b1_p0.01", "params": {"RLS_ON": 1, "RLS_BLEND": 1.0, "RLS_LAM": 1.0, "RLS_WD": 0.01, "RLS_P0": 0.01}},
+ {"name": "wd1e-2_lam1_b1_p1", "params": {"RLS_ON": 1, "RLS_BLEND": 1.0, "RLS_LAM": 1.0, "RLS_WD": 0.01, "RLS_P0": 1.0}},
+ {"name": "wd1e-2_lam1_b1_step20k", "params": {"RLS_ON": 1, "RLS_BLEND": 1.0, "RLS_LAM": 1.0, "RLS_WD": 0.01, "RLS_STEP_US": 20000}},
+ {"name": "lam0.99999_b1", "params": {"RLS_ON": 1, "RLS_BLEND": 1.0, "RLS_LAM": 0.99999}}
+]
