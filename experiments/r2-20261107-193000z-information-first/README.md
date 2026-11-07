@@ -142,3 +142,19 @@ A reprodukuje refit okenní replay Opus A (+22923) přesně. C − A po foldech 
 - **Původní formulace VOL21 − A:** [+2200, +13654, +6387, −3631, +2240], 4/5 foldů, součet přes F1, F4, F5 +809. Prošlo hraničně a přesně podle predikce z replayů Opus A.
 
 Rozhoduje registrované kritérium, takže samostatný přínos gatingu nad EDGE2 není doložen. Jako náhrada statického EDGE2 vychází gating hraničně lépe a jeho přínos je soustředěn ve F2.
+
+### Revize 10: robustnost EDGE2 (výsledek 20:36 UTC, R2 refit)
+
+| Varianta | Run | Total | Δ vs ref. | Δ po foldech | Penalta | Max fold DD |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| TSL0 + EDGE2 1.0 | `20261107T203153574355Z-022cc5b6d2f3` | 48496.63 | +16999.11 vs TSL0 | [+1713, +6979, +3941, +3563, +803] | 1010.37 | 18791 |
+| TSL0 + EDGE2 2.0 | `20261107T203153591851Z-d4a9dd8c5bf4` | 55233.79 | +23736.27 vs TSL0 | [+2274, +15257, +8422, +1299, −3516] | 753.21 | 12788 |
+| HB5 + EDGE2 1.5 (bez TSL0) | `20261107T203153598964Z-69663c116eac` | 30682.17 | +20687.53 vs HB5 | [+2408, +10753, +7052, +1711, −1237] | 619.83 | 31977 |
+| TSL0 + trend80 (WF) | `20261107T203153618504Z-e8bc1853f0eb` | 58628.03 | +27130.51 vs TSL0 | [+2010, +21144, +9097, −2182, −2939] | 938.97 | 10034 |
+
+Předem daná kritéria:
+- **Robustnost: prošla.** EDGE2 1.0 i 2.0 přidávají ≥ 11461.68; EDGE2 1.0 zlepšuje všech 5 foldů včetně F4 a F5.
+- **Nezávislost na TSL0: prošla.** +20688 je v pásmu ±50 % kolem +22923, efekty TSL0 a EDGE2 jsou přibližně aditivní.
+- **Trend80:** WF přesně reprodukuje okenní replay Opus A (+27131).
+
+Integrováno: Sol8 refit logy F1–F5 pro HB5, TSL0, VOL21 a VOL21red (20/20 shodných s WF, mimo git v `/home/dev/.t3/r2-refit-logs-20261107/`, manifest v `research/r2_refit_logs_20261107/`); Sol9 technická připravenost (`research/r2_candidate_ready_20261107/`: runtime celého train 39.5 s v reference enginu a 35.1 s native, RSS ~50 MB). Sol9 označil `import math` jako FAIL vůči literálnímu seznamu ze zadání; HB5 se stejným importem byl v R1 submitnut, serverový allowlist ale tato práce neověřila.

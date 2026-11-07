@@ -1,6 +1,6 @@
 {
  "schema": "r2-information-first-graph-v1",
- "updated_utc": "2026-11-07T20:34:00Z",
+ "updated_utc": "2026-11-07T20:37:00Z",
  "legend": {
   "kind": "hypothesis | measurement | idea | debug",
   "status": "open | running | supported | refuted | inconclusive | done",
@@ -292,13 +292,26 @@
    "id": "E2",
    "kind": "hypothesis",
    "title": "Statické EDGE2 1.5 (o tick dál při spread>1) vs volatilitní gating",
-   "status": "A supported; vol gating standalone not demonstrated",
-   "observation": "A 54420.87; B (VOL jen s1) 68657.00; C (VOL všude) 83142.00. C−A [+1266,+23354,+5486,−516,−869]; kritérium (≥4/5 & ΣF1F4F5>0) neprošlo.",
+   "status": "A supported and robust (EDGE2 1.0/2.0, additive with TSL0); vol gating over A not demonstrated",
+   "observation": "A 54420.87; B (VOL jen s1) 68657.00; C (VOL všude) 83142.00. C−A [+1266,+23354,+5486,−516,−869]; kritérium (≥4/5 & ΣF1F4F5>0) neprošlo. Rev10: EDGE2 1.0 +16999 (5/5 folds up), 2.0 +23736; HB5+EDGE2 +20688 (additive with TSL0).",
    "evidence": [
     "../runs/20261107T202913430924Z-283e0ac760ad",
     "../runs/20261107T202913449788Z-8c457a36963d",
     "../runs/20261107T202913449699Z-f4362ab1a83e",
-    "../../research/r2_opus_a_falsify_20261107/FINDINGS.md"
+    "../../research/r2_opus_a_falsify_20261107/FINDINGS.md",
+    "../runs/20261107T203153574355Z-022cc5b6d2f3",
+    "../runs/20261107T203153591851Z-d4a9dd8c5bf4",
+    "../runs/20261107T203153598964Z-69663c116eac"
+   ]
+  },
+  {
+   "id": "T2",
+   "kind": "measurement",
+   "title": "Trend flag |net10s|>6 (WF)",
+   "status": "done",
+   "observation": "58628.03, +27131 vs TSL0 = Opus A replay; méně než VOL21 (+43774)",
+   "evidence": [
+    "../runs/20261107T203153618504Z-e8bc1853f0eb"
    ]
   }
  ],
@@ -418,6 +431,10 @@
   [
    "V2",
    "E2"
+  ],
+  [
+   "V1",
+   "T2"
   ]
  ],
  "benchmark": {
