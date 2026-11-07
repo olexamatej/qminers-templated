@@ -4,6 +4,11 @@
 
 ```
 strategies/   template_strategy.py, an empty strategy to copy and fill in; trend_follower.py, a simple working one
+              market_maker.py, a passive quoter joining the touch, skewed by inventory; tuned on the recorded sample
+              as_market_maker.py, Avellaneda-Stoikov quoting with online volatility and a markout-driven adverse-selection gate
+              signal_taker.py, cost-gated IOC taker on a mean-reversion / momentum / microprice forecast
+tools/        compare.py, backtests strategies x data files x parameter grids in parallel, ranked by pnl and pnl/se
+              markouts.py, what the mid did 0.1 s, 1 s, ... after each of your fills, from a full-logs run
 data/         sample.csv.gz, a synthetic hour of trending prices to start on; the rounds downloaded from the website go here too (git-ignored)
 logs/         simulator output (git-ignored)
 simulator/    the exchange simulator package
@@ -71,6 +76,15 @@ uv run exchange-simulator --strategy strategies/trend_follower.py --backtest dat
 ```
 
 `logs/sample/result.json` holds the outcome (`pnl`, `cash`, `inventory`, `mark_price`, `breach_penalty`, `traded_volume`, `fills`, `pnl_se`, time-weighted quantiles of `|inventory|`) and `pnl.csv` the PnL sampled every second. Without `--no-logs` the directory also gets `run.jsonl`, `events.csv`, `book_deltas.csv` and `trades.csv`, several hundred MB per full round. Use `--no-logs` when you only need the result and the PnL curve; it is much faster. `--public-depth N` (default 20) sets how many ticks of the book you see.
+
+To compare strategies or sweep a strategy's `params` dataclass over every data file at once:
+
+```bash
+uv run python tools/compare.py -s strategies/*.py -d data/*.csv
+uv run python tools/compare.py -s strategies/market_maker.py -d data/*.csv --set edge=1,2,3 --set flow_skew=0,0.5
+```
+
+For an out-of-sample check, tune on a prefix of the tape and add `--after SECONDS` on the full tape: it reports the PnL earned after that point only.
 
 ## Exploring a backtest
 
