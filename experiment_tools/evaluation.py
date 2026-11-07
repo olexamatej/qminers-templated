@@ -34,7 +34,7 @@ class EvaluationSpec(Record):
     initial_train_fraction: float = Field(default=0.375, gt=0, lt=1)
     training_window_us: int | None = Field(default=None, gt=0)
     embargo_us: int = Field(default=0, ge=0)
-    fit: Literal['auto', 'fixed', 'hb25-ols-v1', 'hb8-ols-v1'] = 'auto'
+    fit: Literal['auto', 'fixed', 'hb25-ols-v1', 'hb8-ols-v1', 'hb8-flow-ewma-v1'] = 'auto'
     observe_execution: bool = False
     observe_forecast: bool = False
     # Required for explicitly frozen learned models; no coefficient-OOS claim.
@@ -55,11 +55,11 @@ def make_plan(dataset, spec):
 
 def resolve_fit(source, spec):
     """Recognize the existing HB25 contract; arbitrary learned models need a recipe."""
-    if spec.fit == 'hb8-ols-v1':
+    if spec.fit in ('hb8-ols-v1', 'hb8-flow-ewma-v1'):
         from .hb8 import validate_source
         if spec.protocol != PROTOCOL:
             raise ValueError('HB8 full-prefix feature history supports expanding fits only')
-        validate_source(source)
+        validate_source(source, spec.fit)
         return spec.fit
     from .hb25 import FEATURES
     tree = ast.parse(source)
@@ -99,7 +99,7 @@ def run_evaluation(store, *, config, attribution, spec=None, timeout=900, fold_w
     fit = resolve_fit(relative_file(store.root, candidate.strategy).read_text(), spec)
     if fit == 'hb25-ols-v1' and any(k in candidate.params for k in ('COEF', 'INTERCEPT', 'COEF2')):
         raise ValueError('HB25 fitting conflicts with explicit coefficient overrides')
-    if fit == 'hb8-ols-v1':
+    if fit in ('hb8-ols-v1', 'hb8-flow-ewma-v1'):
         from .hb8 import ARTIFACT_FIELDS
         if any(k in candidate.params for k in (*ARTIFACT_FIELDS, 'USE_R', 'USE_U', 'COEF2')):
             raise ValueError('HB8 fitting conflicts with explicit learned-parameter overrides')
@@ -219,11 +219,11 @@ def _run_fold(index):
             publish(target / 'fit.json', (fitted_path / 'fit.json').read_bytes())
         fitted = read_json(target / 'fit.json')
         strategy.COEF, strategy.INTERCEPT = tuple(fitted['coef']), fitted['intercept']
-    elif plan['fit'] == 'hb8-ols-v1':
+    elif plan['fit'] in ('hb8-ols-v1', 'hb8-flow-ewma-v1'):
         from . import hb8
         fitted_path, fit_cache = materialize('hb8-fit',
             {'training': fingerprint(context['training_inputs']), 'fold': fold.to_dict()},
-            lambda output: hb8.fit(fold, context['cache'], output), fallback=target)
+            lambda output: hb8.fit(fold, context['cache'], output, plan['fit']), fallback=target)
         if fitted_path != target:
             publish(target / 'fit.json', (fitted_path / 'fit.json').read_bytes())
         hb8.apply(strategy, read_json(target / 'fit.json'))
@@ -317,7 +317,7 @@ def worker(request_path, data_path, logs):
         cache, caches['training'] = materialize('hb25-training', training_inputs,
             lambda target: hb25.prepare(Path(data_path), target, end_us), fallback=cache)
         seconds['prepare'] = time.perf_counter() - started
-    elif plan['fit'] == 'hb8-ols-v1':
+    elif plan['fit'] in ('hb8-ols-v1', 'hb8-flow-ewma-v1'):
         from . import hb8
         start_us = min(lo for f in folds for lo, hi in f.training)
         end_us = max(hi for f in folds for lo, hi in f.training)
@@ -331,7 +331,7 @@ def worker(request_path, data_path, logs):
             'sources': candidate.source_sha256, 'params': candidate.params, 'seed': candidate.seed}
         started = time.perf_counter()
         cache, caches['training'] = materialize('hb8-training', training_inputs,
-            lambda target: hb8.prepare(Path(data_path), target, start_us, end_us, candidate), fallback=cache)
+            lambda target: hb8.prepare(Path(data_path), target, start_us, end_us, candidate, plan['fit']), fallback=cache)
         seconds['prepare'] = time.perf_counter() - started
     config = SimulationConfig(public_depth=20, order_accept_delay_ms=5, max_position=100,
                               max_potential_position=1000, position_breach_penalty_per_second=10000.)
