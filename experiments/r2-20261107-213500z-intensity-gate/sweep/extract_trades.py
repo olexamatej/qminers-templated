@@ -43,7 +43,7 @@ def main(csv_path, out_path):
             heap = heaps[opp]
             take_side_book = 1 if is_buy else 0    # aggressive buy hits the ask book
             while vol and heap:
-                p = -heap[0] if take_side_book else heap[0]
+                p = -heap[0] if opp else heap[0]   # bids heap stores negated prices
                 lv = levels[opp].get(p)
                 if lv is None or lv[0] <= 0:
                     heapq.heappop(heap)
