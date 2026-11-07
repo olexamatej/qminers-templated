@@ -34,6 +34,7 @@ _CANCELED = OrderStatus.CANCELED
 _REJECTED = OrderStatus.REJECTED
 _MODIFIED = OrderStatus.MODIFIED
 _UNWIND = 9
+_PROBE = 7
 _TAKE = 8
 
 
@@ -84,6 +85,22 @@ class HybridMarketMaker(BaseStrategy):
     FAIR_K = 0.0
     INV_SKEW = 0.0            # fair -= INV_SKEW * inventory (ticks per lot)
     FAIR_K3 = 0.0             # extra cubic forecast shift: fair += FAIR_K3 * pred**3
+    TRANS_TH = 0.0            # >0: also step back a touch quote when P(touch moves away within H) > TRANS_TH
+    COEF_TB = None            # linear-probability model: bid drops (on the v3 feature vector)
+    INT_TB = 0.0
+    COEF_TA = None            # ask rises
+    INT_TA = 0.0
+    RESERVE = 0               # >0: rest this many lots at unreachable prices so the exchange's 1000-lot
+                              # admission check enforces inv + resting <= 100 per side (e.g. 900)
+    RES_ASK_MULT = 10         # reservation ask price = first ask * this; reservation bid price = 1
+    PROBE_Q = 0               # with reservations: while a side has no room, keep sending this many lots
+    PROBE_EVERY_US = 2_000    # ... at most this often; the exchange rejects them unless room opened
+    BAND_EXT = 0              # extra lots per side allowed beyond the +-100 band during a two-sided burst
+    BURST_US = 50_000         # burst window
+    BURST_VOL = 150           # aggressive volume needed on BOTH sides inside the window
+    BREACH_MAX_US = 0         # wait this long for a passive reversal before the IOC unwind (0 = immediate)
+    SEED_FRAC = 0.0           # keep this share of side capacity one tick behind the target (aged queue seed)
+    SEED_TOL = 5              # lots of seed excess tolerated before trimming
     RET_H = 0.0               # hysteresis: after retreating one tick, return to the touch only if the signal clears edge + RET_H
     RET_H_RED = None          # same for the inventory-reducing side (None = RET_H)
     GUARD_SHRINK = False      # fill guard shrinks the marginal order (modify keeps priority) instead of cancelling it
@@ -113,6 +130,20 @@ class HybridMarketMaker(BaseStrategy):
         self.pred2 = 0.0
         self.x = ()
         self.n23 = (0, 0, 0, 0)
+        self.res_ids = {}         # reservation order id -> sign
+        self.res_live = 0
+        self.now = 0
+        self.last_probe = {1: -10**18, -1: -10**18}
+        self.n_probe = 0
+        self.n_probe_ok = 0
+        self.bq_ev = []           # (ts, buy vol, sell vol) for the burst window
+        self.bq_i = 0
+        self.bq_b = 0
+        self.bq_s = 0
+        self.burst = False
+        self.breach_us = None
+        self.n_burst_quotes = 0
+        self.stale_fill_vol = 0
         self.mod_pending = {}     # order id -> requested smaller quantity, until MODIFIED/REJECTED
         self.rec = None           # research only: (ts array, mid array, sample idx array, flat x array)
         self.rec_n = 0
@@ -276,6 +307,12 @@ class HybridMarketMaker(BaseStrategy):
                     na3 += 1
                 else:
                     break
+        self.now = now
+        if self.RESERVE and not self.res_ids and b1 and a1:
+            for sign, price in ((1, 1), (-1, a1 * self.RES_ASK_MULT)):
+                rid = self.send_order(OrderRequest(side=_BUY if sign > 0 else _SELL, price=price,
+                                                   quantity=self.RESERVE, order_type=_LIMIT))
+                self.res_ids[rid] = sign
         if self.TRACK_AHEAD or self.QAWARE or self.KEEP_AHEAD >= 0:
             ahead = self.ahead
             ahead.clear()
@@ -297,6 +334,30 @@ class HybridMarketMaker(BaseStrategy):
         self.n23 = (nb2, nb3, na2, na3)
         pred, qi = self._features(now, b1, a1, bq, aq, bq2, aq2, nb, na, trades)
         self.pred = pred
+        if self.BAND_EXT:
+            vb = vs = 0
+            for t in trades:
+                if t.taker_owner == 'market':
+                    if t.book_side == 'ask':
+                        vb += t.quantity
+                    else:
+                        vs += t.quantity
+            ev = self.bq_ev
+            if vb or vs:
+                ev.append((now, vb, vs))
+                self.bq_b += vb
+                self.bq_s += vs
+            cut = now - self.BURST_US
+            i = self.bq_i
+            while i < len(ev) and ev[i][0] <= cut:
+                self.bq_b -= ev[i][1]
+                self.bq_s -= ev[i][2]
+                i += 1
+            if i > 10_000:
+                del ev[:i]
+                i = 0
+            self.bq_i = i
+            self.burst = self.bq_b >= self.BURST_VOL and self.bq_s >= self.BURST_VOL
         if self.rec is not None:
             rt, rm, ri, rx = self.rec
             rt.append(now)
@@ -361,6 +422,20 @@ class HybridMarketMaker(BaseStrategy):
             if hs and sell == a1 and self._has_at(-1, a1 + 1) and not self._has_at(-1, a1):
                 if ceil(fs + es + hs) > a1:
                     sell = a1 + 1
+        if self.TRANS_TH and spread == 1:
+            x = self.x
+            if buy == b1:
+                pb = self.INT_TB
+                for c, xi in zip(self.COEF_TB, x):
+                    pb += c * xi
+                if pb > self.TRANS_TH:
+                    buy = b1 - 1
+            if sell == a1:
+                pa = self.INT_TA
+                for c, xi in zip(self.COEF_TA, x):
+                    pa += c * xi
+                if pa > self.TRANS_TH:
+                    sell = a1 + 1
         if self.FILL_MODE and spread == 1:
             x = self.x
             mb = self.INT_FB
@@ -386,7 +461,12 @@ class HybridMarketMaker(BaseStrategy):
         self.b1 = b1
         self.a1 = a1
         if self.inv > self.MAX_POS or -self.inv > self.MAX_POS:
-            self._unwind()
+            if self.breach_us is None:
+                self.breach_us = now
+            if now - self.breach_us >= self.BREACH_MAX_US:
+                self._unwind()
+        else:
+            self.breach_us = None
         if self.TAKE_TH and self.unwind_id is None and now - self.last_take_us >= self.TAKE_COOLDOWN_US:
             if pred > self.TAKE_TH and (not self.TAKE_REDUCE_ONLY or -self.inv >= self.TAKE_MIN_INV > 0
                                          or (self.TAKE_MIN_INV == 0 and self.inv < 0)):
@@ -394,8 +474,12 @@ class HybridMarketMaker(BaseStrategy):
             elif pred < -self.TAKE_TH and (not self.TAKE_REDUCE_ONLY or self.inv >= self.TAKE_MIN_INV > 0
                                            or (self.TAKE_MIN_INV == 0 and self.inv > 0)):
                 self._take(-1, b1, now)
-        self._side(1, buy, b1)
-        self._side(-1, sell, a1)
+        if self.SEED_FRAC:
+            self._side_seed(1, buy)
+            self._side_seed(-1, sell)
+        else:
+            self._side(1, buy, b1)
+            self._side(-1, sell, a1)
 
     def _has_at(self, sign, price):
         for o in self.orders.values():
@@ -448,9 +532,13 @@ class HybridMarketMaker(BaseStrategy):
     def _side(self, sign, target, touch):
         active = 0
         expo = 0
-        over = sign * self.inv >= self.MAX_POS
+        over = sign * self.inv >= self.MAX_POS + (self.BAND_EXT if self.burst else 0)
+        probe_pending = False
         for oid, o in self.orders.items():
             if o[0] != sign:
+                continue
+            if o[4] == _PROBE:
+                probe_pending = True
                 continue
             if o[4] == _UNWIND or o[4] == _TAKE:
                 expo += o[2]
@@ -476,21 +564,91 @@ class HybridMarketMaker(BaseStrategy):
         if not target or active >= self.MAX_ORDERS:
             return
         cap = self.MAX_POS - sign * self.inv - expo
+        if self.BAND_EXT and self.burst:
+            cap += self.BAND_EXT
+            self.n_burst_quotes += 1
         qty = self.ORDER_SIZE if self.ORDER_SIZE < cap else cap
         if qty < 1:
+            if (self.PROBE_Q and self.res_live == 2 and not probe_pending
+                    and self.now - self.last_probe[sign] >= self.PROBE_EVERY_US):
+                # Exchange-checked probe: accepted only if our other side filled before it lands.
+                oid = self.send_order(OrderRequest(side=_BUY if sign > 0 else _SELL, price=target,
+                                                   quantity=self.PROBE_Q, order_type=_LIMIT))
+                self.orders[oid] = [sign, target, self.PROBE_Q, 0, _PROBE]
+                self.last_probe[sign] = self.now
+                self.n_probe += 1
             return
         oid = self.send_order(OrderRequest(side=_BUY if sign > 0 else _SELL, price=target,
                                            quantity=qty, order_type=_LIMIT))
         self.orders[oid] = [sign, target, qty, 0, sign * (target - touch)]
         self.n_sent += 1
 
+    def _side_seed(self, sign, target):
+        """Like _side, but keep SEED_FRAC of capacity one tick behind `target` so it ages in that queue."""
+        cap_total = self.MAX_POS - sign * self.inv
+        over = sign * self.inv >= self.MAX_POS
+        ps = target - sign if target else 0
+        if ps <= 0:
+            ps = 0
+        core = []
+        seed = []
+        fixed = 0
+        for oid, o in self.orders.items():
+            if o[0] != sign:
+                continue
+            if o[4] == _UNWIND or o[4] == _TAKE:
+                fixed += o[2]
+                continue
+            if o[3] == 2:
+                continue
+            if target and not over and o[1] == target:
+                core.append(o)
+                continue
+            if ps and not over and o[1] == ps:
+                seed.append((oid, o))
+                continue
+            self.cancel_order(oid)
+            o[3] = 2
+            self.n_cancel += 1
+        if not target or over:
+            return
+        seed_goal = int(self.SEED_FRAC * cap_total + 0.5)
+        seed_expo = 0
+        for _, o in seed:
+            seed_expo += o[2]
+        while seed and seed_expo > seed_goal + self.SEED_TOL:
+            oid, o = seed.pop()          # newest first; the oldest seed keeps its age
+            self.cancel_order(oid)
+            o[3] = 2
+            self.n_cancel += 1
+            seed_expo -= o[2]
+        core_expo = 0
+        for o in core:
+            core_expo += o[2]
+        room = cap_total - fixed - core_expo - seed_expo
+        core_goal = cap_total - seed_goal
+        side = _BUY if sign > 0 else _SELL
+        if room > 0 and len(core) < self.MAX_ORDERS and core_expo < core_goal:
+            q = min(self.ORDER_SIZE, room, core_goal - core_expo)
+            if q >= 1:
+                oid = self.send_order(OrderRequest(side=side, price=target, quantity=q, order_type=_LIMIT))
+                self.orders[oid] = [sign, target, q, 0, 0]
+                self.n_sent += 1
+                room -= q
+        if ps and room > 0 and len(seed) < self.MAX_ORDERS and seed_expo < seed_goal:
+            q = min(room, seed_goal - seed_expo)
+            if q >= 1:
+                oid = self.send_order(OrderRequest(side=side, price=ps, quantity=q, order_type=_LIMIT))
+                self.orders[oid] = [sign, ps, q, 0, 0]
+                self.n_sent += 1
+
     def _guard(self, sign):
         """After a fill, cancel the newest same-side quotes until the worst case fits the band."""
-        room = self.MAX_POS - sign * self.inv
+        room = self.MAX_POS - sign * self.inv + (self.BAND_EXT if self.burst else 0)
         live = []
         expo = 0
         for oid, o in self.orders.items():
-            if o[0] != sign or o[3] == 2 or o[4] == _UNWIND:
+            if o[0] != sign or o[3] == 2 or o[4] == _UNWIND or o[4] == _PROBE:
                 continue
             expo += self.mod_pending.get(oid, o[2]) if self.GUARD_SHRINK else o[2]
             if o[4] != _TAKE:
@@ -565,12 +723,22 @@ class HybridMarketMaker(BaseStrategy):
         oid = event.order_id
         o = self.orders.get(oid)
         if o is None:
+            rs = self.res_ids.get(oid)
+            if rs is not None:
+                if event.status is _ACCEPTED:
+                    self.res_live += 1
+                elif event.status is _PART or event.status is _FILLED:
+                    self.inv += rs * event.filled_quantity   # should never happen; keep books right
+                elif event.status is _CANCELED or event.status is _REJECTED:
+                    self.res_live -= 1 if event.status is _CANCELED else 0
             return
         status = event.status
         if status is _PART or status is _FILLED:
             if self.diag is not None:
                 self.diag.append((event.timestamp_us, o[0], event.fill_price, event.filled_quantity,
-                                  self.ahead.get(oid, -1), self.pred, self.inv, o[4], self.b1, self.a1))
+                                  self.ahead.get(oid, -1), self.pred, self.inv, o[4], self.b1, self.a1, o[3]))
+            if o[3] == 2:
+                self.stale_fill_vol += event.filled_quantity
             self.inv += o[0] * event.filled_quantity
             if o[4] == _TAKE:
                 self.take_vol += event.filled_quantity
@@ -583,12 +751,20 @@ class HybridMarketMaker(BaseStrategy):
                 if oid == self.unwind_id:
                     self.unwind_id = None
             if self.inv > self.MAX_POS or -self.inv > self.MAX_POS:
-                self._unwind()
+                if self.breach_us is None:
+                    self.breach_us = event.timestamp_us
+                if self.BREACH_MAX_US <= 0:
+                    self._unwind()
+            else:
+                self.breach_us = None
             if self.FILL_GUARD:
                 self._guard(o[0])
         elif status is _ACCEPTED:
             if o[3] == 0:
                 o[3] = 1
+            if o[4] == _PROBE:
+                o[4] = 0
+                self.n_probe_ok += 1
             if o[4] == _TAKE and self.TAKE_LIMIT:
                 # Any remainder after crossing rests as an ordinary quote at this price.
                 o[4] = 0
@@ -609,5 +785,7 @@ class HybridMarketMaker(BaseStrategy):
 
     def stats(self):
         return {'sent': self.n_sent, 'cancels': self.n_cancel, 'unwinds': self.n_unwind,
-                'takes': self.n_take, 'take_vol': self.take_vol,
+                'takes': self.n_take, 'take_vol': self.take_vol, 'stale_fill_vol': self.stale_fill_vol,
+                'burst_quotes': self.n_burst_quotes, 'probes': self.n_probe, 'probes_ok': self.n_probe_ok,
+                'reservations_live': self.res_live,
                 'open_orders': len(self.orders), 'inventory': self.inv}

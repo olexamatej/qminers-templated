@@ -1,5 +1,7 @@
 # Qminers trading hackathon starter
 
+Nový výzkum: [key findings](experiments/KEY_FINDINGS.cs.md), [aktivní modely](experiments/README.md#aktivní-modely) a [výchozí walk-forward evaluátor](experiments/WALK_FORWARD.cs.md). Historické experimenty zůstávají v archivu katalogu.
+
 **Start with [CORE_KNOWLEDGE.md](CORE_KNOWLEDGE.md)** for essential competition rules, exchange mechanics, submission limits and known discrepancies.
 
 **For strategy research, start with the [experiment and strategy index](experiments/README.md).** Every experiment has its own branch and a report with its hypothesis, mechanism and measured results. All attempts remain available on `main` under `experiments/`; demonstrated contributions also enter `strategies/`. Agents follow [AGENTS.md](AGENTS.md) and the local [market-experiment skill](skills/market-experiment/SKILL.md).

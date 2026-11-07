@@ -70,7 +70,15 @@ class Api:
 
     def open_segments(self, dataset):
         locked = not self.sources.opening(dataset)
-        return {s['name']: s for s in dataset['segments'] if not (s['name'] == 'test' and locked)}
+        return {s['name']: s for s in self.view_segments(dataset) if not (s['name'] == 'test' and locked)}
+
+    def view_segments(self, dataset):
+        segments = list(dataset['segments'])
+        if any(r.request.get('evaluation') for r in self.sources.runs({dataset['id']: dataset})
+               if r.dataset == dataset['id']):
+            train = dataset['segments'][0]
+            segments.append({**train, 'name': 'walk-forward'})
+        return segments
 
     def runs(self, datasets, dataset):
         return [r for r in self.sources.runs(datasets) if r.dataset == dataset['id']]
@@ -139,7 +147,7 @@ class Api:
                 'provenance': dataset['provenance'], 'first_us': dataset['first_us'],
                 'segments': [{'name': s['name'], 'start_us': s['start_us'], 'end_us': s['end_us'],
                               'locked': s['name'] == 'test' and locked, 'exposure': s.get('initial_exposure')}
-                             for s in dataset['segments']],
+                             for s in self.view_segments(dataset)],
                 'market': {'status': artifact.status, 'end_us': artifact.end_us or None,
                            'points': len(artifact.points), 'digest': artifact.digest},
             })
