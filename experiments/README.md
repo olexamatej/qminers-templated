@@ -119,3 +119,5 @@ Zástupné hodnoty nahraď skutočnými cestami. Nový výsledok zaznamenaj ako 
 | [r1-20261107-121500z-r30](r1-20261107-121500z-r30/README.md) | R30: Stabilita v čase; baseline dle reportu | vlastní delegovaná větev | prepared / pending | příprava PASS; economic not run | — |
 | [r1-20261107-121500z-r31](r1-20261107-121500z-r31/README.md) | R31: Náhodný filtr; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
 | [r1-20261107-121500z-r32](r1-20261107-121500z-r32/README.md) | R32: Odebrání složek; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
+
+| [r1-20261107-125500z-r30m](r1-20261107-125500z-r30m/README.md) | R30M: skutečné fill markouty; parent R30/T18 | vlastní delegovaná větev | registered / pending | not run | — |

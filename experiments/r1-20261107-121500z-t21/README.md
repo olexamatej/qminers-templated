@@ -29,3 +29,9 @@ Ověření: 20/20 lokálních synthetic checks; směry, ties, missing, market-on
 Economic results: **not run / pending**. T21.prepare připraveno k registraci koordinátorem; candidate.json je pouze explicitní draft. Žádná páska Round 1 nebyla otevřena, cache obnovena ani economic replay/validation/test/submission spuštěna. Žádné PnL ani výhoda se netvrdí. Syntetické testy nejsou ekonomická evidence.
 
 T21 backlog stále vyžaduje delta PnL proti T18 se stejným riskem, R31 srovnání, fill markouty a skutečný podíl času s kotací. Prepare nic z toho neměří. Další test: koordinátor po registraci přesných bajtů a splnění DAG závislostí autorizuje TRAIN měření proti T18 se stejným prostředím, zachytí eligibility/action counters a lifecycle quote-time pro R31. Validation zůstává zavřená. Zdrojové request/outcome budou patřit trackeru.
+
+### TRAIN skutečný běh
+
+{"candidate": "r1-20261107-121500z-t21-C001", "run": "20261107T125520781258Z-7582baa6c91c", "status": "completed", "metrics": {"abs_inventory_q50": 8, "abs_inventory_q68": 13, "abs_inventory_q95": 19, "abs_inventory_q997": 20, "breach_penalty": 0.0, "cash": -129599, "closed_position_cycles": 75, "drawdown_sampled": 644.0, "fills": 2647, "inventory": 13, "mark_price": 10052.0, "own_fill_events": 2647, "pnl": 1077.0, "pnl_se": 890.9445208346784, "terminal_markout": 130676.0, "traded_volume": 2647}, "runtime": 38.88146834098734}
+
+Účet každého fillu nezávisle rekonstruován: coordinator-verification.json. Srovnání v research/round1_execution_20261107/compare-maker-train.json. Nepovýšit: PnL i sampled DD horší než T18. Další test R31 matched eligibility, markouty; prediction není execution PnL.

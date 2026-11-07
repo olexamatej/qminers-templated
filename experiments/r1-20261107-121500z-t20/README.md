@@ -116,3 +116,9 @@ One next test: the coordinator registers these exact committed bytes and
 explicit defaults, then authorizes matched TRAIN T20 versus T18/T17 on identical
 frozen settings, checking both PnL delta and drawdown together with zero penalty,
 cap/reservation accounting, terminal inventory and runtime before any promotion.
+
+### TRAIN skutečný běh
+
+{"candidate": "r1-20261107-121500z-t20-C001", "run": "20261107T125519628183Z-ea8aed8cea8e", "status": "completed", "metrics": {"abs_inventory_q50": 3, "abs_inventory_q68": 4, "abs_inventory_q95": 5, "abs_inventory_q997": 7, "breach_penalty": 0.0, "cash": -18514, "closed_position_cycles": 1633, "drawdown_sampled": 68.0, "fills": 16440, "inventory": 2, "mark_price": 10052.0, "own_fill_events": 16440, "pnl": 1590.0, "pnl_se": 289.26190384081843, "terminal_markout": 20104.0, "traded_volume": 16440}, "runtime": 31.676148830039892}
+
+Účet každého fillu nezávisle rekonstruován: coordinator-verification.json. Srovnání v research/round1_execution_20261107/compare-maker-train.json. Risk tradeoff: nižší PnL a podstatně nižší sampled DD; další test bloková stabilita.
