@@ -1,4 +1,25 @@
-# r1-20261107-121500z-s11 — Event OFI
+# r1-20261107-121500z-s11 — Změny nabídky a poptávky v knize (OFI)
+
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_20261107/runtime.json).
+
+| Fáze | Stav |
+| --- | --- |
+| Příprava | [Hotovo](handoff.json) |
+| Měření | [Hotovo](analysis-d02-train-v1.json) |
+| Vyhodnocení | [Hotovo](analysis-d02-train-v1.json) |
+| Začlenění | [Začleněno](analysis-d02-train-v1.json) |
+
+Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
+
+V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
 
 ## 1. Hypotéza
 
@@ -89,5 +110,5 @@ S09 imbalance is recomputed on the identical S11 mask and target. Synthetic
 producer fixtures verify the `100@10 -> 101@7 -> 100@20` reversal, initialization,
 intra-window empty sides, timestamp ties and exact block-end label purge.
 The current checkpoint is [handoff.adapter.json](handoff.adapter.json).
-Economic measurement remains **not run**. No original tape or real artifact
+Při předání této přípravy ještě neproběhlo měření na trhu. Aktuální stav je v generované části nahoře. No original tape or real artifact
 payload was read; the coordinator must reserve a slot and dispatch S11.measure.

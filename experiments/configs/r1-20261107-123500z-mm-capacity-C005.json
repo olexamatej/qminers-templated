@@ -1,0 +1,27 @@
+{
+  "artifacts": [],
+  "candidate": "r1-20261107-123500z-mm-capacity-C005",
+  "created_utc": "2026-11-07T12:54:21.620552+00:00",
+  "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+  "hypothesis_revision": "r1-20261107-123500z-mm-capacity-r2",
+  "params": {},
+  "seed": 0,
+  "source_sha256": {
+    "experiment.py": "63c860c1931f0358fb7fa9b269e93453f840a8d1c356db543ae61cda32979409",
+    "experiment_tools/__init__.py": "f894e59a85654d2c402e141ad70fcbbff21863a72f8d5e6b01f37b2807bf413a",
+    "experiment_tools/models.py": "f0d1f9381f57f8556d2ac28d3f9cfc786317bb8bbf9b71d04a5192825a3c4716",
+    "experiment_tools/runner.py": "b58360db2ba55dc7232223e7a04d77f21bc0cc53b70d90c863860006767e8cf3",
+    "experiment_tools/store.py": "a289cf48c7ae8767aad7ca4ba0b9e2a0d5e0f178469e6310e7c5df2ba37ba618",
+    "experiment_tools/workflow.py": "4328ac2d834525458e3172c38c776f012538f36afc1ca5b1d27d5865943122d7",
+    "pyproject.toml": "d278a8b9888bd880a8768208985042f6228502caa9af86a6682f3c7b5e594e46",
+    "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+    "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+    "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+    "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+    "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+    "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+    "strategies/inventory_market_maker.py": "ff12c8d5a0188d48035c58639262e3065fe068b555269a49efc997820dc3507f",
+    "uv.lock": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0"
+  },
+  "strategy": "strategies/inventory_market_maker.py"
+}

@@ -1328,14 +1328,15 @@
       "sha256": "62e2c0c3311cb343b0c9bcb665ca61ca375ee67ba85c843afaff460543eb7590"
     },
     "R31.measure": {
-      "state": "partial",
+      "state": "skipped",
       "valid": false,
       "measured_seeds": [
         11,
         23
       ],
       "unrun_seed": 47,
-      "reason": "User convergence priority; T21 filter excluded shortlist; no complete3seed-control claim"
+      "reason": "User convergence priority; T21 filter excluded shortlist; no complete3seed-control claim",
+      "completion": "partial: two measured seeds retained; third seed deferred by user convergence priority"
     },
     "R31.evaluate": {
       "state": "planned"
@@ -1447,7 +1448,7 @@
   "convergence_gate": "actual C004 pending-risk and3-block diagnostic, task7 gate",
   "test": "closed by latest user instruction; no final",
   "main_integration": {
-    "full_campaign": "deferred: other thread dirty docs/catalog files on main; git safely refused merge",
+    "full_campaign": "integrated by no-ff merge; no foreign dirty work present",
     "frozen_protocol": "selectively committed to main with threeconfigs and C004 run; no foreign file changed",
     "campaign_commit": "38dee63"
   }

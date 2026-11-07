@@ -1,4 +1,27 @@
-# r1-20261107-121500z-r26 — Obnovování fronty
+# r1-20261107-121500z-r26 — Obnovování objednávek a pořadí ve frontě
+
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_20261107/runtime.json).
+
+| Fáze | Stav |
+| --- | --- |
+| Příprava | [Hotovo](../configs/r1-20261107-121500z-r26-C001.json) |
+| Měření | [Hotovo](../runs/20261107T130012496288Z-d48249baba1e/outcome.json) |
+| Vyhodnocení | Čeká |
+| Začlenění | Čeká |
+
+Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
+
+| Běh | Kandidát | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T130012496288Z-d48249baba1e](../runs/20261107T130012496288Z-d48249baba1e/outcome.json) | r1-20261107-121500z-r26-C001 | 362e8208 / train | Dokončeno | 2818 | 514 | 0 |
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
 
 ## 1. Hypotéza
 
@@ -14,15 +37,8 @@ DAG: R26; tracking: runner; parent: research/next_round_campaign_20261107. Jedin
 
 ## 2. Mechanismus a ověření
 
-planned; not run. Implementace, přesné parametry a ověření budou připojeny před měřením. Engine 5 ms, FIFO, explicitní fees 0, public depth 20; flat-cold-start-market-history-eof-drain-v1. Pending cancel rezervuje kapacitu až do potvrzení.
+
 
 ## 3. Výsledky a rozhodnutí
 
-not run / pending. Zdrojové request/outcome zůstanou v trackeru, analytické malé výstupy v tomto reportu. Žádné tvrzení o unseen výhodě.
-
-### Skutečný TRAIN výsledek
-
-Kandidát r1-20261107-121500z-r26-C001, run 20261107T130012496288Z-d48249baba1e.
-{"abs_inventory_q50": 9, "abs_inventory_q68": 13, "abs_inventory_q95": 19, "abs_inventory_q997": 20, "breach_penalty": 0.0, "cash": -117806, "closed_position_cycles": 347, "drawdown_sampled": 514.0, "fills": 11138, "inventory": 12, "mark_price": 10052.0, "own_fill_events": 11138, "pnl": 2818.0, "pnl_se": 908.7946072864003, "terminal_markout": 120624.0, "traded_volume": 11138}
-Runtime 30.971243580046576s; source/účet/cap nezávisle ověřeny v coordinator-verification.json.
-Delta proti T18 -18.0. Žádný validation/test. Baseline se neopakovala.
+Pomalá obnova nepřinesla zlepšení proti T18. Archivovat; zdroj, účet a pozice jsou ověřeny v [coordinator-verification.json](coordinator-verification.json).

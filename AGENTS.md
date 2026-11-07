@@ -17,6 +17,10 @@ Before prediction, signal, execution or risk work, read the [index](experiments/
 
 Every experiment records **hypothesis → mechanism → actual results**. Keep all attempts discoverable on `main`; promote only demonstrated contributions. Detailed procedures and the report template live with the skill/index.
 
+| Rule | Enforcement |
+| --- | --- |
+| Edit campaign state in its existing `runtime.json`, keep results in runner records, and refresh generated views with `python experiment.py catalog --write`. Do not hand-edit status tables or create `index-row.md`. | `python experiment.py catalog --check`, run in the Experiment catalog CI job; regression checks in `tests/test_experiment_catalog.py`. |
+
 ## Always apply
 
 - Use Conventional Commits: `type(scope): imperative description`; scope is optional. Mark breaking changes with `!` and a `BREAKING CHANGE:` footer. Preserve Git identity.

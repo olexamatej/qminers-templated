@@ -1,4 +1,27 @@
-# r1-20261107-121500z-t21 — Maker imbalance filtr
+# r1-20261107-121500z-t21 — Filtrování kotací podle poměru objemů
+
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_20261107/runtime.json).
+
+| Fáze | Stav |
+| --- | --- |
+| Příprava | [Hotovo](handoff.prepare.json) |
+| Měření | [Hotovo](../runs/20261107T125520781258Z-7582baa6c91c/outcome.json) |
+| Vyhodnocení | Čeká |
+| Začlenění | Čeká |
+
+Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
+
+| Běh | Kandidát | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T125520781258Z-7582baa6c91c](../runs/20261107T125520781258Z-7582baa6c91c/outcome.json) | r1-20261107-121500z-t21-C001 | 362e8208 / train | Dokončeno | 1077 | 644 | 0 |
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
 
 ## 1. Hypotéza
 
@@ -26,7 +49,7 @@ Ověření: 20/20 lokálních synthetic checks; směry, ties, missing, market-on
 
 ## 3. Výsledky a rozhodnutí
 
-Economic results: **not run / pending**. T21.prepare připraveno k registraci koordinátorem; candidate.json je pouze explicitní draft. Žádná páska Round 1 nebyla otevřena, cache obnovena ani economic replay/validation/test/submission spuštěna. Žádné PnL ani výhoda se netvrdí. Syntetické testy nejsou ekonomická evidence.
+Při předání této přípravy ještě neproběhlo měření na trhu. Aktuální stav je v generované části nahoře. T21.prepare připraveno k registraci koordinátorem; candidate.json je pouze explicitní draft. Žádná páska Round 1 nebyla otevřena, cache obnovena ani economic replay/validation/test/submission spuštěna. Žádné PnL ani výhoda se netvrdí. Syntetické testy nejsou ekonomická evidence.
 
 T21 backlog stále vyžaduje delta PnL proti T18 se stejným riskem, R31 srovnání, fill markouty a skutečný podíl času s kotací. Prepare nic z toho neměří. Další test: koordinátor po registraci přesných bajtů a splnění DAG závislostí autorizuje TRAIN měření proti T18 se stejným prostředím, zachytí eligibility/action counters a lifecycle quote-time pro R31. Validation zůstává zavřená. Zdrojové request/outcome budou patřit trackeru.
 

@@ -1,4 +1,27 @@
-# r1-20261107-121500z-t20 — Inventory skew
+# r1-20261107-121500z-t20 — Posun kotací podle otevřené pozice
+
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_20261107/runtime.json).
+
+| Fáze | Stav |
+| --- | --- |
+| Příprava | [Hotovo](handoff.prepare.json) |
+| Měření | [Hotovo](../runs/20261107T125519628183Z-ea8aed8cea8e/outcome.json) |
+| Vyhodnocení | Čeká |
+| Začlenění | Čeká |
+
+Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
+
+| Běh | Kandidát | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T125519628183Z-ea8aed8cea8e](../runs/20261107T125519628183Z-ea8aed8cea8e/outcome.json) | r1-20261107-121500z-t20-C001 | 362e8208 / train | Dokončeno | 1590 | 68 | 0 |
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
 
 ## 1. Hypotéza
 
@@ -99,7 +122,7 @@ checks PASS (existing Dash deprecation warnings only). Exact results are recorde
 in verification.json and project-verification.txt. No whitespace
 errors; frozen engine/runner diff is empty.
 
-Economic result **not run**. The immutable backlog requires comparison against
+Výsledek běhů je v generované tabulce na začátku reportu. The immutable backlog requires comparison against
 T18 at the same cap, assessing both PnL and drawdown; both are unmeasured.
 No claim of reduced risk, better PnL or promotion follows from these fixtures.
 The coordinator alone publishes snapshots and registers candidates.

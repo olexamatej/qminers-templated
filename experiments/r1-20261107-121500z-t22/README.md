@@ -1,4 +1,27 @@
-# r1-20261107-121500z-t22 — Maker OFI filtr
+# r1-20261107-121500z-t22 — Filtrování kotací podle OFI
+
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_20261107/runtime.json).
+
+| Fáze | Stav |
+| --- | --- |
+| Příprava | [Hotovo](handoff.prepare.json) |
+| Měření | [Hotovo](../runs/20261107T125627781749Z-74ceb63b207e/outcome.json) |
+| Vyhodnocení | Čeká |
+| Začlenění | Čeká |
+
+Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
+
+| Běh | Kandidát | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T125627781749Z-74ceb63b207e](../runs/20261107T125627781749Z-74ceb63b207e/outcome.json) | r1-20261107-121500z-t22-C001 | 362e8208 / train | Dokončeno | 227 | 892 | 0 |
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
 
 ## 1. Hypotéza
 
@@ -64,7 +87,7 @@ The engine remains 5ms/FIFO/fee0/public20 and account mode
 
 ## 3. Výsledky a rozhodnutí
 
-not run / pending. Zdrojové request/outcome zůstanou v trackeru, analytické malé výstupy v tomto reportu. Žádné tvrzení o unseen výhodě.
+
 
 Preparation limitations: synthetic checks establish mechanism and lifecycle only.
 They do not measure Round 1 PnL, throughput, deployed sandbox acceptance, or
