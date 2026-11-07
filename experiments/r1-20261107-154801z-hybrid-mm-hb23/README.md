@@ -5,11 +5,18 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: LufyCZ · claude-opus-5-5 · xhigh.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T154924776585Z-b41993b1f09a](../runs/20261107T154924776585Z-b41993b1f09a/outcome.json) | r1-20261107-154801z-hybrid-mm-hb23-HB3 | LufyCZ · claude-opus-5-5 · xhigh | 362e8208 / train | Dokončeno | 345875 | 739 | 0 |
+| [20261107T154924820465Z-e26e9ed47b00](../runs/20261107T154924820465Z-e26e9ed47b00/outcome.json) | r1-20261107-154801z-hybrid-mm-hb23-HB2 | LufyCZ · claude-opus-5-5 · xhigh | 362e8208 / train | Dokončeno | 341243 | 669 | 60.41 |
+| [20261107T155333256831Z-fbf9745a8a63](../runs/20261107T155333256831Z-fbf9745a8a63/outcome.json) | r1-20261107-154801z-hybrid-mm-hb23-HB2 | LufyCZ · claude-opus-5-5 · xhigh | 362e8208 / validation | Dokončeno | 115240 | 628 | 100 |
+| [20261107T155333259393Z-55a03abf9506](../runs/20261107T155333259393Z-55a03abf9506/outcome.json) | r1-20261107-154801z-hybrid-mm-hb23-HB3 | LufyCZ · claude-opus-5-5 · xhigh | 362e8208 / validation | Dokončeno | 117728 | 545 | 150 |
+| [20261107T155536140632Z-bd97276c12c6](../runs/20261107T155536140632Z-bd97276c12c6/outcome.json) | r1-20261107-154801z-hybrid-mm-hb23-HB1 | LufyCZ · claude-opus-5-5 · xhigh | 362e8208 / train | Dokončeno | 336372 | 773 | 50 |
+| [20261107T155748826098Z-b34b5888c305](../runs/20261107T155748826098Z-b34b5888c305/outcome.json) | r1-20261107-154801z-hybrid-mm-hb23-HB1 | LufyCZ · claude-opus-5-5 · xhigh | 362e8208 / validation | Dokončeno | 114846 | 567 | 50 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -24,7 +31,7 @@ This report registers LufyCZ's HB2 and HB3 ([hybrid-mm](../r1-20261107-135000z-h
 | Branch | `register/hybrid-mm-hb23` |
 | Created / updated | 2026-11-07 15:48 UTC |
 | Parent and sources | [hybrid-mm](../r1-20261107-135000z-hybrid-mm/README.md): [hybrid_mm_hb2.py](../r1-20261107-135000z-hybrid-mm/hybrid_mm_hb2.py) (SHA-256 `ea014156…`), [hybrid_mm_hb3.py](../r1-20261107-135000z-hybrid-mm/hybrid_mm_hb3.py) (SHA-256 `c3774aea…`) |
-| Baseline | HB1 as measured by Lufy: train [20261107T142403953122Z-d32531a7d8ae](../runs/20261107T142403953122Z-d32531a7d8ae/outcome.json), validation [20261107T142514032633Z-9c5402b9a684](../runs/20261107T142514032633Z-9c5402b9a684/outcome.json). Not re-run here. |
+| Baseline | HB1 re-measured here (candidate `-HB1`, same frozen file as Lufy's), which reproduces Lufy's runs exactly: [train](../runs/20261107T155536140632Z-bd97276c12c6/outcome.json), [validation](../runs/20261107T155748826098Z-b34b5888c305/outcome.json). Lufy's own: [train](../runs/20261107T142403953122Z-d32531a7d8ae/outcome.json), [validation](../runs/20261107T142514032633Z-9c5402b9a684/outcome.json). |
 | Experimental / promoted code | [hybrid_mm_hb2.py](../r1-20261107-135000z-hybrid-mm/hybrid_mm_hb2.py), [hybrid_mm_hb3.py](../r1-20261107-135000z-hybrid-mm/hybrid_mm_hb3.py), referenced in place and not copied / none |
 
 ## 1. Hypothesis
@@ -38,7 +45,7 @@ This report registers LufyCZ's HB2 and HB3 ([hybrid-mm](../r1-20261107-135000z-h
 - Success criterion: see [hypothesis.json](../hypotheses/r1-20261107-154801z-hybrid-mm-hb23/r1.json). PnL(HB3) > PnL(HB2) > PnL(HB1) on train and on validation, penalty below 0.5 % of PnL, sampled drawdown at most 2 000 on every run.
 - Data and access: [locked dataset](../datasets/362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940.json), train and validation only. The test segment is not read by any run here. The test segment is no longer unseen for HB1–HB3, because Lufy's full-tape and CV work covered it (see the parent report).
 - **Leakage caveat.** HB2 and HB3 forecast coefficients are fitted on all public Round 1 events, which includes the validation and test segments. HB3's docstring still says "train only", but its coefficient comment and the parent report say all data. These runs are therefore in-sample for the forecast. A pass is a replication check of the ordering on the runner path and is not evidence of out-of-sample skill. Do not use the validation results for selection.
-- Protocol: one run per candidate on train, then `--from` the same frozen bundle on validation. No parameter changes. The team plan's cap of 12 unique validation configurations is already far exceeded across the repository (86 candidates had a validation run when this was registered); these two add to that count.
+- Protocol: one run per candidate on train, then `--from` the same frozen bundle on validation. No parameter changes. HB1 is registered as a third candidate here only to get a same-environment baseline (the runner refuses to compare against runs from another environment). The team plan's cap of 12 unique validation configurations is already far exceeded across the repository (86 candidates had a validation run when this was registered); these three add to that count.
 
 ## 2. What works and how
 
@@ -64,14 +71,30 @@ Runs use the shared [runner](../WORKFLOW.cs.md) records under `../runs/<run-id>/
 
 ### Measurements
 
-Pending.
+All six runs completed on the registered split, native engine, same server and environment. HB1 was re-measured here because the runner refuses to compare against Lufy's HB1 runs (`incompatible with baseline: environment, execution_source`).
+
+| Split | HB1 | HB2 | HB3 | HB2 vs HB1 | HB3 vs HB1 | Penalty HB1 / HB2 / HB3 | Sampled DD HB1 / HB2 / HB3 |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| train | 336 372 | 341 243 | 345 875 | +4 871 (+1.4 %) | +9 503 (+2.8 %) | 50 / 60 / 0 | 773 / 669 / 739 |
+| validation | 114 846 | 115 240 | 117 728 | +394 (+0.3 %) | +2 882 (+2.5 %) | 50 / 100 / 150 | 567 / 628 / 545 |
+
+Runs: train HB1 [20261107T155536140632Z-bd97276c12c6](../runs/20261107T155536140632Z-bd97276c12c6/outcome.json), HB2 [20261107T154924820465Z-e26e9ed47b00](../runs/20261107T154924820465Z-e26e9ed47b00/outcome.json), HB3 [20261107T154924776585Z-b41993b1f09a](../runs/20261107T154924776585Z-b41993b1f09a/outcome.json); validation HB1 [20261107T155748826098Z-b34b5888c305](../runs/20261107T155748826098Z-b34b5888c305/outcome.json), HB2 [20261107T155333256831Z-fbf9745a8a63](../runs/20261107T155333256831Z-fbf9745a8a63/outcome.json), HB3 [20261107T155333259393Z-55a03abf9506](../runs/20261107T155333259393Z-55a03abf9506/outcome.json). `compare` output for both splits was produced by the runner with these HB1 runs as baseline.
+
+- HB1 reproduces Lufy's earlier runs exactly (336 372 and 114 846), so the aarch64 Zig-built native engine matches the original x86_64 build and the earlier HB1 numbers stand.
+- Gains track the cross-validation ordering but are smaller in absolute terms than the headline 568 000 and 578 000, which are sums over five 40-minute folds that cover the whole tape, including the test segment. Those figures remain unregistered; the runs here cover 7 200 s of train and 2 400 s of validation.
+- Prediction metrics (R², naive predictor) were not re-measured; see the parent report for the forecast's out-of-sample R².
 
 ### Conclusion and decision
 
-Pending.
+- Supported: the ordering HB1 < HB2 < HB3 holds on train and on validation under the runner, with penalty at most 0.13 % of PnL and sampled drawdown at most 773 on every run.
+- Not shown: out-of-sample skill. HB2 and HB3 coefficients were fitted on validation and test as well, so only the HB1 validation run is out of sample for its forecast. The HB2-over-HB1 validation margin (+0.3 %) is small enough that it should not be read as an effect. HB3's validation gain (+2.5 %) is the more meaningful number but is still in-sample for the forecast.
+- Decision: `archive`. This is a replication of an existing result with run records and curves. Nothing is promoted. A selection among HB1–HB3 for submission needs an out-of-sample check, for example refitting the forecast on train only and rerunning validation, which this experiment did not do.
+- Next attempt: a train-only refit of the HB3 forecast as a new candidate in a new experiment, run train then validation.
 
 ### Interim attempts
 
 | UTC / run / commit | Member / model / effort | What was tried | Result / error / lesson |
 | --- | --- | --- | --- |
-| 2026-11-07 15:30–15:48 | Padi142's session, `claude-sonnet-5-5` | Built the native simulator with Zig `cc`; checked native against Python on 5 min of HB3 | Identical result; no experiment run yet |
+| 2026-11-07 15:30–15:48 | Padi142's session, `claude-sonnet-5-5` | Built the native simulator with Zig `cc`; checked native against Python on 5 min of HB3 | Identical result (PnL 14 836, 595 fills, 109 872 events) |
+| 2026-11-07 15:49 | LufyCZ / `claude-opus-5-5` / `xhigh` (replayed by Padi142's session) | HB2 and HB3 on train, then validation | All four completed; ordering as hypothesised |
+| 2026-11-07 15:55 | same | `compare` against Lufy's HB1 runs | Refused: environment and execution source differ. Re-measured HB1 in this environment: identical to Lufy's numbers |

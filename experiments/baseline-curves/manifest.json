@@ -47,6 +47,24 @@
       }
     },
     {
+      "run": "20261107T125429535155Z-4b20207f4133",
+      "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+      "split": "train",
+      "sha256": {
+        "pnl.csv": "5ad08cafcff20de32b945df68b5fefa0bdb21c0fac06e92caf687a748337f9fd",
+        "fills.csv": "781e7a93da1607c96a60ae858e0b5ad54311d1a3a0199fefd0cd684eb04895ec"
+      }
+    },
+    {
+      "run": "20261107T125429712453Z-06074daafa96",
+      "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+      "split": "train",
+      "sha256": {
+        "pnl.csv": "d56177a64c0cd6b83b128254a5be12166ebc48d940c944a362868dfb32168b5e",
+        "fills.csv": "f5e4423e4b6d2e7c744d65dcb976bd5891f884daa7d80ecf0381635cc20a60a8"
+      }
+    },
+    {
       "run": "20261107T125519628183Z-ea8aed8cea8e",
       "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
       "split": "train",
@@ -1557,6 +1575,60 @@
         "pnl.csv": "c580609b784aa47141207c2b919b2181ef7ada1b4daffe3a8008318612ad345b",
         "fills.csv": "91df6d93603580fcc31d7e1f82d955e0d59fb2e7b1fb9764f0de4e8173612bce"
       }
+    },
+    {
+      "run": "20261107T154924776585Z-b41993b1f09a",
+      "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+      "split": "train",
+      "sha256": {
+        "pnl.csv": "2921dd766bcf890bf5f53d0268f9c0d03aa5a124b8e669e54e81dd277fb45246",
+        "fills.csv": "148affa6ffb8a52e15b52ef34e1b639c53fff1bdc655893afe7e2335470a98c2"
+      }
+    },
+    {
+      "run": "20261107T154924820465Z-e26e9ed47b00",
+      "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+      "split": "train",
+      "sha256": {
+        "pnl.csv": "9bba6b2a7d44b9bd95d04b1497dae1a4d2f9ea0accc6d89236de8e20b068e738",
+        "fills.csv": "017924138089643fcab2991451dce3ae2af67d9f9b343f324f2270420ff55c67"
+      }
+    },
+    {
+      "run": "20261107T155333256831Z-fbf9745a8a63",
+      "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+      "split": "validation",
+      "sha256": {
+        "pnl.csv": "d74f99d02979c65e3a3a646bb877a578ad4b4dd7a346dbba49edff72a3fb1ab4",
+        "fills.csv": "46b65fc05ffda69abd069ee0307c9dbfeee4fae55f5b72bcebef2fe1516f547d"
+      }
+    },
+    {
+      "run": "20261107T155333259393Z-55a03abf9506",
+      "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+      "split": "validation",
+      "sha256": {
+        "pnl.csv": "125cf0011eef5d068194a9bf8c10103d42c6d0b815314b6c8564df06067c7ae7",
+        "fills.csv": "89e8e1dd434fa96f8074cb5c09b7ee4613fb87a7b242ff016ec61a4eef0d4638"
+      }
+    },
+    {
+      "run": "20261107T155536140632Z-bd97276c12c6",
+      "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+      "split": "train",
+      "sha256": {
+        "pnl.csv": "09c4817f97c8656815022d69cf15a6f0a36257d089d76c0989f2ee65d51c4e35",
+        "fills.csv": "0f516de6b8061656994d8764b26170a16c0001b8641db890ce874d324229fab1"
+      }
+    },
+    {
+      "run": "20261107T155748826098Z-b34b5888c305",
+      "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+      "split": "validation",
+      "sha256": {
+        "pnl.csv": "4124858d90630e20c12aa7faee09bd8b14b2e3e35ba8523c962bade609d0ff0f",
+        "fills.csv": "fc5a0fc97ddbde8dd71bab20a188d1b6fd6b8f7fd889c7ca13d8ed25c928b337"
+      }
     }
   ],
   "unavailable_historical_runs": [
@@ -1564,8 +1636,6 @@
     "20261107T123523886734Z-956a4b2f4826",
     "20261107T123523886770Z-481792756873",
     "20261107T123523886847Z-e23134dc6c55",
-    "20261107T125429535155Z-4b20207f4133",
-    "20261107T125429712453Z-06074daafa96",
     "20261107T125746134765Z-f43ec054b9aa",
     "20261107T125746134776Z-0f40e9192f74",
     "20261107T125746134885Z-5c08d7728d52",
@@ -1590,7 +1660,13 @@
     "20261107T132255545668Z-9f94665fc5e1",
     "20261107T132307761848Z-5d55461aa6db",
     "20261107T133931838825Z-e463ac34247e",
-    "20261107T134100559493Z-de3484ab45db"
+    "20261107T134100559493Z-de3484ab45db",
+    "20261107T140211006308Z-c500ada30b9a",
+    "20261107T140312728279Z-6df9a2989470",
+    "20261107T142403953122Z-d32531a7d8ae",
+    "20261107T142403963157Z-c74d48c7e1f4",
+    "20261107T142514032633Z-9c5402b9a684",
+    "20261107T142514038653Z-b909db7a5140"
   ],
   "source": "Original pnl.csv and fills.csv, byte-identical to outcome.output_sha256; no simulation reruns."
 }
