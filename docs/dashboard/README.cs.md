@@ -22,7 +22,9 @@ Poslední bod PnL na čase posledního market eventu obsahuje final_pnl **včetn
 
 Rozdílný zdroj simulátoru (Python vs. native replay) a jiná patch verze Pythonu jsou jen varování („podmíněné Δ“), ne blokace: na Round 1 dávají běhy téže strategie bajtově shodné `pnl.csv`/`fills.csv` napříč Python 3.13.9/3.13.15/3.13.18 i oběma enginy (např. `e23134dc6c55` vs `0a0eb06d4931`). Jiná minor verze Pythonu, dataset, segment, risk nastavení a vědecké balíky zůstávají tvrdé.
 
-Křivky připnutých baseline jsou commitnuté v [`experiments/baseline-curves/`](../../experiments/baseline-curves/), takže oranžová baseline funguje v každém checkoutu bez lokálních logů. Chybějící křivku lze obnovit bez nového běhu: spusť zachycený zdroj `experiments/runs/<id>/source/experiment.py _worker <request.json> <round1.csv> logs/experiments/<id>` s `PYTHONHASHSEED=<seed>` a cwd v `source/`; dashboard výsledek přijme jen při shodě SHA-256 s outcome.
+Křivky dostupných dokončených běhů jsou commitnuté v [`experiments/baseline-curves/`](../../experiments/baseline-curves/): `pnl.csv` a `fills.csv` pro každý run ID. Dashboard je načítá před lokálními logy, takže grafy kandidátů i baseline fungují po klonování bez `logs/`. CSV jsou přesné kopie původních dat se SHA-256 z `outcome.json`; původní logy se nemažou. [Manifest](../../experiments/baseline-curves/manifest.json) uvádí pokryté běhy i historické běhy bez dostupných dat. Všech 76 dokončených kanonických tradingových běhů TRAIN/EVAL je pokryto.
+
+Po nových bězích zachovej jejich křivky příkazem `python -m dashboard.export_curves`; pro jiné umístění logů přidej `--logs-root /cesta/k/logs`. Export čte pouze dokončené train/validation běhy, ověřuje původní hashe a nic znovu nesimuluje. Pak commitni změny v `experiments/baseline-curves/`.
 
 Lokální logy dashboard hledá ve svém `logs/experiments/<run>`, v omezené absolutní cestě původního workeru a v `--logs-root`. Přijme je jen při shodě SHA-256 s outcome. Chybějící nebo poškozené logy neodstraní výsledné metriky. Symlinky, traversal, nekonečná čísla a nadlimitní soubory se odmítají.
 
