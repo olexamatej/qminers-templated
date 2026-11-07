@@ -41,8 +41,14 @@ Navržený mechanismus, dosud not run. L0 no-action replay a disabled parity; L1
 
 ## 3. Výsledky
 
-Not run. Rozhodnutí pending.
+**Rozhodnutí archive podle předem zapsané podmínky.** Anchor residual zhoršil MSE ve všech třech blocích. Relativní změny byly -0.765%, -4.077% a -2.815%; žádný ekonomický kandidát se podle plánu nespouští. Tento test nevyvrací všechny latentní cenové modely. Vyvrátil konkrétní malou lineární korekci a důvod pokračovat jejím gridem.
+
+[diagnostic.json](diagnostic.json) zachycuje source SHA, data hash, všechny tři výsledky a koeficienty. Původních25459 feature řádků i celá mid-change stopa jsou přesně shodné s předchozí no-action diagnostikou. Fit měl24310 řádků při konzervativním cutoffu u poslední známé změny midu. Výsledky nejsou nová ekonomická PnL.
+
+Všech9 testů obou experimentů prošlo, včetně posunu absolutní cenové hladiny, odečtení již realizovaného pohybu a přesné expiry. No-action recorder odmítá jakékoli send/cancel/modify. Source před měřením je commit324bff4a. Původní politika zůstává bez změny a nic není promoted.
 
 | UTC | Člen / model / effort | Pokus | Výsledek |
 | --- | --- | --- | --- |
 | 22:30 | Dominik Huml / gpt-6.1-sol / xhigh | Samostatná registrace odlišné anchor hypotézy po fail lifecycle screen | not run |
+
+| 22:32 | Dominik Huml / gpt-6.1-sol / xhigh | Tři předem zadané vnitřní bloky anchor residualu | 0/3 lepší; archive; nové ekonomické běhy0 |

@@ -1,0 +1,10 @@
+{
+  "backend": "simulator._engine_native",
+  "deepcopy_succeeded": true,
+  "pending_queues_independent": true,
+  "cloned_time_us": 123,
+  "clock_before_rebinding_us": 0,
+  "clock_after_rebinding_us": 123,
+  "context_rebinding_required": true,
+  "limitation": "Only a one-pending-order copy and clock alias check; no complete checkpoint correspondence proven."
+}

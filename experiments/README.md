@@ -2,6 +2,8 @@
 
 Pro nové pokusy začni [key findings](KEY_FINDINGS.cs.md) a [výchozí walk-forward evaluací](WALK_FORWARD.cs.md). Přesné aktivní modely jsou v [active.json](../strategies/active.json).
 
+Hloubkový [IFJ audit, nové hypotézy a dvě odmítnuté diagnostiky](../research/ifj_deep_research_20261107/REPORT.cs.md) spojují aktuální vlákna, experimentální historii a primární literaturu.
+
 <!-- active-models:begin -->
 ## Aktivní modely
 
