@@ -190,8 +190,16 @@ Four of 36 configs are eligible, all at `VG_TH` 1.5. Entry levels 1.4 and 1.6 lo
 | cool 25 ms, 0.10, 1.5, no HB25 | +754 | +855 | +601 | 481708 | 176245 | 917 |
 | cool 0, 0.10, 1.5, no HB25 | +365 | +2175 | +505 | 482639 | 176149 | 917 |
 
-Frozen [final/regime_ifj_joint.py](final/regime_ifj_joint.py), SHA-256 `80123c78…c9da`, is byte-identical to the runner upload (run `20261107T223714089655Z-108db0d0f2ff`); standard CLI full tape 485147.05, penalty 816.95. The gain over IFJ is small (+1.1 % full tape, +1.8 % WF) but positive on all three checks. The early/late halves both belong to the whole public tape, which earlier experiments explored, so this is a robustness filter, not an out-of-sample test. Not added to `active.json` in this follow-up; no submission.
+Frozen [final/regime_ifj_joint.py](final/regime_ifj_joint.py), SHA-256 `80123c78…c9da`, is byte-identical to the runner upload (run `20261107T223714089655Z-108db0d0f2ff`); standard CLI full tape 485147.05, penalty 816.95. The gain over IFJ is small (+1.1 % full tape, +1.8 % WF) but positive on all three checks. The early/late halves both belong to the whole public tape, which earlier experiments explored, so this is a robustness filter, not an out-of-sample test. Not added to `active.json` in this follow-up.
 
 | UTC / attempt | Member / model / effort | Action | Result |
 | --- | --- | --- | --- |
 | 2026-11-07 22:37–22:42 / joint IFJ grid | LufyCZ / claude-opus-5-5 / xhigh | 37 configs × (full tape split early/late + runner WF); pre-declared min-gain rule; freeze and CLI check | Selected 485147 full / 178743 WF vs 480099 / 175644; 4/36 eligible |
+
+### Arena submission (user-requested, 2026-11-07 22:51 UTC)
+
+On the user's explicit request ("run a submission with the Selected one"), [final/regime_ifj_joint.py](final/regime_ifj_joint.py) (SHA-256 `80123c78a02edd419ea54ac8f56a12fae1ae91990617984d51311229084ec9da`, verified immediately before upload) was submitted with `submit_strategy.py`. The token came from the gitignored `.env` and was never printed. The arena returned `evaluationId` **`5f90fefc-fffb-4686-bb78-b3a47a86c2c9`** at 22:51:12 UTC. The evaluation outcome and the Round 2 final selection (the latest successful submission becomes the default) must be checked on the dashboard. The number of Round 2 submissions already used is not recorded in this repository.
+
+| UTC / attempt | Member / model / effort | Action | Result |
+| --- | --- | --- | --- |
+| 2026-11-07 22:51 / arena submission | LufyCZ / claude-opus-5-5 / xhigh | User-requested upload of regime_ifj_joint.py (80123c78…) | evaluationId 5f90fefc-fffb-4686-bb78-b3a47a86c2c9; outcome pending on dashboard |
