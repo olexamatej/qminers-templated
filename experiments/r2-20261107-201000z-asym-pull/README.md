@@ -23,7 +23,7 @@ Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky t
 | Parent | [HB8 parameter retune / R2 reference](../r2-20261107-191000z-hb8-params/README.md); [volatility diagnosis](../r2-20261107-185500z-vol-regime-params/README.md); [ordinary volatility](../r2-20261107-193300z-noncrash-volatility/REPORT.md) |
 | Baseline | [hb5_r2ref.py](../r2-20261107-191000z-hb8-params/hb5_r2ref.py) (HB5 + MAX_POS 50 + PULL_TH 0.6), SHA-256 `b48141d6…5d01`; runner record [20261107T194336961708Z-30d6c3867be7](../runs/20261107T194336961708Z-30d6c3867be7/outcome.json): walk-forward total 32702.87, folds 10965 / −6103 / 3048.87 / 10992 / 13800 |
 | Experimental code | `experiments/r2-20261107-201000z-asym-pull/strategy.py` on the experiment branch |
-| Decision | promote-candidate |
+| Decision | archive (pivot phase; local-phase promote-candidate superseded) |
 
 Incremental mechanism on the R2 reference maker. One of 16 parallel pi-subagent experiments launched 2026-11-07 20:10 UTC; each develops on its own branch and worktree.
 
@@ -144,8 +144,59 @@ protects the crash fold.
 - The dominant share of the delta over baseline comes from EDGE2 1.0 (already known); the new asymmetric
   mechanism contributes +529 locally and +16120 vs reference under remote refit.
 
-**Decision: promote-candidate.** Pre-registered criterion met (36052.87 > 32702.87, 4/5 positive folds,
-penalty 395 <= 395 + 2000), and the remote refit check strengthens it.
+**Decision (local phase): promote-candidate** (36052.87 > 32702.87, 4/5 positive folds, penalty within
+budget) — superseded by the team pivot below; kept as history.
+
+## 4. Pivot phase: port onto hybrid_mm_hb5_r2vol (team lead, 20:55 UTC)
+
+New team baseline [strategies/hybrid_mm_hb5_r2vol.py](../../strategies/hybrid_mm_hb5_r2vol.py) (vol-gated
+HB5, pull-all while 10 s realized vol > 1.5, MAX_POS 100, HB25 refit): remote walk-forward **97133**,
+**103573** with EDGE2 1.0. Ported the same mechanism into
+[strategy_r2vol.py](strategy_r2vol.py) behind `PULL_INC_TH / PULL_RED_TH / INV_PULL_FRAC / IMP_RED_TH`
+(defaults off; forecast/`_features` code byte-identical so the remote per-fold refit stays valid).
+Parity check `params {}` reproduced the baseline exactly: **97133** (run
+20261107T205456670669Z-b2504452c06e). Evaluated remotely with `qminers-remote-sweep` (--inflight 3),
+23 configs: [stageR1](sweep/stageR1_remote.jsonl), [stageR2](sweep/stageR2_remote.jsonl),
+[frozen re-check](sweep/frozen_final_remote.jsonl).
+
+| Config (remote refit) | Total | Folds 1–5 | Penalty | Pos folds |
+| --- | ---: | --- | ---: | ---: |
+| e2_i70_r60 | 103583.00 | 29571 / 24775 / 13204 / 17523 / 18510 | 400 | 5/5 |
+| frozen_final | 103583.00 | 29571 / 24775 / 13204 / 17523 / 18510 | 400 | 5/5 |
+| e2 | 103573.00 | 29510 / 24763 / 13214 / 17586 / 18500 | 400 | 5/5 |
+| e2_i60_r60 | 103573.00 | 29510 / 24763 / 13214 / 17586 / 18500 | 400 | 5/5 |
+| e2_i65_r60 | 103552.00 | 29510 / 24749 / 13204 / 17581 / 18508 | 400 | 5/5 |
+| e2_i70_r55 | 103548.00 | 29344 / 24298 / 13647 / 17471 / 18788 | 400 | 5/5 |
+| e2_i60_r55 | 103538.00 | 29283 / 24286 / 13657 / 17534 / 18778 | 400 | 5/5 |
+| e2_i80_r60 | 103311.00 | 29624 / 24775 / 12850 / 17491 / 18571 | 400 | 5/5 |
+| e2_i40_r60 | 103089.00 | 29368 / 24832 / 12573 / 17772 / 18544 | 400 | 5/5 |
+| e2_i50_r60 | 102922.00 | 29458 / 24735 / 13074 / 17316 / 18339 | 400 | 5/5 |
+| e2_i50_r60_fr1.0 | 102922.00 | 29458 / 24735 / 13074 / 17316 / 18339 | 400 | 5/5 |
+| e2_i60_r50 | 102128.00 | 28916 / 24404 / 13452 / 16810 / 18546 | 400 | 5/5 |
+| e2_i50_r60_fr0.5 | 101137.00 | 29296 / 24443 / 12446 / 17196 / 17756 | 400 | 5/5 |
+| e2_i60_r0 | 98232.17 | 29407 / 24722 / 7663 / 17277 / 19163 | 570 | 5/5 |
+| e2_i50_r0 | 98128.17 | 29486 / 24680 / 7629 / 17331 / 19002 | 570 | 5/5 |
+| e2_i80_r0 | 97970.17 | 29521 / 24734 / 7299 / 17182 / 19234 | 570 | 5/5 |
+| e2_i40_r0 | 97777.17 | 29396 / 24777 / 7022 / 17544 / 19038 | 570 | 5/5 |
+| e2_i60_r100 | 97341.00 | 29007 / 24681 / 7391 / 17068 / 19194 | 450 | 5/5 |
+| parity_off | 97133.00 | 29014 / 25885 / 13601 / 13091 / 15542 | 250 | 5/5 |
+| e2_i40_r100 | 96553.00 | 28865 / 24736 / 6721 / 17217 / 19014 | 450 | 5/5 |
+| e2_i20_r60 | 95121.00 | 29810 / 24418 / 11639 / 16787 / 12467 | 450 | 5/5 |
+| e2_i20_r0 | 90944.00 | 29691 / 24434 / 7187 / 16569 / 13063 | 600 | 5/5 |
+| e2_i60_r60_imp40 | 88992.00 | 25896 / 24970 / 4844 / 18170 / 15112 | 400 | 5/5 |
+
+**Finding:** under the refit forecast with the volatility gate, the asymmetric pull adds nothing. The
+response surface is maximal exactly at the symmetric 0.6 (loosening the exit pull, tightening the
+increasing-side pull, the large-inventory extra pull, and the reducing-side spread improvement are all
+at or below the 103573 reference; tightening INC to 0.2 costs -8452, IMP_RED_TH -14581). The flat
+best is INC 0.7 / RED 0.6 at **103583** (+10, run 20261107T210056874447Z-c12f18f47001) — noise, frozen into
+strategy_r2vol.py only for completeness. Interpretation: VG_PULL_ALL already removes both sides during
+volatility spikes, which is exactly where the asymmetric pull was earning its keep under frozen
+Round 1 weights; the remaining adverse-selection edge it exploited (fold 2/crash) is closed by the
+gate and the refit forecast.
+
+**Final decision: archive** — do not merge the mechanism into the r2vol baseline; keep symmetric
+PULL_TH 0.6. Baselines unchanged: 97133 (r2vol), 103573 (r2vol + EDGE2 1.0).
 
 ## Progress
 
@@ -155,3 +206,4 @@ penalty 395 <= 395 + 2000), and the remote refit check strengthens it.
 | 2026-11-07 20:15–20:20 | Padias / metacentrum/nvidia/Qwen3.8-Flash-Next-NVFP4 / medium | Baseline parity + asym-pull implementation + stage 1 (14 configs) | baseline reproduced 32702.87; best inc0.2/red0.6 33741.87, EDGE2-only 35523.87 |
 | 2026-11-07 20:25–20:40 | Padias / metacentrum/nvidia/Qwen3.8-Flash-Next-NVFP4 / medium | Stages 2–4: EDGE2 combos, INV_PULL_FRAC, IMP_RED_TH, neighbourhood (31 configs) | best e2+INC0.5/RED0.6/FRAC0.8 = 36052.87; IMP_RED_TH harmful; RED relaxation harmful |
 | 2026-11-07 20:45–20:50 | Padias / metacentrum/nvidia/Qwen3.8-Flash-Next-NVFP4 / medium | Freeze + official runner record + remote refit eval | runner 36052.87 (matches sweep); remote refit 43294.0 vs remote ref 27174.0, 5/5 folds positive |
+| 2026-11-07 20:55–21:10 | Padias / metacentrum/nvidia/Qwen3.8-Flash-Next-NVFP4 / medium | Pivot: port onto hybrid_mm_hb5_r2vol, parity + 23 remote refit configs (stageR1/R2) | parity 97133 exact; best 103583 vs 103573 reference (+10, noise); mechanism neutral under refit+vol gate |
