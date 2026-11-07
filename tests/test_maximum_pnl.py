@@ -44,6 +44,7 @@ class MaximumPnlTests(unittest.TestCase):
             path = self.write(root, rows)
             tape = opportunities(path, 1)
             self.assertEqual(sum(tape['groups'].values()), 10)
+            self.assertGreaterEqual(tape['roundoff_allowance'], 1)
             self.assertEqual(tape['groups']['A', 100, 0, 2], 2)
             self.assertEqual(tape['groups']['A', 101, 0, 2], 3)
             self.assertEqual(tape['groups']['A', 99, 1, 2], 4)
@@ -82,7 +83,8 @@ class MaximumPnlTests(unittest.TestCase):
                [[0, 'Insert', 'b', 'B', 1, 100, 'F']],
                [[0, 'Insert', 'b', 'B', 1, 100, 'G'], [1, 'Cancel', 'b', '', '', '', '']],
                [[1, 'Insert', 'b', 'B', 1, 100, 'G'], [0, 'Cancel', 'x', '', '', '', '']],
-               [[0, 'Insert', 'b', 'B', 0, 100, 'G']]]
+               [[0, 'Insert', 'b', 'B', 0, 100, 'G']],
+               [[0, 'Insert', 'b', 'B', 2 ** 53, 100, 'G']]]
         with tempfile.TemporaryDirectory() as root:
             for rows in bad:
                 with self.subTest(rows=rows), self.assertRaises(ValueError):
