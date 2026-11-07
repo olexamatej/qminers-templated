@@ -113,16 +113,17 @@ class InsertFairMM(BaseStrategy):
     SN_HOLD_US = 300_000
     # ---- research only
     REC_GAP_US = 50_000
-    # ---- online RLS forecast layer (RLS_ON=0 keeps the file identical in behaviour to insert_fair_mm.py)
-    RLS_ON = 0
-    RLS_BLEND = 0.0           # pred used = (1-BLEND) * literal-weights pred + BLEND * online-weights pred
+    # ---- online RLS forecast layer. Frozen candidate (WF 173906, run 20261107T215949753561Z-38e4dd9d07cd):
+    # the values below are the winner. RLS_ON=0 restores exact insert_fair_mm.py parity (173027).
+    RLS_ON = 1
+    RLS_BLEND = 1.0           # pred used = (1-BLEND) * literal-weights pred + BLEND * online-weights pred
     RLS_LAM = 0.9995          # forgetting factor per matured label
     RLS_P0 = 0.1              # prior covariance scale: P0 * I around the literal weights
     RLS_STEP_US = 50_000      # sample x for label updates at most once per this many us
     RLS_H_US = 500_000        # label horizon (the fitted H = 0.5 s): mid(now) - mid(sample)
     RLS_WD = 0.0              # per-update shrinkage of w toward the prior weights (0 = pure forgetting)
     RLS_TOPK = 0              # adapt only the K largest-|prior| weights (0 = adapt all)
-    RLS_GATE = 0.0            # engage the blend only while online slope >= GATE * literal slope (0 = always)
+    RLS_GATE = 1.4            # engage the blend only while online slope >= GATE * literal slope (0 = always)
     RLS_MIN_N = 300           # ... and only after this many matured labels
     RLS_MODE = 0              # 0: blend feeds quotes and takes; 1: only takes (pt); 2: only quotes
 

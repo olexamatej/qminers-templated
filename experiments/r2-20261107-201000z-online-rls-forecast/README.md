@@ -81,7 +81,7 @@ Runner record of the frozen config: `20261107T215949753561Z-38e4dd9d07cd` (repro
 
 ## 4. Decision
 
-The mechanism stays default-off in both files. `strategy_ifj.py` with `RLS_ON=1, RLS_BLEND=1.0, RLS_LAM=0.9995, RLS_GATE=1.4` is the frozen candidate (173906, run `20261107T215949753561Z-38e4dd9d07cd`). Honest summary: online RLS cannot beat an offline fit on the fit's own data within a fold; its only causal edge - realizing mid-fold that it is winning - was harvested by the evidence gate for +0.5%, concentrated in one segment. r2vol: clear negative, archived.
+`strategy_r2vol.py` keeps the layer default-off (negative result). `strategy_ifj.py` ships with the frozen winner as file defaults (`RLS_ON=1, RLS_BLEND=1.0, RLS_LAM=0.9995, RLS_GATE=1.4`): as-committed it scores 173906 with no parameter overrides (run `20261107T220341022410Z-733d1cc4608e`); with `{"RLS_ON": 0}` it is the exact 173027 baseline. Honest summary: online RLS cannot beat an offline fit on the fit's own data within a fold; its only causal edge - realizing mid-fold that it is winning - was harvested by the evidence gate for +0.5%, concentrated in one segment. r2vol: clear negative, archived.
 
 ## Progress
 
