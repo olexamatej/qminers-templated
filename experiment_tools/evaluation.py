@@ -36,6 +36,7 @@ class EvaluationSpec(Record):
     embargo_us: int = Field(default=0, ge=0)
     fit: Literal['auto', 'fixed', 'hb25-ols-v1'] = 'auto'
     observe_execution: bool = False
+    observe_forecast: bool = False
     # Required for explicitly frozen learned models; no coefficient-OOS claim.
     model_available_us: int = Field(default=0, ge=0)
 
@@ -217,6 +218,10 @@ def _run_fold(index):
     if plan['requested_spec'].get('observe_execution', False):
         from .execution_observer import ExecutionObserver
         observer = ExecutionObserver(strategy)
+    forecast = None
+    if plan['requested_spec'].get('observe_forecast', False):
+        from .forecast_observer import ForecastObserver
+        forecast = ForecastObserver(strategy, fold.validation)
     started = time.perf_counter()
     result = engine.run(context['data_path'], start_us=fold.validation[0], end_us=fold.validation[1])
     replay_seconds = time.perf_counter() - started
@@ -245,6 +250,11 @@ def _run_fold(index):
                 'run': context['request_id'], 'fold': fold.fold, 'score_interval_us': fold.validation,
                 'source_sha256': candidate.source_sha256}))
         row['output_sha256']['execution.json'] = digest(target / 'execution.json')
+    if forecast is not None:
+        publish(target / 'forecast.json', json_bytes({**forecast.result(),
+                'run': context['request_id'], 'fold': fold.fold, 'score_interval_us': fold.validation,
+                'source_sha256': candidate.source_sha256}))
+        row['output_sha256']['forecast.json'] = digest(target / 'forecast.json')
     publish(target / 'outcome.json', json_bytes({'status': 'completed', **row}))
     publish(target / 'performance.json', json_bytes({'fit_seconds': fit_seconds,
             'replay_seconds': replay_seconds, 'fit_cache': fit_cache}))
