@@ -143,7 +143,13 @@ def analyze(d,out):
     assert np.all(np.diff(t)>=0) and t.min()>=START and t.max()<END
     event_buy=d[:,11]; event_sell=d[:,12]
     flow=np.cumsum(event_buy-event_sell); traded=np.cumsum(event_buy+event_sell)
-    absdm=np.r_[0.,np.abs(np.diff(mid))]; absdm[~np.isfinite(absdm)]=0
+    last_valid=np.maximum.accumulate(np.where(valid,np.arange(len(t)),0))
+    observed_mid=mid[last_valid]
+    # Last known two-sided midpoint is a causal feature during one-sided episodes.
+    # Reappearance jumps enter variation; label endpoints still require actual two-sided quotes.
+    observed_mid=np.where(np.isfinite(observed_mid),observed_mid,0.)
+    absdm=np.r_[0.,np.abs(np.diff(observed_mid))]
+    absdm[last_valid==0]=0
     cv=np.cumsum(absdm)
     cof=np.cumsum(d[:,13]); cofv=np.cumsum(d[:,14])
     grid=np.arange(60_000_000,END,20_000,dtype=np.int64)
@@ -156,17 +162,14 @@ def analyze(d,out):
         x[:,2]=(d[ix,7]-d[ix,8])/(d[ix,7]+d[ix,8])
     x[:,3]=np.tanh((flow[ix]-flow[lag(100_000)])/300.)
     x[:,4]=np.tanh((flow[ix]-flow[lag(1_000_000)])/1000.)
-    x[:,5]=mid[ix]-mid[lag(100_000)]
-    x[:,6]=mid[ix]-mid[lag(1_000_000)]
-    x[:,7]=mid[ix]-mid[lag(10_000_000)]
+    x[:,5]=observed_mid[ix]-observed_mid[lag(100_000)]
+    x[:,6]=observed_mid[ix]-observed_mid[lag(1_000_000)]
+    x[:,7]=observed_mid[ix]-observed_mid[lag(10_000_000)]
     x[:,8]=cv[ix]-cv[lag(1_000_000)]
     x[:,9]=cv[ix]-cv[lag(10_000_000)]
     x[:,10]=spread[ix]
     x[:,11]=np.log1p(d[ix,3]); x[:,12]=np.log1p(d[ix,4])
     good &= np.isfinite(x).all(axis=1)
-    # An omitted empty-book interval invalidates path-based features until a full 60s clean window.
-    invalid_cum=np.cumsum(~valid)
-    good &= invalid_cum[ix]==invalid_cum[lag(60_000_000)]
     causal_ofi=cof[ix]-cof[lag(1_000_000)]
     ofi_ok=(cofv[ix]-cofv[lag(1_000_000)])==(ix-lag(1_000_000))
     eventcount=np.searchsorted(t,grid+5000,side='right')-np.searchsorted(t,grid,side='right')
@@ -180,7 +183,9 @@ def analyze(d,out):
         time_weighted_spread1_fraction=float(weights[valid&(spread==1)].sum()/weights[valid].sum()),
         native_trade_matches=int(d[:,15].sum()),traded_lots=int((event_buy+event_sell).sum()),
         aggressive_buy_lots=int(event_buy.sum()),aggressive_sell_lots=int(event_sell.sum()),
-        grid_source_age_ms=stats((grid-t[ix])/1000),latency5ms_event_count=stats(eventcount[latency_valid]),
+        grid_source_age_ms=stats((grid-t[ix])/1000),grid_valid_fraction=float(good.mean()),
+        lag_midpoint_fallback_fraction={str(w):float(np.mean(~valid[lag(w)])) for w in (100_000,1_000_000,10_000_000)},
+        latency5ms_event_count=stats(eventcount[latency_valid]),
         latency5ms_mid_change=stats(mid[jland[latency_valid]]-mid[ix[latency_valid]]),
         latency5ms_mid_changed_fraction=float(np.mean(mid[jland[latency_valid]]!=mid[ix[latency_valid]])),
         latency5ms_bid_changed_fraction=float(np.mean(bid[jland[latency_valid]]!=bid[ix[latency_valid]])),
@@ -196,7 +201,7 @@ def analyze(d,out):
         blocks.append(dict(start_s=lo,end_s=lo+300,events=int(ev.sum()),events_per_second=float(ev.sum()/300),
             traded_lots=int((event_buy[ev]+event_sell[ev]).sum()),mid_first=float(mid[ev&valid][0]),mid_last=float(mid[ev&valid][-1]),
             mid_low=float(np.nanmin(mid[ev])),mid_high=float(np.nanmax(mid[ev])),
-            spread=float(np.average(spread[ev&valid],weights=weights[ev&valid])),
+            spread=float(np.average(spread[ev&valid],weights=np.minimum(t[ev&valid]+weights[ev&valid],(lo+300)*1_000_000)-t[ev&valid])),
             return_1s_sd=float(np.nanstd(np.diff(secmid))),
             mean_trailing_vol10s=float(np.mean(x[mask,9])),sample_start_s=max(lo,60)))
     fold_descriptions=[]; signals=[]; models=[]; coefficients=[]
@@ -208,7 +213,7 @@ def analyze(d,out):
         interval=(grid>=lo)&(grid<hi)&good
         ev=(t>=lo)&(t<hi)&valid
         fold_descriptions.append(dict(fold=fold,start_us=lo,end_us=hi,grid_points=int(interval.sum()),
-            mid_change=float(mid[ev][-1]-mid[ev][0]),spread=float(np.average(spread[ev],weights=weights[ev])),
+            mid_change=float(mid[ev][-1]-mid[ev][0]),spread=float(np.average(spread[ev],weights=np.minimum(t[ev]+weights[ev],hi)-t[ev])),
             vol10s_mean=float(x[interval,9].mean()),traded_lots=int((event_buy[ev]+event_sell[ev]).sum())))
         for horizon in (0,20_000,100_000,1_000_000,5_000_000):
             # horizon=0 measures only the compulsory 5ms delay.
