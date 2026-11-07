@@ -10,6 +10,8 @@ from pathlib import Path
 
 SPECS = {'btcusd': {'lots_per_coin': 1_000_000, 'tick_per_usd': 100},
          'ethusd': {'lots_per_coin': 100_000, 'tick_per_usd': 100}}
+EXCHANGE_SPECS = {'btcusd': {'lots_per_coin': 10_000, 'tick_per_usd': 1},
+                  'ethusd': {'lots_per_coin': 1_000, 'tick_per_usd': 10}}
 HEADER = ['Time', 'Operation', 'OrderId', 'Side', 'Volume', 'Price', 'Lifespan']
 START = 60_000_000
 END = 660_000_000
@@ -23,10 +25,10 @@ def scaled(value, multiplier):
     return int((Decimal(str(value)) * multiplier).to_integral_value(rounding=ROUND_DOWN))
 
 
-def price(value):
-    result = Decimal(str(value)) * 100
+def price(value, multiplier=100):
+    result = Decimal(str(value)) * multiplier
     if result != result.to_integral_value() or result <= 0:
-        raise ValueError(f'Price is not a positive cent: {value}')
+        raise ValueError(f'Price is not a positive tick: {value}')
     return int(result)
 
 
@@ -35,9 +37,11 @@ def timestamp(value):
 
 
 class Market:
-    def __init__(self, symbol, output):
+    def __init__(self, symbol, output, spec=None):
         self.symbol = symbol
-        self.multiplier = SPECS[symbol]['lots_per_coin']
+        spec = spec or SPECS[symbol]
+        self.multiplier = spec['lots_per_coin']
+        self.tick_multiplier = spec['tick_per_usd']
         self.book = {}
         self.aggressors = Counter()
         self.skipped_aggressors = set()
@@ -99,7 +103,7 @@ class Market:
                     if Decimal(str(p)) <= 0:
                         self.counts['invalid_snapshot_price'] += 1
                     elif qty:
-                        self.book['m' + str(raw_id)] = (side, price(p), qty)
+                        self.book['m' + str(raw_id)] = (side, price(p, self.tick_multiplier), qty)
                     else:
                         self.counts['dust_snapshot'] += 1
             snapshot_us = int(data['microtimestamp'])
@@ -115,7 +119,7 @@ class Market:
             q = scaled(data['amount_str'], self.multiplier)
             self.aggressors[taker] += q
             if active:
-                self.prices[elapsed // 5_000_000] = price(data['price_str'])
+                self.prices[elapsed // 5_000_000] = price(data['price_str'], self.tick_multiplier)
                 self.counts['source_trades'] += 1
                 if q == 0:
                     self.counts['dust_trades'] += 1
@@ -123,7 +127,7 @@ class Market:
                     self.counts['unrepresented_trades'] += 1
                 else:
                     self.n += 1
-                    self.insert(elapsed, 't' + str(self.n), side, price(data['price_str']), q, 'F')
+                    self.insert(elapsed, 't' + str(self.n), side, price(data['price_str'], self.tick_multiplier), q, 'F')
                     self.counts['represented_trades'] += 1
         elif e in ('order_created', 'order_changed', 'order_deleted'):
             oid = 'm' + str(data['id'])
@@ -132,7 +136,7 @@ class Market:
                 q = scaled(data['amount_str'], self.multiplier)
                 if q and Decimal(data['price_str']) > 0:
                     side = 'B' if data['order_type'] == 0 else 'A'
-                    p = price(data['price_str'])
+                    p = price(data['price_str'], self.tick_multiplier)
                     self.book[oid] = (side, p, q)
                 elif q:
                     self.counts['invalid_order_price'] += 1
@@ -166,12 +170,13 @@ class Market:
             raise ValueError(f'{self.symbol}: missing quote checkpoints')
 
 
-def build(source, output):
+def build(source, output, exchange_scale=False):
+    specs = EXCHANGE_SPECS if exchange_scale else SPECS
     files = sorted(source.glob('*.ndjson'))
     if [p.name for p in files] != [f'{n:02}.ndjson' for n in range(11)]:
         raise ValueError('Expected exact source files 00.ndjson through 10.ndjson')
     output.mkdir(parents=True, exist_ok=False)
-    markets = {symbol: Market(symbol, output) for symbol in SPECS}
+    markets = {symbol: Market(symbol, output, spec) for symbol, spec in specs.items()}
     source_hashes = {}
     last = -1
     for f in files:
@@ -197,7 +202,7 @@ def build(source, output):
         market.close()
         with market.path.open('rb') as f:
             digest = hashlib.file_digest(f, 'sha256').hexdigest()
-        result['instruments'][symbol] = {**SPECS[symbol], 'sha256': digest, 'counts': dict(market.counts), 'source_quotes': market.quotes}
+        result['instruments'][symbol] = {**specs[symbol], 'sha256': digest, 'counts': dict(market.counts), 'source_quotes': market.quotes}
     from tools.build_backtest_suite import render_svg
     chart_data = [{'title': symbol.upper() + ': Bitstamp spot', 'start_utc': result['start_utc'], 'points': market.prices} for symbol, market in markets.items()]
     render_svg(chart_data, output / 'charts.svg')
@@ -211,8 +216,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', required=True, type=Path)
     parser.add_argument('--output', required=True, type=Path)
+    parser.add_argument('--exchange-scale', action='store_true', help='Use $1 BTC/$0.10 ETH ticks and larger lots')
     args = parser.parse_args()
-    result = build(args.source, args.output)
+    result = build(args.source, args.output, args.exchange_scale)
     for name, item in result['instruments'].items():
         print(name, item['counts'], item['sha256'])
 

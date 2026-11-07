@@ -31,10 +31,26 @@ Reconstruct the same public Bitstamp source and 2025-06-01 00:01–00:11 UTC win
 
 ## Results
 
-Not run.
+Simulator PnL is ticks × lots, net of penalty. At both chosen scales one PnL unit is $0.0001; dollar figures are before fees and reflect this simulation's accounting, not realizable execution.
+
+| Window | Strategy | PnL (simulator units) | Approx. USD | Penalty | Fills | Final inventory |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| BTC/USD | [HB5](runs/hb5--btcusd/result.json) | -8,060.00 | -0.8060 | 0 | 62 | +100 |
+| BTC/USD | [G](runs/g--btcusd/result.json) | -11,919.53 | -1.191953 | 248.53 | 73 | +100 |
+| BTC/USD | [G-calm](runs/g-calm--btcusd/result.json) | -11,997.00 | -1.1997 | 0 | 68 | +100 |
+| ETH/USD | [HB5](runs/hb5--ethusd/result.json) | -5,742.00 | -0.5742 | 0 | 23 | -100 |
+| ETH/USD | [G](runs/g--ethusd/result.json) | -5,742.00 | -0.5742 | 0 | 23 | -100 |
+| ETH/USD | [G-calm](runs/g-calm--ethusd/result.json) | -5,742.00 | -0.5742 | 0 | 23 | -100 |
+
+All runs completed, and all six were negative: the predeclared positivity criterion failed. BTC policies differed while ETH results were identical; neither observation explains a mechanism or establishes a robust ranking. All runs had absolute inventory of 100 for at least half of the sampled time. The fixed strategy constants and the 20-tick visible depth now describe different economic distances than under the [fine-scale parent](../r1-20261107-crypto-transfer/README.md), and the lot size changes displayed volume and the cash value of penalties. Thus, the sign change is not merely a unit conversion; no causal attribution to one scaling choice is possible from this comparison.
+
+Source/converted-data hashes and units: [manifest](data-manifest.json). Source-to-replay checks: [validation](validation.json). Both best prices matched 55/59 BTC and 59/59 ETH checkpoints; both best prices and sizes matched 42/59 and 56/59. BTC represented 110 of 119 source trades (7 unknown makers, 2 below one lot); ETH represented all 42. These are sampled book checks; queue priority and strategy fills remain approximate. Two contemporaneous windows and no fee model do not establish live performance. The inputs, rebuild command and conversion caveats are in [the suite documentation](../../tools/backtest_suite.md#crypto-at-observed-price-increments).
+
+Decision: `archive`, with no promotion or submission. Independent windows and credible crypto execution/fee models are needed before drawing trading conclusions.
 
 ## Progress
 
 | UTC | Attribution | Action | Result |
 | --- | --- | --- | --- |
 | 2026-11-07 | LufyCZ / `gpt-6.1-terra` / `high` | Register exchange-scale replay | not run |
+| 2026-11-07 | LufyCZ / `gpt-6.1-terra` / `high` | Exchange-scale conversion, validation, six native runs | All six negative; see results |

@@ -3,10 +3,16 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.build_crypto_backtest import Market, scaled
+from tools.build_crypto_backtest import EXCHANGE_SPECS, Market, price, scaled
 
 
 class CryptoBacktestTest(unittest.TestCase):
+    def test_exchange_scale_uses_exact_price_grid(self):
+        self.assertEqual(price('104650', EXCHANGE_SPECS['btcusd']['tick_per_usd']), 104650)
+        self.assertEqual(price('2529.1', EXCHANGE_SPECS['ethusd']['tick_per_usd']), 25291)
+        with self.assertRaises(ValueError):
+            price('2529.01', EXCHANGE_SPECS['ethusd']['tick_per_usd'])
+
     def test_buffered_delete_after_snapshot_exchange_time(self):
         with tempfile.TemporaryDirectory() as directory:
             market = Market('btcusd', Path(directory))
