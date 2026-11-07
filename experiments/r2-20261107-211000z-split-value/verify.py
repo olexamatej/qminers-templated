@@ -1,5 +1,7 @@
 """Audit real run receipts, selector inputs and the canonical runner bridge."""
 import json
+import hashlib
+import numpy as np
 from pathlib import Path
 import sys
 
@@ -22,6 +24,9 @@ def main(canonical_id):
     canonical_out=read(canonical/'outcome.json')
     assert canonical_out['status']=='completed'
     assert canonical_out['completed_folds']==5
+    extraction=read(OUT/'canonical-extraction.json')
+    n=extraction['rows']
+    labels=np.load(ROOT/'logs'/BASE.name/'features/labels.npz')
     for i in range(1,6):
         actual=read(OUT/f'prefix60/inner{i}/k0.75/result.json')
         reference=read(canonical/f'folds/{i}/result.json')
@@ -30,7 +35,12 @@ def main(canonical_id):
         ref_fit=read(canonical/f'folds/{i}/fit.json')
         assert custom_req['coef']==ref_fit['coef']
         assert custom_req['intercept']==ref_fit['intercept']
-        assert custom_req['fit_mask_sha256']==ref_fit['mask_sha256']
+        cutoff=custom_req['fit_cutoff_us']
+        mask=(labels['information_start']>=67)&(labels['information_end']<cutoff)&labels['label_available']
+        assert not np.any(mask[n:])
+        assert int(mask.sum())==ref_fit['training_rows']
+        assert hashlib.sha256(np.packbits(mask[:n]).tobytes()).hexdigest()==ref_fit['mask_sha256']
+        assert hashlib.sha256(np.packbits(mask).tobytes()).hexdigest()==custom_req['fit_mask_sha256']
     totals={name:0. for name in ('resubstitution','walk_forward','fixed_baseline')}
     for prefix in (60,80):
         folder=OUT/f'prefix{prefix}'
