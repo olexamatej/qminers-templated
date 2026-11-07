@@ -22,6 +22,10 @@ Historické TRAIN → EVAL výsledky 78 ID, odlišný protokol než nový walk-f
 
 Tady najdeš, co jsme zkoušeli, co vyšlo a co zatím čeká na měření. Každý pokus má vlastní report s postupem, kódem a výsledky.
 
+## Výběr trénování a validace
+
+[Společný návod k trénovacím protokolům](TRAINING.cs.md): výchozí expanding walk-forward, volitelný rolling a purged K-fold nad stejným runnerem. `--plan-only` umožňuje zvolit a prohlédnout časový plán bez spuštění experimentu. Původní [HB5 srovnání 15 foldů](r1-20261107-165500z-hb5-cross-validation/COMPARISON.md) a [souvislý full replay](r1-20261107-165500z-hb5-cross-validation/FULL_REPLAY.md) zůstávají samostatnou historickou evidencí.
+
 ## Jak číst výsledky
 
 Aktuální stav práce a všechny uložené běhy jsou v generovaném přehledu níže a na začátku jednotlivých reportů. Čísla pocházejí přímo z runneru, stav práce z existující evidence kampaně. Přehled nevybírá vítěze a nečte výsledky testovací rezervy.

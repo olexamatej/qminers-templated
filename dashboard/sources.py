@@ -12,6 +12,7 @@ import re
 import stat
 
 from experiment_tools.models import Candidate, Dataset, Hypothesis
+from experiment_tools.evaluation import EVALUATION_SEGMENTS
 
 JSON_LIMIT = 2 * 1024 * 1024
 SERIES_LIMIT = 50 * 1024 * 1024
@@ -117,7 +118,7 @@ class Run:
     @property
     def split(self):
         if self.request.get('evaluation'):
-            return 'walk-forward'
+            return EVALUATION_SEGMENTS.get(self.request['evaluation']['protocol'], 'unknown-evaluation')
         return self.request.get('segment', {}).get('name')
 
     @property
@@ -307,11 +308,11 @@ class Sources:
                         for name in RISK:
                             number(outcome['execution_config'][name])
                         if evaluation:
-                            if (evaluation['protocol'] != 'expanding-walk-forward-v1'
+                            if (evaluation['protocol'] not in EVALUATION_SEGMENTS
                                     or outcome['completed_folds'] != outcome['planned_folds']
                                     or len(outcome['folds']) != outcome['planned_folds']):
                                 raise ValueError('Neplatná nebo neúplná walk-forward evaluace')
-                            run.warnings.append('Walk-forward: samostatné účty po foldech; křivky jsou v folds/<n>/pnl.csv.')
+                            run.warnings.append(evaluation['protocol'] + ': samostatné účty po foldech; křivky jsou v folds/<n>/pnl.csv.')
                         else:
                             result_json = read_json(directory / 'result.json')
                             read_json(directory / 'metadata.json')

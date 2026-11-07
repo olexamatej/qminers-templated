@@ -11,6 +11,10 @@ Příkaz zmrazí zdroje a plán před měřením. Použije pouze zamčený segme
 
 Každý fold má nový účet a strategii, market kniha a FIFO se rekonstruují z prefixu. Online stav vzniká znovu v daném okně. Nejde o souvislý účet s živým přepínáním koeficientů. Takový další protokol musí mít vlastní identitu a společné baseline.
 
+## Volitelné metody nad stejným evaluátorem
+
+Expanding zůstává výchozí beze změny. Přepínač `--training-method rolling` používá stejná validační okna a pevnou délku trénování; `--training-method purged-kfold` dělí pouze zamčený train segment a smí trénovat také z budoucích bloků. Je to doplňková diagnostika, nikoli forward-only odhad. Každá metoda má samostatnou identitu protokolu a oddělený dashboard segment. [Společný návod](TRAINING.cs.md) ukazuje `--plan-only`, embargo, délku rolling okna a použití pro jiné strategie. Historické výsledky se kvůli této nadstavbě znovu nespouštějí.
+
 ## Fit modelu
 
 `--fit auto` rozpozná přesnou existující HB25 implementaci v HB1, G, V a HB5. Převezme feature extraction a OLS z dokončené HB5 CV studie, fituje de-meaned target a před každým oknem nahradí jen `COEF` a `INTERCEPT`. Parametry obchodování zůstanou zmrazené. Všechny feature/label informační intervaly musejí ležet uvnitř trénovacího prefixu; zaznamenává se i delší závislost posledního cenového pohybu. Změna `_features` vyžaduje odpovídající a ověřenou změnu trénovacího adaptéru.

@@ -54,3 +54,7 @@ Reusable [timestamp split utilities](../../experiment_tools/time_splits.py), [ru
 | 2026-11-07 16:55 / preregistration | olexamatej / gpt-6.1-sol / medium | Registered hypothesis and selection rule before measurements; implementation commit `4c81344`. |
 | 2026-11-07 16:59 / development batch | olexamatej / gpt-6.1-sol / medium | 15 successful actual-data runs, all positive. Initial directory-path preflight failure and native build retry retained in `preflight.json`. |
 | 2026-11-07 / final replay and audit | olexamatej / gpt-6.1-sol / medium | Expanding selected before opening final; 135233.00 PnL. No subsequent tuning; all masks audited. |
+
+## User-requested continuous full-tape replay (follow-up, registered before run)
+
+Run the already selected configuration in `selected_configuration.json` unchanged on the entire actual CSV, [0,12000), with one account and continuous order/feature/online-calibration state. No refitting or tuning. This combines development and final data and overlaps the forecast's fit interval, so it is an in-sample/exposed full-tape replay, not a replacement OOS estimate. Preserve the prior fold/final records. Attribution: olexamatej / gpt-6.1-sol / medium. Results: **694498.73 PnL**, **57.875/s**, all **4411336 events** processed, sampled DD 638.00, penalty 1019.27. See [full replay report](FULL_REPLAY.md) for metrics, frozen inputs, curves and exact reproduction command.

@@ -15,6 +15,8 @@
 
 Before prediction, signal, execution or risk work, read the [index](experiments/README.md), related reports and **load [market-experiment](skills/market-experiment/SKILL.md)** even if the client does not list it. Follow its registration, branch, validation, evidence and merge workflow.
 
+Choose the training/evaluation method before measuring; see [training protocols](experiments/TRAINING.cs.md). Keep the default expanding walk-forward unless the hypothesis calls for rolling recent history or supplementary purged K-fold. Use `experiment.py run --training-method ... --plan-only` to inspect the locked train-only schedule without running. Record method, fit recipe, actual feature/label intervals, embargo and account resets. Purged K-fold permits future training; a full-tape replay including fit data is not OOS. Never infer a new tuning/holdout authorization from an optional method. Do not rerun historical experiments merely to change their labels.
+
 Every experiment records **hypothesis → mechanism → actual results** and **who ran it: team member, exact AI model ID and reasoning effort**. Keep all attempts discoverable on `main`; promote only demonstrated contributions. Detailed procedures and the report template live with the skill/index.
 
 | Rule | Enforcement |

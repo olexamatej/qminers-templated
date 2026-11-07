@@ -17,16 +17,22 @@ from pydantic import Field
 from .models import Candidate, Record
 from .runner import ACCOUNT_MODE, captured_backend, environment, git_state
 from .store import digest, fingerprint, json_bytes, new_id, publish, read_json, relative_file, utc_now
-from .time_splits import Fold
+from .time_splits import Fold, make_folds
 
 PROTOCOL = 'expanding-walk-forward-v1'
 LEGACY_PROTOCOL = 'legacy-single-window-v1'
+PROTOCOL_METHODS = {PROTOCOL: 'expanding', 'rolling-walk-forward-v1': 'rolling',
+                    'purged-kfold-v1': 'purged_kfold'}
+EVALUATION_SEGMENTS = {PROTOCOL: 'walk-forward', 'rolling-walk-forward-v1': 'rolling-walk-forward',
+                       'purged-kfold-v1': 'purged-kfold'}
 
 
 class EvaluationSpec(Record):
-    protocol: Literal['expanding-walk-forward-v1'] = PROTOCOL
+    protocol: Literal['expanding-walk-forward-v1', 'rolling-walk-forward-v1', 'purged-kfold-v1'] = PROTOCOL
     folds: int = Field(default=5, ge=1, le=20)
     initial_train_fraction: float = Field(default=0.375, gt=0, lt=1)
+    training_window_us: int | None = Field(default=None, gt=0)
+    embargo_us: int = Field(default=0, ge=0)
     fit: Literal['auto', 'fixed', 'hb25-ols-v1'] = 'auto'
     # Required for explicitly frozen learned models; no coefficient-OOS claim.
     model_available_us: int = Field(default=0, ge=0)
@@ -36,15 +42,12 @@ def make_plan(dataset, spec):
     """Never consume validation/check/test through the default entrypoint."""
     segment = dataset.segments[0]
     start, end = segment.start_us, segment.end_us
-    first = start + int((end - start) * spec.initial_train_fraction)
-    width = end - first
-    if first <= start or width < spec.folds:
-        raise ValueError('Training segment too short for the requested walk-forward schedule')
-    boundaries = [first + width * k // spec.folds for k in range(spec.folds + 1)]
-    if spec.model_available_us > first:
+    folds = make_folds(PROTOCOL_METHODS[spec.protocol], start_us=start, end_us=end,
+                       count=spec.folds, initial_train_fraction=spec.initial_train_fraction,
+                       training_window_us=spec.training_window_us, embargo_us=spec.embargo_us)
+    if spec.model_available_us > min(f.validation[0] for f in folds):
         raise ValueError('Frozen model was not available before the first validation fold')
-    return [Fold('expanding', k + 1, ((start, boundaries[k]),),
-                 (boundaries[k], boundaries[k + 1])) for k in range(spec.folds)]
+    return folds
 
 
 def resolve_fit(source, spec):
@@ -96,14 +99,14 @@ def run_evaluation(store, *, config, attribution, spec=None, timeout=900):
     run_id = new_id()
     directory = store.run_dir(run_id)
     directory.mkdir(parents=True)
-    plan = {'protocol': PROTOCOL, 'scope': 'train-only', 'folds': [f.to_dict() for f in folds],
+    plan = {'protocol': spec.protocol, 'scope': 'train-only', 'folds': [f.to_dict() for f in folds],
             'account_mode': ACCOUNT_MODE, 'warmup_us': 0}
     request = {'id': run_id, 'created_utc': utc_now(), 'candidate': candidate.model_dump(),
                'dataset': dataset.model_dump(), 'hypothesis': store.hypothesis(candidate.hypothesis_revision).model_dump(),
                'attribution': attribution.model_dump(), 'environment': environment(), 'git': git_state(store.root),
                'segment': dataset.segments[0].model_dump(), 'account_mode': ACCOUNT_MODE,
                'evaluation': {**plan, 'plan_sha256': fingerprint(plan), 'fit': fit,
-                              'model_available_us': spec.model_available_us},
+                              'model_available_us': spec.model_available_us, 'requested_spec': spec.model_dump()},
                'parent': None, 'final': False, 'timeout_seconds': timeout,
                'expected_backend': captured_backend(candidate)}
     request['bundle'] = fingerprint({k: request[k] for k in
@@ -169,7 +172,7 @@ def worker(request_path, data_path, logs):
                   tuple(f['validation'])) for f in plan['folds']]
     cache = Path(logs) / 'training'
     if plan['fit'] == 'hb25-ols-v1':
-        hb25.prepare(Path(data_path), cache, max(f.training[0][1] for f in folds))
+        hb25.prepare(Path(data_path), cache, max(hi for f in folds for lo, hi in f.training))
     results = []
     config = SimulationConfig(public_depth=20, order_accept_delay_ms=5, max_position=100,
                               max_potential_position=1000, position_breach_penalty_per_second=10000.)
