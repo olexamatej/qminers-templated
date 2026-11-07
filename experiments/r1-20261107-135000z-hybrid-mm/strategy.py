@@ -82,6 +82,10 @@ class HybridMarketMaker(BaseStrategy):
     PULL_TH = 0.0
     FAIR_K = 0.0
     INV_SKEW = 0.0            # fair -= INV_SKEW * inventory (ticks per lot)
+    FAIR_K3 = 0.0             # extra cubic forecast shift: fair += FAIR_K3 * pred**3
+    KEEP_AHEAD = -1           # >=0: keep a touch order with <= this many market lots ahead when the target steps back
+    K_RED_MULT = 1.0          # forecast shift multiplier for the side that reduces |inventory|
+    FAIR_K_SP2 = None         # forecast weight when spread >= 2 (None = FAIR_K)
     TRACK_AHEAD = False
     EDGE_INC = None           # spread-1 edge for the side that increases |inventory| (None = EDGE)
     EDGE_RED = None           # spread-1 edge for the side that reduces |inventory| (None = EDGE)
@@ -252,7 +256,7 @@ class HybridMarketMaker(BaseStrategy):
                     aq2 += o.quantity
                 else:
                     break
-        if self.TRACK_AHEAD or self.QAWARE:
+        if self.TRACK_AHEAD or self.QAWARE or self.KEEP_AHEAD >= 0:
             ahead = self.ahead
             ahead.clear()
             for book in (snapshot.bids, snapshot.asks):
@@ -283,13 +287,24 @@ class HybridMarketMaker(BaseStrategy):
                 if spread > 2:
                     adj *= spread * 0.5
             fair += self.QI_SCALE * adj
-        if self.FAIR_K:
+        if spread > 1 and self.FAIR_K_SP2 is not None:
+            fair += self.FAIR_K_SP2 * pred
+        elif self.FAIR_K:
             fair += self.FAIR_K * pred
+        if self.FAIR_K3:
+            fair += self.FAIR_K3 * pred * pred * pred
         if self.FAIR_K2:
             fair += self.FAIR_K2 * self.pred2
         if self.INV_SKEW:
             fair -= self.INV_SKEW * self.inv
 
+        fb = fs = fair
+        if self.K_RED_MULT != 1.0 and self.inv:
+            shift = (self.K_RED_MULT - 1.0) * (fair - mid - (self.QI_SCALE * adj if self.USE_QMM_FAIR else 0.0))
+            if self.inv < 0:
+                fb = fair + shift
+            else:
+                fs = fair + shift
         edge = self.EDGE if spread == 1 else self.EDGE2
         eb = es = edge
         if spread == 1 and (self.EDGE_INC is not None or self.EDGE_RED is not None):
@@ -302,10 +317,10 @@ class HybridMarketMaker(BaseStrategy):
             red = self.EDGE2 if self.EDGE2_RED is None else self.EDGE2_RED
             eb = red if self.inv < 0 else inc
             es = red if self.inv > 0 else inc
-        buy = min(a1 - 1, b1 + self.MAX_IMPROVE, floor(fair - eb))
+        buy = min(a1 - 1, b1 + self.MAX_IMPROVE, floor(fb - eb))
         if buy < b1 - self.MAX_DEPTH:
             buy = 0
-        sell = max(b1 + 1, a1 - self.MAX_IMPROVE, ceil(fair + es))
+        sell = max(b1 + 1, a1 - self.MAX_IMPROVE, ceil(fs + es))
         if sell > a1 + self.MAX_DEPTH:
             sell = 0
         if self.FILL_MODE and spread == 1:
@@ -401,6 +416,11 @@ class HybridMarketMaker(BaseStrategy):
                     expo += o[2]
                 continue
             if target and o[1] == target and not over:
+                active += 1
+                expo += o[2]
+                continue
+            if (self.KEEP_AHEAD >= 0 and target and not over and o[1] == target + sign
+                    and self.ahead.get(oid, 1 << 30) <= self.KEEP_AHEAD):
                 active += 1
                 expo += o[2]
                 continue
