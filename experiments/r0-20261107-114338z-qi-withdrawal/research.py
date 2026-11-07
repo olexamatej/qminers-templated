@@ -99,6 +99,13 @@ def observer(snapshot_path,tape,start,end,expected=None,fit=False):
     original=s.on_order_book_change; private=s.on_private_order_update
     ts=[]; mids=[]; qis=[]; spreads=[]; fills=[]; statuses=Counter(); roles=Counter(); operations=Counter()
     coverage=[0,0];last_t=None;last_quotes=[False,False]; last_valid=False
+    inv_times=Counter();inv_last=0;accepted_at={};waits=[];eof={}
+    activate=engine._activate_pending_orders_up_to
+    def drain_hook(target):
+        if target is None:
+            eof.update(before_pnl=engine._mark_to_market_pnl(),before_inventory=engine._inventory,before_cash=engine._cash,before_internal_us=engine.current_ts_us)
+        return activate(target)
+    engine._activate_pending_orders_up_to=drain_hook
     send=s.send_order;cancel=s.cancel_order
     def send_hook(req): operations['send']+=1;return send(req)
     def cancel_hook(oid):operations['cancel']+=1;return cancel(oid)
@@ -118,33 +125,55 @@ def observer(snapshot_path,tape,start,end,expected=None,fit=False):
         if hasattr(s,'inventory'):
             assert s.inventory==engine._inventory and s.cash==engine._cash,'ledger mismatch'
         orders=s.orders if hasattr(s,'orders') else s.active_orders if hasattr(s,'active_orders') else {}
-        last_quotes=[any(r['side']==side and r.get('accepted',False) and not r.get('pending_cancel',False) for r in orders.values()) for side in (Side.BUY,Side.SELL)]
+        if hasattr(s,'reserved'):
+            assert s.inventory+s.reserved(Side.BUY)<=90 and s.inventory-s.reserved(Side.SELL)>=-90, 'risk reservation breach'
+        last_quotes=[any(r['side']==side and r.get('accepted',False) for r in orders.values()) for side in (Side.BUY,Side.SELL)]
         last_t=t
     def priv(e):
+        nonlocal inv_last
+        inv_times[abs(s.inventory)]+=max(0,e.timestamp_us-max(start,inv_last))
+        inv_last=e.timestamp_us
+        if e.status.value=='accepted':accepted_at[e.order_id]=e.timestamp_us
         statuses[e.status.value]+=1
         orders=s.orders if hasattr(s,'orders') else s.active_orders if hasattr(s,'active_orders') else {}
         r=orders.get(e.order_id)
         if e.filled_quantity and r:
             fills.append((e.timestamp_us,1 if r['side']==Side.BUY else -1,e.fill_price,e.filled_quantity))
+            if e.order_id in accepted_at:waits.append(e.timestamp_us-accepted_at[e.order_id])
         private(e)
     s.on_order_book_change=pub;s.on_private_order_update=priv
     begin=time.monotonic();result=engine.run(tape).model_dump(mode='json')
     if expected is not None: assert result==expected, 'Observer differs from original CLI result'
+    assert s.inventory==engine._inventory and s.cash==engine._cash, 'final ledger mismatch'
+    for tr in engine._trades:
+        if tr.maker_owner=='user': roles['maker_volume']+=tr.quantity;roles['maker_matches']+=1
+        elif tr.taker_owner=='user':roles['taker_volume']+=tr.quantity;roles['taker_matches']+=1
+    inv_times[abs(s.inventory)]+=max(0,engine.current_ts_us-max(start,inv_last))
+    total_inv_time=sum(inv_times.values());cumulative=0;q95=0
+    for level,duration in sorted(inv_times.items()):
+        cumulative+=duration
+        if cumulative>=.95*total_inv_time:q95=level;break
+    curve=engine.pnl_curve(result['pnl']);peak=0.;drawdown=0.
+    for _,pv in curve:peak=max(peak,pv);drawdown=max(drawdown,peak-pv)
+    eof['after_pnl']=result['pnl'];eof['delta_pnl']=result['pnl']-eof.get('before_pnl',0)
     t=np.array(ts,dtype=np.int64);m=np.array(mids);q=np.array(qis)
     # Duplicate timestamps represent sequential rows; side=right gets final public state at requested time.
     markouts=[]
     for h in HORIZONS:
-        values=[];weights=[];ages=[]
+        values=[];weights=[];ages=[];by_side={1:[],-1:[]}
         for ft,sgn,p,qty in fills:
             if ft+h>end:continue
             j=np.searchsorted(t,ft+h,side='right')-1
             if j<0 or not np.isfinite(m[j]):continue
-            values.append(sgn*(m[j]-p));weights.append(qty);ages.append(int(ft+h-t[j]))
+            values.append(sgn*(m[j]-p));weights.append(qty);ages.append(int(ft+h-t[j]));by_side[sgn].append(sgn*(m[j]-p))
         markouts.append(dict(horizon_us=h,covered_matches=len(values),total_matches=len(fills),
                             mean_ticks=float(np.average(values,weights=weights)) if values else None,
-                            max_reference_age_us=max(ages,default=None)))
+                            max_reference_age_us=max(ages,default=None),by_side={str(k):dict(n=len(v),mean_ticks=float(np.mean(v)) if v else None) for k,v in by_side.items()}))
     out=dict(result=result,cli_parity=expected is not None,private_ledger_checked=True,runtime_s=time.monotonic()-begin,
              lifecycle=dict(statuses),user_operations=dict(operations),roles=dict(roles),
+             fill_wait_from_acceptance_us=dict(n=len(waits),mean=float(np.mean(waits)) if waits else None,median=float(np.median(waits)) if waits else None),
+             inventory=dict(time_weighted_abs=sum(k*v for k,v in inv_times.items())/max(1,total_inv_time),q95=q95,max_abs=max(inv_times,default=0),time_outside_100_us=sum(v for k,v in inv_times.items() if k>100)),
+             sampled_max_drawdown=drawdown,drawdown_sampling='engine1s plus EOF endpoint',eof=eof,
              quoting_time_fraction=[x/max(1,end-start) for x in coverage],quoting_definition='accepted order by side, pending cancel remains exposed; callback-time approximation',
              markouts=markouts,signal=summarize_series(ts,mids,qis,spreads,start,end),
              final_internal_us=engine.current_ts_us,eof_fills=sum(ft>end for ft,_,_,_ in fills),
@@ -169,11 +198,19 @@ def run(window,source,runid,baseline=None,diagnose=True):
                     data_sha256=sha(tape),data_path=str(tape),settings=SETTINGS,baseline=baseline,code_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
                     lock_sha256=sha(ROOT/'uv.lock'),python=sys.version,endpoint=plan['endpoint'])
     dump(run_dir/'provenance.json',provenance);(run_dir/'provenance.md').write_text('Exact identities, settings and boundaries in provenance.json. CLI snapshot is strategy.py.\n')
-    begin=time.monotonic()
-    with (run_dir/'stdout.txt').open('w') as out,(run_dir/'stderr.txt').open('w') as err:
-        p=subprocess.run(cmd,cwd=ROOT,env=dict(os.environ,PYTHONPATH=str(ROOT)),stdout=out,stderr=err,timeout=900)
-    dump(run_dir/'status.json',dict(exit_code=p.returncode,elapsed_s=time.monotonic()-begin));(run_dir/'exit-code.txt').write_text(str(p.returncode)+'\n')
-    if p.returncode==0:
+    begin=time.monotonic();status=dict(exit_code=None,timed_out=False)
+    try:
+        with (run_dir/'stdout.txt').open('w') as out,(run_dir/'stderr.txt').open('w') as err:
+            p=subprocess.run(cmd,cwd=ROOT,env=dict(os.environ,PYTHONPATH=str(ROOT)),stdout=out,stderr=err,timeout=900)
+        status['exit_code']=p.returncode
+    except subprocess.TimeoutExpired:
+        status['timed_out']=True
+    except OSError as exc:
+        (run_dir/'stderr.txt').write_text(repr(exc))
+    finally:
+        status['elapsed_s']=time.monotonic()-begin
+        dump(run_dir/'status.json',status);(run_dir/'exit-code.txt').write_text(str(status['exit_code'])+'\n')
+    if status['exit_code']==0:
         for name in ('result.json','metadata.json','pnl.csv'):shutil.copyfile(logs/name,run_dir/name)
         if diagnose:
             diagnostic=observer(run_dir/'strategy.py',tape,w['start_us'],w['end_us'],json.loads((run_dir/'result.json').read_text()),fit=runid=='train-fit')
