@@ -1,0 +1,14 @@
+{
+  "based_on_runs": [
+    "20261107T202913430924Z-283e0ac760ad",
+    "20261107T200419379116Z-856547763c07",
+    "20261107T183344112005Z-a7af836057c5"
+  ],
+  "change_reason": "Revision 9: static EDGE2 1.5 (A) is the simple robust piece; vol gating over it failed the out-of-discovery criterion. EDGE2 1.5 itself was found post hoc (one value).",
+  "claim": "The EDGE2 improvement is not a single-value artifact and is not conditional on TSL0.",
+  "id": "r2-20261107-193000z-information-first",
+  "parent": "r2-20261107-193000z-information-first-r9",
+  "rationale": "Sensitivity EDGE2 1.0 and 2.0 on TSL0 base (not a selection step; 1.5 stays the candidate); EDGE2 1.5 on plain HB5 to check interaction with TSL0; WF registration of the trend80 flag (Sol7 9132af5) to confirm the Opus A window replay (+27131 vs TSL0). Refit only.",
+  "revision": 10,
+  "success_criterion": "Refit. Robust if both EDGE2 1.0 and 2.0 exceed TSL0 31497.52 by >= 11461.68 (50% of A gain). Independence: HB5+EDGE2 1.5 minus HB5 (9994.64) within +-50% of A minus TSL0 (+22923.35). Trend80 descriptive: matches the window replay within 1 tick-lot rounding if implementations are equal."
+}
