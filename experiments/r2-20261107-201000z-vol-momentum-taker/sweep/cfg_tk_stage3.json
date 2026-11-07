@@ -1,0 +1,15 @@
+[
+ {"name":"r-c1","params":{"TK_ON":1,"EDGE2":1.0,"TK_VOL":2.5,"TK_HOLD_S":45,"TK_TKBLK":0}},
+ {"name":"r-c3","params":{"TK_ON":1,"EDGE2":1.0,"TK_VOL":2.5,"TK_HOLD_S":0,"TK_REVERSE":0,"TK_TKBLK":0}},
+ {"name":"r-c4","params":{"TK_ON":1,"EDGE2":1.0,"TK_VOL":3.0,"TK_HOLD_S":0,"TK_REVERSE":0,"TK_TKBLK":0}},
+ {"name":"r-c5","params":{"TK_ON":1,"EDGE2":1.0,"TK_VOL":2.5,"TK_HOLD_S":0,"TK_REVERSE":0,"TK_TKBLK":0,"TK_ENTRY":6}},
+ {"name":"r-c6","params":{"TK_ON":1,"EDGE2":1.0,"TK_VOL":2.5,"TK_HOLD_S":0,"TK_REVERSE":0,"TK_TKBLK":0,"MOM_WIN_S":10}},
+ {"name":"r-c7","params":{"TK_ON":1,"EDGE2":1.0,"TK_VOL":2.5,"TK_HOLD_S":45,"TK_TKBLK":0,"MOM_WIN_S":10}},
+ {"name":"r-c8","params":{"TK_ON":1,"EDGE2":1.0,"TK_VOL":2.5,"TK_HOLD_S":45,"TK_TKBLK":0,"TK_FLOW":100}},
+ {"name":"r-c9","params":{"TK_ON":1,"EDGE2":1.0,"TK_VOL":3.0,"TK_HOLD_S":45,"TK_TKBLK":0}},
+ {"name":"r-c10","params":{"TK_ON":1,"EDGE2":1.0,"TK_VOL":2.5,"TK_HOLD_S":0,"TK_REVERSE":0,"TK_TKBLK":0,"TK_TRAIL":5}},
+ {"name":"r-c11","params":{"TK_ON":1,"EDGE2":1.0,"TK_VOL":3.0,"TK_HOLD_S":0,"TK_REVERSE":0,"TK_TKBLK":0,"MOM_WIN_S":10}},
+ {"name":"r-c12","params":{"TK_ON":1,"EDGE2":1.0,"TK_VOL":2.5,"TK_HOLD_S":0,"TK_REVERSE":0,"TK_TKBLK":0,"TK_DIR":0}},
+ {"name":"r-c13","params":{"TK_ON":1,"EDGE2":1.0,"TK_VOL":2.5,"TK_HOLD_S":45,"TK_REVERSE":0,"TK_TKBLK":0}},
+ {"name":"r-c14","params":{"TK_ON":1,"EDGE2":1.0,"TK_VOL":2.5,"TK_HOLD_S":0,"TK_REVERSE":0,"TK_TKBLK":0,"TK_QUI":50}}
+]
