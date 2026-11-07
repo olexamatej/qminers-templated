@@ -1,5 +1,8 @@
 # HB5-R2-VOL frozen candidate (r2-20261107-202500z-hb5-vol-extension): pull-all realized-volatility gate
 # (10 s window, 1.5 ticks/sqrt(s)), MAX_POS 100; HB25 forecast refit on Round 2 train [67, 3600 s).
+# r2-20261107-201000z-sweep-follow: sweep-follow overlay added behind SWEEP_ON (default 0 = unchanged);
+# remote sweep showed no overlay config beats the baseline, frozen constants: EDGE2 1.0, overlay off
+# (remote walk-forward 103573, run 20261107T211638009024Z-473ee8df70e0).
 # Base: HB5-R2 reference + causal
 # realized-volatility / jump gate and continuous volatility scaling. All controls off = HB5-R2.
 # HB5-R2 reference: strategies/hybrid_mm_hb5.py (f2747b98...) with MAX_POS 50 and PULL_TH 0.6 (selected on HB8 Round 2 walk-forward).
@@ -66,7 +69,7 @@ class HybridTakeReplace(BaseStrategy):
     ORDER_SIZE = 200
     MAX_ORDERS = 5
     EDGE = 0.15
-    EDGE2 = 0.5
+    EDGE2 = 1.0               # frozen best (r2-20261107-201000z-sweep-follow remote sweep; 0.5 -> 97133, 1.0 -> 103573)
     QI_SCALE = 1.0
     MAX_IMPROVE = 1
     MAX_DEPTH = 2
@@ -165,6 +168,8 @@ class HybridTakeReplace(BaseStrategy):
     EXIT_SLIP = 1             # exit IOC this many ticks through the touch
     FOLLOW_COOLDOWN_US = 2000000
     PULL_MS = 0               # on a sweep, stop quoting the swept side for this many ms (0 = off)
+    PULL_B_ON = 1             # pull the ask side after an aggressive-BUY sweep (0 = only sell-sweep pulls)
+    PULL_S_ON = 1             # pull the bid side after an aggressive-SELL sweep
     # ---- R2 volatility regime controls (all 0/False -> HB5-R2 unchanged) ----
     VG_WIN_US = 10000000
     VG_TH = 1.5
@@ -676,7 +681,7 @@ class HybridTakeReplace(BaseStrategy):
             self.sw_bt.clear()
             self.sw_bv.clear()
             self.sw_bl.clear()
-            if self.PULL_MS:
+            if self.PULL_MS and self.PULL_B_ON:
                 self.pull_ask_until = now + self.PULL_MS * 1000   # asks were swept: do not quote there
             if self.FOLLOW_B:
                 self._follow(1, a1 + self.FOLLOW_SLIP, now, mid)
@@ -685,7 +690,7 @@ class HybridTakeReplace(BaseStrategy):
             self.sw_st.clear()
             self.sw_sv.clear()
             self.sw_sl.clear()
-            if self.PULL_MS:
+            if self.PULL_MS and self.PULL_S_ON:
                 self.pull_bid_until = now + self.PULL_MS * 1000
             if self.FOLLOW_S:
                 self._follow(-1, b1 - self.FOLLOW_SLIP, now, mid)
