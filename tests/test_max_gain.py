@@ -57,6 +57,24 @@ class MaxGainTests(unittest.TestCase):
                 levels[o.price] = levels.get(o.price, 0) + o.quantity
             self.assertEqual(tape['final'][side][:len(levels)], list(levels.items())[:len(tape['final'][side])])
 
+    def test_dense_ioc_slots_add_timing_without_changing_market_replay(self):
+        rows = [["0.000000", "Insert", "b", "B", 100, 99, "G"],
+                ["0.001000", "Insert", "a", "A", 100, 101, "G"]]
+        rows += [[f"{i / 100:.6f}", "Insert", f"deep{i}", "B", 10, 98, "G"]
+                 for i in range(1, 6)]
+        with tempfile.TemporaryDirectory() as root:
+            path = write(root, rows)
+            ordinary = replay_tape(path)
+            dense = replay_tape(path, dense_windows=[(0, 50000)])
+        self.assertGreater(len(dense['taker_slots']), len(ordinary['taker_slots']))
+        self.assertEqual(dense['final'], ordinary['final'])
+        self.assertEqual(dense['best_bid'].tolist(), ordinary['best_bid'].tolist())
+        self.assertEqual(dense['maker_opps'], ordinary['maker_opps'])
+        for i, callback, _, _ in dense['taker_slots']:
+            activation = dense['T'][callback] + 5000
+            self.assertGreater(activation, dense['T'][i - 1])
+            self.assertLessEqual(activation, dense['T'][i])
+
     def test_dp_matches_brute_force(self):
         L = 3
         ops = [(0, TAKER, (0, [(99, 2), (98, 5)], [(101, 1), (103, 4)])),
