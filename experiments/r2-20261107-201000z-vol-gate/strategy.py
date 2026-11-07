@@ -159,9 +159,9 @@ class HybridTakeReplace(BaseStrategy):
     CAL_RMIN = 0.3
     FAIR_KF = 0.0             # fair += FAIR_KF * fast
     # ---- vol-gate overlays (r2-20261107-201000z-vol-gate; 0/off = hb5_r2ref) ----
-    VOL_WIN = 30              # RMS window over trailing 1 s midpoint changes (seconds)
-    VOL_TH = 0.0              # gate when vol >= this (ticks); 0 = off
-    VOL_MODE = 0              # bit 1: entry cap clamp; bit 2: pull the inventory-increasing side
+    VOL_WIN = 15              # RMS window over trailing 1 s midpoint changes (seconds)
+    VOL_TH = 2.0              # gate when vol >= this (ticks); 0 = off
+    VOL_MODE = 3              # bit 1: entry cap clamp; bit 2: pull the inventory-increasing side
     VOL_MAXPOS = 20           # effective per-side entry cap while gated (bit 1, discrete)
     VOL_ZERO = 0              # bit 2 at inv == 0: 1 = block both sides, 0 = allow both
     VOL_CONT = 0              # 1: continuous cap MAX_POS*clip(VOL_REF/vol, VOL_LO, 1) instead of discrete
