@@ -68,3 +68,5 @@ Not run at registration.
 | UTC / attempt | Member / model / effort | Action | Result |
 | --- | --- | --- | --- |
 | 2026-11-07 20:10 / registration | LufyCZ / gpt-6.1-sol / xhigh | Lock reference, fit recipe, suite, budget and risk/selection rule | not run |
+
+Implementation check: the first unit pass found that a direct _side fixture retained the initializer lim=(100,100), before the real public callback sets the strategy cap to 50. The fixture now reproduces that caller precondition. This was a fixture error before candidate publication/economic measurement, not a measured trading change.
