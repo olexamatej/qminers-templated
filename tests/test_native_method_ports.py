@@ -8,7 +8,7 @@ from simulator.models import (
 )
 from simulator.strategy import StrategyContext
 from simulator.simulator import ExchangeSimulator, SimulationConfig
-from strategies.glft_ofi import GLFTOFIStrategy
+from strategies.glft_ofi import GLFTOFIStrategy, _ArrivalFit
 from strategies.offline_basket import OfflineBasketStrategy
 
 
@@ -94,6 +94,17 @@ class BasketAdapterTest(unittest.TestCase):
 
 
 class GLFTPortTest(unittest.TestCase):
+    def test_arrival_fit_has_bounded_shared_exposure_fill_bins(self):
+        fit = _ArrivalFit()
+        for i in range(10000):
+            distance = i / 97
+            fit.credit(distance, 0, 1000000)
+            fit.fill(distance)
+        self.assertLessEqual(len(fit.exposure), 81)
+        self.assertEqual(set(fit.exposure), set(fit.fills))
+        self.assertEqual(sum(fit.fills.values()), 10000)
+        self.assertEqual(sum(fit.exposure.values()), 10000)
+
     def test_native_engine_pending_cancel_risk_probe(self):
         s = GLFTOFIStrategy()
         s.inventory_cap = 2

@@ -12,6 +12,7 @@ Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou
 | Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
 | --- | --- | --- | --- | --- | ---: | ---: | ---: |
 | [20261107T153510535225Z-3750272f9472](../runs/20261107T153510535225Z-3750272f9472/outcome.json) | r1-20261107-160800z-native-port-basket-execution-C001 | olexamatej · gpt-6.1-sol · medium | 362e8208 / train | Dokončeno | 2189 | 353 | 0 |
+| [20261107T153748844374Z-bf2cd0e00cdd](../runs/20261107T153748844374Z-bf2cd0e00cdd/outcome.json) | r1-20261107-160800z-native-port-basket-execution-C001 | olexamatej · gpt-6.1-sol · medium | 362e8208 / validation | Dokončeno | 418 | 335 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -51,3 +52,18 @@ Not run at registration. Decision: `pending`. Runner-owned request/result/metada
 | --- | --- | --- |
 | 2026-11-07 / handoff | olexamatej / kimi-k3 / off | Imported source and drafts; 16 tests OK, optional Torch skipped; no new Arena runs or research commit. |
 | 2026-11-07 / continuation | olexamatej / gpt-6.1-sol / medium | Audit, complete registration, native risk probe and fixed candidate replay; results pending. Original attribution preserved. |
+
+### Completed native replay evidence
+
+Baseline train [`20261107T153445868475Z-9d0dd03500ea`](../runs/20261107T153445868475Z-9d0dd03500ea/outcome.json), validation [`20261107T153708407076Z-e271ab9c466a`](../runs/20261107T153708407076Z-e271ab9c466a/outcome.json): PnL, fills, penalty and inventory all zero. Runner `compare` accepted identical data/windows, engine, environment and execution settings. Full requests, captured source, result, metadata and outcome are in each linked run directory. Runtime includes captured native build and replay; parallel runs make runtime a wall-clock observation, not a speed benchmark.
+
+| Split / evidence | PnL = delta no-trade | DD sampled | Penalty | Fills / lots | Exact inventory min / max | Final I | Runtime s |
+| --- | ---: | ---: | ---: | --- | --- | ---: | ---: |
+| [train 20261107T153510535225Z-3750272f9472](../runs/20261107T153510535225Z-3750272f9472/outcome.json) | 2189 | 353 | 0 | 3265 / 3265 | -12 / 12 | -1 | 117.41 |
+| [validation 20261107T153748844374Z-bf2cd0e00cdd](../runs/20261107T153748844374Z-bf2cd0e00cdd/outcome.json) | 418 | 335 | 0 | 1071 / 1071 | -12 / 12 | -1 | 109.54 |
+
+Decision: `archive`. The one-book execution control is positive on both splits and meets its narrow execution criterion. This is not the original basket method: no hedge legs, fitted residual or cross-instrument PnL were measured. Archive as a reusable execution control; original basket research remains dependent on synchronized independent leg data. Test was not opened and no submission was made.
+
+| UTC / run | Člen / model / effort | Actual result |
+| --- | --- | --- |
+| 2026-11-07 / 20261107T153510535225Z-3750272f9472 → 20261107T153748844374Z-bf2cd0e00cdd | olexamatej / gpt-6.1-sol / medium | Frozen native train → validation completed; metrics and exact extrema above. |
