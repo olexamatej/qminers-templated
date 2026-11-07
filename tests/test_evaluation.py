@@ -187,7 +187,10 @@ class Evaluation(unittest.TestCase):
             self.assertEqual(self.outcome(run)['status'], 'completed', self.outcome(run))
             records[jobs] = {str(p.relative_to(directory)): p.read_bytes()
                              for p in sorted((directory / 'folds').rglob('*'))
-                             if p.is_file() and p.name != 'request.json'}
+                             if p.is_file() and p.name not in ('request.json', 'performance.json')}
+            profile = read_json(directory / 'performance.json')
+            self.assertEqual(profile['fold_workers'], int(jobs))
+            self.assertGreater(profile['seconds']['folds_wall'], 0)
             records[jobs]['evaluation_result.json'] = (directory / 'evaluation_result.json').read_bytes()
         self.assertEqual(records['1'], records['5'])
 
