@@ -74,3 +74,64 @@ Pruning control initially failed strict float equality: all fills, cash, invento
 21:53 UTC: rescue-reference-2/p1.25 reaches 1471692.08, flat and exactly exported. Register a further conditional pass from that completed path with weights 1.1/1.25/1.4. It is chosen before the pending coarse splice outcomes; all execution/risk settings stay fixed. The exit-retry ablation on the earlier best reduced net PnL and is retained as a negative result.
 
 21:55 UTC: improved-path 60-second splice reaches 1492698.93, flat and exactly reproduced. Register the identical coarse splice family with a sixth expert, rescue-reference-2/p1.25 (1471692.08), which was not completed when the prior expert set was chosen. Reuse the five already captured and controlled expert target/curve records under byte-identical source hashes, identical fixed data hash/config and unchanged simulator sources in this worktree; capture/control the new expert. This avoids rerunning unchanged control evidence. Evaluate 60/120-second windows and both existing retry modes.
+
+## Completed result — 2026-11-07T21:58:35.867158+00:00
+
+**Decision: promote the selected oracle reference. Both requested thresholds (1.3m, then 1.5m) are achieved.**
+
+The final standalone [round2_hindsight_ioc.py](../../strategies/round2_hindsight_ioc.py) scores **1502597.57 net PnL**, ending flat. It is byte-identical to [splicing-expanded/window-60-retry-0/strategy.py](splicing-expanded/window-60-retry-0/strategy.py). SHA-256 `64a4e7e6a6791ba23b7a9c915b009de9e6d9ce0eea98428a6821c01b4deb481d`; 129364 bytes; 5320 IOC requests. It contains one no-argument BaseStrategy subclass and embeds its full future-dependent schedule. No market making or passive LIMIT orders.
+
+| Metric | Original oracle baseline | Selected oracle |
+| --- | ---: | ---: |
+| Net PnL | 1137360.42 | 1502597.57 |
+| Improvement | — | +365237.15 / +32.11% |
+| Cash | 1579067 | 2205041 |
+| Inventory | 0 | 0 |
+| Actual penalty | 441706.58 | 702443.43 |
+| Filled order IDs | 4941 | 5319 |
+| Traded lots | 434992 | 523496 |
+
+All real scores include the unchanged 10000/s outside-band penalty, 5 ms send latency, full shared-book effects, and original hard potential limit ±1000. The selected schedule pays 702443.43 penalty; this is deliberately tolerated because the resulting cash profit is higher. The planning penalty weights never alter actual simulator rules.
+
+### What contributed
+
+1. Replanning against depth observed in actual reference-path replays materially improves over the original market-only approximation. Exploring aggressive reference trajectories mattered more than repeatedly following only the aggregate best conservative path.
+2. A partial-exit retry generated a useful reference trajectory, although applying that same retry directly to later winners hurt. Its ablation failures remain recorded.
+3. The selected strategy uses a full-hindsight **60-second expert selector with no retries**, using six improved reference paths. Expert identity is selected using full future PnL increments. Inventory is reconciled through actual private fills during construction, then the exact resulting IOC requests are exported. No predictor or private-data performance is claimed.
+4. The final selector uses windows anchored at the true 67-us sample origin. The nonzero-origin regression prevents the discovered one-period alignment error. Correcting that bug did not make fine selectors superior: book-state transfer and frequent switching still hurt. Those failed optimization paths remain real measured outcomes.
+
+### Verified progression
+
+| Source / mechanism | Achieved net PnL |
+| --- | ---: |
+| Original parent oracle | 1137360.42 |
+| Conditional impact iteration-1/p2 | 1342128.86 |
+| Aggressive rescued reference / 1.25 planning penalty | 1454414.87 |
+| Next conditional reference / 1.25 | 1471692.08 |
+| Five improved experts / 60 s | 1492698.93 |
+| **Six improved experts / 60 s, no retries** | **1502597.57** |
+
+### Evidence and reproduction
+
+[selection.json](selection.json) ranks 88 completed candidate records, including poor edits and diagnostic controls; it records every source path, source hash, metrics and whether explicit export parity was required. [provenance.json](provenance.json) records source identities, exact Git history, model/effort, data hash and final CLI command. Each candidate directory contains its own source/result; [diagnostics](diagnostics/) retains all phase stdout/stderr, including failures. Intermediate field headings are progress notes; immutable run artifacts and commit timestamps identify the measured versions.
+
+The optimizer's final standalone replay matches **every SimulationResult field exactly**. A further standard CLI replay of the promoted file also matches every field exactly. Original [CLI result](final-verification/result.json), [metadata](final-verification/metadata.json), and [PnL curve](final-verification/pnl.csv) are retained. The CLI uses normal automatic native selection, with source-hash invalidation intact.
+
+To verify the final file, run the command in provenance.json using the canonical full Round 2 CSV snapshot. To regenerate selection, follow phase commands in each reference/request JSON and the premeasurement progress notes above. Parent market-only/dense caches are derived from the locked full tape and can be reconstructed with the parent's max_gain replay helper and recorded dense-windows.json. No data are fitted from another round.
+
+### Checks and failed approaches
+
+- Full data SHA-256 verified at each optimization entry; native module asserted and build restored before runs.
+- Depth aggregation, penalty-aware DP/brute-force checks, density reachability, switch-cost DP checks, and the nonzero timestamp-origin regression pass.
+- Every parent/conditional/spliced policy claiming export parity was independently replayed from its standalone file. Single-expert target controls pass, with 1e-6 used only when removing empty requests changes floating penalty summation at ~1e-10.
+- Standard CLI promoted-file equality, source hash, one-class constructor, IOC-only AST, allowed import surface and <1 MiB checks pass.
+- Fixed global timing shifts produced severe inventory drift and losses; retained, not promoted. Losing-excursion pruning improved only 606. Denser grids, serial decisions, fine splices and switching surrogates did not reach the target by themselves.
+- A large-grid fit was interrupted for retained-array memory pressure, with no invented score; its [failure record](grid-20ms/p1.5/outcome.json) and the resumed candidates remain. Context cleanup fixed the offline memory retention. This does not affect the bounded final strategy.
+
+### Limits
+
+This is an achieved **lower bound** on the full simulator optimum, not a global optimality certificate. It intentionally uses the entire future public tape, including previously named validation/test segments, under the user's explicit authorization. It is not an out-of-sample prediction result. The exported callback-index schedule fits this exact tape; no claim is made for another tape, live trading or organizer-private data. No submission or network action was performed.
+
+| Final attempt | Member / model / effort | Result |
+| --- | --- | --- |
+| Full-tape continuation toward 1.3m then 1.5m | LufyCZ / gpt-6.1-sol / high | Target achieved; exact standalone and CLI parity; promote oracle reference |
