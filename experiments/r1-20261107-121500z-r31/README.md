@@ -67,16 +67,16 @@ Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_2
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
-| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
-| --- | --- | --- | --- | --- | ---: | ---: | ---: |
-| [20261107T130603288941Z-dba617f14733](../runs/20261107T130603288941Z-dba617f14733/outcome.json) | r1-20261107-121500z-r31-C001 | — | 362e8208 / train | Dokončeno | -325 | 833 | 0 |
-| [20261107T130604053025Z-0ba359797640](../runs/20261107T130604053025Z-0ba359797640/outcome.json) | r1-20261107-121500z-r31-C002 | — | 362e8208 / train | Dokončeno | 722 | 788 | 0 |
-| [20261107T132848878787Z-1b67b1b5244c](../runs/20261107T132848878787Z-1b67b1b5244c/outcome.json) | r1-20261107-132300z-alignment-A006 | — | 362e8208 / train | Dokončeno | 722 | 788 | 0 |
-| [20261107T132848879743Z-261d51694b32](../runs/20261107T132848879743Z-261d51694b32/outcome.json) | r1-20261107-132300z-alignment-A005 | — | 362e8208 / train | Dokončeno | -325 | 833 | 0 |
-| [20261107T132848892309Z-bdc895d4cdb7](../runs/20261107T132848892309Z-bdc895d4cdb7/outcome.json) | r1-20261107-132300z-alignment-A007 | — | 362e8208 / train | Dokončeno | 8 | 834 | 0 |
-| [20261107T134802178290Z-957818106d87](../runs/20261107T134802178290Z-957818106d87/outcome.json) | r1-20261107-132300z-alignment-A005 | — | 362e8208 / validation | Dokončeno | 69 | 717 | 0 |
-| [20261107T134802194545Z-1477fd17d592](../runs/20261107T134802194545Z-1477fd17d592/outcome.json) | r1-20261107-132300z-alignment-A006 | — | 362e8208 / validation | Dokončeno | -763 | 1091 | 0 |
-| [20261107T134802220757Z-d185f070c1fe](../runs/20261107T134802220757Z-d185f070c1fe/outcome.json) | r1-20261107-132300z-alignment-A007 | — | 362e8208 / validation | Dokončeno | -98 | 600 | 0 |
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL celkem (Σ u foldů) | Vzorkovaný propad | Pokuta | Protokol / fit / plán | Skórovaný čas / účty | PnL průměr na fold | PnL / min |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | ---: | ---: |
+| [20261107T130603288941Z-dba617f14733](../runs/20261107T130603288941Z-dba617f14733/outcome.json) | r1-20261107-121500z-r31-C001 | — | 362e8208 / train | Dokončeno | -325 | 833 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 120 min; seconds [0.008661,7200); flat-cold-start-market-history-eof-drain-v1 | — | -2.70834 |
+| [20261107T130604053025Z-0ba359797640](../runs/20261107T130604053025Z-0ba359797640/outcome.json) | r1-20261107-121500z-r31-C002 | — | 362e8208 / train | Dokončeno | 722 | 788 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 120 min; seconds [0.008661,7200); flat-cold-start-market-history-eof-drain-v1 | — | 6.01667 |
+| [20261107T132848878787Z-1b67b1b5244c](../runs/20261107T132848878787Z-1b67b1b5244c/outcome.json) | r1-20261107-132300z-alignment-A006 | — | 362e8208 / train | Dokončeno | 722 | 788 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 120 min; seconds [0.008661,7200); flat-cold-start-market-history-eof-drain-v1 | — | 6.01667 |
+| [20261107T132848879743Z-261d51694b32](../runs/20261107T132848879743Z-261d51694b32/outcome.json) | r1-20261107-132300z-alignment-A005 | — | 362e8208 / train | Dokončeno | -325 | 833 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 120 min; seconds [0.008661,7200); flat-cold-start-market-history-eof-drain-v1 | — | -2.70834 |
+| [20261107T132848892309Z-bdc895d4cdb7](../runs/20261107T132848892309Z-bdc895d4cdb7/outcome.json) | r1-20261107-132300z-alignment-A007 | — | 362e8208 / train | Dokončeno | 8 | 834 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 120 min; seconds [0.008661,7200); flat-cold-start-market-history-eof-drain-v1 | — | 0.0666667 |
+| [20261107T134802178290Z-957818106d87](../runs/20261107T134802178290Z-957818106d87/outcome.json) | r1-20261107-132300z-alignment-A005 | — | 362e8208 / validation | Dokončeno | 69 | 717 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 40 min; seconds [7200,9600); flat-cold-start-market-history-eof-drain-v1 | — | 1.725 |
+| [20261107T134802194545Z-1477fd17d592](../runs/20261107T134802194545Z-1477fd17d592/outcome.json) | r1-20261107-132300z-alignment-A006 | — | 362e8208 / validation | Dokončeno | -763 | 1091 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 40 min; seconds [7200,9600); flat-cold-start-market-history-eof-drain-v1 | — | -19.075 |
+| [20261107T134802220757Z-d185f070c1fe](../runs/20261107T134802220757Z-d185f070c1fe/outcome.json) | r1-20261107-132300z-alignment-A007 | — | 362e8208 / validation | Dokončeno | -98 | 600 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 40 min; seconds [7200,9600); flat-cold-start-market-history-eof-drain-v1 | — | -2.45 |
 
-Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. PnL celkem je součet foldů, nikoli jejich průměr. PnL/min je popisná normalizace, nikoli extrapolace na celou pásku. Stejný plán sám nestačí: srovnatelnost zdrojů, prostředí a nastavení ověřuje `experiment.py compare`. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->

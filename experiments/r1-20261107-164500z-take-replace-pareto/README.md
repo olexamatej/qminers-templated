@@ -9,11 +9,11 @@ Kdo / model / reasoning effort: Dominik Huml · claude-opus-5-5 · high.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
-| --- | --- | --- | --- | --- | ---: | ---: | ---: |
-| [20261107T164233728085Z-2a537b6b75a5](../runs/20261107T164233728085Z-2a537b6b75a5/outcome.json) | r1-20261107-164500z-take-replace-pareto-GCALM | Dominik Huml · claude-opus-5-5 · high | 362e8208 / train | Dokončeno | 397646 | 685 | 524.3 |
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL celkem (Σ u foldů) | Vzorkovaný propad | Pokuta | Protokol / fit / plán | Skórovaný čas / účty | PnL průměr na fold | PnL / min |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | ---: | ---: |
+| [20261107T164233728085Z-2a537b6b75a5](../runs/20261107T164233728085Z-2a537b6b75a5/outcome.json) | r1-20261107-164500z-take-replace-pareto-GCALM | Dominik Huml · claude-opus-5-5 · high | 362e8208 / train | Dokončeno | 397646 | 685 | 524.3 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 120 min; seconds [0.008661,7200); flat-cold-start-market-history-eof-drain-v1 | — | 3313.72 |
 
-Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. PnL celkem je součet foldů, nikoli jejich průměr. PnL/min je popisná normalizace, nikoli extrapolace na celou pásku. Stejný plán sám nestačí: srovnatelnost zdrojů, prostředí a nastavení ověřuje `experiment.py compare`. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
 
 | Pole | Hodnota |

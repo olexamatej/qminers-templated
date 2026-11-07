@@ -13,7 +13,7 @@ Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou
 | --- | --- | --- | --- | --- | ---: | ---: | ---: |
 | [20261107T210658242607Z-c58d35f23a70](../runs/20261107T210658242607Z-c58d35f23a70/outcome.json) | r2-20261107-211000z-split-value-baseline | Dominik Huml · gpt-6.1-sol · medium | 88ff641e / train / walk-forward | Dokončeno | 9994.64 | 45488 | 1009.36 |
 
-Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. PnL celkem je součet foldů, nikoli jejich průměr. PnL/min je popisná normalizace, nikoli extrapolace na celou pásku. Stejný plán sám nestačí: srovnatelnost zdrojů, prostředí a nastavení ověřuje `experiment.py compare`. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
 
 | Pole | Hodnota |
