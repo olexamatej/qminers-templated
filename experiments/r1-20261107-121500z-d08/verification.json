@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "kind": "technical-controlled-verification",
+  "recorded_at_utc": "2026-11-07T12:24:47.708556+00:00",
+  "experiment_id": "r1-20261107-121500z-d08",
+  "nodes": [
+    "D08.prepare",
+    "D08.measure"
+  ],
+  "source_commit": "a2e80cb036ebbfe071a8400187680461ce1785f2",
+  "branch": "t3/order-lifecycle-core",
+  "cwd": "/home/dev/.t3/worktrees/qminers-templated/t3-ecc19122",
+  "python": "3.13.15",
+  "thread_environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "source_sha256": {
+    "experiments/r1-20261107-121500z-d08/order_core.py": "2a65166f0703b90020ad7c8f8e2b1c50159baf5b7f426c532357ff786878e735",
+    "experiments/r1-20261107-121500z-d08/test_order_core.py": "3fa031be83ceac0630637a074dd378e3a280109230cc742983ca138532d639ab",
+    "simulator/models.py": "d66d6155376fae92285dae5d749a5c0d58b94a8f1e5dc01a37da6d0ac6974f63",
+    "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+    "simulator/simulator.py": "2510c1df8577ec5207e74b9dd4e3f89edf7c42e951cf1cbff9f0af3b8e5da422"
+  },
+  "checks": [
+    {
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python -m unittest discover -s experiments/r1-20261107-121500z-d08 -p test_order_core.py -v",
+      "exit_code": 0,
+      "tests_run": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "result": "OK"
+    },
+    {
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python -m unittest discover -s tests -p test_replay_windows.py -v",
+      "exit_code": 0,
+      "tests_run": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "result": "OK"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "result": "no whitespace errors"
+    },
+    {
+      "command": "git diff c13159c -- simulator experiment_tools",
+      "exit_code": 0,
+      "result": "empty diff; engine and runner unchanged"
+    }
+  ],
+  "scope": {
+    "economic_data_read": false,
+    "dataset_cache_restored": false,
+    "tracker_runs_created": false,
+    "validation_or_reserved_round1_data_accessed": false,
+    "network_used": false
+  },
+  "engine_settings": {
+    "latency_ms": 5,
+    "matching": "price-time FIFO",
+    "fee": 0,
+    "public_depth_ticks": 20,
+    "max_position": 100,
+    "max_potential_position": 1000,
+    "breach_penalty_per_second": 10000,
+    "account_mode": "flat-cold-start-market-history-eof-drain-v1"
+  },
+  "coverage": {
+    "bounded_fill_cancel_histories": 206,
+    "fill_history_bounds": {
+      "sides": [
+        "B",
+        "A"
+      ],
+      "match_increments": [
+        1,
+        2
+      ],
+      "max_matches": 4,
+      "max_total_quantity": 6,
+      "cancel_boundaries": "before each match or no cancel"
+    },
+    "engine_history_seeds": [
+      11,
+      23,
+      47,
+      101
+    ],
+    "events_per_seed": 300,
+    "completed_ioc_cleanup_orders": 1000
+  },
+  "oracles": [
+    "actual engine CSV trade ledger independently summed for cash, inventory, volume and match count",
+    "engine final account and resting user quantities",
+    "per-private-callback signed fill reference",
+    "capacity bounds after generated public actions"
+  ],
+  "limitations": [
+    "finite deterministic histories, not a formal proof",
+    "copied core loader checked locally; deployed sandbox not checked",
+    "T18 policy and economic contribution unmeasured",
+    "ordered once-only private events and frozen-engine rejection semantics required",
+    "no modify scheduling or private-callback action chains"
+  ]
+}
