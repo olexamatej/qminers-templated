@@ -3,6 +3,8 @@ import importlib.util
 from pathlib import Path
 import tempfile
 import unittest
+import json
+EVIDENCE=[]
 from simulator.models import BookOrderView, OrderBookSnapshot, OrderStatus, OrderType, PrivateOrderEvent, Side
 from simulator.strategy import StrategyContext
 from simulator.simulator import ExchangeSimulator, SimulationConfig
@@ -147,8 +149,17 @@ class Contracts(unittest.TestCase):
         s.on_private_order_update=event
         engine=ExchangeSimulator(s,SimulationConfig(order_accept_delay_ms=5,public_depth=20,max_position=100,
              max_potential_position=1000,position_breach_penalty_per_second=10000))
+        diagnostic_spec=importlib.util.spec_from_file_location('diagnostics',HERE/'diagnostics.py')
+        diagnostic_module=importlib.util.module_from_spec(diagnostic_spec);diagnostic_spec.loader.exec_module(diagnostic_module)
+        diagnostic=diagnostic_module.RiskDiagnostics(s,engine)
         with tempfile.TemporaryDirectory() as tmp:
             tape=Path(tmp)/'tape.csv';tape.write_text(rows);result=engine.run(tape)
+        measured=diagnostic.finish(result)
+        self.assertEqual(measured['time_above_100_us'],0)
+        self.assertEqual(measured['abs_inventory_q95'],result.abs_inventory_q95)
+        self.assertGreaterEqual(measured['event_sampled_drawdown'],0)
+        EVIDENCE.append(dict(diagnostics=measured))
+        EVIDENCE.append(dict(test=self._testMethodName,tape=rows,result=result.model_dump(),config=engine.config.model_dump() if hasattr(engine.config,'model_dump') else str(engine.config)))
         self.assertEqual(result.inventory,78)
         self.assertEqual(result.traded_volume,82)
         self.assertEqual(result.breach_penalty,0)
@@ -166,8 +177,17 @@ class Contracts(unittest.TestCase):
         rows="Time,Operation,OrderId,Side,Volume,Price,Lifespan\n0,Insert,b,B,10,100,G\n0.001,Insert,a,A,1,102,G\n"
         engine=ExchangeSimulator(s,SimulationConfig(order_accept_delay_ms=5,public_depth=20,max_position=100,
             max_potential_position=1000,position_breach_penalty_per_second=10000))
+        diagnostic_spec=importlib.util.spec_from_file_location('diagnostics',HERE/'diagnostics.py')
+        diagnostic_module=importlib.util.module_from_spec(diagnostic_spec);diagnostic_spec.loader.exec_module(diagnostic_module)
+        diagnostic=diagnostic_module.RiskDiagnostics(s,engine)
         with tempfile.TemporaryDirectory() as tmp:
             tape=Path(tmp)/'tape.csv';tape.write_text(rows);result=engine.run(tape)
+        measured=diagnostic.finish(result)
+        self.assertEqual(measured['time_above_100_us'],0)
+        self.assertEqual(measured['abs_inventory_q95'],result.abs_inventory_q95)
+        self.assertGreaterEqual(measured['event_sampled_drawdown'],0)
+        EVIDENCE.append(dict(diagnostics=measured))
+        EVIDENCE.append(dict(test=self._testMethodName,tape=rows,result=result.model_dump(),config=engine.config.model_dump() if hasattr(engine.config,'model_dump') else str(engine.config)))
         self.assertEqual((s.inventory,s.cash,result.inventory),(1,-102,1))
         self.assertEqual(result.breach_penalty,0)
         self.assertFalse(s.active_orders)
@@ -183,8 +203,17 @@ class Contracts(unittest.TestCase):
         rows="Time,Operation,OrderId,Side,Volume,Price,Lifespan\n0,Insert,b,B,1,100,G\n0.001,Insert,a,A,10,102,G\n0.010,Cancel,absent,,,,\n0.012,Insert,s,A,3,100,F\n0.020,Cancel,absent,,,,\n"
         engine=ExchangeSimulator(s,SimulationConfig(order_accept_delay_ms=5,public_depth=20,max_position=100,
             max_potential_position=1000,position_breach_penalty_per_second=10000))
+        diagnostic_spec=importlib.util.spec_from_file_location('diagnostics',HERE/'diagnostics.py')
+        diagnostic_module=importlib.util.module_from_spec(diagnostic_spec);diagnostic_spec.loader.exec_module(diagnostic_module)
+        diagnostic=diagnostic_module.RiskDiagnostics(s,engine)
         with tempfile.TemporaryDirectory() as tmp:
             tape=Path(tmp)/'tape.csv';tape.write_text(rows);result=engine.run(tape)
+        measured=diagnostic.finish(result)
+        self.assertEqual(measured['time_above_100_us'],0)
+        self.assertEqual(measured['abs_inventory_q95'],result.abs_inventory_q95)
+        self.assertGreaterEqual(measured['event_sampled_drawdown'],0)
+        EVIDENCE.append(dict(diagnostics=measured))
+        EVIDENCE.append(dict(test=self._testMethodName,tape=rows,result=result.model_dump(),config=engine.config.model_dump() if hasattr(engine.config,'model_dump') else str(engine.config)))
         self.assertEqual((result.inventory,s.inventory,s.cash),(2,2,-200))
         self.assertEqual(result.breach_penalty,0)
         self.assertFalse(s.active_orders)
@@ -209,4 +238,7 @@ class Contracts(unittest.TestCase):
             snapshot.timestamp_us=100;collector.on_order_book_change(snapshot,[])
             self.assertEqual(collector.depths,[10,10])
 
-if __name__=='__main__':unittest.main(verbosity=2)
+if __name__=='__main__':
+    result=unittest.main(verbosity=2,exit=False)
+    (HERE/'engine-results.json').write_text(json.dumps(EVIDENCE,indent=2)+'\n')
+    raise SystemExit(not result.result.wasSuccessful())
