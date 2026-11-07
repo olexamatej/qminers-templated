@@ -1,5 +1,17 @@
 # r0-20261107-115523z-inventory-price-skew
 
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
+
+V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
+
 | Pole | Hodnota |
 | --- | --- |
 | ID / round / author | r0-20261107-115523z-inventory-price-skew / playground / Codex |
@@ -61,4 +73,3 @@ Runners refuse to overwrite run directories; use new IDs. Direct test writes eng
 - [sources.json](sources.json) pins original hypothesis documents and reference implementation; organizer/API behavior is distinguished from proposed economics.
 - train-fitted median/selected soft, economic drawdown, IOC benefit, replay-size effect, validation deltas and private robustness: **not run / unknown**. Technical scripts and policy controls are ready; no profitable contribution claimed.
 - No promotion, push, submission or final selection. Private repo/antoninkriz Read access remains unverified.
-

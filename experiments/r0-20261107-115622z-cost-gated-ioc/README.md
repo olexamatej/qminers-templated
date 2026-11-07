@@ -1,10 +1,22 @@
 # r0-20261107-115622z-cost-gated-ioc — Cost-gated IOC
 
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
+
+V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
+
 | Pole | Hodnota |
 | --- | --- |
 | ID / kolo / autor | r0-20261107-115622z-cost-gated-ioc / playground / Codex |
 | Vetva | `experiments/r0-20261107-115622z-cost-gated-ioc` |
-| Stav / rozhodnutí | completed / archive |
+
 | Vytvořeno | 2026-11-07 11:56:22 UTC |
 | Parent | Nová implementace; technické kontrakty [02](../r0-20261107-114016z-order-lifecycle/README.md), [01](../r0-20261107-114016z-validation-harness/README.md); QI 04 a maker 03 dosud nezměřeny |
 | Baseline | No-trade; sekundárně vlastní fixní passive QI comparator (pokud train dovolí ekonomický test) |

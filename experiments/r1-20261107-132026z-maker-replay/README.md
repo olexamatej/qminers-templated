@@ -1,5 +1,20 @@
 # Standard-protocol replay of the 422k market maker
 
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
+
+| Běh | Kandidát | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T132255545668Z-9f94665fc5e1](../runs/20261107T132255545668Z-9f94665fc5e1/outcome.json) | r1-20261107-132026z-maker-replay-zero | 362e8208 / train | Dokončeno | 0 | 0 | 0 |
+| [20261107T132307761848Z-5d55461aa6db](../runs/20261107T132307761848Z-5d55461aa6db/outcome.json) | r1-20261107-132026z-maker-replay-maker | 362e8208 / train | Dokončeno | 245851 | 899 | 0 |
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
+
 Status: completed / archive (reproduction, no strategy changes). Branch: `experiments/r1-20261107-132026z-maker-replay`.
 Created 2026-11-07 UTC. Parent: [market-maker audit](../r1-20261107-123100z-inventory-mm-audit/README.md).
 
