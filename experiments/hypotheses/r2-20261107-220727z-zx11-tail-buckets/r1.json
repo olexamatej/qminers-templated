@@ -1,0 +1,11 @@
+{
+  "based_on_runs": [],
+  "change_reason": null,
+  "claim": "Zx11: seven signed forecast buckets with matured robust online means improve take quality over original scalar tail calibration.",
+  "created_utc": "2026-11-07T22:09:55.030885+00:00",
+  "id": "r2-20261107-220727z-zx11-tail-buckets",
+  "parent": null,
+  "rationale": "Original architecture source was not found in the suggested wiki; user explicitly authorized own definitions. Use original HB8 after Zx10 rejection. Bins are a new preregistered design, not attributed to the missing source. Change take calibration only, keep hurdle .9 and passive forecast untouched.",
+  "revision": 1,
+  "success_criterion": "PnL at least +1%, >=4/5 positive deltas, no higher penalty or worse worst fold; drawdown worsening>5% is risk tradeoff. Also higher aggregate net IOC1s VW markout, >=20 matured IOC matches/>=1000 lots in each batch. Two remote five-fold batches, no sweep. Fixed original control and bucket candidate use identical evaluator/environment."
+}
