@@ -236,3 +236,21 @@ Frozen [final/regime_ifj_joint3.py](final/regime_ifj_joint3.py), SHA-256 `0e235c
 | UTC / attempt | Member / model / effort | Action | Result |
 | --- | --- | --- | --- |
 | 2026-11-07 22:56–22:59 / round 4 | LufyCZ / claude-opus-5-5 / xhigh | 19 configs on runner WF and full tape split early/late; freeze and CLI check | Selected 490519 full / 180773 WF |
+
+### Rounds 5–6 (user request 22:59 UTC: 5 more minutes)
+
+Same rule; picks must exceed the previous min-gain.
+- **Round 5** (18 configs; [cfg_joint5.json](results/cfg_joint5.json)): refined the wild sub-state and combined it with the other eligible round-4 knobs. A stricter calm-state take margin (`TAKE_TH` 0.45 → 0.5, IFJ 0.4) helps on top of the volatile changes.
+- **Round 6** edge check ([cfg_joint6.json](results/cfg_joint6.json)): calm 0.55/0.6 loses −2.8k/−4.1k on the late half, so 0.5 is the upper edge. Calm 0.5 + HB25 0.9 is selected by a narrow margin over calm 0.5 alone (min-gain +5425 vs +5237).
+
+| Config | dEarly | dLate | dWF | Full tape | WF (folds) | Penalty |
+| --- | ---: | ---: | ---: | ---: | --- | ---: |
+| round 4 (re-measured) | +4126 | +6294 | +5129 | 490519 | 180773 | 817 |
+| calm 0.5 (frozen [final/regime_ifj_joint4.py](final/regime_ifj_joint4.py), `f4c292d5…f933`, CLI 492391.83) | +5313 | +6980 | +5237 | 492392 | 180881 | 618 |
+| **selected: calm 0.5 + HB25 0.9** | +5425 | +7594 | +5662 | **493118** | **181306** | 618 |
+
+Frozen [final/regime_ifj_joint5.py](final/regime_ifj_joint5.py) is byte-identical to its runner upload (see [joint6_runner.jsonl](results/joint6_runner.jsonl)). Final settings vs IFJ jumpk2: `TAKE_TH` 0.5 (0.4), `TAKE_TH_G` 0.2 (0.1), `VT_COOL_US` 0 (50 ms), HB25 trigger 0.9 within 50 ms while gated, wild sub-state vol > 3 → margin 0.1. Gain over IFJ: +2.7 % full tape, +3.2 % WF. Every check uses the explored public tape. Not in `active.json`; no submission.
+
+| UTC / attempt | Member / model / effort | Action | Result |
+| --- | --- | --- | --- |
+| 2026-11-07 23:00–23:04 / rounds 5–6 | LufyCZ / claude-opus-5-5 / xhigh | 18 + 4 configs on runner WF and full tape split early/late; freeze and CLI check | Selected 493118 full / 181306 WF |
