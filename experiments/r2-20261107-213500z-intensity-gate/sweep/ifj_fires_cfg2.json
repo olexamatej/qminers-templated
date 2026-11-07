@@ -1,0 +1,5 @@
+[
+ {"name": "m2_w500k_i07_th16", "params": {"TI_MODE": 2, "TI_WIN_US": 500000, "TI_IMB": 0.7, "TI_TH": 16.0, "TI_HOLD_US": 0}},
+ {"name": "m2_w500k_i07_th16_slow10s", "params": {"TI_MODE": 2, "TI_WIN_US": 500000, "TI_IMB": 0.7, "TI_TH": 16.0, "TI_SLOW_US": 10000000, "TI_HOLD_US": 0}},
+ {"name": "m2_w500k_i07_th12_slow10s", "params": {"TI_MODE": 2, "TI_WIN_US": 500000, "TI_IMB": 0.7, "TI_TH": 12.0, "TI_SLOW_US": 10000000, "TI_HOLD_US": 0}}
+]

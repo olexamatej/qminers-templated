@@ -100,13 +100,14 @@ class InsertFairMM(BaseStrategy):
     VG_WIN_US = 2_000_000
     VG_TH = 1.5
     VG_HOLD_US = 0
-    # ---- trade-intensity gate (TI_MODE 0 -> unchanged; r2-20261107-213500z-intensity-gate) ----
+    # ---- trade-intensity gate (frozen best of sweep r2-20261107-213500z-intensity-gate: remote 173238,
+    # fold run 20261107T215444784913Z-1efc578960b1; TI_MODE 0 restores byte-equivalent IFJ = 173027) ----
     # Fast window of market-aggressor lots vs the EWMA of the same rate; burst-relative, not raw flow.
-    TI_MODE = 0               # 0 off; 1 pull both sides; 2 pull only the side being hit
+    TI_MODE = 2               # 0 off; 1 pull both sides; 2 pull only the side being hit
     TI_WIN_US = 500_000       # trailing window for aggressive lots (fast leg of the ratio)
     TI_SLOW_US = 30_000_000   # half-life of the slow trailing rate (EWMA of lots/us)
-    TI_TH = 5.0               # trigger while fast_rate / slow_rate > this
-    TI_IMB = 0.7              # mode 2: min one-sided share of window volume to pick the pulled side
+    TI_TH = 16.0              # trigger while fast_rate / slow_rate > this
+    TI_IMB = 0.8              # mode 2: min one-sided share of window volume to pick the pulled side
     TI_HOLD_US = 0            # keep the pull this long after the last trigger
     # ---- jump sniper / guard
     SNIPE = 0

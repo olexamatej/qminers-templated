@@ -23,7 +23,7 @@ Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky t
 | Parents | [hb5-vol-extension](../r2-20261107-202500z-hb5-vol-extension/README.md) (original baseline); [insert-fair-jump-mm](../r2-20261107-205200z-insert-fair-jump-mm/README.md) (IFJ — current baseline after team pivot 21:40 UTC); shock-guard (`experiments/r2-20261107-201000z-shock-guard` branch, remote 111129) |
 | Baseline | IFJ [strategies/insert_fair_mm.py](../../strategies/insert_fair_mm.py): remote walk-forward **173027** (31808 / 52505 / 40641 / 23242 / 24831, penalty 250). Historical r2vol EDGE2 1.0: 103573 (29510 / 24763 / 13214 / 17586 / 18500) |
 | Experimental code | `strategy_r2vol.py` (history) and `strategy_ifj.py` (current) in this directory on the experiment branch |
-| Decision | pending |
+| Decision | **IFJ: adopt gated defaults (173238, +211); r2vol: negative (history).** Not a submission decision — promotion only. |
 
 ## 1. Hypothesis
 
@@ -57,11 +57,31 @@ Reference EDGE2 1.0 = 103573. Stage 0: `parity_off` (`{}`, TI off, EDGE2 left at
 
 (*0.5 s/12 row is the fire-count reference.) Monotone pattern: PnL increases with `TI_TH` toward the no-gate value from below — every active gate setting lost money; low thresholds (gate open 13 % of updates) were worst (73982). Best 103822 fails the selection rule (only 3/5 folds above reference folds). **r2vol verdict: negative — aggressive-burst pull costs more spread capture than adverse-fill avoidance on this baseline.**
 
-### 3.2 IFJ (current baseline)
+### 3.2 IFJ (current baseline) — positive: +211 (173238 vs 173027)
 
-Parity: `ifj_parity` (`{}`) = 173027 — exact.
+Parity: `ifj_parity` (`{}` on the default-off port) = 173027 exact, folds byte-identical — the TI code path is inert when off.
 
-Stage 1 (35 configs, `sweep/ifj_stage1_remote.jsonl`): pending / table filled below after sweep.
+47 remote configs (stage 1: 35, `ifj_stage1_remote.jsonl`; stage 2: 11 near-zero-cost corner, `ifj_stage2_remote.jsonl`; stage 3: 10 th16-neighborhood, `ifj_stage3_remote.jsonl`). Reference folds 31808 / 52505 / 40641 / 23242 / 24831, total 173027, penalty 250.
+
+| Config (mode / win / imb / th / hold, slow 30 s) | Total | Δ | Folds ≥ ref | Penalty |
+| --- | --- | --- | --- | --- |
+| **2 / 0.5 s / 0.8 / 16 / 0 (frozen)** | **173238** | **+211** | **5/5** | 250 |
+| 2 / 0.5 s / 0.8 / 14 / 0 | 173238 | +211 | 5/5 | 250 |
+| 2 / 0.5 s / 0.7 / 16 / 0 | 173169 | +142 | 4/5 | 250 |
+| 2 / 0.5 s / 0.7 / 14 / 0 | 173147 | +120 | 3/5 | 250 |
+| 2 / 0.5 s / 0.8 / 12 / 0 | 173097 | +70 | 4/5 | 250 |
+| 2 / 0.5 s / 0.6 / 16 / 0 | 173083 | +56 | 4/5 | 250 |
+| 2 / 0.5 s / 0.7 / 16 / 0, slow 10 s | 173083 | +56 | 5/5 | 250 |
+| 2 / 0.5 s / 0.7 / 12 / 0 | 173075 | +48 | 3/5 | 250 |
+| 1 / 0.5 s / – / 12 / 0 | 172423 | −604 | 2/5 | 250 |
+| 2 / 0.5 s / 0.7 / 5 / 0 | 172603 | −424 | 0/5 | 250 |
+| 1 / 0.2 s / – / 3 / 0 | 143891 | −29136 | 0/5 | — |
+
+Structure of the result: PnL rises monotonically with `TI_TH` toward parity from below at low thresholds (an open gate taxes spread capture), but at `TI_TH` 14–16 with one-sided pull (mode 2, `TI_IMB` 0.8) a **rare** burst veto (34 activations / 0.6 % of validation updates with th 16; 57 / 0.8 % at th 12) flips above parity. The winning region is a plateau: th ∈ {14, 16} × imb ∈ {0.7, 0.8} × slow ∈ {20 s, 30 s} all sit at or above +56, and th14/imb0.8 and th16/imb0.8 select the identical event set (equal totals). Both pull-all (mode 1) and long holds (`TI_HOLD_US` ≥ 0.5 s) are consistently negative — the value is in the fast, one-sided veto, not in general risk-off.
+
+Honesty notes: +211 is +0.12 % of parity — small; the runner is deterministic so this is tape-specific, and it is *not* evidence it repeats on validation/test. Selection rule satisfied on the train walk-forward (≥ 4/5 folds above reference folds — 5/5 here, penalty 250 ≤ 2250, plateau neighbours also above). Stage-2/3 were run only in the near-off corner the stage-1 gradient pointed to; no validation/test data was opened.
+
+Frozen constants in `strategy_ifj.py` (defaults): `TI_MODE 2, TI_WIN_US 500_000, TI_SLOW_US 30_000_000, TI_TH 16.0, TI_IMB 0.8, TI_HOLD_US 0`. Fold run `20261107T215444784913Z-1efc578960b1`; frozen-file confirmation run recorded in `sweep/ifj_frozen_remote.jsonl`.
 
 ## Progress
 
@@ -69,4 +89,5 @@ Stage 1 (35 configs, `sweep/ifj_stage1_remote.jsonl`): pending / table filled be
 | --- | --- | --- | --- |
 | 2026-11-07 21:35 | Padias / claude-opus-5-5 / high | Registration | not run |
 | 2026-11-07 21:38 | Padias / metacentrum/nvidia/Qwen3.8-Flash-Next-NVFP4 / medium | r2vol gate implemented, stage0 + stage1 sweep (38 runs) | negative: best 103822 vs 103573, 3/5 folds |
-| 2026-11-07 21:45 | Padias / metacentrum/nvidia/Qwen3.8-Flash-Next-NVFP4 / medium | Pivot 2: ported gate to IFJ, parity 173027 exact, IFJ stage1 sweep | see §3.2 |
+| 2026-11-07 21:45 | Padias / metacentrum/nvidia/Qwen3.8-Flash-Next-NVFP4 / medium | Pivot 2: ported gate to IFJ, parity 173027 exact, IFJ stage1 sweep (35) | all ≤ parity, gradient toward rare-veto corner |
+| 2026-11-07 22:55 | Padias / metacentrum/nvidia/Qwen3.8-Flash-Next-NVFP4 / medium | IFJ stage2 (11) + stage3 (10) near-off corner | **mode 2, win 0.5 s, imb 0.8, th 16: 173238 (+211), 5/5 folds, penalty 250 — frozen** |
