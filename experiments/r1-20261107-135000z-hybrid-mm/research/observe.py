@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from harness import DATA, TRAIN_END_US  # noqa: E402
+from harness import DATA, TRAIN_END_US, FULL_END_US  # noqa: E402
 
 from simulator import main as cli  # noqa: E402
 from simulator.simulator import ExchangeSimulator, SimulationConfig  # noqa: E402
@@ -73,7 +73,7 @@ def main():
                               position_breach_penalty_per_second=cli.POSITION_BREACH_PENALTY_PER_SECOND,
                               order_accept_delay_ms=cli.ORDER_ACCEPT_DELAY_MS)
     sim = ExchangeSimulator(strategy=strat, config=config)
-    sim.run(DATA, end_us=TRAIN_END_US)
+    sim.run(DATA, end_us=FULL_END_US if len(sys.argv) > 2 and sys.argv[2] == 'full' else TRAIN_END_US)
     arr = np.array(strat.rows, dtype=np.int64)
     np.savez_compressed(out, data=arr, columns=np.array(
         'ts bid ask bq aq bq2 aq2 nb na bv sv bpx spx ntr'.split()))

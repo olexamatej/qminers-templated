@@ -57,6 +57,15 @@ class HybridMarketMaker(BaseStrategy):
     COEF = (0.1038, 0.2379, -0.1632, -0.0889, 0.4016, 0.4870, -0.0075, -0.1505, -0.0002, -0.0020, 0.0055,
             0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
     INTERCEPT = 0.0
+    # Fill-conditional markout models (spread 1): quote a side at the touch only if the predicted
+    # markout of a passive fill there clears FTH_INC / FTH_RED, else one tick behind.
+    FILL_MODE = False
+    COEF_FB = None
+    INT_FB = 0.0
+    COEF_FA = None
+    INT_FA = 0.0
+    FTH_INC = 0.0
+    FTH_RED = 0.0
     COEF2 = None              # optional second-horizon forecast on the same features
     INTERCEPT2 = 0.0
     FAIR_K2 = 0.0
@@ -93,6 +102,9 @@ class HybridMarketMaker(BaseStrategy):
         self.unwind_id = None
         self.pred = 0.0
         self.pred2 = 0.0
+        self.x = ()
+        self.mb = 0.0
+        self.ma = 0.0
         self.last_take_us = -10**18
         # trade-flow events: parallel lists (ts, cumulative signed flow, cumulative volume), sentinel first
         self.ev_t = [-1]
@@ -195,6 +207,7 @@ class HybridMarketMaker(BaseStrategy):
              qid, ni, tanh(fsum[1] / 500.0), tanh(fsum[3] / 2000.0), log1p(vol1s), tsl,
              self.last_dir, self.last_dir / (1.0 + tsl), qi * f1s, 1.0 if spread > 1 else 0.0,
              log1p(bq), log1p(aq), lags[0], lags[1])
+        self.x = x
         p = self.INTERCEPT
         for c, xi in zip(self.COEF, x):
             if c:
@@ -295,6 +308,18 @@ class HybridMarketMaker(BaseStrategy):
         sell = max(b1 + 1, a1 - self.MAX_IMPROVE, ceil(fair + es))
         if sell > a1 + self.MAX_DEPTH:
             sell = 0
+        if self.FILL_MODE and spread == 1:
+            x = self.x
+            mb = self.INT_FB
+            for c, xi in zip(self.COEF_FB, x):
+                mb += c * xi
+            ma = self.INT_FA
+            for c, xi in zip(self.COEF_FA, x):
+                ma += c * xi
+            self.mb = mb
+            self.ma = ma
+            buy = b1 if mb >= (self.FTH_RED if self.inv < 0 else self.FTH_INC) else b1 - 1
+            sell = a1 if ma >= (self.FTH_RED if self.inv > 0 else self.FTH_INC) else a1 + 1
         if self.PULL_TH:
             if pred < -self.PULL_TH:
                 buy = 0
