@@ -1,0 +1,7 @@
+{
+  "claim": "Tracking our exact FIFO queue position from the order-level snapshot and quoting/cancelling by the expected value of the fill at that position (spread capture minus adverse selection, given lots ahead, touch depletion rate and L1 imbalance) beats the Round 2 reference, standalone and as an overlay on hb5_r2ref / hb5_r2vol.",
+  "id": "r2-20261107-201000z-queue-value-mm",
+  "rationale": "Touch queues are 1100-1250 lots and existing makers ignore their own position inside them. Measured structure (tools/probe.py, train only): joining a freshly formed touch (<50 lots ahead) fills in 0.24 s with 65% probability, behind >1700 lots in 0.68 s with 53%, so deep slots are slow rather than unlikely; level depletion is 87% cancels. If deep/stale positions are the adverse ones, dropping or shrinking exactly those slots should raise PnL. No candidate published: the rule never improved either reference (remote best 103070 vs 103573 with EDGE2 1.0; local best 32628 vs 32702.87), deficiency monotone in how often it fires, so the decision is archive and queue position appears to add no information beyond the existing forecast, edge and volatility-gate rules.",
+  "revision": 1,
+  "success_criterion": "Remote expanding walk-forward aggregate above 103573 with >=4/5 positive folds and penalty <= 103573-run penalty + 2000 (locally, above 32702.87 with the same shape). params {} must reproduce the host reference fold for fold. No configuration met it; not promoted."
+}

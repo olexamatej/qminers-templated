@@ -64,7 +64,7 @@ class HybridTakeReplace(BaseStrategy):
     ORDER_SIZE = 200
     MAX_ORDERS = 5
     EDGE = 0.15
-    EDGE2 = 0.5
+    EDGE2 = 1.0   # frozen: the R2 wide-spread edge (teammate's hb5-vol-extension finding) is the best value measured here too
     QI_SCALE = 1.0
     MAX_IMPROVE = 1
     MAX_DEPTH = 2
@@ -144,7 +144,7 @@ class HybridTakeReplace(BaseStrategy):
     # P(fill) = exp(-lots_ahead / QEV_A_SCALE), capture = side*(fair - price) + QEV_CAP_HALF and
     # adverse = QEV_ADV * (1 + QEV_ADV_ASYM * max(0, -side*qi)). Expected wait = lots_ahead / (EWMA touch
     # depletion rate). All quantities are online/causal and computed in the quoting path (features untouched).
-    QEV = 0                   # bit 1: step back / drop a touch quote whose own queue EV is bad
+    QEV = 0                   # frozen OFF: no queue-EV setting beat the baseline (see README section 3). bit 1: step back / drop a touch quote whose own queue EV is bad
                               # bit 2: pull a behind-the-touch quote to the touch when a fresh join scores well
                               # bit 4: shrink (modify) a bad-EV touch quote instead of giving up its queue slot
     QEV_A_SCALE = 900.0       # lots ahead at which P(fill before break) falls to 1/e
