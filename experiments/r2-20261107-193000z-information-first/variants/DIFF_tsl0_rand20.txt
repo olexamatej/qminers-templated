@@ -1,0 +1,11 @@
+149a150,151
+>     RAND_P = 0.2              # 0 = off; deterministic market-independent edge widening
+>     RAND_BLOCK_US = 1_000_000
+412a415,421
+>                 eb += self.VOL_EDGE
+>                 es += self.VOL_EDGE
+>         if self.RAND_P > 0:
+>             block = now // self.RAND_BLOCK_US
+>             h = ((block * 2654435761) + 12345) % 4294967296
+>             active = h / 4294967296 < self.RAND_P
+>             if active:

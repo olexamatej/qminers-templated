@@ -1,0 +1,438 @@
+{
+  "baseline": "20261107T212646124010Z-9591332bf28c",
+  "context": {
+    "account_mode": "flat-cold-start-market-history-eof-drain-v1",
+    "backend": "simulator._engine_native",
+    "dataset": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+    "environment": {
+      "implementation": "CPython",
+      "packages": {
+        "annotated-types": "0.8.0",
+        "blinker": "1.9.0",
+        "certifi": "2026.10.23",
+        "charset-normalizer": "3.5.2",
+        "click": "8.5.0",
+        "cloudpickle": "3.1.2",
+        "comm": "0.2.3",
+        "cython": "3.3.1",
+        "dash": "4.5.0",
+        "flask": "3.1.3",
+        "idna": "3.20",
+        "importlib-metadata": "10.1.0",
+        "itsdangerous": "2.2.0",
+        "janus": "2.0.0",
+        "jinja2": "3.1.6",
+        "joblib": "1.6.0",
+        "markupsafe": "3.0.4",
+        "narwhals": "2.28.0",
+        "nest-asyncio": "1.6.0",
+        "numpy": "2.5.4",
+        "orjson": "3.13.0",
+        "packaging": "26.3",
+        "pandas": "3.0.6",
+        "plotly": "6.9.0",
+        "plotly-resampler": "0.11.1",
+        "pydantic": "2.14.3",
+        "pydantic-core": "2.50.4",
+        "pydantic_core": "2.50.4",
+        "python-dateutil": "4.0.0",
+        "pytz": "2026.6",
+        "requests": "2.34.2",
+        "retrying": "1.4.2",
+        "scikit-learn": "1.9.1",
+        "scipy": "1.18.1",
+        "setuptools": "84.2.1",
+        "threadpoolctl": "3.8.0",
+        "tsdownsample": "0.1.5.1",
+        "typing-extensions": "4.16.0",
+        "typing-inspection": "0.4.5",
+        "tzdata": "2026.6",
+        "urllib3": "2.8.0",
+        "werkzeug": "3.1.9",
+        "zipp": "4.1.2"
+      },
+      "python": "3.13.18"
+    },
+    "execution_config": {
+      "book_delta_log_path": null,
+      "event_log_path": null,
+      "max_position": 100,
+      "max_potential_position": 1000,
+      "min_log_level": "INFO",
+      "order_accept_delay_ms": 5,
+      "position_breach_penalty_per_second": 10000.0,
+      "progress_fd": 2,
+      "public_depth": 20,
+      "run_log_path": null,
+      "show_progress": false,
+      "trade_log_path": null
+    },
+    "execution_source": {
+      "build_native.py": "ec30d473878208719b91cee904950be3961db71e40aa954fd93269411cfe32f6",
+      "experiment.py": "4d05c3fbc6bbf4caa63897a82b3441b2e16a0c881e03c9fdfa065ebf346580e3",
+      "experiment_tools/cache.py": "ebb69a9322c7da2a92ea1a1a816c95091381c6fefde5e323e08c181f7d8c3aee",
+      "experiment_tools/evaluation.py": "fda4375cd4064314feb7b6409dae66a1aa243751da557c39931d7fb12d8c8cf5",
+      "experiment_tools/execution_observer.py": "eaa95c4d07af37e4bc569f1d66d7db1346945191f91d14d28c59a3f468b1cfed",
+      "experiment_tools/forecast_observer.py": "964ec51239e21403dd97dd2667eba006a0b193e569bc2b7ba0e25435311f09d6",
+      "experiment_tools/hb25.py": "e79435d4388a159596f19ae049ed3199d953e0eead2daef99b72e70495b9f873",
+      "experiment_tools/hb8.py": "92dc4a6573319710e40b370729813674fe82223bd0a2b5ce63bdb19853f124ea",
+      "experiment_tools/runner.py": "7eea37eaf300d0687d171ecfb9d42722934b773b5f6290bd6d34bdb725e36255",
+      "experiment_tools/time_splits.py": "9f9ba2c840e5597439890f56727f778994372f424fcd5f7825dd0936e2e361a9",
+      "experiment_tools/yx_policy.py": "3bbcbedde8d9548e9c0a5af1a3ba07b11016e59f69c9381f192a87739040d61c",
+      "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+      "simulator/_engine_native.pxd": "524c7b522cf3689102997ba358b81210df1c58cccacd25cc2a40d53bfc061cbf",
+      "simulator/_engine_native_helpers.pxi": "f343bc86b2b1861be1484033a422cb71ab7f1ea6263275c558a05c9b4fec64f8",
+      "simulator/_models_native.pxd": "3f31d27a5304bf2e83c48e41376ccede014c7c7273e180b2998d048508d100aa",
+      "simulator/_strategy_native.pyx": "8b7513fc82d17d6175853e4a8431fe7f74dc7def85e05ce56630d6b57e04c3e6",
+      "simulator/_trend_native.pyx": "27e255e81c360be22eddbf877508c9b2c0958e9a48ebbc31bd1c08e22ee5272f",
+      "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+      "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+      "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+      "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+      "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5"
+    },
+    "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+    "protocol": "expanding-walk-forward-v1"
+  },
+  "rows": [
+    {
+      "actual_end_us": null,
+      "candidate": "r2-20261107-204823z-yx2-measurement-contract-T2-hb5-r2ref",
+      "delta_pnl": 0.0,
+      "fit": "fixed",
+      "folds": [
+        {
+          "delta_pnl": 0.0,
+          "fold": 1,
+          "pnl": 10965.0
+        },
+        {
+          "delta_pnl": 0.0,
+          "fold": 2,
+          "pnl": -6103.0
+        },
+        {
+          "delta_pnl": 0.0,
+          "fold": 3,
+          "pnl": 3048.87
+        },
+        {
+          "delta_pnl": 0.0,
+          "fold": 4,
+          "pnl": 10992.0
+        },
+        {
+          "delta_pnl": 0.0,
+          "fold": 5,
+          "pnl": 13800.0
+        }
+      ],
+      "metrics": {
+        "breach_penalty": 395.13,
+        "drawdown_sampled": 15795.0,
+        "fills": 3696,
+        "pnl": 32702.87,
+        "pnl_per_second": 14.534609153741766,
+        "traded_volume": 243036,
+        "worst_fold_pnl": -6103.0
+      },
+      "params": {},
+      "run": "20261107T212646124010Z-9591332bf28c",
+      "runtime_seconds": 10.22144667012617
+    },
+    {
+      "actual_end_us": null,
+      "candidate": "r2-20261107-204823z-yx35-conditional-capacity-T2-02",
+      "delta_pnl": -23743.87,
+      "fit": "yx-policy-v1",
+      "folds": [
+        {
+          "delta_pnl": 2699.0,
+          "fold": 1,
+          "pnl": 13664.0
+        },
+        {
+          "delta_pnl": -13306.0,
+          "fold": 2,
+          "pnl": -19409.0
+        },
+        {
+          "delta_pnl": -12777.869999999999,
+          "fold": 3,
+          "pnl": -9729.0
+        },
+        {
+          "delta_pnl": -916.0,
+          "fold": 4,
+          "pnl": 10076.0
+        },
+        {
+          "delta_pnl": 557.0,
+          "fold": 5,
+          "pnl": 14357.0
+        }
+      ],
+      "metrics": {
+        "breach_penalty": 0.0,
+        "drawdown_sampled": 32129.0,
+        "fills": 4400,
+        "pnl": 8959.0,
+        "pnl_per_second": 3.9817778503346184,
+        "traded_volume": 399884,
+        "worst_fold_pnl": -19409.0
+      },
+      "params": {
+        "BAND": 75,
+        "DRIVER": "vol",
+        "FAMILY": "capacity"
+      },
+      "run": "20261107T213058391313Z-b0e4888c33d3",
+      "runtime_seconds": 11.719264856074005
+    },
+    {
+      "actual_end_us": null,
+      "candidate": "r2-20261107-204823z-yx35-conditional-capacity-T2-01",
+      "delta_pnl": -9920.869999999999,
+      "fit": "yx-policy-v1",
+      "folds": [
+        {
+          "delta_pnl": 2820.0,
+          "fold": 1,
+          "pnl": 13785.0
+        },
+        {
+          "delta_pnl": -2330.0,
+          "fold": 2,
+          "pnl": -8433.0
+        },
+        {
+          "delta_pnl": -9223.869999999999,
+          "fold": 3,
+          "pnl": -6175.0
+        },
+        {
+          "delta_pnl": -1428.0,
+          "fold": 4,
+          "pnl": 9564.0
+        },
+        {
+          "delta_pnl": 241.0,
+          "fold": 5,
+          "pnl": 14041.0
+        }
+      ],
+      "metrics": {
+        "breach_penalty": 0.0,
+        "drawdown_sampled": 20438.0,
+        "fills": 4322,
+        "pnl": 22782.0,
+        "pnl_per_second": 10.12533351783941,
+        "traded_volume": 363320,
+        "worst_fold_pnl": -8433.0
+      },
+      "params": {
+        "BAND": 50,
+        "DRIVER": "vol",
+        "FAMILY": "capacity"
+      },
+      "run": "20261107T213058447716Z-004461875c2f",
+      "runtime_seconds": 11.96522067207843
+    },
+    {
+      "actual_end_us": null,
+      "candidate": "r2-20261107-204823z-yx35-conditional-capacity-T2-04",
+      "delta_pnl": -25689.87,
+      "fit": "yx-policy-v1",
+      "folds": [
+        {
+          "delta_pnl": 2947.0,
+          "fold": 1,
+          "pnl": 13912.0
+        },
+        {
+          "delta_pnl": -16256.0,
+          "fold": 2,
+          "pnl": -22359.0
+        },
+        {
+          "delta_pnl": -12565.869999999999,
+          "fold": 3,
+          "pnl": -9517.0
+        },
+        {
+          "delta_pnl": -614.0,
+          "fold": 4,
+          "pnl": 10378.0
+        },
+        {
+          "delta_pnl": 799.0,
+          "fold": 5,
+          "pnl": 14599.0
+        }
+      ],
+      "metrics": {
+        "breach_penalty": 0.0,
+        "drawdown_sampled": 35425.0,
+        "fills": 4545,
+        "pnl": 7013.0,
+        "pnl_per_second": 3.1168889456855315,
+        "traded_volume": 410913,
+        "worst_fold_pnl": -22359.0
+      },
+      "params": {
+        "BAND": 75,
+        "DRIVER": "drift",
+        "FAMILY": "capacity"
+      },
+      "run": "20261107T213111067689Z-c7c27337d183",
+      "runtime_seconds": 12.432887376984581
+    },
+    {
+      "actual_end_us": null,
+      "candidate": "r2-20261107-204823z-yx35-conditional-capacity-T2-03",
+      "delta_pnl": -12456.869999999999,
+      "fit": "yx-policy-v1",
+      "folds": [
+        {
+          "delta_pnl": 2915.0,
+          "fold": 1,
+          "pnl": 13880.0
+        },
+        {
+          "delta_pnl": -7060.0,
+          "fold": 2,
+          "pnl": -13163.0
+        },
+        {
+          "delta_pnl": -7446.87,
+          "fold": 3,
+          "pnl": -4398.0
+        },
+        {
+          "delta_pnl": -919.0,
+          "fold": 4,
+          "pnl": 10073.0
+        },
+        {
+          "delta_pnl": 54.0,
+          "fold": 5,
+          "pnl": 13854.0
+        }
+      ],
+      "metrics": {
+        "breach_penalty": 0.0,
+        "drawdown_sampled": 26106.0,
+        "fills": 4464,
+        "pnl": 20246.0,
+        "pnl_per_second": 8.998222386189829,
+        "traded_volume": 386106,
+        "worst_fold_pnl": -13163.0
+      },
+      "params": {
+        "BAND": 50,
+        "DRIVER": "drift",
+        "FAMILY": "capacity"
+      },
+      "run": "20261107T213111068212Z-46eb85f4909d",
+      "runtime_seconds": 12.503929131897166
+    },
+    {
+      "actual_end_us": null,
+      "candidate": "r2-20261107-204823z-yx35-conditional-capacity-T2-05",
+      "delta_pnl": -41055.869999999995,
+      "fit": "yx-policy-v1",
+      "folds": [
+        {
+          "delta_pnl": 1984.0,
+          "fold": 1,
+          "pnl": 12949.0
+        },
+        {
+          "delta_pnl": -24053.0,
+          "fold": 2,
+          "pnl": -30156.0
+        },
+        {
+          "delta_pnl": -18265.87,
+          "fold": 3,
+          "pnl": -15217.0
+        },
+        {
+          "delta_pnl": 213.0,
+          "fold": 4,
+          "pnl": 11205.0
+        },
+        {
+          "delta_pnl": -934.0,
+          "fold": 5,
+          "pnl": 12866.0
+        }
+      ],
+      "metrics": {
+        "breach_penalty": 0.0,
+        "drawdown_sampled": 43067.0,
+        "fills": 4848,
+        "pnl": -8353.0,
+        "pnl_per_second": -3.712444512093433,
+        "traded_volume": 406824,
+        "worst_fold_pnl": -30156.0
+      },
+      "params": {
+        "BAND": 50,
+        "DRIVER": "confidence",
+        "FAMILY": "capacity"
+      },
+      "run": "20261107T213111956813Z-fbed111ab7d2",
+      "runtime_seconds": 12.333348311949521
+    },
+    {
+      "actual_end_us": null,
+      "candidate": "r2-20261107-204823z-yx35-conditional-capacity-T2-06",
+      "delta_pnl": -38143.869999999995,
+      "fit": "yx-policy-v1",
+      "folds": [
+        {
+          "delta_pnl": 2544.0,
+          "fold": 1,
+          "pnl": 13509.0
+        },
+        {
+          "delta_pnl": -24460.0,
+          "fold": 2,
+          "pnl": -30563.0
+        },
+        {
+          "delta_pnl": -17291.87,
+          "fold": 3,
+          "pnl": -14243.0
+        },
+        {
+          "delta_pnl": 443.0,
+          "fold": 4,
+          "pnl": 11435.0
+        },
+        {
+          "delta_pnl": 621.0,
+          "fold": 5,
+          "pnl": 14421.0
+        }
+      ],
+      "metrics": {
+        "breach_penalty": 0.0,
+        "drawdown_sampled": 43471.0,
+        "fills": 5089,
+        "pnl": -5441.0,
+        "pnl_per_second": -2.4182222662876054,
+        "traded_volume": 420720,
+        "worst_fold_pnl": -30563.0
+      },
+      "params": {
+        "BAND": 75,
+        "DRIVER": "confidence",
+        "FAMILY": "capacity"
+      },
+      "run": "20261107T213112198560Z-7b5cd76ec796",
+      "runtime_seconds": 12.481451587053016
+    }
+  ]
+}

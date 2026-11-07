@@ -1,0 +1,76 @@
+# Yx18 — pending-risk — nepotvrdené
+
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Kdo / model / reasoning effort: LufyCZ · gpt-6-astra · xhigh.
+
+Stav práce přebíráme z [evidence kampaně](../../research/yx_20261107/runtime.json).
+
+| Fáze | Stav |
+| --- | --- |
+| Příprava | [Hotovo](../../research/yx_20261107/tranche2-queue.json) |
+| Měření | [Hotovo](README.md) |
+| Vyhodnocení | [Hotovo](README.md) |
+| Začlenění | [Začleněno](../../research/yx_20261107/tranche2-ranking.json) |
+
+Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
+
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL celkem (Σ u foldů) | Vzorkovaný propad | Pokuta | Protokol / fit / plán | Skórovaný čas / účty | PnL průměr na fold | PnL / min | Full-tape PnL | PnL jednotlivých foldů |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | ---: | ---: | --- | --- |
+| [20261107T212949116873Z-9344fd313c48](../runs/20261107T212949116873Z-9344fd313c48/outcome.json) | r2-20261107-204823z-yx18-pending-risk-T2-01 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train | Dokončeno | -15915 | 44388 | 0 | expanding-walk-forward-v1 / fit=yx-policy-v1 / plan=4f4e3444d667 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | -3183 | -424.4 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 11605.0; F2: -35072.0; F3: -15825.0; F4: 9163.0; F5: 14214.0 |
+| [20261107T212949376590Z-c82a85283e04](../runs/20261107T212949376590Z-c82a85283e04/outcome.json) | r2-20261107-204823z-yx18-pending-risk-T2-02 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train | Dokončeno | -3650 | 43588 | 0 | expanding-walk-forward-v1 / fit=yx-policy-v1 / plan=4f4e3444d667 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | -730 | -97.3333 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 14331.0; F2: -29949.0; F3: -13420.0; F4: 10560.0; F5: 14828.0 |
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. PnL celkem je součet foldů, nikoli jejich průměr. PnL/min je popisná normalizace, nikoli extrapolace na celou pásku. Stejný plán sám nestačí: srovnatelnost zdrojů, prostředí a nastavení ověřuje `experiment.py compare`. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
+
+| Field | Value |
+| --- | --- |
+| ID / round | r2-20261107-204823z-yx18-pending-risk / 2 |
+| Member / model / effort | LufyCZ / gpt-6-astra / xhigh |
+| Created | 2026-11-07T20:48:23.639021+00:00 |
+| Branch | experiments/r2-20261107-204823z-yx2-measurement-contract (shared first-tranche implementation; each family keeps its own immutable identity) |
+| Parent / scope | [Campaign contract](../../research/yx_20261107/README.md); HB5/HB8 are controls, independent probe where stated |
+
+## 1. Hypothesis
+
+Waiting for cancel confirmation or retaining safe orders improves on cancel-and-use-current-free-room because delayed reservation release changes churn and opportunity cost.
+
+>=1% aggregate improvement using abs(parent PnL), >=4/5 positive paired fold deltas, no higher penalty, no worse worst fold. >5% sampled drawdown deterioration is an explicit tradeoff. Report HB5/HB8 and HB5-R2ref independently; passing isolated probe does not authorize promotion.
+
+## 2. Mechanism and declared design
+
+retain vs wait-confirmation,2 new; partial cancel-and-use-current-free-room is control. All count pending cancels/live remaining. wait cancels passive same-side orders and sends no IOC until confirmed; retain never cancels to create IOC room. No modify path; rejected modify accounting not claimed as newly tested. Zx3 safety evidence reused as related but different HB8 intervention.
+
+Default expanding 5 folds / .375, R2 locked train [67,3600000000)us only. Historical HB5 forecast fixed with documented availability 67us; new yx-policy-v1 fits only reference scalars/quantiles from complete HB25 feature/label intervals contained by Fold.training_mask. Horizon 1s, activation5ms, history>=60s including stale last-change anchors, embargo0. Minimum100 eligible rows; otherwise fail, no later-prefix fallback. Scales warm start at their prefix reference; EWMA15s half-life updates with elapsed time, same timestamp weight0. Account/orders/online state reset; market FIFO rebuilt without trading. Fit scalars/source/cache artifacts remain in central runner records. Fixed HB5/HB8/HB5-R2ref and strict HB5 controls remeasured under same evaluator/environment. No validation/test/full tape. This is a development grid on an already explored public market, not independent hyperparameter confirmation. All error/timeout outcomes retained;900s/candidate. Historical fixed coefficients are not claimed OOS to fitting. Policy economic parent is strict HB5 (OVERSUB=False,TAKE_OVERSUB=False,TAKE_CANCEL=True), which lost money in tranche1; improvement against it alone cannot promote HB5/HB8.
+
+Prior evidence: Yx first-tranche surfaces, ordinary I-TIME/quote ablations, HB8 parameter study, archived vol-regime-params diagnostic and Zx3 safe reservation were audited. None is this exact matched strict-policy grid; no historical full-tape data are newly replayed. Zx6 raw130-feature refit has since failed its economic rule; it is not a promoted parent. Zx7 flow normalization is a distinct ongoing model mechanism.
+
+New main candidate allocation: 2. Full settings are frozen in [tranche2-plan.json](../../research/yx_20261107/tranche2-plan.json). Instrumentation lacks matured fill markout and exact queue-at-fill; these are unavailable, not zero.
+
+## 3. Actual results
+
+All preregistered tranche2 evaluations completed remotely; see detailed evidence below.
+
+| UTC / attempt | Member / model / effort | Action | Outcome |
+| --- | --- | --- | --- |
+| 2026-11-07T21:21:28.235586+00:00 / tranche2 preregistration | LufyCZ / gpt-6-astra / xhigh | Freeze independent policy grid | not run |
+
+### Complete tranche2 surface
+
+Family verdict: **inconclusive** within this declared grid. 0/2 pass the registered economic screen against the isolated parent; 0 also satisfy the applicable matched mechanism comparison. Workflow: archive research evidence; no active strategy change or submission. 
+
+Parent [20261107T212657651617Z-5d66c0838038](../runs/20261107T212657651617Z-5d66c0838038/outcome.json), exact controls and full params/fold deltas/execution counts/inventory/runtime/source identities are linked from [surface](../../research/yx_20261107/tranche2-surface.json) and [guarded comparisons](../../research/yx_20261107/tranche2-comparisons/Yx18-parent.json).
+
+| Config | PnL | Delta parent | Positive folds | Penalty | Worst fold | Batch seconds | Economic pass |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Yx18-T2-01 | -15915.00 | -11475.00 | 0/5 | 0.00 | -35072.00 | 11.40 | False |
+| Yx18-T2-02 | -3650.00 | +790.00 | 3/5 | 0.00 | -29949.00 | 11.42 | False |
+
+Sampled drawdown is max within each reset fold; penalty amount, time abs(I)>=80/90/100 and LIMIT/IOC requested/filled lots are in the surface. LIMIT is a submission type, not guaranteed passive. Queue-at-fill, callback p95 and matured fill markouts are unavailable in this source version. Timing includes prepare/fit/replay/cache; summed parallel phase CPU durations are not wall time. Maximum chosen grid point is development evidence only; no independent confirmation, no future-round claim.
+
+| 2026-11-07T21:36:41.468604+00:00 / complete remote surface | LufyCZ / gpt-6-astra / xhigh | 2 immutable five-fold candidates | inconclusive; archive |
+
+Sampled drawdown by config (parent 43588.0): Yx18-T2-01 44388.00 (+1.8%); Yx18-T2-02 43588.00 (+0.0%).

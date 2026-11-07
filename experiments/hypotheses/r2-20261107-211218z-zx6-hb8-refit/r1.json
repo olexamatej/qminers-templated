@@ -1,0 +1,11 @@
+{
+  "based_on_runs": [],
+  "change_reason": null,
+  "claim": "Zx6: refitting the complete original HB8 R/U feature stack on each allowed Round2 prefix improves trading relative to frozen historical HB8.",
+  "created_utc": "2026-11-07T21:12:58.609660+00:00",
+  "id": "r2-20261107-211218z-zx6-hb8-refit",
+  "parent": null,
+  "rationale": "Zx4 supports forecast tail overstatement. Change only offline learned weights with the explicit Zx5 raw-unit hb8-ols-v1 recipe; preserve features, blend, gate and execution.",
+  "revision": 1,
+  "success_criterion": "Aggregate reset-fold PnL >=1.01 times fixed HB8, positive paired PnL deltas in >=4/5 folds, no increased aggregate penalty, no worse worst fold. Drawdown increase >5% is risk tradeoff, not promote. Complete three remote batches: fixed HB8, fixed HB5, HB8 refit; no sweep. Failed/partial attempts count and cannot establish benefit."
+}

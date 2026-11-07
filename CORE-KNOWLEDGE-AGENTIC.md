@@ -21,13 +21,15 @@ Default briefing for agents. Read only task-relevant sections of [CORE_KNOWLEDGE
 
 ## Run and validate
 
+- **Required for new work: expanding walk-forward on current Round 2 train only** (CSV SHA-256 `88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4`, train `[67,3600000000)` microseconds). Single-window train/check reproduction requires `--legacy-replay`; rolling/K-fold are supplementary diagnostics. Validation/test stay separate and closed until frozen-candidate confirmation.
 - Active standalone models live directly in `strategies/`; older models are byte-preserved in [the Round 1 archive](strategies/archive/round1/README.md). Historical original paths are available at tag `round1-before-cleanup-20261107`.
 
-- New experiments default to [expanding walk-forward](experiments/WALK_FORWARD.cs.md): `uv run python experiment.py run --config <published candidate>`. Read [key findings](experiments/KEY_FINDINGS.cs.md) and `strategies/active.json` first. Explicit `--split` is legacy reproduction/confirmation. Historical full/split/CV PnL is not comparable to the new protocol.
+- New experiments default to [expanding walk-forward](experiments/WALK_FORWARD.cs.md): `uv run python experiment.py run --config <published candidate>`. Read [key findings](experiments/KEY_FINDINGS.cs.md) and `strategies/active.json` first. Explicit `--split` requires `--legacy-replay` for legacy reproduction/confirmation. Historical full/split/CV PnL is not comparable to the new protocol.
 
 ```bash
 uv sync
-# Decompress .csv.gz before use; retain the original archive.
+gzip -dk data/round2.csv.gz   # retain the archive; the simulator reads plain CSV
+# Research runs go through experiment.py on locked segments (see below), not the full tape.
 uv run exchange-simulator --strategy strategies/<name>.py \
   --backtest data/<file>.csv --log-dir logs/<unique-run> --no-logs --progress
 ```
@@ -36,9 +38,13 @@ uv run exchange-simulator --strategy strategies/<name>.py \
 - `--no-logs` retains `metadata.json`, `result.json`, and `pnl.csv`. Omit it for explorer diagnostics. `fills` counts distinct filled user order IDs, not individual matches.
 - For strategy experiments, follow [the experiment index](experiments/README.md) and the workflow in `AGENTS.md` before implementation/runs. Use identical data/settings for baselines; record code/data identity and actual outcomes.
 - Validate chronologically with causal features and train-only fitting. Reconstruct the book from the prefix at split boundaries. Public/sample results are development evidence; private data determines competition scores.
-- Current input: `data/round1.csv.gz`, supplied by Matyas as `~/Downloads/round1.csv` on November 7, 2026; plain CSV SHA-256 `362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940`, 4,411,336 events. Import/locking inspected metadata and integrity only. **Round 1 splits are locked:** train `[0.008661,7200)`, validation `[7200,9600)`, reserved test `[9600,11999.999026)` seconds. Follow [Round 1 rules/manifest](experiments/ROUND1_SPLITS.cs.md); no new full-tape price analysis/backtest. **Prior full-tape access is now verified** from same-hash historical receipts in `c7aeb3f`; the tail is not an untouched holdout despite the immutable manifest's original `uninspected` declaration. See [exposure audit](research/experiment_alignment_20261107/exposure-audit.json). Keep boundaries and historical records; independent holdout claims require new data. Old sample research/splits apply only to the previous hash.
+- **Current input: Round 2, `data/round2.csv.gz`** (plain `data/round2.csv`), organizer R2 download supplied by Matyas on November 7, 2026 at ~18:16 UTC; plain CSV SHA-256 `88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4`, 2,193,064 events, 100 minutes. Import/locking inspected metadata and integrity only. **Round 2 splits are locked:** train `[0.000067,3600)`, validation `[3600,4800)`, original test `[4800,5999.996014)` seconds. **The full tape, including validation/test, is now explored:** the user explicitly requested full continuous HB5/V/G replays, completed at 18:43 UTC ([evidence](experiments/r2-20261107-183000z-top-three/README.md#full-round-2-outcome-2026-11-07-1843-utc)). Preserve the locked segmentation and immutable manifest, but do not describe any Round 2 portion as an untouched holdout. See [Round 2 exposure/rules](experiments/ROUND2_SPLITS.cs.md).
+- **Round 1 is archived — do not use it for new work.** The tape `362e8208…` now lives at `data/archive/round1_ARCHIVED_DO_NOT_USE.csv.gz`. Its whole tape, including the reserved test, was already economically inspected ([exposure audit](research/experiment_alignment_20261107/exposure-audit.json)). Historical Round 1 reports and experiment records still say `data/round1.csv(.gz)`; treat those paths as the archive and use it only to reproduce them. Round 1 results are prior evidence; re-check any carried-over strategy or parameter on Round 2 train before relying on it.
 
-**Later access disclosure:** archived whole-tape hindsight reports exist for the same Round 1 hash; team-wide unseen validation/test status is not certified. Keep the locked boundaries and do not open the suffix for ordinary research. Read the [source-backed discrepancy](CORE_KNOWLEDGE.md#current-data--round-1-november-7-2026) before making holdout claims or final selections.
+## Choosing training protocols
+
+- Shared evaluator: expanding (default), rolling walk-forward (`--training-method rolling`), or supplementary purged K-fold (`--training-method purged-kfold`). Inspect with `--plan-only`; all remain inside the registered `train` segment. [Training guide](experiments/TRAINING.cs.md) explains flags, fit adapters, purging, embargo and comparable baselines. Changing the method does not open validation/test.
+- [HB5 historical CV](experiments/r1-20261107-165500z-hb5-cross-validation/COMPARISON.md): all 15 requested folds completed under a separately authorized [0,9600) protocol. Expanding beat rolling in four paired folds, one tie. [Continuous full replay](experiments/r1-20261107-165500z-hb5-cross-validation/FULL_REPLAY.md) of the selected configuration: 694498.73 PnL over all 4411336 events. These are exposed public-data observations with different windows, not the default train-only benchmark or untouched holdout evidence. Reuse the records; no rerun is needed for documentation or protocol selection.
 
 ## Submission constraints
 

@@ -54,7 +54,7 @@ class Workflow(unittest.TestCase):
         def run(*flags, **env):
             environment = {k: v for k, v in os.environ.items() if not k.startswith(('QMINERS_', 'CLAUDE', 'CODEX_'))}
             return subprocess.run([sys.executable, str(self.root / 'experiment.py'), '--root', str(self.root), 'run',
-                                   '--config', str(self.config), '--split', 'train', *flags],
+                                   '--config', str(self.config), '--split', 'train', '--legacy-replay', *flags],
                                   capture_output=True, text=True, env={**environment, **env})
         missing = run('--member', 'tester', '--model', 'claude-opus-5-5')
         self.assertEqual(missing.returncode, 2)

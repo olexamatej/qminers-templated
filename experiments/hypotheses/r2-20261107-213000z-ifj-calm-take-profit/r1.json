@@ -1,0 +1,11 @@
+{
+  "based_on_runs": [],
+  "change_reason": null,
+  "claim": "Passive reducing exits TP_K ticks beyond ungated take fills improve the insert-fair maker-taker.",
+  "created_utc": "2026-11-07T21:31:22.621118+00:00",
+  "id": "r2-20261107-213000z-ifj-calm-take-profit",
+  "parent": null,
+  "rationale": "Parent diagnostics on WF windows: calm carry negative in all folds, calm edge peaks within seconds; gated moves trend.",
+  "revision": 1,
+  "success_criterion": "Aggregate >= max(1.05*baseline,baseline+1000), >=3 paired fold wins, >=4 positive folds, penalty <= baseline+500, max sampled fold drawdown <=1.10*baseline; exact selected repeat. 24 + 3 controls; stage 2 <= 12 only if a config beats baseline."
+}

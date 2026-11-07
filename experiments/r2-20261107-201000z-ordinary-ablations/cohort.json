@@ -1,0 +1,20 @@
+{
+  "runs": {
+    "base": "20261107T201253322077Z-916b8ea2e976",
+    "parity": "20261107T201251882888Z-798c9ba32465",
+    "q20": "20261107T201347932462Z-665b6ce80137",
+    "original": "20261107T201347937076Z-453b0c992d42",
+    "q10": "20261107T201347932335Z-f6856cfc8493",
+    "ioc-time": "20261107T201358899810Z-9281e33c6d2a",
+    "ioc-depth": "20261107T201358951140Z-dba715a1b0f0",
+    "ioc-cal": "20261107T201359138329Z-bfcb7ad39a84",
+    "ioc-all": "20261107T201407761468Z-442edae6e6f8",
+    "rev02": "20261107T201408532730Z-832e7a1ab4f9",
+    "rev05": "20261107T201409051654Z-8849e33ffc07"
+  },
+  "fit": "fixed",
+  "model_available_us": 67,
+  "training_method": "expanding",
+  "fold_jobs": 5,
+  "concurrent_candidates": 3
+}

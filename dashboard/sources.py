@@ -12,6 +12,7 @@ import re
 import stat
 
 from experiment_tools.models import Candidate, Dataset, Hypothesis
+from experiment_tools.evaluation import EVALUATION_SEGMENTS, EvaluationSpec, make_plan
 
 JSON_LIMIT = 2 * 1024 * 1024
 SERIES_LIMIT = 50 * 1024 * 1024
@@ -21,6 +22,7 @@ METRICS = ('pnl cash inventory terminal_markout breach_penalty drawdown_sampled 
            'abs_inventory_q68 abs_inventory_q95 abs_inventory_q997 pnl_se').split()
 RISK = ('public_depth', 'order_accept_delay_ms', 'max_position', 'max_potential_position',
         'position_breach_penalty_per_second')
+REMOTE_RECEIPT = 'remote-http-client-receipt-v1'
 
 
 def checked_id(value):
@@ -117,7 +119,7 @@ class Run:
     @property
     def split(self):
         if self.request.get('evaluation'):
-            return 'walk-forward'
+            return EVALUATION_SEGMENTS.get(self.request['evaluation']['protocol'], 'unknown-evaluation')
         return self.request.get('segment', {}).get('name')
 
     @property
@@ -210,6 +212,9 @@ class Sources:
             raise ValueError('Segment nebo dataset nesouhlasí')
         if not isinstance(value['final'], bool):
             raise ValueError('Neplatný final příznak')
+        if value.get('evidence_origin') == REMOTE_RECEIPT:
+            self.remote_receipt(value)
+            return value
         if not isinstance(value['environment'], dict) or not isinstance(value['environment']['packages'], dict):
             raise ValueError('Chybí prostředí')
         if not value['environment'].get('python') or not value.get('account_mode'):
@@ -223,6 +228,36 @@ class Sources:
         datetime.fromisoformat(value['created_utc'])
         checked_id(value['bundle'])
         return value
+
+    def remote_receipt(self, value):
+        """Accept exported upload evidence without inventing the missing worker provenance."""
+        dataset = Dataset.model_validate(value['dataset'])
+        evaluation = value['evaluation']
+        if (value['final'] or value['segment']['name'] != 'train'
+                or evaluation['scope'] != 'train-only'
+                or evaluation['protocol'] != 'expanding-walk-forward-v1'
+                or fingerprint(evaluation['folds']) != fingerprint(
+                    [fold.to_dict() for fold in make_plan(dataset, EvaluationSpec())])):
+            raise ValueError('Remote receipt vyžaduje výchozí train-only walk-forward')
+        if (not isinstance(value['environment'], dict)
+                or value['environment'].get('remote_environment_not_exported') is not True
+                or not value.get('account_mode')
+                or not re.fullmatch('[a-f0-9]{32}', value['remote_job'])
+                or not re.fullmatch('[a-f0-9]{40}', value['local_source_commit'])):
+            raise ValueError('Neplatný remote receipt')
+        datetime.fromisoformat(value['created_utc'])
+        directory = self.base / 'runs' / value['id']
+        candidate = value['candidate']
+        uploaded = read_bytes(directory / 'source/strategy.py', 1024 * 1024)
+        if hashlib.sha256(uploaded).hexdigest() != candidate['source_sha256'].get(candidate['strategy']):
+            raise ValueError('Nesouhlasí hash odeslané strategie')
+        response = read_json(directory / 'remote-response.json')
+        outcome = read_json(directory / 'outcome.json')
+        if response['run'] != value['id'] or response['outcome'] != outcome:
+            raise ValueError('Remote odpověď nesouhlasí s uloženým výsledkem')
+        if outcome['status'] == 'completed':
+            if [fold['validation'] for fold in outcome['folds']] != [fold['validation'] for fold in evaluation['folds']]:
+                raise ValueError('Remote foldy nesouhlasí s plánem')
 
     def opening(self, dataset):
         """Validate opening + frozen payload + authorization, fail closed."""
@@ -289,6 +324,8 @@ class Sources:
                     if not self.authorized(request, dataset):
                         continue
                 run.request = request
+                if request.get('evidence_origin') == REMOTE_RECEIPT:
+                    run.warnings.append('Remote HTTP upload: metriky z API; úplná provenance a PnL křivky nejsou dostupné.')
                 run.status = 'unfinished'
                 if (directory / 'outcome.json').exists() or (directory / 'outcome.json').is_symlink():
                     outcome = read_json(directory / 'outcome.json')
@@ -307,11 +344,11 @@ class Sources:
                         for name in RISK:
                             number(outcome['execution_config'][name])
                         if evaluation:
-                            if (evaluation['protocol'] != 'expanding-walk-forward-v1'
+                            if (evaluation['protocol'] not in EVALUATION_SEGMENTS
                                     or outcome['completed_folds'] != outcome['planned_folds']
                                     or len(outcome['folds']) != outcome['planned_folds']):
                                 raise ValueError('Neplatná nebo neúplná walk-forward evaluace')
-                            run.warnings.append('Walk-forward: samostatné účty po foldech; křivky jsou v folds/<n>/pnl.csv.')
+                            run.warnings.append(evaluation['protocol'] + ': samostatné účty po foldech; křivky jsou v folds/<n>/pnl.csv.')
                         else:
                             result_json = read_json(directory / 'result.json')
                             read_json(directory / 'metadata.json')
@@ -348,8 +385,9 @@ class Sources:
         return result
 
     def log_paths(self, run):
-        # Committed curves (pnl.csv + fills.csv) of pinned baselines come first, so every checkout has them.
-        paths = [self.base / 'baseline-curves' / run.id, self.root / 'logs' / 'experiments' / run.id]
+        # Prefer archived run outputs, then older exported curves and local diagnostics.
+        paths = [self.base / 'runs' / run.id, self.base / 'baseline-curves' / run.id,
+                 self.root / 'logs' / 'experiments' / run.id]
         command = run.request.get('worker_command', [])
         if isinstance(command, list) and command and isinstance(command[-1], str) and Path(command[-1]).is_absolute():
             path = Path(command[-1])
@@ -359,6 +397,51 @@ class Sources:
         for root in self.logs_roots:
             paths.extend((root / run.id, root / 'experiments' / run.id))
         return list(dict.fromkeys(paths))
+
+    def fold_curves(self, run):
+        """Read saved fold accounts separately; never stitch their PnL together."""
+        if run.status != 'completed' or not run.request.get('evaluation'):
+            return []
+        curves = []
+        for planned in run.request['evaluation']['folds']:
+            fold = planned['fold']
+            curve = {'fold': fold, 'validation': planned['validation'], 'status': 'chybí',
+                     't': [], 'pnl': [], 'integrity': 'bez dobového hashe'}
+            curves.append(curve)
+            try:
+                if type(fold) is not int or fold < 1:
+                    raise ValueError('Neplatný fold')
+                start, end = planned['validation']
+                train = run.request['dataset']['segments'][0]
+                if not train['start_us'] <= start < end <= train['end_us']:
+                    raise ValueError('Fold mimo train')
+                target = self.base / 'runs' / run.id / 'folds' / str(fold)
+                content = read_bytes(target / 'pnl.csv', SERIES_LIMIT)
+                recorded = next(r for r in run.outcome['folds'] if r['fold'] == fold)
+                expected = recorded.get('output_sha256', {}).get('pnl.csv')
+                if expected:
+                    if hashlib.sha256(content).hexdigest() != expected:
+                        raise ValueError('nesedí hash')
+                    curve['integrity'] = 'SHA-256'
+                metadata = read_json(target / 'metadata.json')
+                reader = csv.DictReader(io.StringIO(content.decode()))
+                if not {'timestamp_us', 'pnl'}.issubset(reader.fieldnames or []):
+                    raise ValueError('Chybí sloupce logu')
+                points = []
+                for row in reader:
+                    timestamp, pnl = int(row['timestamp_us']), number(float(row['pnl']))
+                    if not start <= timestamp < end or (points and timestamp <= points[-1][0]):
+                        raise ValueError('Neplatný čas křivky')
+                    points.append((timestamp, pnl))
+                if (not points or points[-1][0] != metadata['last_market_event_us']
+                        or points[-1][1] != recorded['metrics']['pnl']
+                        or list(recorded['validation']) != list(planned['validation'])):
+                    raise ValueError('PnL nesouhlasí s výsledkem foldu')
+                curve.update(status='ověřeno', t=[t / 1e6 for t, _ in points],
+                             pnl=[p for _, p in points])
+            except (OSError, ValueError, KeyError, TypeError, UnicodeError, StopIteration) as error:
+                curve['status'] = str(error) or 'chybí výsledek foldu'
+        return curves
 
     def logs(self, run):
         result = {'status': 'chybí', 'pnl': [], 'fills': [], 'paths': [str(p) for p in self.log_paths(run)]}

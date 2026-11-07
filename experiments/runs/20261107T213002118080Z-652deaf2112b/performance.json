@@ -1,0 +1,41 @@
+{
+  "cache": {
+    "fits": [
+      {
+        "key": "ab63cedd36820770c8f13d8a6563a61377bf3db5f9a74d905887f30eb3a57c7f",
+        "status": "miss"
+      },
+      {
+        "key": "4df9fe5ad7b32aa3420e8a5f6a91ce5680d29f4d20d10fa1a2e6172c6b25993d",
+        "status": "miss"
+      },
+      {
+        "key": "09cba0531591950cdd1aeb46e1d9d15278579d476ee2a8a1bcb5e5961206f1af",
+        "status": "miss"
+      },
+      {
+        "key": "03de4e39f3ec2b1b47012cdd4b592195c0a982f3d1fdb5cc5cf8be397e7b5ab7",
+        "status": "miss"
+      },
+      {
+        "key": "dcb85eb40ef55d787d58c21da2212061b8a07685e34314cd814c2b20adf086ef",
+        "status": "miss"
+      }
+    ],
+    "native": {
+      "status": "managed-by-build-native"
+    },
+    "training": {
+      "key": "a742ecc188a0515337f5b3378c221221d0b9181ed1d2bd3c3a2bafa4329a0213",
+      "status": "hit"
+    }
+  },
+  "fold_workers": 5,
+  "seconds": {
+    "backend": 1.6995998921338469,
+    "fit": 1.4452276760712266,
+    "folds_wall": 6.4268172308802605,
+    "prepare": 0.2563495400827378,
+    "replay": 26.14436266408302
+  }
+}

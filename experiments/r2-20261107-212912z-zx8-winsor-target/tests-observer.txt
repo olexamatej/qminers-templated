@@ -1,0 +1,11 @@
+test_partial_fill_during_modify_and_reject_preserve_native_trace (test_execution_observer.ObserverTests.test_partial_fill_during_modify_and_reject_preserve_native_trace) ... ok
+test_same_timestamp_endpoints_volume_weighting_and_eof_exclusion (test_fill_markout_observer.FillMarkout.test_same_timestamp_endpoints_volume_weighting_and_eof_exclusion) ... ok
+test_continuous_weight_changes_are_not_all_region_transitions (test_forecast_observer.ForecastTests.test_continuous_weight_changes_are_not_all_region_transitions) ... ok
+test_empty_and_unmatured_windows_have_no_fabricated_label_metrics (test_forecast_observer.ForecastTests.test_empty_and_unmatured_windows_have_no_fabricated_label_metrics) ... ok
+test_instrumentation_and_future_perturbation_preserve_prior_predictions (test_forecast_observer.ForecastTests.test_instrumentation_and_future_perturbation_preserve_prior_predictions) ... ok
+test_same_timestamp_endpoint_is_finalized_only_after_all_updates (test_forecast_observer.ForecastTests.test_same_timestamp_endpoint_is_finalized_only_after_all_updates) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.029s
+
+OK

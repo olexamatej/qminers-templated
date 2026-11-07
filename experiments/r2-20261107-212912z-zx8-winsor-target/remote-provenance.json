@@ -1,0 +1,7 @@
+{
+  "source_commit": "c33199cb19096aed72e29cdee9f96653fec086fe",
+  "bundle_sha256": "ef220410bd485275eb1d946a127238959d2b803170dfc0a774f5783057ecacfe",
+  "slurm_allocation": "50934",
+  "remote_directory": "/scratch/project/atr-26-7/xwitpe00/qminers-runner/zx/r2-20261107-212912z-zx8-winsor-target",
+  "command": "python3 launch.py; existing runner sandbox_command + srun; bootstrap invokes experiment.py"
+}

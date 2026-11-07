@@ -1,0 +1,17 @@
+registered WF runs on identical plan: 42; distinct (strategy sha, fit): 36 (fixed 21, refit 15)
+VOL21-TSL0 F1-F5: delta     43774 SE60   19096 z  2.29 p1 0.0109  Bonf K=10: 0.109  Bonf K=25: 0.274  Bonf K=35: 0.383  Bonf K=50: 0.547
+VOL21-TSL0 F4-F5: delta      -865 SE60    2973 z -0.29 p1 0.6144  Bonf K=10: 1.000  Bonf K=25: 1.000  Bonf K=35: 1.000  Bonf K=50: 1.000
+VOL36-TSL0 F1-F5: delta     44371 SE60   18650 z  2.38 p1 0.0087  Bonf K=10: 0.087  Bonf K=25: 0.217  Bonf K=35: 0.304  Bonf K=50: 0.434
+VOL36-TSL0 F4-F5: delta     -2500 SE60    1371 z -1.82 p1 0.9659  Bonf K=10: 1.000  Bonf K=25: 1.000  Bonf K=35: 1.000  Bonf K=50: 1.000
+RED-TSL0 F1-F5: delta     35994 SE60   17207 z  2.09 p1 0.0182  Bonf K=10: 0.182  Bonf K=25: 0.456  Bonf K=35: 0.638  Bonf K=50: 0.911
+RED-TSL0 F4-F5: delta     -4208 SE60    1977 z -2.13 p1 0.9833  Bonf K=10: 1.000  Bonf K=25: 1.000  Bonf K=35: 1.000  Bonf K=50: 1.000
+VOL21-RAND20 F1-F5: delta     50774 SE60   16628 z  3.05 p1 0.0011  Bonf K=10: 0.011  Bonf K=25: 0.028  Bonf K=35: 0.040  Bonf K=50: 0.057
+VOL21-RAND20 F4-F5: delta      9151 SE60    4431 z  2.07 p1 0.0194  Bonf K=10: 0.194  Bonf K=25: 0.486  Bonf K=35: 0.681  Bonf K=50: 0.972
+TSL0-HB5 F1-F5: delta     21503 SE60   11667 z  1.84 p1 0.0327  Bonf K=10: 0.327  Bonf K=25: 0.816  Bonf K=35: 1.000  Bonf K=50: 1.000
+TSL0-HB5 F4-F5: delta     -3991 SE60    1676 z -2.38 p1 0.9914  Bonf K=10: 1.000  Bonf K=25: 1.000  Bonf K=35: 1.000  Bonf K=50: 1.000
+top 60 s blocks VOL21-TSL0 (fold, block-start s within fold, delta): [(2, 12, 16244), (2, 13, 11444), (3, 23, 4902), (1, 3, 4745), (3, 22, 4448), (3, 19, 3357)]
+F1 60s-block deltas VOL21-TSL0: [60, 0, -346, 4745, 0, -154, -21, -607]
+F2 60s-block deltas VOL21-TSL0: [53, -329, -711, 1627, 16244, 11444, -742, 0]
+F3 60s-block deltas VOL21-TSL0: [-63, 0, 0, 3357, 23, 708, 4448, 4902]
+F4 60s-block deltas VOL21-TSL0: [-72, -527, -391, -511, 0, 392, -514, 0]
+F5 60s-block deltas VOL21-TSL0: [52, -1569, -26, -82, 2383, 0, 0, 0]

@@ -1,0 +1,26 @@
+{
+  "job": "b730376f5fa04e3c9dc2855496981679",
+  "leaderboard_rank": 68,
+  "source_sha256": "ffa1b456635844700260d31c4e9479359a052d5c8ac4bff3a675b5c1e87ca196",
+  "leaderboard_pnl": 178328,
+  "hypothesis": "r2-20261107-223000z-bo-gate bo0056: {\"THIN_D\": 0, \"THIN_MODE\": 2, \"VG_HOLD_US\": 1250000, \"VG_RED\": 0, \"VG_TH\": 1.7000000000000002, \"VG_WIN_US\": 2038460}",
+  "started_utc": "2026-11-07T22:33:55.670075+00:00",
+  "status": "completed",
+  "exit_code": 0,
+  "metrics": {
+    "fills": 11603,
+    "traded_volume": 1220160,
+    "inventory": -24,
+    "cash": 690977.0,
+    "mark_price": 9690.0,
+    "breach_penalty": 666.95,
+    "pnl": 457750.05,
+    "pnl_se": 27775.323577398398,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 100
+  },
+  "events": 2193064,
+  "runtime_seconds": 68.16670946683735
+}

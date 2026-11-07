@@ -1,0 +1,82 @@
+[
+  {
+    "name": "jk2",
+    "exit_code": 0,
+    "runtime_s": 100.42571662899991,
+    "source_sha256": "d38d11fc48e483ea70411f1db7302f9972b82bdc6caf7ccddf1a22d45069df8d",
+    "metrics": {
+      "fills": 12764,
+      "traded_volume": 1328908,
+      "inventory": -24,
+      "cash": 713576.0,
+      "mark_price": 9690.0,
+      "breach_penalty": 916.9500000000002,
+      "pnl": 480099.05,
+      "pnl_se": 26660.934698807825,
+      "abs_inventory_q50": 100,
+      "abs_inventory_q68": 100,
+      "abs_inventory_q95": 100,
+      "abs_inventory_q997": 100
+    }
+  },
+  {
+    "name": "ifj",
+    "exit_code": 0,
+    "runtime_s": 101.13334391599983,
+    "source_sha256": "425774f352041bdccbbad56e4ed122b02700483b8223ec4b03dc8d35bb097823",
+    "metrics": {
+      "fills": 12721,
+      "traded_volume": 1324224,
+      "inventory": -24,
+      "cash": 703936.0,
+      "mark_price": 9690.0,
+      "breach_penalty": 916.9500000000002,
+      "pnl": 470459.05,
+      "pnl_se": 26350.94938566602,
+      "abs_inventory_q50": 100,
+      "abs_inventory_q68": 100,
+      "abs_inventory_q95": 100,
+      "abs_inventory_q997": 100
+    }
+  },
+  {
+    "name": "jk2-fk07",
+    "exit_code": 0,
+    "runtime_s": 102.24858491799978,
+    "source_sha256": "03a46317e4158b23f84b2a0737db89d08252359d8e38191bdf4463c9ea6b0b0c",
+    "metrics": {
+      "fills": 11765,
+      "traded_volume": 1239844,
+      "inventory": -24,
+      "cash": 714897.0,
+      "mark_price": 9690.0,
+      "breach_penalty": 666.9500000000002,
+      "pnl": 481670.05,
+      "pnl_se": 26650.906747546054,
+      "abs_inventory_q50": 100,
+      "abs_inventory_q68": 100,
+      "abs_inventory_q95": 100,
+      "abs_inventory_q997": 100
+    }
+  },
+  {
+    "name": "jk2-fk07-cf",
+    "exit_code": 0,
+    "runtime_s": 102.93199131200026,
+    "source_sha256": "e565e9d8ccb16e92570a00191f70e2301bbae8c2a50e20b40652ef2eba538bd3",
+    "metrics": {
+      "fills": 11680,
+      "traded_volume": 1229802,
+      "inventory": -24,
+      "cash": 701292.0,
+      "mark_price": 9690.0,
+      "breach_penalty": 666.9500000000002,
+      "pnl": 468065.05,
+      "pnl_se": 27790.20499754531,
+      "abs_inventory_q50": 100,
+      "abs_inventory_q68": 100,
+      "abs_inventory_q95": 100,
+      "abs_inventory_q997": 100
+    }
+  }
+]

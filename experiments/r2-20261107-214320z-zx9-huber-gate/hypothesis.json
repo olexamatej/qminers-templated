@@ -1,0 +1,7 @@
+{
+  "id": "r2-20261107-214320z-zx9-huber-gate",
+  "revision": 1,
+  "claim": "Zx9: replacing only expert-selection squared loss with Huber delta1.5 stabilizes the original HB8 gate and improves trading.",
+  "rationale": "Large matured-label errors can dominate relative expert losses. Cap loss influence while preserving inlier loss scale, gate timing/deadband/warmup, historical weights and execution. Zx8 failed fixed-control risk gates, so use original HB8.",
+  "success_criterion": "PnL>=+1%, >=4/5 positive paired deltas, penalty no larger, worst fold no lower; >5% drawdown deterioration is risk tradeoff. Mechanism requires no more gate-region transitions, lower pooled sampled final-prediction tail MSE and higher aggregate net IOC1s markout than fixed control, with>=100 tail labels per qualifying fold and>=20 matured IOC matches/>=1000 lots per batch. Budget two remote five-fold batches plus two frozen first-window observer parity replays; no sweep."
+}

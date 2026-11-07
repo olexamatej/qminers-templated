@@ -1,0 +1,28 @@
+{
+  "fold": 3,
+  "metrics": {
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 100,
+    "breach_penalty": 0.0,
+    "cash": 69329.0,
+    "drawdown_sampled": 3717.0,
+    "fills": 586,
+    "inventory": -6,
+    "mark_price": 9969.0,
+    "pnl": 9515.0,
+    "pnl_se": 5614.9617425709785,
+    "traded_volume": 58756
+  },
+  "output_sha256": {
+    "pnl.csv": "18237d9aa25330babd6cab5760e7f5bfae6ca122d918eaeea5a437b4f3766b18"
+  },
+  "pnl_per_second": 21.144444820345687,
+  "status": "completed",
+  "validation": [
+    2250000024,
+    2700000016
+  ],
+  "validation_seconds": 449.999992
+}

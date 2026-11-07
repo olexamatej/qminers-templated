@@ -15,7 +15,7 @@ tools/        compare.py, backtests strategies x data files x parameter grids in
               markouts.py, what the mid did 0.1 s, 1 s, ... after each of your fills, from a full-logs run
 experiments/  central index, report template and reproducible archives of all attempts
 skills/       repository-local agent research workflow
-data/         round1.csv.gz and downloaded round inputs; confirm provenance in CORE_KNOWLEDGE.md
+data/         round2.csv.gz (current) and downloaded round inputs; archive/ holds the superseded Round 1 tape
 logs/         simulator output (git-ignored)
 simulator/    the exchange simulator package
 explorer/     the backtest explorer package
@@ -27,18 +27,30 @@ explorer/     the backtest explorer package
 
 ```bash
 uv sync                                        # Python 3.13 and everything else, into .venv
-gzip -dk data/round1.csv.gz                     # retain the archive; simulator reads plain CSV
+gzip -dk data/round2.csv.gz                     # retain the archive; simulator reads plain CSV
 ```
 
-The current input is `data/round1.csv.gz`, supplied by Matyas as `~/Downloads/round1.csv` on November 7, 2026. It replaces the previous sample files. **[Round 1 splits are locked](experiments/ROUND1_SPLITS.cs.md): train before 7200 s, validation 7200–9600 s, test from 9600 s. Use the experiment runner; do not inspect/backtest the full tape while the test is reserved.** See [CORE_KNOWLEDGE.md](CORE_KNOWLEDGE.md) for file hashes and historical dataset details. `strategies/archive/round1/trend_follower.py` is a simple trend-following example with a known order-lifecycle issue documented in the core knowledge; it is not a validated baseline. Official rounds use recorded market data.
+The current input is the Round 2 public tape `data/round2.csv.gz` (2,193,064 events, 100 minutes), supplied by Matyas on November 7, 2026. **[Round 2 splits are locked](experiments/ROUND2_SPLITS.cs.md): train before 3600 s, validation 3600–4800 s, test from 4800 s. Use the experiment runner; do not inspect/backtest the full tape while the test is reserved.** The Round 1 tape is archived as `data/archive/round1_ARCHIVED_DO_NOT_USE.csv.gz`; don't use it for new work. See [CORE_KNOWLEDGE.md](CORE_KNOWLEDGE.md) for file hashes and historical dataset details. `strategies/archive/round1/trend_follower.py` is a simple trend-following example with a known order-lifecycle issue documented in the core knowledge; it is not a validated baseline. Official rounds use recorded market data.
 
-## Generating training snapshots
+## Generating event tapes and training snapshots
 
-Use `uv run python data/generate_snapshots.py --input data/round1.csv.gz --out-dir data/lob_synthetic`
+For simulator-ready execution stress tapes, run:
+
+```bash
+uv run python -m tools.generate_event_tapes --input data/round1.csv.gz \
+  --start 60 --end 660 --out-dir data/event_stress
+```
+
+This creates separate baseline, faster, thinner-liquidity and larger-IOC tapes
+from a training window, with reconstructed starting queues and a provenance
+manifest. See [the usage and replay instructions](tools/event_tapes.md).
+These are related stress cases, not independent synthetic markets.
+
+Use `uv run python data/generate_snapshots.py --input data/round2.csv.gz --out-dir data/lob_synthetic`
 to reconstruct train-only L2 snapshots and generate augmented copies. See
 [data/README.md](data/README.md) for parameters and output format. These ML samples
 are not Insert/Cancel tapes for simulator backtests; the default exclusive cutoff
-is 7200 seconds for the locked Round 1 training split.
+is 3600 seconds for the locked Round 2 training split.
 
 ## Using the my-quant knowledge base
 
@@ -124,10 +136,16 @@ avoid queuing a duplicate evaluation.
 ## Running a backtest
 
 ```bash
-uv run --no-sync python experiment.py run --config experiments/configs/<candidate-id>.json --split train
+uv run --no-sync python experiment.py run --config experiments/configs/<candidate-id>.json
 ```
 
-First register your hypothesis/candidate using the [workflow](experiments/WORKFLOW.cs.md). The runner returns a new run ID, stores immutable inputs/results in `experiments/runs/<run-id>/`, and writes full local logs plus `pnl.csv` to `logs/experiments/<run-id>/`. PnL includes cash, terminal inventory markout and penalties. The underlying `exchange-simulator` CLI can replay a whole tape, so use the runner's locked segments for Round 1.
+First register your hypothesis/candidate using the [workflow](experiments/WORKFLOW.cs.md). The runner returns a new run ID, stores immutable inputs/results in `experiments/runs/<run-id>/`, and writes full local logs plus `pnl.csv` to `logs/experiments/<run-id>/`. PnL includes cash, terminal inventory markout and penalties. The underlying `exchange-simulator` CLI can replay a whole tape, so use the runner's five expanding walk-forward folds inside the current round's locked train segment (Round 2). Single-window train/check reproduction requires `--legacy-replay`; validation and final are separate frozen-candidate confirmations.
+
+Walk-forward folds are independent. Each starts a fresh strategy, engine and
+account and is reseeded, so on Linux the worker runs them in parallel (one
+forked process per fold, up to the CPU count). The published records are
+byte-identical to sequential execution. Set `QMINERS_FOLD_JOBS=1` to run folds
+sequentially, for example inside a sweep that already uses every core.
 
 ## Optional native backtests
 
@@ -145,15 +163,26 @@ Debug logging and wrapped callbacks retain the full public snapshot feed.
 
 Set `QMINERS_PYTHON=1` to run the Python reference. Changes to accelerator source
 files invalidate the build and select the reference until you rebuild.
+
+Compiled extensions are cached in `~/.cache/qminers-native/` (or
+`$XDG_CACHE_HOME`), keyed by the SHA-256 of every accelerator source plus the
+Python, Cython, NumPy, setuptools and compiler versions and flags. A rebuild with
+an unchanged key copies the cached binaries in about 0.3 s instead of recompiling
+for about 25 s. The runner rebuilds each captured run tree, so every runner
+run gets this saving. Parallel builds of the same key wait for a single compile.
+Any source or toolchain change produces a new key, which triggers a full
+compile. The cache keeps the 8 most recently used builds. Set
+`QMINERS_NATIVE_CACHE=<dir>` to move it, or `QMINERS_NATIVE_CACHE=off` to always
+compile.
 Measure replay time in separate processes and check matching results:
 
 ```bash
-uv run python benchmark_backtest.py --backtest data/round1.csv --repeats 3 --trace
+uv run python benchmark_backtest.py --backtest data/round2.csv --repeats 3 --trace
 ```
 
 The benchmark compares all result fields and the complete PnL curve, optionally
 hashes every public/private callback and trade, and fails below a 5× speedup.
-On the 4,411,336-event Round 1 tape, three repetitions measured a median
+On the 4,411,336-event Round 1 tape (now archived), three repetitions measured a median
 **19.30 → 3.52 seconds end to end (5.48×)** for the unchanged trend follower.
 Every run matched the Python result fields, PnL curve and replay counters.
 The earlier two-million-event tape measured **9.21 → 1.71 seconds (5.37×)**;
@@ -193,9 +222,15 @@ A read-only view over registered experiment runs, with four tabs:
 - **Srovnání**: all metrics side by side, with Δ against the first selected run, comparability checks and only the parameters that differ.
 - **Hypotézy**: experiments and their reports.
 
-Market data comes from a precomputed, hash-pinned 1 s grid, never from the raw tape at request time. Rebuild it with `uv run python -m dashboard.build_market --dataset <sha> --through train`, then register the printed hash in `dashboard/market.py`. Round 1 rules allow charts on train only, so its grid stops at the end of train. The test split is never sampled.
+Remote HTTP upload receipts show the reported fold and aggregate metrics after checking the saved response, scored schedule and uploaded source hash. They carry a provenance warning: the API does not export the worker environment, fit records or curve files. They remain excluded from verified comparisons; missing curves are not reconstructed from aggregate totals.
+
+Market data comes from a precomputed, hash-pinned 1 s grid, never from the raw tape at request time. Rebuild it with `uv run python -m dashboard.build_market --dataset <sha> --through train`, then register the printed hash in `dashboard/market.py`. Round rules allow charts on train only, so each grid stops at the end of train. The test split is never sampled.
 
 The UI is React + shadcn/ui + ECharts in `dashboard/web`. The built bundle in `dashboard/static` is committed, so Node is needed only to change the UI: `cd dashboard/web && pnpm install && pnpm build`. Use `pnpm dev` for hot reload against a running dashboard.
+
+## Public-market stress charts
+
+The [ten-chart backtesting suite](tools/backtest_suite.md) contains reproducible public futures and equity event tapes, usage instructions, and conversion limitations.
 
 ## How the exchange works
 

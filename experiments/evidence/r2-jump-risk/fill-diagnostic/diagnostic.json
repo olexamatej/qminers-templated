@@ -1,0 +1,240 @@
+{
+  "onsets": 170,
+  "timely": 30,
+  "same100ms_window_shift_controls": [
+    {
+      "shift_us": 2000000,
+      "n": 169,
+      "window_matched_warnings": 8
+    },
+    {
+      "shift_us": 5000000,
+      "n": 169,
+      "window_matched_warnings": 10
+    },
+    {
+      "shift_us": 10000000,
+      "n": 169,
+      "window_matched_warnings": 5
+    }
+  ],
+  "fills": [
+    {
+      "strategy": "tsl0",
+      "fold": 1,
+      "tail_censored": 4,
+      "adverse_mid_loss": {
+        "matches": 74,
+        "lots": 6096,
+        "alarm_at_last_cancelable_callback_match_frac": 0.08108108108108109,
+        "alarm_at_last_cancelable_callback_lot_frac": 0.09514435695538058,
+        "any_warning_in_preceding100ms_match_frac": 0.14864864864864866,
+        "adverse100ms_mid_ticks_lotmean": 4.922162073490814
+      },
+      "other_passive": {
+        "matches": 1187,
+        "lots": 71932,
+        "alarm_at_last_cancelable_callback_match_frac": 0.008424599831508003,
+        "alarm_at_last_cancelable_callback_lot_frac": 0.007131735527998666,
+        "any_warning_in_preceding100ms_match_frac": 0.02864363942712721,
+        "adverse100ms_mid_ticks_lotmean": 0.17737585497414224
+      }
+    },
+    {
+      "strategy": "tsl0",
+      "fold": 2,
+      "tail_censored": 4,
+      "adverse_mid_loss": {
+        "matches": 179,
+        "lots": 16926,
+        "alarm_at_last_cancelable_callback_match_frac": 0.0782122905027933,
+        "alarm_at_last_cancelable_callback_lot_frac": 0.05748552522746071,
+        "any_warning_in_preceding100ms_match_frac": 0.1564245810055866,
+        "adverse100ms_mid_ticks_lotmean": 3.629563984402694
+      },
+      "other_passive": {
+        "matches": 1280,
+        "lots": 80424,
+        "alarm_at_last_cancelable_callback_match_frac": 0.00625,
+        "alarm_at_last_cancelable_callback_lot_frac": 0.00409081866109619,
+        "any_warning_in_preceding100ms_match_frac": 0.02421875,
+        "adverse100ms_mid_ticks_lotmean": 0.2631677111310057
+      }
+    },
+    {
+      "strategy": "tsl0",
+      "fold": 3,
+      "tail_censored": 3,
+      "adverse_mid_loss": {
+        "matches": 111,
+        "lots": 9584,
+        "alarm_at_last_cancelable_callback_match_frac": 0.07207207207207207,
+        "alarm_at_last_cancelable_callback_lot_frac": 0.06729966611018363,
+        "any_warning_in_preceding100ms_match_frac": 0.16216216216216217,
+        "adverse100ms_mid_ticks_lotmean": 3.6229131886477464
+      },
+      "other_passive": {
+        "matches": 1173,
+        "lots": 75508,
+        "alarm_at_last_cancelable_callback_match_frac": 0.005115089514066497,
+        "alarm_at_last_cancelable_callback_lot_frac": 0.003986332574031891,
+        "any_warning_in_preceding100ms_match_frac": 0.017902813299232736,
+        "adverse100ms_mid_ticks_lotmean": 0.15527493775493986
+      }
+    },
+    {
+      "strategy": "tsl0",
+      "fold": 4,
+      "tail_censored": 1,
+      "adverse_mid_loss": {
+        "matches": 22,
+        "lots": 1431,
+        "alarm_at_last_cancelable_callback_match_frac": 0.045454545454545456,
+        "alarm_at_last_cancelable_callback_lot_frac": 0.026554856743535988,
+        "any_warning_in_preceding100ms_match_frac": 0.18181818181818182,
+        "adverse100ms_mid_ticks_lotmean": 3.0646401118099234
+      },
+      "other_passive": {
+        "matches": 1064,
+        "lots": 72015,
+        "alarm_at_last_cancelable_callback_match_frac": 0.002819548872180451,
+        "alarm_at_last_cancelable_callback_lot_frac": 0.0015968895369020343,
+        "any_warning_in_preceding100ms_match_frac": 0.013157894736842105,
+        "adverse100ms_mid_ticks_lotmean": 0.16970075678678054
+      }
+    },
+    {
+      "strategy": "tsl0",
+      "fold": 5,
+      "tail_censored": 2,
+      "adverse_mid_loss": {
+        "matches": 19,
+        "lots": 1534,
+        "alarm_at_last_cancelable_callback_match_frac": 0.0,
+        "alarm_at_last_cancelable_callback_lot_frac": 0.0,
+        "any_warning_in_preceding100ms_match_frac": 0.15789473684210525,
+        "adverse100ms_mid_ticks_lotmean": 4.222620599739244
+      },
+      "other_passive": {
+        "matches": 1196,
+        "lots": 74971,
+        "alarm_at_last_cancelable_callback_match_frac": 0.004180602006688963,
+        "alarm_at_last_cancelable_callback_lot_frac": 0.006936015259233571,
+        "any_warning_in_preceding100ms_match_frac": 0.011705685618729096,
+        "adverse100ms_mid_ticks_lotmean": 0.17082605274039295
+      }
+    },
+    {
+      "strategy": "vol21",
+      "fold": 1,
+      "tail_censored": 3,
+      "adverse_mid_loss": {
+        "matches": 44,
+        "lots": 4458,
+        "alarm_at_last_cancelable_callback_match_frac": 0.11363636363636363,
+        "alarm_at_last_cancelable_callback_lot_frac": 0.12494392104082548,
+        "any_warning_in_preceding100ms_match_frac": 0.22727272727272727,
+        "adverse100ms_mid_ticks_lotmean": 4.32447285778376
+      },
+      "other_passive": {
+        "matches": 989,
+        "lots": 62033,
+        "alarm_at_last_cancelable_callback_match_frac": 0.007077856420626896,
+        "alarm_at_last_cancelable_callback_lot_frac": 0.003659342607966727,
+        "any_warning_in_preceding100ms_match_frac": 0.020222446916076844,
+        "adverse100ms_mid_ticks_lotmean": 0.15374881111666372
+      }
+    },
+    {
+      "strategy": "vol21",
+      "fold": 2,
+      "tail_censored": 1,
+      "adverse_mid_loss": {
+        "matches": 97,
+        "lots": 10650,
+        "alarm_at_last_cancelable_callback_match_frac": 0.07216494845360824,
+        "alarm_at_last_cancelable_callback_lot_frac": 0.05483568075117371,
+        "any_warning_in_preceding100ms_match_frac": 0.16494845360824742,
+        "adverse100ms_mid_ticks_lotmean": 3.625962441314554
+      },
+      "other_passive": {
+        "matches": 717,
+        "lots": 48670,
+        "alarm_at_last_cancelable_callback_match_frac": 0.005578800557880056,
+        "alarm_at_last_cancelable_callback_lot_frac": 0.002650503390178755,
+        "any_warning_in_preceding100ms_match_frac": 0.02092050209205021,
+        "adverse100ms_mid_ticks_lotmean": 0.23262790219847956
+      }
+    },
+    {
+      "strategy": "vol21",
+      "fold": 3,
+      "tail_censored": 4,
+      "adverse_mid_loss": {
+        "matches": 76,
+        "lots": 7980,
+        "alarm_at_last_cancelable_callback_match_frac": 0.07894736842105263,
+        "alarm_at_last_cancelable_callback_lot_frac": 0.07631578947368421,
+        "any_warning_in_preceding100ms_match_frac": 0.18421052631578946,
+        "adverse100ms_mid_ticks_lotmean": 3.854573934837093
+      },
+      "other_passive": {
+        "matches": 865,
+        "lots": 57579,
+        "alarm_at_last_cancelable_callback_match_frac": 0.0023121387283236996,
+        "alarm_at_last_cancelable_callback_lot_frac": 0.004063981659980201,
+        "any_warning_in_preceding100ms_match_frac": 0.013872832369942197,
+        "adverse100ms_mid_ticks_lotmean": 0.14468816756109
+      }
+    },
+    {
+      "strategy": "vol21",
+      "fold": 4,
+      "tail_censored": 1,
+      "adverse_mid_loss": {
+        "matches": 18,
+        "lots": 1189,
+        "alarm_at_last_cancelable_callback_match_frac": 0.1111111111111111,
+        "alarm_at_last_cancelable_callback_lot_frac": 0.20269133725820015,
+        "any_warning_in_preceding100ms_match_frac": 0.2777777777777778,
+        "adverse100ms_mid_ticks_lotmean": 3.2754415475189234
+      },
+      "other_passive": {
+        "matches": 892,
+        "lots": 61879,
+        "alarm_at_last_cancelable_callback_match_frac": 0.002242152466367713,
+        "alarm_at_last_cancelable_callback_lot_frac": 0.0017291811438452465,
+        "any_warning_in_preceding100ms_match_frac": 0.007847533632286996,
+        "adverse100ms_mid_ticks_lotmean": 0.1535415892305952
+      }
+    },
+    {
+      "strategy": "vol21",
+      "fold": 5,
+      "tail_censored": 2,
+      "adverse_mid_loss": {
+        "matches": 17,
+        "lots": 1383,
+        "alarm_at_last_cancelable_callback_match_frac": 0.0,
+        "alarm_at_last_cancelable_callback_lot_frac": 0.0,
+        "any_warning_in_preceding100ms_match_frac": 0.17647058823529413,
+        "adverse100ms_mid_ticks_lotmean": 2.222704266088214
+      },
+      "other_passive": {
+        "matches": 1048,
+        "lots": 66230,
+        "alarm_at_last_cancelable_callback_match_frac": 0.003816793893129771,
+        "alarm_at_last_cancelable_callback_lot_frac": 0.0077306356635965575,
+        "any_warning_in_preceding100ms_match_frac": 0.01049618320610687,
+        "adverse100ms_mid_ticks_lotmean": 0.15999547033066586
+      }
+    }
+  ],
+  "directional": {
+    "alarm_samples": 23150,
+    "jump_samples": 1362,
+    "correct_direction_jumps": 1265,
+    "opposite_direction_jumps": 97,
+    "precision_correct_jump": 0.054643628509719225
+  }
+}

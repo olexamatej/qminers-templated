@@ -1,0 +1,122 @@
+[
+ {
+  "mode": "vol",
+  "seed": 0,
+  "fold": 1,
+  "duty": 0.14828958836970013,
+  "inv_th": 11.0,
+  "inv_duty": 0.2116480878107282,
+  "pnl": 21907.16,
+  "result": {
+   "fills": 964,
+   "traded_volume": 100795,
+   "inventory": -99,
+   "cash": 1003638.0,
+   "mark_price": 9913.0,
+   "breach_penalty": 343.8400000000001,
+   "pnl": 21907.16,
+   "pnl_se": 7110.6200559185545,
+   "abs_inventory_q50": 100,
+   "abs_inventory_q68": 100,
+   "abs_inventory_q95": 100,
+   "abs_inventory_q997": 100
+  },
+  "rt": 2.8
+ },
+ {
+  "mode": "vol",
+  "seed": 0,
+  "fold": 2,
+  "duty": 0.42482627406686096,
+  "inv_th": 15.0,
+  "inv_duty": 0.43198556754281836,
+  "pnl": 11496.0,
+  "result": {
+   "fills": 791,
+   "traded_volume": 89676,
+   "inventory": 100,
+   "cash": -982360.0,
+   "mark_price": 9939.06,
+   "breach_penalty": 49.99999999999999,
+   "pnl": 11496.0,
+   "pnl_se": 6550.579537474964,
+   "abs_inventory_q50": 100,
+   "abs_inventory_q68": 100,
+   "abs_inventory_q95": 100,
+   "abs_inventory_q997": 100
+  },
+  "rt": 3.0
+ },
+ {
+  "mode": "vol",
+  "seed": 0,
+  "fold": 3,
+  "duty": 0.23088979761087242,
+  "inv_th": 11.0,
+  "inv_duty": 0.25688665418860657,
+  "pnl": 13922.0,
+  "result": {
+   "fills": 847,
+   "traded_volume": 92384,
+   "inventory": -100,
+   "cash": 1010872.0,
+   "mark_price": 9969.0,
+   "breach_penalty": 50.0,
+   "pnl": 13922.0,
+   "pnl_se": 5889.290678168661,
+   "abs_inventory_q50": 100,
+   "abs_inventory_q68": 100,
+   "abs_inventory_q95": 100,
+   "abs_inventory_q997": 100
+  },
+  "rt": 3.2
+ },
+ {
+  "mode": "vol",
+  "seed": 0,
+  "fold": 4,
+  "duty": 0.12852964975606934,
+  "inv_th": 9.0,
+  "inv_duty": 0.1630954713860236,
+  "pnl": 9823.0,
+  "result": {
+   "fills": 755,
+   "traded_volume": 84002,
+   "inventory": 32,
+   "cash": -308477.0,
+   "mark_price": 9950.0,
+   "breach_penalty": 100.0,
+   "pnl": 9823.0,
+   "pnl_se": 5014.7607695574925,
+   "abs_inventory_q50": 100,
+   "abs_inventory_q68": 100,
+   "abs_inventory_q95": 100,
+   "abs_inventory_q997": 100
+  },
+  "rt": 3.5
+ },
+ {
+  "mode": "vol",
+  "seed": 0,
+  "fold": 5,
+  "duty": 0.13236059333906747,
+  "inv_th": 11.0,
+  "inv_duty": 0.16409633931917894,
+  "pnl": 18123.0,
+  "result": {
+   "fills": 769,
+   "traded_volume": 79846,
+   "inventory": 100,
+   "cash": -976327.0,
+   "mark_price": 9945.0,
+   "breach_penalty": 50.0,
+   "pnl": 18123.0,
+   "pnl_se": 6544.87368439169,
+   "abs_inventory_q50": 100,
+   "abs_inventory_q68": 100,
+   "abs_inventory_q95": 100,
+   "abs_inventory_q997": 100
+  },
+  "rt": 3.7
+ }
+]

@@ -5,7 +5,9 @@ export type Dataset = {
 }
 export type State = { datasets: Dataset[]; errors: string[]; definitions: Record<string, string>; metrics: string[]; eof: string }
 export type Metrics = Record<string, number | null>
-export type Author = { member: string; model: string; reasoning_effort: string; estimated: boolean }
+export type Credit = { member: string; model: string; reasoning_effort: string; estimated: boolean }
+/** `credited` is the original author when someone else ran the measurement. */
+export type Author = Credit & { credited: Credit | null }
 export type Run = {
   author: Author | null
   id: string; name: string; candidate: string; experiment: string; revision: string; claim: string
@@ -25,7 +27,8 @@ export type RunSummary = {
   corr_ret: number | null; beta_ret: number | null; corr_flow: number | null; positive_blocks: number
   negative_blocks: number; stress_pnl: number | null; worst_block: number | null; worst_pnl: number | null
 }
-export type Curve = { status: string; t?: number[]; pnl?: number[]; inventory?: number[] }
+export type FoldCurve = { fold: number; validation: [number, number]; status: string; integrity: string; t: number[]; pnl: number[] }
+export type Curve = { status: string; t?: number[]; pnl?: number[]; inventory?: number[]; folds?: FoldCurve[] }
 export type Series = {
   interval: [number, number]; block: number
   market: { status: string; t: number[]; mid: (number | null)[]; bid: (number | null)[]; ask: (number | null)[]
@@ -42,6 +45,16 @@ export type Detail = Run & {
   outcome: Record<string, unknown>; log_paths: string[]; log_status: string
 }
 export type Hypotheses = { hypotheses: { id: string; revisions: { revision: number; claim: string; reason: string; runs: string[] }[] }[] }
+
+export type Transfer = {
+  experiment: string; dataset: string; rows: number; duration_seconds: number; report: string; errors: string[]
+  runs: {
+    id: string; strategy: string; metrics: { pnl: number; breach_penalty: number; drawdown_sampled: number; fills: number; traded_volume: number; inventory: number }
+    runtime_seconds: number; finished_utc: string; author: { member: string; model: string; reasoning_effort: string }
+    strategy_sha256: string; execution_config: Record<string, number>; curve: [number, number, number][]; source: string
+  }[]
+  folds: { strategy: string; run: string; pnl: number; penalty: number; pnl_by_fold: number[] }[]
+}
 
 export async function get<T>(path: string, params: Record<string, string | number | undefined> = {}): Promise<T> {
   const query = new URLSearchParams()

@@ -1,0 +1,7 @@
+{
+  "id": "r2-20261107-204823z-yx33-passive-ladder",
+  "revision": 1,
+  "claim": "A two-level ladder improves simple passive making with equal safe capacity.",
+  "rationale": "Independent no-alpha maker: touch/behind {(1,0),(.75,.25),(.5,.5),(.25,.75)} x gap {1,2}. Full touch duplicated only once: one probe control plus six new configs. Market-only touch; confirmed cancel frees capacity; no anchor ratchet. Transfer to HB8/HB5 requires separate later evidence.",
+  "success_criterion": ">=1% aggregate PnL, >=4/5 paired gains, no higher penalty or worse worst-fold PnL vs preregistered parent; >5% drawdown deterioration is a risk tradeoff. Stress/crash are diagnostic, not promotion."
+}

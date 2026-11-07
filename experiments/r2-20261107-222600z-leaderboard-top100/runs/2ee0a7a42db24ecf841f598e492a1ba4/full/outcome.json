@@ -1,0 +1,26 @@
+{
+  "job": "2ee0a7a42db24ecf841f598e492a1ba4",
+  "leaderboard_rank": 96,
+  "source_sha256": "03a46317e4158b23f84b2a0737db89d08252359d8e38191bdf4463c9ea6b0b0c",
+  "leaderboard_pnl": 177456,
+  "hypothesis": "lead-ifj-jumpk2-fairk jk2_fk07: {\"FAIR_K\": 0.7}",
+  "started_utc": "2026-11-07T22:36:23.560804+00:00",
+  "status": "completed",
+  "exit_code": 0,
+  "metrics": {
+    "fills": 11765,
+    "traded_volume": 1239844,
+    "inventory": -24,
+    "cash": 714897.0,
+    "mark_price": 9690.0,
+    "breach_penalty": 666.9500000000002,
+    "pnl": 481670.05,
+    "pnl_se": 26650.906747546054,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 100
+  },
+  "events": 2193064,
+  "runtime_seconds": 70.41049240436405
+}
