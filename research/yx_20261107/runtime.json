@@ -85,7 +85,7 @@
     "timeout_seconds": 900,
     "tranche2_controls": 9,
     "tranche2_main": 76,
-    "tranche3_controls": 7,
+    "tranche3_controls": 8,
     "tranche3_main": 35,
     "unallocated_main_reserve": 244
   },
@@ -231,7 +231,7 @@
     },
     "Yx14.integrate": {
       "evidence": "research/yx_20261107/tranche2-ranking.json",
-      "state": "done"
+      "state": "integrated"
     },
     "Yx14.measure": {
       "evidence": "experiments/r2-20261107-204823z-yx14-confidence-sizing/README.md",
@@ -247,7 +247,7 @@
     },
     "Yx15.integrate": {
       "evidence": "research/yx_20261107/tranche2-ranking.json",
-      "state": "done"
+      "state": "integrated"
     },
     "Yx15.measure": {
       "evidence": "experiments/r2-20261107-204823z-yx15-deep-ioc/README.md",
@@ -293,7 +293,7 @@
     },
     "Yx18.integrate": {
       "evidence": "research/yx_20261107/tranche2-ranking.json",
-      "state": "done"
+      "state": "integrated"
     },
     "Yx18.measure": {
       "evidence": "experiments/r2-20261107-204823z-yx18-pending-risk/README.md",
@@ -458,7 +458,7 @@
     },
     "Yx29.integrate": {
       "evidence": "research/yx_20261107/tranche2-ranking.json",
-      "state": "done"
+      "state": "integrated"
     },
     "Yx29.measure": {
       "evidence": "experiments/r2-20261107-204823z-yx29-conditional-fair/README.md",
@@ -490,7 +490,7 @@
     },
     "Yx30.integrate": {
       "evidence": "research/yx_20261107/tranche2-ranking.json",
-      "state": "done"
+      "state": "integrated"
     },
     "Yx30.measure": {
       "evidence": "experiments/r2-20261107-204823z-yx30-toxic-l2/README.md",
@@ -550,7 +550,7 @@
     },
     "Yx34.integrate": {
       "evidence": "research/yx_20261107/tranche2-ranking.json",
-      "state": "done"
+      "state": "integrated"
     },
     "Yx34.measure": {
       "evidence": "experiments/r2-20261107-204823z-yx34-asymmetric-ladder/README.md",
@@ -566,7 +566,7 @@
     },
     "Yx35.integrate": {
       "evidence": "research/yx_20261107/tranche2-ranking.json",
-      "state": "done"
+      "state": "integrated"
     },
     "Yx35.measure": {
       "evidence": "experiments/r2-20261107-204823z-yx35-conditional-capacity/README.md",
@@ -582,7 +582,7 @@
     },
     "Yx36.integrate": {
       "evidence": "research/yx_20261107/tranche2-ranking.json",
-      "state": "done"
+      "state": "integrated"
     },
     "Yx36.measure": {
       "evidence": "experiments/r2-20261107-204823z-yx36-inventory-target/README.md",
@@ -947,7 +947,7 @@
     },
     "Yx7.integrate": {
       "evidence": "research/yx_20261107/tranche2-ranking.json",
-      "state": "done"
+      "state": "integrated"
     },
     "Yx7.measure": {
       "evidence": "experiments/r2-20261107-204823z-yx7-vol-hurdle/README.md",
@@ -963,7 +963,7 @@
     },
     "Yx8.integrate": {
       "evidence": "research/yx_20261107/tranche2-ranking.json",
-      "state": "done"
+      "state": "integrated"
     },
     "Yx8.measure": {
       "evidence": "experiments/r2-20261107-204823z-yx8-forecast-hurdle/README.md",
@@ -979,7 +979,7 @@
     },
     "Yx9.integrate": {
       "evidence": "research/yx_20261107/tranche2-ranking.json",
-      "state": "done"
+      "state": "integrated"
     },
     "Yx9.measure": {
       "evidence": "experiments/r2-20261107-204823z-yx9-hybrid-hurdle/README.md",
