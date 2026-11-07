@@ -47,3 +47,5 @@ Not run. Central runner records will retain every attempt, source identity, para
 | 2026-11-07 20:56 / registration | LufyCZ / gpt-6.1-sol / high | Read parent evidence and register train-only PnL objective | not run |
 
 Initial C001–C030 batch failed before replay: missing worktree dataset cache. No economic metrics. Corrected cache link and baked constants into standalone D001–D030 files (loader passes params to constructors, while parent intentionally has no arguments). Static assertions checked every generated constant. Failed runner records retained.
+
+2026-11-07 21:01 UTC: stage 1 completed 30/30. Baseline 97133 exactly reproduces parent. Best D013 (EDGE2=1) 103573, D003 (FAIR_K=.3/FAIR_K_S2=.1) 101822. Stage 2 premeasurement: 12 fair/edge combinations plus five combinations of those controls with lower spread-1 edges, no pull, short gate and their union; exact constants in stage2-settings.json. Reserve the 48th evaluated artifact for promoted-file parity.
