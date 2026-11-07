@@ -1,0 +1,96 @@
+[
+{
+"name": "baseline_off",
+"params": {}
+},
+{
+"name": "edge2_1.0",
+"params": {
+"EDGE2": 1.0
+}
+},
+{
+"name": "inc0.2_red0.6",
+"params": {
+"PULL_INC_TH": 0.2,
+"PULL_RED_TH": 0.6
+}
+},
+{
+"name": "inc0.2_red1.0",
+"params": {
+"PULL_INC_TH": 0.2,
+"PULL_RED_TH": 1.0
+}
+},
+{
+"name": "inc0.2_red0.0",
+"params": {
+"PULL_INC_TH": 0.2,
+"PULL_RED_TH": 0.0
+}
+},
+{
+"name": "inc0.4_red0.6",
+"params": {
+"PULL_INC_TH": 0.4,
+"PULL_RED_TH": 0.6
+}
+},
+{
+"name": "inc0.4_red1.0",
+"params": {
+"PULL_INC_TH": 0.4,
+"PULL_RED_TH": 1.0
+}
+},
+{
+"name": "inc0.4_red0.0",
+"params": {
+"PULL_INC_TH": 0.4,
+"PULL_RED_TH": 0.0
+}
+},
+{
+"name": "inc0.6_red0.6",
+"params": {
+"PULL_INC_TH": 0.6,
+"PULL_RED_TH": 0.6
+}
+},
+{
+"name": "inc0.6_red1.0",
+"params": {
+"PULL_INC_TH": 0.6,
+"PULL_RED_TH": 1.0
+}
+},
+{
+"name": "inc0.6_red0.0",
+"params": {
+"PULL_INC_TH": 0.6,
+"PULL_RED_TH": 0.0
+}
+},
+{
+"name": "inc0.8_red0.6",
+"params": {
+"PULL_INC_TH": 0.8,
+"PULL_RED_TH": 0.6
+}
+},
+{
+"name": "inc0.8_red1.0",
+"params": {
+"PULL_INC_TH": 0.8,
+"PULL_RED_TH": 1.0
+}
+},
+{
+"name": "inc0.8_red0.0",
+"params": {
+"PULL_INC_TH": 0.8,
+"PULL_RED_TH": 0.0
+}
+}
+]
