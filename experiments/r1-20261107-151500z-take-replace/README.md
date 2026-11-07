@@ -5,11 +5,27 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: Dominik Huml · claude-opus-5-5 · high.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T161644069347Z-29306c2a21c1](../runs/20261107T161644069347Z-29306c2a21c1/outcome.json) | r1-20261107-151500z-take-replace-C001 | Dominik Huml · claude-opus-5-5 · high | 362e8208 / train | Dokončeno | 400090 | 673 | 634.7 |
+| [20261107T161835176621Z-62874a75e17e](../runs/20261107T161835176621Z-62874a75e17e/outcome.json) | r1-20261107-151500z-take-replace-C001 | Dominik Huml · claude-opus-5-5 · high | 362e8208 / validation | Dokončeno | 133310 | 486 | 262.1 |
+| [20261107T161937283915Z-d8b5c41634e3](../runs/20261107T161937283915Z-d8b5c41634e3/outcome.json) | r1-20261107-151500z-take-replace-HB2F | Dominik Huml · claude-opus-5-5 · high | 362e8208 / train | Dokončeno | 348624 | 732 | 0 |
+| [20261107T162123584797Z-31565485cc76](../runs/20261107T162123584797Z-31565485cc76/outcome.json) | r1-20261107-151500z-take-replace-HB2F | Dominik Huml · claude-opus-5-5 · high | 362e8208 / validation | Dokončeno | 115741 | 621 | 50 |
+| [20261107T162239543422Z-a77d4596d1b3](../runs/20261107T162239543422Z-a77d4596d1b3/outcome.json) | r1-20261107-151500z-take-replace-HB1 | Dominik Huml · claude-opus-5-5 · high | 362e8208 / train | Dokončeno | 336372 | 773 | 50 |
+| [20261107T162418045601Z-82e7a2a08559](../runs/20261107T162418045601Z-82e7a2a08559/outcome.json) | r1-20261107-151500z-take-replace-HB1 | Dominik Huml · claude-opus-5-5 · high | 362e8208 / validation | Dokončeno | 114846 | 567 | 50 |
+| [20261107T162514165788Z-bd49ee9c60c1](../runs/20261107T162514165788Z-bd49ee9c60c1/outcome.json) | r1-20261107-151500z-take-replace-C001-old | Dominik Huml · claude-opus-5-5 · high | dd4e00e2 / train | Dokončeno | 137707 | 243 | 0 |
+| [20261107T162603696069Z-5e95836cca30](../runs/20261107T162603696069Z-5e95836cca30/outcome.json) | r1-20261107-151500z-take-replace-C001-old | Dominik Huml · claude-opus-5-5 · high | dd4e00e2 / validation | Dokončeno | 70423 | 194 | 0 |
+| [20261107T162655357247Z-462b184763af](../runs/20261107T162655357247Z-462b184763af/outcome.json) | r1-20261107-151500z-take-replace-HB2F-old | Dominik Huml · claude-opus-5-5 · high | dd4e00e2 / train | Dokončeno | 139688 | 285 | 0 |
+| [20261107T162752627183Z-f9263cdb10e5](../runs/20261107T162752627183Z-f9263cdb10e5/outcome.json) | r1-20261107-151500z-take-replace-HB2F-old | Dominik Huml · claude-opus-5-5 · high | dd4e00e2 / validation | Dokončeno | 70812 | 194 | 0 |
+| [20261107T162843973180Z-f7f0f3f14798](../runs/20261107T162843973180Z-f7f0f3f14798/outcome.json) | r1-20261107-151500z-take-replace-HB1-old | Dominik Huml · claude-opus-5-5 · high | dd4e00e2 / train | Dokončeno | 136550 | 205 | 0 |
+| [20261107T162940496714Z-07234ac7d35d](../runs/20261107T162940496714Z-07234ac7d35d/outcome.json) | r1-20261107-151500z-take-replace-HB1-old | Dominik Huml · claude-opus-5-5 · high | dd4e00e2 / validation | Dokončeno | 69283 | 206 | 0 |
+| [20261107T163040359930Z-c8da604e7904](../runs/20261107T163040359930Z-c8da604e7904/outcome.json) | r1-20261107-151500z-take-replace-C001-old | Dominik Huml · claude-opus-5-5 · high | dd4e00e2 / check | Dokončeno | 68798 | 219 | 0 |
+| [20261107T163140465691Z-43538ed0e91d](../runs/20261107T163140465691Z-43538ed0e91d/outcome.json) | r1-20261107-151500z-take-replace-HB2F-old | Dominik Huml · claude-opus-5-5 · high | dd4e00e2 / check | Dokončeno | 70192 | 219 | 0 |
+| [20261107T163236475980Z-24e5c3b116bb](../runs/20261107T163236475980Z-24e5c3b116bb/outcome.json) | r1-20261107-151500z-take-replace-HB1-old | Dominik Huml · claude-opus-5-5 · high | dd4e00e2 / check | Dokončeno | 67098 | 200 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -64,13 +80,27 @@ Audit `r1-20261107-154000z-pnl-validation-audit` přehrál zmrazené soubory nat
 - **Stabilita:** G porazila HB1 ve všech 10 dvacetiminutových blocích celé pásky (poměr 1.10–1.31). Validation 7200–8400 / 8400–9600 s: G 65 603 / 67 707, HB1 56 189 / 58 657.
 - **Stará páska `dd4e00` (celá, 5 750 s, nativně):** G 273 555 (296 takes, 14 052 lotů), HB2-fairk 276 670, HB1 270 020. **G je −1.1 % proti HB2-fairk.**
 
-### Runner běhy
+### Runner běhy (2026-11-07 16:16–16:33 UTC, nativní engine, `claude-opus-5-5` / `high`)
 
-Probíhají; po dokončení se objeví v generované části a doplní se sem. Runner záznamy mají přednost před tabulkou auditu.
+Runner reprodukoval audit na Round 1 přesně.
+
+| Kandidát | R1 train | R1 validation | DD val (vzork.) | Penalizace train / val | Stará páska train / validation / check | Stará páska součet |
+| --- | ---: | ---: | ---: | --- | ---: | ---: |
+| **G (C001)** | **400 090.3** ([run](../runs/20261107T161644069347Z-29306c2a21c1/outcome.json)) | **133 309.9** ([run](../runs/20261107T161835176621Z-62874a75e17e/outcome.json)) | 486 | 634.7 / 262.1 | 137 707 / 70 423 / 68 798 | 276 928 |
+| HB2-fairk | 348 624 ([run](../runs/20261107T161937283915Z-d8b5c41634e3/outcome.json)) | 115 741 ([run](../runs/20261107T162123584797Z-31565485cc76/outcome.json)) | 621 | 0 / 50 | 139 688 / 70 812 / 70 192 | **280 692** |
+| HB1 | 336 372 ([run](../runs/20261107T162239543422Z-a77d4596d1b3/outcome.json)) | 114 846 ([run](../runs/20261107T162418045601Z-82e7a2a08559/outcome.json)) | 567 | 50 / 50 | 136 550 / 69 283 / 67 098 | 272 931 |
+
+Běhy na staré pásce: G [train](../runs/20261107T162514165788Z-bd49ee9c60c1/outcome.json) · [validation](../runs/20261107T162603696069Z-5e95836cca30/outcome.json) · [check](../runs/20261107T163040359930Z-c8da604e7904/outcome.json); HB2-fairk [train](../runs/20261107T162655357247Z-462b184763af/outcome.json) · [validation](../runs/20261107T162752627183Z-f9263cdb10e5/outcome.json) · [check](../runs/20261107T163140465691Z-43538ed0e91d/outcome.json); HB1 [train](../runs/20261107T162843973180Z-f7f0f3f14798/outcome.json) · [validation](../runs/20261107T162940496714Z-07234ac7d35d/outcome.json) · [check](../runs/20261107T163236475980Z-24e5c3b116bb/outcome.json).
+
+První pokus o `check` z train běhu runner odmítl (`Proceed train -> validation -> check`) a nezaložil žádný záznam. Check se pak spustil správně `--from` validation běhu.
+
+- **Round 1:** G vede na train (+51 466 vs HB2-fairk, +14.8 %) i validation (+17 569, +15.2 %). Penalizace je < 0.5 % PnL a vzorkovaný propad na validation je nejnižší ze tří.
+- **Stará páska:** G prohrává s HB2-fairk na všech třech splitech (−1 981 / −389 / −1 394, součet −1.34 %, poměr 0.9866) a vyhrává nad HB1 na všech třech. Kritérium ≥ 0.98 je splněné těsně.
 
 ### Závěr a rozhodnutí
 
-- **Rozhodnutí: `pending`** do dokončení runner běhů.
+- **Kritérium hypotézy je splněné** na obou Round 1 splitech i na staré pásce (0.9866 ≥ 0.98). Hypotéza byla zapsána až po známých výsledcích, takže splnění je slabší důkaz než předregistrovaný test.
+- **Rozhodnutí: `pending`, povýšení do `strategies/` odloženo.** Navazující experiment `r1-20261107-164500z-take-replace-pareto` hledá na stejné ose riziko vs PnL méně agresivní nastavení (vyšší práh, take jen při flipu, delší cooldown). Povýšit se má až vybraný bod, ne nutně tento soubor.
 - Podpořeno: na jednom dni Round 1 zisk na neladěné validation (+16 % vs HB1, +15 % vs HB2-fairk), rovnoměrně v čase. Číslo 660k není artefakt enginu.
 - Nepodpořeno: přenos na jiný režim trhu. Na staré pásce je efekt neutrální až mírně záporný, protože předpověď fitnutá na Round 1 tam nemá dost silný chvost.
 - Další pokus: práh take odvozený online z průběžné kalibrace předpovědi (např. realizovaný 1s pohyb v binech `pred` za posledních N minut), aby se take sám vypínal tam, kde předpověď nefunguje. Ověřit na `dd4e00` a Round 1 train.
@@ -82,3 +112,4 @@ Probíhají; po dokončení se objeví v generované části a doplní se sem. R
 | 15:07–15:54 / `/tmp/push1m/G` | Dominik Huml / `claude-opus-5-5` / `xhigh` | Stopa G: G0–G18, třídy politik při MIX 0 / 0.2 / 1 | Vítěz take-replace s1 TH 0.85 + E4, train 399 905 (+19 % vs HB1); viz [ledger](research/track-g/ledger.md) |
 | 15:50–15:57 / audit | Codex `gpt-6.1-sol` (auditní vlákno) | Full / validation / train G, HB2-fairk, HB1 | Tabulka výše |
 | 16:05–16:20 / `/tmp/g-audit` | Dominik Huml / `claude-opus-5-5` / `high` | Python parita, 20min bloky, stará páska | Parita přesná, 10/10 bloků, stará páska −1.1 % vs HB2-fairk |
+| 16:16–16:33 / runner (15 běhů; 3 odmítnuté pokusy bez záznamu) | Dominik Huml / `claude-opus-5-5` / `high` | G, HB2-fairk, HB1: R1 train/validation, stará páska train/validation/check | Viz Runner běhy; kritérium splněno |

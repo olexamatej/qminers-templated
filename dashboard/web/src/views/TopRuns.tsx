@@ -1,89 +1,65 @@
-import { Info, Trophy } from 'lucide-react'
+import { PanelRightOpen } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
+import { Pnl, WholePnl } from '@/components/Pnl'
+import { SCOPE } from '@/lib/scope'
 import type { Run } from '@/lib/api'
-import { fmt, memberNames, shortName, tone } from '@/lib/format'
+import { fmt, memberNames, shortName } from '@/lib/format'
 import { MEDALS, TOP_N } from '@/lib/ranking'
-
-const ACCENT = [
-  'ring-amber-400/70 bg-amber-400/5',
-  'ring-slate-400/70 bg-slate-400/5',
-  'ring-orange-700/50 bg-orange-700/5',
-]
+import { cn } from '@/lib/utils'
 
 const stripExperiment = (e: string | null | undefined) => (e ?? 'bez hypotézy').replace(/^r\d-\d{8}-\d{6}z-/, '')
 
 type Props = {
-  top: Run[]
-  distinct: boolean
-  onDistinct: (v: boolean) => void
-  selected: string[]
-  colors: Record<string, string>
-  onToggle: (id: string) => void
-  onCompare: (ids: string[]) => void
-  onOpen: (id: string) => void
+  top: Run[]; split: string; distinct: boolean; onDistinct: (v: boolean) => void
+  selected: string[]; colors: Record<string, string>
+  onToggle: (id: string) => void; onCompare: (ids: string[]) => void; onOpen: (id: string) => void
 }
 
-export function TopRuns({ top, distinct, onDistinct, selected, colors, onToggle, onCompare, onOpen }: Props) {
+/** Podium strip: the best runs of the active split. Ranking is split PnL; whole-tape PnL is shown beside it, not mixed in. */
+export function TopRuns({ top, split, distinct, onDistinct, selected, colors, onToggle, onCompare, onOpen }: Props) {
   const leader = top[0]?.metrics?.pnl ?? null
   return (
-    <section className="flex flex-col gap-2">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="flex items-center gap-2 text-sm font-semibold"><Trophy className="size-4 text-amber-500" />Top {TOP_N} podle PnL</h2>
-        <div className="flex items-center gap-3">
-          <label className="text-muted-foreground flex items-center gap-2 text-xs" title="Každá hypotéza se na stupních objeví nejvýše jednou (svým nejlepším během).">
-            <Switch size="sm" checked={distinct} onCheckedChange={onDistinct} />jedna za hypotézu
-          </label>
-          <Button size="xs" variant="outline" disabled={top.length < 2} onClick={() => onCompare(top.map((r) => r.id))}>Porovnat top {top.length || TOP_N}</Button>
-        </div>
+    <section aria-labelledby="top-title" className="bg-card rounded-lg border">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-3 py-2">
+        <h2 id="top-title" className="text-sm font-medium">Top {TOP_N} <span className="text-muted-foreground font-normal">podle {SCOPE.split(split)}</span></h2>
+        <label className="text-muted-foreground ml-auto flex items-center gap-2 text-xs" title="Každá hypotéza se objeví nejvýše jednou, svým nejlepším během.">
+          <Switch size="sm" checked={distinct} onCheckedChange={onDistinct} />jedna za hypotézu
+        </label>
+        <Button size="xs" variant="outline" disabled={top.length < 2} onClick={() => onCompare(top.map((r) => r.id))}>Porovnat</Button>
       </div>
       {!top.length ? (
-        <p className="text-muted-foreground rounded-xl px-3 py-4 text-sm ring-1 ring-foreground/10">Zatím žádné dokončené běhy s PnL.</p>
+        <p className="text-muted-foreground border-t px-3 py-3 text-sm">Zatím žádné dokončené běhy s PnL.</p>
       ) : (
-        <div className="grid gap-3 md:grid-cols-3">
+        <ol className="grid border-t md:grid-cols-3 md:divide-x max-md:divide-y">
           {top.map((r, i) => {
             const on = selected.includes(r.id)
             const pnl = r.metrics?.pnl ?? null
             const gap = i > 0 && pnl !== null && leader !== null ? pnl - leader : null
             const who = memberNames([r])
             return (
-              <div key={r.id} role="button" tabIndex={0} onClick={() => onToggle(r.id)} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onToggle(r.id))}
-                title={`${r.candidate}\n${r.claim ?? ''}\nKlik = vybrat / zrušit výběr`}
-                className={`group relative flex cursor-pointer flex-col gap-1.5 rounded-xl p-3 text-sm ring-1 transition-shadow hover:shadow-md ${ACCENT[i]} ${on ? 'ring-2' : ''}`}
-                style={on ? { boxShadow: `inset 3px 0 0 ${colors[r.id]}` } : undefined}>
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex min-w-0 items-center gap-2">
-                    <span className="text-xl leading-none" aria-label={`${i + 1}. místo`}>{MEDALS[i]}</span>
-                    <div className="min-w-0">
-                      <div className="truncate font-medium">{shortName(r.candidate)}</div>
-                      <div className="text-muted-foreground truncate text-[11px] uppercase tracking-wide">{stripExperiment(r.experiment)}{who && ` · ${who}`}</div>
-                    </div>
+              <li key={r.id} className={cn('relative flex min-w-0 items-center gap-3 px-3 py-2.5', on && 'bg-muted/60')}>
+                {on && <span aria-hidden className="absolute inset-x-3 top-0 h-0.5 rounded-full" style={{ background: colors[r.id] }} />}
+                <span className="text-lg leading-none" aria-label={`${i + 1}. místo`}>{MEDALS[i]}</span>
+                <button className="min-w-0 flex-1 text-left" onClick={() => onToggle(r.id)} aria-pressed={on} title={r.claim ?? r.candidate}>
+                  <div className="truncate text-sm font-medium">{shortName(r.candidate)}</div>
+                  <div className="text-muted-foreground truncate text-xs">{stripExperiment(r.experiment)}{who && `, ${who}`}</div>
+                </button>
+                <div className="shrink-0 text-right">
+                  <div className="flex items-baseline justify-end gap-1.5">
+                    {gap !== null && <span className="text-muted-foreground text-[11px] tabular-nums">{fmt(gap, { signed: true, compact: true })}</span>}
+                    <Pnl value={pnl} compact className="text-base font-semibold" />
                   </div>
-                  <button className="text-muted-foreground hover:text-foreground shrink-0" title="Detail" onClick={(e) => { e.stopPropagation(); onOpen(r.id) }}><Info className="size-4" /></button>
+                  <div className="text-muted-foreground flex items-baseline justify-end gap-1 text-[11px]">
+                    páska <WholePnl run={r} compact className="text-[11px]" />
+                  </div>
                 </div>
-                <div className="flex items-baseline gap-2">
-                  <span className={`text-2xl font-semibold tabular-nums ${tone(pnl)}`}>{fmt(pnl, { compact: true })}</span>
-                  {gap !== null && <span className="text-muted-foreground text-xs tabular-nums">{fmt(gap, { signed: true, compact: true })} za #1</span>}
-                </div>
-                <dl className="text-muted-foreground grid grid-cols-3 gap-1 text-[11px] tabular-nums">
-                  <Stat label="penalizace" value={r.metrics?.breach_penalty} />
-                  <Stat label="drawdown" value={r.metrics?.drawdown_sampled} />
-                  <Stat label="fills" value={r.metrics?.fills} />
-                </dl>
-              </div>
+                <Button variant="ghost" size="icon-xs" className="text-muted-foreground" aria-label={`Detail ${r.candidate}`} onClick={() => onOpen(r.id)}><PanelRightOpen /></Button>
+              </li>
             )
           })}
-        </div>
+        </ol>
       )}
     </section>
-  )
-}
-
-function Stat({ label, value }: { label: string; value: number | null | undefined }) {
-  return (
-    <div className="min-w-0">
-      <dt className="truncate">{label}</dt>
-      <dd className="text-foreground truncate">{fmt(value ?? null, { compact: true })}</dd>
-    </div>
   )
 }

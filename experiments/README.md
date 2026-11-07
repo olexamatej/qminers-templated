@@ -1,7 +1,23 @@
 # Experimenty a výsledky
 
+Pro nové pokusy začni [key findings](KEY_FINDINGS.cs.md) a [výchozí walk-forward evaluací](WALK_FORWARD.cs.md). Přesné aktivní modely jsou v [active.json](../strategies/active.json).
+
+<!-- active-models:begin -->
+## Aktivní modely
+
+Generováno z `strategies/active.json`; modely jsou reference, nikoli nové tvrzení o vítězi.
+
+| Model | Role | Použití |
+| --- | --- | --- |
+| [hb5](../strategies/hybrid_mm_hb5.py) | baseline | Odeslaný incumbent, nezměněná obchodní politika. |
+| [v](r1-20261107-175800z-walk-forward-baselines/v.py) | ablation | HB5 bez ENTRY; odděluje pojistky od ENTRY. |
+| [g](r1-20261107-151500z-take-replace/strategy.py) | ablation | Základní take-replace. |
+| [hb1](../strategies/hybrid_market_maker.py) | control | Pasivní forecast kontrola. |
+| [queue-mm](r1-20261107-130600z-queue-mm/strategy.py) | fallback | Maker bez HB forecastu. |
+<!-- active-models:end -->
+
 <!-- canonical-train-eval:pointer -->
-Aktuální jednotné TRAIN → EVAL výsledky všech 78 ID: [společný přehled](../research/train_eval_20261107/README.md) a [strojová evidence](../research/train_eval_20261107/results.json). Historické katalogové tabulky níže zahrnují také starší pokusy.
+Historické TRAIN → EVAL výsledky 78 ID, odlišný protokol než nový walk-forward: [společný přehled](../research/train_eval_20261107/README.md) a [strojová evidence](../research/train_eval_20261107/results.json). Historické katalogové tabulky níže zahrnují také starší pokusy.
 <!-- canonical-train-eval:pointer:end -->
 
 Tady najdeš, co jsme zkoušeli, co vyšlo a co zatím čeká na měření. Každý pokus má vlastní report s postupem, kódem a výsledky.
@@ -29,6 +45,9 @@ Dokud je test uzavřený, nespouštěj cenovou analýzu ani strategii přes cel�
 **Round 1 je archivovaný** (`data/archive/round1_ARCHIVED_DO_NOT_USE.csv.gz`, [pravidla](ROUND1_SPLITS.cs.md)). Experimenty `r1-*` níže jsou historie na této pásce; jejich cesta `data/round1.csv` znamená archiv. Nový výzkum na něm nedělej, závěry z Round 1 ověř na Round 2 train. Starší dataset `dd4e00…` sloužil k vývoji a není to žádné kolo.
 
 **Upozornění na otevřenou rezervu Round 1:** pokus [queue-mm](r1-20261107-130600z-queue-mm/README.md) vznikl mimo tento workflow. Spustil své varianty, původní i současný `InventoryMarketMaker` a no-trade na ověřovací i testovací části Round 1 a čtyřikrát přes celý soubor (12:31–13:00 UTC, mimo runner). Pro tyto strategie test už není neviděný. Podrobný seznam běhů je v reportu.
+
+<details>
+<summary>Historický katalog a všechny experimenty</summary>
 
 <!-- experiment-catalog:begin -->
 ## Přehled experimentů
@@ -121,7 +140,7 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [F35: standalone C004 a sizing kontrola](r1-20261107-135748z-c004-standalone/README.md) | [Hotovo](r1-20261107-135748z-c004-standalone/summary.json) | [Hotovo](r1-20261107-135748z-c004-standalone/summary.json) | [Hotovo](r1-20261107-135748z-c004-standalone/summary.json) | [Začleněno](r1-20261107-135748z-c004-standalone/summary.json) | neuvedeno | 4 |
 | [Maximum Round 1 gain: perfect-foresight oracle executed by the real simulator](r1-20261107-140335z-oracle-max-gain/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · xhigh | 0 |
 | [Short-biased HB1 maker (persistent short inventory target)](r1-20261107-151317z-short-bias/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padias · claude-opus-5-5 · low | 25 |
-| [stopa G: spread-1 take-replace IOC nad HB2-fairk](r1-20261107-151500z-take-replace/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [stopa G: spread-1 take-replace IOC nad HB2-fairk](r1-20261107-151500z-take-replace/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Dominik Huml · claude-opus-5-5 · high | 15 |
 | [Conditional short-only 1 s forecast taker](r1-20261107-151839z-short-flow-taker/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padias · kimi · max | 4 |
 | [Subtractive ablation of the HB1 forecast](r1-20261107-152300z-hybrid-ablation/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Sweep fade: deep resting orders that catch and fade multi-level sweeps](r1-20261107-152413z-sweep-fade/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padias · claude-opus-5-5 · low | 5 |
@@ -135,8 +154,17 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [Decision-targeted models for HB3's touch / step-back choice](r1-20261107-161000z-hb-decision/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [HB3 execution, queue position and inventory dynamics](r1-20261107-161000z-hb-execution/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [HB3 with an online-adaptive forecast, plus overlay ideas](r1-20261107-161000z-hb-online/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [HB5 promotion](r1-20261107-164500z-hb5-promotion/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Pareto front take-replace G: zisk × riziko × agresivita](r1-20261107-164500z-take-replace-pareto/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Dominik Huml · claude-opus-5-5 · high | 1 |
+| [HB5 cross-validation](r1-20261107-165500z-hb5-cross-validation/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | olexamatej · gpt-6.1-sol · medium | 0 |
+| [Společné walk-forward baseline po migraci evaluátoru](r1-20261107-175800z-walk-forward-baselines/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Dominik Huml · gpt-6.1-sol · low | 5 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->
+
+</details>
+
+<details>
+<summary>Historické strategie a původní popisy</summary>
 
 ## Strategie v repozitáři
 
@@ -158,6 +186,9 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [OfflineBasketStrategy](../strategies/offline_basket.py) | One-book pasívna execution kontrola, cap 12; nejde o multi-instrument basket model. | [Native train a validation](r1-20261107-160800z-native-port-basket-execution/README.md); bez promotion pôvodnej basket hypotézy. |
 
 Samotné umístění v `strategies/` neznamená prokázaný přínos. Při přidání strategie doplň odkaz na experiment a měření.
+
+
+</details>
 
 ## Jak přidat další pokus
 

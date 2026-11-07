@@ -1,0 +1,79 @@
+{
+  "method": "rolling",
+  "units": "microseconds",
+  "folds": [
+    {
+      "method": "rolling",
+      "fold": 1,
+      "training": [
+        [
+          0,
+          3600000000
+        ]
+      ],
+      "validation": [
+        3600000000,
+        4800000000
+      ]
+    },
+    {
+      "method": "rolling",
+      "fold": 2,
+      "training": [
+        [
+          1200000000,
+          4800000000
+        ]
+      ],
+      "validation": [
+        4800000000,
+        6000000000
+      ]
+    },
+    {
+      "method": "rolling",
+      "fold": 3,
+      "training": [
+        [
+          2400000000,
+          6000000000
+        ]
+      ],
+      "validation": [
+        6000000000,
+        7200000000
+      ]
+    },
+    {
+      "method": "rolling",
+      "fold": 4,
+      "training": [
+        [
+          3600000000,
+          7200000000
+        ]
+      ],
+      "validation": [
+        7200000000,
+        8400000000
+      ]
+    },
+    {
+      "method": "rolling",
+      "fold": 5,
+      "training": [
+        [
+          4800000000,
+          8400000000
+        ]
+      ],
+      "validation": [
+        8400000000,
+        9600000000
+      ]
+    }
+  ],
+  "fit": "parent 25-feature OLS, train target demeaned",
+  "execution_parameters": "unchanged strategies/hybrid_mm_hb5.py",
+  "account_mode": "flat-cold-start-market-history-eof-drain-v1"
+}

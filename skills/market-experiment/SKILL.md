@@ -5,6 +5,10 @@ description: Design, run, compare, document and archive Qminers Arena market pre
 
 # Market experiment
 
+## Default evaluation for new work
+
+Use `python experiment.py run --config <published candidate>` without `--split`: five expanding walk-forward folds inside locked train only. Follow [the evaluation contract](../../experiments/WALK_FORWARD.cs.md) and [key findings](../../experiments/KEY_FINDINGS.cs.md); active source identities are in `strategies/active.json`. Compare only runs with identical protocol/plan using `compare`. Explicit `--split` is legacy single-window reproduction or confirmation, not the default development evaluator. Preserve historical reports and immutable runs; do not delete failed mechanisms or relabel them as walk-forward.
+
 Read `CORE-KNOWLEDGE-AGENTIC.md`, `AGENTS.md` and `experiments/README.md` from the repository root first. Load only task-relevant sections of `CORE_KNOWLEDGE.md` for deeper context or source references; do not load it all by default. Follow the competition constraints there. This skill lives in the repository and is explicitly routed from `AGENTS.md`; no global skill installation is needed.
 
 ## Find the previous evidence

@@ -10,6 +10,7 @@ from experiment_tools.runner import run_candidate, worker
 from experiment_tools.store import Store, read_json
 from experiment_tools.workflow import compare, comparison_table, doctor, scaffold
 from experiment_tools.catalog import catalog
+from experiment_tools.evaluation import EvaluationSpec, run_evaluation
 
 
 def main():
@@ -47,11 +48,17 @@ def main():
     for command in ('hypothesis', 'candidate'):
         entry = sub.add_parser(command, help=f'Publish a new immutable {command} record')
         entry.add_argument('--file', type=Path, required=True)
-    run = sub.add_parser('run', parents=[attributed], help='Run train, validation or an already explored check segment')
+    run = sub.add_parser('run', parents=[attributed], help='Default: five expanding walk-forward folds inside train')
     source = run.add_mutually_exclusive_group(required=True)
     source.add_argument('--config', type=Path)
     source.add_argument('--from', dest='parent')
-    run.add_argument('--split', choices=('train', 'validation', 'check'), required=True)
+    run.add_argument('--split', choices=('train', 'validation', 'check'),
+                     help='Explicit legacy single-window replay; omitted means walk-forward')
+    run.add_argument('--fit', choices=('auto', 'fixed', 'hb25-ols-v1'), default='auto')
+    run.add_argument('--folds', type=int, default=5)
+    run.add_argument('--initial-train-fraction', type=float, default=0.375)
+    run.add_argument('--model-available-us', type=int, default=0,
+                     help='Availability provenance for an explicitly frozen learned model')
     run.add_argument('--timeout', type=float, default=900)
     final = sub.add_parser('final', parents=[attributed], help='Explicitly open a reserved test for a frozen validation candidate')
     final.add_argument('--from', dest='parent', required=True)
@@ -100,6 +107,19 @@ def main():
         elif args.command == 'candidate':
             result = store.add_candidate(read_json(args.file)).model_dump()
         elif args.command in ('run', 'final'):
+            if args.command == 'run' and args.split is None:
+                if args.parent:
+                    raise ValueError('Walk-forward needs --config; --from requires an explicit legacy --split')
+                run_id = run_evaluation(store, config=args.config, attribution=attribution,
+                            spec=EvaluationSpec(fit=args.fit, folds=args.folds,
+                                initial_train_fraction=args.initial_train_fraction,
+                                model_available_us=args.model_available_us), timeout=args.timeout)
+                result = {'run': run_id, 'outcome': read_json(store.run_dir(run_id) / 'outcome.json')}
+                print(json.dumps(result, ensure_ascii=False, indent=2))
+                return 0 if result['outcome']['status'] == 'completed' else 1
+            if args.command == 'run':
+                print('protocol: legacy-single-window-v1 (explicit --split); not comparable to walk-forward',
+                      file=sys.stderr)
             run_id = run_candidate(store, attribution=attribution, config=getattr(args, 'config', None), parent=args.parent,
                                    split='test' if args.command == 'final' else args.split,
                                    final=args.command == 'final', retry=getattr(args, 'retry', None),
@@ -121,7 +141,10 @@ def main():
 
 
 if __name__ == '__main__':
-    if len(sys.argv) == 5 and sys.argv[1] == '_worker':
+    if len(sys.argv) == 5 and sys.argv[1] == '_evaluation_worker':
+        from experiment_tools.evaluation import worker as evaluation_worker
+        evaluation_worker(*sys.argv[2:])
+    elif len(sys.argv) == 5 and sys.argv[1] == '_worker':
         worker(*sys.argv[2:])
     else:
         raise SystemExit(main())

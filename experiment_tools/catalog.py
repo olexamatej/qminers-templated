@@ -31,14 +31,38 @@ def link(path, label, parent):
     return f'[{cell(label)}]({os.path.relpath(path, parent)})'
 
 
-def block(text, generated):
-    if BEGIN in text or END in text:
-        if text.count(BEGIN) != 1 or text.count(END) != 1 or text.index(BEGIN) > text.index(END):
+def block(text, generated, begin=BEGIN, end=END):
+    if begin in text or end in text:
+        if text.count(begin) != 1 or text.count(end) != 1 or text.index(begin) > text.index(end):
             raise ValueError('Invalid catalog markers')
-        start, end = text.index(BEGIN), text.index(END) + len(END)
-        return text[:start] + generated + text[end:]
+        start, stop = text.index(begin), text.index(end) + len(end)
+        return text[:start] + generated + text[stop:]
     heading, newline, rest = text.partition('\n')
     return heading + newline + '\n' + generated + '\n' + rest
+
+
+def active_models(root, parent):
+    """One manifest owns the shortlist; generated navigation checks its source identity."""
+    from .store import digest, relative_file
+    path = root / 'strategies/active.json'
+    if not path.exists():
+        return None
+    manifest = read(path)
+    if manifest['schema_version'] != 1:
+        raise ValueError('Unsupported active model registry version')
+    lines = ['<!-- active-models:begin -->', '## Aktivní modely', '',
+             'Generováno z `strategies/active.json`; modely jsou reference, nikoli nové tvrzení o vítězi.', '',
+             '| Model | Role | Použití |', '| --- | --- | --- |']
+    seen = set()
+    for model in manifest['models']:
+        source = relative_file(root, model['strategy'])
+        if model['id'] in seen or digest(source) != model['sha256']:
+            raise ValueError(f'Active model identity changed: {model["id"]}; review its registry entry')
+        seen.add(model['id'])
+        lines.append('| ' + ' | '.join((link(source, model['id'], parent), cell(model['role']),
+                                        cell(model['purpose']))) + ' |')
+    lines.append('<!-- active-models:end -->')
+    return '\n'.join(lines)
 
 
 def runs_by_experiment(root):
@@ -146,7 +170,8 @@ def render_report(root, report, campaign, runs, attributed):
             recorded = [Attribution.model_validate(request['attribution'])] if request.get('attribution') else []
             values = [link(target, directory.name, report.parent), cell(request['candidate']['candidate']),
                       who_cell(recorded) if recorded else '—',
-                      cell(request['candidate']['dataset'][:8] + ' / ' + request['segment']['name']), status]
+                      cell(request['candidate']['dataset'][:8] + ' / ' + request['segment']['name'] +
+                           (' / walk-forward' if request.get('evaluation') else '')), status]
             values += [f'{metrics[key]:g}' if key in metrics else '—'
                        for key in ('pnl', 'drawdown_sampled', 'breach_penalty')]
             lines.append('| ' + ' | '.join(values) + ' |')
@@ -198,6 +223,9 @@ def catalog(root, write=False):
         updates[report] = block(cleaned, generated).rstrip() + '\n'
     lines += [END]
     updates[index] = block(index.read_text(), '\n'.join(lines))
+    active = active_models(root, index.parent)
+    if active:
+        updates[index] = block(updates[index], active, '<!-- active-models:begin -->', '<!-- active-models:end -->')
     stale = [str(path.relative_to(root)) for path, text in updates.items() if path.read_text() != text]
     if write:
         for path, text in updates.items():

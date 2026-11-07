@@ -12,6 +12,8 @@ data/*
 !data/archive/
 data/archive/*
 !data/archive/round1_ARCHIVED_DO_NOT_USE.csv.gz
+!data/generate_snapshots.py
+!data/README.md
 # Simulator output
 logs/*
 !logs/.gitkeep

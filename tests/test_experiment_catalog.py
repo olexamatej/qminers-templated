@@ -50,6 +50,22 @@ class Catalog(unittest.TestCase):
             (directory / 'outcome.json').write_text(json.dumps(outcome))
         return directory
 
+    def test_active_registry_drives_navigation_and_rejects_source_drift(self):
+        import hashlib
+        source = self.root / 'strategies/model.py'
+        source.parent.mkdir()
+        source.write_text('source version one\n')
+        registry = {'schema_version':1,'models':[{'id':'incumbent','strategy':'strategies/model.py',
+                    'sha256':hashlib.sha256(source.read_bytes()).hexdigest(),
+                    'role':'baseline','purpose':'Compare new work against this frozen model.'}]}
+        (source.parent/'active.json').write_text(json.dumps(registry))
+        catalog(self.root,write=True)
+        self.assertIn('[incumbent](../strategies/model.py)', self.index.read_text())
+        self.assertEqual(catalog(self.root),[])
+        source.write_text('source version two\n')
+        with self.assertRaisesRegex(ValueError,'identity changed'):
+            catalog(self.root)
+
     def test_check_is_read_only_and_write_is_repeatable_preserving_prose(self):
         before = self.index.read_text(), self.report.read_text()
         self.assertEqual(len(catalog(self.root)), 2)

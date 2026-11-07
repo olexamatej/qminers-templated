@@ -1,5 +1,7 @@
 # Zamknutá data → hypotéza → kandidát → běh → interpretace
 
+Nové experimenty používají [výchozí walk-forward](WALK_FORWARD.cs.md): `python experiment.py run --config <candidate.json>` bez `--split`. Níže uvedené explicitní `--split` příkazy zůstávají pro historické replaye a potvrzení konkrétního frozen modelu. Staré výsledky se s novým protokolem nemíchají.
+
 [Katalog](README.md) a reporty vysvětlují výzkum. `experiment.py` k nim ukládá neměnné vstupy a výsledky. Je to jeden workflow: report odkazuje na záznamy runneru, nic ručně nekopíruj do druhého archivu. Existující ruční běhy zůstávají platné podle své doložené evidence.
 
 **Aktuální Round 2:** [zamknuté hranice a pravidla](ROUND2_SPLITS.cs.md). Train `[0.000067,3600)`, validation `[3600,4800)`, rezervovaný test `[4800,5999.996014)` sekund. Registrace už existuje; obnov pouze cache. Dokud je test uzavřený, žádné celosouborové grafy, příznaky ani backtest Round 2. Round 1 je archivovaný (`data/archive/round1_ARCHIVED_DO_NOT_USE.csv.gz`) a pro nový výzkum se nepoužívá.
@@ -38,8 +40,8 @@ Konfigurace agenta se čte jen uvnitř jeho session, takže ruční běh z termi
 ## Rychlé založení a porovnání
 
 ```bash
-.venv/bin/python experiment.py new r1-20261107-130000z-example \
-  --dataset 362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940
+.venv/bin/python experiment.py new r2-20261107-190000z-example \
+  --dataset 88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4
 ```
 
 Vznikne adresář s reportem ze šablony, kopií starter strategie, `hypothesis.json` a `candidate.json`. Jde o **editovatelné drafty**, zatím nejsou registrované a nic neběželo. Vyplň hlavně tvrzení, důvod a číselné kritérium v `hypothesis.json`; prázdné hodnoty při registraci neprojdou. Volitelné `--baseline <run-id>` připojí existující vývojovou baseline ze stejného datasetu. `new` existující adresář nepřepíše.

@@ -14,14 +14,17 @@ S = str(R.parent / 'strategy.py')
 CV = [json.load(open(R / 'cv' / f'coef_cv_f{k}.json')) for k in range(5)]
 
 
-def cv_jobs(tag, params, strategy=S, lofo=True):
+def cv_jobs(tag, params, strategy=S, lofo=True, latency_ms=None):
     jobs = []
     for k in range(5):
         p = dict(params)
         if lofo:
             p['COEF'] = CV[k]['coef']
             p['INTERCEPT'] = CV[k]['intercept']
-        jobs.append({'strategy': strategy, 'params': p, 'window': f'f{k}', 'tag': tag})
+        j = {'strategy': strategy, 'params': p, 'window': f'f{k}', 'tag': tag}
+        if latency_ms is not None:
+            j['latency_ms'] = latency_ms
+        jobs.append(j)
     return jobs
 
 
