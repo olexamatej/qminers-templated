@@ -16,6 +16,7 @@ Prítomnosť v tomto adresári sama osebe neznamená overený prínos. Nové pov
 | --- | --- | --- | --- |
 | [TemplateStrategy](../strategies/template_strategy.py) | Starter: prázdne callbacky, neposiela objednávky; nulová baseline | Ověřeno na třech zamknutých blocích aktuální pásky: cash/pozice/PnL/penalty/fills 0; pouze kontrola infrastruktury | [Tracker smoke](r0-20261107-112900z-tracker-smoke/README.md) |
 | [TrendFollowerStrategy](../strategies/trend_follower.py) | Starter: čistý tok obchodov → jednolotový IOC v smere toku, striedanie strán | **Známa chyba:** po `CANCELED`/`REJECTED` neuvoľní príznak in-flight; [zdrojový rozpor s prezentáciou](../CORE_KNOWLEDGE.md). Bez uloženého merania v tomto archíve; nie overená stratégia | Starter, bez experimentu |
+| [InventoryMarketMaker](../strategies/inventory_market_maker.py) | Tým (LufyCZ, `d8f7e02`): pasivní touch maker, +1 tick při spreadu ≥3, pozice ±100 včetně pending | Round 1 **train**: +245 851 vs no-trade, penalty 0, 6/6 bloků; validation/test neotevřeny; vývojová evidence | [r1-20261107-123100z-inventory-mm-audit](r1-20261107-123100z-inventory-mm-audit/README.md) |
 
 Táto počiatočná inventúra pokrýva stratégie trackované na `d489cd6`. Cudzie necommitnuté súbory neboli prevzaté. Pri pridaní ďalšieho `strategies/*.py` doplň riadok, aj keď jeho dôkazy sú zatiaľ neznáme.
 
@@ -121,3 +122,9 @@ Zástupné hodnoty nahraď skutočnými cestami. Nový výsledok zaznamenaj ako 
 | [r1-20261107-121500z-r32](r1-20261107-121500z-r32/README.md) | R32: Odebrání složek; baseline dle reportu | vlastní delegovaná větev | planned / pending | not run | — |
 
 | [r1-20261107-122600z-overview-splits](r1-20261107-122600z-overview-splits/README.md) | Train overview a audit 120/40/40; parent D02, historický recheck | `experiments/r1-20261107-122600z-overview-splits` | planned / pending | not run; external analysis, rezervy zavřené | — |
+
+## Samostatné experimenty Round 1
+
+| ID / report | Metóda a parent / baseline | Vetva / kód | Stav / rozhodnutie | Výsledok a dôkazy | Povýšená stratégia |
+| --- | --- | --- | --- | --- | --- |
+| [r1-20261107-123100z-inventory-mm-audit](r1-20261107-123100z-inventory-mm-audit/README.md) | Audit týmového InventoryMarketMaker (C001) + cap20 (C002) + skew0.02 (C003); parent: strategies/inventory_market_maker.py ff12c8d5; baseline: no-trade C000 | `experiments/r1-20261107-123100z-inventory-mm-audit`; [kód](r1-20261107-123100z-inventory-mm-audit/strategy.py) | completed / promote (Round 1 train) | Train PnL C001 **+245 851** vs 0, penalty 0, 6/6 bloků kladných; C002 +87 906; C003 +130 019; [compare](r1-20261107-123100z-inventory-mm-audit/compare-train.md), [report](r1-20261107-123100z-inventory-mm-audit/README.md) | [InventoryMarketMaker](../strategies/inventory_market_maker.py) |
