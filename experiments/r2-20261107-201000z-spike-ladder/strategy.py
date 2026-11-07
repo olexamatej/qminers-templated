@@ -176,7 +176,7 @@ class HybridTakeReplace(BaseStrategy):
     EXIT_S_US = 2_000_000     # time stop for a resting ladder exit before it becomes an IOC
     LADDER_VOL_TH = 0.0       # entries need trailing |1 s move| EWMA >= this (0 = always)
     LADDER_TREND_US = 3_000_000  # trend-gate lookback for the sampled mid history
-    LADDER_TREND_TH = None    # block a fade entry when sign*(mid - mid_lag) > TH (None = gate off)
+    LADDER_TREND_TH = None    # block a fade entry when -sign*(mid - mid_lag) > TH (None = gate off)
     LADDER_TAU_US = 20_000_000  # EWMA time constant of the trailing vol estimate
     LADDER_SAMPLE_US = 100_000  # vol / residual-action sampling period
     UNWIND_RESERVE = 0        # maker unwind triggers at MAX_POS + UNWIND_RESERVE (set to LADDER_BUDGET)
@@ -842,8 +842,8 @@ class HybridTakeReplace(BaseStrategy):
         if gated and self.l_vol < self.LADDER_VOL_TH:
             return
         for sign in (1, -1):
-            if trend and sign * self.l_trend > self.LADDER_TREND_TH:
-                continue
+            if trend and -sign * self.l_trend > self.LADDER_TREND_TH:
+                continue  # fade side still moving against us (falling knife / running away)
             used = sign * self.l_inv if sign * self.l_inv > 0 else 0
             resting = False
             for o in self.orders.values():
