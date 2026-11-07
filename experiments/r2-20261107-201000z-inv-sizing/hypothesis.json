@@ -1,0 +1,7 @@
+{
+  "claim": "Inventory-aware passive quote sizing (sizing the reducing side toward zero and skipping the increasing side when its remaining room is below MIN_LOT, plus modify-based fill guard) improves Round 2 walk-forward PnL over the fixed ORDER_SIZE quoting of the reference makers.",
+  "id": "r2-20261107-201000z-inv-sizing",
+  "rationale": "HB5 diagnosis showed 200-lot quotes under a 50-lot cap flip inventory edge to edge on nearly every fill and inventory carry is negative in every block. Sizing should land fills near zero and stop re-quoting knife-edge residual room. On the team r2vol baseline (MAX_POS 100) the MIN_LOT part of the rule combined with EDGE2 1.0 avoids low-priority tiny increase quotes near the cap.",
+  "revision": 1,
+  "success_criterion": "Original plan: walk-forward aggregate above 32702.87 with >=4/5 positive folds and penalty <= baseline + 2000. After the team pivot (20:55 UTC) the target became beating hybrid_mm_hb5_r2vol + EDGE2 1.0 = 103573 on the remote runner with the identical refit protocol."
+}
