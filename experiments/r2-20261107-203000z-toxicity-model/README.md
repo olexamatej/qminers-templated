@@ -343,3 +343,12 @@ zmrazený model a srovnatelné počáteční podmínky. WF refity nejsou jeden z
 model pro celý tape. Full-tape údaj proto není dopočten ani nahrazen lokálním
 backtestem. Nové experimenty a sweeps patří na autorizovaný vzdálený runner;
 capability URL není součástí evidence.
+
+
+Při publikaci přibyly na main souběžné změny včetně receptu
+`hb8-flow-ewma-v1`. Jsou připojené dalšími merge commity bez přepisování
+původního toxicity merge `016847f5`. Po spojení všech fit receptů prošlo finální
+ověření 44 testů a 7 subtestů (`test_tox`, `test_tox2`, `test_rioc`,
+`test_evaluation`, `test_hb8_flow_scale`), katalog 12/12 a `catalog --check`
+se `stale: []`. Audit D3 se přesně shoduje s archivovaným JSON. Souběžné
+registrace a vygenerované katalogové pohledy zůstávají zachované.

@@ -11,7 +11,7 @@ Stav práce přebíráme z [evidence kampaně](../../research/yx_20261107/runtim
 
 | Fáze | Stav |
 | --- | --- |
-| Příprava | Čeká |
+| Příprava | Čeká na převzetí důkazu |
 | Měření | Čeká |
 | Vyhodnocení | Čeká |
 | Začlenění | Čeká |

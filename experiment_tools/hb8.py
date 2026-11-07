@@ -11,20 +11,26 @@ from .store import digest, read_json
 from .time_splits import LABEL_END
 
 RECIPE = 'hb8-ols-v1'
+FLOW_RECIPE = 'hb8-flow-ewma-v1'
+RECIPES = (RECIPE, FLOW_RECIPE)
 SAMPLE_US = 50_000
 RCOND = 1e-8
 # Hashes cover feature history, market-only extraction and all online feature methods.
 METHOD_HASHES = {'__init__': 'adaa47facf888d307c539de2035855545c36ed45f7d96fc345b1efd131d94e7b', '_features': 'c88a0956e35c6c5c8dd451f5bc9cc046502ba8e455fe251de3ee50f7c3df1d99', '_robust': '0da9a2af49549cd411b231e0fb768299f115cdfbab9a1eb629f4e8c2eab4eebb', '_extra': '62ada3af8d68b314bed6922c51bc3e68738d58efb3136d7c6058a41a43b66b79', 'on_order_book_change': '55045f033b11e908e60900aa476d0cf60ed6a7add6330b485fe8e2a56820b136'}
+FLOW_METHOD_HASHES = {'__init__': '33c238e6e4999af23449a93c11c851c4aac4453f0241d9cda7e60d131180eaad', '_flow_scale': 'b83d21b56a764e900c528b921a91645dd4a8320c53f068f2b14b09471530608c', '_features': 'd34aa9fda1a0107123f0d6521a8f105fab98491f319178dd023bad41ce1ca5c1', '_robust': '7ed65d80b9ff8e6516f95142f9e9ce9ce7580a5f7fcc444cfc7725a362c19d3b', '_extra': '62ada3af8d68b314bed6922c51bc3e68738d58efb3136d7c6058a41a43b66b79', 'on_order_book_change': '55045f033b11e908e60900aa476d0cf60ed6a7add6330b485fe8e2a56820b136'}
 ARTIFACT_FIELDS = ('COEF', 'INTERCEPT', 'U_BASE_COEF', 'U_BASE_INTERCEPT', 'U_COEF',
                    'U_INTERCEPT', 'U_ECOEF', 'U_EINTERCEPT', 'ALT_COEF', 'ALT_COEF_WIDE',
                    'U_MIX', 'U_PREFIX_BASE')
 
 
-def validate_source(source):
+def validate_source(source, recipe=RECIPE):
+    if recipe not in RECIPES:
+        raise ValueError('Unknown HB8 fit recipe')
+    expected = FLOW_METHOD_HASHES if recipe == FLOW_RECIPE else METHOD_HASHES
     tree = ast.parse(source)
     methods = {node.name: hashlib.sha256(ast.dump(node, include_attributes=False).encode()).hexdigest()
                for node in ast.walk(tree) if isinstance(node, ast.FunctionDef)}
-    if any(methods.get(name) != value for name, value in METHOD_HASHES.items()):
+    if any(methods.get(name) != value for name, value in expected.items()):
         raise ValueError('HB8 feature computation changed; explicitly verify a compatible training recipe')
 
 
@@ -81,10 +87,10 @@ class Recorder:
              'label': 'last valid market-only mid(t+1005000)-mid(t+5000), all same-timestamp updates'})
 
 
-def prepare(data, cache, start_us, end_us, candidate):
+def prepare(data, cache, start_us, end_us, candidate, recipe=RECIPE):
     from simulator.main import load_strategy_from_file
     from simulator.simulator import ExchangeSimulator
-    validate_source(Path(candidate.strategy).read_text())
+    validate_source(Path(candidate.strategy).read_text(), recipe)
     strategy = load_strategy_from_file(candidate.strategy, parameters=candidate.params)
     recorder = Recorder(strategy)
     result = ExchangeSimulator(strategy, config()).run(data, start_us=start_us, end_us=end_us)
@@ -97,12 +103,16 @@ def prepare(data, cache, start_us, end_us, candidate):
     extraction = read_json(cache / 'extraction.json')
     extraction['strategy_sha256'] = digest(Path(candidate.strategy))
     extraction['params'] = candidate.params
+    extraction['recipe'] = recipe
+    extraction['scale_initialization'] = 'per-instance fixed unit prior; no score/fold carryover' if recipe == FLOW_RECIPE else None
     # Extraction is a disposable cache build, not an immutable published runner record.
     (cache / 'extraction.json').unlink()
     save(cache / 'extraction.json', extraction)
 
 
-def fit(fold, cache, directory):
+def fit(fold, cache, directory, recipe=RECIPE):
+    if recipe not in RECIPES:
+        raise ValueError('Unknown HB8 fit recipe')
     if fold.method != 'expanding':
         raise ValueError('HB8 full-prefix feature history supports expanding fits only')
     z = np.load(cache / 'labels.npz')
@@ -140,7 +150,7 @@ def fit(fold, cache, directory):
             weights[name] = read_json(cache / 'fallback.json')[name]
             ranks[name] = {'rows': int(selected.sum()), 'fallback': True,
                            'reason': 'at most 25 eligible rows; retain frozen historical R vector'}
-    result = {'mode': RECIPE, 'weights': weights, 'solvers': ranks, 'rcond': RCOND,
+    result = {'mode': recipe, 'weights': weights, 'solvers': ranks, 'rcond': RCOND,
               'target_mean_removed': mean, 'training_rows': int(mask.sum()),
               'mask_sha256': hashlib.sha256(np.packbits(mask).tobytes()).hexdigest(),
               'first_training_us': int(z['ts'][mask].min()), 'last_training_us': int(z['ts'][mask].max()),
@@ -154,7 +164,7 @@ def fit(fold, cache, directory):
 
 def apply(strategy, fitted):
     weights = fitted['weights']
-    if fitted['mode'] != RECIPE or set(weights) != set(ARTIFACT_FIELDS):
+    if fitted['mode'] not in RECIPES or set(weights) != set(ARTIFACT_FIELDS):
         raise ValueError('Incomplete HB8 fitted artifact')
     for name in ('COEF', 'U_BASE_COEF', 'U_COEF', 'ALT_COEF', 'ALT_COEF_WIDE', 'U_ECOEF'):
         if len(weights[name]) != (105 if name == 'U_ECOEF' else 25):
