@@ -12,3 +12,7 @@ data/*
 logs/*
 !logs/.gitkeep
 experiments/**/.publish-*
+
+*.so
+build/
+simulator/_native_manifest.py
