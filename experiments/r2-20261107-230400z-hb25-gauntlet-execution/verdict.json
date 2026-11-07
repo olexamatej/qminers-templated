@@ -1,0 +1,31 @@
+{
+  "target_status": "corrected exact user HB25 source",
+  "baseline_sha256": "80123c78a02edd419ea54ac8f56a12fae1ae91990617984d51311229084ec9da",
+  "decision": "technical evidence complete; economic evaluation blocked; no promotion",
+  "member": "Dominik Huml",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "baseline_run_id": null,
+  "candidate_run_id": null,
+  "economic_measurements": 0,
+  "technical_tests": 7,
+  "fill_partition_cases": 600,
+  "sizing_cases": 234,
+  "native_histories": 12,
+  "hb25_coefficients_exact_match_full_train_fit": true,
+  "hb25_training_window_us": [
+    67,
+    3600000000
+  ],
+  "fixed_availability_1350000000_invalid": true,
+  "findings": [
+    "cancel-pending capacity reused before terminal acknowledgment; synthetic peak140 and50 penalty",
+    "real unwind restores inventory100 after5ms",
+    "partial IOC, rejected send and cancel-before-accept accounting correct in tested histories",
+    "n_hb counts qualifying attempts, not successful sends"
+  ],
+  "recommended_artifact": "experiments/r2-20261107-230400z-hb25-gauntlet-execution/check_execution.py",
+  "candidate": "experiments/r2-20261107-230400z-hb25-gauntlet-execution/reserve_cancel.py",
+  "candidate_economic_status": "unmeasured; do not inherit old-policy PnL",
+  "required_next_step": "A verified causal dual-model fitter with feature correspondence, then fresh baseline and variant on identical train-only folds."
+}
