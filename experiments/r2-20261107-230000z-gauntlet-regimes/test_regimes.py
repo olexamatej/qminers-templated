@@ -1,4 +1,5 @@
 """Focused actual callback checks; synthetic order behavior is not market edge."""
+import ast
 import contextlib
 import importlib.util
 import io
@@ -27,6 +28,18 @@ def snapshot(t,b=100,a=101):
     return OrderBookSnapshot(t,[BookOrderView(str(t),Side.BUY,b,200,'market')],[BookOrderView(str(t+1),Side.SELL,a,200,'market')])
 
 class RegimeChecks(unittest.TestCase):
+    def test_frozen_candidate_loads_and_changes_only_margin(self):
+        from simulator.main import load_strategy_from_file
+        candidate=load_strategy_from_file(D/'elevtake06.py')
+        self.assertEqual(candidate.TAKE_TH_E,0.6)
+        original=ast.parse((ROOT/'research/ifj_fast_gauntlet_20261107/baseline.py').read_text())
+        changed=ast.parse((D/'elevtake06.py').read_text())
+        for tree in (original,changed):
+            for node in ast.walk(tree):
+                if isinstance(node,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='TAKE_TH_E' for t in node.targets):
+                    node.value=ast.Constant(None)
+        self.assertEqual(ast.dump(original),ast.dump(changed))
+
     def test_elevated_margin_changes_actual_take(self):
         for elevated,gated,expected in [(True,False,[1,0]),(False,False,[1,1]),(False,True,[1,1])]:
             actual=[]
