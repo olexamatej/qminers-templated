@@ -54,3 +54,11 @@ Not run at registration. No submission is authorized.
 | Registration after diagnostic | Dominik Huml / gpt-6.1-sol / high | Hypothesis and bounded economic test fixed before PnL. |
 
 Pre-upload verification: eight checks passed, including public callback order/cancel behavior, default-off order-stream parity, lost acknowledgement, and a disposable client process killed after its external-effect fixture. The latter tests local reservation recovery, not server-side exactly-once delivery. Random controls apply the selected action, not necessarily withdrawal.
+
+### Economic stage 1, before random controls
+
+All 11 uploads completed all five native folds. The literal baseline and disabled extension both equal 97133, with identical per-fold metrics. Withdrawal D5≤50 gives 104427, delta +7294, penalty unchanged at 250. Fold deltas are [0, -116, -774, +4959, +3225]. Adjacent D5≤100 gives 102529, retaining 74% of the gain. However both win only 2/5 folds, so neither passes the preregistered promotion rule. No other tested action reaches 3/5 paired wins.
+
+The largest gain is in F4, which had no J≥5 side jumps in the parent diagnostic. Protecting large jumps therefore cannot by itself explain these gains. Changed low-liquidity fills and inventory paths are plausible, unverified alternatives.
+
+Run the budgeted controls on the provisional highest-PnL setting, without declaring it qualified: mode 1, D5=50, fixed seeds 20261107 and 73471, 20ms time buckets. Per-side duty rates are the parent's D5≤50 full-train rates rounded to parts per million. Both controls use the same action; no post-control tuning is authorized within this experiment. Attribution remains Dominik Huml / gpt-6.1-sol / high.

@@ -91,5 +91,29 @@
     },
     "source": "uploads/m3_d250.py",
     "sha256": "fc4317e2ecad4e436baf0844b8ea26547341bd9ea1eb16f5cedb965944b2239e"
+  },
+  {
+    "name": "random_m1_d50_s20261107",
+    "params": {
+      "TG_MODE": 1,
+      "TG_D5": 50,
+      "TG_RANDOM_SEED": 20261107,
+      "TG_PPM_BID": 2569,
+      "TG_PPM_ASK": 2944
+    },
+    "source": "uploads/random_m1_d50_s20261107.py",
+    "sha256": "74632d0f13a287a300e1c599f3dd103b357b33e710c1002e301f8cc7f0926e6e"
+  },
+  {
+    "name": "random_m1_d50_s73471",
+    "params": {
+      "TG_MODE": 1,
+      "TG_D5": 50,
+      "TG_RANDOM_SEED": 73471,
+      "TG_PPM_BID": 2569,
+      "TG_PPM_ASK": 2944
+    },
+    "source": "uploads/random_m1_d50_s73471.py",
+    "sha256": "742e2da6115f1d3d95f1dbe93c30df1058043816eb7063c156aed593b73b5497"
   }
 ]
