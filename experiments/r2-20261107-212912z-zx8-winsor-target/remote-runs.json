@@ -1,0 +1,22 @@
+{
+  "off": {
+    "exit_code": 0,
+    "response": "responses/off.json",
+    "run": "20261107T213329927457Z-d704e7752d9c"
+  },
+  "hb8": {
+    "exit_code": 0,
+    "response": "responses/hb8.json",
+    "run": "20261107T213349096321Z-5b5799cbf886"
+  },
+  "raw": {
+    "exit_code": 0,
+    "response": "responses/raw.json",
+    "run": "20261107T213408540553Z-bf70ae9e0354"
+  },
+  "winsor": {
+    "exit_code": 0,
+    "response": "responses/winsor.json",
+    "run": "20261107T213545079141Z-82e2c656a217"
+  }
+}

@@ -322,6 +322,10 @@ class Evaluation(unittest.TestCase):
         source = (fixtures.PROJECT/'strategies/hybrid_mm_hb8.py').read_text()
         self._verify_complete_hb8_fit(source, 'hb8-ols-v1', {})
 
+    def test_winsorized_hb8_recipe_archives_unclipped_error_and_clip_count(self):
+        source = (fixtures.PROJECT/'strategies/hybrid_mm_hb8.py').read_text()
+        self._verify_complete_hb8_fit(source, 'hb8-winsor-v1', {})
+
     def test_normalized_hb8_recipe_runs_all_folds_with_transformed_artifact(self):
         source = (fixtures.PROJECT/'experiments/r2-20261107-211854z-zx7-flow-ewma/strategy.py').read_text()
         self._verify_complete_hb8_fit(source, 'hb8-flow-ewma-v1', {'flow_normalize': True})
