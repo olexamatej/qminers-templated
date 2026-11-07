@@ -2,6 +2,8 @@
 
 Toto je centrálny rozcestník na `main`. Pred novým pokusom prejdi súvisiace metódy, ich výsledky a dôvody neúspechu. Pravidlá súťaže sú v [CORE_KNOWLEDGE.md](../CORE_KNOWLEDGE.md); pracovný postup v [AGENTS.md](../AGENTS.md) a v [skille market-experiment](../skills/market-experiment/SKILL.md).
 
+**Praktické spouštění a zamknuté splity:** [návod k append-only runneru](WORKFLOW.cs.md). Reporty a tento katalog zůstávají lidským rozcestníkem; `experiment.py` ukládá strojové záznamy, které z reportu pouze odkazujeme. Neměnné revize hypotéz mají stejné ID jako report; kandidáti odkazují na konkrétní revizi, běhy na kandidáta. Důvod změny a výsledky motivující další revizi se uchovají. Katalog není druhý nezávislý seznam běhů.
+
 ## Stratégie v `strategies/`
 
 Prítomnosť v tomto adresári sama osebe neznamená overený prínos. Nové povýšené stratégie musia odkazovať na experiment a konkrétny dôkaz.
@@ -15,10 +17,11 @@ Táto počiatočná inventúra pokrýva stratégie trackované na `d489cd6`. Cud
 
 ## Experimenty
 
-Zatiaľ nie sú zaregistrované žiadne výskumné experimenty. Štartovacie príklady vyššie nemajú vymyslené výsledky. Pri prvej registrácii túto vetu nahraď stručným stavom katalógu a pridaj riadok do tabuľky.
+První registrovaný pokus níže ověřuje infrastrukturu; nehledá obchodní výhodu. Dřívější analýzy jsou [audit původního syntetického starteru](../research/sample_audit_20261107/REPORT.cs.md) a [recheck nahrazené pásky](../research/data_recheck_20261107/REPORT.cs.md). Jde o existující evidenci jiného vlákna, zde ji nepřebíráme ani zpětně nepředstíráme registraci před výsledky.
 
 | ID / report | Metóda a parent / baseline | Vetva / kód | Stav / rozhodnutie | Výsledok a dôkazy | Povýšená stratégia |
 | --- | --- | --- | --- | --- | --- |
+| [r0-20261107-112900z-tracker-smoke](r0-20261107-112900z-tracker-smoke/README.md) | Nulová strategie; baseline: starter TemplateStrategy | `experiments/r0-20261107-112900z-tracker-smoke`; [kód](r0-20261107-112900z-tracker-smoke/strategy.py) | planned / pending | not run | — |
 
 Pre nový riadok použi tento formát a nahraď všetky zástupné hodnoty:
 
@@ -38,6 +41,10 @@ Stav práce a rozhodnutie sú oddelené:
 Aj chyba pri spustení alebo neúspešný nápad dostane report, dôkazy a rozhodnutie. `promote` musí uviesť dataset/okno a baseline; nejde o všeobecné tvrdenie o ziskovosti.
 
 ## Kde čo žije
+
+Nové měřené běhy vytvářej přes `experiment.py` podle [návodu](WORKFLOW.cs.md). Sdílená umístění `datasets/`, `hypotheses/`, `configs/` a `runs/<run-id>/` jsou neměnná; report `experiments/<id>/README.md` na ně odkazuje. `request.json` nahrazuje ručně psané `command.txt`/`provenance.md`, uchovává i kód enginu a runneru v `source/`. `outcome.json` uchovává metriky nebo chybu, runtime a exit status; původní malé `result.json`/`metadata.json` se kopírují automaticky. Nové interpretace patří do `note`, nové vysvětlení do nové revize hypotézy. Oprava původních strojových záznamů přepsáním není dovolena.
+
+Následující původní struktura zůstává podporovaná pro ruční/legacy běhy; nevytvářej k automatickému běhu ještě její duplicitní kopii:
 
 ```text
 main

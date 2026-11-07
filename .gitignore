@@ -11,3 +11,4 @@ data/*
 # Simulator output
 logs/*
 !logs/.gitkeep
+experiments/**/.publish-*

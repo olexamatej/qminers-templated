@@ -21,14 +21,15 @@ ACCOUNT_MODE = 'flat-cold-start-market-history-eof-drain-v1'
 
 
 def environment():
-    packages = {}
+    packages = {distribution.metadata['Name'].lower().replace('_', '-'): distribution.version
+                for distribution in importlib.metadata.distributions() if distribution.metadata['Name']}
     for name in ('pydantic', 'pydantic_core', 'numpy', 'pandas', 'scipy', 'scikit-learn'):
         try:
             packages[name] = importlib.metadata.version(name)
         except importlib.metadata.PackageNotFoundError:
             packages[name] = None
     return {'python': platform.python_version(), 'implementation': platform.python_implementation(),
-            'packages': packages}
+            'packages': dict(sorted(packages.items()))}
 
 
 def git_state(root):

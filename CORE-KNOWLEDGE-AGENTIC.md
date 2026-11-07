@@ -32,6 +32,7 @@ uv run exchange-simulator --strategy strategies/<name>.py \
 - `--no-logs` retains `metadata.json`, `result.json`, and `pnl.csv`. Omit it for explorer diagnostics. `fills` counts distinct filled user order IDs, not individual matches.
 - For strategy experiments, follow [the experiment index](experiments/README.md) and the workflow in `AGENTS.md` before implementation/runs. Use identical data/settings for baselines; record code/data identity and actual outcomes.
 - Validate chronologically with causal features and train-only fitting. Reconstruct the book from the prefix at split boundaries. Public/sample results are development evidence; private data determines competition scores.
+- Current `data/sample.csv.gz` was replaced by team commit `13bf260`: 2,000,000 events, provenance/round unknown, already explored throughout. It is not the old 53,758-event synthetic starter; no segment can honestly be called unseen. Use the [locked-split runner workflow](experiments/WORKFLOW.cs.md); its current last segment is `check`, not reserved `test`.
 
 ## Submission constraints
 
