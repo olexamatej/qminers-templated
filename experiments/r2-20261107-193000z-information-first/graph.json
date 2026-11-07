@@ -1,6 +1,6 @@
 {
  "schema": "r2-information-first-graph-v1",
- "updated_utc": "2026-11-07T20:22:00Z",
+ "updated_utc": "2026-11-07T20:25:00Z",
  "legend": {
   "kind": "hypothesis | measurement | idea | debug",
   "status": "open | running | supported | refuted | inconclusive | done",
@@ -255,6 +255,38 @@
    "evidence": [
     "../runs/20261107T201938388318Z-a4d861aef464"
    ]
+  },
+  {
+   "id": "V3",
+   "kind": "measurement",
+   "title": "Která strana nese VOL zisk (refit)",
+   "status": "done: reducing/flip side",
+   "observation": "red-only 67491.15 (+35994 vs TSL0, 82 %); inc-only 39552.99 (+8055); obě 75271.16",
+   "evidence": [
+    "../runs/20261107T202128285890Z-5d361cd5c752",
+    "../runs/20261107T202128294173Z-35f0d29c0168",
+    "../../research/r2_vol_side_20261107/README.md"
+   ]
+  },
+  {
+   "id": "V4",
+   "kind": "measurement",
+   "title": "Out-of-discovery premisa F4/F5 (refit, Sol2)",
+   "status": "mixed",
+   "observation": "F4 high-vol pasivní −0.31/−0.73 (pass); F5 +0.32/+0.51 na 4.7k lotech (fail)",
+   "evidence": [
+    "../../research/r2_vol_oos_20261107/RESULTS.md"
+   ]
+  },
+  {
+   "id": "S3",
+   "kind": "debug",
+   "title": "Lifecycle/ordering simulátoru (Sol4)",
+   "status": "done: 5/5 PASS",
+   "observation": "5 ms, pending cancel fill jednou, modify FIFO, IOC+cancel bez duplicit, private fill před public snapshotem",
+   "evidence": [
+    "../../research/r2_lifecycle_probe_20261107/README.md"
+   ]
   }
  ],
  "edges": [
@@ -349,6 +381,22 @@
   [
    "V1",
    "V2"
+  ],
+  [
+   "V2",
+   "V3"
+  ],
+  [
+   "V1",
+   "V4"
+  ],
+  [
+   "S3",
+   "S1"
+  ],
+  [
+   "B1",
+   "V3"
   ]
  ],
  "benchmark": {
