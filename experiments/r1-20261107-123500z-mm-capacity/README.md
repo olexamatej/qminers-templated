@@ -53,16 +53,18 @@ Společné podmínky, definice metrik a omezení: [úplný audit](../../research
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
+Kdo / model / reasoning effort: Padias · claude-opus-5-5 · high (odhad). Zpětně doplněno v [attribution.json](../attribution.json): Commits by Padi142 (Padias) with Co-Authored-By: Claude Opus 5.5; effort assumed.
+
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-| Běh | Kandidát | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
-| --- | --- | --- | --- | ---: | ---: | ---: |
-| [20261107T125429496274Z-0a0eb06d4931](../runs/20261107T125429496274Z-0a0eb06d4931/outcome.json) | r1-20261107-123500z-mm-capacity-C005 | 362e8208 / train | Dokončeno | 245851 | 899 | 0 |
-| [20261107T125429535155Z-4b20207f4133](../runs/20261107T125429535155Z-4b20207f4133/outcome.json) | r1-20261107-123500z-mm-capacity-C003 | 362e8208 / train | Dokončeno | 122225 | 306 | 0 |
-| [20261107T125429712453Z-06074daafa96](../runs/20261107T125429712453Z-06074daafa96/outcome.json) | r1-20261107-123500z-mm-capacity-C004 | 362e8208 / train | Dokončeno | 178899 | 604 | 0 |
-| [20261107T132926978515Z-d59dc4308f35](../runs/20261107T132926978515Z-d59dc4308f35/outcome.json) | r1-20261107-132300z-alignment-A016 | 362e8208 / train | Dokončeno | 122225 | 306 | 0 |
-| [20261107T132937288320Z-c3c5b3f016b0](../runs/20261107T132937288320Z-c3c5b3f016b0/outcome.json) | r1-20261107-132300z-alignment-A017 | 362e8208 / train | Dokončeno | 178899 | 604 | 0 |
-| [20261107T132944192393Z-3ba9500b369c](../runs/20261107T132944192393Z-3ba9500b369c/outcome.json) | r1-20261107-132300z-alignment-A018 | 362e8208 / train | Dokončeno | 245851 | 899 | 0 |
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T125429496274Z-0a0eb06d4931](../runs/20261107T125429496274Z-0a0eb06d4931/outcome.json) | r1-20261107-123500z-mm-capacity-C005 | — | 362e8208 / train | Dokončeno | 245851 | 899 | 0 |
+| [20261107T125429535155Z-4b20207f4133](../runs/20261107T125429535155Z-4b20207f4133/outcome.json) | r1-20261107-123500z-mm-capacity-C003 | — | 362e8208 / train | Dokončeno | 122225 | 306 | 0 |
+| [20261107T125429712453Z-06074daafa96](../runs/20261107T125429712453Z-06074daafa96/outcome.json) | r1-20261107-123500z-mm-capacity-C004 | — | 362e8208 / train | Dokončeno | 178899 | 604 | 0 |
+| [20261107T132926978515Z-d59dc4308f35](../runs/20261107T132926978515Z-d59dc4308f35/outcome.json) | r1-20261107-132300z-alignment-A016 | — | 362e8208 / train | Dokončeno | 122225 | 306 | 0 |
+| [20261107T132937288320Z-c3c5b3f016b0](../runs/20261107T132937288320Z-c3c5b3f016b0/outcome.json) | r1-20261107-132300z-alignment-A017 | — | 362e8208 / train | Dokončeno | 178899 | 604 | 0 |
+| [20261107T132944192393Z-3ba9500b369c](../runs/20261107T132944192393Z-3ba9500b369c/outcome.json) | r1-20261107-132300z-alignment-A018 | — | 362e8208 / train | Dokončeno | 245851 | 899 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->

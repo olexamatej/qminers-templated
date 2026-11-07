@@ -55,6 +55,8 @@ Společné podmínky, definice metrik a omezení: [úplný audit](../../research
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
+Kdo / model / reasoning effort: Dominik Huml · gpt-6.1-sol · high. Zpětně doplněno v [attribution.json](../attribution.json): Codex delegates recorded in research/round1_execution_20261107/delegations.*.json.
+
 Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_20261107/runtime.json).
 
 | Fáze | Stav |
@@ -66,13 +68,13 @@ Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_2
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
-| Běh | Kandidát | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
-| --- | --- | --- | --- | ---: | ---: | ---: |
-| [20261107T130603288941Z-dba617f14733](../runs/20261107T130603288941Z-dba617f14733/outcome.json) | r1-20261107-121500z-r31-C001 | 362e8208 / train | Dokončeno | -325 | 833 | 0 |
-| [20261107T130604053025Z-0ba359797640](../runs/20261107T130604053025Z-0ba359797640/outcome.json) | r1-20261107-121500z-r31-C002 | 362e8208 / train | Dokončeno | 722 | 788 | 0 |
-| [20261107T132848878787Z-1b67b1b5244c](../runs/20261107T132848878787Z-1b67b1b5244c/outcome.json) | r1-20261107-132300z-alignment-A006 | 362e8208 / train | Dokončeno | 722 | 788 | 0 |
-| [20261107T132848879743Z-261d51694b32](../runs/20261107T132848879743Z-261d51694b32/outcome.json) | r1-20261107-132300z-alignment-A005 | 362e8208 / train | Dokončeno | -325 | 833 | 0 |
-| [20261107T132848892309Z-bdc895d4cdb7](../runs/20261107T132848892309Z-bdc895d4cdb7/outcome.json) | r1-20261107-132300z-alignment-A007 | 362e8208 / train | Dokončeno | 8 | 834 | 0 |
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T130603288941Z-dba617f14733](../runs/20261107T130603288941Z-dba617f14733/outcome.json) | r1-20261107-121500z-r31-C001 | — | 362e8208 / train | Dokončeno | -325 | 833 | 0 |
+| [20261107T130604053025Z-0ba359797640](../runs/20261107T130604053025Z-0ba359797640/outcome.json) | r1-20261107-121500z-r31-C002 | — | 362e8208 / train | Dokončeno | 722 | 788 | 0 |
+| [20261107T132848878787Z-1b67b1b5244c](../runs/20261107T132848878787Z-1b67b1b5244c/outcome.json) | r1-20261107-132300z-alignment-A006 | — | 362e8208 / train | Dokončeno | 722 | 788 | 0 |
+| [20261107T132848879743Z-261d51694b32](../runs/20261107T132848879743Z-261d51694b32/outcome.json) | r1-20261107-132300z-alignment-A005 | — | 362e8208 / train | Dokončeno | -325 | 833 | 0 |
+| [20261107T132848892309Z-bdc895d4cdb7](../runs/20261107T132848892309Z-bdc895d4cdb7/outcome.json) | r1-20261107-132300z-alignment-A007 | — | 362e8208 / train | Dokončeno | 8 | 834 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->

@@ -8,6 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field, JsonValue, model_validator
 Identifier = Annotated[str, Field(pattern=r'^[A-Za-z0-9][A-Za-z0-9_-]{0,100}$')]
 Digest = Annotated[str, Field(pattern=r'^[0-9a-f]{64}$')]
 Text = Annotated[str, Field(min_length=1)]
+Label = Annotated[str, Field(pattern=r'\S')]
 
 
 def timestamp():
@@ -16,6 +17,24 @@ def timestamp():
 
 class Record(BaseModel):
     model_config = ConfigDict(extra='forbid', frozen=True, strict=True)
+
+
+class Attribution(Record):
+    """Who did an attempt and with which AI assistance; recorded on every run, note and report.
+
+    Use the exact model ID (e.g. `claude-opus-5-5`, `gpt-5.5-codex`) and the effort setting the
+    session actually ran with (e.g. `low`/`medium`/`high`/`xhigh`/`max`). A human working without
+    an AI assistant records `none` for both.
+    """
+    member: Label
+    model: Label
+    reasoning_effort: Label
+
+
+class BackfilledAttribution(Attribution):
+    """Retroactive attribution for work recorded before runs captured it (experiments/attribution.json)."""
+    confidence: Literal['evidence', 'guess']
+    source: Text
 
 
 class Segment(Record):

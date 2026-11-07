@@ -27,15 +27,17 @@ Zmrazení existujících konfigurací, deduplikace přes zdroj/parametry/seed a 
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
+Kdo / model / reasoning effort: neuvedeno.
+
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-| Běh | Kandidát | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
-| --- | --- | --- | --- | ---: | ---: | ---: |
-| [20261107T132952500775Z-45ba715ee94f](../runs/20261107T132952500775Z-45ba715ee94f/outcome.json) | r1-20261107-132300z-alignment-A021 | 362e8208 / train | Dokončeno | 8297 | 212 | 0 |
-| [20261107T132958105785Z-860ffc2d38eb](../runs/20261107T132958105785Z-860ffc2d38eb/outcome.json) | r1-20261107-132300z-alignment-A022 | 362e8208 / train | Dokončeno | 178899 | 604 | 0 |
-| [20261107T132959004155Z-7720d45cd1b5](../runs/20261107T132959004155Z-7720d45cd1b5/outcome.json) | r1-20261107-132300z-alignment-A023 | 362e8208 / train | Dokončeno | 2340 | 3360 | 0 |
-| [20261107T133000639356Z-9093b6b343bb](../runs/20261107T133000639356Z-9093b6b343bb/outcome.json) | r1-20261107-132300z-alignment-A024 | 362e8208 / train | Dokončeno | -410 | 410 | 0 |
-| [20261107T133005855650Z-e73127a1a0c7](../runs/20261107T133005855650Z-e73127a1a0c7/outcome.json) | r1-20261107-132300z-alignment-A025 | 362e8208 / train | Dokončeno | 154944 | 922 | 0 |
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T132952500775Z-45ba715ee94f](../runs/20261107T132952500775Z-45ba715ee94f/outcome.json) | r1-20261107-132300z-alignment-A021 | — | 362e8208 / train | Dokončeno | 8297 | 212 | 0 |
+| [20261107T132958105785Z-860ffc2d38eb](../runs/20261107T132958105785Z-860ffc2d38eb/outcome.json) | r1-20261107-132300z-alignment-A022 | — | 362e8208 / train | Dokončeno | 178899 | 604 | 0 |
+| [20261107T132959004155Z-7720d45cd1b5](../runs/20261107T132959004155Z-7720d45cd1b5/outcome.json) | r1-20261107-132300z-alignment-A023 | — | 362e8208 / train | Dokončeno | 2340 | 3360 | 0 |
+| [20261107T133000639356Z-9093b6b343bb](../runs/20261107T133000639356Z-9093b6b343bb/outcome.json) | r1-20261107-132300z-alignment-A024 | — | 362e8208 / train | Dokončeno | -410 | 410 | 0 |
+| [20261107T133005855650Z-e73127a1a0c7](../runs/20261107T133005855650Z-e73127a1a0c7/outcome.json) | r1-20261107-132300z-alignment-A025 | — | 362e8208 / train | Dokončeno | 154944 | 922 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->

@@ -51,6 +51,8 @@ Společné podmínky, definice metrik a omezení: [úplný audit](../../research
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
+Kdo / model / reasoning effort: Dominik Huml · gpt-6.1-sol · high. Zpětně doplněno v [attribution.json](../attribution.json): Codex delegates recorded in research/round1_execution_20261107/delegations.*.json.
+
 Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_20261107/runtime.json).
 
 | Fáze | Stav |
@@ -62,10 +64,10 @@ Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_2
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
-| Běh | Kandidát | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
-| --- | --- | --- | --- | ---: | ---: | ---: |
-| [20261107T125520781258Z-7582baa6c91c](../runs/20261107T125520781258Z-7582baa6c91c/outcome.json) | r1-20261107-121500z-t21-C001 | 362e8208 / train | Dokončeno | 1077 | 644 | 0 |
-| [20261107T132921276844Z-dd5cc10d31bd](../runs/20261107T132921276844Z-dd5cc10d31bd/outcome.json) | r1-20261107-132300z-alignment-A011 | 362e8208 / train | Dokončeno | 1077 | 644 | 0 |
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T125520781258Z-7582baa6c91c](../runs/20261107T125520781258Z-7582baa6c91c/outcome.json) | r1-20261107-121500z-t21-C001 | — | 362e8208 / train | Dokončeno | 1077 | 644 | 0 |
+| [20261107T132921276844Z-dd5cc10d31bd](../runs/20261107T132921276844Z-dd5cc10d31bd/outcome.json) | r1-20261107-132300z-alignment-A011 | — | 362e8208 / train | Dokončeno | 1077 | 644 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
