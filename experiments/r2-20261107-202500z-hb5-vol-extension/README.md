@@ -63,7 +63,9 @@ The volatility state is computed in the quoting path from the market midpoint, o
 
 ## 3. Results
 
-Not run at registration.
+### Selection, recorded before the check (2026-11-07 20:36 UTC)
+
+Runner baselines (forecast refit per fold): HB5-R2 **27174** (9361, −3771, 1810, 10082, 9692; penalty 100), original HB5 9994.64, and the default-flag `hb5_vol.py` identical to HB5-R2 on every fold. Local fixed-weight parity of the default flags was also exact. The sweep covered 345 runner configurations ([stage 1](results/stage1_runner.jsonl) 204, [stage 2](results/stage2_runner.jsonl) 141), all completed. The rule in [selection.json](results/selection.json) selects **VG_PULL_ALL, VG_WIN 10 s, VG_TH 1.5, MAX_POS 100**: 97133; folds 29014, 25885, 13601, 13091, 15542; penalty 250; 5/5 paired wins. Its adjacent threshold 2.0 gives 88163. The family runner-up is **reduce-only gate (VG_CAP 0), VG_TH 1.25, VG_WIN 10 s, MAX_POS 100, EDGE2 1.0**: 80790, 5/5 positive.
 
 ## Progress
 
