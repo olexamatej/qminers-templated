@@ -229,3 +229,12 @@ class SimulationResult(BaseModel):
     abs_inventory_q68: int
     abs_inventory_q95: int
     abs_inventory_q997: int
+
+
+from simulator.native import load_module as _load_native_module
+
+_native_models = _load_native_module('_models_native')
+if _native_models is not None:
+    LiveOrder = _native_models.LiveOrder
+    MarketEvent = _native_models.MarketEvent
+    OrderBookSnapshot = _native_models.OrderBookSnapshot

@@ -114,6 +114,38 @@ uv run --no-sync python experiment.py run --config experiments/configs/<candidat
 
 First register your hypothesis/candidate using the [workflow](experiments/WORKFLOW.cs.md). The runner returns a new run ID, stores immutable inputs/results in `experiments/runs/<run-id>/`, and writes full local logs plus `pnl.csv` to `logs/experiments/<run-id>/`. PnL includes cash, terminal inventory markout and penalties. The underlying `exchange-simulator` CLI can replay a whole tape, so use the runner's locked segments for Round 1.
 
+## Optional native backtests
+
+Build the local Cython/C++ accelerator once (requires a C and C++ compiler):
+
+```bash
+uv run --extra native python build_native.py
+```
+
+The usual simulator commands and Python callers then use the compiled engine.
+The unchanged stock trend follower also uses a native callback. Strategy files
+remain standalone Python submissions. Other strategies keep their Python
+callbacks, so their speedup depends on the workload.
+Debug logging and wrapped callbacks retain the full public snapshot feed.
+
+Set `QMINERS_PYTHON=1` to run the Python reference. Changes to accelerator source
+files invalidate the build and select the reference until you rebuild.
+Measure replay time in separate processes and check matching results:
+
+```bash
+uv run python benchmark_backtest.py --backtest data/round1.csv --repeats 3 --trace
+```
+
+The benchmark compares all result fields and the complete PnL curve, optionally
+hashes every public/private callback and trade, and fails below a 5× speedup.
+On the 4,411,336-event Round 1 tape, three repetitions measured a median
+**19.30 → 3.52 seconds end to end (5.48×)** for the unchanged trend follower.
+Every run matched the Python result fields, PnL curve and replay counters.
+The earlier two-million-event tape measured **9.21 → 1.71 seconds (5.37×)**;
+its complete public/private callback and trade trace also matched the reference.
+[Recorded timings, configuration, and input/source hashes](benchmarks/trend_follower.json)
+make the measurement reproducible; other strategies and logging modes can differ.
+
 ## Exploring a backtest
 
 ```bash
