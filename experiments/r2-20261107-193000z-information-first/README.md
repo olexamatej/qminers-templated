@@ -286,3 +286,35 @@ Integrováno 20:50–20:57 UTC:
 - **Luna4 a Luna5:** HTML graf a koncept rozhodovacích podkladů.
 
 **EDGE2 placebo (Sol11 `01e1ff1c`, prereg Opus D, p* = 0.70 zmrazeno v `c41973b9`, 20:59 UTC):** formálně FAIL. ΔA +22923 ≤ medián placeba +25812.34, při objemech v toleranci (28951 vs 27810 lotů). **Omezení:** předepsaný hash bloku nezahrnoval seed, takže všech 10 seedů dalo identickou masku i PnL. Jde tedy o jedinou randomizaci, ne o 10 nezávislých. Závěr „EDGE2 ≈ škrcení účasti při spreadu ≥ 2, ne lepší výběr fillů“ je konzistentní s Opus D, ale statisticky slabý. Nepřeměřeno, protože EDGE2 není součástí kandidáta K1.
+
+### Audit předregistrace a protokol validation (Opus F, claude-opus-5-5 / xhigh, worker `6c14b9b3`, 21:00 UTC)
+
+**Pořadí sedí.** U 12 posuzovaných runů revizí 6, 9, 12 a 13 předcházela registrace kritéria vzniku runu (hypotéza → kandidát → run, čistý git). Verdikty v reportu odpovídají raw outcomes.
+
+**Co jsem v reportu neuvedl a doplňuji:**
+- r9: výsledek byl předem znám z refit okenních replayů Opus A.
+- r12: výsledek F2 NOFLIP (−6154) jsem měl z replaye Sol6 integrovaného asi 20 s před registrací.
+- K1 (r13) jsem vybral proto, že jeho složky prošly prefixovými PK bloky 1–2. Jeho kladné PK bloky 1–2 proto nejsou nezávislá kontrola.
+- Rizikové podmínky (penalta, nejhorší fold) obsahovala kritéria r1–r6; r8 jen penaltu; r7 a r9–r13 žádnou.
+
+**Rozsah hledání:** asi 77 ekonomických vyhodnocení, ~46 různých politik na stejných refit foldech.
+
+**Rozpad zisku K1 (+37663 vs TSL0):**
+- 97 % tvoří pět 60s bloků.
+- Ve F4–F5 přidává K1 +11453, celé z MAX_IMPROVE 0; ze dvou třetin z jediného bloku ve F4.
+- NOFLIP přidává zisk jen ve F2, ale zlepšuje nejhorší fold z −11607 na +662.
+
+**Protokol pro uživatele** (`research/r2_opus_f_protocol_20261107/PROTOCOL.md`):
+- Zmrazit K1 s jedním refitem na celém train (artefakt Sol12) a párově spustit TSL0 a HB5 se stejnými koeficienty.
+- Kritérium commitnout jako novou revizi **před** otevřením validation. Δ1 = K1 − TSL0, Δ2 = K1 − HB5:
+
+| Verdikt | Podmínka |
+| --- | --- |
+| INVALID | kterýkoli run selže nebo nesedí hash |
+| HARM | Δ1 ≤ −6000, nebo Δ2 ≤ −7000, nebo penalta K1 > penalta TSL0 + 1500 |
+| PASS | Δ1 ≥ +3000 a zároveň Δ2 ≥ 0 a penalta K1 ≤ penalta TSL0 + 500 |
+| NEUTRAL | jinak |
+
+Validation [3600,4800) s byla ekonomicky odkryta full replayem HB5/V/G a jde o jediné 20minutové okno. Neprokáže tedy významnost ani velikost efektu. Otevřít ji může jen uživatel.
+
+**Před případnou submission nutno vyřešit mimo výzkum:** zbývající počet submissions na dashboardu, runtime K1, allowlist `math` (ověřit, že R1 submission HB5 se stejným importem skutečně proběhla) a riziko inventory (K1 drží polovinu času ±100).
