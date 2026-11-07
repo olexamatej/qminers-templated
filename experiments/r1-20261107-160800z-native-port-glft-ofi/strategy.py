@@ -44,11 +44,18 @@ class _ArrivalFit:
         self.identified = False
         self.last_fit_us = 0
 
+    @staticmethod
+    def _bin(distance):
+        # Half-tick bins, with a final overflow bin: bounded memory and fit cost.
+        return min(40.0, max(0.0, math.floor(distance * 2.0) / 2.0))
+
     def credit(self, distance, started_us, ended_us):
         if started_us is not None and ended_us > started_us:
+            distance = self._bin(distance)
             self.exposure[distance] = self.exposure.get(distance, 0.0) + (ended_us - started_us) / 1e6
 
     def fill(self, distance):
+        distance = self._bin(distance)
         self.fills[distance] = self.fills.get(distance, 0) + 1
 
     def maybe_fit(self, now_us):
