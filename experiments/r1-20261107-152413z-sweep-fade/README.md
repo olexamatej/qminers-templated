@@ -5,11 +5,17 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: Padias · claude-opus-5-5 · low.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T152525555156Z-61e43c8e5464](../runs/20261107T152525555156Z-61e43c8e5464/outcome.json) | r1-20261107-152413z-sweep-fade-D4R2 | Padias · claude-opus-5-5 · low | 362e8208 / train | Dokončeno | 100 | 0 | 0 |
+| [20261107T152525556010Z-3ea0a71d8d7b](../runs/20261107T152525556010Z-3ea0a71d8d7b/outcome.json) | r1-20261107-152413z-sweep-fade-D3R1 | Padias · claude-opus-5-5 · low | 362e8208 / train | Dokončeno | 490 | 100 | 0 |
+| [20261107T152525560301Z-3bc2d4571be2](../runs/20261107T152525560301Z-3bc2d4571be2/outcome.json) | r1-20261107-152413z-sweep-fade-D6R3 | Padias · claude-opus-5-5 · low | 362e8208 / train | Dokončeno | 0 | 0 | 0 |
+| [20261107T152525574878Z-0ffb12695401](../runs/20261107T152525574878Z-0ffb12695401/outcome.json) | r1-20261107-152413z-sweep-fade-D8R4 | Padias · claude-opus-5-5 · low | 362e8208 / train | Dokončeno | 0 | 0 | 0 |
+| [20261107T152604212398Z-bed89dfe7a11](../runs/20261107T152604212398Z-bed89dfe7a11/outcome.json) | r1-20261107-152413z-sweep-fade-D3R1 | Padias · claude-opus-5-5 · low | 362e8208 / validation | Dokončeno | 200 | 0 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->

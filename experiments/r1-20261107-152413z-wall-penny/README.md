@@ -5,11 +5,16 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: Padias · claude-opus-5-5 · low.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T152427753107Z-6fba5ae695b7](../runs/20261107T152427753107Z-6fba5ae695b7/outcome.json) | r1-20261107-152413z-wall-penny-W150 | Padias · claude-opus-5-5 · low | 362e8208 / train | Dokončeno | -20683 | 20692 | 0 |
+| [20261107T152427753213Z-5873cb3927bc](../runs/20261107T152427753213Z-5873cb3927bc/outcome.json) | r1-20261107-152413z-wall-penny-W300 | Padias · claude-opus-5-5 · low | 362e8208 / train | Dokončeno | -19930 | 19939 | 0 |
+| [20261107T152427756662Z-77149a380d34](../runs/20261107T152427756662Z-77149a380d34/outcome.json) | r1-20261107-152413z-wall-penny-W150T2 | Padias · claude-opus-5-5 · low | 362e8208 / train | Dokončeno | -26923 | 26923 | 0 |
+| [20261107T152427768238Z-cd6a006d1c39](../runs/20261107T152427768238Z-cd6a006d1c39/outcome.json) | r1-20261107-152413z-wall-penny-W80 | Padias · claude-opus-5-5 · low | 362e8208 / train | Dokončeno | -20711 | 20720 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
