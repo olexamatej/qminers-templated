@@ -114,3 +114,9 @@ Citlivost prahu, zapsáno před během (20:14 UTC): VOL_HI 18.0 (prefix p67) a 3
 Citlivost prahu (20:15 UTC): VOL18 fixed 44587.00 (`…72e5c9f7b4e1`) / refit 65181.16 (`…2581dacea96a`); VOL36.5 fixed 53932.00 (`…578727910e56`) / refit 75868.16 (`…575900e47ab0`). Obě sousední hodnoty porážejí TSL0 se stejným fitem, takže efekt není ostrý hrot na jedné hodnotě. Zisk je ale soustředěný ve foldech F2/F3, z jejichž logů mechanismus vzešel (Δ VOL21−TSL0 fixed [+2025, +12404, +10110, +361, −2410]); out-of-discovery kontroly běží (Sol2 F4/F5 premisa, Sol3 náhodné rozšíření, Opus A falsifikace).
 
 Korekce interpretace (20:20 UTC): nulová ablace forecastu dokládá marginální ekonomickou hodnotu forecast-závislého chování; nevylučuje, že chybné predikce jsou částečným zdrojem ztrát.
+
+## Změna scope (2026-11-07 20:25 UTC, pokyn uživatele)
+
+Od teď jsou nové experimenty, baseline, rozhodnutí i headlines **pouze R2 train expanding WF s kauzálním refitem `hb25-ols-v1`** (5 foldů, init 0.375). Výsledky s fixed R1 vahami výše zůstávají jako historie a nejsou aktuálním benchmarkem. Aktuální refit reference: HB5 9994.64 (`…a7af836057c5`), TSL0 31497.52 (`…856547763c07`), TSL0+VOL21 75271.16 (`…cacbe697918a`). Logy `logs/r2if/*` jsou fixed-weight diagnostika.
+
+Revize 7 (registrováno před během): kontrola náhodného rozšíření `tsl0_rand20.py` (RAND_P 0.2, 1 s bloky, Sol3 `ef82db9`), pouze refit; kritérium v `hypothesis-r7.json`.
