@@ -133,6 +133,13 @@ A read-only survey covered all 78 experiment ids plus `research/` and `strategie
 
 HB3 remains the best candidate (CV 578 080; full tape 576 872).
 
+### Phase 4: seed, latency and penalty-structure probes (16:40–16:55 UTC, HB3 base, 5-fold CV)
+
+- **Persistent seed one tick behind** (`SEED_FRAC`, own code path `_side_seed`): 10 % −1.4 %, 20 % −4.5 %, 30 % −7.9 %. Rejected. Capacity moved off the touch costs more than the aged queue position earns.
+- **Uniform latency** (native engine): 0 ms 603 054 (+4.3 %), 1 ms +3.3 %, 2 ms +2.5 %, 5 ms 578 080, 10 ms 551 938 (−4.5 %, penalty 2 027).
+- **Split latency** ([research/latency_split.py](research/latency_split.py), Python reference engine patched for research only; a cancel never activates before its own order). New orders at 0 ms with cancels at 5 ms gives 598 311, i.e. +20.2 k = **81 % of the zero-latency gain comes from placing orders sooner**. Instant cancels with 5 ms orders breaks the strategy's equal-latency race assumptions (inventory runs away) and is not informative. Fills after the cancel was already sent are 19 106 lots (0.9 % of volume) at 5 ms and about the same with instant orders, so stale-quote fills are not the main latency cost. Predicting the 5 ms price drift is not it either (g5 R² 0.02, std 0.008 tick, phase 3). The cost is mainly queue arrival time at newly formed or re-targeted levels.
+- **Burst-gated band extension** (`BAND_EXT`, `BURST_VOL`, `BREACH_MAX_US`): every variant loses −3 % … −31 %, penalties 14.7 k … 156 k. PnL *before* penalty is also below HB3 (e.g. 575 006 and 572 219 vs 578 280): fills beyond the band are sweep fills and lose money on their own. The per-second (size-independent) penalty is not exploitable on this tape, consistent with the oracle study (±1 000 band +2.3 % even with perfect foresight).
+
 ### Conclusion and decision
 
 - **Supported.** Window `c` gave 117 003 ≥ 1.05 × 97 453, penalty 0. Full train is +22.5 %. Validation is +26.2 % with penalty 50 (0.04 %) and DD 567 ≤ 2 000, and HB1 wins every 10-min block. The pre-registered selection rule is met.
