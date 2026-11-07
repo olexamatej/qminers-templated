@@ -1,0 +1,10 @@
+[
+  {
+    "name": "A_disabled",
+    "params": {
+      "REACH_ENABLED": 0
+    },
+    "base": "experiments/r2-20261107-213200z-ifj-reachable-edge/strategy.py",
+    "experiment": "r2-20261107-213200z-ifj-reachable-edge"
+  }
+]
