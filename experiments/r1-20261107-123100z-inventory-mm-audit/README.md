@@ -38,7 +38,7 @@ Ověřeno po běhu:
 
 - Logika `strategy.py` je řádek po řádku totožná s týmovým souborem (diff po přejmenování konstant na atributy instance je prázdný); C001 tedy měří přesně `strategies/inventory_market_maker.py`.
 - Risk ohraničení drží: abs q95 inventory při fillu = `max_position` (100 resp. 20), penalty 0 ve všech bězích; ledger fillů runneru sedí s cash/inventory enginu.
-- Pozorování (ne vysvětlení): na tomto replayi je tok vůči nám netoxický – 1s i 10s markout vůči poslední market–market trade ceně je kladný. Pásce nereaguje na naše kotace (vlastnost simulátoru), takže zlepšení touch o 1 tick při spreadu ≥3 bere prioritu před celou frontou.
+- Pozorování (ne vysvětlení): na tomto replayi je tok vůči nám netoxický – 1s i 10s markout vůči poslední market–market trade ceně je kladný. Páska nereaguje na naše kotace (vlastnost simulátoru), takže zlepšení touch o 1 tick při spreadu ≥3 bere prioritu před celou frontou.
 - Velikost: C002 (cap 20) má lepší edge na lot (+0.21 vs +0.13 ticku), ale PnL je sublineární v capu: 20 % capu → 36 % PnL. Inventory skew (C003) PnL snížil o 47 % a zhoršil markout; posouvá kotace pryč ze zlepšujícího touch.
 - Diagnostika: [diagnostics.py](diagnostics.py) → [diagnostics-train.json](diagnostics-train.json); srovnání [compare-train.md](compare-train.md).
 
