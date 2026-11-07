@@ -1,10 +1,28 @@
 # r0-20261107-112900z-tracker-smoke — průchod evidencí bez obchodování
 
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Kdo / model / reasoning effort: Dominik Huml · gpt-6.1-sol · high (odhad). Zpětně doplněno v [attribution.json](../attribution.json): Report names Codex as author; model and effort assumed from the later campaign.
+
+Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
+
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T113303592051Z-7254ee725782](../runs/20261107T113303592051Z-7254ee725782/outcome.json) | r0-tracker-smoke-C001 | — | dd4e00e2 / train | Dokončeno | 0 | 0 | 0 |
+| [20261107T113331338003Z-b3c6a6ecd6aa](../runs/20261107T113331338003Z-b3c6a6ecd6aa/outcome.json) | r0-tracker-smoke-C001 | — | dd4e00e2 / validation | Dokončeno | 0 | 0 | 0 |
+| [20261107T113400378375Z-42d66bd98399](../runs/20261107T113400378375Z-42d66bd98399/outcome.json) | r0-tracker-smoke-C001 | — | dd4e00e2 / check | Dokončeno | 0 | 0 | 0 |
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
+
 | Pole | Hodnota |
 | --- | --- |
 | Typ / kolo / autor | Infrastrukturní smoke; round neznámý, prefix r0 neprokazuje původ dat / Codex |
 | Větev | `experiments/r0-20261107-112900z-tracker-smoke` |
-| Stav / rozhodnutí | completed / archive — infrastruktura ověřena, bez propagace strategie |
+
 | Registrace | 2026-11-07 UTC, před měřením runnerem |
 | Parent / baseline | [starter TemplateStrategy](../../strategies/template_strategy.py), beze změn z `7fceba2`; baseline je nulový účet bez obchodů |
 | Hypotéza | [neměnná revize 1](../hypotheses/r0-20261107-112900z-tracker-smoke/r1.json) |

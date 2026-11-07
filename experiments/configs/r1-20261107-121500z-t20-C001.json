@@ -1,0 +1,31 @@
+{
+  "artifacts": [],
+  "candidate": "r1-20261107-121500z-t20-C001",
+  "created_utc": "2026-11-07T12:54:24.190416+00:00",
+  "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+  "hypothesis_revision": "r1-20261107-121500z-t20-r1",
+  "params": {
+    "position_limit": 20,
+    "quantity": 1,
+    "quote_offset": 0,
+    "refresh_us": 100000
+  },
+  "seed": 0,
+  "source_sha256": {
+    "experiment.py": "63c860c1931f0358fb7fa9b269e93453f840a8d1c356db543ae61cda32979409",
+    "experiment_tools/__init__.py": "f894e59a85654d2c402e141ad70fcbbff21863a72f8d5e6b01f37b2807bf413a",
+    "experiment_tools/models.py": "f0d1f9381f57f8556d2ac28d3f9cfc786317bb8bbf9b71d04a5192825a3c4716",
+    "experiment_tools/runner.py": "b58360db2ba55dc7232223e7a04d77f21bc0cc53b70d90c863860006767e8cf3",
+    "experiment_tools/store.py": "a289cf48c7ae8767aad7ca4ba0b9e2a0d5e0f178469e6310e7c5df2ba37ba618",
+    "experiment_tools/workflow.py": "4328ac2d834525458e3172c38c776f012538f36afc1ca5b1d27d5865943122d7",
+    "experiments/r1-20261107-121500z-t20/strategy.py": "a788119444739762ea7d6ae6a5b7ac58844ba56fa12c840099144c0e8b511a55",
+    "pyproject.toml": "b033c20c7f6dd242dee77028c5c5e95bc55fec1e6f7dc5d4d027eac48ea01bbc",
+    "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+    "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+    "simulator/models.py": "d66d6155376fae92285dae5d749a5c0d58b94a8f1e5dc01a37da6d0ac6974f63",
+    "simulator/simulator.py": "2510c1df8577ec5207e74b9dd4e3f89edf7c42e951cf1cbff9f0af3b8e5da422",
+    "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+    "uv.lock": "6f7803004c4c4fe5fbe354b88c4958593bb0673ebe73419aed9e2620d37d1ccc"
+  },
+  "strategy": "experiments/r1-20261107-121500z-t20/strategy.py"
+}

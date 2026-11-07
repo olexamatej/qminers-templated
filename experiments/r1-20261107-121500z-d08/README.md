@@ -1,4 +1,27 @@
-# r1-20261107-121500z-d08 — Správce příkazů
+# r1-20261107-121500z-d08 — Správa objednávek
+
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Kdo / model / reasoning effort: Dominik Huml · gpt-6.1-sol · high. Zpětně doplněno v [attribution.json](../attribution.json): Codex delegates recorded in research/round1_execution_20261107/delegations.*.json.
+
+Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_20261107/runtime.json).
+
+| Fáze | Stav |
+| --- | --- |
+| Příprava | [Hotovo](handoff.json) |
+| Měření | [Hotovo](verification.json) |
+| Vyhodnocení | [Hotovo](verification.json) |
+| Začlenění | [Začleněno](verification.json) |
+
+Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
+
+V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
 
 ## 1. Hypotéza
 

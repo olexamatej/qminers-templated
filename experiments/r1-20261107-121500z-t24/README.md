@@ -1,4 +1,27 @@
-# r1-20261107-121500z-t24 — Taker návrat
+# r1-20261107-121500z-t24 — Obchodování na návrat ceny
+
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Kdo / model / reasoning effort: Dominik Huml · gpt-6.1-sol · high. Zpětně doplněno v [attribution.json](../attribution.json): Codex delegates recorded in research/round1_execution_20261107/delegations.*.json.
+
+Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_20261107/runtime.json).
+
+| Fáze | Stav |
+| --- | --- |
+| Příprava | [Hotovo](handoff.adapter.json) |
+| Měření | Čeká |
+| Vyhodnocení | Čeká |
+| Začlenění | Čeká |
+
+Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
+
+V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
 
 ## 1. Hypotéza
 
@@ -102,7 +125,7 @@ fixture byl opraven a sada rozšířena. Projektová sada vydala pouze existují
 Dash DataTable deprecation warnings. Projektové testy používají izolované
 syntetické registry/fixtures a mocked síť, žádné campaign run IDs.
 
-**Ekonomické výsledky: not run / pending.** Žádná původní páska, cache ani
+Při předání této přípravy ještě neproběhlo měření na trhu. Aktuální stav je v generované části nahoře. Žádná původní páska, cache ani
 D02 bulk artefakt nebyly otevřeny; žádný train/validation/final campaign běh,
 kandidátní registrace, submission, síťové sdílení nebo PnL tvrzení.
 S14.measure je pending; povolení T24.measure a zmrazení/registrace kandidáta
