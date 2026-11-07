@@ -66,7 +66,7 @@ class TimeWeightedAnalysisTests(unittest.TestCase):
             {"total_lots": 1.0, "own_lots": 0.4, "external_lots": 0.6},
         )
 
-    def test_public20_includes_boundary_and_excludes_farther_prices(self):
+    def test_public20_excludes_exact_twenty_tick_boundary_like_engine(self):
         result = analyze_snapshots(
             [
                 BookSnapshot(
@@ -93,10 +93,11 @@ class TimeWeightedAnalysisTests(unittest.TestCase):
         )
 
         self.assertEqual(result["full"]["bid"]["total_depth_lots"], 121.8)
-        self.assertEqual(result["public20"]["bid"]["total_depth_lots"], 81.8)
+        self.assertEqual(result["public20"]["bid"]["total_depth_lots"], 1.8)
         self.assertEqual(result["full"]["ask"]["total_depth_lots"], 12.6)
-        self.assertEqual(result["public20"]["ask"]["total_depth_lots"], 7.8)
-        self.assertEqual(result["public20"]["bid"]["price_level_average_lots"]["81"]["total_lots"], 80.0)
+        self.assertEqual(result["public20"]["ask"]["total_depth_lots"], 3.8)
+        self.assertNotIn("81", result["public20"]["bid"]["price_level_average_lots"])
+        self.assertNotIn("123", result["public20"]["ask"]["price_level_average_lots"])
         self.assertNotIn("80", result["public20"]["bid"]["price_level_average_lots"])
         self.assertNotIn("124", result["public20"]["ask"]["price_level_average_lots"])
 

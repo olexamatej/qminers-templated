@@ -54,7 +54,7 @@ mapping with schema version 1:
 All depth and queue averages divide by `covered_us`; empty sides therefore
 contribute zero, while missing/unobserved periods do not. Price-level maps omit
 prices absent for the entire covered period, which is equivalent to zero.
-`public20` retains levels at a distance of exactly 20 ticks from that side's
+`public20` excludes levels at a distance of exactly 20 ticks from that side's
 best price and excludes farther levels. The best five count price levels, not
 ticks. The full view includes all levels in the supplied reconstructed book.
 
@@ -62,6 +62,6 @@ ticks. The full view includes all levels in the supplied reconstructed book.
 
 `tests/test_analysis.py` uses only synthetic snapshots. Unequal event intervals
 verify time weighting; additional cases cover same-price aggregation, own-size
-separation, empty and missing sides, the inclusive 20 tick boundary, prefix and
+separation, empty and missing sides, the exclusive 20 tick boundary, prefix and
 train-end clipping, level conservation, and invariance when a constant state
 is split into smaller intervals. No Round 1 rows are read by these checks.

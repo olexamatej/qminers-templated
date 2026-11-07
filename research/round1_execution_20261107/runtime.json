@@ -46,7 +46,7 @@
   "tasks": {
     "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A0315f75f-97a4-41ce-a228-3cff05b80fb6": {
       "experiment": "D08",
-      "status": "running",
+      "status": "completed",
       "model": "gpt-6.1-sol",
       "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A0315f75f-97a4-41ce-a228-3cff05b80fb6",
       "options": [
@@ -62,7 +62,7 @@
     },
     "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Afe909522-7c69-45e1-a27c-d2f59cb4bcb4": {
       "experiment": "D02",
-      "status": "running",
+      "status": "completed",
       "model": "gpt-6.1-sol",
       "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Afe909522-7c69-45e1-a27c-d2f59cb4bcb4",
       "options": [
@@ -110,7 +110,7 @@
     },
     "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Ae7dab6b7-bd5e-41c4-9577-9ac9623faf17": {
       "experiment": "D03",
-      "status": "running",
+      "status": "completed",
       "model": "gpt-6-luna",
       "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Ae7dab6b7-bd5e-41c4-9577-9ac9623faf17",
       "options": [
@@ -142,7 +142,7 @@
     },
     "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Aa0de31d8-d3c1-4923-b419-b2af22a0ed86": {
       "experiment": "D05",
-      "status": "running",
+      "status": "completed",
       "model": "gpt-6-luna",
       "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Aa0de31d8-d3c1-4923-b419-b2af22a0ed86",
       "options": [
@@ -158,7 +158,7 @@
     },
     "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A46ba196d-0917-4aed-aed5-8efc6217903f": {
       "experiment": "D06",
-      "status": "running",
+      "status": "completed",
       "model": "gpt-6-luna",
       "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A46ba196d-0917-4aed-aed5-8efc6217903f",
       "options": [
@@ -190,7 +190,7 @@
     },
     "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A7d84a4bc-3014-48ba-b19d-b6876e2311ab": {
       "experiment": "S10",
-      "status": "running",
+      "status": "completed",
       "model": "gpt-6-luna",
       "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A7d84a4bc-3014-48ba-b19d-b6876e2311ab",
       "options": [
@@ -361,15 +361,16 @@
       "evidence": "6f1d726:experiments/ROUND1_SPLITS.cs.md; inherited split handoff, not new measurement"
     },
     "D02.prepare": {
-      "state": "running",
-      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Afe909522-7c69-45e1-a27c-d2f59cb4bcb4",
-      "model": "gpt-6.1-sol",
-      "reserved_slot": true
+      "state": "done",
+      "valid": true,
+      "commit": "5db5082211c6f04582c8898555245aca69274df6",
+      "evidence": "experiments/r1-20261107-121500z-d02/handoff.json",
+      "verification": "Coordinator reran 8 focused tests: PASS"
     },
     "D02.measure": {
-      "state": "dispatching",
-      "model": "gpt-6.1-sol",
-      "resource_reserved": "analysis:1"
+      "state": "verification",
+      "valid": false,
+      "evidence": "experiments/r1-20261107-121500z-d02/summary.json"
     },
     "D02.evaluate": {
       "state": "planned"
@@ -378,10 +379,11 @@
       "state": "planned"
     },
     "D03.prepare": {
-      "state": "running",
-      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Ae7dab6b7-bd5e-41c4-9577-9ac9623faf17",
-      "model": "gpt-6-luna",
-      "reserved_slot": true
+      "state": "done",
+      "valid": true,
+      "commit": "e24edcddf67d7c6034c2f26d605a395b0098e4b7",
+      "evidence": "experiments/r1-20261107-121500z-d03/handoff.json",
+      "verification": "Coordinator reran 10 focused tests: PASS"
     },
     "D03.measure": {
       "state": "planned"
@@ -408,10 +410,11 @@
       "state": "planned"
     },
     "D05.prepare": {
-      "state": "running",
-      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Aa0de31d8-d3c1-4923-b419-b2af22a0ed86",
-      "model": "gpt-6-luna",
-      "reserved_slot": true
+      "state": "done",
+      "valid": true,
+      "commit": "a08522fb49fc4d0f89ac9cb965bb7efd9af2fa02",
+      "evidence": "experiments/r1-20261107-121500z-d05/handoff.json",
+      "verification": "Coordinator reran 10 focused tests: PASS; corrected public cutoff before measure"
     },
     "D05.measure": {
       "state": "planned"
@@ -423,10 +426,11 @@
       "state": "planned"
     },
     "D06.prepare": {
-      "state": "running",
-      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A46ba196d-0917-4aed-aed5-8efc6217903f",
-      "model": "gpt-6-luna",
-      "reserved_slot": true
+      "state": "done",
+      "valid": true,
+      "commit": "aee709d590896d84a8a7ee73e383f74dcb96c30c",
+      "evidence": "experiments/r1-20261107-121500z-d06/handoff.json",
+      "verification": "Coordinator reran 6 focused tests: PASS"
     },
     "D06.measure": {
       "state": "planned"
@@ -453,17 +457,23 @@
       "state": "planned"
     },
     "D08.prepare": {
-      "state": "running",
-      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A0315f75f-97a4-41ce-a228-3cff05b80fb6",
-      "model": "gpt-6.1-sol",
-      "reserved_slot": true
+      "state": "done",
+      "valid": true,
+      "commit": "d4022939a7c91c5264f424a4ce02faf5f0dfb860",
+      "evidence": "experiments/r1-20261107-121500z-d08/handoff.json",
+      "verification": "Coordinator reran 20 focused tests: PASS"
     },
     "D08.measure": {
-      "state": "dispatching",
-      "model": "gpt-6.1-sol"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-d08/verification.json",
+      "verification": "Coordinator reran 20 actual-engine lifecycle checks; no economic scan"
     },
     "D08.evaluate": {
-      "state": "planned"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-d08/verification.json",
+      "verification": "Coordinator reran 20 actual-engine lifecycle checks; no economic scan"
     },
     "D08.integrate": {
       "state": "planned"
@@ -485,10 +495,11 @@
       "state": "planned"
     },
     "S10.prepare": {
-      "state": "running",
-      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A7d84a4bc-3014-48ba-b19d-b6876e2311ab",
-      "model": "gpt-6-luna",
-      "reserved_slot": true
+      "state": "done",
+      "valid": true,
+      "commit": "1d32c48e50e4c000c1926a14a85eb9b4b05129c2",
+      "evidence": "experiments/r1-20261107-121500z-s10/handoff.json",
+      "verification": "Coordinator reran 6 focused tests: PASS"
     },
     "S10.measure": {
       "state": "planned"

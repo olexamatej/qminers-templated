@@ -198,9 +198,9 @@ def _within_public_cutoff(
         return {}
     if side == "bid":
         cutoff = sorted_prices[0] - PUBLIC_CUTOFF_TICKS
-        return {price: level for price, level in levels.items() if price >= cutoff}
+        return {price: level for price, level in levels.items() if price > cutoff}
     cutoff = sorted_prices[0] + PUBLIC_CUTOFF_TICKS
-    return {price: level for price, level in levels.items() if price <= cutoff}
+    return {price: level for price, level in levels.items() if price < cutoff}
 
 
 def _new_side_accumulator() -> dict[str, object]:
