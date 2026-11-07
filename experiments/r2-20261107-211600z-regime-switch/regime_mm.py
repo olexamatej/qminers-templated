@@ -177,6 +177,12 @@ class HybridTakeReplace(BaseStrategy):
     VM_COOL_US = 200_000      # minimum interval between momentum IOCs
     VM_PASSIVE_US = 0         # VM_EXEC 1: escalate to IOC once the target is this old (0 = never)
     VM_TAKES = True           # keep the regular forecast IOC takes in the volatile state
+    VT_TH = None              # volatile-state take threshold (None = TAKE_TH)
+    VT_COOL_US = None         # volatile-state take cooldown (None = TAKE_COOLDOWN_US)
+    VT_TSL_US = None          # volatile-state minimum time since the last mid change (None = TSL_MIN_US)
+    VT_OPPQ = None            # volatile-state minimum taken-touch market lots (None = OPPQ_LO)
+    VT_MAX = None             # volatile-state take size cap (None = TAKE_MAX)
+    VT_NOCAL = False          # volatile state: ignore the online take calibration
 
     def __init__(self):
         super().__init__()
@@ -246,6 +252,7 @@ class HybridTakeReplace(BaseStrategy):
         self.n_mom = 0
         self.mom_vol = 0
         self.n_regime = 0
+        self.t_max = self.TAKE_MAX
 
     # ----------------------------------------------------------------- features
     def _features(self, now, b1, a1, bq, aq, bq2, aq2, nb, na, trades):
@@ -557,16 +564,35 @@ class HybridTakeReplace(BaseStrategy):
                 self._take(1, a1, now)
             elif slow < -self.TAKE_SLOW_TH and ls + self.inv >= self.TAKE_SLOW_GAP:
                 self._take(-1, b1, now)
-        if self.TAKE_TH and not (gated and (self.VG_NOTAKE or not self.VM_TAKES)) and self.unwind_id is None \
-                and now - self.last_take_us >= self.TAKE_COOLDOWN_US \
-                and (not self.TAKE_S1 or spread == 1) and now - self.last_chg_us >= self.TSL_MIN_US \
-                and self.cal_r >= self.CAL_RMIN:
-            th = self.TAKE_TH / self.cal_r
-            if pred > th + (self.TAKE_TH_INC if self.inv >= 0 else 0.0) and aq >= self.OPPQ_LO \
+        t_th = self.TAKE_TH
+        t_cool = self.TAKE_COOLDOWN_US
+        t_tsl = self.TSL_MIN_US
+        t_oppq = self.OPPQ_LO
+        t_cal = self.cal_r
+        self.t_max = self.TAKE_MAX
+        if gated:
+            if self.VT_TH is not None:
+                t_th = self.VT_TH
+            if self.VT_COOL_US is not None:
+                t_cool = self.VT_COOL_US
+            if self.VT_TSL_US is not None:
+                t_tsl = self.VT_TSL_US
+            if self.VT_OPPQ is not None:
+                t_oppq = self.VT_OPPQ
+            if self.VT_MAX is not None:
+                self.t_max = self.VT_MAX
+            if self.VT_NOCAL:
+                t_cal = 1.0
+        if t_th and not (gated and (self.VG_NOTAKE or not self.VM_TAKES)) and self.unwind_id is None \
+                and now - self.last_take_us >= t_cool \
+                and (not self.TAKE_S1 or spread == 1) and now - self.last_chg_us >= t_tsl \
+                and t_cal >= self.CAL_RMIN:
+            th = t_th / t_cal
+            if pred > th + (self.TAKE_TH_INC if self.inv >= 0 else 0.0) and aq >= t_oppq \
                     and (not self.TAKE_REDUCE_ONLY or -self.inv >= self.TAKE_MIN_INV > 0
                          or (self.TAKE_MIN_INV == 0 and self.inv < 0)):
                 self._take(1, a1, now)
-            elif pred < -th - (self.TAKE_TH_INC if self.inv <= 0 else 0.0) and bq >= self.OPPQ_LO \
+            elif pred < -th - (self.TAKE_TH_INC if self.inv <= 0 else 0.0) and bq >= t_oppq \
                     and (not self.TAKE_REDUCE_ONLY or self.inv >= self.TAKE_MIN_INV > 0
                          or (self.TAKE_MIN_INV == 0 and self.inv > 0)):
                 self._take(-1, b1, now)
@@ -807,14 +833,14 @@ class HybridTakeReplace(BaseStrategy):
                     self.n_cancel += 1
             room = self.MAX_POS - sign * self.inv - expo
             price = price + sign * self.TAKE_SLIP
-        if self.TAKE_CANCEL and room < self.TAKE_MAX:
+        if self.TAKE_CANCEL and room < self.t_max:
             # Free the band held by passive quotes on this side; take next time.
             for oid, o in self.orders.items():
                 if o[0] == sign and o[3] != 2 and o[4] != _UNWIND and o[4] != _TAKE:
                     self.cancel_order(oid)
                     o[3] = 2
                     self.n_cancel += 1
-        qty = min(self.TAKE_MAX, room)
+        qty = min(self.t_max, room)
         if self.TAKE_REDUCE_ONLY:
             qty = min(qty, sign * -self.inv)
         if qty < 1:
