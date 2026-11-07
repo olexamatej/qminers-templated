@@ -1,0 +1,47 @@
+{
+  "decision": "archive; highest measured result only, not an accepted improvement or selected model",
+  "baseline_run": "20261107T205150091920Z-22e87f777799",
+  "name": "fill-h1000-n8000-g25-s0",
+  "run": "20261107T205333163970Z-12901b094497",
+  "params": {
+    "FB_HORIZON_US": 1000000,
+    "FB_MEMORY_LOTS": 8000,
+    "FB_GAIN": 0.25,
+    "FB_INCREASING_ONLY": false
+  },
+  "source_sha256": "37fc6cb52bb618dbd80baf321391f04e69bce1a6f38d5eb429b57b56a16b8b6d",
+  "metrics": {
+    "breach_penalty": 200.0,
+    "drawdown_sampled": 4750.0,
+    "fills": 3156,
+    "pnl": 98180.0,
+    "pnl_per_second": 43.635556350692354,
+    "traded_volume": 346786,
+    "worst_fold_pnl": 13342.0
+  },
+  "fold_pnl": [
+    29289.0,
+    25885.0,
+    13342.0,
+    13980.0,
+    15684.0
+  ],
+  "fold_delta": [
+    275.0,
+    0.0,
+    -259.0,
+    889.0,
+    142.0
+  ],
+  "paired_wins": 3,
+  "positive_folds": 5,
+  "runtime_seconds": 23.02567106601782,
+  "checks": {
+    "pnl": false,
+    "paired_wins": true,
+    "positive_folds": true,
+    "penalty": true,
+    "drawdown": true
+  },
+  "passes": false
+}
