@@ -1,12 +1,16 @@
 {
-  "status": "running",
+  "status": "agents_completed_parent_verifying",
   "baseline_sha256": "e20f087109b8fc9ef5e838a53705512c8c706fa824fd5cdde3c2534dce4b704e",
   "lanes": {
     "forecast": {
       "experiment": "r2-20261107-230400z-hb25-gauntlet-forecast",
-      "status": "retargeting",
+      "status": "completed",
       "task": "Audit causal feature/label boundaries and original-weight provenance; independently reproduce prefix features/OLS. Compare at most two causal forecast calibration alternatives, only with honest availability and compatible fitting. Do not refit on full tape.",
-      "prior_experiment": "r2-20261107-230000z-gauntlet-forecast"
+      "prior_experiment": "r2-20261107-230000z-gauntlet-forecast",
+      "head": "f23959aee5f5222087b94aa16e114fca72621f90",
+      "merged_commit": "ad8efccbe1cd0413ec51d8108c159de0ec60eaf5",
+      "decision": "technical evidence retained; corrected economic baseline unmeasured",
+      "verdict": "experiments/r2-20261107-230400z-hb25-gauntlet-forecast/verdict.json"
     },
     "execution": {
       "experiment": "r2-20261107-230400z-hb25-gauntlet-execution",
@@ -57,14 +61,19 @@
     },
     "compliance": {
       "experiment": "r2-20261107-230400z-hb25-gauntlet-compliance",
-      "status": "retargeting",
+      "status": "completed",
       "task": "Audit final standalone baseline against submission import/AST restrictions, size and callback/state bounds; native/reference parity on bounded synthetic streams, feature prefix-invariance and action-accounting checks. Prove concrete counterexamples; no economic tuning.",
-      "prior_experiment": "r2-20261107-230000z-gauntlet-compliance"
+      "prior_experiment": "r2-20261107-230000z-gauntlet-compliance",
+      "head": "5118bc7951fdbc421036bbc6e05d355d546f1528",
+      "merged_commit": "3782973ad9bb3cef3b1acb51c3ac554b6d28ec25",
+      "decision": "technical evidence retained; corrected economic baseline unmeasured",
+      "verdict": "experiments/r2-20261107-230400z-hb25-gauntlet-compliance/verdict.json"
     }
   },
   "experiment_ids": {},
   "nodes": {},
   "corrected_baseline_sha256": "80123c78a02edd419ea54ac8f56a12fae1ae91990617984d51311229084ec9da",
   "corrected_baseline_path": "research/ifj_fast_gauntlet_20261107/baseline_hb25.py",
-  "corrected_weight_audit": "Exact HB25 fit uses full train; label support ends3599995512us, overlaps requested scored folds. Verified causal prefix fitter required before corrected economic benchmark."
+  "corrected_weight_audit": "Exact HB25 fit uses full train; label support ends3599995512us, overlaps requested scored folds. Verified causal prefix fitter required before corrected economic benchmark.",
+  "followup_experiment": "r2-20261107-231500z-hb25-prefix-economics"
 }

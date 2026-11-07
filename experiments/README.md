@@ -173,7 +173,7 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [r2-20261107-230000z-gauntlet-ablations](r2-20261107-230000z-gauntlet-ablations/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Dominik Huml · gpt-6-astra · high | 5 |
 | [r2-20261107-230000z-gauntlet-compliance](r2-20261107-230000z-gauntlet-compliance/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [r2-20261107-230000z-gauntlet-execution](r2-20261107-230000z-gauntlet-execution/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Dominik Huml · gpt-6-astra · high | 2 |
-| [r2-20261107-230000z-gauntlet-forecast](r2-20261107-230000z-gauntlet-forecast/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [r2-20261107-230000z-gauntlet-forecast](r2-20261107-230000z-gauntlet-forecast/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Dominik Huml · gpt-6-astra · high | 3 |
 | [r2-20261107-230000z-gauntlet-inventory](r2-20261107-230000z-gauntlet-inventory/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Dominik Huml · gpt-6-astra · high | 3 |
 | [r2-20261107-230000z-gauntlet-regimes](r2-20261107-230000z-gauntlet-regimes/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Dominik Huml · gpt-6-astra · high | 3 |
 | [r2-20261107-230400z-hb25-gauntlet-ablations](r2-20261107-230400z-hb25-gauntlet-ablations/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
@@ -183,6 +183,7 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [r2-20261107-230400z-hb25-gauntlet-inventory](r2-20261107-230400z-hb25-gauntlet-inventory/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [r2-20261107-230400z-hb25-gauntlet-regimes](r2-20261107-230400z-hb25-gauntlet-regimes/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Krátký repricing burst a nové opening kotace](r2-20261107-230500z-burst-quote-pause/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [r2-20261107-231500z-hb25-prefix-economics](r2-20261107-231500z-hb25-prefix-economics/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->
 
