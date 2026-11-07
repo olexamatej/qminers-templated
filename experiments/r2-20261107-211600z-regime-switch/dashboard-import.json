@@ -50,6 +50,23 @@
       "strategy_sha256": "0e235ca390a9158c265edf6cb92f148d47d8cf064093aba2a378fc5764059552",
       "walk_forward_pnl": 180773.0,
       "full_tape_pnl": 490519.05
+    },
+    {
+      "candidate": "regime-ifj-joint4",
+      "run": "20261107T230010082098Z-88acb8634ce0",
+      "job": "a717bcc50aef480aa753659abc6badd4",
+      "strategy_sha256": "f4c292d5929c5111c8fceb9783e372981502ff3addc569d8a2102c3182a7f933",
+      "walk_forward_pnl": 180880.64,
+      "full_tape_pnl": 492391.83
+    },
+    {
+      "candidate": "regime-ifj-joint5",
+      "run": "20261107T230203908382Z-64db484be6ea",
+      "job": "ce456af80ecd425f857e41ee8d57c812",
+      "strategy_sha256": "0ab937dde5557f2e2b65fb78608fcbda6aee7e6fbc9841266aaed54bece3b08e",
+      "walk_forward_pnl": 181305.64,
+      "full_tape_pnl": 493117.83
     }
-  ]
+  ],
+  "latest_source_commit": "5523553db6cd0e8e0e2cf893ee77d6ddd5356ceb"
 }
