@@ -1,0 +1,124 @@
+[
+ {
+  "name": "r-vgn",
+  "params": {
+   "EDGE2": 1.0,
+   "VG_NOTAKE": true
+  }
+ },
+ {
+  "name": "r-ngh45",
+  "params": {
+   "TK_ON": 1,
+   "EDGE2": 1.0,
+   "TK_VOL": 2.5,
+   "TK_HOLD_S": 45
+  }
+ },
+ {
+  "name": "r-ngh60",
+  "params": {
+   "TK_ON": 1,
+   "EDGE2": 1.0,
+   "TK_VOL": 2.5
+  }
+ },
+ {
+  "name": "r-h45f100",
+  "params": {
+   "TK_ON": 1,
+   "VG_NOTAKE": true,
+   "EDGE2": 1.0,
+   "TK_VOL": 2.5,
+   "TK_HOLD_S": 45,
+   "TK_FLOW": 100
+  }
+ },
+ {
+  "name": "r-h45e6",
+  "params": {
+   "TK_ON": 1,
+   "VG_NOTAKE": true,
+   "EDGE2": 1.0,
+   "TK_VOL": 2.5,
+   "TK_HOLD_S": 45,
+   "TK_ENTRY": 6
+  }
+ },
+ {
+  "name": "r-h45q50f100",
+  "params": {
+   "TK_ON": 1,
+   "VG_NOTAKE": true,
+   "EDGE2": 1.0,
+   "TK_VOL": 2.5,
+   "TK_HOLD_S": 45,
+   "TK_QUI": 50,
+   "TK_FLOW": 100
+  }
+ },
+ {
+  "name": "r-h45v3",
+  "params": {
+   "TK_ON": 1,
+   "VG_NOTAKE": true,
+   "EDGE2": 1.0,
+   "TK_VOL": 3.0,
+   "TK_HOLD_S": 45
+  }
+ },
+ {
+  "name": "r-h45mw10",
+  "params": {
+   "TK_ON": 1,
+   "VG_NOTAKE": true,
+   "EDGE2": 1.0,
+   "TK_VOL": 2.5,
+   "TK_HOLD_S": 45,
+   "MOM_WIN_S": 10
+  }
+ },
+ {
+  "name": "r-h45mw10e6",
+  "params": {
+   "TK_ON": 1,
+   "VG_NOTAKE": true,
+   "EDGE2": 1.0,
+   "TK_VOL": 2.5,
+   "TK_HOLD_S": 45,
+   "MOM_WIN_S": 10,
+   "TK_ENTRY": 6
+  }
+ },
+ {
+  "name": "r-h45dir0",
+  "params": {
+   "TK_ON": 1,
+   "VG_NOTAKE": true,
+   "EDGE2": 1.0,
+   "TK_VOL": 2.5,
+   "TK_HOLD_S": 45,
+   "TK_DIR": 0
+  }
+ },
+ {
+  "name": "r-h45q30",
+  "params": {
+   "TK_ON": 1,
+   "VG_NOTAKE": true,
+   "EDGE2": 1.0,
+   "TK_VOL": 2.5,
+   "TK_HOLD_S": 45,
+   "TK_QUI": 30
+  }
+ },
+ {
+  "name": "r-ngh45v3",
+  "params": {
+   "TK_ON": 1,
+   "EDGE2": 1.0,
+   "TK_VOL": 3.0,
+   "TK_HOLD_S": 45
+  }
+ }
+]

@@ -1,0 +1,17 @@
+[
+ {"name":"r-parity","params":{}},
+ {"name":"r-edge2","params":{"EDGE2":1.0}},
+ {"name":"r-tkbase","params":{"TK_ON":1,"VG_NOTAKE":true,"EDGE2":1.0}},
+ {"name":"r-tkv25","params":{"TK_ON":1,"VG_NOTAKE":true,"EDGE2":1.0,"TK_VOL":2.5}},
+ {"name":"r-tkv25h30","params":{"TK_ON":1,"VG_NOTAKE":true,"EDGE2":1.0,"TK_VOL":2.5,"TK_HOLD_S":30}},
+ {"name":"r-tkv25h15","params":{"TK_ON":1,"VG_NOTAKE":true,"EDGE2":1.0,"TK_VOL":2.5,"TK_HOLD_S":15}},
+ {"name":"r-tkv25h45","params":{"TK_ON":1,"VG_NOTAKE":true,"EDGE2":1.0,"TK_VOL":2.5,"TK_HOLD_S":45}},
+ {"name":"r-tkv25tr5","params":{"TK_ON":1,"VG_NOTAKE":true,"EDGE2":1.0,"TK_VOL":2.5,"TK_TRAIL":5}},
+ {"name":"r-tkv25e6","params":{"TK_ON":1,"VG_NOTAKE":true,"EDGE2":1.0,"TK_VOL":2.5,"TK_ENTRY":6}},
+ {"name":"r-tkv25f100","params":{"TK_ON":1,"VG_NOTAKE":true,"EDGE2":1.0,"TK_VOL":2.5,"TK_FLOW":100}},
+ {"name":"r-tkv25q50","params":{"TK_ON":1,"VG_NOTAKE":true,"EDGE2":1.0,"TK_VOL":2.5,"TK_QUI":50}},
+ {"name":"r-tkv25dir0","params":{"TK_ON":1,"VG_NOTAKE":true,"EDGE2":1.0,"TK_VOL":2.5,"TK_DIR":0}},
+ {"name":"r-tkv20h30","params":{"TK_ON":1,"VG_NOTAKE":true,"EDGE2":1.0,"TK_VOL":2.0,"TK_HOLD_S":30}},
+ {"name":"r-tkv30h30","params":{"TK_ON":1,"VG_NOTAKE":true,"EDGE2":1.0,"TK_VOL":3.0,"TK_HOLD_S":30}},
+ {"name":"r-h30e6","params":{"TK_ON":1,"VG_NOTAKE":true,"EDGE2":1.0,"TK_HOLD_S":30,"TK_ENTRY":6}}
+]
