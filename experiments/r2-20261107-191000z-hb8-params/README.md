@@ -87,7 +87,7 @@ The sweep therefore used [tools/wf_sweep.py](tools/wf_sweep.py). It reads the ex
 
 ### Reference: same overrides on HB5 (post-selection, no selection value)
 
-Measured to decide which core the next experiment should use ([walk-forward](sweep/ref_hb5_wf.jsonl), [full](sweep/ref_hb5_full.jsonl); runner record for the frozen file below). HB5 + MAX_POS 50 + PULL_TH 0.6 gives walk-forward **32703** (4/5, penalty 395) against 28264 for HB8 with the same overrides. Its full tape is **+36799** against +23364. Its check window was −28974 in the parent's post-hoc surface, essentially equal to HB8's −27358. Adding EDGE2 1.0 gives 35524 / +42094 (check about −22.6k from full-tape blocks), but this extra constant was not selected by the rule. HB8's R/U forecast machinery adds nothing measurable on Round 2 at these settings and is about 4× slower (full tape ≈110 s vs ≈30 s).
+Measured to decide which core the next experiment should use ([walk-forward](sweep/ref_hb5_wf.jsonl), [full](sweep/ref_hb5_full.jsonl); runner record for the frozen file below). HB5 + MAX_POS 50 + PULL_TH 0.6 gives walk-forward **32703** (4/5, penalty 395) against 28264 for HB8 with the same overrides. Its full tape is **+36799** against +23364. Its check window was −28974 in the parent's post-hoc surface, essentially equal to HB8's −27358. Adding EDGE2 1.0 gives 35524 / +42094 (check −21347 in the parent post-hoc surface), but this extra constant was not selected by the rule. HB8's R/U forecast machinery adds nothing measurable on Round 2 at these settings and is about 4× slower (full tape ≈110 s vs ≈30 s).
 
 ### Conclusion and decision
 
