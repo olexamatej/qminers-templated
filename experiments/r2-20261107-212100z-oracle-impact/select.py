@@ -14,6 +14,8 @@ def choose(scores,inventory,cost,fixed):
     value=scores[:,0].copy();parents=np.zeros((periods,count),dtype=np.int16)
     for t in range(1,periods):
         penalty=cost*np.abs(inventory[:,t,None]-inventory[None,:,t])+fixed*(~np.eye(count,dtype=bool))
+        if cost>=1e6:
+            penalty=np.where(inventory[:,t,None]==inventory[None,:,t],penalty,np.inf)
         paths=value[None,:]-penalty
         parents[t]=np.argmax(paths,axis=1)
         value=np.max(paths,axis=1)+scores[:,t]
@@ -32,7 +34,10 @@ def self_check():
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--data',type=Path,required=True)
  p.add_argument('--experts',type=Path,required=True);p.add_argument('--label',required=True)
- p.add_argument('--seconds',type=int,default=1);a=p.parse_args();self_check()
+ p.add_argument('--seconds',type=int,default=1)
+ p.add_argument('--costs',type=float,nargs='+',default=[.5,1,2,5])
+ p.add_argument('--fixed',type=float,nargs='+',default=[0,250])
+ a=p.parse_args();self_check()
  assert ExchangeSimulator.__module__=='simulator._engine_native'
  assert sha256(a.data)=='88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4'
  experts=[json.loads(f.read_text()) for f in sorted(a.experts.glob('expert-*.json'))]
@@ -53,7 +58,7 @@ def main():
  out=Path(__file__).parent/a.label;out.mkdir(exist_ok=False)
  (out/'request.json').write_text(json.dumps(dict(command=sys.argv,expert_hashes=[e['sha256'] for e in experts],
    config=CONFIG,data_sha256=sha256(a.data),member='LufyCZ',model='gpt-6.1-sol',effort='high'),indent=2)+'\n')
- for cost,fixed in [(0.5,0),(1,0),(2,0),(5,0),(0.5,250),(1,250),(2,250),(5,250)]:
+ for cost,fixed in [(c,f) for f in a.fixed for c in a.costs]:
   selected=choose(scores,inventory,cost,fixed);commands=[]
   for t,which in enumerate(selected):
    targets=experts[which]['targets'];indices=[x[0] for x in targets]
