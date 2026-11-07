@@ -22,7 +22,7 @@ Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky t
 | Created / updated | 2026-11-07 16:10 UTC / 2026-11-07 18:05 UTC |
 | Parent and sources | [hybrid-mm](../r1-20261107-135000z-hybrid-mm/README.md) HB3 [`hybrid_mm_hb3.py`](../r1-20261107-135000z-hybrid-mm/hybrid_mm_hb3.py) (5-fold CV 578 080). Tools from [hybrid-ladder](../r1-20261107-153700z-hybrid-ladder/README.md) (`cv.py`, `feat_search.py`, `tape_rich.npz`). |
 | Baseline | HB3 with identical code path: [strategy.py](strategy.py) with all new flags off, LOFO v3 coefficients per fold. Reproduced 578 080 exactly (folds 110 881 · 116 187 · 119 722 · 118 002 · 113 288, penalty 200). |
-| Experimental / promoted code | [strategy.py](strategy.py) / none yet |
+| Experimental / promoted code | [strategy.py](strategy.py) (all flags, HB3-parity defaults) / none (archived) |
 
 ## 1. Hypothesis
 
