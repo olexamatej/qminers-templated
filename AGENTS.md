@@ -4,11 +4,22 @@
 - Keep organizer material, verified changes, source/page references and discrepancies in the full core document; preserve original sources. General quant research stays in [my-quant](https://github.com/olexamatej/my-quant/tree/master/wiki).
 - Verify behavior against source/tests. Distinguish organizer claims, observed implementation and research hypotheses.
 
+## Backtests
+
+- **Use the native simulator by default** for local backtests, training and parameter searches. After setup or simulator/accelerator edits, build it with `uv run --extra native python build_native.py`.
+- Before long runs, verify the optimized backend is active: `uv run python -c "from simulator.simulator import ExchangeSimulator; assert ExchangeSimulator.__module__ == 'simulator._engine_native'"`. A missing or stale build falls back to Python; rebuild before continuing.
+- Reserve `QMINERS_PYTHON=1` for reference/parity checks. Normal CLI commands and Python imports select the native engine automatically. Use `--no-logs` for searches; retain full logs when inspecting the explorer.
+- Preserve Python-reference equivalence, replay-window support and source-hash invalidation when optimizing. Build and benchmark details are in [the native-backtest instructions](README.md#optional-native-backtests).
+
 ## Strategy research
 
 Before prediction, signal, execution or risk work, read the [index](experiments/README.md), related reports and **load [market-experiment](skills/market-experiment/SKILL.md)** even if the client does not list it. Follow its registration, branch, validation, evidence and merge workflow.
 
-Every experiment records **hypothesis → mechanism → actual results**. Keep all attempts discoverable on `main`; promote only demonstrated contributions. Detailed procedures and the report template live with the skill/index.
+Every experiment records **hypothesis → mechanism → actual results** and **who ran it: team member, exact AI model ID and reasoning effort**. Keep all attempts discoverable on `main`; promote only demonstrated contributions. Detailed procedures and the report template live with the skill/index.
+
+| Rule | Enforcement |
+| --- | --- |
+| Edit campaign state in its existing `runtime.json`, keep results in runner records, and refresh generated views with `python experiment.py catalog --write`. Do not hand-edit status tables or create `index-row.md`. | `python experiment.py catalog --check`, run in the Experiment catalog CI job; regression checks in `tests/test_experiment_catalog.py`. |
 
 ## Always apply
 

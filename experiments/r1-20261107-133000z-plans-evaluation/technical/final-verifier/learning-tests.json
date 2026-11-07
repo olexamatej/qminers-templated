@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+    "-m",
+    "unittest",
+    "finalization_tools.test_learning",
+    "-v"
+  ],
+  "exit_code": 0,
+  "runtime_s": 0.16462305281311274
+}

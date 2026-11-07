@@ -1,0 +1,12 @@
+test_final_block_ends_at_actual_eof_instead_of_split_boundary (test_analysis.EquityBlockAnalysisTests.test_final_block_ends_at_actual_eof_instead_of_split_boundary) ... ok
+test_missing_ledger_is_marked_missing_not_zero (test_analysis.EquityBlockAnalysisTests.test_missing_ledger_is_marked_missing_not_zero) ... ok
+test_optional_ledger_assigns_boundary_and_eof_drain_fills (test_analysis.EquityBlockAnalysisTests.test_optional_ledger_assigns_boundary_and_eof_drain_fills) ... ok
+test_preserves_actual_post_drain_valuation_coordinate (test_analysis.EquityBlockAnalysisTests.test_preserves_actual_post_drain_valuation_coordinate) ... ok
+test_rejects_a_terminal_curve_that_disagrees_with_outcome (test_analysis.EquityBlockAnalysisTests.test_rejects_a_terminal_curve_that_disagrees_with_outcome) ... ok
+test_rejects_fill_ledger_accounting_mismatch (test_analysis.EquityBlockAnalysisTests.test_rejects_fill_ledger_accounting_mismatch) ... ok
+test_reports_separate_contributions_and_correct_worst_block (test_analysis.EquityBlockAnalysisTests.test_reports_separate_contributions_and_correct_worst_block) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.003s
+
+OK

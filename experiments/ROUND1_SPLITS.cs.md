@@ -20,6 +20,8 @@ Počet nezávislých obchodních cyklů zatím neznáme a počet eventů jej nen
 
 **Dosavadní přístup:** import deklaruje pouze schéma, počet řádků a byte integrity. Při zamykání jsme četli hlavičku, Time, monotonicitu, přiřazení časů do bloků a hashe; žádné ceny, LOB, příznaky ani výsledky strategií. `initial_exposure: uninspected` znamená ekonomicky neprozkoumané podle dostupných záznamů. Není to audit všech členů týmu nebo všech kopií a jiný hash neprokazuje nepřekrývání se staršími tržními daty. Případné dřívější prohlížení/vyhodnocení rezervy či známý překryv musí tým oznámit před final; pak o ní nelze tvrdit, že je unseen. Původní manifest nepřepisovat.
 
+**Hlášená expozice (7. 11. 2026, 13:00 UTC):** experiment [r1-20261107-123500z-mm-capacity](r1-20261107-123500z-mm-capacity/README.md) vznikl před tím, než se tento zámek dostal do jeho checkoutu. Používal lokální registraci téhož hashe s hranicemi 6000/9000 s. Na `[0, 6000 s)` (train) proběhlo asi 100 konfigurací market_maker a statistiky knihy. Na `[6000, 9000 s)` bylo vyhodnoceno 6 konfigurací market_maker a 2 runner běhy, tedy **`[7200, 9000 s)` validation, 75 % bloku**. Test `[9600 s, konec)` nebyl čten ani backtestován. Manifest se nemění.
+
 **Pravidla práce:**
 
 - Běžný výzkum, grafy a hledání příznaků pouze na train. Žádná celosouborová analýza Round 1 ani plný `exchange-simulator` při uzavřeném testu.
@@ -41,3 +43,9 @@ uv sync --frozen
 ```
 
 Registrace je již hotová; `dataset` znovu nevolej. Zamknutí platí v registry/Git workflow, nikoli jako souborový zákaz čtení. Samostatné clony musí převzít tento manifest a sdílet záznam final otevření.
+
+**Ověřená oprava expozice při auditu (7. 11. 2026):** původní [předregistrace certified-pnl](r1-20261107-125829z-certified-pnl/archive/20261107-before-alignment.md) odkazovala na full-tape analýzy v `c7aeb3f`. Audit nyní ověřil bezpečná provenance pole historických receipts: SHA-256 CSV je přesně Round 1 `362e8208…`, poslední zpracovaný market event `11999999025` µs odpovídá konci celého manifestu a exit code je 0. Zachycený zdroj přehrává baseline i hindsight politiku bez start/end hranic a čte budoucí quote historii. **Dřívější ekonomický přístup k celé rezervě je doložen; tento úsek nelze označovat za unseen holdout.** Nejde o nový testový běh ani posouzení jeho ekonomických výsledků. Neměnný manifest a hranice zůstávají zachovány jako původní registrace; deklarace `uninspected` nepopisuje současně známý stav. Nový nezávislý test vyžaduje nová neprozkoumaná data. Podrobnosti a přesné Git/blob odkazy: [exposure audit](../research/experiment_alignment_20261107/exposure-audit.json), [společný audit](../research/experiment_alignment_20261107/REPORT.cs.md).
+
+## Doplnenie prístupov 7.11.2026 ~13:42 UTC
+
+[Prevzatie plánov01–12](r1-20261107-133000z-plans-evaluation/README.md) zdokumentovalo staršie celosúborové a testové prístupy (queue-mm, oracle/hindsight/certified-pnl), auditovalo ďalšie validačné behy a zachovalo pôvodné intervaly aj manifest. Pri používateľom požadovanom fullteste sa prvýkrát vytvoril formálny runner opening pre presný už skôr vybraný C001: [opening](final/362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940/opening.json), [result](runs/20261107T134208326360Z-143ed56ad966/outcome.json). Následný celý replay toho istého súboru je lokálny produkčný/resource test. Rezerva nie je tímovo unseen a nesmie sa použiť na výber ďalšej stratégie. Žiadny iný kandidát sa cez tento opening nevyhodnocoval.

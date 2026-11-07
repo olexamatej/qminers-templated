@@ -1,10 +1,24 @@
 # r0-20261107-114421z-queue-conditioned-cancel
 
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Kdo / model / reasoning effort: neuvedeno.
+
+Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
+
+V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
+
 | Pole | Hodnota |
 | --- | --- |
 | ID / kolo / autor | r0-20261107-114421z-queue-conditioned-cancel / playground / Codex |
 | Vetva | `experiments/r0-20261107-114421z-queue-conditioned-cancel` |
-| Stav / rozhodnutí | blocked / pending |
+
 | Vytvořeno | 2026-11-07 11:44:21 UTC |
 | Parent / baseline | Nová implementace plánu 06; stejný maker, QI gate a hysteresis; queue policy blind. Při registraci chyběly výsledky 03/01; 01 je nyní ověřený, měřený maker 03 stále čeká. |
 | Kód | [strategy.py](strategy.py); bez povýšení |
@@ -102,3 +116,7 @@ Engine behavior/source references: simulator/simulator.py `OrderBook.insert`, `v
 | contracts-01 | finální snapshoty, testy včetně warmup a skutečný výstup uložen; žádné ekonomické tvrzení |
 
 Finální strategy SHA-256: `bbc777a1d52b0f0caf278a25a241c2d52501c502760b79624c7f47fb956d3bea` (byte-identická s `runs/smoke-02-blind/strategy.py`).
+
+## Round 1 retest 2026-11-07
+
+Aktuálne merania, kontroly a obmedzenia: [prevzatie plánov 01–12](../r1-20261107-133000z-plans-evaluation/README.md), [úplná train tabuľka](../r1-20261107-133000z-plans-evaluation/results.md). Pôvodná evidencia vyššie zostáva historická; žiadna nová promotion tohto artefaktu.

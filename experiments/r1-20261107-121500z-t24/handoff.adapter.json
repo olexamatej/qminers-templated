@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "experiment_id": "r1-20261107-121500z-t24",
+  "nodes": {
+    "T24.prepare": "completed",
+    "T24.measure": "not run; dependency and authorization pending"
+  },
+  "branch": "t3/implement-t24-prepare",
+  "source_commit": "e7878b2b8e0538b2721f17f93ddbda687594840d",
+  "source_commit_role": "implementation and passing checks; handoff commit is its child",
+  "required_base_commit": "b1048b19e0809ad0ec93e942fa0bb2bcaeaa0ec6",
+  "changed_paths": [
+    "experiments/r1-20261107-121500z-t24/strategy.py",
+    "experiments/r1-20261107-121500z-t24/test_strategy.py",
+    "experiments/r1-20261107-121500z-t24/README.md",
+    "experiments/r1-20261107-121500z-t24/verification.prepare.json",
+    "experiments/r1-20261107-121500z-t24/handoff.adapter.json"
+  ],
+  "verification": [
+    {
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python -m unittest discover -s experiments/r1-20261107-121500z-t24 -p test_strategy.py -v",
+      "exit_code": 0,
+      "tests_run": 25,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "result": "OK"
+    },
+    {
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python -m unittest discover -s tests -v",
+      "exit_code": 0,
+      "tests_run": 37,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "result": "OK; existing Dash DataTable deprecation warnings"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "result": "no whitespace errors"
+    },
+    {
+      "command": "git diff b1048b1 -- simulator experiment_tools",
+      "exit_code": 0,
+      "result": "empty; engine and runner unchanged"
+    }
+  ],
+  "artifact_schema": {
+    "strategy": {
+      "path": "experiments/r1-20261107-121500z-t24/strategy.py",
+      "sha256": "7f01f93f59d7ccbfff4a627d8a673c3bd2f6de3df86e7e12b796481b27ec9cd7",
+      "bytes": 9027,
+      "class": "TakerReversalStrategy",
+      "constructor": "all parameters optional, no-argument loader verified",
+      "defaults": {
+        "deviation_ticks": 2,
+        "history_us": 60000000,
+        "sample_us": 100000,
+        "warmup_us": 60000000,
+        "hold_us": 1000000,
+        "cooldown_us": 1000000,
+        "quantity": 1,
+        "position_limit": 20,
+        "max_spread_ticks": 2
+      },
+      "dependencies": "public simulator.models/strategy and stdlib collections only"
+    },
+    "copied_core": {
+      "source_commit": "a2e80cb036ebbfe071a8400187680461ce1785f2",
+      "sha256": "2a65166f0703b90020ad7c8f8e2b1c50159baf5b7f426c532357ff786878e735",
+      "prefix_bytes": 4224,
+      "byte_identical_prefix": true
+    },
+    "state": {
+      "samples": "deque[(absolute grid timestamp_us, bid+ask | None)], [now-60s,now), at most 600 at defaults",
+      "mean": "integer sum and valid count; missing excluded; no current timestamp or future backfill",
+      "orders": "D08 core; at most one live/pending IOC",
+      "account": "D08 inventory/cash/filled_volume/fill_events from once-only private per-match increments",
+      "timing": "exit_due_us from first actual fill; next_entry_us from terminal flat event plus >=1s cooldown"
+    },
+    "verification": {
+      "path": "experiments/r1-20261107-121500z-t24/verification.prepare.json",
+      "schema_version": 1,
+      "kind": "technical-controlled-verification",
+      "test_source": "experiments/r1-20261107-121500z-t24/test_strategy.py",
+      "test_source_sha256": "1ec8b6d395ee6d748e610869989711945b2879e82a0eccd56beca55999aa0332",
+      "discovery": "explicit experiment-local unittest command; not part of tests/ discovery"
+    },
+    "economic_artifacts": []
+  },
+  "missing_prerequisites": {
+    "T24.prepare": [],
+    "T24.measure": [
+      "S14.measure evidence remains pending",
+      "coordinator dependency acceptance including T17 baseline and candidate freeze/registration",
+      "explicit coordinator authorization for T24.measure"
+    ],
+    "paired_evaluation": [
+      "coordinator verifies final frozen T23 exposure/hold/account parity before comparing all cycles including terminal exposure"
+    ]
+  },
+  "conclusion": "T24.prepare ready: 25/25 new checks and 37/37 project checks pass. No economic tape or D02 bulk access, no campaign run, registration or economic claim.",
+  "limitations": [
+    "Finite deterministic engine histories are not a formal proof.",
+    "IOC1 cannot partially fill in integer lots; partial fixtures use quantity3 only, not another economic candidate.",
+    "A single engine risk-predicate rejection is injected to exercise actual REJECTED notification with frozen config; default cap20 flat one-intention policy cannot naturally hit engine cap1000.",
+    "Missing history samples are excluded; last known snapshot is carried as-of during callback gaps.",
+    "Hold is a minimum from first fill: absent public callbacks/liquidity and EOF can extend or retain exposure.",
+    "Server sandbox, economic runtime, cycle costs and PnL remain unmeasured."
+  ],
+  "next_test": "After S14 and baseline acceptance plus explicit coordinator authorization, freeze defaults and run one TRAIN-only paired comparison against T17/T23, retaining every fill/cycle and terminal residual under identical account/hold/risk settings.",
+  "dataset_context": {
+    "manifest": "experiments/datasets/362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940.json",
+    "allowed_interval_us": [
+      8661,
+      7200000000
+    ],
+    "economic_data_used": false,
+    "original_tape_access": false,
+    "d02_bulk_access": false,
+    "cache_restore": false
+  },
+  "frozen_execution": {
+    "latency_ms": 5,
+    "matching": "FIFO",
+    "fee": 0,
+    "public_depth_ticks": 20,
+    "max_position": 100,
+    "max_potential_position": 1000,
+    "penalty_per_second": 10000,
+    "account": "flat-cold-start-market-history-eof-drain-v1",
+    "engine_runner_changed": false,
+    "python": "3.13.15",
+    "thread_env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "research_actions": {
+    "candidate_registered": false,
+    "campaign_runs": [],
+    "submissions": [],
+    "network_sharing": false,
+    "pushes": false,
+    "delegation": false
+  }
+}

@@ -1,5 +1,19 @@
 # r0-20261107-114338z-market-trade-flow — Market-market signed flow
 
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Kdo / model / reasoning effort: neuvedeno.
+
+Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
+
+V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
+
 | Pole | Hodnota |
 | --- | --- |
 | ID / round / author | r0-20261107-114338z-market-trade-flow / playground / GPT-6.1 Sol medium |
@@ -167,3 +181,7 @@ sign flip, grid expansion or combined signal was attempted. Reuse bounded correc
 standalone gates, private ledger, prefix scorer and new-data preparation interface. New tape and
 execution behavior may differ. Sample origin remains unknown; private robustness, live response and
 competition results are unverified. No push, submission, final selection or strategy promotion occurred.
+
+## Round 1 retest 2026-11-07
+
+Aktuálne merania, kontroly a obmedzenia: [prevzatie plánov 01–12](../r1-20261107-133000z-plans-evaluation/README.md), [úplná train tabuľka](../r1-20261107-133000z-plans-evaluation/results.md). Pôvodná evidencia vyššie zostáva historická; žiadna nová promotion tohto artefaktu.

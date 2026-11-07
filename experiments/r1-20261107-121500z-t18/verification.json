@@ -1,0 +1,104 @@
+{
+  "base_commit": "b1048b19e0809ad0ec93e942fa0bb2bcaeaa0ec6",
+  "branch": "t3/t18-prepare-maker-strategy",
+  "checks": [
+    {
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python -m unittest discover -s experiments/r1-20261107-121500z-t18 -p test_strategy.py -v",
+      "errors": 0,
+      "exit_code": 0,
+      "failures": 0,
+      "output": "verification.txt",
+      "result": "OK",
+      "skipped": 0,
+      "tests_run": 16
+    },
+    {
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python -m unittest discover -s tests -v",
+      "errors": 0,
+      "exit_code": 0,
+      "failures": 0,
+      "reported_duration_seconds": 37.415,
+      "result": "OK",
+      "skipped": 0,
+      "tests_run": 37,
+      "warnings": [
+        "Existing Dash DataTable deprecation warnings"
+      ]
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "result": "no whitespace errors"
+    },
+    {
+      "command": "git diff b1048b1 -- simulator experiment_tools",
+      "exit_code": 0,
+      "result": "empty; engine and runner unchanged"
+    }
+  ],
+  "copied_core": {
+    "preservation": "exact byte prefix; public OrderType import and policy appended",
+    "sha256": "2a65166f0703b90020ad7c8f8e2b1c50159baf5b7f426c532357ff786878e735",
+    "source_commit": "a2e80cb036ebbfe071a8400187680461ce1785f2",
+    "source_path": "experiments/r1-20261107-121500z-d08/order_core.py"
+  },
+  "engine_settings": {
+    "account_mode": "flat-cold-start-market-history-eof-drain-v1",
+    "breach_penalty_per_second": 10000,
+    "fee": 0,
+    "latency_ms": 5,
+    "matching": "price-time FIFO",
+    "max_position": 100,
+    "max_potential_position": 1000,
+    "public_depth_ticks": 20
+  },
+  "experiment_id": "r1-20261107-121500z-t18",
+  "generated_histories": {
+    "events_per_seed": 300,
+    "nonvacuity": "each seed asserts positive fill volume and cancel count",
+    "quantity": 3,
+    "refresh_us": 10000,
+    "seeds": [
+      11,
+      23,
+      47,
+      101
+    ]
+  },
+  "kind": "technical-controlled-verification",
+  "limitations": [
+    "No economic performance evidence; T18.measure not authorized",
+    "Finite synthetic histories; not a formal proof",
+    "Deployed sandbox untested",
+    "100ms public-driven decision cadence also delays replacements after cancellation",
+    "Churn counters are request counts; quote-time diagnostics deferred"
+  ],
+  "methods": [
+    "L0 controlled actual-engine examples",
+    "L2 bounded seeded lifecycle histories"
+  ],
+  "nodes": [
+    "T18.prepare"
+  ],
+  "python": "3.13.15",
+  "recorded_at_utc": "2026-11-07T12:36:14.169503+00:00",
+  "schema_version": 1,
+  "scope": {
+    "cache_restored": false,
+    "candidate_registered": false,
+    "network_used": false,
+    "original_tape_read": false,
+    "round1_replay": false,
+    "shared_D02_economic_artifacts_read": false,
+    "submissions": false
+  },
+  "source_sha256": {
+    "experiments/r1-20261107-121500z-t18/candidate.json": "1880869e9d6ad6f2d68c404f3f7c19b30e1f22fc45f9a8bec2522fb896ec6515",
+    "experiments/r1-20261107-121500z-t18/strategy.py": "dfb587c0b8068b6db20463c1c93cca06c12255bd21a8841dcfc69060dc6e0732",
+    "experiments/r1-20261107-121500z-t18/test_strategy.py": "49b5cc05c6470c5bb61b3ef48cd5e3a1fe6f8bc630e4f80270317878ed8888af",
+    "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+    "simulator/models.py": "d66d6155376fae92285dae5d749a5c0d58b94a8f1e5dc01a37da6d0ac6974f63",
+    "simulator/simulator.py": "2510c1df8577ec5207e74b9dd4e3f89edf7c42e951cf1cbff9f0af3b8e5da422",
+    "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5"
+  }
+}

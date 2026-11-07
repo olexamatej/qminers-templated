@@ -1,0 +1,6 @@
+{
+  "conclusion": "supported",
+  "created_utc": "2026-11-07T12:33:48.665488+00:00",
+  "run": "20261107T122828140921Z-bffc725b80ee",
+  "text": "T17 nulová kontrola: 2646627 train eventů, PnL/cash/inventory/penalty/fills/volume/own_fill_events/drawdown přesně 0. Skutečný request a outcome ověřil koordinátor; žádný důkaz obchodní výhody. Další test: T18 proti této přesně odpovídající baseline."
+}

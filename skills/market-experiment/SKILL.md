@@ -13,11 +13,15 @@ Use the main index to find related reports, archived source, failed attempts and
 
 If a strategy already exists without a report, register its provenance and evidence as unknown, then measure it. Do not silently classify it as successful. Leave other agents' uncommitted work alone.
 
+## Record who did it
+
+Every experiment records the **team member**, the exact **AI model ID** and the **reasoning effort**. The runner fills these automatically for `new`, `run`, `final` and `note` from a Claude Code or Codex session (live model/effort first, then the agent's configured defaults; member from Git `user.name`) and prints them as `attribution: …` on stderr. Check that line; if it is wrong or the command reports a missing value, pass `--member/--model/--effort` or set `QMINERS_MEMBER/QMINERS_MODEL/QMINERS_REASONING_EFFORT`. Never guess the effort; ask the user. A human without an AI assistant records `none`. `catalog --write` shows them per run and per experiment; pre-runner experiments are backfilled in `experiments/attribution.json` (`confidence: guess` marks estimates, correct them there). Copy the same values into the report's progress-table row for each attempt; when another member, model or effort continues, add a row and never rewrite earlier attribution.
+
 ## Register, then isolate
 
-Choose an ID `r<round>-<UTC timestamp>-<method>`, for example `r1-20261107-130000z-order-flow-imbalance`; use `r0` for playground. Before measuring, register its index row and initial `experiments/<id>/README.md` on `main`, copied from `experiments/TEMPLATE.md`. Fill the hypothesis, causal mechanism, baseline, data windows and success criterion. Results remain `not run`.
+Choose an ID `r<round>-<UTC timestamp>-<method>`, for example `r1-20261107-130000z-order-flow-imbalance`; use `r0` for playground. Before measuring, register its initial `experiments/<id>/README.md` on `main`, copied from `experiments/TEMPLATE.md`. Fill the hypothesis, causal mechanism, baseline, data windows and success criterion. Run `python experiment.py catalog --write` to include the report in the generated index. Do not hand-write live status fields.
 
-Use `python experiment.py doctor` to check environment/data, then `new <id> --dataset <hash> [--baseline <run-id>]` to generate editable drafts and an index row. `new` does not register claims, update the catalog, create branches or run anything. Fill the empty hypothesis fields, commit only report/index on main, develop the strategy on its experiment branch, then publish hypothesis/candidate drafts. Use `compare <candidate-run-id> --baseline <baseline-run-id> [--json]` for a table or machine-readable comparison of completed development runs; incompatible conditions and final/test runs are rejected. Keep strategy-level risk changes explicit even when engine settings match.
+Use `python experiment.py doctor` to check environment/data, then `new <id> --dataset <hash> [--baseline <run-id>]` to generate editable drafts. `new` does not register claims, update the catalog, create branches or run anything. Fill the empty hypothesis fields, run `python experiment.py catalog --write`, commit report/index on main, develop the strategy on its experiment branch, then publish hypothesis/candidate drafts. Use `compare <candidate-run-id> --baseline <baseline-run-id> [--json]` for a table or machine-readable comparison of completed development runs; incompatible conditions and final/test runs are rejected. Keep strategy-level risk changes explicit even when engine settings match.
 
 A materially different hypothesis gets a new ID linked to its parent; parameter sweeps for the same hypothesis may share a report with separate run IDs. Develop and run experiment code on `experiments/<id>`, with registration/report metadata going directly to `main`.
 
@@ -51,7 +55,7 @@ Commit the implementation before measuring, or preserve an exact diff as well as
 The steps below remain the manual alternative for legacy workflows. Do not maintain a second archive for a runner-managed attempt.
 
 1. Create `experiments/<id>/runs/<run-id>/`. Copy the exact measured strategy there as `strategy.py` and run **that snapshot**.
-2. Write `command.txt` with literal reproducible paths/arguments. In `provenance.md`, record UTC time, source SHA-256, code commit, data SHA-256 and origin/round/window, role/baseline run ID, parameter values, simulator settings, Python/dependencies or lockfile hash. Hash before running; record actual elapsed time and exit code afterwards. The settings include public depth, latency, position limits and penalty configuration; defaults must be explicit too.
+2. Write `command.txt` with literal reproducible paths/arguments. In `provenance.md`, record team member, AI model and reasoning effort, UTC time, source SHA-256, code commit, data SHA-256 and origin/round/window, role/baseline run ID, parameter values, simulator settings, Python/dependencies or lockfile hash. Hash before running; record actual elapsed time and exit code afterwards. The settings include public depth, latency, position limits and penalty configuration; defaults must be explicit too.
 3. Run the existing CLI, adapting the paths below. Capture stdout/stderr and exit status under the run directory. The flags shown are supported by `simulator/main.py`; check source if settings change.
 
    ```bash
@@ -72,3 +76,7 @@ For promotion, copy/integrate the implementation into `strategies/<name>.py` on 
 For **every** completed experiment, update the index with report, parent/baseline, branch, local code/evidence links, measured result and decision; stage only owned paths and commit. In the main worktree, merge the experiment with `git merge --no-ff experiments/<id>` and a Conventional Commit message, preserving all commits. Resolve concurrent index additions by keeping all rows. Keep the branch and archived snapshots. Verify from `main` that all strategies and experiment directories are indexed and that the source/evidence links resolve. An unfinished/blocked attempt retains its registration and checkpoint; do not manufacture a completed decision.
 
 This makes all attempts readable and testable from `main`, while only demonstrated contributions enter the active strategy directory. Research setup does not authorize a dashboard submission, final selection, or automatic publication of branches; follow the current user task for those actions.
+
+## Keep generated views current
+
+Campaign phase state has one owner in the existing `research/<campaign>/runtime.json`; runner records own run status and metrics. After state changes or integration, run `python experiment.py catalog --write` before committing. `catalog --check` in CI rejects stale generated views. Do not create `index-row.md` or hand-edit generated blocks. Keep interpretation and decisions in report prose, with evidence links. Missing worker evidence is shown as awaiting integration rather than as an available completed result.

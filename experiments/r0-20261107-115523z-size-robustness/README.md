@@ -1,5 +1,19 @@
 # r0-20261107-115523z-size-robustness
 
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Kdo / model / reasoning effort: neuvedeno.
+
+Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
+
+V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
+
 | Pole | Hodnota |
 | --- | --- |
 | ID / round / author | r0-20261107-115523z-size-robustness / playground / Codex |
@@ -70,3 +84,7 @@ PYTHONPATH=. .venv/bin/python experiments/r0-20261107-115523z-size-robustness/ca
 ```
 
 This command is documented, **not run**. Calibration samples are event-weighted, both available sides; no midpoint/price outcomes determine size. The output stores median, exact integer sizes, cap and training bounds. Quantities are clipped again by live hard room, never raised to1 after a zero-capacity decision. Variant source snapshots must be committed and measured with new immutable run IDs. Equal rounded sizes are not independent robustness evidence.
+
+## Round 1 retest 2026-11-07
+
+Aktuálne merania, kontroly a obmedzenia: [prevzatie plánov 01–12](../r1-20261107-133000z-plans-evaluation/README.md), [úplná train tabuľka](../r1-20261107-133000z-plans-evaluation/results.md). Pôvodná evidencia vyššie zostáva historická; žiadna nová promotion tohto artefaktu.

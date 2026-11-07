@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "experiment_id": "r1-20261107-121500z-t23",
+  "nodes": {
+    "T23.prepare": "completed: implementation and controlled technical checks only",
+    "T23.measure": "not started; dependencies and explicit authorization missing"
+  },
+  "branch": "t3/implement-t23-momentum-probe",
+  "source_commit": "3558b80cd34cf498efc8043ea9934458c4ce992a",
+  "source_commit_role": "parent implementation commit; this handoff is committed separately",
+  "required_base": "b1048b19e0809ad0ec93e942fa0bb2bcaeaa0ec6",
+  "changed_paths": [
+    "experiments/r1-20261107-121500z-t23/strategy.py",
+    "experiments/r1-20261107-121500z-t23/test_strategy.py",
+    "experiments/r1-20261107-121500z-t23/README.md",
+    "experiments/r1-20261107-121500z-t23/verification.json",
+    "experiments/r1-20261107-121500z-t23/handoff.adapter.json"
+  ],
+  "verification": [
+    {
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python -m unittest discover -s experiments/r1-20261107-121500z-t23 -p test_strategy.py -v",
+      "exit_code": 0,
+      "tests_run": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "result": "OK"
+    },
+    {
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python -m unittest discover -s experiments/r1-20261107-121500z-d08 -p test_order_core.py -v",
+      "exit_code": 0,
+      "tests_run": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "result": "OK"
+    },
+    {
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python -m unittest discover -s tests -p test_replay_windows.py -v",
+      "exit_code": 0,
+      "tests_run": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "result": "OK"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "result": "no whitespace errors"
+    },
+    {
+      "command": "git diff b1048b1 -- simulator experiment_tools experiment.py",
+      "exit_code": 0,
+      "result": "empty diff; engine/runner unchanged"
+    }
+  ],
+  "artifact_schema": {
+    "strategy": {
+      "path": "experiments/r1-20261107-121500z-t23/strategy.py",
+      "sha256": "022d468dc744d1a72585f611228efe6164b36454acbdff83a6a9ab8de6f9716d",
+      "format": "standalone Python; exact D08 core prefix then one MomentumProbe(BaseStrategy); no required constructor arguments",
+      "constructor_defaults": {
+        "quantity": 1,
+        "position_limit": 20,
+        "sample_us": 100000,
+        "momentum_us": 1000000,
+        "flow_us": 5000000,
+        "threshold_ticks": 2,
+        "hold_us": 1000000,
+        "cooldown_us": 1000000
+      }
+    },
+    "core": {
+      "source_commit": "a2e80cb036ebbfe071a8400187680461ce1785f2",
+      "sha256": "2a65166f0703b90020ad7c8f8e2b1c50159baf5b7f426c532357ff786878e735",
+      "max_orders": 1,
+      "integration": "verbatim bytes, no mutable helper import"
+    },
+    "verification": {
+      "path": "experiments/r1-20261107-121500z-t23/verification.json",
+      "schema_version": 1,
+      "kind": "technical-controlled-verification",
+      "test_source_sha256": "462872c6942c8394343e65c3a605aa4aa39778a794623e49d0d3e8ac0ed18fc0"
+    },
+    "handoff": {
+      "path": "experiments/r1-20261107-121500z-t23/handoff.adapter.json",
+      "schema_version": 1
+    }
+  },
+  "missing_prerequisites": [
+    "S12/S13 signal measurement artifacts are unavailable; no economic implication inferred",
+    "Coordinator acceptance, exact default candidate freezing/registration and explicit T23.measure TRAIN authorization",
+    "T17 matched baseline required for later economic comparison"
+  ],
+  "conclusion": "T23.prepare complete: fixed default probe implemented; 19 T23 + 20 D08 + 9 replay checks pass. No economic measurement, PnL or profitability claim.",
+  "limitations": [
+    "No economic tape or D02 bulk artifacts read; S12/S13 not measured here",
+    "No train replay, validation, final, tracker run or candidate registration",
+    "One injected risk rejection; natural engine rejection separately checked by D08",
+    "Quantity 3 and 20 used only for synthetic partial-fill/cap stress; default probe quantity remains 1",
+    "Finite deterministic examples; deployed sandbox and economic edge unverified",
+    "EOF may retain inventory without a subsequent public callback",
+    "Irregular callbacks use past sampled baselines which may predate nominal 1s/5s cutoffs; missing selected mid suppresses entries",
+    "Signal samples first eligible equal-time callback in row order, not final same-time book state",
+    "Hold/exit/cooldown actions occur only on eligible public callbacks; private callbacks send nothing"
+  ],
+  "next_test": "After S12/S13 artifacts and explicit coordinator authorization, freeze exact default bytes and measure TRAIN against T17 with fill costs and residual inventory reported.",
+  "dataset_context": {
+    "manifest": "experiments/datasets/362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940.json",
+    "allowed_interval_us": [
+      8661,
+      7200000000
+    ],
+    "economic_data_used": false,
+    "original_tape_read": false,
+    "d02_bulk_artifacts_read": false,
+    "cache_restored": false
+  },
+  "engine_settings": {
+    "latency_ms": 5,
+    "fifo": true,
+    "fees": 0,
+    "public_depth_ticks": 20,
+    "position_limit": 100,
+    "potential_position_limit": 1000,
+    "penalty_per_second": 10000,
+    "accounting": "flat-cold-start-market-history-eof-drain-v1",
+    "production_engine_and_runner_changed": false
+  },
+  "candidate_registration": "coordinator only; none performed",
+  "tracker_runs_created": []
+}

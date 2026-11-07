@@ -1,5 +1,19 @@
 # r0-20261107-114338z-one-lot-passive — One-lot passive maker
 
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Kdo / model / reasoning effort: neuvedeno.
+
+Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
+
+V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
+
 Status: **completed / archive**. Sample development evidence retained; no `strategies/` promotion, submission, final-selection change or push.
 Branch: `experiments/r0-20261107-114338z-one-lot-passive`. Registered main: `1a83d78`.
 Parent: no-trade starter; new independent ledger.
@@ -59,3 +73,7 @@ Use Python3.13 from repository root, with dependencies matching uv.lock. `harnes
 - a0ca357: freeze every preregistered skew setting;0d6eac6: train-only soft25 selection.
 - 6c025f9 /7808e94: preserve all train controls/sweep evidence. All three settings and the first10s technical diagnostic remain discoverable.
 - Later validation: frozen source only, no tuning, exact two windows; final commit delegated to root because this worker's .git remained read-only.
+
+## Round 1 retest 2026-11-07
+
+Aktuálne merania, kontroly a obmedzenia: [prevzatie plánov 01–12](../r1-20261107-133000z-plans-evaluation/README.md), [úplná train tabuľka](../r1-20261107-133000z-plans-evaluation/results.md). Pôvodná evidencia vyššie zostáva historická; žiadna nová promotion tohto artefaktu.

@@ -11,6 +11,14 @@ data/*
 # Simulator output
 logs/*
 !logs/.gitkeep
+experiments/**/.publish-*
+
+*.so
+build/
+simulator/_native_manifest.py
+
 # Local implementation briefs for delegated research
 /olexa-plan/
-experiments/**/.publish-*
+
+# Dashboard frontend dependencies (built bundle in dashboard/static is committed)
+dashboard/web/node_modules/

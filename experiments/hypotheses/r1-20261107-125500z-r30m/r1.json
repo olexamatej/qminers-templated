@@ -1,0 +1,11 @@
+{
+  "based_on_runs": [],
+  "change_reason": null,
+  "claim": "Skutečné fill markouty a quote-time po pevných train blocích vysvětlí adverse selection a dostupnost kotací maker variant.",
+  "created_utc": "2026-11-07T12:58:52.044439+00:00",
+  "id": "r1-20261107-125500z-r30m",
+  "parent": null,
+  "rationale": "Nová revize R30M po overview; pouze existující skutečné replay logy. Žádná změna strategie ani nový replay.",
+  "revision": 1,
+  "success_criterion": "Hash-ověřené vstupy, každé fill cash/inventory sedí; přesný as-of stav skutečné market-owned knihy v fill+h pro h=0.1/1/5s, timestamp ties respektovat, missing/censored explicitní. Tři fixní 40min TRAIN bloky, report mean signed(mid_h-fill_price), count/quantity a60s bloková nejistota; bez tvrzení, že markout je PnL. Přesný terminal sweep podle engine."
+}

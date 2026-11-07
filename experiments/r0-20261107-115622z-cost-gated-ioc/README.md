@@ -1,10 +1,24 @@
 # r0-20261107-115622z-cost-gated-ioc — Cost-gated IOC
 
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Kdo / model / reasoning effort: neuvedeno.
+
+Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
+
+V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
+
 | Pole | Hodnota |
 | --- | --- |
 | ID / kolo / autor | r0-20261107-115622z-cost-gated-ioc / playground / Codex |
 | Vetva | `experiments/r0-20261107-115622z-cost-gated-ioc` |
-| Stav / rozhodnutí | completed / archive |
+
 | Vytvořeno | 2026-11-07 11:56:22 UTC |
 | Parent | Nová implementace; technické kontrakty [02](../r0-20261107-114016z-order-lifecycle/README.md), [01](../r0-20261107-114016z-validation-harness/README.md); QI 04 a maker 03 dosud nezměřeny |
 | Baseline | No-trade; sekundárně vlastní fixní passive QI comparator (pokud train dovolí ekonomický test) |
@@ -123,3 +137,7 @@ První calibration provenance měl chybný archived path v doplňkovém `command
 | Train CLI pair | skutečná gate abstain: PnL 0 vs 0, zero volume/penalty, obě CLI/API parity prošly |
 
 Zdrojové deep/Gemini reporty a plán byly pouze čteny, zůstávají originální. SHA-256 jsou v [calibration provenance](runs/train-calibration-01/provenance.json). Core §5–7/12 odpovídá ověřeným engine kontraktům; nenalezen nový rozpor ani nové organizer pravidlo. Private repo/antoninkriz Read access nadále neověřeno. Žádný push, submission ani final-selection změna.
+
+## Round 1 retest 2026-11-07
+
+Aktuálne merania, kontroly a obmedzenia: [prevzatie plánov 01–12](../r1-20261107-133000z-plans-evaluation/README.md), [úplná train tabuľka](../r1-20261107-133000z-plans-evaluation/results.md). Pôvodná evidencia vyššie zostáva historická; žiadna nová promotion tohto artefaktu.

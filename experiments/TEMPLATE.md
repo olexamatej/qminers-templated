@@ -2,11 +2,13 @@
 
 Toto je šablóna, nie vykonaný experiment. Pri kopírovaní túto vetu odstráň a nahraď zástupné hodnoty. Neznáme údaje označ `unknown`, nevykonané meranie `not run`.
 
+Člen tímu, model a reasoning effort sú povinné. Uveď presné ID modelu (napr. `claude-opus-5-5`) a effort, s ktorým session skutočne bežala; človek bez AI asistenta uvedie `none`. Ak experiment preberie iný člen alebo iný model/effort, nedopĺňaj hlavičku, ale zapíš to do tabuľky priebežných pokusov.
+
 | Pole | Hodnota |
 | --- | --- |
-| ID / kolo / autor | <id> / <round alebo playground> / <autor alebo agent> |
+| ID / kolo | <id> / <round alebo playground> |
+| Člen tímu / model / reasoning effort | <člen> / <model> / <effort> |
 | Vetva | `experiments/<id>` |
-| Stav / rozhodnutie | `planned` / `pending` |
 | Vytvorené / aktualizované | <UTC časy> |
 | Parent a zdroje | <odkazy na staršie reporty, konkrétny zdroj a revíziu, prípadne paper + strana> |
 | Baseline | <súbor, commit/hash a parametre; žiadny tichý výber podľa výsledku> |
@@ -39,7 +41,7 @@ Pred spustením označ mechanizmus ako **navrhnutý, zatiaľ neoverený**. Po sp
 
 ## 3. Výsledky po spustení
 
-**not run** — až po skutočnom spustení nahraď meraniami a odkazmi. Pri chybe zapíš `failed`, exit status, stderr a čo sa tým podarilo/nepodarilo overiť.
+Běhy a metriky zobrazí generovaná část po `python experiment.py catalog --write`. Zde vysvětli, co skutečný výsledek znamená a co se nepodařilo ověřit.
 
 ### Reprodukcia a dôkazy
 
@@ -56,10 +58,6 @@ Nespoliehaj sa na to, že `HEAD` alebo `strategy.py` stále ukazuje na meranú v
 
 ### Merania
 
-| Dataset / split / run | PnL baseline | PnL candidate | Δ PnL | Breach penalty | Fills / objem | Koncová inventory / abs q95 | Runtime |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| not run | — | — | — | — | — | — | — |
-
 Pri predikcii navyše uveď metriky cieľa podľa horizontu (napr. MAE, koreláciu či kalibráciu), počet príkladov a jednoduchý naivný predictor. Vždy ukáž aj výsledok obchodnej politiky; lepšia predikcia sama nepotvrdzuje lepší PnL. `pnl_se` z lokálneho simulátora nie je dôkaz významnosti. Nevykonané/nepodporované metriky označ, nevymýšľaj ich.
 
 ### Záver a rozhodnutie
@@ -73,8 +71,8 @@ Pri predikcii navyše uveď metriky cieľa podľa horizontu (napr. MAE, korelác
 
 ### Priebežné pokusy
 
-| UTC / run / commit | Čo sme skúsili | Výsledok / chyba / poučenie |
-| --- | --- | --- |
-| <čas> | <pokus vrátane neúspešného> | <pozorovanie alebo not run> |
+| UTC / run / commit | Člen / model / effort | Čo sme skúsili | Výsledok / chyba / poučenie |
+| --- | --- | --- | --- |
+| <čas> | <člen> / <model> / <effort> | <pokus vrátane neúspešného> | <pozorovanie alebo not run> |
 
 Aktualizuj pri checkpoint commitoch najmenej každých 30 minút aktívneho výskumu. Uzavretý report a run artefakty zachovaj; opravu záveru označ dátumom a novým dôkazom.

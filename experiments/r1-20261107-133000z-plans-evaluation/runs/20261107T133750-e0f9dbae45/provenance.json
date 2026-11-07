@@ -1,0 +1,50 @@
+{
+  "utc": "2026-11-07T13:37:57.198052+00:00",
+  "source_sha256": "1998b790b7670b9a311a1986daec5552aa886bd448cc1a322199af11fbe3415e",
+  "snapshot_sha256": "696ee3e252d760f79752412c5f253e2c83d06aae3538d49ce08a4bb205746979",
+  "data": {
+    "path": "data/snapshots/362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940.csv",
+    "csv_sha256": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+    "archive_sha256": null,
+    "first_us": 8661,
+    "last_us": 11999999025,
+    "origin": "Round 1 public input supplied by Matyas, imported in team commit 68ec02f from ~/Downloads/round1.csv; dashboard download origin not independently verified. Import and split registration used schema, row count, Time, integrity hashes only; no prices, LOB, features or strategy evaluation inspected here. Initial uninspected is the economic-access status supported by available records, not a team-wide access audit. Last 40 minutes reserved for one frozen final candidate; report any prior external exploration before opening. Time boundaries fixed before economic analysis.",
+    "round": "Round 1",
+    "access": "See README prior exposure audit"
+  },
+  "prefix": {
+    "rows": 2646627,
+    "last_market_us": 7199997241,
+    "sha256": "54ff8d6bbb14b56f1687be68eff3d10d34d35d05d870c92e75921695a025f390"
+  },
+  "window": {
+    "start_us": 8661,
+    "end_us": 7199999999,
+    "reserved": false
+  },
+  "endpoint": "isolated prefix inclusive E; standard engine EOF pending drain",
+  "baseline": null,
+  "settings": {
+    "public_depth": 20,
+    "order_accept_delay_ms": 5,
+    "max_position": 100,
+    "max_potential_position": 1000,
+    "position_breach_penalty_per_second": 10000
+  },
+  "simulator_commit": "aed0d765be92eda09a77c159b1ad27af0ec835b7",
+  "simulator_sha256": {
+    "__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+    "_native_manifest.py": "a113f15defe91a8db92ab7bd0855d94136106f5e7212656ab9ea84b3b370b8fe",
+    "main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+    "models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+    "native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+    "simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+    "strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5"
+  },
+  "lock_sha256": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0",
+  "python": "3.13.6 (main, Aug 14 2025, 16:23:12) [Clang 20.1.4 ]",
+  "logs": "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/logs/20261107T133750-e0f9dbae45",
+  "role": "baseline",
+  "warmup": "explicit on_warmup; order API guarded; no ledger reset",
+  "parameters": "source.py and activation start_us"
+}

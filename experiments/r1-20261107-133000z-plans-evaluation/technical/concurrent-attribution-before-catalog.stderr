@@ -1,0 +1,52 @@
+test_a6_http_payload_does_not_leak_locked_final_or_market (test_dashboard_app.AppTests.test_a6_http_payload_does_not_leak_locked_final_or_market) ... ok
+test_a8_every_endpoint_is_read_only (test_dashboard_app.AppTests.test_a8_every_endpoint_is_read_only) ... ok
+test_compare_marks_param_differences_and_cross_split_incompatibility (test_dashboard_app.AppTests.test_compare_marks_param_differences_and_cross_split_incompatibility) ... ok
+test_corrupt_record_and_empty_store_survive (test_dashboard_app.AppTests.test_corrupt_record_and_empty_store_survive) ... ok
+test_round1_market_is_train_only_over_http (test_dashboard_app.AppTests.test_round1_market_is_train_only_over_http) ... ok
+test_run_author_is_null_without_any_attribution (test_dashboard_app.AppTests.test_run_author_is_null_without_any_attribution) ... ok
+test_run_author_prefers_its_own_attribution_over_the_backfill (test_dashboard_app.AppTests.test_run_author_prefers_its_own_attribution_over_the_backfill) ... ok
+test_security_headers_and_report_sanitizing (test_dashboard_app.AppTests.test_security_headers_and_report_sanitizing) ... ok
+test_series_requires_runs_from_the_requested_split (test_dashboard_app.AppTests.test_series_requires_runs_from_the_requested_split) ... ok
+test_series_with_verified_logs_returns_curve_and_blocks (test_dashboard_app.AppTests.test_series_with_verified_logs_returns_curve_and_blocks) ... ok
+test_state_and_run_list (test_dashboard_app.AppTests.test_state_and_run_list) ... ok
+test_a12_real_three_completed_zero_runs_and_note (test_dashboard_sources.SourceTests.test_a12_real_three_completed_zero_runs_and_note) ... ok
+test_a1_all_attempt_states_and_corruptions_are_isolated (test_dashboard_sources.SourceTests.test_a1_all_attempt_states_and_corruptions_are_isolated) ... ok
+test_a5_eof_fills_after_segment_are_legitimate (test_dashboard_sources.SourceTests.test_a5_eof_fills_after_segment_are_legitimate) ... ok
+test_a5_external_saved_path_and_repeated_logs_roots_require_hash (test_dashboard_sources.SourceTests.test_a5_external_saved_path_and_repeated_logs_roots_require_hash) ... ok
+test_a5_fills_after_actual_end_are_rejected (test_dashboard_sources.SourceTests.test_a5_fills_after_actual_end_are_rejected) ... ok
+test_a5_hash_corruption_and_missing_logs_keep_metrics (test_dashboard_sources.SourceTests.test_a5_hash_corruption_and_missing_logs_keep_metrics) ... ok
+test_a9_symlink_huge_infinite_invalid_id_and_bad_notes (test_dashboard_sources.SourceTests.test_a9_symlink_huge_infinite_invalid_id_and_bad_notes) ... ok
+test_malformed_nested_metadata_stays_with_its_record (test_dashboard_sources.SourceTests.test_malformed_nested_metadata_stays_with_its_record) ... ok
+test_short_completed_run_can_have_no_pnl_standard_error (test_dashboard_sources.SourceTests.test_short_completed_run_can_have_no_pnl_standard_error) ... ok
+test_all_attempts_are_visible_without_selecting_only_the_winner (test_experiment_catalog.Catalog.test_all_attempts_are_visible_without_selecting_only_the_winner) ... ok
+test_backfilled_and_recorded_attribution_reach_both_views (test_experiment_catalog.Catalog.test_backfilled_and_recorded_attribution_reach_both_views) ... ok
+test_check_is_read_only_and_write_is_repeatable_preserving_prose (test_experiment_catalog.Catalog.test_check_is_read_only_and_write_is_repeatable_preserving_prose) ... ok
+test_cli_fails_on_stale_views_and_names_the_repair (test_experiment_catalog.Catalog.test_cli_fails_on_stale_views_and_names_the_repair) ... ok
+test_invalid_owners_states_and_missing_reports_are_rejected (test_experiment_catalog.Catalog.test_invalid_owners_states_and_missing_reports_are_rejected) ... ok
+test_manual_index_fragments_are_rejected (test_experiment_catalog.Catalog.test_manual_index_fragments_are_rejected) ... ok
+test_missing_worker_output_is_not_presented_as_completed_measurement (test_experiment_catalog.Catalog.test_missing_worker_output_is_not_presented_as_completed_measurement) ... ok
+test_new_outcome_invalidates_both_views (test_experiment_catalog.Catalog.test_new_outcome_invalidates_both_views) ... ok
+test_new_reports_are_discovered_without_a_manual_index_row (test_experiment_catalog.Catalog.test_new_reports_are_discovered_without_a_manual_index_row) ... ok
+test_original_774f77b_error_stale_report_disagrees_with_accepted_preparation (test_experiment_catalog.Catalog.test_original_774f77b_error_stale_report_disagrees_with_accepted_preparation) ... ok
+test_checked_in_views_match_their_sources (test_experiment_catalog.RepositoryCatalog.test_checked_in_views_match_their_sources) ... FAIL
+
+======================================================================
+FAIL: test_checked_in_views_match_their_sources (test_experiment_catalog.RepositoryCatalog.test_checked_in_views_match_their_sources)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/tests/test_experiment_catalog.py", line 171, in test_checked_in_views_match_their_sources
+    self.assertEqual(catalog(PROJECT), [], 'Run python experiment.py catalog --write')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['experiments/webhook-smoke/README.md', 'experiments/README.md'] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+'experiments/webhook-smoke/README.md'
+
+- ['experiments/webhook-smoke/README.md', 'experiments/README.md']
++ [] : Run python experiment.py catalog --write
+
+----------------------------------------------------------------------
+Ran 31 tests in 2.069s
+
+FAILED (failures=1)
