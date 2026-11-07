@@ -9,15 +9,15 @@ Kdo / model / reasoning effort: olexamatej · gpt-6.1-sol · medium.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
-| --- | --- | --- | --- | --- | ---: | ---: | ---: |
-| [20261107T153445868475Z-9d0dd03500ea](../runs/20261107T153445868475Z-9d0dd03500ea/outcome.json) | r1-20261107-160800z-native-port-glft-ofi-B000 | olexamatej · gpt-6.1-sol · medium | 362e8208 / train | Dokončeno | 0 | 0 | 0 |
-| [20261107T153459949728Z-157a592631ca](../runs/20261107T153459949728Z-157a592631ca/request.json) | r1-20261107-160800z-native-port-glft-ofi-C001 | olexamatej · gpt-6.1-sol · medium | 362e8208 / train | Nedokončeno | — | — | — |
-| [20261107T153708407076Z-e271ab9c466a](../runs/20261107T153708407076Z-e271ab9c466a/outcome.json) | r1-20261107-160800z-native-port-glft-ofi-B000 | olexamatej · gpt-6.1-sol · medium | 362e8208 / validation | Dokončeno | 0 | 0 | 0 |
-| [20261107T153927078972Z-fdb1b42acc39](../runs/20261107T153927078972Z-fdb1b42acc39/outcome.json) | r1-20261107-160800z-native-port-glft-ofi-C002 | olexamatej · gpt-6.1-sol · medium | 362e8208 / train | Dokončeno | 1027 | 16 | 0 |
-| [20261107T154314605361Z-c95b05f915e8](../runs/20261107T154314605361Z-c95b05f915e8/outcome.json) | r1-20261107-160800z-native-port-glft-ofi-C002 | olexamatej · gpt-6.1-sol · medium | 362e8208 / validation | Dokončeno | 382 | 11 | 0 |
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL celkem (Σ u foldů) | Vzorkovaný propad | Pokuta | Protokol / fit / plán | Skórovaný čas / účty | PnL průměr na fold | PnL / min |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | ---: | ---: |
+| [20261107T153445868475Z-9d0dd03500ea](../runs/20261107T153445868475Z-9d0dd03500ea/outcome.json) | r1-20261107-160800z-native-port-glft-ofi-B000 | olexamatej · gpt-6.1-sol · medium | 362e8208 / train | Dokončeno | 0 | 0 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 120 min; seconds [0.008661,7200); flat-cold-start-market-history-eof-drain-v1 | — | 0 |
+| [20261107T153459949728Z-157a592631ca](../runs/20261107T153459949728Z-157a592631ca/request.json) | r1-20261107-160800z-native-port-glft-ofi-C001 | olexamatej · gpt-6.1-sol · medium | 362e8208 / train | Nedokončeno | — | — | — | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 120 min; seconds [0.008661,7200); flat-cold-start-market-history-eof-drain-v1 | — | — |
+| [20261107T153708407076Z-e271ab9c466a](../runs/20261107T153708407076Z-e271ab9c466a/outcome.json) | r1-20261107-160800z-native-port-glft-ofi-B000 | olexamatej · gpt-6.1-sol · medium | 362e8208 / validation | Dokončeno | 0 | 0 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 40 min; seconds [7200,9600); flat-cold-start-market-history-eof-drain-v1 | — | 0 |
+| [20261107T153927078972Z-fdb1b42acc39](../runs/20261107T153927078972Z-fdb1b42acc39/outcome.json) | r1-20261107-160800z-native-port-glft-ofi-C002 | olexamatej · gpt-6.1-sol · medium | 362e8208 / train | Dokončeno | 1027 | 16 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 120 min; seconds [0.008661,7200); flat-cold-start-market-history-eof-drain-v1 | — | 8.55834 |
+| [20261107T154314605361Z-c95b05f915e8](../runs/20261107T154314605361Z-c95b05f915e8/outcome.json) | r1-20261107-160800z-native-port-glft-ofi-C002 | olexamatej · gpt-6.1-sol · medium | 362e8208 / validation | Dokončeno | 382 | 11 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 40 min; seconds [7200,9600); flat-cold-start-market-history-eof-drain-v1 | — | 9.55 |
 
-Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. PnL celkem je součet foldů, nikoli jejich průměr. PnL/min je popisná normalizace, nikoli extrapolace na celou pásku. Stejný plán sám nestačí: srovnatelnost zdrojů, prostředí a nastavení ověřuje `experiment.py compare`. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
 
 | Pole | Hodnota |

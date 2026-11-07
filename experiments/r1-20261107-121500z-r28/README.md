@@ -67,11 +67,11 @@ Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_2
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
-| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
-| --- | --- | --- | --- | --- | ---: | ---: | ---: |
-| [20261107T125851072737Z-bf4d5d98c215](../runs/20261107T125851072737Z-bf4d5d98c215/outcome.json) | r1-20261107-121500z-r28-C001 | — | 362e8208 / train | Dokončeno | 2041 | 174 | 0 |
-| [20261107T132848897698Z-6a93523e1155](../runs/20261107T132848897698Z-6a93523e1155/outcome.json) | r1-20261107-132300z-alignment-A004 | — | 362e8208 / train | Dokončeno | 2041 | 174 | 0 |
-| [20261107T134802238342Z-8ca11c025902](../runs/20261107T134802238342Z-8ca11c025902/outcome.json) | r1-20261107-132300z-alignment-A004 | — | 362e8208 / validation | Dokončeno | 850 | 160 | 0 |
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL celkem (Σ u foldů) | Vzorkovaný propad | Pokuta | Protokol / fit / plán | Skórovaný čas / účty | PnL průměr na fold | PnL / min |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | ---: | ---: |
+| [20261107T125851072737Z-bf4d5d98c215](../runs/20261107T125851072737Z-bf4d5d98c215/outcome.json) | r1-20261107-121500z-r28-C001 | — | 362e8208 / train | Dokončeno | 2041 | 174 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 120 min; seconds [0.008661,7200); flat-cold-start-market-history-eof-drain-v1 | — | 17.0084 |
+| [20261107T132848897698Z-6a93523e1155](../runs/20261107T132848897698Z-6a93523e1155/outcome.json) | r1-20261107-132300z-alignment-A004 | — | 362e8208 / train | Dokončeno | 2041 | 174 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 120 min; seconds [0.008661,7200); flat-cold-start-market-history-eof-drain-v1 | — | 17.0084 |
+| [20261107T134802238342Z-8ca11c025902](../runs/20261107T134802238342Z-8ca11c025902/outcome.json) | r1-20261107-132300z-alignment-A004 | — | 362e8208 / validation | Dokončeno | 850 | 160 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 40 min; seconds [7200,9600); flat-cold-start-market-history-eof-drain-v1 | — | 21.25 |
 
-Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. PnL celkem je součet foldů, nikoli jejich průměr. PnL/min je popisná normalizace, nikoli extrapolace na celou pásku. Stejný plán sám nestačí: srovnatelnost zdrojů, prostředí a nastavení ověřuje `experiment.py compare`. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->

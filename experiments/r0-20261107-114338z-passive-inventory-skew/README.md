@@ -9,14 +9,14 @@ Kdo / model / reasoning effort: neuvedeno.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
-| --- | --- | --- | --- | --- | ---: | ---: | ---: |
-| [20261107T140411327019Z-394368c29242](../runs/20261107T140411327019Z-394368c29242/outcome.json) | r1-20261107-135300z-imported-replays-I051 | — | 362e8208 / train | Dokončeno | 1404 | 698 | 0 |
-| [20261107T140431989719Z-9964dda4a331](../runs/20261107T140431989719Z-9964dda4a331/outcome.json) | r1-20261107-135300z-imported-replays-I051 | — | 362e8208 / validation | Dokončeno | 1218 | 702 | 0 |
-| [20261107T140721597008Z-024d0ed84cf6](../runs/20261107T140721597008Z-024d0ed84cf6/outcome.json) | r1-20261107-135300z-imported-replays-I044 | — | 362e8208 / train | Dokončeno | 4514 | 698 | 0 |
-| [20261107T140747603781Z-79261105fc80](../runs/20261107T140747603781Z-79261105fc80/outcome.json) | r1-20261107-135300z-imported-replays-I044 | — | 362e8208 / validation | Dokončeno | 1218 | 702 | 0 |
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL celkem (Σ u foldů) | Vzorkovaný propad | Pokuta | Protokol / fit / plán | Skórovaný čas / účty | PnL průměr na fold | PnL / min |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | ---: | ---: |
+| [20261107T140411327019Z-394368c29242](../runs/20261107T140411327019Z-394368c29242/outcome.json) | r1-20261107-135300z-imported-replays-I051 | — | 362e8208 / train | Dokončeno | 1404 | 698 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 120 min; seconds [0.008661,7200); flat-cold-start-market-history-eof-drain-v1 | — | 11.7 |
+| [20261107T140431989719Z-9964dda4a331](../runs/20261107T140431989719Z-9964dda4a331/outcome.json) | r1-20261107-135300z-imported-replays-I051 | — | 362e8208 / validation | Dokončeno | 1218 | 702 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 40 min; seconds [7200,9600); flat-cold-start-market-history-eof-drain-v1 | — | 30.45 |
+| [20261107T140721597008Z-024d0ed84cf6](../runs/20261107T140721597008Z-024d0ed84cf6/outcome.json) | r1-20261107-135300z-imported-replays-I044 | — | 362e8208 / train | Dokončeno | 4514 | 698 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 120 min; seconds [0.008661,7200); flat-cold-start-market-history-eof-drain-v1 | — | 37.6167 |
+| [20261107T140747603781Z-79261105fc80](../runs/20261107T140747603781Z-79261105fc80/outcome.json) | r1-20261107-135300z-imported-replays-I044 | — | 362e8208 / validation | Dokončeno | 1218 | 702 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 40 min; seconds [7200,9600); flat-cold-start-market-history-eof-drain-v1 | — | 30.45 |
 
-Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. PnL celkem je součet foldů, nikoli jejich průměr. PnL/min je popisná normalizace, nikoli extrapolace na celou pásku. Stejný plán sám nestačí: srovnatelnost zdrojů, prostředí a nastavení ověřuje `experiment.py compare`. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
 
 Importováno ze zachovaných Git objektů bez změny původních větví. Vybraná verze: `b4bddcb49484a7be420e79ad054beb7d9eeb32d6` z `refs/remotes/origin/experiments/finalization-09-12-20261107`; výběr podle nejnovějšího timestampu commitu, všechny ostatní verze zachovány.

@@ -18,14 +18,14 @@ Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_2
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
-| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
-| --- | --- | --- | --- | --- | ---: | ---: | ---: |
-| [20261107T135924395456Z-6f296d7bfd08](../runs/20261107T135924395456Z-6f296d7bfd08/outcome.json) | r1-20261107-135748z-c004-standalone-C001 | — | 362e8208 / train | Selhalo | — | — | — |
-| [20261107T135924446604Z-b59bc78f3cd2](../runs/20261107T135924446604Z-b59bc78f3cd2/outcome.json) | r1-20261107-135748z-c004-standalone-C002 | — | 362e8208 / train | Selhalo | — | — | — |
-| [20261107T140211006308Z-c500ada30b9a](../runs/20261107T140211006308Z-c500ada30b9a/outcome.json) | r1-20261107-135748z-c004-standalone-C001 | — | 362e8208 / train | Dokončeno | 87906 | 107 | 0 |
-| [20261107T140312728279Z-6df9a2989470](../runs/20261107T140312728279Z-6df9a2989470/outcome.json) | r1-20261107-135748z-c004-standalone-C002 | — | 362e8208 / train | Dokončeno | 71439 | 120 | 0 |
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL celkem (Σ u foldů) | Vzorkovaný propad | Pokuta | Protokol / fit / plán | Skórovaný čas / účty | PnL průměr na fold | PnL / min |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | ---: | ---: |
+| [20261107T135924395456Z-6f296d7bfd08](../runs/20261107T135924395456Z-6f296d7bfd08/outcome.json) | r1-20261107-135748z-c004-standalone-C001 | — | 362e8208 / train | Selhalo | — | — | — | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 120 min; seconds [0.008661,7200); flat-cold-start-market-history-eof-drain-v1 | — | — |
+| [20261107T135924446604Z-b59bc78f3cd2](../runs/20261107T135924446604Z-b59bc78f3cd2/outcome.json) | r1-20261107-135748z-c004-standalone-C002 | — | 362e8208 / train | Selhalo | — | — | — | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 120 min; seconds [0.008661,7200); flat-cold-start-market-history-eof-drain-v1 | — | — |
+| [20261107T140211006308Z-c500ada30b9a](../runs/20261107T140211006308Z-c500ada30b9a/outcome.json) | r1-20261107-135748z-c004-standalone-C001 | — | 362e8208 / train | Dokončeno | 87906 | 107 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 120 min; seconds [0.008661,7200); flat-cold-start-market-history-eof-drain-v1 | — | 732.551 |
+| [20261107T140312728279Z-6df9a2989470](../runs/20261107T140312728279Z-6df9a2989470/outcome.json) | r1-20261107-135748z-c004-standalone-C002 | — | 362e8208 / train | Dokončeno | 71439 | 120 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 120 min; seconds [0.008661,7200); flat-cold-start-market-history-eof-drain-v1 | — | 595.326 |
 
-Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. PnL celkem je součet foldů, nikoli jejich průměr. PnL/min je popisná normalizace, nikoli extrapolace na celou pásku. Stejný plán sám nestačí: srovnatelnost zdrojů, prostředí a nastavení ověřuje `experiment.py compare`. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
 
 Autor původní strategie: LufyCZ, commit `d8f7e02`. Lokální navazující experiment koordinátora; explicitní požadavek uživatele ponechat práci ve worktree má přednost před obvyklou registrací/sloučením na main. Žádný zápis do main, sdíleného prostředí ani cizích reportů.

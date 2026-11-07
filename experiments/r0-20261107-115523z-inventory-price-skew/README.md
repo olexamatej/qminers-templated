@@ -9,12 +9,12 @@ Kdo / model / reasoning effort: neuvedeno.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
-| --- | --- | --- | --- | --- | ---: | ---: | ---: |
-| [20261107T140802249206Z-1381d5b10557](../runs/20261107T140802249206Z-1381d5b10557/outcome.json) | r1-20261107-135300z-imported-replays-I080 | — | 362e8208 / train | Dokončeno | 5842 | 1809 | 0 |
-| [20261107T140833029993Z-2ffdfa2d9f86](../runs/20261107T140833029993Z-2ffdfa2d9f86/outcome.json) | r1-20261107-135300z-imported-replays-I080 | — | 362e8208 / validation | Dokončeno | 2454 | 549 | 0 |
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL celkem (Σ u foldů) | Vzorkovaný propad | Pokuta | Protokol / fit / plán | Skórovaný čas / účty | PnL průměr na fold | PnL / min |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | ---: | ---: |
+| [20261107T140802249206Z-1381d5b10557](../runs/20261107T140802249206Z-1381d5b10557/outcome.json) | r1-20261107-135300z-imported-replays-I080 | — | 362e8208 / train | Dokončeno | 5842 | 1809 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 120 min; seconds [0.008661,7200); flat-cold-start-market-history-eof-drain-v1 | — | 48.6834 |
+| [20261107T140833029993Z-2ffdfa2d9f86](../runs/20261107T140833029993Z-2ffdfa2d9f86/outcome.json) | r1-20261107-135300z-imported-replays-I080 | — | 362e8208 / validation | Dokončeno | 2454 | 549 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 40 min; seconds [7200,9600); flat-cold-start-market-history-eof-drain-v1 | — | 61.35 |
 
-Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. PnL celkem je součet foldů, nikoli jejich průměr. PnL/min je popisná normalizace, nikoli extrapolace na celou pásku. Stejný plán sám nestačí: srovnatelnost zdrojů, prostředí a nastavení ověřuje `experiment.py compare`. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
 
 Importováno ze zachovaných Git objektů bez změny původních větví. Vybraná verze: `b4bddcb49484a7be420e79ad054beb7d9eeb32d6` z `refs/remotes/origin/experiments/finalization-09-12-20261107`; výběr podle nejnovějšího timestampu commitu, všechny ostatní verze zachovány.

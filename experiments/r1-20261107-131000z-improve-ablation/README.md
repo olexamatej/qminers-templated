@@ -9,13 +9,13 @@ Kdo / model / reasoning effort: Padias · claude-opus-5-5 · high. Zpětně dopl
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
-| --- | --- | --- | --- | --- | ---: | ---: | ---: |
-| [20261107T131437534663Z-c8ec63bff493](../runs/20261107T131437534663Z-c8ec63bff493/outcome.json) | r1-20261107-131000z-improve-ablation-I0 | — | 362e8208 / train | Dokončeno | 243941 | 899 | 0 |
-| [20261107T140610177789Z-a1d8fb63dc6f](../runs/20261107T140610177789Z-a1d8fb63dc6f/outcome.json) | r1-20261107-135300z-imported-replays-I135 | — | 362e8208 / train | Dokončeno | 243941 | 899 | 0 |
-| [20261107T140702101279Z-cb8e23d04914](../runs/20261107T140702101279Z-cb8e23d04914/outcome.json) | r1-20261107-135300z-imported-replays-I135 | — | 362e8208 / validation | Dokončeno | 88099 | 705 | 0 |
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL celkem (Σ u foldů) | Vzorkovaný propad | Pokuta | Protokol / fit / plán | Skórovaný čas / účty | PnL průměr na fold | PnL / min |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | ---: | ---: |
+| [20261107T131437534663Z-c8ec63bff493](../runs/20261107T131437534663Z-c8ec63bff493/outcome.json) | r1-20261107-131000z-improve-ablation-I0 | — | 362e8208 / train | Dokončeno | 243941 | 899 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 120 min; seconds [0.008661,7200); flat-cold-start-market-history-eof-drain-v1 | — | 2032.84 |
+| [20261107T140610177789Z-a1d8fb63dc6f](../runs/20261107T140610177789Z-a1d8fb63dc6f/outcome.json) | r1-20261107-135300z-imported-replays-I135 | — | 362e8208 / train | Dokončeno | 243941 | 899 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 120 min; seconds [0.008661,7200); flat-cold-start-market-history-eof-drain-v1 | — | 2032.84 |
+| [20261107T140702101279Z-cb8e23d04914](../runs/20261107T140702101279Z-cb8e23d04914/outcome.json) | r1-20261107-135300z-imported-replays-I135 | — | 362e8208 / validation | Dokončeno | 88099 | 705 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 40 min; seconds [7200,9600); flat-cold-start-market-history-eof-drain-v1 | — | 2202.47 |
 
-Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. PnL celkem je součet foldů, nikoli jejich průměr. PnL/min je popisná normalizace, nikoli extrapolace na celou pásku. Stejný plán sám nestačí: srovnatelnost zdrojů, prostředí a nastavení ověřuje `experiment.py compare`. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
 
 Importováno ze zachovaných Git objektů bez změny původních větví. Vybraná verze: `9ce05c3a6a1259fb88c65a533f4150af4cfd631d` z `refs/remotes/origin/main`; výběr podle nejnovějšího timestampu commitu, všechny ostatní verze zachovány.
