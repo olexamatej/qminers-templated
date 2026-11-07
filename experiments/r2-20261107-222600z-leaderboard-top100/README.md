@@ -82,3 +82,7 @@ User requested full-tape replays only for newly leading runs. Freeze the runner 
 Reuse the same full Round 2 tape, native simulator, continuous flat-start account, execution/risk settings and exact uploaded weights, with no refit. Verify all original evaluation source hashes against the current simulator. This continues the original frozen-source replay question; it is not a new parameter search. Baseline is the previous full-tape winner `3a265a5f4b7447d387d4ef13bdf690d4`, PnL **494288.05**; reuse its exact verified source/data/settings evidence. Compare net PnL to this control and report all six outcomes, penalties and source identities. No further organizer submissions authorized by this request.
 
 Sources, original evaluation records, selection snapshot, full replay commands/results and follow-up table: [new-top10-20261107T225006Z](new-top10-20261107T225006Z/). Attribution: LufyCZ / gpt-6.1-sol / high. Before measurement: **not run**. All data are already explored public development data.
+
+### Follow-up outcome, 2026-11-07T22:54:22.775942+00:00
+
+All **six new leading uploads completed** the full tape. [Results table and evidence](new-top10-20261107T225006Z/README.md). Best new net PnL **464581.05** (`FAIR_K=0.7`, `EDGE1=0.1`), versus previous winner **494288.05**: delta **−29707.00**. None exceeds the retained top-ten cutoff **468065.05**, so the existing top ten remain unchanged. The previous 100 were not rerun, no weights were refitted, and no new organizer submission was made. Decision: archive comparison evidence.
