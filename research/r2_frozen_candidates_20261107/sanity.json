@@ -1,0 +1,58 @@
+{
+  "k1_fold5_sanity.py": {
+    "account": "cold strategy/account, market-only prefix reconstruction",
+    "backend": "simulator._engine_native",
+    "config": {
+      "max_position": 100,
+      "max_potential_position": 1000,
+      "order_accept_delay_ms": 5,
+      "position_breach_penalty_per_second": 10000,
+      "public_depth": 20
+    },
+    "end_exclusive_us": 3600000000,
+    "result": {
+      "abs_inventory_q50": 100,
+      "abs_inventory_q68": 100,
+      "abs_inventory_q95": 100,
+      "abs_inventory_q997": 100,
+      "breach_penalty": 0.0,
+      "cash": -973992.0,
+      "fills": 844,
+      "inventory": 100,
+      "mark_price": 9945.0,
+      "pnl": 20508.0,
+      "pnl_se": 6952.012571204009,
+      "traded_volume": 84406
+    },
+    "seconds": 5.2398202769691125,
+    "start_us": 3150000008
+  },
+  "k1_frozen.py": {
+    "account": "cold strategy/account, market-only prefix reconstruction",
+    "backend": "simulator._engine_native",
+    "config": {
+      "max_position": 100,
+      "max_potential_position": 1000,
+      "order_accept_delay_ms": 5,
+      "position_breach_penalty_per_second": 10000,
+      "public_depth": 20
+    },
+    "end_exclusive_us": 3600000000,
+    "result": {
+      "abs_inventory_q50": 100,
+      "abs_inventory_q68": 100,
+      "abs_inventory_q95": 100,
+      "abs_inventory_q997": 100,
+      "breach_penalty": 0.0,
+      "cash": -973210.0,
+      "fills": 875,
+      "inventory": 100,
+      "mark_price": 9945.0,
+      "pnl": 21290.0,
+      "pnl_se": 6958.5880103807185,
+      "traded_volume": 87466
+    },
+    "seconds": 4.306688761978876,
+    "start_us": 3150000008
+  }
+}
