@@ -10,8 +10,8 @@ import numpy as np
 from simulator.simulator import ExchangeSimulator
 from analyze import Observer, COLS, asof, target, ofi, config, END
 
-ROOT=Path('/home/dev/projects/personal/qminers-templated')
-DATA=Path('/home/dev/.t3/worktrees/qminers-templated/research-r2-information-first/data/round2.csv')
+ROOT=Path(__file__).resolve().parents[2]
+DATA=Path(os.environ.get('R2_ANATOMY_DATA','/home/dev/.t3/worktrees/qminers-templated/research-r2-information-first/data/round2.csv'))
 spec=importlib.util.spec_from_file_location('independent_fifo',ROOT/'research/sample_audit_20261107/analyze.py')
 reference=importlib.util.module_from_spec(spec); spec.loader.exec_module(reference)
 

@@ -1,0 +1,813 @@
+{
+  "receipts": {
+    "hb5": {
+      "run": "20261107T193230405380Z-56e89ae94031",
+      "request_sha256": "4133c1bbb575251542abddc3db7ae8cc3c33b52258f3a626d1e87a3aaf8c6684",
+      "outcome_sha256": "fc02fac5691cda5f96b28f9dddf162af816d79155f65dbc0fe06faa8113443c1",
+      "evaluation": {
+        "account_mode": "flat-cold-start-market-history-eof-drain-v1",
+        "fit": "fixed",
+        "folds": [
+          {
+            "fold": 1,
+            "method": "expanding",
+            "training": [
+              [
+                67,
+                1350000041
+              ]
+            ],
+            "validation": [
+              1350000041,
+              1800000032
+            ]
+          },
+          {
+            "fold": 2,
+            "method": "expanding",
+            "training": [
+              [
+                67,
+                1800000032
+              ]
+            ],
+            "validation": [
+              1800000032,
+              2250000024
+            ]
+          },
+          {
+            "fold": 3,
+            "method": "expanding",
+            "training": [
+              [
+                67,
+                2250000024
+              ]
+            ],
+            "validation": [
+              2250000024,
+              2700000016
+            ]
+          },
+          {
+            "fold": 4,
+            "method": "expanding",
+            "training": [
+              [
+                67,
+                2700000016
+              ]
+            ],
+            "validation": [
+              2700000016,
+              3150000008
+            ]
+          },
+          {
+            "fold": 5,
+            "method": "expanding",
+            "training": [
+              [
+                67,
+                3150000008
+              ]
+            ],
+            "validation": [
+              3150000008,
+              3600000000
+            ]
+          }
+        ],
+        "model_available_us": 67,
+        "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+        "protocol": "expanding-walk-forward-v1",
+        "requested_spec": {
+          "embargo_us": 0,
+          "fit": "fixed",
+          "folds": 5,
+          "initial_train_fraction": 0.375,
+          "model_available_us": 67,
+          "protocol": "expanding-walk-forward-v1",
+          "training_window_us": null
+        },
+        "scope": "train-only",
+        "warmup_us": 0
+      },
+      "execution_config": {
+        "book_delta_log_path": null,
+        "event_log_path": null,
+        "max_position": 100,
+        "max_potential_position": 1000,
+        "min_log_level": "INFO",
+        "order_accept_delay_ms": 5,
+        "position_breach_penalty_per_second": 10000.0,
+        "progress_fd": 2,
+        "public_depth": 20,
+        "run_log_path": null,
+        "show_progress": false,
+        "trade_log_path": null
+      },
+      "metrics": {
+        "breach_penalty": 545.13,
+        "drawdown_sampled": 42910.0,
+        "fills": 4654,
+        "pnl": 14498.87,
+        "pnl_per_second": 6.443942339645171,
+        "traded_volume": 464402,
+        "worst_fold_pnl": -27092.0
+      },
+      "fold_pnl": [
+        16207.0,
+        -27092.0,
+        -10118.13,
+        13082.0,
+        22420.0
+      ]
+    },
+    "zero": {
+      "run": "20261107T195721509522Z-23b03c962304",
+      "request_sha256": "7addf8e374d5416a48bf71924236ab4dc450a8e91242d3202da1b4fc460e149e",
+      "outcome_sha256": "55cc0f70114628b703e76d44a474f19cb467daa7974c840f4b9c5ccc4a4166a2",
+      "evaluation": {
+        "account_mode": "flat-cold-start-market-history-eof-drain-v1",
+        "fit": "fixed",
+        "folds": [
+          {
+            "fold": 1,
+            "method": "expanding",
+            "training": [
+              [
+                67,
+                1350000041
+              ]
+            ],
+            "validation": [
+              1350000041,
+              1800000032
+            ]
+          },
+          {
+            "fold": 2,
+            "method": "expanding",
+            "training": [
+              [
+                67,
+                1800000032
+              ]
+            ],
+            "validation": [
+              1800000032,
+              2250000024
+            ]
+          },
+          {
+            "fold": 3,
+            "method": "expanding",
+            "training": [
+              [
+                67,
+                2250000024
+              ]
+            ],
+            "validation": [
+              2250000024,
+              2700000016
+            ]
+          },
+          {
+            "fold": 4,
+            "method": "expanding",
+            "training": [
+              [
+                67,
+                2700000016
+              ]
+            ],
+            "validation": [
+              2700000016,
+              3150000008
+            ]
+          },
+          {
+            "fold": 5,
+            "method": "expanding",
+            "training": [
+              [
+                67,
+                3150000008
+              ]
+            ],
+            "validation": [
+              3150000008,
+              3600000000
+            ]
+          }
+        ],
+        "model_available_us": 67,
+        "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+        "protocol": "expanding-walk-forward-v1",
+        "requested_spec": {
+          "embargo_us": 0,
+          "fit": "fixed",
+          "folds": 5,
+          "initial_train_fraction": 0.375,
+          "model_available_us": 67,
+          "protocol": "expanding-walk-forward-v1",
+          "training_window_us": null
+        },
+        "scope": "train-only",
+        "warmup_us": 0
+      },
+      "execution_config": {
+        "book_delta_log_path": null,
+        "event_log_path": null,
+        "max_position": 100,
+        "max_potential_position": 1000,
+        "min_log_level": "INFO",
+        "order_accept_delay_ms": 5,
+        "position_breach_penalty_per_second": 10000.0,
+        "progress_fd": 2,
+        "public_depth": 20,
+        "run_log_path": null,
+        "show_progress": false,
+        "trade_log_path": null
+      },
+      "metrics": {
+        "breach_penalty": 840.1,
+        "drawdown_sampled": 49657.0,
+        "fills": 6448,
+        "pnl": -27842.1,
+        "pnl_per_second": -12.374266892153306,
+        "traded_volume": 544434,
+        "worst_fold_pnl": -39580.0
+      },
+      "fold_pnl": [
+        -1161.51,
+        -39580.0,
+        -13635.59,
+        9655.0,
+        16880.0
+      ]
+    },
+    "noskew": {
+      "run": "20261107T195721517284Z-aca7ee7d5ea0",
+      "request_sha256": "2dfcb0bcfa1cb40e04fc4b3dd21f26397918d7a6f7cb7bbe064a7c52219b5b63",
+      "outcome_sha256": "95c3c9ac3b3762d14438240c7d41df4f2f0e38df3519501f3d930fb1d9e13bc2",
+      "evaluation": {
+        "account_mode": "flat-cold-start-market-history-eof-drain-v1",
+        "fit": "fixed",
+        "folds": [
+          {
+            "fold": 1,
+            "method": "expanding",
+            "training": [
+              [
+                67,
+                1350000041
+              ]
+            ],
+            "validation": [
+              1350000041,
+              1800000032
+            ]
+          },
+          {
+            "fold": 2,
+            "method": "expanding",
+            "training": [
+              [
+                67,
+                1800000032
+              ]
+            ],
+            "validation": [
+              1800000032,
+              2250000024
+            ]
+          },
+          {
+            "fold": 3,
+            "method": "expanding",
+            "training": [
+              [
+                67,
+                2250000024
+              ]
+            ],
+            "validation": [
+              2250000024,
+              2700000016
+            ]
+          },
+          {
+            "fold": 4,
+            "method": "expanding",
+            "training": [
+              [
+                67,
+                2700000016
+              ]
+            ],
+            "validation": [
+              2700000016,
+              3150000008
+            ]
+          },
+          {
+            "fold": 5,
+            "method": "expanding",
+            "training": [
+              [
+                67,
+                3150000008
+              ]
+            ],
+            "validation": [
+              3150000008,
+              3600000000
+            ]
+          }
+        ],
+        "model_available_us": 67,
+        "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+        "protocol": "expanding-walk-forward-v1",
+        "requested_spec": {
+          "embargo_us": 0,
+          "fit": "fixed",
+          "folds": 5,
+          "initial_train_fraction": 0.375,
+          "model_available_us": 67,
+          "protocol": "expanding-walk-forward-v1",
+          "training_window_us": null
+        },
+        "scope": "train-only",
+        "warmup_us": 0
+      },
+      "execution_config": {
+        "book_delta_log_path": null,
+        "event_log_path": null,
+        "max_position": 100,
+        "max_potential_position": 1000,
+        "min_log_level": "INFO",
+        "order_accept_delay_ms": 5,
+        "position_breach_penalty_per_second": 10000.0,
+        "progress_fd": 2,
+        "public_depth": 20,
+        "run_log_path": null,
+        "show_progress": false,
+        "trade_log_path": null
+      },
+      "metrics": {
+        "breach_penalty": 2068.159999999999,
+        "drawdown_sampled": 48592.0,
+        "fills": 6360,
+        "pnl": -21242.16,
+        "pnl_per_second": -9.440960172035274,
+        "traded_volume": 561213,
+        "worst_fold_pnl": -34674.0
+      },
+      "fold_pnl": [
+        -1430.4399999999991,
+        -34674.0,
+        -12253.72,
+        9940.0,
+        17176.0
+      ]
+    }
+  },
+  "accounts": [
+    {
+      "fold": 1,
+      "result": {
+        "fills": 918,
+        "traded_volume": 92904,
+        "inventory": 100,
+        "cash": -974793.0,
+        "mark_price": 9912.0,
+        "breach_penalty": 199.99999999999997,
+        "pnl": 16207.0,
+        "pnl_se": 7644.7686089660365,
+        "abs_inventory_q50": 100,
+        "abs_inventory_q68": 100,
+        "abs_inventory_q95": 100,
+        "abs_inventory_q997": 100
+      },
+      "window": [
+        1350000041,
+        1800005001
+      ],
+      "fifo": {
+        "long": {
+          "closed_lots": 23298,
+          "realized_fifo_pnl": 12034,
+          "pnl_per_closed_lot": 0.5165250236071766,
+          "quantity_weighted_holding_us": 719221.342475749
+        },
+        "short": {
+          "closed_lots": 23104,
+          "realized_fifo_pnl": 4373,
+          "pnl_per_closed_lot": 0.18927458448753462,
+          "quantity_weighted_holding_us": 782074.9045619806
+        }
+      },
+      "mean_abs_inventory": 77.44302069914963,
+      "edge_time_fraction": 0.5505826491334673,
+      "fills": {
+        "maker_reduce_lots": 41170,
+        "maker_increase_lots": 41586,
+        "traded_lots": 92904,
+        "fill_matches": 1452,
+        "cross_zero_fill_matches": 473,
+        "taker_reduce_lots": 5232,
+        "taker_increase_lots": 4916,
+        "distinct_filled_order_ids": 918
+      },
+      "markouts": [
+        {
+          "horizon_ms": 100.0,
+          "group": "maker",
+          "eligible_lots": 82756,
+          "total_lots": 82756,
+          "markout_ticks_per_lot": 0.32369254193049446
+        },
+        {
+          "horizon_ms": 100.0,
+          "group": "taker",
+          "eligible_lots": 10148,
+          "total_lots": 10148,
+          "markout_ticks_per_lot": -0.2300453291288924
+        },
+        {
+          "horizon_ms": 100.0,
+          "group": "maker_increase",
+          "eligible_lots": 14057,
+          "total_lots": 14057,
+          "markout_ticks_per_lot": 0.2310236892651348
+        },
+        {
+          "horizon_ms": 100.0,
+          "group": "maker_reduce_or_flip",
+          "eligible_lots": 68699,
+          "total_lots": 68699,
+          "markout_ticks_per_lot": 0.34265418710607143
+        },
+        {
+          "horizon_ms": 1000.0,
+          "group": "maker",
+          "eligible_lots": 82556,
+          "total_lots": 82756,
+          "markout_ticks_per_lot": 0.18589805707640875
+        },
+        {
+          "horizon_ms": 1000.0,
+          "group": "taker",
+          "eligible_lots": 10148,
+          "total_lots": 10148,
+          "markout_ticks_per_lot": 0.4333366180528183
+        },
+        {
+          "horizon_ms": 1000.0,
+          "group": "maker_increase",
+          "eligible_lots": 14057,
+          "total_lots": 14057,
+          "markout_ticks_per_lot": 0.17948353133670059
+        },
+        {
+          "horizon_ms": 1000.0,
+          "group": "maker_reduce_or_flip",
+          "eligible_lots": 68499,
+          "total_lots": 68699,
+          "markout_ticks_per_lot": 0.18721441188922466
+        },
+        {
+          "horizon_ms": 5000.0,
+          "group": "maker",
+          "eligible_lots": 81612,
+          "total_lots": 82756,
+          "markout_ticks_per_lot": 0.2554832622653531
+        },
+        {
+          "horizon_ms": 5000.0,
+          "group": "taker",
+          "eligible_lots": 10148,
+          "total_lots": 10148,
+          "markout_ticks_per_lot": 0.3687426093811588
+        },
+        {
+          "horizon_ms": 5000.0,
+          "group": "maker_increase",
+          "eligible_lots": 13831,
+          "total_lots": 14057,
+          "markout_ticks_per_lot": 0.09388330561781505
+        },
+        {
+          "horizon_ms": 5000.0,
+          "group": "maker_reduce_or_flip",
+          "eligible_lots": 67781,
+          "total_lots": 68699,
+          "markout_ticks_per_lot": 0.28845841755064106
+        }
+      ],
+      "files": {
+        "summary.json": "aef50e1c2876808e0005d3357b3a4c9b20c1b963aa641e7f1a4be815efe87ecf",
+        "result.json": "2e6d96822464b1193120bff756c8ee29608f134480a28ff8c8ce4ef5f613eaab",
+        "plain_result.json": "2e6d96822464b1193120bff756c8ee29608f134480a28ff8c8ce4ef5f613eaab",
+        "trades.csv": "5d30bf61cd85b2608e23c548bb5257cffc001430e490f9685b81871cad98b8ec",
+        "book.csv": "294871a7d503671de2da0f34170944fd6ca2d7c3101c73b868962d34bec5e860"
+      },
+      "reconciliation": "cash/inventory/volume/distinct filled IDs exact; instrumented result equals plain result"
+    },
+    {
+      "fold": 2,
+      "result": {
+        "fills": 1120,
+        "traded_volume": 110760,
+        "inventory": -8,
+        "cash": 52486.0,
+        "mark_price": 9941.0,
+        "breach_penalty": 49.99999999999999,
+        "pnl": -27092.0,
+        "pnl_se": 7710.77639978621,
+        "abs_inventory_q50": 100,
+        "abs_inventory_q68": 100,
+        "abs_inventory_q95": 100,
+        "abs_inventory_q997": 100
+      },
+      "window": [
+        1800000032,
+        2249997460
+      ],
+      "fifo": {
+        "long": {
+          "closed_lots": 27090,
+          "realized_fifo_pnl": -11987,
+          "pnl_per_closed_lot": -0.44248800295311924,
+          "quantity_weighted_holding_us": 602270.4839424142
+        },
+        "short": {
+          "closed_lots": 28286,
+          "realized_fifo_pnl": -15047,
+          "pnl_per_closed_lot": -0.5319592731386552,
+          "quantity_weighted_holding_us": 675025.1815739234
+        }
+      },
+      "mean_abs_inventory": 78.70610236465618,
+      "edge_time_fraction": 0.583653613682432,
+      "fills": {
+        "maker_reduce_lots": 49402,
+        "maker_increase_lots": 49488,
+        "traded_lots": 110760,
+        "fill_matches": 1678,
+        "cross_zero_fill_matches": 557,
+        "taker_reduce_lots": 5974,
+        "taker_increase_lots": 5896,
+        "distinct_filled_order_ids": 1120
+      },
+      "markouts": [
+        {
+          "horizon_ms": 100.0,
+          "group": "maker",
+          "eligible_lots": 98890,
+          "total_lots": 98890,
+          "markout_ticks_per_lot": 0.11203862877945192
+        },
+        {
+          "horizon_ms": 100.0,
+          "group": "taker",
+          "eligible_lots": 11870,
+          "total_lots": 11870,
+          "markout_ticks_per_lot": 0.02544229149115417
+        },
+        {
+          "horizon_ms": 100.0,
+          "group": "maker_increase",
+          "eligible_lots": 16085,
+          "total_lots": 16085,
+          "markout_ticks_per_lot": -0.12244327012744793
+        },
+        {
+          "horizon_ms": 100.0,
+          "group": "maker_reduce_or_flip",
+          "eligible_lots": 82805,
+          "total_lots": 82805,
+          "markout_ticks_per_lot": 0.15758710222812633
+        },
+        {
+          "horizon_ms": 1000.0,
+          "group": "maker",
+          "eligible_lots": 98890,
+          "total_lots": 98890,
+          "markout_ticks_per_lot": -0.4079381130549095
+        },
+        {
+          "horizon_ms": 1000.0,
+          "group": "taker",
+          "eligible_lots": 11870,
+          "total_lots": 11870,
+          "markout_ticks_per_lot": 0.9934709351305813
+        },
+        {
+          "horizon_ms": 1000.0,
+          "group": "maker_increase",
+          "eligible_lots": 16085,
+          "total_lots": 16085,
+          "markout_ticks_per_lot": -0.6169412496114393
+        },
+        {
+          "horizon_ms": 1000.0,
+          "group": "maker_reduce_or_flip",
+          "eligible_lots": 82805,
+          "total_lots": 82805,
+          "markout_ticks_per_lot": -0.3673389288086468
+        },
+        {
+          "horizon_ms": 5000.0,
+          "group": "maker",
+          "eligible_lots": 97982,
+          "total_lots": 98890,
+          "markout_ticks_per_lot": -0.517834908452573
+        },
+        {
+          "horizon_ms": 5000.0,
+          "group": "taker",
+          "eligible_lots": 11870,
+          "total_lots": 11870,
+          "markout_ticks_per_lot": 1.8050126368997472
+        },
+        {
+          "horizon_ms": 5000.0,
+          "group": "maker_increase",
+          "eligible_lots": 16014,
+          "total_lots": 16085,
+          "markout_ticks_per_lot": -0.4505432746346946
+        },
+        {
+          "horizon_ms": 5000.0,
+          "group": "maker_reduce_or_flip",
+          "eligible_lots": 81968,
+          "total_lots": 82805,
+          "markout_ticks_per_lot": -0.5309816025766153
+        }
+      ],
+      "files": {
+        "summary.json": "10e9dc204a6d616621c8cd937afcc99d8f252965f8315431f046b1492e605702",
+        "result.json": "81dc8465ec6a035eb019608f8d0e2380065547ec94c80d6dbde25ca269d9d924",
+        "plain_result.json": "81dc8465ec6a035eb019608f8d0e2380065547ec94c80d6dbde25ca269d9d924",
+        "trades.csv": "287b5abcada9176a64ac5c16cfa9abd34654b27742038b64f5689ced0696ba1a",
+        "book.csv": "2e0e179d9963be3bd886c1d739025b815eb956429c720921bd89015cedd49fac"
+      },
+      "reconciliation": "cash/inventory/volume/distinct filled IDs exact; instrumented result equals plain result"
+    },
+    {
+      "fold": 3,
+      "result": {
+        "fills": 1001,
+        "traded_volume": 95058,
+        "inventory": -100,
+        "cash": 987027.0,
+        "mark_price": 9969.0,
+        "breach_penalty": 245.13,
+        "pnl": -10118.13,
+        "pnl_se": 6920.560975538116,
+        "abs_inventory_q50": 100,
+        "abs_inventory_q68": 100,
+        "abs_inventory_q95": 100,
+        "abs_inventory_q997": 100
+      },
+      "window": [
+        2250000024,
+        2699997440
+      ],
+      "fifo": {
+        "long": {
+          "closed_lots": 22850,
+          "realized_fifo_pnl": -4825,
+          "pnl_per_closed_lot": -0.2111597374179431,
+          "quantity_weighted_holding_us": 762676.8087964989
+        },
+        "short": {
+          "closed_lots": 24629,
+          "realized_fifo_pnl": -5148,
+          "pnl_per_closed_lot": -0.2090218847699866,
+          "quantity_weighted_holding_us": 703160.6256851678
+        }
+      },
+      "mean_abs_inventory": 77.56934571153182,
+      "edge_time_fraction": 0.5298137245303649,
+      "fills": {
+        "maker_reduce_lots": 43684,
+        "maker_increase_lots": 44022,
+        "traded_lots": 95058,
+        "fill_matches": 1560,
+        "cross_zero_fill_matches": 477,
+        "taker_reduce_lots": 3795,
+        "taker_increase_lots": 3557,
+        "distinct_filled_order_ids": 1001
+      },
+      "markouts": [
+        {
+          "horizon_ms": 100.0,
+          "group": "maker",
+          "eligible_lots": 87706,
+          "total_lots": 87706,
+          "markout_ticks_per_lot": 0.22133605454586916
+        },
+        {
+          "horizon_ms": 100.0,
+          "group": "taker",
+          "eligible_lots": 7352,
+          "total_lots": 7352,
+          "markout_ticks_per_lot": -0.22014417845484222
+        },
+        {
+          "horizon_ms": 100.0,
+          "group": "maker_increase",
+          "eligible_lots": 15627,
+          "total_lots": 15627,
+          "markout_ticks_per_lot": 0.09224419274332886
+        },
+        {
+          "horizon_ms": 100.0,
+          "group": "maker_reduce_or_flip",
+          "eligible_lots": 72079,
+          "total_lots": 72079,
+          "markout_ticks_per_lot": 0.24932365876330137
+        },
+        {
+          "horizon_ms": 1000.0,
+          "group": "maker",
+          "eligible_lots": 87706,
+          "total_lots": 87706,
+          "markout_ticks_per_lot": -0.18734180101703418
+        },
+        {
+          "horizon_ms": 1000.0,
+          "group": "taker",
+          "eligible_lots": 7352,
+          "total_lots": 7352,
+          "markout_ticks_per_lot": 0.5180903155603918
+        },
+        {
+          "horizon_ms": 1000.0,
+          "group": "maker_increase",
+          "eligible_lots": 15627,
+          "total_lots": 15627,
+          "markout_ticks_per_lot": 0.006719139950086389
+        },
+        {
+          "horizon_ms": 1000.0,
+          "group": "maker_reduce_or_flip",
+          "eligible_lots": 72079,
+          "total_lots": 72079,
+          "markout_ticks_per_lot": -0.2294149474881727
+        },
+        {
+          "horizon_ms": 5000.0,
+          "group": "maker",
+          "eligible_lots": 87275,
+          "total_lots": 87706,
+          "markout_ticks_per_lot": -0.31471211687195644
+        },
+        {
+          "horizon_ms": 5000.0,
+          "group": "taker",
+          "eligible_lots": 7183,
+          "total_lots": 7352,
+          "markout_ticks_per_lot": 1.7802450229709035
+        },
+        {
+          "horizon_ms": 5000.0,
+          "group": "maker_increase",
+          "eligible_lots": 15480,
+          "total_lots": 15627,
+          "markout_ticks_per_lot": -0.6919250645994832
+        },
+        {
+          "horizon_ms": 5000.0,
+          "group": "maker_reduce_or_flip",
+          "eligible_lots": 71795,
+          "total_lots": 72079,
+          "markout_ticks_per_lot": -0.23337976182185388
+        }
+      ],
+      "files": {
+        "summary.json": "d335f75fea6fb32ba884b6ce631e739df7cf2bc7330e3e6797d296710972909d",
+        "result.json": "4f68819218f72d336fc8e95b94670b707107d26e58d8ae914c5854e029a5672c",
+        "plain_result.json": "4f68819218f72d336fc8e95b94670b707107d26e58d8ae914c5854e029a5672c",
+        "trades.csv": "56ac5dc3b73ba160e30508089496a70f26ccf92f229d263c6a5bf79f848c5c8b",
+        "book.csv": "963590d261c1d435fc64b144c76f30c4afa4c69d1d646e0ce640487981e41f49"
+      },
+      "reconciliation": "cash/inventory/volume/distinct filled IDs exact; instrumented result equals plain result"
+    }
+  ],
+  "source_sha256": "8a4d0a52d10468a045cab50233204883705c52db3b7784faa354912bbb784454",
+  "fifo_tool_sha256": "7be4867164e819efc300906f74133e145201469ab9adb467ac98f07ea55fc5a0",
+  "caveats": [
+    "Fixed historical weights differ from the refitted R2 top-three baseline; these tables are separate cohorts.",
+    "Markout reference is recorded strategy-observed market midpoint excluding user orders. Strategy may retain last quote during one-sided snapshots; this is not a guaranteed instantaneous full-book midpoint.",
+    "Fills are endogenous; fill-conditioned markout is not a causal attribution. Missing future horizons are censored, never clipped.",
+    "Only fixed HB5 F1-F3 have supplied full logs here. Do not combine with refitted F4/F5 reports.",
+    "FIFO source reused byte-for-byte from sibling r2_diagnostic_tools_20261107/analyze.py (Dominik Huml, gpt-6.1-sol, low)."
+  ]
+}

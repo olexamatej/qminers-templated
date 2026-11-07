@@ -444,5 +444,14 @@
       "confidence": "evidence",
       "source": "Manual CV run request.json files; experiment_tools.attribution.resolve_attribution live-session output before registration"
     }
+  ],
+  "r2-20261107-202500z-market-anatomy": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "medium",
+      "confidence": "evidence",
+      "source": "Active T3/Codex runtime and git var GIT_AUTHOR_IDENT; registration 27d3cd23 and research/r2_market_anatomy_20261107/REPORT.cs.md"
+    }
   ]
 }
