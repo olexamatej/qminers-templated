@@ -39,4 +39,15 @@ Proposed, not yet verified. Snapshots expose individual orders; we track the wal
 
 ## 3. Results
 
-Pending.
+**Rejected.** All four settings lose on train; validation not run.
+
+| Candidate | Train PnL | Fills (distinct order IDs, incl. exits) |
+| --- | ---: | ---: |
+| W150 | −20 683 | 7 672 |
+| W300 | −19 930 | 7 419 |
+| W150T2 | −26 923 | 7 318 |
+| W80 | −20 711 | 7 684 |
+
+- Results barely depend on the wall-size threshold (80→300), so the walls picked are mostly very large, and size does not separate good walls from bad ones.
+- Losses look like adverse selection: our order ahead of the wall fills when aggressive flow pushes toward it, then the wall gets pulled or the timeout fires, and the IOC exit pays the spread. A wider take-profit (TP 2) is worse, because more trades end on the kill-switch.
+- Not diagnosed further: per-exit-reason breakdown (TP vs wall-pull vs timeout) would show whether a wall-pull filter could salvage it.
