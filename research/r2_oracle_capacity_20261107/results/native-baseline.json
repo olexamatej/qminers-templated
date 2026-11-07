@@ -1,0 +1,35 @@
+{
+  "result": {
+    "fills": 7433,
+    "traded_volume": 749414,
+    "inventory": 100,
+    "cash": -938417.0,
+    "mark_price": 9945.0,
+    "breach_penalty": 659.48,
+    "pnl": 55423.52,
+    "pnl_se": 16696.114204671172,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 100
+  },
+  "config": {
+    "order_accept_delay_ms": 5,
+    "public_depth": 20,
+    "run_log_path": null,
+    "book_delta_log_path": null,
+    "event_log_path": null,
+    "trade_log_path": null,
+    "max_position": 100,
+    "max_potential_position": 1000,
+    "position_breach_penalty_per_second": 10000.0,
+    "min_log_level": "INFO",
+    "show_progress": false,
+    "progress_fd": 2
+  },
+  "strategy_sha256": "f2747b98c75305e9d73efcecb9fdb62bce862259ee73be3e5bfa43cc7609bd58",
+  "engine_module": "simulator._engine_native",
+  "elapsed_seconds": 15.423110976989847,
+  "csv_sha256": "4be5b9521e9d57b335d0a68c54723214936cdccf5fc3db00ac95d061e838661b",
+  "driver_sha256": "8482edce3b68ae0aae81ebe560fe02c11597335984578a5ed813e7912eb68c4a"
+}

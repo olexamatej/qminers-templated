@@ -9,12 +9,12 @@ Kdo / model / reasoning effort: LufyCZ · claude-opus-5-5 · xhigh; Padi142 · c
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
-| --- | --- | --- | --- | --- | ---: | ---: | ---: |
-| [20261107T212800959122Z-01ee706bbb1f](../runs/20261107T212800959122Z-01ee706bbb1f/outcome.json) | r2-20261107-212730z-insert-fair-slip15-remeasure-C001 | Padi142 · claude-sonnet-5-5 · high | 88ff641e / train / walk-forward | Selhalo | — | — | — |
-| [20261107T212811587755Z-f8993a5e44ca](../runs/20261107T212811587755Z-f8993a5e44ca/outcome.json) | r2-20261107-212730z-insert-fair-slip15-remeasure-C001 | Padi142 · claude-sonnet-5-5 · high | 88ff641e / train / walk-forward | Dokončeno | 173027 | 3311 | 250 |
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL celkem (Σ u foldů) | Vzorkovaný propad | Pokuta | Protokol / fit / plán | Skórovaný čas / účty | PnL průměr na fold | PnL / min | Full-tape PnL | PnL jednotlivých foldů |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | ---: | ---: | --- | --- |
+| [20261107T212800959122Z-01ee706bbb1f](../runs/20261107T212800959122Z-01ee706bbb1f/outcome.json) | r2-20261107-212730z-insert-fair-slip15-remeasure-C001 | Padi142 · claude-sonnet-5-5 · high | 88ff641e / train | Selhalo | — | — | — | expanding-walk-forward-v1 / fit=fixed / plan=4f4e3444d667 | Σ 0/5 folds; unknown duration; seconds unknown; flat-cold-start-market-history-eof-drain-v1; WARNING: missing or incomplete folds | — | — | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | pending — hodnocení není dokončené |
+| [20261107T212811587755Z-f8993a5e44ca](../runs/20261107T212811587755Z-f8993a5e44ca/outcome.json) | r2-20261107-212730z-insert-fair-slip15-remeasure-C001 | Padi142 · claude-sonnet-5-5 · high | 88ff641e / train | Dokončeno | 173027 | 3311 | 250 | expanding-walk-forward-v1 / fit=fixed / plan=4f4e3444d667 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 34605.4 | 4614.05 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 31808.0; F2: 52505.0; F3: 40641.0; F4: 23242.0; F5: 24831.0 |
 
-Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. PnL celkem je součet foldů, nikoli jejich průměr. PnL/min je popisná normalizace, nikoli extrapolace na celou pásku. Stejný plán sám nestačí: srovnatelnost zdrojů, prostředí a nastavení ověřuje `experiment.py compare`. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
 
 | Field | Value |

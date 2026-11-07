@@ -9,12 +9,12 @@ Kdo / model / reasoning effort: olexamatej · gpt-6.1-sol · medium.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
-| --- | --- | --- | --- | --- | ---: | ---: | ---: |
-| [20261107T153510535225Z-3750272f9472](../runs/20261107T153510535225Z-3750272f9472/outcome.json) | r1-20261107-160800z-native-port-basket-execution-C001 | olexamatej · gpt-6.1-sol · medium | 362e8208 / train | Dokončeno | 2189 | 353 | 0 |
-| [20261107T153748844374Z-bf2cd0e00cdd](../runs/20261107T153748844374Z-bf2cd0e00cdd/outcome.json) | r1-20261107-160800z-native-port-basket-execution-C001 | olexamatej · gpt-6.1-sol · medium | 362e8208 / validation | Dokončeno | 418 | 335 | 0 |
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL celkem (Σ u foldů) | Vzorkovaný propad | Pokuta | Protokol / fit / plán | Skórovaný čas / účty | PnL průměr na fold | PnL / min | Full-tape PnL | PnL jednotlivých foldů |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | ---: | ---: | --- | --- |
+| [20261107T153510535225Z-3750272f9472](../runs/20261107T153510535225Z-3750272f9472/outcome.json) | r1-20261107-160800z-native-port-basket-execution-C001 | olexamatej · gpt-6.1-sol · medium | 362e8208 / train | Dokončeno | 2189 | 353 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 120 min; seconds [0.008661,7200); flat-cold-start-market-history-eof-drain-v1 | — | 18.2417 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | samostatný replay úseku; PnL celkem ve sloupci vlevo |
+| [20261107T153748844374Z-bf2cd0e00cdd](../runs/20261107T153748844374Z-bf2cd0e00cdd/outcome.json) | r1-20261107-160800z-native-port-basket-execution-C001 | olexamatej · gpt-6.1-sol · medium | 362e8208 / validation | Dokončeno | 418 | 335 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 40 min; seconds [7200,9600); flat-cold-start-market-history-eof-drain-v1 | — | 10.45 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | samostatný replay úseku; PnL celkem ve sloupci vlevo |
 
-Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. PnL celkem je součet foldů, nikoli jejich průměr. PnL/min je popisná normalizace, nikoli extrapolace na celou pásku. Stejný plán sám nestačí: srovnatelnost zdrojů, prostředí a nastavení ověřuje `experiment.py compare`. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
 
 | Pole | Hodnota |

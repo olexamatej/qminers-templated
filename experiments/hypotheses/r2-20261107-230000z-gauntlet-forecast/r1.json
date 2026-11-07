@@ -1,0 +1,11 @@
+{
+  "based_on_runs": [],
+  "change_reason": null,
+  "claim": "Current causal prefix OLS and affine score calibration may improve paired walk-forward PnL; unchanged features and execution policy.",
+  "created_utc": "2026-11-07T23:00:20.086659+00:00",
+  "id": "r2-20261107-230000z-gauntlet-forecast",
+  "parent": null,
+  "rationale": "Historical frozen literals do not reproduce the current extraction recipe. Independently refit only [60,1349.5)s observations with labels before 1350s; compare OLS and scalar affine calibration.",
+  "revision": 1,
+  "success_criterion": "Positive paired total, >=4/5 winning folds, no increased penalty, max sampled fold DD <=1.10 baseline."
+}

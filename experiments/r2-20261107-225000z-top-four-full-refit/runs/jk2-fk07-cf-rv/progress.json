@@ -1,0 +1,47 @@
+[
+  {
+    "kind": "progress",
+    "done": 1,
+    "total": 2193064,
+    "percent": 0.0,
+    "events_per_s": 450,
+    "elapsed_s": 0.0,
+    "eta_s": 4872.0
+  },
+  {
+    "kind": "progress",
+    "done": 641444,
+    "total": 2193064,
+    "percent": 29.2,
+    "events_per_s": 64130,
+    "elapsed_s": 10.0,
+    "eta_s": 24.2
+  },
+  {
+    "kind": "progress",
+    "done": 1290715,
+    "total": 2193064,
+    "percent": 58.9,
+    "events_per_s": 64529,
+    "elapsed_s": 20.0,
+    "eta_s": 14.0
+  },
+  {
+    "kind": "progress",
+    "done": 1964386,
+    "total": 2193064,
+    "percent": 89.6,
+    "events_per_s": 65475,
+    "elapsed_s": 30.0,
+    "eta_s": 3.5
+  },
+  {
+    "kind": "progress",
+    "done": 2193064,
+    "total": 2193064,
+    "percent": 100.0,
+    "events_per_s": 65714,
+    "elapsed_s": 33.4,
+    "eta_s": 0.0
+  }
+]

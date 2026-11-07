@@ -18,12 +18,12 @@ Stav práce přebíráme z [evidence kampaně](../../research/yx_20261107/runtim
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
-| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
-| --- | --- | --- | --- | --- | ---: | ---: | ---: |
-| [20261107T212949116873Z-9344fd313c48](../runs/20261107T212949116873Z-9344fd313c48/outcome.json) | r2-20261107-204823z-yx18-pending-risk-T2-01 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | -15915 | 44388 | 0 |
-| [20261107T212949376590Z-c82a85283e04](../runs/20261107T212949376590Z-c82a85283e04/outcome.json) | r2-20261107-204823z-yx18-pending-risk-T2-02 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | -3650 | 43588 | 0 |
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL celkem (Σ u foldů) | Vzorkovaný propad | Pokuta | Protokol / fit / plán | Skórovaný čas / účty | PnL průměr na fold | PnL / min | Full-tape PnL | PnL jednotlivých foldů |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | ---: | ---: | --- | --- |
+| [20261107T212949116873Z-9344fd313c48](../runs/20261107T212949116873Z-9344fd313c48/outcome.json) | r2-20261107-204823z-yx18-pending-risk-T2-01 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train | Dokončeno | -15915 | 44388 | 0 | expanding-walk-forward-v1 / fit=yx-policy-v1 / plan=4f4e3444d667 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | -3183 | -424.4 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 11605.0; F2: -35072.0; F3: -15825.0; F4: 9163.0; F5: 14214.0 |
+| [20261107T212949376590Z-c82a85283e04](../runs/20261107T212949376590Z-c82a85283e04/outcome.json) | r2-20261107-204823z-yx18-pending-risk-T2-02 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train | Dokončeno | -3650 | 43588 | 0 | expanding-walk-forward-v1 / fit=yx-policy-v1 / plan=4f4e3444d667 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | -730 | -97.3333 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 14331.0; F2: -29949.0; F3: -13420.0; F4: 10560.0; F5: 14828.0 |
 
-Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. PnL celkem je součet foldů, nikoli jejich průměr. PnL/min je popisná normalizace, nikoli extrapolace na celou pásku. Stejný plán sám nestačí: srovnatelnost zdrojů, prostředí a nastavení ověřuje `experiment.py compare`. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
 
 | Field | Value |

@@ -18,13 +18,13 @@ Stav práce přebíráme z [evidence kampaně](../../research/ifjm67xx_20261107/
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
-| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
-| --- | --- | --- | --- | --- | ---: | ---: | ---: |
-| [20261107T215524316438Z-cbaecad2b2b6](../runs/20261107T215524316438Z-cbaecad2b2b6/outcome.json) | IFJm67xx-baseline | olexamatej · gpt-6.1-sol · medium | 88ff641e / train / walk-forward | Selhalo | — | — | — |
-| [20261107T215551538431Z-38eb06a87d0d](../runs/20261107T215551538431Z-38eb06a87d0d/outcome.json) | IFJm67xx-baseline | olexamatej · gpt-6.1-sol · medium | 88ff641e / train / walk-forward | Dokončeno | 173027 | 3311 | 250 |
-| [20261107T215849076841Z-f75046c3a889](../runs/20261107T215849076841Z-f75046c3a889/outcome.json) | IFJm6701-selected | olexamatej · gpt-6.1-sol · medium | 88ff641e / train / walk-forward | Dokončeno | 172803 | 3311 | 200 |
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL celkem (Σ u foldů) | Vzorkovaný propad | Pokuta | Protokol / fit / plán | Skórovaný čas / účty | PnL průměr na fold | PnL / min | Full-tape PnL | PnL jednotlivých foldů |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | ---: | ---: | --- | --- |
+| [20261107T215524316438Z-cbaecad2b2b6](../runs/20261107T215524316438Z-cbaecad2b2b6/outcome.json) | IFJm67xx-baseline | olexamatej · gpt-6.1-sol · medium | 88ff641e / train | Selhalo | — | — | — | expanding-walk-forward-v1 / fit=fixed / plan=4f4e3444d667 | Σ 0/5 folds; unknown duration; seconds unknown; flat-cold-start-market-history-eof-drain-v1; WARNING: missing or incomplete folds | — | — | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | pending — hodnocení není dokončené |
+| [20261107T215551538431Z-38eb06a87d0d](../runs/20261107T215551538431Z-38eb06a87d0d/outcome.json) | IFJm67xx-baseline | olexamatej · gpt-6.1-sol · medium | 88ff641e / train | Dokončeno | 173027 | 3311 | 250 | expanding-walk-forward-v1 / fit=fixed / plan=4f4e3444d667 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 34605.4 | 4614.05 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 31808.0; F2: 52505.0; F3: 40641.0; F4: 23242.0; F5: 24831.0 |
+| [20261107T215849076841Z-f75046c3a889](../runs/20261107T215849076841Z-f75046c3a889/outcome.json) | IFJm6701-selected | olexamatej · gpt-6.1-sol · medium | 88ff641e / train | Dokončeno | 172803 | 3311 | 200 | expanding-walk-forward-v1 / fit=fixed / plan=4f4e3444d667 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 34560.6 | 4608.08 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 31622.0; F2: 52655.0; F3: 40601.0; F4: 23458.0; F5: 24467.0 |
 
-Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. PnL celkem je součet foldů, nikoli jejich průměr. PnL/min je popisná normalizace, nikoli extrapolace na celou pásku. Stejný plán sám nestačí: srovnatelnost zdrojů, prostředí a nastavení ověřuje `experiment.py compare`. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
 
 Attribution: olexamatej / gpt-6.1-sol / medium, detected by repository session resolver.

@@ -1,0 +1,421 @@
+{
+  "time": 1794090387.6771383,
+  "top": [
+    {
+      "job": "6eb20b72ba6e4c9eb81a2beee50f0cd2",
+      "status": "completed",
+      "created": 1794090079.716396,
+      "folds": 5,
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "hypothesis": "r2-20261107-221000z-ifj-stack: jk2-fk07-cf-rv; jump-k2 + FAIR_K 0.7 + gated-take confidence + slow-vol elevated regime pull (RV_TH 1.05, PULL_TH_E 0.35)",
+      "run": "20261107T222126329940Z-3353d0ad99da",
+      "runtime_seconds": 11.121398168848827,
+      "metrics": {
+        "breach_penalty": 250.0,
+        "drawdown_sampled": 3099.0,
+        "fills": 4241,
+        "pnl": 181165.0,
+        "pnl_per_second": 80.51777924499063,
+        "traded_volume": 459040,
+        "worst_fold_pnl": 24258.0
+      },
+      "error": null,
+      "performance": {
+        "cache": {
+          "fits": [
+            {
+              "status": "not-required"
+            },
+            {
+              "status": "not-required"
+            },
+            {
+              "status": "not-required"
+            },
+            {
+              "status": "not-required"
+            },
+            {
+              "status": "not-required"
+            }
+          ],
+          "native": {
+            "status": "managed-by-build-native"
+          }
+        },
+        "fold_workers": 5,
+        "seconds": {
+          "backend": 2.0233753758948296,
+          "fit": 0.13953422871418297,
+          "folds_wall": 6.207367613213137,
+          "replay": 25.833367995219305
+        }
+      }
+    },
+    {
+      "job": "4fd5a58e053a4763932f5126d3ce2b06",
+      "status": "completed",
+      "created": 1794090039.048445,
+      "folds": 5,
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "hypothesis": "lead-stack-regime-addon stackrp_on: {}",
+      "run": "20261107T222045595188Z-99a48d958caa",
+      "runtime_seconds": 11.354207738069817,
+      "metrics": {
+        "breach_penalty": 250.0,
+        "drawdown_sampled": 3099.0,
+        "fills": 4241,
+        "pnl": 181165.0,
+        "pnl_per_second": 80.51777924499063,
+        "traded_volume": 459040,
+        "worst_fold_pnl": 24258.0
+      },
+      "error": null,
+      "performance": {
+        "cache": {
+          "fits": [
+            {
+              "status": "not-required"
+            },
+            {
+              "status": "not-required"
+            },
+            {
+              "status": "not-required"
+            },
+            {
+              "status": "not-required"
+            },
+            {
+              "status": "not-required"
+            }
+          ],
+          "native": {
+            "status": "managed-by-build-native"
+          }
+        },
+        "fold_workers": 5,
+        "seconds": {
+          "backend": 1.994462232105434,
+          "fit": 0.16087073739618063,
+          "folds_wall": 6.336423285072669,
+          "replay": 26.57374954340048
+        }
+      }
+    },
+    {
+      "job": "2ea3ccd74e134243af9d8c8e372cb484",
+      "status": "completed",
+      "created": 1794090039.034531,
+      "folds": 5,
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "hypothesis": "lead-stack-regime-addon stackrp_rv1p0: {\"RV_TH\": 1.0}",
+      "run": "20261107T222045591371Z-6963fe10ba42",
+      "runtime_seconds": 11.298275953857228,
+      "metrics": {
+        "breach_penalty": 250.0,
+        "drawdown_sampled": 3099.0,
+        "fills": 4225,
+        "pnl": 181009.0,
+        "pnl_per_second": 80.4484459103939,
+        "traded_volume": 456852,
+        "worst_fold_pnl": 24258.0
+      },
+      "error": null,
+      "performance": {
+        "cache": {
+          "fits": [
+            {
+              "status": "not-required"
+            },
+            {
+              "status": "not-required"
+            },
+            {
+              "status": "not-required"
+            },
+            {
+              "status": "not-required"
+            },
+            {
+              "status": "not-required"
+            }
+          ],
+          "native": {
+            "status": "managed-by-build-native"
+          }
+        },
+        "fold_workers": 5,
+        "seconds": {
+          "backend": 1.9902419308200479,
+          "fit": 0.15215698932297528,
+          "folds_wall": 6.263431439874694,
+          "replay": 25.692476675845683
+        }
+      }
+    },
+    {
+      "job": "b560dd3431684241b282922207b26498",
+      "status": "completed",
+      "created": 1794090039.060601,
+      "folds": 5,
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "hypothesis": "lead-stack-regime-addon stackrp_rv1p1: {\"RV_TH\": 1.1}",
+      "run": "20261107T222045607869Z-45185b597dd5",
+      "runtime_seconds": 11.465377811109647,
+      "metrics": {
+        "breach_penalty": 250.0,
+        "drawdown_sampled": 3099.0,
+        "fills": 4261,
+        "pnl": 180964.0,
+        "pnl_per_second": 80.42844591002945,
+        "traded_volume": 461240,
+        "worst_fold_pnl": 24258.0
+      },
+      "error": null,
+      "performance": {
+        "cache": {
+          "fits": [
+            {
+              "status": "not-required"
+            },
+            {
+              "status": "not-required"
+            },
+            {
+              "status": "not-required"
+            },
+            {
+              "status": "not-required"
+            },
+            {
+              "status": "not-required"
+            }
+          ],
+          "native": {
+            "status": "managed-by-build-native"
+          }
+        },
+        "fold_workers": 5,
+        "seconds": {
+          "backend": 1.998305407119915,
+          "fit": 0.1626362211536616,
+          "folds_wall": 6.466799068963155,
+          "replay": 26.215226455125958
+        }
+      }
+    },
+    {
+      "job": "adf9f900ae2c4067af8023b7ab6657b1",
+      "status": "completed",
+      "created": 1794090039.02952,
+      "folds": 5,
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "hypothesis": "lead-stack-regime-addon stackrp_p0p3: {\"PULL_TH_E\": 0.3}",
+      "run": "20261107T222045584976Z-3488b0f40005",
+      "runtime_seconds": 11.298309189965948,
+      "metrics": {
+        "breach_penalty": 250.0,
+        "drawdown_sampled": 3099.0,
+        "fills": 4167,
+        "pnl": 180952.0,
+        "pnl_per_second": 80.42311257659894,
+        "traded_volume": 451411,
+        "worst_fold_pnl": 24121.0
+      },
+      "error": null,
+      "performance": {
+        "cache": {
+          "fits": [
+            {
+              "status": "not-required"
+            },
+            {
+              "status": "not-required"
+            },
+            {
+              "status": "not-required"
+            },
+            {
+              "status": "not-required"
+            },
+            {
+              "status": "not-required"
+            }
+          ],
+          "native": {
+            "status": "managed-by-build-native"
+          }
+        },
+        "fold_workers": 5,
+        "seconds": {
+          "backend": 1.992824150947854,
+          "fit": 0.15739626297727227,
+          "folds_wall": 6.316570766968653,
+          "replay": 26.00918314093724
+        }
+      }
+    },
+    {
+      "job": "409669316e3947cdb7c589ab0fab8313",
+      "status": "completed",
+      "created": 1794090296.569297,
+      "folds": 5,
+      "member": "Padias",
+      "model": "metacentrum/nvidia/Qwen3.8-Flash-Next-NVFP4",
+      "hypothesis": "r2-20261107-223000z-bo-quoting bo0079: {\"EDGE1\": 0.05, \"EDGE2\": 0.4, \"FAIR_K\": 0.9500000000000001, \"INV_SKEW\": 0.0, \"MAX_DEPTH\": 2, \"PULL_TH\": 0.6000000000000001}",
+      "run": "20261107T222502177792Z-898f2938abd9",
+      "runtime_seconds": 10.916841634782031,
+      "metrics": {
+        "breach_penalty": 200.0,
+        "drawdown_sampled": 3099.0,
+        "fills": 4307,
+        "pnl": 180215.0,
+        "pnl_per_second": 80.09555701507459,
+        "traded_volume": 463697,
+        "worst_fold_pnl": 23945.0
+      },
+      "error": null,
+      "performance": {
+        "cache": {
+          "fits": [
+            {
+              "status": "not-required"
+            },
+            {
+              "status": "not-required"
+            },
+            {
+              "status": "not-required"
+            },
+            {
+              "status": "not-required"
+            },
+            {
+              "status": "not-required"
+            }
+          ],
+          "native": {
+            "status": "managed-by-build-native"
+          }
+        },
+        "fold_workers": 5,
+        "seconds": {
+          "backend": 1.9345236418303102,
+          "fit": 0.16533114691264927,
+          "folds_wall": 6.132055522873998,
+          "replay": 25.228734659263864
+        }
+      }
+    },
+    {
+      "job": "12956e4df8e748d79be86c0dd1236f1a",
+      "status": "completed",
+      "created": 1794090213.454206,
+      "folds": 5,
+      "member": "Padias",
+      "model": "metacentrum/nvidia/Qwen3.8-Flash-Next-NVFP4",
+      "hypothesis": "r2-20261107-223000z-bo-quoting bo0061: {\"EDGE1\": 0.05, \"EDGE2\": 0.2, \"FAIR_K\": 0.9500000000000001, \"INV_SKEW\": 0.0, \"MAX_DEPTH\": 2, \"PULL_TH\": 0.6000000000000001}",
+      "run": "20261107T222339209770Z-cb4d9f429a42",
+      "runtime_seconds": 11.05131045402959,
+      "metrics": {
+        "breach_penalty": 200.0,
+        "drawdown_sampled": 3099.0,
+        "fills": 4307,
+        "pnl": 180215.0,
+        "pnl_per_second": 80.09555701507459,
+        "traded_volume": 463697,
+        "worst_fold_pnl": 23945.0
+      },
+      "error": null,
+      "performance": {
+        "cache": {
+          "fits": [
+            {
+              "status": "not-required"
+            },
+            {
+              "status": "not-required"
+            },
+            {
+              "status": "not-required"
+            },
+            {
+              "status": "not-required"
+            },
+            {
+              "status": "not-required"
+            }
+          ],
+          "native": {
+            "status": "managed-by-build-native"
+          }
+        },
+        "fold_workers": 5,
+        "seconds": {
+          "backend": 1.9760947979521006,
+          "fit": 0.13375497329980135,
+          "folds_wall": 6.075334721012041,
+          "replay": 25.42752235615626
+        }
+      }
+    },
+    {
+      "job": "c54e4a3d9b014456857c8364927b7b5c",
+      "status": "completed",
+      "created": 1794090151.495071,
+      "folds": 5,
+      "member": "Padias",
+      "model": "metacentrum/nvidia/Qwen3.8-Flash-Next-NVFP4",
+      "hypothesis": "r2-20261107-223000z-bo-quoting bo0050: {\"EDGE1\": 0.05, \"EDGE2\": 0.2, \"FAIR_K\": 0.9500000000000001, \"INV_SKEW\": 0.0, \"MAX_DEPTH\": 2, \"PULL_TH\": 0.6000000000000001}",
+      "run": "20261107T222237330733Z-e29116acf8bd",
+      "runtime_seconds": 11.123687342042103,
+      "metrics": {
+        "breach_penalty": 200.0,
+        "drawdown_sampled": 3099.0,
+        "fills": 4307,
+        "pnl": 180215.0,
+        "pnl_per_second": 80.09555701507459,
+        "traded_volume": 463697,
+        "worst_fold_pnl": 23945.0
+      },
+      "error": null,
+      "performance": {
+        "cache": {
+          "fits": [
+            {
+              "status": "not-required"
+            },
+            {
+              "status": "not-required"
+            },
+            {
+              "status": "not-required"
+            },
+            {
+              "status": "not-required"
+            },
+            {
+              "status": "not-required"
+            }
+          ],
+          "native": {
+            "status": "managed-by-build-native"
+          }
+        },
+        "fold_workers": 5,
+        "seconds": {
+          "backend": 1.867989603197202,
+          "fit": 0.1582865589298308,
+          "folds_wall": 6.095232886029407,
+          "replay": 25.453317247331142
+        }
+      }
+    }
+  ]
+}

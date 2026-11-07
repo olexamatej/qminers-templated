@@ -532,5 +532,32 @@
       "confidence": "evidence",
       "source": "experiments/r2-20261107-222600z-leaderboard-top100/provenance.json"
     }
+  ],
+  "r2-20261107-202500z-market-anatomy": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "medium",
+      "confidence": "evidence",
+      "source": "Active T3/Codex runtime and git var GIT_AUTHOR_IDENT; registration 27d3cd23 and research/r2_market_anatomy_20261107/REPORT.cs.md"
+    }
+  ],
+  "r2-20261107-204500z-oracle-capacity": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "medium",
+      "confidence": "evidence",
+      "source": "Active T3/Codex runtime and configured Git identity; registration c9093485"
+    }
+  ],
+  "r2-20261107-212200z-results-audit": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "Audit session runtime metadata and Git identity; experiments/r2-20261107-212200z-results-audit/README.md"
+    }
   ]
 }

@@ -9,14 +9,14 @@ Kdo / model / reasoning effort: Padias · kimi · max.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
-| --- | --- | --- | --- | --- | ---: | ---: | ---: |
-| [20261107T153402474841Z-f1abc62bdc86](../runs/20261107T153402474841Z-f1abc62bdc86/outcome.json) | r1-20261107-151839z-short-flow-taker-N000 | Padias · kimi · max | 362e8208 / train | Dokončeno | 0 | 0 | 0 |
-| [20261107T153428342512Z-e9ab48db47da](../runs/20261107T153428342512Z-e9ab48db47da/outcome.json) | r1-20261107-151839z-short-flow-taker-C001 | Padias · kimi · max | 362e8208 / train | Dokončeno | 4 | 9 | 0 |
-| [20261107T153515801166Z-45b339b8a084](../runs/20261107T153515801166Z-45b339b8a084/outcome.json) | r1-20261107-151839z-short-flow-taker-C002 | Padias · kimi · max | 362e8208 / train | Dokončeno | -172 | 173 | 0 |
-| [20261107T153602962487Z-7221c3723cb0](../runs/20261107T153602962487Z-7221c3723cb0/outcome.json) | r1-20261107-151839z-short-flow-taker-C003 | Padias · kimi · max | 362e8208 / train | Dokončeno | -669 | 669 | 0 |
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL celkem (Σ u foldů) | Vzorkovaný propad | Pokuta | Protokol / fit / plán | Skórovaný čas / účty | PnL průměr na fold | PnL / min | Full-tape PnL | PnL jednotlivých foldů |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | ---: | ---: | --- | --- |
+| [20261107T153402474841Z-f1abc62bdc86](../runs/20261107T153402474841Z-f1abc62bdc86/outcome.json) | r1-20261107-151839z-short-flow-taker-N000 | Padias · kimi · max | 362e8208 / train | Dokončeno | 0 | 0 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 120 min; seconds [0.008661,7200); flat-cold-start-market-history-eof-drain-v1 | — | 0 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | samostatný replay úseku; PnL celkem ve sloupci vlevo |
+| [20261107T153428342512Z-e9ab48db47da](../runs/20261107T153428342512Z-e9ab48db47da/outcome.json) | r1-20261107-151839z-short-flow-taker-C001 | Padias · kimi · max | 362e8208 / train | Dokončeno | 4 | 9 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 120 min; seconds [0.008661,7200); flat-cold-start-market-history-eof-drain-v1 | — | 0.0333334 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | samostatný replay úseku; PnL celkem ve sloupci vlevo |
+| [20261107T153515801166Z-45b339b8a084](../runs/20261107T153515801166Z-45b339b8a084/outcome.json) | r1-20261107-151839z-short-flow-taker-C002 | Padias · kimi · max | 362e8208 / train | Dokončeno | -172 | 173 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 120 min; seconds [0.008661,7200); flat-cold-start-market-history-eof-drain-v1 | — | -1.43334 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | samostatný replay úseku; PnL celkem ve sloupci vlevo |
+| [20261107T153602962487Z-7221c3723cb0](../runs/20261107T153602962487Z-7221c3723cb0/outcome.json) | r1-20261107-151839z-short-flow-taker-C003 | Padias · kimi · max | 362e8208 / train | Dokončeno | -669 | 669 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 120 min; seconds [0.008661,7200); flat-cold-start-market-history-eof-drain-v1 | — | -5.57501 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | samostatný replay úseku; PnL celkem ve sloupci vlevo |
 
-Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. PnL celkem je součet foldů, nikoli jejich průměr. PnL/min je popisná normalizace, nikoli extrapolace na celou pásku. Stejný plán sám nestačí: srovnatelnost zdrojů, prostředí a nastavení ověřuje `experiment.py compare`. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
 
 | Field | Value |

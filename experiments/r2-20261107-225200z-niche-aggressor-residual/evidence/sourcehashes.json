@@ -1,0 +1,24 @@
+{
+  "attribution": {
+    "member": "Dominik Huml",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "high"
+  },
+  "branch": "t3/aggressor-residual-signal",
+  "source_head": "c9e03b8c834c69179d5002e200b9ee8f3311f8e8",
+  "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+  "data_sha_note": "Canonical user-supplied dataset identity; no suffix analysis or new full hash read",
+  "source_sha256": {
+    "research/ifj_niche_wave_20261107/baseline_181377.py": "e20f087109b8fc9ef5e838a53705512c8c706fa824fd5cdde3c2534dce4b704e",
+    "experiments/r2-20261107-225200z-niche-aggressor-residual/probe.py": "ce24956361819208fb5ca2780ecb46fcbf5a4ea2a6436115676e3dce19b4f386",
+    "experiments/r2-20261107-225200z-niche-aggressor-residual/test_probe.py": "d50e15eff8272939c45c749c44b4f264413070593c59fdf42535e14df46c42fc",
+    "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+    "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80"
+  },
+  "protocol": "native no-action [67,1350000000) us; no economic replay",
+  "native_import_root": "/home/dev/projects/personal/qminers-templated",
+  "local_python": "/home/dev/projects/personal/qminers-templated/.venv/bin/python",
+  "runtime_budget": "short prefix only",
+  "remote_jobs": [],
+  "economic_variants": 0
+}

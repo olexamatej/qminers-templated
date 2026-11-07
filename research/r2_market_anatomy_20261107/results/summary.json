@@ -1,0 +1,251 @@
+{
+  "rows": 1313720,
+  "first_us": 67,
+  "last_us": 3599997532,
+  "missing_sides_events": 586,
+  "two_sided_seconds": 3597.876849,
+  "event_weighted_spread": {
+    "n": 1313134,
+    "mean": 1.1427973078147393,
+    "min": 1.0,
+    "p01": 1.0,
+    "p10": 1.0,
+    "median": 1.0,
+    "p90": 2.0,
+    "p99": 3.0,
+    "max": 61.0
+  },
+  "time_weighted_spread": {
+    "n": 1313134,
+    "mean": 1.1689761833201646,
+    "min": 1.0,
+    "p01": 1.0,
+    "p10": 1.0,
+    "median": 1.0,
+    "p90": 2.0,
+    "p99": 4.0,
+    "max": 61.0
+  },
+  "time_weighted_touch_bid": {
+    "n": 1313720,
+    "mean": 1186.2235310852714,
+    "min": 0.0,
+    "p01": 3.0,
+    "p10": 63.0,
+    "median": 749.0,
+    "p90": 2677.0,
+    "p99": 7084.0,
+    "max": 68446.0
+  },
+  "time_weighted_touch_ask": {
+    "n": 1313720,
+    "mean": 1192.8374269589187,
+    "min": 0.0,
+    "p01": 3.0,
+    "p10": 65.0,
+    "median": 775.0,
+    "p90": 2652.0,
+    "p99": 7002.0,
+    "max": 37597.0
+  },
+  "time_weighted_depth5_total": {
+    "n": 1313720,
+    "mean": 5434.145961207161,
+    "min": 1.0,
+    "p01": 696.0,
+    "p10": 2593.0,
+    "median": 4790.0,
+    "p90": 8797.0,
+    "p99": 17034.0,
+    "max": 80959.0
+  },
+  "time_weighted_depth20_total": {
+    "n": 1313720,
+    "mean": 5520.917545041243,
+    "min": 3.0,
+    "p01": 953.0,
+    "p10": 2728.0,
+    "median": 4848.0,
+    "p90": 8862.0,
+    "p99": 17226.0,
+    "max": 80959.0
+  },
+  "time_weighted_spread1_fraction": 0.8775680631974849,
+  "native_trade_matches": 115352,
+  "traded_lots": 4128560,
+  "aggressive_buy_lots": 2043803,
+  "aggressive_sell_lots": 2084757,
+  "grid_source_age_ms": {
+    "n": 177000,
+    "mean": 3.039436536723164,
+    "min": 0.0,
+    "p01": 0.028,
+    "p10": 0.291,
+    "median": 1.965,
+    "p90": 7.017,
+    "p99": 15.936020000000019,
+    "max": 95.601
+  },
+  "grid_valid_fraction": 0.9994180790960452,
+  "lag_midpoint_fallback_fraction": {
+    "100000": 0.0005819209039548023,
+    "1000000": 0.0005819209039548023,
+    "10000000": 0.0005819209039548023
+  },
+  "latency5ms_event_count": {
+    "n": 176874,
+    "mean": 1.8225573006773184,
+    "min": 0.0,
+    "p01": 0.0,
+    "p10": 0.0,
+    "median": 2.0,
+    "p90": 4.0,
+    "p99": 6.0,
+    "max": 11.0
+  },
+  "latency5ms_mid_change": {
+    "n": 176874,
+    "mean": -0.0001272091997693273,
+    "min": -27.0,
+    "p01": 0.0,
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "p99": 0.0,
+    "max": 26.0
+  },
+  "latency5ms_mid_changed_fraction": 0.01802978391397266,
+  "latency5ms_bid_changed_fraction": 0.009436095751778102,
+  "latency5ms_ask_changed_fraction": 0.00937390458744643,
+  "raw": {
+    "counts": {
+      "Insert": 672318,
+      "AG": 320580,
+      "BG": 320895,
+      "AF": 15365,
+      "Cancel": 641402,
+      "BF": 15478
+    },
+    "volume": {
+      "insert_G": 46692051,
+      "matched_G": 0,
+      "insert_F": 4946537,
+      "matched_F": 4128560
+    },
+    "insert_match_counts": {
+      "G_filled_insert": 0,
+      "G_unfilled_insert": 641475,
+      "F_filled_insert": 29721,
+      "F_unfilled_insert": 1122
+    },
+    "order_sizes": {
+      "G": {
+        "n": 641475,
+        "mean": 72.78857476908686,
+        "min": 1.0,
+        "p01": 1.0,
+        "p10": 1.0,
+        "median": 14.0,
+        "p90": 144.0,
+        "p99": 946.2600000000093,
+        "max": 72482.0
+      },
+      "F": {
+        "n": 30843,
+        "mean": 160.37794637356936,
+        "min": 1.0,
+        "p01": 2.0,
+        "p10": 10.0,
+        "median": 61.0,
+        "p90": 372.7999999999993,
+        "p99": 1499.579999999998,
+        "max": 18537.0
+      }
+    },
+    "cancel_request_age_seconds": {
+      "n": 641402,
+      "mean": 0.4485410904097586,
+      "min": 0.00059,
+      "p01": 0.020004010000000003,
+      "p10": 0.0768511,
+      "median": 0.32012850000000004,
+      "p90": 0.9794301000000004,
+      "p99": 2.0696585599999997,
+      "max": 6.97935
+    },
+    "cancel_age_unresolved": 0,
+    "reused_ids": 0,
+    "interarrival_ms": {
+      "n": 1313719,
+      "mean": 2.7403101157857956,
+      "min": 0.001,
+      "p01": 0.025,
+      "p10": 0.267,
+      "median": 1.794,
+      "p90": 6.375,
+      "p99": 14.036,
+      "max": 105.448
+    },
+    "same_time_pairs": 0,
+    "rows": 1313720,
+    "caveat": "Cancel age is request age since latest insert, not proof the order was still resting; order lifetime is censored by fills."
+  },
+  "receipt": {
+    "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+    "data_path": "/home/dev/.t3/worktrees/qminers-templated/research-r2-information-first/data/round2.csv",
+    "window_us": [
+      67,
+      3600000000
+    ],
+    "backend": "simulator._engine_native",
+    "columns": [
+      "t",
+      "bid",
+      "ask",
+      "bq",
+      "aq",
+      "bn",
+      "an",
+      "b5",
+      "a5",
+      "b20",
+      "a20",
+      "buy",
+      "sell",
+      "ofi",
+      "ofi_valid",
+      "matches"
+    ],
+    "source_sha256": "b1074ec7cc4dacc7d3eb25f6f422b36b0d5d251368395b9c435078c7cfd08c78",
+    "python": "3.13.15",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "elapsed_s": 15.060389757156372,
+    "market_sha256": "7eb40e6868d569f6a64ca53638256e194dcc00abe59a19cdf6d09f4a9838a665",
+    "scope": "train-only exploratory; no strategy PnL claim",
+    "grid_us": 20000,
+    "feature_warmup_us": 60000000,
+    "fold_edges_us": [
+      1350000041,
+      1800000032,
+      2250000024,
+      2700000016,
+      3150000008,
+      3600000000
+    ],
+    "config": {
+      "order_accept_delay_ms": 5,
+      "public_depth": 20,
+      "run_log_path": null,
+      "book_delta_log_path": null,
+      "event_log_path": null,
+      "trade_log_path": null,
+      "max_position": 100,
+      "max_potential_position": 1000,
+      "position_breach_penalty_per_second": 10000.0,
+      "min_log_level": "INFO",
+      "show_progress": false,
+      "progress_fd": 2
+    }
+  }
+}

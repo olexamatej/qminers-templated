@@ -1,0 +1,43 @@
+{
+  "backend": "simulator._engine_native",
+  "result": {
+    "fills": 15,
+    "traded_volume": 1206,
+    "inventory": -100,
+    "cash": 10507.0,
+    "mark_price": 105.0,
+    "breach_penalty": 0.0,
+    "pnl": 7.0,
+    "pnl_se": 255.00000000000003,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 100
+  },
+  "trace": [],
+  "ledger": {
+    "inventory": 0,
+    "cash": 0,
+    "volume": 0
+  },
+  "statuses": {},
+  "max_abs_inventory": 0,
+  "runtime_seconds": 0.010964143031742424,
+  "source_sha256": "80123c78a02edd419ea54ac8f56a12fae1ae91990617984d51311229084ec9da",
+  "tape_sha256": "ff161ed7dc5cfd71f2a88a7ac2bedf3e6eaa8cc28eb6814fee3b69683b1da27a",
+  "config": {
+    "order_accept_delay_ms": 5,
+    "public_depth": 20,
+    "run_log_path": null,
+    "book_delta_log_path": null,
+    "event_log_path": null,
+    "trade_log_path": null,
+    "max_position": 100,
+    "max_potential_position": 1000,
+    "position_breach_penalty_per_second": 10000.0,
+    "min_log_level": "INFO",
+    "show_progress": false,
+    "progress_fd": 2
+  },
+  "final_strategy_orders": {}
+}

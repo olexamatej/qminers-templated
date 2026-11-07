@@ -1,0 +1,10 @@
+{
+  "feature_property_cases": 1500,
+  "actual_callback_cases": 300,
+  "exports_only_change_learned_literals": true,
+  "prior_recipe_rows": 24314,
+  "prior_recipe_max_coefficient_error": 0.0,
+  "candidate_conservative_purge_extra_rows": 4,
+  "seed": 71107,
+  "status": "passed"
+}

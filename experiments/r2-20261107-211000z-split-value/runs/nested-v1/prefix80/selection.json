@@ -1,0 +1,24 @@
+{
+  "cutoff_us": 4800000000,
+  "resubstitution_scores": {
+    "0.0": -130978.95,
+    "0.375": -72007.83,
+    "0.75": -52580.14,
+    "1.125": -61094.04,
+    "1.5": -72870.17
+  },
+  "selected": {
+    "fixed_baseline": 0.75,
+    "resubstitution": 0.75,
+    "walk_forward": 1.125
+  },
+  "selection_reads_outer_results": false,
+  "tie_break": "closest to .75, then smaller",
+  "walk_forward_scores": {
+    "0.0": -147013.44,
+    "0.375": -112221.24,
+    "0.75": -100235.5,
+    "1.125": -96867.44,
+    "1.5": -110840.09
+  }
+}

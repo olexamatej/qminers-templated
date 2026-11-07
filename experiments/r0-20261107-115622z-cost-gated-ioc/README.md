@@ -9,14 +9,14 @@ Kdo / model / reasoning effort: neuvedeno.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
-| --- | --- | --- | --- | --- | ---: | ---: | ---: |
-| [20261107T140411309746Z-568cf8bbad7e](../runs/20261107T140411309746Z-568cf8bbad7e/outcome.json) | r1-20261107-135300z-imported-replays-I089 | — | 362e8208 / train | Dokončeno | 0 | 0 | 0 |
-| [20261107T140436726883Z-37a4ad5281d3](../runs/20261107T140436726883Z-37a4ad5281d3/outcome.json) | r1-20261107-135300z-imported-replays-I089 | — | 362e8208 / validation | Dokončeno | 0 | 0 | 0 |
-| [20261107T140850501653Z-89840df99083](../runs/20261107T140850501653Z-89840df99083/outcome.json) | r1-20261107-135300z-imported-replays-I083 | — | 362e8208 / train | Dokončeno | 0 | 0 | 0 |
-| [20261107T140908845966Z-a011b9c775e2](../runs/20261107T140908845966Z-a011b9c775e2/outcome.json) | r1-20261107-135300z-imported-replays-I083 | — | 362e8208 / validation | Dokončeno | 0 | 0 | 0 |
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL celkem (Σ u foldů) | Vzorkovaný propad | Pokuta | Protokol / fit / plán | Skórovaný čas / účty | PnL průměr na fold | PnL / min | Full-tape PnL | PnL jednotlivých foldů |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | ---: | ---: | --- | --- |
+| [20261107T140411309746Z-568cf8bbad7e](../runs/20261107T140411309746Z-568cf8bbad7e/outcome.json) | r1-20261107-135300z-imported-replays-I089 | — | 362e8208 / train | Dokončeno | 0 | 0 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 120 min; seconds [0.008661,7200); flat-cold-start-market-history-eof-drain-v1 | — | 0 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | samostatný replay úseku; PnL celkem ve sloupci vlevo |
+| [20261107T140436726883Z-37a4ad5281d3](../runs/20261107T140436726883Z-37a4ad5281d3/outcome.json) | r1-20261107-135300z-imported-replays-I089 | — | 362e8208 / validation | Dokončeno | 0 | 0 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 40 min; seconds [7200,9600); flat-cold-start-market-history-eof-drain-v1 | — | 0 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | samostatný replay úseku; PnL celkem ve sloupci vlevo |
+| [20261107T140850501653Z-89840df99083](../runs/20261107T140850501653Z-89840df99083/outcome.json) | r1-20261107-135300z-imported-replays-I083 | — | 362e8208 / train | Dokončeno | 0 | 0 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 120 min; seconds [0.008661,7200); flat-cold-start-market-history-eof-drain-v1 | — | 0 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | samostatný replay úseku; PnL celkem ve sloupci vlevo |
+| [20261107T140908845966Z-a011b9c775e2](../runs/20261107T140908845966Z-a011b9c775e2/outcome.json) | r1-20261107-135300z-imported-replays-I083 | — | 362e8208 / validation | Dokončeno | 0 | 0 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 40 min; seconds [7200,9600); flat-cold-start-market-history-eof-drain-v1 | — | 0 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | samostatný replay úseku; PnL celkem ve sloupci vlevo |
 
-Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. PnL celkem je součet foldů, nikoli jejich průměr. PnL/min je popisná normalizace, nikoli extrapolace na celou pásku. Stejný plán sám nestačí: srovnatelnost zdrojů, prostředí a nastavení ověřuje `experiment.py compare`. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
 
 Importováno ze zachovaných Git objektů bez změny původních větví. Vybraná verze: `b4bddcb49484a7be420e79ad054beb7d9eeb32d6` z `refs/remotes/origin/experiments/finalization-09-12-20261107`; výběr podle nejnovějšího timestampu commitu, všechny ostatní verze zachovány.

@@ -1,0 +1,68 @@
+    def _info_snapshot(self, snapshot, trades):
+        now = snapshot.timestamp_us
+        visible = {}
+        for o in snapshot.bids + snapshot.asks:
+            if o.owner == 'market':
+                visible[o.order_id] = o
+        anchors = (snapshot.bids[0].price if snapshot.bids else None,
+                   snapshot.asks[0].price if snapshot.asks else None)
+        prior = self.info_anchors
+        origin = {}
+        for oid, o in visible.items():
+            if oid not in self.prev_ids:
+                best = prior[0] if o.side == _BUY else prior[1]
+                origin[oid] = 1 if (oid in self.info_seen or best is None or abs(o.price - best) >= 20) else 0
+        self.info_seen.update(visible)
+        self.info_origin = origin
+        self.info_visible = visible
+        self.info_anchors = anchors
+        fills = {}
+        for trade in trades:
+            oid = trade.maker_order_id
+            fills[oid] = fills.get(oid, 0) + trade.quantity
+        live = []
+        for row in self.info_entries:
+            if now - row[0] >= self.INS_W2:
+                continue
+            oid = row[8]
+            row[5] += fills.get(oid, 0)
+            if oid in visible:
+                row[6] = 0
+            elif row[5] >= row[4]:
+                row[6] = 1
+            elif row[6] != 2:
+                best = anchors[0] if row[1] > 0 else anchors[1]
+                row[6] = 3 if best is None or abs(row[3] - best) >= 20 else 2
+            live.append(row)
+        self.info_entries = live
+
+    def _info_insert(self, now, side, mark, oid):
+        o = self.info_visible[oid]
+        origin = self.info_origin.get(oid, 1)
+        self.info_entries.append([now, side, mark, o.price, o.quantity, 0, 0, origin, oid])
+        if self.rec is not None:
+            self.info_journal.append((now, oid, side, mark, origin))
+
+    def _info_features(self, now):
+        sums = [0.0] * 12
+        for row in self.info_entries:
+            age = now - row[0]
+            side = 0 if row[1] > 0 else 1
+            centered = row[2] - (self.typ_b if side == 0 else self.typ_a)
+            for wi, window in enumerate((self.INS_W1, self.INS_W2)):
+                if age >= window:
+                    continue
+                if row[6] in (1, 2):
+                    sums[wi * 4 + (row[6] - 1) * 2 + side] += centered
+                if row[7]:
+                    sums[8 + wi * 2 + side] += centered
+        denoms = (self.nb1, self.na1, self.nb2, self.na2)
+        for wi in range(2):
+            for side in range(2):
+                n = denoms[wi * 2 + side]
+                if n:
+                    for state in range(2):
+                        sums[wi * 4 + state * 2 + side] /= n
+                    sums[8 + wi * 2 + side] /= n
+        self.info_x = sums
+        return sums

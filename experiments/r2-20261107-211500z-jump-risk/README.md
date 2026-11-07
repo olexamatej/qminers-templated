@@ -9,13 +9,13 @@ Kdo / model / reasoning effort: Dominik Huml · gpt-6.1-sol · xhigh.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
-| --- | --- | --- | --- | --- | ---: | ---: | ---: |
-| [20261107T212037043452Z-e62cc00f32fa](../runs/20261107T212037043452Z-e62cc00f32fa/outcome.json) | r2-jump-flow-edge | Dominik Huml · gpt-6.1-sol · xhigh | 88ff641e / train / walk-forward | Dokončeno | 33448.5 | 26544.2 | 1225.48 |
-| [20261107T212059732065Z-f52cdc44ba3e](../runs/20261107T212059732065Z-f52cdc44ba3e/outcome.json) | r2-jump-same-time-null | Dominik Huml · gpt-6.1-sol · xhigh | 88ff641e / train / walk-forward | Dokončeno | 26496.4 | 27218.2 | 781.64 |
-| [20261107T212101791592Z-2e4f717128dd](../runs/20261107T212101791592Z-2e4f717128dd/outcome.json) | r2-jump-baseline | Dominik Huml · gpt-6.1-sol · xhigh | 88ff641e / train / walk-forward | Dokončeno | 31497.5 | 28184.2 | 1125.48 |
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL celkem (Σ u foldů) | Vzorkovaný propad | Pokuta | Protokol / fit / plán | Skórovaný čas / účty | PnL průměr na fold | PnL / min | Full-tape PnL | PnL jednotlivých foldů |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | ---: | ---: | --- | --- |
+| [20261107T212037043452Z-e62cc00f32fa](../runs/20261107T212037043452Z-e62cc00f32fa/outcome.json) | r2-jump-flow-edge | Dominik Huml · gpt-6.1-sol · xhigh | 88ff641e / train | Dokončeno | 33448.5 | 26544.2 | 1225.48 | expanding-walk-forward-v1 / fit=unknown / plan=unknown | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); unknown | 6689.7 | 891.961 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 18803.16; F2: -15115.17; F3: 2302.53; F4: 11493.0; F5: 15965.0 |
+| [20261107T212059732065Z-f52cdc44ba3e](../runs/20261107T212059732065Z-f52cdc44ba3e/outcome.json) | r2-jump-same-time-null | Dominik Huml · gpt-6.1-sol · xhigh | 88ff641e / train | Dokončeno | 26496.4 | 27218.2 | 781.64 | expanding-walk-forward-v1 / fit=unknown / plan=unknown | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); unknown | 5299.27 | 706.57 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 17771.0; F2: -15629.17; F3: 1414.53; F4: 9992.0; F5: 12948.0 |
+| [20261107T212101791592Z-2e4f717128dd](../runs/20261107T212101791592Z-2e4f717128dd/outcome.json) | r2-jump-baseline | Dominik Huml · gpt-6.1-sol · xhigh | 88ff641e / train | Dokončeno | 31497.5 | 28184.2 | 1125.48 | expanding-walk-forward-v1 / fit=unknown / plan=unknown | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); unknown | 6299.5 | 839.934 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 18230.16; F2: -16090.17; F3: 546.53; F4: 11446.0; F5: 17365.0 |
 
-Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. PnL celkem je součet foldů, nikoli jejich průměr. PnL/min je popisná normalizace, nikoli extrapolace na celou pásku. Stejný plán sám nestačí: srovnatelnost zdrojů, prostředí a nastavení ověřuje `experiment.py compare`. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
 
 Člen: Dominik Huml; model `gpt-6.1-sol`; effort `xhigh`. Větev

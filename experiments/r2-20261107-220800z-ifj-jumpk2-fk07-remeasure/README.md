@@ -9,11 +9,11 @@ Kdo / model / reasoning effort: Padias · claude-opus-5-5 · unknown; LufyCZ · 
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
-| --- | --- | --- | --- | --- | ---: | ---: | ---: |
-| [20261107T220406129120Z-31d8909388c9](../runs/20261107T220406129120Z-31d8909388c9/outcome.json) | r2-20261107-220800z-ifj-jumpk2-fk07-remeasure-C001 | Padi142 · claude-sonnet-5-5 · high | 88ff641e / train / walk-forward | Dokončeno | 177456 | 3211 | 250 |
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL celkem (Σ u foldů) | Vzorkovaný propad | Pokuta | Protokol / fit / plán | Skórovaný čas / účty | PnL průměr na fold | PnL / min | Full-tape PnL | PnL jednotlivých foldů |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | ---: | ---: | --- | --- |
+| [20261107T220406129120Z-31d8909388c9](../runs/20261107T220406129120Z-31d8909388c9/outcome.json) | r2-20261107-220800z-ifj-jumpk2-fk07-remeasure-C001 | Padi142 · claude-sonnet-5-5 · high | 88ff641e / train | Dokončeno | 177456 | 3211 | 250 | expanding-walk-forward-v1 / fit=fixed / plan=4f4e3444d667 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 35491.2 | 4732.16 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 34091.0; F2: 53013.0; F3: 41812.0; F4: 23765.0; F5: 24775.0 |
 
-Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. PnL celkem je součet foldů, nikoli jejich průměr. PnL/min je popisná normalizace, nikoli extrapolace na celou pásku. Stejný plán sám nestačí: srovnatelnost zdrojů, prostředí a nastavení ověřuje `experiment.py compare`. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
 
 | Field | Value |

@@ -9,14 +9,14 @@ Kdo / model / reasoning effort: Padias · claude-opus-5-5 · low.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
-| --- | --- | --- | --- | --- | ---: | ---: | ---: |
-| [20261107T152427753107Z-6fba5ae695b7](../runs/20261107T152427753107Z-6fba5ae695b7/outcome.json) | r1-20261107-152413z-wall-penny-W150 | Padias · claude-opus-5-5 · low | 362e8208 / train | Dokončeno | -20683 | 20692 | 0 |
-| [20261107T152427753213Z-5873cb3927bc](../runs/20261107T152427753213Z-5873cb3927bc/outcome.json) | r1-20261107-152413z-wall-penny-W300 | Padias · claude-opus-5-5 · low | 362e8208 / train | Dokončeno | -19930 | 19939 | 0 |
-| [20261107T152427756662Z-77149a380d34](../runs/20261107T152427756662Z-77149a380d34/outcome.json) | r1-20261107-152413z-wall-penny-W150T2 | Padias · claude-opus-5-5 · low | 362e8208 / train | Dokončeno | -26923 | 26923 | 0 |
-| [20261107T152427768238Z-cd6a006d1c39](../runs/20261107T152427768238Z-cd6a006d1c39/outcome.json) | r1-20261107-152413z-wall-penny-W80 | Padias · claude-opus-5-5 · low | 362e8208 / train | Dokončeno | -20711 | 20720 | 0 |
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL celkem (Σ u foldů) | Vzorkovaný propad | Pokuta | Protokol / fit / plán | Skórovaný čas / účty | PnL průměr na fold | PnL / min | Full-tape PnL | PnL jednotlivých foldů |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | ---: | ---: | --- | --- |
+| [20261107T152427753107Z-6fba5ae695b7](../runs/20261107T152427753107Z-6fba5ae695b7/outcome.json) | r1-20261107-152413z-wall-penny-W150 | Padias · claude-opus-5-5 · low | 362e8208 / train | Dokončeno | -20683 | 20692 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 120 min; seconds [0.008661,7200); flat-cold-start-market-history-eof-drain-v1 | — | -172.359 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | samostatný replay úseku; PnL celkem ve sloupci vlevo |
+| [20261107T152427753213Z-5873cb3927bc](../runs/20261107T152427753213Z-5873cb3927bc/outcome.json) | r1-20261107-152413z-wall-penny-W300 | Padias · claude-opus-5-5 · low | 362e8208 / train | Dokončeno | -19930 | 19939 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 120 min; seconds [0.008661,7200); flat-cold-start-market-history-eof-drain-v1 | — | -166.084 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | samostatný replay úseku; PnL celkem ve sloupci vlevo |
+| [20261107T152427756662Z-77149a380d34](../runs/20261107T152427756662Z-77149a380d34/outcome.json) | r1-20261107-152413z-wall-penny-W150T2 | Padias · claude-opus-5-5 · low | 362e8208 / train | Dokončeno | -26923 | 26923 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 120 min; seconds [0.008661,7200); flat-cold-start-market-history-eof-drain-v1 | — | -224.359 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | samostatný replay úseku; PnL celkem ve sloupci vlevo |
+| [20261107T152427768238Z-cd6a006d1c39](../runs/20261107T152427768238Z-cd6a006d1c39/outcome.json) | r1-20261107-152413z-wall-penny-W80 | Padias · claude-opus-5-5 · low | 362e8208 / train | Dokončeno | -20711 | 20720 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 120 min; seconds [0.008661,7200); flat-cold-start-market-history-eof-drain-v1 | — | -172.592 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | samostatný replay úseku; PnL celkem ve sloupci vlevo |
 
-Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. PnL celkem je součet foldů, nikoli jejich průměr. PnL/min je popisná normalizace, nikoli extrapolace na celou pásku. Stejný plán sám nestačí: srovnatelnost zdrojů, prostředí a nastavení ověřuje `experiment.py compare`. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
 
 | Field | Value |

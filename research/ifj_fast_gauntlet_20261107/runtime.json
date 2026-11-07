@@ -1,0 +1,79 @@
+{
+  "status": "agents_completed_parent_verifying",
+  "baseline_sha256": "e20f087109b8fc9ef5e838a53705512c8c706fa824fd5cdde3c2534dce4b704e",
+  "lanes": {
+    "forecast": {
+      "experiment": "r2-20261107-230400z-hb25-gauntlet-forecast",
+      "status": "completed",
+      "task": "Audit causal feature/label boundaries and original-weight provenance; independently reproduce prefix features/OLS. Compare at most two causal forecast calibration alternatives, only with honest availability and compatible fitting. Do not refit on full tape.",
+      "prior_experiment": "r2-20261107-230000z-gauntlet-forecast",
+      "head": "f23959aee5f5222087b94aa16e114fca72621f90",
+      "merged_commit": "ad8efccbe1cd0413ec51d8108c159de0ec60eaf5",
+      "decision": "technical evidence retained; corrected economic baseline unmeasured",
+      "verdict": "experiments/r2-20261107-230400z-hb25-gauntlet-forecast/verdict.json"
+    },
+    "execution": {
+      "experiment": "r2-20261107-230400z-hb25-gauntlet-execution",
+      "status": "completed",
+      "task": "Stress pending sends/cancels, reject/partial-fill accounting and take/replace at 5ms. Use targeted synthetic histories plus at most two narrowly justified execution alternatives. Avoid refresh-clock/reload-hysteresis mechanisms already researched concurrently.",
+      "prior_experiment": "r2-20261107-230000z-gauntlet-execution",
+      "head": "201fab3bd71c0a2e278dd738ce1ede60755b4747",
+      "merged_commit": "236fef558e47087ac4b6e85649a75a15b574c107",
+      "decision": "technical evidence retained; corrected economic runs blocked by all-train HB25 literals; no promotion",
+      "verdict": "experiments/r2-20261107-230400z-hb25-gauntlet-execution/verdict.json",
+      "parent_native_tests_passed": 7,
+      "parent_python_reference_limitation": "6/7 pass; native-only assertion in latency test rejects reference backend before race assertions. Native7/7 passed; no reference race pass claimed."
+    },
+    "inventory": {
+      "experiment": "r2-20261107-230400z-hb25-gauntlet-inventory",
+      "status": "completed",
+      "task": "Adversarially test position capacity, delayed fills, penalty and forced unwind on sparse/empty books. At most two bounded risk/sizing alternatives; avoid the concurrent inventory-value mechanism.",
+      "prior_experiment": "r2-20261107-230000z-gauntlet-inventory",
+      "branch": "t3/inventory-capacity-risk",
+      "head": "684615a514c083558b6d2303ad6f50f341e416e1",
+      "merged_commit": "081c097d",
+      "decision": "technical findings retained; corrected economic runs blocked by all-train HB25 weights; no promotion",
+      "verdict": "experiments/r2-20261107-230400z-hb25-gauntlet-inventory/verdict.json"
+    },
+    "regimes": {
+      "experiment": "r2-20261107-230400z-hb25-gauntlet-regimes",
+      "status": "completed",
+      "task": "Break down paired fold performance, concentration, sampled drawdown and volatility/thin-book regimes inside train. At most two simple volatility-gate/take-threshold alternatives; no broad grid or unseen-suffix access.",
+      "prior_experiment": "r2-20261107-230000z-gauntlet-regimes",
+      "head": "9ed0f0703152af1a2e0bc6ec0286dcfc1c565c2d",
+      "merged_commit": "85d807657f22e9967653db1e05cb649ad1318633",
+      "decision": "technical evidence retained; corrected economic runs blocked by all-train HB25 literals; no promotion",
+      "verdict": "experiments/r2-20261107-230400z-hb25-gauntlet-regimes/verdict.json",
+      "parent_native_tests_passed": 8,
+      "parent_python_reference_tests_passed": 8
+    },
+    "ablations": {
+      "experiment": "r2-20261107-230400z-hb25-gauntlet-ablations",
+      "status": "completed",
+      "task": "Measure causal component contribution: at most four predeclared ablations of jump-take, confidence, slow-volatility pull, passive/take mix. Preserve mechanisms and report all negative results; prioritize attribution over tuning.",
+      "prior_experiment": "r2-20261107-230000z-gauntlet-ablations",
+      "head": "d66d66cebc8c629ca964eacfea348235cf3ae7a9",
+      "merged_commit": "d08eee4b82154564523e0ed8def692683a0432c9",
+      "decision": "technical evidence retained; corrected economic runs blocked by all-train HB25 literals; no promotion",
+      "verdict": "experiments/r2-20261107-230400z-hb25-gauntlet-ablations/verdict.json",
+      "parent_native_tests_passed": 9,
+      "parent_python_reference_tests_passed": 9
+    },
+    "compliance": {
+      "experiment": "r2-20261107-230400z-hb25-gauntlet-compliance",
+      "status": "completed",
+      "task": "Audit final standalone baseline against submission import/AST restrictions, size and callback/state bounds; native/reference parity on bounded synthetic streams, feature prefix-invariance and action-accounting checks. Prove concrete counterexamples; no economic tuning.",
+      "prior_experiment": "r2-20261107-230000z-gauntlet-compliance",
+      "head": "5118bc7951fdbc421036bbc6e05d355d546f1528",
+      "merged_commit": "3782973ad9bb3cef3b1acb51c3ac554b6d28ec25",
+      "decision": "technical evidence retained; corrected economic baseline unmeasured",
+      "verdict": "experiments/r2-20261107-230400z-hb25-gauntlet-compliance/verdict.json"
+    }
+  },
+  "experiment_ids": {},
+  "nodes": {},
+  "corrected_baseline_sha256": "80123c78a02edd419ea54ac8f56a12fae1ae91990617984d51311229084ec9da",
+  "corrected_baseline_path": "research/ifj_fast_gauntlet_20261107/baseline_hb25.py",
+  "corrected_weight_audit": "Exact HB25 fit uses full train; label support ends3599995512us, overlaps requested scored folds. Verified causal prefix fitter required before corrected economic benchmark.",
+  "followup_experiment": "r2-20261107-231500z-hb25-prefix-economics"
+}

@@ -1,0 +1,52 @@
+{
+  "status": "passed",
+  "verified_models": [
+    {
+      "name": "jk2-fk07-cf-rv",
+      "pnl": 373879.9,
+      "result_sha256": "ddf1c8d0b1e4a1f9d9da938b6d09d6e5219673d3e743e970f9a0d0dfb565984f",
+      "strategy_sha256": "de3c16affa38c65eed1ea091777a22b13fad04ea54e90081b781c9382a6240a8",
+      "full_event_count_verified": true,
+      "final_curve_matches_result": true,
+      "policy_unchanged": true
+    },
+    {
+      "name": "jk2-fk07-cf",
+      "pnl": 374988.9,
+      "result_sha256": "e4d1231f2462a5c9b8efb898890cd1441b60242fb80282e38c77a5fa9b896dcc",
+      "strategy_sha256": "fc0354816a4679f4ad0978ffb05aaa7650543e1f775e7279176f37e971e05e55",
+      "full_event_count_verified": true,
+      "final_curve_matches_result": true,
+      "policy_unchanged": true
+    },
+    {
+      "name": "jk2-fk07",
+      "pnl": 371790.9,
+      "result_sha256": "23e0d7ba540be14426616206f76d18d8671d2b5324fdc8df3355ff7213aa31e9",
+      "strategy_sha256": "7f2cc8fc50185f37f1499cd78edeaf218e0e8684aeff69a522def418207dd70b",
+      "full_event_count_verified": true,
+      "final_curve_matches_result": true,
+      "policy_unchanged": true
+    },
+    {
+      "name": "jk2",
+      "pnl": 363655.73,
+      "result_sha256": "a7b00d3092bcf4fad85fd95b4b67d72d48c2cb0f4ffb75c5442813e7ac57f974",
+      "strategy_sha256": "7b4cf4d9fa896fa700125f604a7db466f85bc7fa1801cf1c074df983221ff630",
+      "full_event_count_verified": true,
+      "final_curve_matches_result": true,
+      "policy_unchanged": true
+    }
+  ],
+  "training_rows": 111989,
+  "independent_qr_max_coefficient_error": 8.821068875342064e-16,
+  "backend": "simulator._engine_native",
+  "historical_prefix_parity": false,
+  "limitation": "Historical prefix literals not reproduced; current-source full-history fit verified.",
+  "independent_prior_no_action_prefix_recording": {
+    "path": "/tmp/ifj-insert-information-diagnostic/prefix.npz",
+    "sha256": "23aaeb5a916f77ab46062097fe95005b8886b88ec61f684ad71856806257f6e3",
+    "exact_feature_rows": 25459,
+    "exact_mid_change_rows": 4892
+  }
+}
