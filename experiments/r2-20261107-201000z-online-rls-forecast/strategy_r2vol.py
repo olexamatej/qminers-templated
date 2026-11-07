@@ -177,6 +177,8 @@ class HybridTakeReplace(BaseStrategy):
     RLS_H_US = 1_005_000      # label horizon: mid(now) - mid(sample) when the label matures
     RLS_WD = 0.0              # per-update shrinkage of w toward the prior weights (0 = pure forgetting)
     RLS_TOPK = 0              # adapt only the K largest-|prior| weights (0 = adapt all)
+    RLS_GATE = 0.0            # engage the blend only while online slope >= GATE * frozen slope (0 = always)
+    RLS_MIN_N = 300           # ... and only after this many matured labels (slope estimate must be warm)
 
     def __init__(self):
         super().__init__()
@@ -247,6 +249,7 @@ class HybridTakeReplace(BaseStrategy):
         self.rls_x = ()
         self.pred_rls = 0.0
         self.rls_n = 0
+        self.rls_engaged = 0
         self.rls_syy = 0.0
         self.rls_see = 0.0
         self.rls_qfy = [0.0, 0.0, 0.0, 0.0]  # EWMA y*pred, pred^2, y*pred_rls, pred_rls^2 (slope diagnostics)
@@ -493,6 +496,15 @@ class HybridTakeReplace(BaseStrategy):
         a = self.RLS_BLEND
         if a <= 0.0:
             return pred
+        if self.RLS_GATE:
+            # Causal evidence gate: only trust the online weights while their realised move per unit
+            # forecast (EWMA slope of matured labels) beats the frozen model's by the GATE margin.
+            c = self.rls_qfy
+            if self.rls_n < self.RLS_MIN_N or c[1] <= 0.0 or c[3] <= 0.0 or c[2] <= 0.0:
+                return pred
+            if c[2] * c[1] < self.RLS_GATE * c[0] * c[3]:
+                return pred
+            self.rls_engaged += 1
         pr = self._rls_pred(xv)
         return pr if a >= 1.0 else pred + a * (pr - pred)
 
@@ -1008,7 +1020,7 @@ class HybridTakeReplace(BaseStrategy):
                 'takes': self.n_take, 'take_vol': self.take_vol,
                 'open_orders': len(self.orders), 'inventory': self.inv, 'cal_r': round(self.cal_r, 3),
                 'gate_activations': self.n_vg, 'flattens': self.n_flat,
-                'rls_updates': self.rls_n,
+                'rls_updates': self.rls_n, 'rls_engaged': self.rls_engaged,
                 'rls_1mr2': round(1.0 - self.rls_see / self.rls_syy, 3) if self.rls_syy > 0 else None,
                 'slope_frozen': round(self.rls_qfy[0] / self.rls_qfy[1], 3) if self.rls_qfy[1] > 0 else None,
                 'slope_rls': round(self.rls_qfy[2] / self.rls_qfy[3], 3) if self.rls_qfy[3] > 0 else None}
