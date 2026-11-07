@@ -17,7 +17,7 @@ Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky t
 | Field | Value |
 | --- | --- |
 | ID / round | r2-20261107-201000z-slow-reversal / 2 |
-| Team member / model / reasoning effort | Padias / metacentrum/nvidia/Qwen3.8-Flash-Next-NVFP4 / medium (pi subagent); registered by claude-opus-5-5 / high |
+| Team member / model / reasoning effort | Padias / cerit/qwen3.8-flash-next / medium; registered by claude-opus-5-5 / high |
 | Branch | `experiments/r2-20261107-201000z-slow-reversal` |
 | Created | 2026-11-07 20:10 UTC |
 | Parent | [HB8 parameter retune / R2 reference](../r2-20261107-191000z-hb8-params/README.md); [volatility diagnosis](../r2-20261107-185500z-vol-regime-params/README.md); [ordinary volatility](../r2-20261107-193300z-noncrash-volatility/REPORT.md) |
@@ -44,8 +44,5 @@ Proposed, not yet verified.
 
 not run
 
-## Progress
 
-| UTC | Member / model / effort | Attempt | Result |
-| --- | --- | --- | --- |
-| 2026-11-07 20:10 | Padias / claude-opus-5-5 / high | Registration | not run |
+| 2026-11-07 21:20 | Padias / cerit/qwen3.8-flash-next / medium | Port to hybrid_mm_hb5_r2vol.py + REV_* constants (default off); local crash-debug parity 96355 (frozen-weight protocol) | ok |

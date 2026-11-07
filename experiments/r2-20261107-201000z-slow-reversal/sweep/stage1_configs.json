@@ -1,0 +1,20 @@
+[
+  {"name": "parity_off", "params": {}},
+  {"name": "edge2_1_ref", "params": {"EDGE2": 1.0}},
+
+  {"name": "m1_k3_sk15_t50_h15", "params": {"EDGE2": 1.0, "REV_MODE": 1, "REV_K": 3.0, "REV_SK": 15.0, "REV_TGT": 50, "REV_HOLD_US": 15000000}},
+  {"name": "m1_k1_sk15_t50_h15", "params": {"EDGE2": 1.0, "REV_MODE": 1, "REV_K": 1.0, "REV_SK": 15.0, "REV_TGT": 50, "REV_HOLD_US": 15000000}},
+  {"name": "m1_k10_sk15_t50_h15", "params": {"EDGE2": 1.0, "REV_MODE": 1, "REV_K": 10.0, "REV_SK": 15.0, "REV_TGT": 50, "REV_HOLD_US": 15000000}},
+  {"name": "m1_k3_sk5_t50_h15", "params": {"EDGE2": 1.0, "REV_MODE": 1, "REV_K": 3.0, "REV_SK": 5.0, "REV_TGT": 50, "REV_HOLD_US": 15000000}},
+  {"name": "m1_k3_sk40_t50_h15", "params": {"EDGE2": 1.0, "REV_MODE": 1, "REV_K": 3.0, "REV_SK": 40.0, "REV_TGT": 50, "REV_HOLD_US": 15000000}},
+  {"name": "m1_k3_sk15_t50_h5", "params": {"EDGE2": 1.0, "REV_MODE": 1, "REV_K": 3.0, "REV_SK": 15.0, "REV_TGT": 50, "REV_HOLD_US": 5000000}},
+  {"name": "m1_k3_sk15_t50_h60", "params": {"EDGE2": 1.0, "REV_MODE": 1, "REV_K": 3.0, "REV_SK": 15.0, "REV_TGT": 50, "REV_HOLD_US": 60000000}},
+  {"name": "m1_k3_sk15_t25_h15", "params": {"EDGE2": 1.0, "REV_MODE": 1, "REV_K": 3.0, "REV_SK": 15.0, "REV_TGT": 25, "REV_HOLD_US": 15000000}},
+  {"name": "m1_k3_sk15_t100_h15", "params": {"EDGE2": 1.0, "REV_MODE": 1, "REV_K": 3.0, "REV_SK": 15.0, "REV_TGT": 100, "REV_HOLD_US": 15000000}},
+
+  {"name": "m2_w30_k3_sk15_t50", "params": {"EDGE2": 1.0, "REV_MODE": 2, "REV_WIN_US": 30000000, "REV_K": 3.0, "REV_SK": 15.0, "REV_TGT": 50}},
+  {"name": "m2_w15_k3_sk15_t50", "params": {"EDGE2": 1.0, "REV_MODE": 2, "REV_WIN_US": 15000000, "REV_K": 3.0, "REV_SK": 15.0, "REV_TGT": 50}},
+  {"name": "m2_w60_k3_sk15_t50", "params": {"EDGE2": 1.0, "REV_MODE": 2, "REV_WIN_US": 60000000, "REV_K": 3.0, "REV_SK": 15.0, "REV_TGT": 50}},
+  {"name": "m2_w30_k3_sk5_t50", "params": {"EDGE2": 1.0, "REV_MODE": 2, "REV_WIN_US": 30000000, "REV_K": 3.0, "REV_SK": 5.0, "REV_TGT": 50}},
+  {"name": "m2_w30_k3_sk40_t50", "params": {"EDGE2": 1.0, "REV_MODE": 2, "REV_WIN_US": 30000000, "REV_K": 3.0, "REV_SK": 40.0, "REV_TGT": 50}}
+]
