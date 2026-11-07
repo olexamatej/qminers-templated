@@ -160,6 +160,10 @@ class QueueMaker(BaseStrategy):
             if opposite is None or sign * (target - opposite) < 0:
                 self.submit(side, target, desired)
 
+    def on_warmup(self, snapshot, trades):
+        """Plan-01 prefix contract: observe causally without sending orders."""
+        self.observe(snapshot)
+
     def on_order_book_change(self, snapshot, trades):
         self.observe(snapshot)
         if snapshot.timestamp_us < self.trading_start_us:
