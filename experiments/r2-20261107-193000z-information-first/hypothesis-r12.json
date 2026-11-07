@@ -1,0 +1,14 @@
+{
+  "based_on_runs": [
+    "20261107T200419379116Z-856547763c07",
+    "20261107T202128285890Z-5d361cd5c752",
+    "20261107T203420243873Z-54d732f88709"
+  ],
+  "change_reason": "Opus B (worker 43f73e1e) specified a decisive flip-vs-reduction test; Sol6 (worker 11adab69) implemented NOFLIP_HI with verified parity, 8 synthetic histories and F2 flip-excess 18977 -> 69 lots. MAX_IMPROVE 0 passed its mechanism criterion in expanding WF; check it on purged-K-fold too.",
+  "claim": "(1) In high volatility (trailing 10 s sum|dmid| > 21) the toxic component is the part of a reducing passive fill that crosses zero (flip), not reduction in general. (2) MAX_IMPROVE 0 also helps on purged-K-fold blocks 1-2.",
+  "id": "r2-20261107-193000z-information-first",
+  "parent": "r2-20261107-193000z-information-first-r11",
+  "rationale": "NOFLIP_HI=1, VOL_HI=21, VOL_EDGE=0 on TSL0: reducing-side quotes in high vol capped at |inv|, live excess trimmed by modify. Edges unchanged. Criterion by Opus B before WF.",
+  "revision": 12,
+  "success_criterion": "Expanding WF refit, B = NOFLIP vs A = TSL0 31497.52 and C = red-only 67491.15 (C-A=+35994): PASS if dB >= +21596 (60% of C-A), B > TSL0 in >=4/5 folds and F2 flip-excess <= 15% of 18977 (already 0.36% in replay); FAIL if dB <= +10797; else inconclusive. Out-of-discovery check: dB(F4)+dB(F5) >= -2000. Purged-K-fold NOFLIP and MAX_IMPROVE 0 vs PK TSL0 (20261107T203420287788Z-d80db8b68069): descriptive, read as transfer only if positive in both blocks 1 and 2."
+}

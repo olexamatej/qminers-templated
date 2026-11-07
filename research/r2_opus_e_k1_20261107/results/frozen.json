@@ -1,0 +1,19 @@
+{
+ "imp": {
+  "PL_P2": 0.15,
+  "PL_PV": 0.0,
+  "cal": "cal_i_0.15"
+ },
+ "flip": {
+  "PL_P2": 0.0,
+  "PL_PV": 0.5,
+  "cal": "cal_f_0.5"
+ },
+ "joint": {
+  "PL_P2": 0.05,
+  "PL_PV": 0.5,
+  "cal": "cal_j_0.05_0.5",
+  "seed0_maxdev": 0.0788,
+  "note": "5% calibration target not reached after 2 refinement rounds; preregistered 10% seed 1-10 validity check governs"
+ }
+}

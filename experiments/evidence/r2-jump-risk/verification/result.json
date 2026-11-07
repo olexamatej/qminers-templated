@@ -1,0 +1,27 @@
+{
+  "attribution": {
+    "member": "Dominik Huml",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "xhigh"
+  },
+  "gate_tests": {
+    "command": "PYTHONPATH=. .venv/bin/python -m unittest discover -s tests -p test_jump_risk_gate.py -v",
+    "exit_code": 0,
+    "tests": 6
+  },
+  "catalog_tests": {
+    "command": "PYTHONPATH=. .venv/bin/python -m unittest discover -s tests -p test_experiment_catalog.py -v",
+    "exit_code": 0,
+    "tests": 12
+  },
+  "verified_compare": {
+    "status": "blocked-original-worker-provenance-missing",
+    "message": "Remote HTTP receipts lack original worker provenance; a verified comparison is unavailable"
+  },
+  "inputs_sha256": {
+    "tests/test_jump_risk_gate.py": "6270f07ef1bb4bdedbf612a215713b4e5402a1494c80c0eb2d0e1e9b079e971e",
+    "experiments/r2-20261107-211500z-jump-risk/variants/same-time-null.py": "4598e741b787e3cd037f2d6b7fa2a616d4d534378cf7cbbf6b854c6d83da0fe6",
+    "experiments/r2-20261107-211500z-jump-risk/variants/baseline.py": "b8670795715e95f9b3661968795b8f2523d4f50c3fcf58d3c57565eb17e0706c",
+    "experiments/r2-20261107-211500z-jump-risk/variants/flow-edge.py": "30400513cf5f314b3a027b8ac7e4d6ca63e4c9313d96f6518eeebd7fb276e3e9"
+  }
+}

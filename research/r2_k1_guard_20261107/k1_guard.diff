@@ -1,0 +1,42 @@
+--- K1/tsl0_noimp_noflip.py
++++ k1_guard.py
+@@ -150,6 +150,8 @@
+     VOL_EDGE = 0.0
+     VOL_WIN_US = 10_000_000
+ 
++    GUARD_US = 2_000_000  # Opus D G: 0 disables the post-take passive unwind guard
++
+     def __init__(self):
+         super().__init__()
+         self.inv = 0
+@@ -160,6 +162,8 @@
+         self.unwind_id = None
+         self.pred = 0.0
+         self.pred2 = 0.0
++        self.g_t = -10**18
++        self.g_s = 0
+         self.last_take_us = -10**18
+         # trade-flow events: parallel lists (ts, cumulative signed flow, cumulative volume), sentinel first
+         self.ev_t = [-1]
+@@ -499,6 +503,11 @@
+                     and (not self.TAKE_REDUCE_ONLY or self.inv >= self.TAKE_MIN_INV > 0
+                          or (self.TAKE_MIN_INV == 0 and self.inv > 0)):
+                 self._take(-1, b1, now)
++        if self.GUARD_US and spread > 1 and now - self.g_t < self.GUARD_US:
++            if self.g_s > 0:
++                sell = 0
++            else:
++                buy = 0
+         h = self.HYST
+         kd = self.KEEP_DEEP
+         if buy:
+@@ -722,6 +731,9 @@
+         o = self.orders.get(oid)
+         if o is None:
+             return
++        if o[4] == _TAKE and event.filled_quantity:
++            self.g_t = event.timestamp_us
++            self.g_s = o[0]
+         status = event.status
+         if status is _PART or status is _FILLED:
+             if self.diag is not None:

@@ -1,0 +1,9 @@
+{
+  "contract": "HB25 no-order valid callbacks, rolling (t-100ms,t] versus all-callback observer [t-100ms,t]",
+  "valid_rows": 1313134,
+  "flow_value_disagreements_scored": 2065,
+  "alarm_disagreements_scored": 875,
+  "scored_rows": 821175,
+  "max_abs_flow_difference_scored": 2771.0,
+  "source_cache_sha256": "3beab984219c8a57dc0fadb9535f0757f65b662a8e1ceaa1db5d416ab96ad19d"
+}

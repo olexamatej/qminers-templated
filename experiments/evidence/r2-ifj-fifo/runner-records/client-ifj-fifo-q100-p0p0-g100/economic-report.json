@@ -1,0 +1,63 @@
+{
+  "strategy": "q100-p0p0-g100",
+  "upload_sha256": "6fb0c88f13eb23f717c6a46131295150a48b73a3d13de0c3372fa57adbc7a106",
+  "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+  "remote_job": "66d70e6dee664866b338b136acbb5578",
+  "remote_run": "20261107T215531381519Z-6be7a0abbe35",
+  "full_tape": {
+    "pnl": null,
+    "status": "unavailable",
+    "interval_us": [
+      67,
+      5999996014
+    ],
+    "reason": "Full-mode API deferred by user"
+  },
+  "measured_segment": {
+    "aggregate_pnl": 159395.0,
+    "aggregate_is_continuous": false,
+    "account_mode": "independent-reset-per-fold",
+    "folds": [
+      {
+        "fold": 1,
+        "interval_us": [
+          1350000041,
+          1800000032
+        ],
+        "pnl": 31135.0
+      },
+      {
+        "fold": 2,
+        "interval_us": [
+          1800000032,
+          2250000024
+        ],
+        "pnl": 50647.0
+      },
+      {
+        "fold": 3,
+        "interval_us": [
+          2250000024,
+          2700000016
+        ],
+        "pnl": 40044.0
+      },
+      {
+        "fold": 4,
+        "interval_us": [
+          2700000016,
+          3150000008
+        ],
+        "pnl": 22345.0
+      },
+      {
+        "fold": 5,
+        "interval_us": [
+          3150000008,
+          3600000000
+        ],
+        "pnl": 15224.0
+      }
+    ]
+  }
+}

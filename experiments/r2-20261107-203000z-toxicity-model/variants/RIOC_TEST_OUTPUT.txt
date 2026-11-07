@@ -1,0 +1,14 @@
+PARITY 1800 1900 {'fills': 149, 'traded_volume': 15620, 'inventory': 100, 'cash': -988805.0, 'mark_price': 9916.0, 'breach_penalty': 0.0, 'pnl': 2795.0, 'pnl_se': 1166.307989568198, 'abs_inventory_q50': 100, 'abs_inventory_q68': 100, 'abs_inventory_q95': 100, 'abs_inventory_q997': 100}
+.PARITY 2000 2100 {'fills': 112, 'traded_volume': 12446, 'inventory': 100, 'cash': -1008951.0, 'mark_price': 9929.94, 'breach_penalty': 0.0, 'pnl': -15957.0, 'pnl_se': 5507.777714009415, 'abs_inventory_q50': 100, 'abs_inventory_q68': 100, 'abs_inventory_q95': 100, 'abs_inventory_q997': 100}
+.RIOC {'fills': 286, 'lots': 8358, 'orders': 119, 'high_vol_callbacks': 65465} {'rioc_sends': 119, 'rioc_fills': 118, 'rioc_lots': 8358, 'sent': 5074, 'cancels': 4654, 'unwinds': 5, 'takes': 115, 'take_vol': 13688, 'open_orders': 3, 'inventory': -8, 'cal_r': 1.0} {'fills': 848, 'traded_volume': 82096, 'inventory': -8, 'cash': 73975.0, 'mark_price': 9941.0, 'breach_penalty': 614.6999999999998, 'pnl': -6167.7, 'pnl_se': 6615.495888159103, 'abs_inventory_q50': 93, 'abs_inventory_q68': 100, 'abs_inventory_q95': 100, 'abs_inventory_q997': 100}
+..
+=============================== warnings summary ===============================
+.venv/lib/python3.13/site-packages/dash/testing/plugin.py:104
+  /home/dev/.t3/worktrees/qminers-templated/t3-fd29f345/.venv/lib/python3.13/site-packages/dash/testing/plugin.py:104: PytestRemovedIn10Warning: The hookimpl pytest_addhooks uses old-style configuration options (marks or attributes).
+  Please use the pytest.hookimpl(tryfirst=True) decorator instead
+   to configure the hooks.
+   See https://docs.pytest.org/en/latest/deprecations.html#configuring-hook-specs-impls-using-markers
+    @pytest.mark.tryfirst
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 1 warning in 8.69s
