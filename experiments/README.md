@@ -193,6 +193,7 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [kompaktný execution observer](r2-20261107-202539z-zx2-observer/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 3 |
 | [safe reservation bez zmeny HB8 alpha](r2-20261107-203925z-zx3-safe-reservation/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Stack the winning mechanisms on the volatility-gated HB5](r2-20261107-211500z-mechanism-stack/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Pause a side after an adverse own passive fill](r2-20261107-212500z-fill-pause/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->
 
