@@ -70,11 +70,17 @@ class InsertFairMM(BaseStrategy):
     KEEP_DEEP = 0
     PULL_TH = 0.6
     QUOTE = 1
+    INV_SKEW = 0.0            # fair -= INV_SKEW * inventory (ticks per lot)
+    EDGE_RED = None           # edge for the side that reduces |inventory| (None = same as EDGE1/EDGE2)
+    VG_RED = 0                # while gated: keep reduce-only passive quotes instead of pulling all
     THIN_D = 0                # pull passive quotes when visible market depth on a side < THIN_D (0 = off)
     THIN_MODE = 2             # 1: pull the thin side only, 2: pull both sides
     # ---- takes
     TAKE_TH = 0.4
     TAKE_MAX = 200
+    TAKE_TH_G = 0.1           # take margin while volatility-gated (None = TAKE_TH)
+    TAKE_TH_RED = None        # take margin when the take reduces |inventory| (None = no special case)
+    TAKE_SLIP_TH = 0.0        # |take pred| beyond this -> IOC limit one tick through the touch (0 = off)
     TAKE_COOL_US = 50_000
     TAKE_MAX_SPREAD = 2
     OPPQ_LO = 1
@@ -133,6 +139,7 @@ class InsertFairMM(BaseStrategy):
         self.vol = 0.0
         self.vg_until = -1
         self.gated = False
+        self.ro = False
         self.last_take = -10**18
         self.last_sn = -10**18
         self.prev_bq = 0
@@ -260,18 +267,36 @@ class InsertFairMM(BaseStrategy):
         # ---- takes
         if self.TAKE_TH and self.unwind_id is None and spread <= self.TAKE_MAX_SPREAD \
                 and now - self.last_take >= self.TAKE_COOL_US:
-            th = spread * 0.5 + self.TAKE_TH
-            if pt > th and aq >= self.OPPQ_LO:
-                self._take(1, a1, now)
-            elif pt < -th and bq >= self.OPPQ_LO:
-                self._take(-1, b1, now)
+            tm = self.TAKE_TH if (self.TAKE_TH_G is None or not self.gated) else self.TAKE_TH_G
+            th = spread * 0.5 + tm
+            thb = ths = th
+            tr = self.TAKE_TH_RED
+            if tr is not None:
+                if self.inv < 0:
+                    thb = spread * 0.5 + (tr if tr < tm else tm)
+                elif self.inv > 0:
+                    ths = spread * 0.5 + (tr if tr < tm else tm)
+            sl = self.TAKE_SLIP_TH
+            if pt > thb and aq >= self.OPPQ_LO:
+                self._take(1, a1 + (1 if sl and pt > sl else 0), now)
+            elif pt < -ths and bq >= self.OPPQ_LO:
+                self._take(-1, b1 - (1 if sl and -pt > sl else 0), now)
         # ---- passive quotes
-        if not self.QUOTE or self.gated:
+        red_only = False
+        if not self.QUOTE or (self.gated and not self.VG_RED):
             self._cancel_quotes()
             return
-        fair = mid + self.FAIR_K * pred
+        if self.gated:
+            red_only = True
+        fair = mid + self.FAIR_K * pred - self.INV_SKEW * self.inv
         edge = self.EDGE1 if spread == 1 else self.EDGE2
-        buy = floor(fair - edge)
+        eb = es = edge
+        if self.EDGE_RED is not None:
+            if self.inv < 0:
+                eb = self.EDGE_RED
+            elif self.inv > 0:
+                es = self.EDGE_RED
+        buy = floor(fair - eb)
         lim_b = a1 - 1
         if b1 + self.MAX_IMPROVE < lim_b:
             lim_b = b1 + self.MAX_IMPROVE
@@ -279,7 +304,7 @@ class InsertFairMM(BaseStrategy):
             buy = lim_b
         if buy < b1 - self.MAX_DEPTH:
             buy = 0
-        sell = ceil(fair + edge)
+        sell = ceil(fair + es)
         lim_s = b1 + 1
         if a1 - self.MAX_IMPROVE > lim_s:
             lim_s = a1 - self.MAX_IMPROVE
@@ -291,6 +316,12 @@ class InsertFairMM(BaseStrategy):
             buy = 0
         elif pred > self.PULL_TH:
             sell = 0
+        self.ro = red_only
+        if red_only:
+            if self.inv >= 0:
+                buy = 0
+            if self.inv <= 0:
+                sell = 0
         td = self.THIN_D
         if td and (dbv < td or dav < td):
             if self.THIN_MODE == 2:
@@ -480,6 +511,10 @@ class InsertFairMM(BaseStrategy):
         if not target or over:
             return
         cap = lim + self.CAP_EXTRA - sign * self.inv - expo
+        if self.ro:
+            r = -sign * self.inv - expo
+            if cap > r:
+                cap = r
         if cap > self.ORDER_SIZE:
             cap = self.ORDER_SIZE
         need = cap - at_target
