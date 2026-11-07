@@ -15,7 +15,8 @@
       "evidence": "experiments/r2-20261107-203000z-toxicity-model/README.md"
     },
     "TOX.measure": {
-      "state": "planned"
+      "state": "running",
+      "evidence": "research/r2_toxicity_model_20261107/cycle1_results.json"
     },
     "TOX.evaluate": {
       "state": "planned"
@@ -30,14 +31,14 @@
       "model": "gpt-6.1-sol",
       "effort": "low",
       "owns": "D1 fitter tox.py, fit recipe hb25-ols-v1+tox-v1, variants/tsl0_tox.py, tests",
-      "status": "running"
+      "status": "completed bc5b278 (merged)"
     },
     "Sol-RIOC": {
       "task": "node:delegated-task:command%3Amcp%3Adedb9f01-d702-4b8d-aedf-45d34b7fdf00%3Adelegate-task%3Afc2a94f3-0aba-4f59-81a0-4c7cd2627238",
       "model": "gpt-6.1-sol",
       "effort": "low",
       "owns": "D2 variants/tsl0_vol21_rioc.py, parity tests",
-      "status": "running"
+      "status": "completed 5aaeec9 (merged)"
     },
     "Opus-A": {
       "task": "node:delegated-task:command%3Amcp%3Adedb9f01-d702-4b8d-aedf-45d34b7fdf00%3Adelegate-task%3Aaf338b34-1b45-431f-84b8-0491437998a9",
@@ -66,6 +67,13 @@
       "effort": "xhigh",
       "owns": "tidy table of all R2 WF runs (multiple comparisons)",
       "status": "cancelled: duplicates concurrent Opus C receipts.json"
+    },
+    "Sol-TOX2": {
+      "task": "node:delegated-task:command%3Amcp%3Adedb9f01-d702-4b8d-aedf-45d34b7fdf00%3Adelegate-task%3Acfc794d1-3459-439a-b4e6-5365aa3a2668",
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "owns": "TOX-v2 features, recipe hb25-ols-v1+tox-v2, tsl0_tox2_b.py, tests",
+      "status": "running"
     }
   }
 }

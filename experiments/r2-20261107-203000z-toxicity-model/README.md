@@ -5,20 +5,27 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: Dominik Huml · claude-opus-5-5 · xhigh.
 
 Stav práce přebíráme z [evidence kampaně](../../research/r2_toxicity_model_20261107/runtime.json).
 
 | Fáze | Stav |
 | --- | --- |
 | Příprava | [Běží](README.md) |
-| Měření | Čeká |
+| Měření | [Běží](../../research/r2_toxicity_model_20261107/cycle1_results.json) |
 | Vyhodnocení | Čeká |
 | Začlenění | Čeká |
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T204004117661Z-091a9f490011](../runs/20261107T204004117661Z-091a9f490011/outcome.json) | r2-20261107-203000z-toxicity-model-rioc | Dominik Huml · claude-opus-5-5 · xhigh | 88ff641e / train / walk-forward | Selhalo | — | — | — |
+| [20261107T204123271365Z-e837ea93c40b](../runs/20261107T204123271365Z-e837ea93c40b/outcome.json) | r2-20261107-203000z-toxicity-model-rioc-v2 | Dominik Huml · claude-opus-5-5 · xhigh | 88ff641e / train / walk-forward | Dokončeno | 61880.2 | 7626 | 543.84 |
+| [20261107T204228425481Z-b72670738fca](../runs/20261107T204228425481Z-b72670738fca/outcome.json) | r2-20261107-203000z-toxicity-model-tox-a | Dominik Huml · claude-opus-5-5 · xhigh | 88ff641e / train / walk-forward | Dokončeno | 45939.6 | 12916 | 427.36 |
+| [20261107T204228432051Z-2806feeafdab](../runs/20261107T204228432051Z-2806feeafdab/outcome.json) | r2-20261107-203000z-toxicity-model-tox-b | Dominik Huml · claude-opus-5-5 · xhigh | 88ff641e / train / walk-forward | Dokončeno | 69590.5 | 4320 | 302.5 |
+| [20261107T204845536728Z-2360bd4ce1a8](../runs/20261107T204845536728Z-2360bd4ce1a8/request.json) | r2-20261107-203000z-toxicity-model-qi0 | Dominik Huml · claude-opus-5-5 · xhigh | 88ff641e / train / walk-forward | Nedokončeno | — | — | — |
+| [20261107T204845539244Z-103d50fb8b09](../runs/20261107T204845539244Z-103d50fb8b09/request.json) | r2-20261107-203000z-toxicity-model-nimp | Dominik Huml · claude-opus-5-5 · xhigh | 88ff641e / train / walk-forward | Nedokončeno | — | — | — |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -128,3 +135,21 @@ Viz D1–D3. Tox fitter a strategie jsou kauzální: fit jen z prefixu před fol
 | VOL_RED − TSL0 | +35994 | +4071 / +23142 / +12989 / −1810 / −2398 | 16 / 15 | 2 | −2206 | 10.0k – 65.5k | 12852 |
 
 Měření: zisk VOL21 proti TSL0 je soustředěn do několika minut (2 bloky 60 s nesou polovinu, bez top-5 bloků zbývá +2.2k; ve F4/F5 jen 1–2 z 8 bloků kladné). Proti objemově srovnatelnému náhodnému rozšíření je výhoda široká (27/40 bloků, bez top-5 stále +16k). Interpretace (hypotéza): VOL21 funguje jako pojištění proti několika toxickým epizodám — mimo ně platí za rozšíření podobně jako náhodné rozšíření, jen méně. Bootstrap uvnitř foldů ignoruje nejistotu mezi režimy a autokorelaci inventory přes bloky, takže p05 > 0 nelze číst jako významnost.
+| 2026-11-07 20:45 | Dominik Huml / claude-opus-5-5 / xhigh (implementace Sol-TOX gpt-6.1-sol/low, Sol-RIOC gpt-6.1-sol/low) | Cyklus 1: TOX-A, TOX-B, RIOC (refit) | viz cyklus 1 |
+| 2026-11-07 20:48 | Dominik Huml / claude-opus-5-5 / xhigh | Revize 3: QI0, NIMP (microprice) registrováno a spuštěno | čeká |
+
+### Cyklus 1 — výsledky (R2 train expanding WF, plán `4f4e3444`, refit; srovnání `research/r2_toxicity_model_20261107/cycle1_results.json`)
+
+První RIOC běh `20261107T204004117661Z-091a9f490011` selhal při startu (runner předává `params` konstruktoru; varianta je měla jen jako konstanty třídy) — zachován; přeregistrováno jako `-rioc-v2` s `params {}` a stejnými hodnotami ve třídě.
+
+| Varianta | Run | Total | Foldy | Penalta | Loty | Δ vs VOL21 (výhry) | Δ vs TSL0 | Δ vs A / NOIMP / NNF | Rozhodnutí |
+| --- | --- | ---: | --- | ---: | ---: | --- | ---: | --- | --- |
+| TOX-A (model, binární per strana, místo VOL) | `20261107T204228425481Z-b72670738fca` | 45939.64 | 17928 / 213 / 8097 / 5680 / 14022 | 427 | 375911 | −29332 (0/5) | +14442 | −8481 / −10585 / −23221 | **archive** |
+| TOX-B (model navíc k VOL21, až +2) | `20261107T204228432051Z-2806feeafdab` | 69590.50 | 19074 / 16961 / 11618 / 5682 / 16256 | 303 | 325006 | −5681 (1/5) | +38093 | +15170 / +13066 / +430 | **archive** (primární kritérium nesplněno) |
+| RIOC (IOC redukce ve vysoké vol) | `20261107T204123271365Z-e837ea93c40b` | 61880.16 | 19685 / 7784 / 10011 / 10111 / 14289 | 544 | 464786 | −13391 (1/5) | +30383 | +7459 / +5356 / −7280 | **archive** |
+
+Měření: model-řazená per-stranová toxicita (TOX-A) prohrála s binárním symetrickým VOL21 ve všech 5 foldech a je pod statickými A i MAX_IMPROVE 0 → sekundární kritérium nesplněno, **informace nad statický efekt spreadu nebyla prokázána**. TOX-B zlepšil F2 (+5.5k vs VOL21), jinde ztrácí; nižší penalta (303) a objem. RIOC ztrácí proti VOL21 ve 4/5 foldech. Interpretace (hypotéza): proxy label na touchi má nízkou vysvětlenou varianci (R² ~0.03) a per-stranové rozšíření ruší symetrii, která u VOL21 chrání před flipem na obou stranách; IOC redukce platí spread častěji, než ušetří. Ověření proxy labelu na skutečných fillech běží (Opus-A).
+
+### TOX-v2 — rysy zapsané předem (20:50 UTC, před implementací i měřením; na žádost rootu po `research/r2_market_anatomy_20261107`)
+
+v1 rysy + (s = strana makera, qi = objemová, ni = počtová nerovnováha na touchi): 9 `sqi` = s·qi; 10 `nqd` = 1[ni·qi < 0]; 11 `sqi_nqd` = sqi·nqd; 12 `ljmp` = log1p(min(s od posledního |Δmid| ≥ 5 ticků, 60)); 13 `ldep` = log1p(bq+aq+bq2+aq2); 14 `dlq` = změna log fronty na straně makera za 1 s. Stejný label/ridge/τ. Jediné nastavení k měření: TOX-B politika s v2 modelem (`tsl0_tox2_b.py`, recipe `hb25-ols-v1+tox-v2`); kandidát a kritérium (stejné primární) se zaregistrují před během. Implementace Sol-TOX2.
