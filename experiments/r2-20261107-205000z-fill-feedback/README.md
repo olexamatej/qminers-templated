@@ -46,3 +46,9 @@ Not run at registration. Freeze implementation before uploads. Verify exact defa
 | UTC / attempt | Member / model / effort | Action | Result |
 | --- | --- | --- | --- |
 | 2026-11-07 20:50 / registration | Padi142 / gpt-6.1-sol / high | Freeze mechanism, budget and risk/selection rule above new volatility baseline | not run |
+
+### Controls completed before the sweep, 20:52 UTC
+
+Fresh unchanged baseline and feedback-disabled copy both earn **97133**, folds 29014 / 25885 / 13601 / 13091 / 15542, penalty250, max fold sampled drawdown4750. Every fold metric and all five curve hashes match. Native backend and returned settings match the documented API. Six focused unit checks pass. The 96-configuration frozen grid is running remotely; no changes after economic measurement.
+
+| 2026-11-07 20:52 / controls | Padi142 / gpt-6.1-sol / high | Remeasure volatility-gated parent and disabled feedback copy | 10 native folds completed; all metrics and curve hashes equal; baseline97133 confirmed |
