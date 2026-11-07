@@ -514,5 +514,14 @@
       "confidence": "evidence",
       "source": "Author of the base strategy final/ifj_jumpk2.py (r2-20261107-205200z-insert-fair-jump-mm)"
     }
+  ],
+  "r2-20261107-222600z-leaderboard-top100": [
+    {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "experiments/r2-20261107-222600z-leaderboard-top100/provenance.json"
+    }
   ]
 }

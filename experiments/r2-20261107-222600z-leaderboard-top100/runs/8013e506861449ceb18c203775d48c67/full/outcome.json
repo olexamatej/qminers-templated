@@ -1,0 +1,26 @@
+{
+  "job": "8013e506861449ceb18c203775d48c67",
+  "leaderboard_rank": 97,
+  "source_sha256": "fbf617d0c5d3c0edd6cada6bd56fd142b18c1ade49e0bbb39ea852512f70a8f9",
+  "leaderboard_pnl": 177456,
+  "hypothesis": "lead-jk2-fk07-confidence-stack jk2fk07cf_off: {\"CF_MODE\": 0}",
+  "started_utc": "2026-11-07T22:37:16.776304+00:00",
+  "status": "completed",
+  "exit_code": 0,
+  "metrics": {
+    "fills": 11765,
+    "traded_volume": 1239844,
+    "inventory": -24,
+    "cash": 714897.0,
+    "mark_price": 9690.0,
+    "breach_penalty": 666.9500000000002,
+    "pnl": 481670.05,
+    "pnl_se": 26650.906747546054,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 100
+  },
+  "events": 2193064,
+  "runtime_seconds": 68.10191035922617
+}

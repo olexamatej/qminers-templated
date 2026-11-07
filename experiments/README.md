@@ -309,7 +309,7 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [IFJ jump-k2 + FAIR_K 0.7 + gated-take forecast confidence](r2-20261107-221000z-ifj-stack/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padias · claude-opus-5-5 · high | 5 |
 | [New information sources for the insert-fair forecast](r2-20261107-221200z-ifj-info-sources/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [causal drift surcharge on countertrend takes](r2-20261107-221349z-zx12-cascade-hurdle/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
-| [Full-tape replay of the runner top 100](r2-20261107-222600z-leaderboard-top100/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Full-tape replay of the runner top 100](r2-20261107-222600z-leaderboard-top100/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · high | 0 |
 | [Bayesian optimisation of volatility gate and thin-book pull on the IFJ stack](r2-20261107-223000z-bo-gate/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Bayesian optimisation of joint search over the most influential constants of all groups on the IFJ stack](r2-20261107-223000z-bo-joint/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Bayesian optimisation of jump-onset (IMPJ) takes on the IFJ stack](r2-20261107-223000z-bo-jump/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |

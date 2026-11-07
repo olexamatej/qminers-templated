@@ -1,0 +1,26 @@
+{
+  "job": "d2ce22aca3944ebe97ac9ce795f39b49",
+  "leaderboard_rank": 49,
+  "source_sha256": "aa1a96765312f919dc7436077e6d5ddab299bc72833252baea4881d284fd9d32",
+  "leaderboard_pnl": 179131,
+  "hypothesis": "r2-20261107-223000z-bo-quoting bo0049: {\"EDGE1\": 0.0, \"EDGE2\": 0.4, \"FAIR_K\": 0.6000000000000001, \"INV_SKEW\": 0.002, \"MAX_DEPTH\": 1, \"PULL_TH\": 0.55}",
+  "started_utc": "2026-11-07T22:32:40.273711+00:00",
+  "status": "completed",
+  "exit_code": 0,
+  "metrics": {
+    "fills": 12289,
+    "traded_volume": 1282618,
+    "inventory": -24,
+    "cash": 700427.0,
+    "mark_price": 9690.0,
+    "breach_penalty": 816.95,
+    "pnl": 467050.05,
+    "pnl_se": 27804.118744686548,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 100
+  },
+  "events": 2193064,
+  "runtime_seconds": 68.15816195122898
+}

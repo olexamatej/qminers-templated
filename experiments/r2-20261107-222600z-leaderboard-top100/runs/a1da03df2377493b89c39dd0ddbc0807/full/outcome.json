@@ -1,0 +1,26 @@
+{
+  "job": "a1da03df2377493b89c39dd0ddbc0807",
+  "leaderboard_rank": 78,
+  "source_sha256": "84f1bacfd13f1787ca64fd9d0889cc743dd55552aa04639a0b28c77379fd79e0",
+  "leaderboard_pnl": 178081,
+  "hypothesis": "lead-bo-smoke bo0004: {\"CF_N\": 31, \"FAIR_K\": 0.75}",
+  "started_utc": "2026-11-07T22:35:01.477630+00:00",
+  "status": "completed",
+  "exit_code": 0,
+  "metrics": {
+    "fills": 11189,
+    "traded_volume": 1185756,
+    "inventory": 68,
+    "cash": -193481.0,
+    "mark_price": 9689.0,
+    "breach_penalty": 566.95,
+    "pnl": 464804.05,
+    "pnl_se": 27749.930958171197,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 100
+  },
+  "events": 2193064,
+  "runtime_seconds": 71.66574628278613
+}
