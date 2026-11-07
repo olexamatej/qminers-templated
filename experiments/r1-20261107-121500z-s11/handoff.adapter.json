@@ -1,0 +1,117 @@
+{
+  "experiment_id": "r1-20261107-121500z-s11",
+  "nodes": [
+    "S11.prepare",
+    "S11.measure"
+  ],
+  "phase": "adapter/correspondence only",
+  "phase_status": "committed adapter checkpoint; S11.measure economic run not started",
+  "branch": "t3/s11-measure-adapter",
+  "source_commit": "058cd34e0579be34eddafe191068c32ec8a47add",
+  "source_commit_scope": "Implementation parent of handoff commit; all adapter source and tests captured here.",
+  "required_base": "b1048b19e0809ad0ec93e942fa0bb2bcaeaa0ec6",
+  "changed_paths": [
+    "experiments/r1-20261107-121500z-s11/ADAPTER_CONTRACT.md",
+    "experiments/r1-20261107-121500z-s11/README.md",
+    "experiments/r1-20261107-121500z-s11/consumer.py",
+    "experiments/r1-20261107-121500z-s11/ofi.py",
+    "experiments/r1-20261107-121500z-s11/d02_adapter.py",
+    "experiments/r1-20261107-121500z-s11/test_adapter.py",
+    "experiments/r1-20261107-121500z-s11/handoff.adapter.json"
+  ],
+  "verification": {
+    "method": "L0 controlled producer/consumer examples plus L1 generated value correspondence",
+    "environment": {
+      "python": "/home/dev/projects/personal/qminers-templated/.venv/bin/python",
+      "python_version": "3.13.15",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "checks": [
+      {
+        "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python -m unittest discover -s experiments/r1-20261107-121500z-s11 -p 'test_*.py' -v",
+        "exit_code": 0,
+        "tests_run": 15,
+        "result": "OK",
+        "evidence": "Actual synthetic D02 extractor -> CSV adapter -> paired consumer; reversal event 0 vs endpoint 10; initialization offset; omitted-transition windows excluded and quiet windows retained; source/ties/missingness/hash/count guards; exact block-end purge and actual S09 feature/target oracle; 1000 generated producer/reference transitions seed 20261107; original ten prepare checks retained."
+      },
+      {
+        "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python -m unittest research.round1_execution_20261107.test_causal -v",
+        "exit_code": 0,
+        "tests_run": 8,
+        "result": "OK",
+        "evidence": "Existing producer synthetic FIFO/conservation/causality/prefix and boundary checks; producer unchanged."
+      },
+      {
+        "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python -m unittest discover -s tests -v",
+        "exit_code": 0,
+        "tests_run": 37,
+        "result": "OK",
+        "evidence": "Project tests on temporary synthetic tapes and mocked submission transport. Existing Dash DataTable deprecation warnings. No real validation/final/submission."
+      },
+      {
+        "command": "git diff --check",
+        "exit_code": 0,
+        "result": "passed"
+      },
+      {
+        "command": "sha256sum research/round1_execution_20261107/causal.py",
+        "exit_code": 0,
+        "result": "16aec388108ecf02c698816a180b19a3523c959fbd784967bbaefff82df5404b"
+      }
+    ],
+    "original_tape_access": "none",
+    "real_artifact_payload_access": "none; provenance JSON and source code only",
+    "real_economic_measurement": "not run"
+  },
+  "artifact_schema": {
+    "contract_path": "experiments/r1-20261107-121500z-s11/ADAPTER_CONTRACT.md",
+    "input": "D02 grid_100ms.csv (71999 contiguous epoch rows) and events.csv.gz (2646627 TRAIN position rows); locked hashes verified before parsing",
+    "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+    "train_interval_us": [
+      8661,
+      7200000000
+    ],
+    "grid_sha256": "6dfc53fa56157fb018ef159d8d834c8d484f4e356e90543e4d7668919b0df81b",
+    "events_sha256": "993464fa3d582e974cd194db91840723c2b724a67a3d05f2abac6ef0000416ec",
+    "producer_source_commit": "947f1faf80447fb8216b8e6a9e08a472251845bd",
+    "producer_source_sha256": "16aec388108ecf02c698816a180b19a3523c959fbd784967bbaefff82df5404b",
+    "upstream_evidence": [
+      "experiments/r1-20261107-121500z-d02/summary.json",
+      "experiments/r1-20261107-121500z-d02/coordinator-verification.json"
+    ],
+    "adapter_api": "d02_adapter.read_grid(grid, events) -> list[ofi.GridPoint]",
+    "output": "s11-analysis-v2; 9 fixed block/horizon cells with explicit ofi_policy, shared S09 mask, signed-target means, correlations, paired intervals, missingness and input provenance; analytical_not_pnl",
+    "policy": "d02_consecutive_two_sided; raw cumulative OFI unchanged; window available iff cumulative event-count increment equals valid-transition increment",
+    "supplemental_fields_used": [
+      "sequence",
+      "timestamp_us"
+    ],
+    "source_sha256": {
+      "experiments/r1-20261107-121500z-s11/ADAPTER_CONTRACT.md": "c0c5e06253a5964faf621d9dc6e99e61dd9bd9abb6010a299e973bb35dca4e49",
+      "experiments/r1-20261107-121500z-s11/README.md": "7ef1dae130482b8e2866f6a4f6126fee32d8e23ff356b431507e991fa498d548",
+      "experiments/r1-20261107-121500z-s11/consumer.py": "e5c14b3fa7b1d2027d57de1d2a93f2ef671ec2195b900cc9e64787826a13bae3",
+      "experiments/r1-20261107-121500z-s11/ofi.py": "c9585d04b32803811c32228523b49323962520ba9a29c9d8cd2dcd4776ee3ba3",
+      "experiments/r1-20261107-121500z-s11/d02_adapter.py": "b6892935c4c48f23746b19468ac09d5e24e6eaef190b8373f3f54e71b4da8584",
+      "experiments/r1-20261107-121500z-s11/test_adapter.py": "81940776be84cab9d25a17966cc57312e6e2820c60aaf5f03164602db383cabf"
+    }
+  },
+  "missing_prerequisites": [
+    "Coordinator allocation of analysis slot and explicit S11.measure dispatch.",
+    "Coordinator acceptance/integration of related D04/D05/D06 evidence before economic interpretation."
+  ],
+  "conclusion": "Adapter/correspondence ready on synthetic evidence; D02 omitted transitions cannot become measured zeros. Original empty-sentinel method preserved behind its existing default, explicit D02 policy selected before economics. No predictive, PnL or promotion claim.",
+  "limitations": [
+    "Full real artifact hashes, coverage and reader execution are deferred, not verified in this task.",
+    "Supplemental event position scan is necessary because grid valid-transition counts alone cannot locate all invalid windows.",
+    "S09 baseline is recomputed on S11 common mask; its standalone aggregate summaries are not paired evidence.",
+    "Reader is bound to this manifest with zero prefix rows and event sequences starting at one.",
+    "Synthetic checks do not establish economic efficacy or real measurement runtime."
+  ],
+  "one_next_test": "After reserved-slot dispatch, execute the exact deferred measure command once against the immutable D02 artifacts, inspect all nine paired cells and exclusions, and retain a new handoff.measure.json without rewriting historical evidence.",
+  "authorized_next_command_now": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python -m unittest discover -s experiments/r1-20261107-121500z-s11 -p 'test_*.py' -v",
+  "next_measure_command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python experiments/r1-20261107-121500z-s11/d02_adapter.py --grid /home/dev/.t3/worktrees/qminers-templated/t3-b9b03309/logs/campaign/d02/train-v1/grid_100ms.csv --events /home/dev/.t3/worktrees/qminers-templated/t3-b9b03309/logs/campaign/d02/train-v1/events.csv.gz --output experiments/r1-20261107-121500z-s11/analysis-d02-train-v1.json",
+  "next_measure_command_status": "Not run; execute only after coordinator dispatch with an available analysis slot, from the integrated adapter checkout; output must not exist.",
+  "scope": "Only S11 experiment directory changed. No delegation, new worktree/thread, registry/runtime/runner/engine/dashboard edits, tape access, economic scan, network sharing, push or submission. Original handoff.json, verification.json and hypothesis files unchanged."
+}
