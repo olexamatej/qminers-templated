@@ -14,7 +14,7 @@ T_END_US = 3_600_000_000
 VG_WIN = 2_000_000
 RV_WIN = 30_000_000
 VG_TH = 1.5
-THS = (0.6, 0.8, 1.0, 1.2, 1.5, 2.0)
+THS = (1.0, 1.05, 1.1, 1.2)
 
 bids = defaultdict(int)
 asks = defaultdict(int)

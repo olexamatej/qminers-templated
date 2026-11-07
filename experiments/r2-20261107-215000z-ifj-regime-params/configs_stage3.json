@@ -1,0 +1,75 @@
+[
+ {
+  "name": "s3_pull0.35_rv0p9",
+  "params": {
+   "RV_TH": 0.9,
+   "PULL_TH_E": 0.35
+  }
+ },
+ {
+  "name": "s3_pull0.35_rv1p1",
+  "params": {
+   "RV_TH": 1.1,
+   "PULL_TH_E": 0.35
+  }
+ },
+ {
+  "name": "s3_pull0.35_rv1p2",
+  "params": {
+   "RV_TH": 1.2,
+   "PULL_TH_E": 0.35
+  }
+ },
+ {
+  "name": "s3_pull0.32_rv1p0",
+  "params": {
+   "RV_TH": 1.0,
+   "PULL_TH_E": 0.32
+  }
+ },
+ {
+  "name": "s3_pull0.38_rv1p0",
+  "params": {
+   "RV_TH": 1.0,
+   "PULL_TH_E": 0.38
+  }
+ },
+ {
+  "name": "s3_pull0.42_rv1p0",
+  "params": {
+   "RV_TH": 1.0,
+   "PULL_TH_E": 0.42
+  }
+ },
+ {
+  "name": "s3_p0.35_take0.5",
+  "params": {
+   "RV_TH": 1.0,
+   "PULL_TH_E": 0.35,
+   "TAKE_TH_E": 0.5
+  }
+ },
+ {
+  "name": "s3_p0.35_fairk1.2",
+  "params": {
+   "RV_TH": 1.0,
+   "PULL_TH_E": 0.35,
+   "FAIR_K_E": 1.2
+  }
+ },
+ {
+  "name": "s3_p0.35_edge0.3",
+  "params": {
+   "RV_TH": 1.0,
+   "PULL_TH_E": 0.35,
+   "EDGE1_E": 0.3
+  }
+ },
+ {
+  "name": "s3_pull0.35_rv1.05",
+  "params": {
+   "RV_TH": 1.05,
+   "PULL_TH_E": 0.35
+  }
+ }
+]
