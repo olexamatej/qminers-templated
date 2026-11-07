@@ -57,6 +57,15 @@ class D02AdapterTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "columns differ"):
             list(iter_d02_grid_rows(StringIO("timestamp_us,mid\n100000,1\n")))
 
+    def test_reader_rejects_truncated_rows_without_confusing_them_for_empty_cells(self):
+        from io import StringIO
+
+        header = ",".join(D02_GRID_COLUMNS)
+        values = [make_d02_row()[column] for column in D02_GRID_COLUMNS[:-1]]
+        csv_text = header + "\n" + ",".join(values) + "\n"
+        with self.assertRaisesRegex(ValueError, "fewer cells"):
+            list(iter_d02_grid_rows(StringIO(csv_text)))
+
 
 if __name__ == "__main__":
     unittest.main()

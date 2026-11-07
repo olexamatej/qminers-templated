@@ -108,6 +108,8 @@ def adapt_d02_grid_row(raw: Mapping[str, str | None]) -> dict[str, object]:
     missing_columns = set(D02_GRID_COLUMNS) - set(raw)
     if missing_columns:
         raise ValueError(f"D02 row missing columns: {sorted(missing_columns)}")
+    if any(raw[column] is None for column in D02_GRID_COLUMNS):
+        raise ValueError("D02 row has fewer cells than the declared schema")
 
     row: dict[str, object] = {
         "grid_time_us": _integer(raw["timestamp_us"], "timestamp_us"),
