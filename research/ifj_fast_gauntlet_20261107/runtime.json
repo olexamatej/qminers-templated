@@ -87,6 +87,16 @@
     },
     "best_local_delta": 785,
     "promotion": false,
-    "submission": false
+    "submission": false,
+    "decision": "archive"
+  },
+  "closure": {
+    "closed_utc": "2026-11-07T23:27:30Z",
+    "decision": "archive",
+    "requested_by": "user",
+    "reason": "No practically useful trading improvement demonstrated; retain experiments, negative results and technical findings.",
+    "promotion": false,
+    "submission": false,
+    "further_research_planned": false
   }
 }

@@ -39,7 +39,7 @@
     ],
     "wins": 4,
     "registered_gate_passed": true,
-    "decision": "retain modest train-only contribution, no promotion"
+    "decision": "archive on user closeout; retain measured result and mechanism; no promotion"
   },
   {
     "name": "hb-agree",
@@ -60,7 +60,7 @@
     ],
     "wins": 2,
     "registered_gate_passed": false,
-    "decision": "archive economic contribution; retain mechanism"
+    "decision": "archive on user closeout; retain measured result and mechanism; no promotion"
   },
   {
     "name": "sparse",
@@ -81,6 +81,6 @@
     ],
     "wins": 0,
     "registered_gate_passed": false,
-    "decision": "archive economic contribution; retain mechanism"
+    "decision": "archive on user closeout; retain measured result and mechanism; no promotion"
   }
 ]

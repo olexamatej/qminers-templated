@@ -67,3 +67,7 @@ The repaired guard requires `fp[4] > 2` before existing HB flow compaction. Orig
 Retain all artifacts and the small HB_OFF local contribution; no automatic strategy promotion or submission. All scores are five reset accounts within R2train, not continuous490k public-full. HB25 uses one verified1350s prefix fit held fixed across the five expanding score windows, not per-fold refitting. The inherited IFJ15 first1350s provenance is source-declared; reproducing its historical fit still differs by0.048561363. The public tape and strategy family have prior tuning exposure. No new hidden/validation/test access.
 
 Attribution: source audits/prefix fit by Dominik Huml / gpt-6-astra / high; crash repair, independent fit recheck and all four economic runs by Dominik Huml / gpt-6.1-sol / high. Source verification, failed-before/passed-after receipts, fit, exact batch commands, immutable run sources/metadata/results/PnL curves and compare outputs are retained. Generated catalog and its12 tests must pass after parent integration.
+
+### User closeout — 2026-11-07 23:27 UTC
+
+Decision: **archive**. The user judged the small observed differences insufficient to continue or promote a trading strategy and requested pushing the retained experiments to main and closing the work. Keep all measured results, the predeclared gate outcome, failure evidence and reusable mechanisms; this decision does not relabel the measured+785 delta or the reproduced crash. No further research, promotion or submission is planned. Closeout: Dominik Huml / gpt-6.1-sol / high.
