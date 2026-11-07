@@ -1,0 +1,11 @@
+{
+  "attribution": {
+    "member": "LufyCZ",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "xhigh"
+  },
+  "conclusion": "comment",
+  "created_utc": "2026-11-07T15:59:27.519787+00:00",
+  "run": "20261107T155748826098Z-b34b5888c305",
+  "text": "Same-environment baseline: reproduces LufyCZ's earlier HB1 validation run exactly (114846). HB1 coefficients are fitted on train [0, 4740 s) only, so this is the only out-of-sample run in this experiment."
+}
