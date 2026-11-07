@@ -5,11 +5,14 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: LufyCZ · gpt-6-astra · xhigh.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T205442515414Z-9d2c8e1ac981](../runs/20261107T205442515414Z-9d2c8e1ac981/outcome.json) | r2-20261107-205019z-zx4-forecast-scale-Zx4-off | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 9324.23 | 41813 | 437.77 |
+| [20261107T205503134877Z-17e377eed0e4](../runs/20261107T205503134877Z-17e377eed0e4/outcome.json) | r2-20261107-205019z-zx4-forecast-scale-Zx4-on | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 9324.23 | 41813 | 437.77 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -45,3 +48,9 @@ Scope: spoločný evaluátor/CLI, samostatný observer, compatibility source che
 | UTC | Člen / model / effort | Pokus | Výsledok |
 | --- | --- | --- | --- |
 | 2026-11-07T20:50:19.938069+00:00 | LufyCZ / gpt-6-astra / xhigh | Registrácia diagnostiky | not run |
+
+### Initial complete batch and telemetry correction (before retry)
+
+[Initial remote attempts](remote-runs-initial.json), [compatible comparison](compare-initial.json). All five result.json and pnl.csv files are identical off/on. Tail criterion is met in 5/5 folds (matured tail samples 514/739/646/439/461). However, schema-v1 `gate_switches` counts **every continuous expert_weight change**, not discrete state transitions. Preserve those values as weight updates only; do not relabel them as discrete expert switches.
+
+Correct observer schema to separately report weight updates and transitions among exact weight regions 0 / (0,1) / 1. Registered repair budget: one new off and one new on five-fold remote batch on identical source and plan; no strategy tuning or expanded score interval. These add two attempts to the original budget, for four batches total. Current trading parent remains original HB8. Attribution LufyCZ / gpt-6-astra / xhigh.
