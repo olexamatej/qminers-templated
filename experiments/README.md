@@ -78,6 +78,9 @@ ID odkazuje na celý report. „Připraveno“ znamená, že existuje kód nebo 
 | [Původní versus současný market maker](r1-20261107-125907z-legacy-mm/README.md) | Jedna objednávka na stranu versus doplňování kapacity; stejný limit ±100 | Dokončeno, archivováno | Round 1 train: 154 944 versus 245 851; rozdíl +90 907; pokuty 0; bez ladění |
 | [Ridge predikce středu ceny](r1-20261107-125300z-ridge-mid-signal/README.md) | Lineární model z nerovnováhy knihy, OFI, toku obchodů a momenta; fit 0–80 min train, hodnocení 80–120 min | Dokončeno, archivováno | 1 s: R² 0,096, korelace 0,311 proti 0,243 u samotné nerovnováhy |
 | [Market making s predikcí a kombinace](r1-20261107-125300z-alpha-mm-combos/README.md) | InventoryMarketMaker + posun kotací, stažení strany, druhá úroveň, agresivní výstup a kombinace; kontrola s náhodnou a opačnou stranou | Dokončeno, čeká na ověření | Posledních 40 min train: stažení 88 854 proti 85 608; náhodná strana 77 905, opačná 67 629; ostatní varianty horší |
+| [Zmenšení místo zrušení](r1-20261107-131000z-modify-shrink-pull/README.md) | Ohroženou objednávku zmenšit přes `modify` (zachová frontu) místo zrušení; baseline C001 a A2 změřené znovu | Naplánováno | Zatím nespuštěno |
+| [Ablace zlepšení ceny](r1-20261107-131000z-improve-ablation/README.md) | InventoryMarketMaker bez zlepšení ceny o tick | Naplánováno | Zatím nespuštěno |
+| [Ověření C001 a A2](r1-20261107-131000z-maker-validation-pair/README.md) | Zmrazené C001 a A2 na ověřovací části; 2 z 12 validačních konfigurací | Naplánováno | Zatím nespuštěno |
 | [mm-capacity](r1-20261107-123500z-mm-capacity/README.md) | Větší objednávky, druhá cenová úroveň a slabší posun podle pozice v MarketMakerStrategy | Dokončeno, převedeno do `strategies/market_maker.py` | Trénovací data: zisk 178 899 proti 122 225, pokuta 0, 6/6 bloků; InventoryMarketMaker na stejných datech 245 851 |
 
 ## Strategie v repozitáři
