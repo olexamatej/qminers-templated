@@ -1,6 +1,6 @@
 {
  "schema": "r2-information-first-graph-v1",
- "updated_utc": "2026-11-07T20:13:00Z",
+ "updated_utc": "2026-11-07T20:20:00Z",
  "legend": {
   "kind": "hypothesis | measurement | idea | debug",
   "status": "open | running | supported | refuted | inconclusive | done",
@@ -41,14 +41,14 @@
    "mechanism": "FAIR_K*pred posouvá pasivní kotace; takes podle pred",
    "test": "Offline OOS corr/sklon/R2 starých vah vs fold refit vs nula na WF oknech",
    "cost": "market-only extrakce ~1 min + numpy",
-   "status": "refuted (jako příčina ztrátových oken); forecast má velkou ekonomickou hodnotu",
+   "status": "forecast má ekonomickou hodnotu; chyby forecastu jako částečný zdroj ztrát nevyloučeny",
    "evidence": [
     "../runs/20261107T195721509522Z-23b03c962304",
     "../runs/20261107T195721517284Z-aca7ee7d5ea0",
     "../../research/r2_information_first_20261107/hb8_expert_stats.json"
    ],
    "next": "",
-   "observation": "R2 OOS R² HB25-R1: −0.8..+2.7 %, nejvyšší ve ztrátových foldech. Zero forecast −27842 (−42341 vs HB5, 5/5), bez skew −21242 (−35741, 5/5). Pozn.: nevylučuje, že část ztrát způsobují špatné predikce."
+   "observation": "R2 OOS R² HB25-R1: −0.8..+2.7 %, nejvyšší ve ztrátových foldech. Zero forecast −27842 (−42341 vs HB5, 5/5), bez skew −21242 (−35741, 5/5). Pozn.: nevylučuje, že část ztrát způsobují špatné predikce. Korekce 20:20: nulová ablace měří marginální hodnotu forecast-závislého chování, nevylučuje, že chybné predikce část ztrát způsobují."
   },
   {
    "id": "A1",
@@ -227,6 +227,24 @@
     "../runs/20261107T200543671846Z-28eccd0cbf74",
     "../runs/20261107T200543668713Z-5aceeae7d5c8"
    ]
+  },
+  {
+   "id": "V1",
+   "kind": "hypothesis",
+   "title": "Pasivní edge +1 tick při vysoké 10s volatilitě (VOL21)",
+   "status": "supported on R2 train (discovery bias risk)",
+   "observation": "TSL0+VOL21 fixed 49542.00 (+22490 vs TSL0, 4/5), refit 75271.16 (+43774, všech 5 foldů kladných). Citlivost: VOL18 44587/65181, VOL36.5 53932/75868. Δ soustředěná ve F2/F3 (discovery foldy); F4/F5 fixed +361/−2410, refit −1623/+758.",
+   "evidence": [
+    "../runs/20261107T200914760734Z-bfdb92a2692a",
+    "../runs/20261107T200914766696Z-cacbe697918a",
+    "../runs/20261107T201043729251Z-72e5c9f7b4e1",
+    "../runs/20261107T201043727753Z-2581dacea96a",
+    "../runs/20261107T201043729007Z-578727910e56",
+    "../runs/20261107T201043749903Z-575900e47ab0",
+    "../../research/r2_information_first_20261107/test_vol.txt",
+    "../../research/r2_information_first_20261107/verify_volflag.json"
+   ],
+   "next": "Opus A falsifikace; Sol2 out-of-discovery F4/F5 premisa; Sol3 random-widening kontrola; Sol5 VOL_SIDE"
   }
  ],
  "edges": [
@@ -309,6 +327,14 @@
   [
    "R1",
    "Z1"
+  ],
+  [
+   "A1",
+   "V1"
+  ],
+  [
+   "V1",
+   "R1"
   ]
  ]
 }

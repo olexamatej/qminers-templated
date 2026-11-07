@@ -110,3 +110,7 @@ Diagnostika (`logs/r2if/`, lokální; souhrny v `research/r2_information_first_2
 Obě předem daná kritéria splněna. Omezení: mechanismus byl zvolen po prohlédnutí diagnostik foldů 1–3 (práh 21 je z prefixu před všemi foldy, VOL_EDGE 1.0 předem pevné, jediné nastavení); zhruba 25 variant na stejných 5 foldech; R2 train je exponovaný. Vývojová selekce, ne potvrzení; bez promotion/submission.
 
 Citlivost prahu, zapsáno před během (20:14 UTC): VOL_HI 18.0 (prefix p67) a 36.5 (prefix p90), fixed i refit. Vybraná hodnota zůstává 21; nejde o výběr. Interpretace předem: pokud obě sousední hodnoty porazí TSL0 se stejným fitem, efekt není hrot na jedné hodnotě; pokud ne, výsledek 21 považovat za křehký.
+
+Citlivost prahu (20:15 UTC): VOL18 fixed 44587.00 (`…72e5c9f7b4e1`) / refit 65181.16 (`…2581dacea96a`); VOL36.5 fixed 53932.00 (`…578727910e56`) / refit 75868.16 (`…575900e47ab0`). Obě sousední hodnoty porážejí TSL0 se stejným fitem, takže efekt není ostrý hrot na jedné hodnotě. Zisk je ale soustředěný ve foldech F2/F3, z jejichž logů mechanismus vzešel (Δ VOL21−TSL0 fixed [+2025, +12404, +10110, +361, −2410]); out-of-discovery kontroly běží (Sol2 F4/F5 premisa, Sol3 náhodné rozšíření, Opus A falsifikace).
+
+Korekce interpretace (20:20 UTC): nulová ablace forecastu dokládá marginální ekonomickou hodnotu forecast-závislého chování; nevylučuje, že chybné predikce jsou částečným zdrojem ztrát.
