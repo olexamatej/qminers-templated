@@ -82,3 +82,11 @@ uv run exchange-simulator --strategy experiments/<id>/runs/<run-id>/strategy.py 
 ```
 
 Zástupné hodnoty nahraď skutočnými cestami. Nový výsledok zaznamenaj ako nový run alebo nadväzujúci experiment s aktuálnou verziou simulátora; staré dôkazy neprepisuj. Povýšená stratégia musí zostať samostatným submission súborom, nesmie pri behu importovať archív experimentov.
+
+| [r0-20261107-115523z-inventory-participation](r0-20261107-115523z-inventory-participation/README.md) | Plan07 inventory-participation; parent lifecycle; baseline03 pending | `experiments/r0-20261107-115523z-inventory-participation` | planned / pending | not run | — |
+
+| [r0-20261107-115523z-inventory-price-skew](r0-20261107-115523z-inventory-price-skew/README.md) | Plan07 inventory-price-skew; parent lifecycle; baseline03 pending | `experiments/r0-20261107-115523z-inventory-price-skew` | planned / pending | not run | — |
+
+| [r0-20261107-115523z-size-robustness](r0-20261107-115523z-size-robustness/README.md) | Plan07 size-robustness; parent lifecycle; baseline03 pending | `experiments/r0-20261107-115523z-size-robustness` | planned / pending | not run | — |
+
+| [r0-20261107-115523z-risk-ioc-valve](r0-20261107-115523z-risk-ioc-valve/README.md) | Plan07 risk-ioc-valve; parent lifecycle; baseline03 pending | `experiments/r0-20261107-115523z-risk-ioc-valve` | planned / pending | not run | — |
