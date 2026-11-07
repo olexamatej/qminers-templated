@@ -98,6 +98,7 @@ class InsertFairMM(BaseStrategy):
     CF_FLOOR = 0.0      # minimum skew scale at c = 0
     CF_MINC = 0.25      # lower bound on c used in the take-threshold division
     CF_TAKE_MIN = 0.0   # skip takes entirely when c is below this (0 = never skip)
+    CF_TAKE_G = 0       # take confidence scope: 0 always | 1 only while volatility-gated | 2 only while not gated
     TAKE_MAX_SPREAD = 2
     OPPQ_LO = 1
     COEF_T = None             # optional separate take forecast (same features)
@@ -305,7 +306,7 @@ class InsertFairMM(BaseStrategy):
         if self.TAKE_TH and self.unwind_id is None and spread <= self.TAKE_MAX_SPREAD \
                 and now - self.last_take >= self.TAKE_COOL_US:
             tm = self.TAKE_TH if (self.TAKE_TH_G is None or not self.gated) else self.TAKE_TH_G
-            if self.CF_MODE and self.CF_TAKE:
+            if self.CF_MODE and self.CF_TAKE and (not self.CF_TAKE_G or (self.CF_TAKE_G == 1) == self.gated):
                 c = self.cf_c
                 if c < self.CF_TAKE_MIN:
                     tm = None
