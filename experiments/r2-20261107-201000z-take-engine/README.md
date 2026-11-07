@@ -173,7 +173,7 @@ take-only-reducing (−20k), small `TAKE_MAX` (−15..−19k), `TAKE_SLIP` 1, st
 | submission | job/run_id | total | folds | penalty |
 | --- | --- | --- | --- | --- |
 | mid-way (cap100 stack on old r2ref base) | `20261107T203241687926Z-e5cfcb8357cf` | 50 035 | 12 878 / 13 575 / 9 989 / 7 987 / 5 606 | — |
-| frozen best (r2vol base) | FINAL_RUNID_PLACEHOLDER | FINAL_TOTAL_PLACEHOLDER | FINAL_FOLDS_PLACEHOLDER | FINAL_PEN_PLACEHOLDER |
+| frozen best (r2vol base) | `d8a2739fec1b4a3cbfa61984117af003` / `20261107T211853250636Z-4bd744d1c3f8` | **105 983** | 29 226 / 25 103 / 15 201 / 17 349 / 19 104 | 550 |
 
 ## Progress
 
@@ -183,4 +183,4 @@ take-only-reducing (−20k), small `TAKE_MAX` (−15..−19k), `TAKE_SLIP` 1, st
 | 2026-11-07 20:15–20:50 | Padias / metacentrum/nvidia/Qwen3.8-Flash-Next-NVFP4 / medium | Local stages 1–4 on r2ref base, 53 configs | best local 56 387 (gates off + TAKE_CAP/UNWIND 100 + oppq30 + MP45) |
 | 2026-11-07 20:35 | Padias / same | Remote mid-way (r2ref+cap100 stack) | 50 035 vs 27 174 old remote reference |
 | 2026-11-07 20:55–21:40 | Padias / same | Pivot: port to r2vol base, parity 97 133 ✓, remote stages R1–R7, 59 configs | best 105 983 (EDGE2 1.0 + TAKE_TH_INC 0.45 + OPPQ_LO 50 + CD 50 ms + K_REF 0.8) |
-| 2026-11-07 21:45 | Padias / same | Freeze + official remote record | FINAL_RESULT_PLACEHOLDER |
+| 2026-11-07 21:45 | Padias / same | Freeze + official remote record | run `20261107T211853250636Z-4bd744d1c3f8` = 105 983, exactly reproducing the sweep best |
