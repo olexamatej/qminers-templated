@@ -69,7 +69,7 @@ ID odkazuje na celý report. „Připraveno“ znamená, že existuje kód nebo 
 
 | Report | Co zkoušíme | Stav | Dosavadní výsledek |
 | --- | --- | --- | --- |
-| [Certifikovaný interval maximálního PnL](r1-20261107-125829z-certified-pnl/README.md) | Horní a dolní mez dosažitelného zisku; srovnání se současným makerem | Naplánováno | Zatím nespuštěno; report zachovává výslovnou autorizaci celosouborového oracle a rozpor v dosavadním přístupu k datům |
+| [Certifikovaný interval maximálního PnL](r1-20261107-125829z-certified-pnl/README.md) | Horní a dolní mez globálního PnL; skutečný replay makeru | Dokončeno, archivováno | **422 391 ≤ maximum ≤ 104 715 702**, otevřená mezera 104 293 311; [kalkulátor](../maximum_pnl.py), [certifikát](r1-20261107-125829z-certified-pnl/runs/03-final-native-gzip/result.json). Přesné maximum není vyřešeno; celosouborový oracle výslovně autorizován, dřívější přístup zachován v reportu. |
 | [Původní versus současný market maker](r1-20261107-125907z-legacy-mm/README.md) | Jedna objednávka na stranu versus doplňování kapacity; stejný limit ±100 | Dokončeno, archivováno | Round 1 train: 154 944 versus 245 851; rozdíl +90 907; pokuty 0; bez ladění |
 
 ## Strategie v repozitáři
