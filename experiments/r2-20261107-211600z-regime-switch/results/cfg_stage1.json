@@ -1,0 +1,183 @@
+[
+{
+"name": "parity",
+"params": {}
+},
+{
+"name": "mom_e0_th20_tk1",
+"params": {
+"VM_MODE": 1,
+"VM_EXEC": 0,
+"VM_TH": 20.0,
+"VM_TAKES": true
+}
+},
+{
+"name": "mom_e0_th20_tk0",
+"params": {
+"VM_MODE": 1,
+"VM_EXEC": 0,
+"VM_TH": 20.0,
+"VM_TAKES": false
+}
+},
+{
+"name": "mom_e0_th28_tk1",
+"params": {
+"VM_MODE": 1,
+"VM_EXEC": 0,
+"VM_TH": 28.0,
+"VM_TAKES": true
+}
+},
+{
+"name": "mom_e0_th28_tk0",
+"params": {
+"VM_MODE": 1,
+"VM_EXEC": 0,
+"VM_TH": 28.0,
+"VM_TAKES": false
+}
+},
+{
+"name": "mom_e0_th40_tk1",
+"params": {
+"VM_MODE": 1,
+"VM_EXEC": 0,
+"VM_TH": 40.0,
+"VM_TAKES": true
+}
+},
+{
+"name": "mom_e0_th40_tk0",
+"params": {
+"VM_MODE": 1,
+"VM_EXEC": 0,
+"VM_TH": 40.0,
+"VM_TAKES": false
+}
+},
+{
+"name": "mom_e1_th20_tk1",
+"params": {
+"VM_MODE": 1,
+"VM_EXEC": 1,
+"VM_TH": 20.0,
+"VM_TAKES": true
+}
+},
+{
+"name": "mom_e1_th20_tk0",
+"params": {
+"VM_MODE": 1,
+"VM_EXEC": 1,
+"VM_TH": 20.0,
+"VM_TAKES": false
+}
+},
+{
+"name": "mom_e1_th28_tk1",
+"params": {
+"VM_MODE": 1,
+"VM_EXEC": 1,
+"VM_TH": 28.0,
+"VM_TAKES": true
+}
+},
+{
+"name": "mom_e1_th28_tk0",
+"params": {
+"VM_MODE": 1,
+"VM_EXEC": 1,
+"VM_TH": 28.0,
+"VM_TAKES": false
+}
+},
+{
+"name": "mom_e1_th40_tk1",
+"params": {
+"VM_MODE": 1,
+"VM_EXEC": 1,
+"VM_TH": 40.0,
+"VM_TAKES": true
+}
+},
+{
+"name": "mom_e1_th40_tk0",
+"params": {
+"VM_MODE": 1,
+"VM_EXEC": 1,
+"VM_TH": 40.0,
+"VM_TAKES": false
+}
+},
+{
+"name": "mom_e1_w5_th18",
+"params": {
+"VM_MODE": 1,
+"VM_EXEC": 1,
+"VM_WIN_US": 5000000,
+"VM_TH": 18.0
+}
+},
+{
+"name": "mom_e1_w20_th40",
+"params": {
+"VM_MODE": 1,
+"VM_EXEC": 1,
+"VM_WIN_US": 20000000,
+"VM_TH": 40.0
+}
+},
+{
+"name": "mom_e1_th28_neu",
+"params": {
+"VM_MODE": 1,
+"VM_EXEC": 1,
+"VM_TH": 28.0,
+"VM_NEUTRAL": 1
+}
+},
+{
+"name": "mom_e0_th28_neu",
+"params": {
+"VM_MODE": 1,
+"VM_EXEC": 0,
+"VM_TH": 28.0,
+"VM_NEUTRAL": 1
+}
+},
+{
+"name": "mom_e1_th28_esc2s",
+"params": {
+"VM_MODE": 1,
+"VM_EXEC": 1,
+"VM_TH": 28.0,
+"VM_PASSIVE_US": 2000000
+}
+},
+{
+"name": "det_spread5",
+"params": {
+"RS_SPREAD": 5
+}
+},
+{
+"name": "det_hold5s",
+"params": {
+"VG_HOLD_US": 5000000
+}
+},
+{
+"name": "det_exit1.0",
+"params": {
+"RS_EXIT_TH": 1.0
+}
+},
+{
+"name": "notake_gated",
+"params": {
+"VM_TAKES": false
+}
+}
+]
