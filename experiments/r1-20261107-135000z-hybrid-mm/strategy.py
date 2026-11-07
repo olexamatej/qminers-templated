@@ -57,6 +57,9 @@ class HybridMarketMaker(BaseStrategy):
     COEF = (0.1038, 0.2379, -0.1632, -0.0889, 0.4016, 0.4870, -0.0075, -0.1505, -0.0002, -0.0020, 0.0055,
             0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
     INTERCEPT = 0.0
+    COEF2 = None              # optional second-horizon forecast on the same features
+    INTERCEPT2 = 0.0
+    FAIR_K2 = 0.0
     TRIM_EV = 50_000
     TRIM_MID = 20_000
 
@@ -73,6 +76,8 @@ class HybridMarketMaker(BaseStrategy):
     TRACK_AHEAD = False
     EDGE_INC = None           # spread-1 edge for the side that increases |inventory| (None = EDGE)
     EDGE_RED = None           # spread-1 edge for the side that reduces |inventory| (None = EDGE)
+    EDGE2_INC = None          # same for spread >= 2 (None = EDGE2)
+    EDGE2_RED = None
     QAWARE = False            # step back a touch quote that sits deep in the queue without forecast support
     AHEAD_TH = 200            # market lots ahead of our best order at the touch
     QA_PRED_TH = 0.0          # ... unless side * pred exceeds this
@@ -87,6 +92,7 @@ class HybridMarketMaker(BaseStrategy):
         self.a1 = 0
         self.unwind_id = None
         self.pred = 0.0
+        self.pred2 = 0.0
         self.last_take_us = -10**18
         # trade-flow events: parallel lists (ts, cumulative signed flow, cumulative volume), sentinel first
         self.ev_t = [-1]
@@ -193,6 +199,11 @@ class HybridMarketMaker(BaseStrategy):
         for c, xi in zip(self.COEF, x):
             if c:
                 p += c * xi
+        if self.COEF2 is not None:
+            p2 = self.INTERCEPT2
+            for c, xi in zip(self.COEF2, x):
+                p2 += c * xi
+            self.pred2 = p2
         return p, qi
 
     # ----------------------------------------------------------------- public
@@ -261,6 +272,8 @@ class HybridMarketMaker(BaseStrategy):
             fair += self.QI_SCALE * adj
         if self.FAIR_K:
             fair += self.FAIR_K * pred
+        if self.FAIR_K2:
+            fair += self.FAIR_K2 * self.pred2
         if self.INV_SKEW:
             fair -= self.INV_SKEW * self.inv
 
@@ -269,6 +282,11 @@ class HybridMarketMaker(BaseStrategy):
         if spread == 1 and (self.EDGE_INC is not None or self.EDGE_RED is not None):
             inc = self.EDGE if self.EDGE_INC is None else self.EDGE_INC
             red = self.EDGE if self.EDGE_RED is None else self.EDGE_RED
+            eb = red if self.inv < 0 else inc
+            es = red if self.inv > 0 else inc
+        elif spread > 1 and (self.EDGE2_INC is not None or self.EDGE2_RED is not None):
+            inc = self.EDGE2 if self.EDGE2_INC is None else self.EDGE2_INC
+            red = self.EDGE2 if self.EDGE2_RED is None else self.EDGE2_RED
             eb = red if self.inv < 0 else inc
             es = red if self.inv > 0 else inc
         buy = min(a1 - 1, b1 + self.MAX_IMPROVE, floor(fair - eb))
