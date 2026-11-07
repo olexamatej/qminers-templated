@@ -17,6 +17,8 @@ BLOCKS = ((TRAIN_START, 2_400_000_000),
 BOOTSTRAP_US = 60_000_000
 SEED = 20261107
 REPLICATES = 2000
+EMPTY_SENTINEL = "empty_sentinel"
+D02_POLICY = "d02_consecutive_two_sided"
 
 
 def _stats(x, y, signed_target):
@@ -83,10 +85,15 @@ def paired_summary(ofi, imbalance, target, times, block_start, *, replicates=REP
             "occupied_time_clusters": int(len(np.unique(clusters)))}
 
 
-def evaluate(points: Sequence[GridPoint], *, replicates=REPLICATES) -> dict:
+def evaluate(points: Sequence[GridPoint], *, replicates=REPLICATES,
+             ofi_policy=EMPTY_SENTINEL) -> dict:
     """Consume train grid only. No loading of tape, registry or economic suffix."""
     if not points:
         raise ValueError("D02 grid artifact is missing or empty")
+    if ofi_policy not in (EMPTY_SENTINEL, D02_POLICY):
+        raise ValueError("unknown OFI policy")
+    if ofi_policy == EMPTY_SENTINEL and any(p.ofi_valid_transitions is not None for p in points):
+        raise ValueError("D02 counters require explicit D02 OFI policy")
     times = np.array([p.grid_us for p in points], dtype=np.int64)
     if (np.any(times < TRAIN_START) or np.any(times >= TRAIN_END)
             or np.any(times % GRID_US) or np.any(np.diff(times) != GRID_US)):
@@ -110,6 +117,17 @@ def evaluate(points: Sequence[GridPoint], *, replicates=REPLICATES) -> dict:
     imbalance = np.divide(qty[:, 0]-qty[:, 1], qty.sum(axis=1),
                           out=np.zeros(len(points)), where=qty.sum(axis=1) > 0)
     available_window = np.array([False] + [p.source_us is not None for p in points[:-1]])
+    if ofi_policy == D02_POLICY:
+        for p in points:
+            if (p.event_count is None or p.ofi_valid_transitions is None
+                    or not 0 <= p.ofi_valid_transitions <= p.event_count):
+                raise ValueError("D02 policy requires valid transition and event counters")
+        events = np.array([p.event_count for p in points], dtype=np.int64)
+        transitions = np.array([p.ofi_valid_transitions for p in points], dtype=np.int64)
+        de, dv = np.diff(events), np.diff(transitions)
+        if np.any(de < 0) or np.any(dv < 0) or np.any(dv > de):
+            raise ValueError("inconsistent D02 cumulative counters")
+        available_window[1:] &= de == dv
     rows = []
     for block_index, (start, end) in enumerate(BLOCKS):
         in_block = (times >= start) & (times < end)
@@ -135,7 +153,8 @@ def evaluate(points: Sequence[GridPoint], *, replicates=REPLICATES) -> dict:
                          "missing_label_count": int((in_block & not_purged &
                                                        (~endpoint_exists | ~valid[safe_indices])).sum()),
                          "paired_count": len(index), **summary})
-    return {"schema": "s11-analysis-v1", "dataset": DATASET, "split": "train",
+    return {"schema": "s11-analysis-v2" if ofi_policy == D02_POLICY else "s11-analysis-v1",
+            "ofi_policy": ofi_policy, "dataset": DATASET, "split": "train",
             "measurement_kind": "analytical_not_pnl", "grid_us": GRID_US,
             "feature_window_us": GRID_US, "bootstrap": {
                 "cluster_us": BOOTSTRAP_US, "replicates": replicates,
