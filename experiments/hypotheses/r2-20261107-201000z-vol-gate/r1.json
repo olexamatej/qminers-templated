@@ -1,0 +1,13 @@
+{
+  "based_on_runs": [
+    "20261107T194336961708Z-30d6c3867be7"
+  ],
+  "change_reason": null,
+  "claim": "A causal trailing-volatility gate on passive quoting (RMS of 1 s-sampled mid changes; clamp the per-side entry cap and/or pull only the inventory-increasing side while IOC takes stay on) improves walk-forward PnL: locally on hb5_r2ref over the 32702.87 baseline, and as default-off overlays on hybrid_mm_hb5_r2vol over the 103573 remote team best.",
+  "created_utc": "2026-11-07T21:19:44.107640+00:00",
+  "id": "r2-20261107-201000z-vol-gate",
+  "parent": null,
+  "rationale": "HB5-R2 diagnosis: passive 5 s markout flips negative at trailing vol ~2.5 ticks while takes stay positive. Locally the gate scored 46023 vs 32702.87 (5/5 folds positive, fold-2 crash loss removed). The teammate's pull-all 10 s gate scored 97133 remote; hypothesis was that a finer side-selective gate stacks on or replaces it.",
+  "revision": 1,
+  "success_criterion": "Local: wf_sweep aggregate > 32702.87 with >=4/5 positive folds (met: 46023, 5/5). Remote: official-runner total > 103573 with params {} parity reproducing 97133 fold-for-fold (parity met; total not met - see README, negative result)."
+}
