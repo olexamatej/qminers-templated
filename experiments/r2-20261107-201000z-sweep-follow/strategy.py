@@ -1,4 +1,4 @@
-# HB5-R2 reference: strategies/hybrid_mm_hb5.py (f2747b98...) with MAX_POS 50 and PULL_TH 0.6 (selected on HB8 Round 2 walk-forward).
+# r2-20261107-201000z-sweep-follow: hb5_r2ref.py + causal sweep-continuation overlay (SWEEP_ON=0 -> identical).
 """push-1m HB5 = Track V candidate + track J/W ENTRY rule (ENTRY_U -0.2 on the reducing side while our best order
 there is not at the touch and side*pred in [-0.6, -0.1)).
 
@@ -52,6 +52,8 @@ _CANCELED = OrderStatus.CANCELED
 _REJECTED = OrderStatus.REJECTED
 _UNWIND = 9
 _TAKE = 8
+_FOLL = 7      # sweep-follow entry IOC
+_FOLLEX = 6    # sweep-follow exit IOC
 
 
 
@@ -145,6 +147,21 @@ class HybridTakeReplace(BaseStrategy):
     K_REF = 0.9
     CAL_RMIN = 0.3
     FAIR_KF = 0.0             # fair += FAIR_KF * fast
+    # ---- sweep-follow overlay (experiment r2-20261107-201000z-sweep-follow; SWEEP_ON=0 -> hb5_r2ref) ----
+    SWEEP_ON = 0              # master switch for detection + follow + pull
+    SWEEP_WIN_US = 100_000    # detection window: aggregate trades over this many us
+    SWEEP_LOTS = 200          # fire when window aggressive lots reach this ...
+    SWEEP_LVLS = 2            # ... or a single callback swept this many distinct prices
+    FOLLOW_B = 0              # follow an aggressive-buy sweep with IOC at the new ask
+    FOLLOW_S = 1              # follow an aggressive-sell sweep with IOC at the new bid
+    FOLLOW_SIZE = 20          # lots per follow (capped by the +-100 band)
+    FOLLOW_SLIP = 0           # entry IOC this many ticks through the new touch
+    FOLLOW_S1 = False         # follow only when spread == 1
+    FOLLOW_COOLDOWN_US = 2_000_000
+    HOLD_US = 2_000_000       # exit after this many us unless STOP_TICKS hits first
+    STOP_TICKS = 0            # exit early when mid moves this many ticks against entry (0 = off)
+    EXIT_SLIP = 1             # exit IOC this many ticks through the touch
+    PULL_MS = 0               # on a sweep, stop quoting the swept side for this many ms (0 = off)
 
     def __init__(self):
         super().__init__()
@@ -192,6 +209,20 @@ class HybridTakeReplace(BaseStrategy):
         self.cal_sxy = self.CAL_PRIOR_N * self.K_REF * 0.5625
         self.cal_sxx = self.CAL_PRIOR_N * 0.5625
         self.cal_r = 1.0
+        # sweep-follow state
+        self.sw_bt, self.sw_bv, self.sw_bl = [], [], []   # detection windows per side
+        self.sw_st, self.sw_sv, self.sw_sl = [], [], []
+        self.foll_dir = 0        # active follow direction (+1 long / -1 short), 0 = idle
+        self.foll_maker_adj = 0  # maker band shift by the follow position (risk position, not unwound)
+        self.foll_exit_us = 0
+        self.foll_ref_mid = 0.0
+        self.follex_id = None    # in-flight exit IOC
+        self.last_follow_us = -10**18
+        self.pull_bid_until = 0  # while now < these, do not quote that side
+        self.pull_ask_until = 0
+        self.n_follow = 0
+        self.follow_vol = 0
+        self.n_sweep = 0
 
     # ----------------------------------------------------------------- features
     def _features(self, now, b1, a1, bq, aq, bq2, aq2, nb, na, trades):
@@ -347,6 +378,8 @@ class HybridTakeReplace(BaseStrategy):
         fast = cpred
         spread = a1 - b1
         mid = (a1 + b1) * 0.5
+        if self.SWEEP_ON:
+            self._sweep_scan(now, trades, a1, b1, mid, spread)
         if self.CAL_MODE:
             self._calib(now, mid, spread, pred)
         fair = mid
@@ -400,6 +433,11 @@ class HybridTakeReplace(BaseStrategy):
                 buy = 0
             elif pred > self.PULL_TH:
                 sell = 0
+        if self.SWEEP_ON and self.PULL_MS:
+            if now < self.pull_bid_until:
+                buy = 0
+            if now < self.pull_ask_until:
+                sell = 0
         if self.QAWARE:
             if buy == b1 and pred < self.QA_PRED_TH and self._ahead(1, b1, bq) > self.AHEAD_TH:
                 buy = b1 - 1
@@ -419,7 +457,7 @@ class HybridTakeReplace(BaseStrategy):
                 buy = b1
             if sell and sell < a1 and -pred < self.IMP_TH:
                 sell = a1
-        mp = self.MAX_POS
+        mp = self._band()   # follow position shifts the maker band instead of triggering unwind
         if self.FLIP:
             h = self.LIM_HYST
             if slow > h:
@@ -448,7 +486,8 @@ class HybridTakeReplace(BaseStrategy):
         self.lim = (lb, ls)
         self.b1 = b1
         self.a1 = a1
-        if self.inv > self.MAX_POS or -self.inv > self.MAX_POS:
+        band = self._band()
+        if self.inv > band or -self.inv > band:
             self._unwind()
         if self.TAKE_SLOW_TH and self.unwind_id is None:
             if slow > self.TAKE_SLOW_TH and lb - self.inv >= self.TAKE_SLOW_GAP:
@@ -484,10 +523,117 @@ class HybridTakeReplace(BaseStrategy):
         else:
             self._side(-1, 0, a1, 1, 0)
 
+    def _band(self):
+        """Effective maker/unwind band: MAX_POS widened by the outstanding follow risk position."""
+        return self.MAX_POS + self.foll_maker_adj
+
+    def _sweep_scan(self, now, trades, a1, b1, mid, spread):
+        """Detect one-sided aggressive sweeps from market trades; pull the swept side and follow IOC."""
+        bvol = svol = 0
+        bset = None
+        sset = None
+        for t in trades:
+            if t.taker_owner != 'market':
+                continue
+            if t.book_side == 'ask':      # aggressive buy lifted asks
+                bvol += t.quantity
+                if bset is None:
+                    bset = {t.price}
+                else:
+                    bset.add(t.price)
+            else:                          # aggressive sell hit bids
+                svol += t.quantity
+                if sset is None:
+                    sset = {t.price}
+                else:
+                    sset.add(t.price)
+        cut = now - self.SWEEP_WIN_US
+        if bvol:
+            self.sw_bt.append(now)
+            self.sw_bv.append(bvol)
+            self.sw_bl.append(len(bset))
+        while self.sw_bt and self.sw_bt[0] < cut:
+            self.sw_bt.pop(0)
+            self.sw_bv.pop(0)
+            self.sw_bl.pop(0)
+        if svol:
+            self.sw_st.append(now)
+            self.sw_sv.append(svol)
+            self.sw_sl.append(len(sset))
+        while self.sw_st and self.sw_st[0] < cut:
+            self.sw_st.pop(0)
+            self.sw_sv.pop(0)
+            self.sw_sl.pop(0)
+        if self.foll_dir:
+            self._follow_exit(now, a1, b1, mid)
+        fb = bvol > 0 and (sum(self.sw_bv) >= self.SWEEP_LOTS or max(self.sw_bl) >= self.SWEEP_LVLS)
+        fs = svol > 0 and (sum(self.sw_sv) >= self.SWEEP_LOTS or max(self.sw_sl) >= self.SWEEP_LVLS)
+        if fb:
+            self.n_sweep += 1
+            self.sw_bt.clear()
+            self.sw_bv.clear()
+            self.sw_bl.clear()
+            if self.PULL_MS:
+                self.pull_ask_until = now + self.PULL_MS * 1000   # asks were swept: do not quote there
+            if self.FOLLOW_B and (not self.FOLLOW_S1 or spread == 1):
+                self._follow(1, a1 + self.FOLLOW_SLIP, now, mid, spread)
+        if fs:
+            self.n_sweep += 1
+            self.sw_st.clear()
+            self.sw_sv.clear()
+            self.sw_sl.clear()
+            if self.PULL_MS:
+                self.pull_bid_until = now + self.PULL_MS * 1000
+            if self.FOLLOW_S and (not self.FOLLOW_S1 or spread == 1):
+                self._follow(-1, b1 - self.FOLLOW_SLIP, now, mid, spread)
+
+    def _follow(self, sign, price, now, mid, spread):
+        """IOC in the sweep direction, sized inside the +-100 penalty-free band."""
+        if self.foll_dir or now - self.last_follow_us < self.FOLLOW_COOLDOWN_US:
+            return
+        if price <= 0:
+            return
+        room = 100 - sign * self.inv - max(0, sign * self.foll_maker_adj)   # stay inside the +-100 band
+        qty = self.FOLLOW_SIZE if self.FOLLOW_SIZE < room else room
+        if qty < 1:
+            return
+        oid = self.send_order(OrderRequest(side=_BUY if sign > 0 else _SELL, price=price,
+                                           quantity=qty, order_type=_IOC))
+        self.orders[oid] = [sign, price, qty, 0, _FOLL]
+        self.foll_dir = sign
+        self.foll_maker_adj = 0             # set by fills
+        self.foll_exit_us = now + self.HOLD_US
+        self.foll_ref_mid = mid
+        self.follex_id = None
+        self.last_follow_us = now
+        self.n_follow += 1
+
+    def _follow_exit(self, now, a1, b1, mid):
+        """Timer/stop-driven exit of the follow position via IOC through the touch."""
+        d = self.foll_dir
+        stop = self.STOP_TICKS and ((d > 0 and self.foll_ref_mid - mid >= self.STOP_TICKS)
+                                    or (d < 0 and mid - self.foll_ref_mid >= self.STOP_TICKS))
+        if not stop and now < self.foll_exit_us:
+            return
+        if self.follex_id is not None:
+            return
+        if self.foll_maker_adj == 0:
+            if now >= self.foll_exit_us:    # entry never filled -> idle
+                self.foll_dir = 0
+            return
+        qty = abs(self.foll_maker_adj)
+        price = (b1 - self.EXIT_SLIP) if d > 0 else (a1 + self.EXIT_SLIP)
+        if price <= 0:
+            return
+        oid = self.send_order(OrderRequest(side=_SELL if d > 0 else _BUY, price=price,
+                                           quantity=qty, order_type=_IOC))
+        self.orders[oid] = [-d, price, qty, 0, _FOLLEX]
+        self.follex_id = oid
+
     def _best(self, sign):
         bp = None
         for o in self.orders.values():
-            if o[0] != sign or o[3] == 2 or o[4] == _UNWIND or o[4] == _TAKE:
+            if o[0] != sign or o[3] == 2 or o[4] == _UNWIND or o[4] == _TAKE or o[4] == _FOLL or o[4] == _FOLLEX:
                 continue
             if bp is None or sign * (o[1] - bp) > 0:
                 bp = o[1]
@@ -618,7 +764,7 @@ class HybridTakeReplace(BaseStrategy):
 
     def _guard(self, sign):
         """After a fill, cancel the newest same-side quotes until the worst case fits the band."""
-        room = self.MAX_POS - sign * self.inv
+        room = self._band() - sign * self.inv
         live = []
         expo = 0
         for oid, o in self.orders.items():
@@ -636,7 +782,7 @@ class HybridTakeReplace(BaseStrategy):
 
     def _cancel_all(self):
         for oid, o in self.orders.items():
-            if o[3] != 2 and o[4] != _UNWIND and o[4] != _TAKE:
+            if o[3] != 2 and o[4] != _UNWIND and o[4] != _TAKE and o[4] != _FOLL and o[4] != _FOLLEX:
                 self.cancel_order(oid)
                 o[3] = 2
                 self.n_cancel += 1
@@ -644,7 +790,7 @@ class HybridTakeReplace(BaseStrategy):
     def _unwind(self):
         if self.unwind_id is not None or not self.b1:
             return
-        excess = (self.inv if self.inv > 0 else -self.inv) - self.MAX_POS
+        excess = (self.inv if self.inv > 0 else -self.inv) - self._band()
         if excess <= 0:
             return
         if self.inv > 0:
@@ -673,12 +819,21 @@ class HybridTakeReplace(BaseStrategy):
             self.inv += o[0] * event.filled_quantity
             if o[4] == _TAKE:
                 self.take_vol += event.filled_quantity
+            if o[4] == _FOLL or o[4] == _FOLLEX:
+                # band restoration: entry o[0] = +P sign, exit o[0] = -P sign, so the same formula unwinds it
+                self.foll_maker_adj -= o[0] * event.filled_quantity
+                if o[4] == _FOLL:
+                    self.follow_vol += event.filled_quantity
             o[2] = event.remaining_quantity
             if status is _FILLED:
                 del self.orders[oid]
                 if oid == self.unwind_id:
                     self.unwind_id = None
-            if self.inv > self.MAX_POS or -self.inv > self.MAX_POS:
+                if oid == self.follex_id:
+                    self.follex_id = None
+                    if self.foll_maker_adj == 0:
+                        self.foll_dir = 0
+            if self.inv > self._band() or -self.inv > self._band():
                 self._unwind()
             if self.FILL_GUARD:
                 self._guard(o[0])
@@ -692,13 +847,18 @@ class HybridTakeReplace(BaseStrategy):
             del self.orders[oid]
             if oid == self.unwind_id:
                 self.unwind_id = None
+            if oid == self.follex_id:
+                self.follex_id = None      # partial exit; retried on the next callback
         elif status is _REJECTED:
             if o[3] != 1:
                 del self.orders[oid]
                 if oid == self.unwind_id:
                     self.unwind_id = None
+                if oid == self.follex_id:
+                    self.follex_id = None
 
     def stats(self):
         return {'sent': self.n_sent, 'cancels': self.n_cancel, 'unwinds': self.n_unwind,
-                'takes': self.n_take, 'take_vol': self.take_vol,
+                'takes': self.n_take, 'take_vol': self.take_vol, 'sweeps': self.n_sweep,
+                'follows': self.n_follow, 'follow_vol': self.follow_vol,
                 'open_orders': len(self.orders), 'inventory': self.inv, 'cal_r': round(self.cal_r, 3)}
