@@ -51,3 +51,11 @@ Not run. Report byl sepsán před měřením.
 | UTC / pokus | Člen / model / effort | Akce | Výsledek |
 | --- | --- | --- | --- |
 | 2026-11-07 / registrace | Dominik Huml / gpt-6.1-sol / medium | Pevný pětičlenný grid, dva vnější prefixy a shodné finální fity | not run |
+
+### Doplňková ablace množství fit dat, před outer výsledky
+
+Před přečtením výsledků prvního outer okna přidáváme dvě předem pevné kontroly k otázce „víc dat pro fit“: na [60,80) minutách baseline FAIR_K=.75 s fitem 22.5 min proti 60 min; na [80,100) s fitem 60 min proti 80 min. Policy i účet shodné, mění se pouze trénovací prefix. Jde o doplňkovou diagnostiku, nemění primární kritérium ani výběr variant. Finální 100min fit nemá další veřejné budoucí okno pro takovou kontrolu.
+
+### Limity identifikace
+
+FAIR_K mění jen pasivní fair-value posun při spreadu 1; FAIR_K_S2=.3, takes a další použití forecastu zůstávají aktivní i při FAIR_K=0. Není to ablace odstranění forecastu ani široká optimalizace celé policy. Resubstituce skóruje celý prefix s jedním účtem, walk-forward jeho posledních 62.5 % s resetovanými účty/refity. Srovnáváme tyto praktické výběrové postupy jako celek; neizolujeme jen efekt budoucích vah od délky a resetů. Dvě následující okna jednoho již prozkoumaného trhu nemohou určit statisticky spolehlivého vítěze pro private. Zpětný výsledek modelu fitnutého na všech 100 minutách přímo neověříme na budoucích veřejných datech, která nemáme.
