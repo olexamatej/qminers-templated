@@ -1,0 +1,86 @@
+[
+{
+"name": "ts_k400_m25_d0_tx_t1_u500000",
+"params": {
+"TS_MODE": 1,
+"TS_K": 400,
+"TS_MIN": 25,
+"TS_DEPTH_FRAC": 0.0,
+"TX_MODE": 1,
+"TX_TICKS": 1,
+"TX_US": 500000
+}
+},
+{
+"name": "ts_k400_m25_d0_tx_t2_u500000",
+"params": {
+"TS_MODE": 1,
+"TS_K": 400,
+"TS_MIN": 25,
+"TS_DEPTH_FRAC": 0.0,
+"TX_MODE": 1,
+"TX_TICKS": 2,
+"TX_US": 500000
+}
+},
+{
+"name": "ts_k400_m25_d0_tx_t1_u200000",
+"params": {
+"TS_MODE": 1,
+"TS_K": 400,
+"TS_MIN": 25,
+"TS_DEPTH_FRAC": 0.0,
+"TX_MODE": 1,
+"TX_TICKS": 1,
+"TX_US": 200000
+}
+},
+{
+"name": "ts_k400_m25_d0_tx_t3_u500000",
+"params": {
+"TS_MODE": 1,
+"TS_K": 400,
+"TS_MIN": 25,
+"TS_DEPTH_FRAC": 0.0,
+"TX_MODE": 1,
+"TX_TICKS": 3,
+"TX_US": 500000
+}
+},
+{
+"name": "ts_k800_m25_d0",
+"params": {
+"TS_MODE": 1,
+"TS_K": 800,
+"TS_MIN": 25,
+"TS_DEPTH_FRAC": 0.0
+}
+},
+{
+"name": "ts_k400_m50_d0",
+"params": {
+"TS_MODE": 1,
+"TS_K": 400,
+"TS_MIN": 50,
+"TS_DEPTH_FRAC": 0.0
+}
+},
+{
+"name": "ts_k400_m100_d0",
+"params": {
+"TS_MODE": 1,
+"TS_K": 400,
+"TS_MIN": 100,
+"TS_DEPTH_FRAC": 0.0
+}
+},
+{
+"name": "ts_k400_m25_d1.0",
+"params": {
+"TS_MODE": 1,
+"TS_K": 400,
+"TS_MIN": 25,
+"TS_DEPTH_FRAC": 1.0
+}
+}
+]
