@@ -7,7 +7,7 @@ class PassiveMaker(BaseStrategy):
     def __init__(self):
         super().__init__()
         self.hard_cap = 90
-        self.soft_cap = 0  # zero disables participation skew
+        self.soft_cap = 25  # preregistered participation gate
         self.quantity = 1
         self.inventory = 0
         self.cash = 0
