@@ -14,6 +14,9 @@ Prítomnosť v tomto adresári sama osebe neznamená overený prínos. Nové pov
 | --- | --- | --- | --- |
 | [TemplateStrategy](../strategies/template_strategy.py) | Starter: prázdne callbacky, neposiela objednávky; nulová baseline | Ověřeno na třech zamknutých blocích aktuální pásky: cash/pozice/PnL/penalty/fills 0; pouze kontrola infrastruktury | [Tracker smoke](r0-20261107-112900z-tracker-smoke/README.md) |
 | [TrendFollowerStrategy](../strategies/trend_follower.py) | Starter: čistý tok obchodov → jednolotový IOC v smere toku, striedanie strán | **Známa chyba:** po `CANCELED`/`REJECTED` neuvoľní príznak in-flight; [zdrojový rozpor s prezentáciou](../CORE_KNOWLEDGE.md). Bez uloženého merania v tomto archíve; nie overená stratégia | Starter, bez experimentu |
+| [MarketMakerStrategy](../strategies/market_maker.py) | Pasívny maker: jedna LIMIT kotácia na stranu/úroveň pri touch, inventory skew, worst-case limit 95 | Round 1 validation 80 605 (predošlé defaulty 52 776), penalty 0; validation čiastočne exponovaná, test neotvorený | [mm-capacity](r1-20261107-123500z-mm-capacity/README.md) |
+| [ASMarketMakerStrategy](../strategies/as_market_maker.py) | Avellaneda–Stoikov + EWMA volatilita + markout gate (port z my-quant) | Round 1 train 6 756 pri defaultoch; bez reportu, neoverená | bez experimentu |
+| [SignalTakerStrategy](../strategies/signal_taker.py) | Cost-gated IOC taker (mean reversion / momentum / microprice) | Round 1 train 600 (61 fills); bez reportu, neoverená | bez experimentu |
 
 Táto počiatočná inventúra pokrýva stratégie trackované na `d489cd6`. Cudzie necommitnuté súbory neboli prevzaté. Pri pridaní ďalšieho `strategies/*.py` doplň riadok, aj keď jeho dôkazy sú zatiaľ neznáme.
 
@@ -24,6 +27,7 @@ První registrovaný pokus níže ověřuje infrastrukturu; nehledá obchodní v
 | ID / report | Metóda a parent / baseline | Vetva / kód | Stav / rozhodnutie | Výsledok a dôkazy | Povýšená stratégia |
 | --- | --- | --- | --- | --- | --- |
 | [r0-20261107-112900z-tracker-smoke](r0-20261107-112900z-tracker-smoke/README.md) | Nulová strategie; baseline: starter TemplateStrategy | `experiments/r0-20261107-112900z-tracker-smoke`; [kód](r0-20261107-112900z-tracker-smoke/strategy.py) | completed / archive | Train/validation/check: účet 0, 2 000 000 eventů; run důkazy v reportu; bez unseen tvrzení | — |
+| [r1-20261107-123500z-mm-capacity](r1-20261107-123500z-mm-capacity/README.md) | Väčšie využitie inventory budgetu (95 lotov, 2 úrovne, soft 80, skew 0.01); parent: market_maker `d0de030`; baseline: C001 (pôvodné defaulty) | `feat/market-making-strategies`; [kód](r1-20261107-123500z-mm-capacity/strategy.py) | completed / promote | Validation 80 605 vs 52 776 (+53 %), train 147 964 vs 101 339, penalty 0; [runs v reporte](r1-20261107-123500z-mm-capacity/README.md#3-results) | [market_maker.py](../strategies/market_maker.py) |
 
 Pre nový riadok použi tento formát a nahraď všetky zástupné hodnoty:
 

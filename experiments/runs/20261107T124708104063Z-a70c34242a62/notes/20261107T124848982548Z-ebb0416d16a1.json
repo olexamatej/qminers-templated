@@ -1,0 +1,6 @@
+{
+  "conclusion": "supported",
+  "created_utc": "2026-11-07T12:48:48.982504+00:00",
+  "run": "20261107T124708104063Z-a70c34242a62",
+  "text": "C002 validation 80605 vs C001 52776 (1.53x, criterion 1.3x), penalty 0, PnL/s 26.9 vs train 24.7 (within 25%). Validation was already scored for 6 configs with tools/compare.py before registration, so it is not a clean holdout. Promoted as new market_maker defaults; test split not opened."
+}

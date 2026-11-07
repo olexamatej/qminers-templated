@@ -24,7 +24,7 @@ fills at once the position never crosses the ±100 penalty wall.
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from simulator.models import (
     BookOrderView,
@@ -43,18 +43,20 @@ from simulator.strategy import BaseStrategy
 class MarketMakerParams:
     """Tunable knobs; `tools/compare.py --set name=value` overrides them without editing the file.
 
-    Defaults were tuned on the first half of the recorded `data/sample.csv` and held up on
-    the second half (PnL ~71k in each). Larger `quote_size` buys PnL with inventory: at 60
-    the 95th-percentile |inventory| is ~57, still capped by `hard_limit` below the penalty.
+    Defaults come from experiment r1-20261107-123500z-mm-capacity: tuned on the Round 1 train
+    split, confirmed on validation (80.6k vs 52.8k for the previous defaults, no penalty).
+    They use the whole inventory budget: |inventory| often sits at `hard_limit`, which by
+    construction stays below the ±100 penalty. Previous defaults: quote_size 60,
+    inventory_skew 0.05, levels 1, soft_limit 50.
     """
 
-    quote_size: int = 60
+    quote_size: int = 95
     # Minimum distance in ticks between the fair value and each quote.
     edge: float = 0.25
     # Never improve the market's own touch by more than this many ticks (0: join it).
     max_improve: int = 0
     # Ticks of fair-value shift per lot held (sign opposes the inventory).
-    inventory_skew: float = 0.05
+    inventory_skew: float = 0.01
     # Ticks of fair-value shift per lot of decayed net taker flow.
     flow_skew: float = 0.0
     flow_halflife_s: float = 0.6
@@ -70,14 +72,14 @@ class MarketMakerParams:
     # Cancel a shrunk quote (to be replaced at full size) once the imbalance no longer threatens it.
     regrow: bool = False
     # Stop quoting the side that would grow |inventory| beyond this.
-    soft_limit: int = 50
+    soft_limit: int = 80
     # Inventory plus all open orders on a side never exceeds this.
     hard_limit: int = 95
     # Leave a resting quote alone unless its target moved by at least this many ticks.
     requote_ticks: int = 1
     # Price levels quoted per side, each `quote_size` (inner levels get headroom first),
     # `level_step` ticks apart.
-    levels: int = 1
+    levels: int = 2
     level_step: int = 1
     # When |inventory| exceeds `flatten_above`, send an IOC at the opposite touch back to `flatten_to`.
     flatten_above: int = 1000
@@ -103,9 +105,10 @@ _SIGN = {Side.BUY: 1, Side.SELL: -1}
 class MarketMakerStrategy(BaseStrategy):
     """Quote both sides around a skewed fair value, one working order per side and level."""
 
-    def __init__(self) -> None:
+    def __init__(self, **overrides: int | float | bool) -> None:
+        """No arguments in submission; keyword overrides of `MarketMakerParams` for `experiment.py` candidates."""
         super().__init__()
-        self.params = MarketMakerParams()
+        self.params = replace(MarketMakerParams(), **overrides)
         self._inventory = 0
         self._orders: dict[str, _OpenOrder] = {}
         self._quote: dict[tuple[Side, int], str] = {}
