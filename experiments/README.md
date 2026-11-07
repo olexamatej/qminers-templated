@@ -5,6 +5,7 @@ Tady najdeš, co jsme zkoušeli, co vyšlo a co zatím čeká na měření. Kaž
 ## Co zatím víme
 
 - [InventoryMarketMaker](r1-20261107-123100z-inventory-mm-audit/README.md) vydělal na trénovací části Round 1 **245 851**, bez pokut. Všech šest časových bloků skončilo v plusu. Varianta s limitem pozice 20 vydělala 87 906, varianta s posunem kotací `skew0.02` vydělala 130 019. [Srovnání běhů](r1-20261107-123100z-inventory-mm-audit/compare-train.md).
+- [Porovnání původního a současného market makera](r1-20261107-125907z-legacy-mm/README.md): původní strategie vydělala na Round 1 train **154 944**, současná **245 851** (+58,67 %). Obě bez pokut, se stejným limitem pozice ±100. Současná varianta drží větší pozici; nejde o nezávislé ověření.
 - [MarketMakerStrategy s plným využitím limitu pozice](r1-20261107-123500z-mm-capacity/README.md) vydělal na trénovací části **178 899**, předchozí nastavení 122 225, bez pokut, všech šest bloků v plusu. Zůstává pod InventoryMarketMaker. Nejvíc pomohla větší velikost a druhá cenová úroveň. Stahování nebo zmenšování kotací podle poměru objemů zisk snižovalo, protože ztrácí místo ve frontě.
 - [Základní pasivní kotování T18](r1-20261107-121500z-t18/README.md) vydělalo na trénovacích datech 2 836. Největší propad byl 532, pokuty 0, limit pozice 20.
 - [Strategie bez obchodů T17](r1-20261107-121500z-t17/README.md) skončila podle očekávání na nule. Ověřuje spouštění a účtování simulátoru.
@@ -64,6 +65,13 @@ ID odkazuje na celý report. „Připraveno“ znamená, že existuje kód nebo 
 | [R30](r1-20261107-121500z-r30/README.md) | Stabilita výsledku v čase | Připraveno, čeká na měření | Kontroly přípravy prošly; výsledek na tržních datech zatím nezměřen |
 | [R31](r1-20261107-121500z-r31/README.md) | Srovnání s náhodným filtrem | Naplánováno, zatím nespuštěno | Zatím nespuštěno |
 | [R32](r1-20261107-121500z-r32/README.md) | Přínos jednotlivých částí strategie | Naplánováno, zatím nespuštěno | Zatím nespuštěno |
+
+## Další experimenty Round 1
+
+| Report | Co zkoušíme | Stav | Dosavadní výsledek |
+| --- | --- | --- | --- |
+| [Certifikovaný interval maximálního PnL](r1-20261107-125829z-certified-pnl/README.md) | Horní a dolní mez dosažitelného zisku; srovnání se současným makerem | Naplánováno | Zatím nespuštěno; report zachovává výslovnou autorizaci celosouborového oracle a rozpor v dosavadním přístupu k datům |
+| [Původní versus současný market maker](r1-20261107-125907z-legacy-mm/README.md) | Jedna objednávka na stranu versus doplňování kapacity; stejný limit ±100 | Dokončeno, archivováno | Round 1 train: 154 944 versus 245 851; rozdíl +90 907; pokuty 0; bez ladění |
 | [mm-capacity](r1-20261107-123500z-mm-capacity/README.md) | Větší objednávky, druhá cenová úroveň a slabší posun podle pozice v MarketMakerStrategy | Dokončeno, převedeno do `strategies/market_maker.py` | Trénovací data: zisk 178 899 proti 122 225, pokuta 0, 6/6 bloků; InventoryMarketMaker na stejných datech 245 851 |
 
 ## Strategie v repozitáři
@@ -120,6 +128,7 @@ Nový výsledek patří do nového běhu nebo navazujícího experimentu. Strate
 ## Starší podklady
 
 - [Kontrola runneru na nulové strategii](r0-20261107-112900z-tracker-smoke/README.md): 2 000 000 událostí, nulový výsledek na tehdejších blocích. Dokončeno a archivováno.
+- [Historický výzkum market makera](../research/LEGACY_MARKET_MAKER.md): původní kód, alternativy, všechna uložená měření a diagnostika fillů na starém vzorku; tyto výsledky nejsou Round 1.
 - [Audit původních syntetických dat](../research/sample_audit_20261107/REPORT.cs.md).
 - [Opětovná kontrola nahrazeného datasetu](../research/data_recheck_20261107/REPORT.cs.md).
 
