@@ -230,8 +230,10 @@ def run(plan_path, window_name, strategy, runs, *, timeout=900, diagnostic=False
 def compare(baseline, candidate):
     a, b = [json.loads((Path(p)/"provenance.json").read_text()) for p in (baseline,candidate)]
     for key in ("data", "prefix", "window", "endpoint", "settings", "simulator_commit", "simulator_sha256", "lock_sha256"):
-        if a[key] != b[key]:
+        if a.get(key) != b.get(key):
             raise ValueError("Unmatched comparison: "+key)
+    if (Path(baseline)/"code.diff").read_bytes() != (Path(candidate)/"code.diff").read_bytes():
+        raise ValueError("Unmatched engine diff")
     x, y = summarize(baseline), summarize(candidate)
     return dict(baseline=x, candidate=y, delta_pnl=y["pnl"]-x["pnl"])
 
