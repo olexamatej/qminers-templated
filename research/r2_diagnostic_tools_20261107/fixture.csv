@@ -1,0 +1,4 @@
+timestamp_us,price,taker_side,quantity,taker_order_id,maker_order_id,taker_owner,maker_owner
+1000000,10,B,100,u1,m1,user,market
+3000000,12,B,200,m2,u2,market,user
+6000000,11,B,100,u3,m3,user,market
