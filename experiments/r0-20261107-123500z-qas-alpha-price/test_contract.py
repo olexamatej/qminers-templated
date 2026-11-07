@@ -328,7 +328,7 @@ class QuoteTests(unittest.TestCase):
 
 if __name__ == '__main__':
     import sys
-    suite = unittest.defaultTestLoader.loadTestsFromTestCase(LifecycleTests)
+    suite = unittest.defaultTestLoader.loadTestsFromModule(sys.modules[__name__])
     result = unittest.TextTestRunner(verbosity=2).run(suite)
     # Optional output path is provided by the evidence runner, outside runtime strategy.
     if len(sys.argv) > 1:
