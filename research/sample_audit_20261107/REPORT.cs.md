@@ -1,5 +1,7 @@
 # Audit dostupných dat — 7. listopadu 2026
 
+[Interaktivní HTML přehled](overview.html) · jednodušší shrnutí, grafy a přepínače latence/nákladů.
+
 **V projektu je pouze syntetický starter. Jeho záměrný post-trade trend lze využít i v pozdějších časových blocích, ale nic zde nedokládá přenos na playground, round nebo soukromá skórovací data.** Největší praktický přínos auditu je ověřená interpretace eventů a odhalení časového zkreslení při rekonstrukci knihy.
 
 ## Doporučení pro tým, v pořadí priority
