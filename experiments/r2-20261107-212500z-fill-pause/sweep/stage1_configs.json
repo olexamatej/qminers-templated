@@ -1,0 +1,316 @@
+[
+{
+"name": "m1_t1_w200_c1000",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 1,
+"FP_WIN_US": 200000,
+"FP_COOL_US": 1000000,
+"FP_TICKS": 1
+}
+},
+{
+"name": "m1_t1_w200_c2000",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 1,
+"FP_WIN_US": 200000,
+"FP_COOL_US": 2000000,
+"FP_TICKS": 1
+}
+},
+{
+"name": "m1_t1_w500_c1000",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 1,
+"FP_WIN_US": 500000,
+"FP_COOL_US": 1000000,
+"FP_TICKS": 1
+}
+},
+{
+"name": "m1_t1_w500_c2000",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 1,
+"FP_WIN_US": 500000,
+"FP_COOL_US": 2000000,
+"FP_TICKS": 1
+}
+},
+{
+"name": "m1_t1_w1000_c1000",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 1,
+"FP_WIN_US": 1000000,
+"FP_COOL_US": 1000000,
+"FP_TICKS": 1
+}
+},
+{
+"name": "m1_t1_w1000_c2000",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 1,
+"FP_WIN_US": 1000000,
+"FP_COOL_US": 2000000,
+"FP_TICKS": 1
+}
+},
+{
+"name": "m1_t2_w200_c1000",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 1,
+"FP_WIN_US": 200000,
+"FP_COOL_US": 1000000,
+"FP_TICKS": 2
+}
+},
+{
+"name": "m1_t2_w200_c2000",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 1,
+"FP_WIN_US": 200000,
+"FP_COOL_US": 2000000,
+"FP_TICKS": 2
+}
+},
+{
+"name": "m1_t2_w500_c1000",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 1,
+"FP_WIN_US": 500000,
+"FP_COOL_US": 1000000,
+"FP_TICKS": 2
+}
+},
+{
+"name": "m1_t2_w500_c2000",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 1,
+"FP_WIN_US": 500000,
+"FP_COOL_US": 2000000,
+"FP_TICKS": 2
+}
+},
+{
+"name": "m1_t2_w1000_c1000",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 1,
+"FP_WIN_US": 1000000,
+"FP_COOL_US": 1000000,
+"FP_TICKS": 2
+}
+},
+{
+"name": "m1_t2_w1000_c2000",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 1,
+"FP_WIN_US": 1000000,
+"FP_COOL_US": 2000000,
+"FP_TICKS": 2
+}
+},
+{
+"name": "m1_t3_w200_c1000",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 1,
+"FP_WIN_US": 200000,
+"FP_COOL_US": 1000000,
+"FP_TICKS": 3
+}
+},
+{
+"name": "m1_t3_w200_c2000",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 1,
+"FP_WIN_US": 200000,
+"FP_COOL_US": 2000000,
+"FP_TICKS": 3
+}
+},
+{
+"name": "m1_t3_w500_c1000",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 1,
+"FP_WIN_US": 500000,
+"FP_COOL_US": 1000000,
+"FP_TICKS": 3
+}
+},
+{
+"name": "m1_t3_w500_c2000",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 1,
+"FP_WIN_US": 500000,
+"FP_COOL_US": 2000000,
+"FP_TICKS": 3
+}
+},
+{
+"name": "m1_t3_w1000_c1000",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 1,
+"FP_WIN_US": 1000000,
+"FP_COOL_US": 1000000,
+"FP_TICKS": 3
+}
+},
+{
+"name": "m1_t3_w1000_c2000",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 1,
+"FP_WIN_US": 1000000,
+"FP_COOL_US": 2000000,
+"FP_TICKS": 3
+}
+},
+{
+"name": "m1_t1_w500_c500",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 1,
+"FP_WIN_US": 500000,
+"FP_COOL_US": 500000,
+"FP_TICKS": 1
+}
+},
+{
+"name": "m1_t1_w500_c5000",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 1,
+"FP_WIN_US": 500000,
+"FP_COOL_US": 5000000,
+"FP_TICKS": 1
+}
+},
+{
+"name": "m2_t0_w200_c500",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 2,
+"FP_WIN_US": 200000,
+"FP_COOL_US": 500000
+}
+},
+{
+"name": "m2_t0_w200_c2000",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 2,
+"FP_WIN_US": 200000,
+"FP_COOL_US": 2000000
+}
+},
+{
+"name": "m2_t0_w500_c1000",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 2,
+"FP_WIN_US": 500000,
+"FP_COOL_US": 1000000
+}
+},
+{
+"name": "m2_t0_w500_c5000",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 2,
+"FP_WIN_US": 500000,
+"FP_COOL_US": 5000000
+}
+},
+{
+"name": "m2_t0_w1000_c1000",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 2,
+"FP_WIN_US": 1000000,
+"FP_COOL_US": 1000000
+}
+},
+{
+"name": "m2_t0_w1000_c2000",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 2,
+"FP_WIN_US": 1000000,
+"FP_COOL_US": 2000000
+}
+},
+{
+"name": "m3_t1_w200_c1000",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 3,
+"FP_WIN_US": 200000,
+"FP_COOL_US": 1000000,
+"FP_TICKS": 1
+}
+},
+{
+"name": "m3_t1_w500_c1000",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 3,
+"FP_WIN_US": 500000,
+"FP_COOL_US": 1000000,
+"FP_TICKS": 1
+}
+},
+{
+"name": "m3_t1_w1000_c1000",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 3,
+"FP_WIN_US": 1000000,
+"FP_COOL_US": 1000000,
+"FP_TICKS": 1
+}
+},
+{
+"name": "m3_t2_w200_c2000",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 3,
+"FP_WIN_US": 200000,
+"FP_COOL_US": 2000000,
+"FP_TICKS": 2
+}
+},
+{
+"name": "m3_t2_w500_c2000",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 3,
+"FP_WIN_US": 500000,
+"FP_COOL_US": 2000000,
+"FP_TICKS": 2
+}
+},
+{
+"name": "m3_t2_w1000_c2000",
+"params": {
+"EDGE2": 1.0,
+"FP_MODE": 3,
+"FP_WIN_US": 1000000,
+"FP_COOL_US": 2000000,
+"FP_TICKS": 2
+}
+}
+]
