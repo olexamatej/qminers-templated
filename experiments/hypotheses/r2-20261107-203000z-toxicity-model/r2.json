@@ -1,0 +1,14 @@
+{
+  "based_on_runs": [
+    "20261107T200914766696Z-cacbe697918a",
+    "20261107T200419379116Z-856547763c07"
+  ],
+  "change_reason": "Before any TOX/RIOC measurement: concurrent campaign reported static spread>=2 baselines (A = TSL0+EDGE2 1.5 54420.87 run 283e0ac760ad; MAX_IMPROVE 0 56524.41; C = A+VOL21 83142.00 run f4362ab1a83e, all R2 refit, same plan). Toxicity could merely rediscover the spread>=2 / improve-inside effect, so add control feature s2 and secondary comparisons.",
+  "claim": "A causal multivariate toxicity model of passive fills (market-proxy label, refit on each fold's expanding prefix) selects quote-widening states better than the single-variable VOL21 flag and carries information beyond the static spread>=2 / improve-inside effect; IOC reduction in high vol beats waiting for toxic passive reducing fills.",
+  "created_utc": "2026-11-07T20:39:08.929438+00:00",
+  "id": "r2-20261107-203000z-toxicity-model",
+  "parent": "r2-20261107-203000z-toxicity-model-r1",
+  "rationale": "As r1, plus 8th feature s2 = 1[spread>=2] (control; its coefficient vs pv10 reported per fold). Settings unchanged: TOX-A, TOX-B, RIOC (README D1/D2).",
+  "revision": 2,
+  "success_criterion": "Primary (unchanged): vs TSL0+VOL21 refit 75271.16 (cacbe697918a): higher total, >=3/5 paired fold wins, worst fold >= 9823, total penalty <= 1009; else archive. Secondary, interpretation only (no selection): TOX 'carries information beyond static spread state' only if TOX-A total > max(A 54420.87, MAX_IMPROVE0 56524.41) and TOX-A wins >=3/5 paired folds vs MAX_IMPROVE0; otherwise any TOX gain over TSL0 is attributed to spread state/widening volume. All runs also reported vs TSL0 31497.52 and C 83142.00. No promotion/submission; validation/test stay closed."
+}

@@ -80,6 +80,14 @@ Nejdřív read-only přezkum, zda/jak byly `FLIP`, `LIM_K`, `LIM0`, `LIM_HYST`, 
 
 Párový rozdíl PnL VOL21−TSL0 po 30 s a 60 s blocích uvnitř foldů z `pnl.csv` receiptů (1 s vzorky), koncentrace (kolik top bloků nese 50 %/100 % zisku, total po odstranění top-5), fold-stratifikovaný kruhový blokový bootstrap (bloky 60 s), leave-one-fold-out. Kontroly: VOL21 − RAND20 (objemově srovnatelné), VOL_RED − TSL0. Popisné; bootstrap uvnitř foldů nepokrývá nejistotu mezi režimy.
 
+### Doplnění před měřením — revize 2 (20:41 UTC, žádný TOX/RIOC běh ještě neproběhl)
+
+Souběžná kampaň (lead `research/r2-information-first` b3ffc1c) hlásí statické baseline na stejném refit plánu: **A** = TSL0+EDGE2 1.5 (`…283e0ac760ad`, 54420.87, ~52 % zisku VOL21), **MAX_IMPROVE 0** (`tsl0_noimp.py`, 56524.41, +25027 vs TSL0, pomáhá i F4/F5), **C** = A+VOL21 (`…f4362ab1a83e`, 83142.00; C−A neprošlo jejich out-of-discovery kritériem). Toxicita by tedy mohla jen znovu objevovat efekt spread≥2 / zlepšování uvnitř spreadu. Proto ([hypothesis-r2.json](hypothesis-r2.json)):
+
+- 8. rys `s2` = 1[spread ≥ 2] (kontrola; poměr koeficientů `s2` vs `pv10` se reportuje per fold). Zlepšování uvnitř spreadu nemůže být rysem market-only labelu (hypotetický maker stojí na touchi) — měří se jen v rozkladu fillů (Opus-B).
+- Primární kritérium beze změny (vs TSL0+VOL21). Sekundární, jen interpretace: TOX nese informaci nad statický spread efekt jen pokud TOX-A > max(A, MAX_IMPROVE 0) a ≥3/5 párových výher vs MAX_IMPROVE 0. Všechny běhy se reportují i vs TSL0 a C.
+- D4: blokovou robustnost už úplněji provedl Opus C souběžné kampaně (`research/r2_opus_c_evidence_20261107/` v jejich větvi; autokorelace 60 s bloků 0.40, Bonferroni, F4–F5 VOL21−TSL0 −865 [−6.3k, +5.5k]). Moje čísla výše s nimi souhlasí v totalech a foldech; dále je nepočítám a odkazuji na ně. Navíc přidávám jen 30 s variantu a „bez top-5 bloků“.
+
 ## 2. Mechanismus (navrženo, zatím neověřeno)
 
 Viz D1–D3. Tox fitter a strategie jsou kauzální: fit jen z prefixu před foldem, online rysy jen z minulých callbacků; strategie zůstává jeden soubor s numpy-free online výpočtem a koeficienty dodanými fit adapterem (pro submission by se koeficienty zafixovaly z celého R2 train).

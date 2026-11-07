@@ -50,7 +50,7 @@
       "task": "node:delegated-task:command%3Amcp%3Adedb9f01-d702-4b8d-aedf-45d34b7fdf00%3Adelegate-task%3A7f48115f-4688-45be-bfe5-556dffd4c921",
       "model": "claude-opus-5-5",
       "effort": "xhigh",
-      "owns": "D4 VOL21 robustness falsification",
+      "owns": "redirected 20:40: spread>=2/improve-inside vs toxicity confound decomposition on refit logs (D4 blocks reused from concurrent Opus C)",
       "status": "running"
     },
     "Luna-D3": {
@@ -65,7 +65,7 @@
       "model": "gpt-6-luna",
       "effort": "xhigh",
       "owns": "tidy table of all R2 WF runs (multiple comparisons)",
-      "status": "running"
+      "status": "cancelled: duplicates concurrent Opus C receipts.json"
     }
   }
 }
