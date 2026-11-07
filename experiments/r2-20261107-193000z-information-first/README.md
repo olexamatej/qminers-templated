@@ -65,3 +65,7 @@ not run při registraci.
 | UTC | Člen / model / effort | Akce | Výsledek |
 | --- | --- | --- | --- |
 | 2026-11-07 19:30 | Dominik Huml / claude-opus-5-5 / high | Registrace, graf hypotéz | not run |
+
+### Doplněné kritérium pro TSL0+CAL0, zapsané před přečtením výsledku (2026-11-07 20:02 UTC)
+
+Běh revize 3 byl spuštěn 20:00 UTC; výsledek jsem před zapsáním tohoto odstavce nečetl. Na pokyn rodičovského vlákna platí navíc interakční kritérium vůči TSL0 (`20261107T195628249786Z-b97c04caa0f2`): total > 27052.35, nejhorší fold ≥ −20411.65, max sampled fold DD ≤ 36736.65 a penalta ≤ 545.13. Risk ceiling je záměrně penalta původního HB5, ne přísnější penalta TSL0 (371.65). Jinak odložit. Výsledek je vývojová selekce na exponovaném R2 train; bez promotion a bez holdout tvrzení.
