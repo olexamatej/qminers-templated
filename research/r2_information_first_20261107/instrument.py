@@ -35,21 +35,26 @@ def instrumented(path):
     class Instr(base):
         def __init__(self):
             super().__init__()
-            self.r_book = array('d')    # t, b1, a1, inv, our best bid, our best ask (0 = none)
+            self.r_book = array('d')    # t, b1, a1, inv, best bid/ask excl. cancel-sent, best bid/ask incl. cancel-sent
             self.r_fill = array('d')    # t, sign, price, qty, kind, inv_before, pred, b1, a1
 
         def on_order_book_change(self, snapshot, trades):
             super().on_order_book_change(snapshot, trades)
-            ob = oa = 0
+            ob = oa = pb = pa = 0
             for o in self.orders.values():
-                if o[3] == 2 or o[4] == 8 or o[4] == 9:
+                if o[4] == 8 or o[4] == 9:
                     continue
                 if o[0] > 0:
-                    if o[1] > ob:
+                    if o[1] > pb:
+                        pb = o[1]
+                    if o[3] != 2 and o[1] > ob:
                         ob = o[1]
-                elif oa == 0 or o[1] < oa:
-                    oa = o[1]
-            self.r_book.extend((snapshot.timestamp_us, self.b1, self.a1, self.inv, ob, oa))
+                else:
+                    if pa == 0 or o[1] < pa:
+                        pa = o[1]
+                    if o[3] != 2 and (oa == 0 or o[1] < oa):
+                        oa = o[1]
+            self.r_book.extend((snapshot.timestamp_us, self.b1, self.a1, self.inv, ob, oa, pb, pa))
 
         def on_private_order_update(self, event):
             o = self.orders.get(event.order_id)
@@ -71,7 +76,7 @@ def run_window(path, lo, hi):
 
 
 def analyse(s, r, plain, lo, hi):
-    book = np.frombuffer(s.r_book, dtype=np.float64).reshape(-1, 6)
+    book = np.frombuffer(s.r_book, dtype=np.float64).reshape(-1, 8)[:, :6]
     fills = np.frombuffer(s.r_fill, dtype=np.float64).reshape(-1, 9)
     t, b1, a1, inv, ob, oa = book.T
     ok = (b1 > 0) & (a1 > b1)

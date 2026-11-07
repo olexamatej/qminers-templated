@@ -1,0 +1,35 @@
+== hb5_tsl0.py
+136c136
+<     TSL_MIN_US = 100_000      # track V: no take within this long after a mid change
+---
+>     TSL_MIN_US = 0      # track V: no take within this long after a mid change
+== hb5_oppq0.py
+137c137
+<     OPPQ_LO = 30              # track V: no take when the taken touch has fewer market lots
+---
+>     OPPQ_LO = 0              # track V: no take when the taken touch has fewer market lots
+== hb5_cal0.py
+138c138
+<     CAL_MODE = 1              # track V: online tail calibration of the take threshold (0 = off)
+---
+>     CAL_MODE = 0              # track V: online tail calibration of the take threshold (0 = off)
+== hb5_edgered0.py
+99c99
+<     EDGE_RED = 0.1            # spread-1 edge for the side that reduces |inventory| (None = EDGE)
+---
+>     EDGE_RED = 0.0            # spread-1 edge for the side that reduces |inventory| (None = EDGE)
+== hb5_noskew.py
+95c95
+<     FAIR_K = 0.75
+---
+>     FAIR_K = 0.0
+109c109
+<     FAIR_K_S2 = 0.3          # FAIR_K when spread >= 2 (None = FAIR_K)
+---
+>     FAIR_K_S2 = 0.0          # FAIR_K when spread >= 2 (None = FAIR_K)
+== hb5_zeropred.py
+80c80,81
+<     INTERCEPT = -0.048796
+---
+>     INTERCEPT = 0.0
+>     COEF = (0.0,) * 25
