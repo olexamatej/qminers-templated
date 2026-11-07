@@ -1,0 +1,18 @@
+{
+  "fit": "hb25-ols-v1",
+  "fold": {
+    "fold": 13,
+    "method": "expanding",
+    "training": [
+      [
+        67,
+        2232000025
+      ]
+    ],
+    "validation": [
+      2232000025,
+      2403000022
+    ]
+  },
+  "parent": "20261107T205751748674Z-ab69fecffc0d"
+}

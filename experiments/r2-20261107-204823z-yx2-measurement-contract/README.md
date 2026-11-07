@@ -5,20 +5,29 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: LufyCZ · gpt-6-astra · xhigh.
 
 Stav práce přebíráme z [evidence kampaně](../../research/yx_20261107/runtime.json).
 
 | Fáze | Stav |
 | --- | --- |
 | Příprava | [Hotovo](../../research/yx_20261107/queue.json) |
-| Měření | Čeká |
-| Vyhodnocení | Čeká |
+| Měření | [Hotovo](../../research/yx_20261107/surface.json) |
+| Vyhodnocení | [Běží](../../research/yx_20261107/CHECKPOINT.md) |
 | Začlenění | Čeká |
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T205633829843Z-da36bc2021a1](../runs/20261107T205633829843Z-da36bc2021a1/outcome.json) | r2-20261107-204823z-yx2-measurement-contract-hb5 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 14498.9 | 42910 | 545.13 |
+| [20261107T205633830088Z-505de24686ba](../runs/20261107T205633830088Z-505de24686ba/outcome.json) | r2-20261107-204823z-yx2-measurement-contract-hb8-copy | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 9324.23 | 41813 | 437.77 |
+| [20261107T205633831860Z-3f964c04c523](../runs/20261107T205633831860Z-3f964c04c523/outcome.json) | r2-20261107-204823z-yx2-measurement-contract-hb8-off | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 9324.23 | 41813 | 437.77 |
+| [20261107T205633856166Z-afaa45400868](../runs/20261107T205633856166Z-afaa45400868/outcome.json) | r2-20261107-204823z-yx2-measurement-contract-hb8 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 9324.23 | 41813 | 437.77 |
+| [20261107T205644657768Z-cc76d80d250d](../runs/20261107T205644657768Z-cc76d80d250d/outcome.json) | r2-20261107-204823z-yx2-measurement-contract-hb5-copy | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 14498.9 | 42910 | 545.13 |
+| [20261107T205654439755Z-8f58700c1361](../runs/20261107T205654439755Z-8f58700c1361/outcome.json) | r2-20261107-204823z-yx2-measurement-contract-hb5-auto | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 9994.64 | 45488 | 1009.36 |
+| [20261107T205654440094Z-3bda2454b899](../runs/20261107T205654440094Z-3bda2454b899/outcome.json) | r2-20261107-204823z-yx2-measurement-contract-hb5-r2ref | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 32702.9 | 15795 | 395.13 |
+| [20261107T205654440473Z-00eb8c0d2f65](../runs/20261107T205654440473Z-00eb8c0d2f65/outcome.json) | r2-20261107-204823z-yx2-measurement-contract-hb5-strict | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | -4440 | 43588 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -50,3 +59,13 @@ Not run at registration. Decision pending; no family-wide conclusion is implied 
 | UTC / attempt | Member / model / effort | Action | Outcome |
 | --- | --- | --- | --- |
 | 2026-11-07T20:48:23.639021+00:00 / registration | LufyCZ / gpt-6-astra / xhigh | Reserve user ID and freeze stated scope | not run |
+
+### Remote measurement contract verified — 2026-11-07T21:07:40.726921+00:00
+
+Nine controls, all completed. Unchanged fixed HB8/HB5 reproduce 9324.23 / 14498.87. HB5 auto is explicitly a different fold-local HB25 fit and gives 9994.64. Strict HB5 probe is -4440; passive touch probe -19907. The contextual fixed HB5-R2 reference is 32702.87. No control was replaced after seeing results.
+
+[Control parity](../../research/yx_20261107/control-parity.json) verifies exact SimulationResult/PnL-curve equality off/on for HB8, and exact action/private digests for both default probe copies. All 65 runs' sidecar filled lots equal engine traded volume in all 370 folds. [Every source and output hash was verified by summarize.py](../../research/yx_20261107/summarize.py). Archive SHA-256: 1190d7a0d80d2f9601890304bd366acf08aa62234f79d43fda66d90b1cbff403.
+
+HB8 off/on evaluator wall time 19.077434/19.075083s; elapsed launcher time 20.376664/20.381476s. Difference is below 0.02%, from one concurrent pair, so this does not establish zero overhead or an improvement. Native restore used a warm source-keyed cache; no cold build cost or single-CPU deployment claim. Full observed evaluator range is 8.38–32.09s; maximum worker RSS 830172 KiB is a worker process high-water mark, not total concurrent batch memory.
+
+Local corrected native regression suite: 65 passed. Python-reference checks: 6 passed. Remote native preflight: 27 passed and doctor ready. Original discovery-path mistakes and the preflight import failure are retained in audit.json; zero economic attempts were lost. Optional observer keeps its existing flag; no engine or active-strategy modification. Full queue state, matured markouts, forecast curves and callback mean/p95 remain unavailable. Yx2's broader diagnostic scope is therefore only partially complete.

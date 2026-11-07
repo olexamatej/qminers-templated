@@ -4,7 +4,7 @@
     "model": "gpt-6-astra",
     "reasoning_effort": "xhigh"
   },
-  "created_utc": "2026-11-07T20:57:00Z",
+  "created_utc": "2026-11-07T20:57:59.612511+00:00",
   "checked_refs": "All local heads and remote-tracking refs at audit time; no new fetch; concurrent main observed through Zx3 completion and Zx4 registration.",
   "zx_plan": {
     "source": "Codex thread 01a1b7a8-fc0a-7c41-939f-2a0defa01b36, original user message; recovered read-only from local session transcript",
@@ -135,6 +135,16 @@
       "tests": 26,
       "passed": true,
       "note": "Initial module-style invocation lacked tests/ import path; corrected PYTHONPATH=tests:. completed all 26."
+    },
+    "final_native": {
+      "tests": 65,
+      "passed": true,
+      "command": "PYTHONPATH=tests:. .venv/bin/python -m unittest test_yx_campaign test_execution_observer test_time_splits test_generate_snapshots test_generate_event_tapes test_experiment_catalog test_evaluation test_experiment_workflow"
+    },
+    "python_reference": {
+      "tests": 6,
+      "passed": true,
+      "command": "QMINERS_PYTHON=1 .venv/bin/python -m unittest tests.test_yx_campaign tests.test_execution_observer"
     }
   },
   "premeasurement_errors": [

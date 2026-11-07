@@ -50,3 +50,7 @@ Not run at registration. Decision pending; no family-wide conclusion is implied 
 | UTC / attempt | Member / model / effort | Action | Outcome |
 | --- | --- | --- | --- |
 | 2026-11-07T20:48:23.639021+00:00 / registration | LufyCZ / gpt-6-astra / xhigh | Reserve user ID and freeze stated scope | not run |
+
+### Checkpoint disposition
+
+No final combined candidate was selected. Original active strategies remain unchanged by Yx. Single-CPU cold deployment runtime, final artifact compliance and independent confirmation are not established. This task stays planned until the broader campaign or an explicit closure decision.

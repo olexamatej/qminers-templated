@@ -1,24 +1,32 @@
-# Yx33 — passive-ladder — nepotvrdené
+# Yx33 — passive-ladder — development grid completed
 
 <!-- experiment-catalog:begin -->
 ## Aktuální stav a uložené běhy
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: LufyCZ · gpt-6-astra · xhigh.
 
 Stav práce přebíráme z [evidence kampaně](../../research/yx_20261107/runtime.json).
 
 | Fáze | Stav |
 | --- | --- |
 | Příprava | [Hotovo](../../research/yx_20261107/queue.json) |
-| Měření | Čeká |
-| Vyhodnocení | Čeká |
+| Měření | [Hotovo](README.md) |
+| Vyhodnocení | [Hotovo](README.md) |
 | Začlenění | Čeká |
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T205655358683Z-f6a01a08efc3](../runs/20261107T205655358683Z-f6a01a08efc3/outcome.json) | r2-20261107-204823z-yx33-passive-ladder-touch-control | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | -19907 | 44885 | 0 |
+| [20261107T210116029456Z-832daae54408](../runs/20261107T210116029456Z-832daae54408/outcome.json) | r2-20261107-204823z-yx33-passive-ladder-touch-0p75-gap-1 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | -20430 | 39345 | 0 |
+| [20261107T210123314040Z-4d47f9d57e67](../runs/20261107T210123314040Z-4d47f9d57e67/outcome.json) | r2-20261107-204823z-yx33-passive-ladder-touch-0p75-gap-2 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | -18680 | 38483 | 0 |
+| [20261107T210123604090Z-08c862abd3d9](../runs/20261107T210123604090Z-08c862abd3d9/outcome.json) | r2-20261107-204823z-yx33-passive-ladder-touch-0p5-gap-1 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | -22757 | 35557 | 0 |
+| [20261107T210125939782Z-e89358cf03aa](../runs/20261107T210125939782Z-e89358cf03aa/outcome.json) | r2-20261107-204823z-yx33-passive-ladder-touch-0p5-gap-2 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | -16745 | 32382 | 0 |
+| [20261107T210127071132Z-cd4cfb32ba2f](../runs/20261107T210127071132Z-cd4cfb32ba2f/outcome.json) | r2-20261107-204823z-yx33-passive-ladder-touch-0p25-gap-1 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | -26113 | 30223 | 0 |
+| [20261107T210133704897Z-5cc9b81e3da5](../runs/20261107T210133704897Z-5cc9b81e3da5/outcome.json) | r2-20261107-204823z-yx33-passive-ladder-touch-0p25-gap-2 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | -20029 | 24169 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -50,3 +58,28 @@ Not run at registration. Decision pending; no family-wide conclusion is implied 
 | UTC / attempt | Member / model / effort | Action | Outcome |
 | --- | --- | --- | --- |
 | 2026-11-07T20:48:23.639021+00:00 / registration | LufyCZ / gpt-6-astra / xhigh | Reserve user ID and freeze stated scope | not run |
+
+### Actual remote grid — 2026-11-07T21:03:54.619900+00:00
+
+6 / 6 new configurations completed on Barbora2 cn3. Parent: touch-control, run `20261107T205655358683Z-f6a01a08efc3`. Every run is fixed with original pre-R2 weights, except the independently labelled HB25 control outside this grid. Compare accepts all reported parent/HB8/HB5 pairs; source/environment/data/settings/account/plan identities match.
+
+Family verdict: **inconclusive mechanism: some PnL gains, no configuration passes the full preregistered criterion**. 0 configurations satisfy the numeric rule; all are public development-selection evidence. Workflow: archive this completed grid; no active promotion or submission. Strict-capacity and ladder results establish only an isolated probe, and still require controlled transfer.
+
+| Config | PnL | Delta parent | Positive pairs | Worst fold | Penalty | Max sampled fold drawdown | Rule pass |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| [touch-0p25-gap-1](../runs/20261107T210127071132Z-cd4cfb32ba2f/outcome.json) | -26113.00 | -6206.00 | 1/5 | -26235.00 | 0.00 | 30223.00 | False |
+| [touch-0p25-gap-2](../runs/20261107T210133704897Z-5cc9b81e3da5/outcome.json) | -20029.00 | -122.00 | 2/5 | -20302.00 | 0.00 | 24169.00 | False |
+| [touch-0p5-gap-1](../runs/20261107T210123604090Z-08c862abd3d9/outcome.json) | -22757.00 | -2850.00 | 1/5 | -29613.00 | 0.00 | 35557.00 | False |
+| [touch-0p5-gap-2](../runs/20261107T210125939782Z-e89358cf03aa/outcome.json) | -16745.00 | +3162.00 | 2/5 | -26806.00 | 0.00 | 32382.00 | False |
+| [touch-0p75-gap-1](../runs/20261107T210116029456Z-832daae54408/outcome.json) | -20430.00 | -523.00 | 1/5 | -32424.00 | 0.00 | 39345.00 | False |
+| [touch-0p75-gap-2](../runs/20261107T210123314040Z-4d47f9d57e67/outcome.json) | -18680.00 | +1227.00 | 2/5 | -31745.00 | 0.00 | 38483.00 | False |
+
+Full params/fold deltas/runtime/RSS/order-type counts/inventory durations and final expert stats: [surface](../../research/yx_20261107/surface.json). Guarded comparisons: [parent](../../research/yx_20261107/comparisons/Yx33-parent.json), [HB8](../../research/yx_20261107/comparisons/Yx33-hb8.json), [HB5](../../research/yx_20261107/comparisons/Yx33-hb5.json). For negative parent PnL, the reported relative gain uses abs(parent); an improved losing probe is not a profitable production strategy. Equality is not a positive paired win. Best-point PnL -16745.00 does not establish a robust parameter plateau; the entire surface is retained.
+
+No causal regime classifier, queue-at-fill, matured markout, callback latency distribution or new coefficient fit was measured here. Such unavailable diagnostics limit the economic explanation. All account/online state resets count; sampled drawdown is the maximum of individual fold curves (peak starts at zero), not a concatenated equity curve. Penalty duration is amount / 10000 per second. LIMIT/IOC counts refer to submission type, not passive/aggressive liquidity roles.
+
+Attribution for all attempts: LufyCZ / gpt-6-astra / xhigh. Exact source/data/environment and actual fit intervals are in every request/source/fold record. No errors/timeouts occurred in the 65-candidate queue; preflight errors remain in audit.json.
+
+### Mechanism interpretation and next boundary
+
+Best raw ladder, 50/50 allocation with gap 2, gives -16745 versus full touch -19907, but wins only 2/5 pairs. It trades 276598 lots versus 468593, a 41.0% reduction. Worst fold improves from -37261 to -26806; zero penalties in both. More depth can reduce activity and risk without supporting a profitable maker. No tested ladder passes the full criterion or makes positive aggregate PnL. This is a standalone no-alpha probe; no HB8/HB5 transfer or asymmetry test is claimed.

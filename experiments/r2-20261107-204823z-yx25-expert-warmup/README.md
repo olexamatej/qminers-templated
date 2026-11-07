@@ -1,24 +1,33 @@
-# Yx25 — expert-warmup — nepotvrdené
+# Yx25 — expert-warmup — development grid completed
 
 <!-- experiment-catalog:begin -->
 ## Aktuální stav a uložené běhy
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: LufyCZ · gpt-6-astra · xhigh.
 
 Stav práce přebíráme z [evidence kampaně](../../research/yx_20261107/runtime.json).
 
 | Fáze | Stav |
 | --- | --- |
 | Příprava | [Hotovo](../../research/yx_20261107/queue.json) |
-| Měření | Čeká |
-| Vyhodnocení | Čeká |
+| Měření | [Hotovo](README.md) |
+| Vyhodnocení | [Hotovo](README.md) |
 | Začlenění | Čeká |
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T205847247124Z-5c443f38ded0](../runs/20261107T205847247124Z-5c443f38ded0/outcome.json) | r2-20261107-204823z-yx25-expert-warmup-warm-15-deadband-0p02 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 4836.23 | 41813 | 487.77 |
+| [20261107T205908331329Z-1c48ca6605b2](../runs/20261107T205908331329Z-1c48ca6605b2/outcome.json) | r2-20261107-204823z-yx25-expert-warmup-warm-15-deadband-0p05 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 9324.23 | 41813 | 437.77 |
+| [20261107T205908340219Z-0911a331100e](../runs/20261107T205908340219Z-0911a331100e/outcome.json) | r2-20261107-204823z-yx25-expert-warmup-warm-15-deadband-0p1 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 14137.2 | 41813 | 437.77 |
+| [20261107T205908519569Z-71ed44f4c42c](../runs/20261107T205908519569Z-71ed44f4c42c/outcome.json) | r2-20261107-204823z-yx25-expert-warmup-warm-60-deadband-0p02 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 4870.23 | 41813 | 487.77 |
+| [20261107T205909545756Z-a105f0bb4a88](../runs/20261107T205909545756Z-a105f0bb4a88/outcome.json) | r2-20261107-204823z-yx25-expert-warmup-warm-60-deadband-0p1 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 14137.2 | 41813 | 437.77 |
+| [20261107T205929487728Z-724c071f352d](../runs/20261107T205929487728Z-724c071f352d/outcome.json) | r2-20261107-204823z-yx25-expert-warmup-warm-180-deadband-0p02 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 4706.23 | 41813 | 487.77 |
+| [20261107T205929726986Z-8e60a5d09ef6](../runs/20261107T205929726986Z-8e60a5d09ef6/outcome.json) | r2-20261107-204823z-yx25-expert-warmup-warm-180-deadband-0p05 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 9324.23 | 41813 | 437.77 |
+| [20261107T205930051534Z-f72d5beb9f00](../runs/20261107T205930051534Z-f72d5beb9f00/outcome.json) | r2-20261107-204823z-yx25-expert-warmup-warm-180-deadband-0p1 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 14137.2 | 41813 | 437.77 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -50,3 +59,30 @@ Not run at registration. Decision pending; no family-wide conclusion is implied 
 | UTC / attempt | Member / model / effort | Action | Outcome |
 | --- | --- | --- | --- |
 | 2026-11-07T20:48:23.639021+00:00 / registration | LufyCZ / gpt-6-astra / xhigh | Reserve user ID and freeze stated scope | not run |
+
+### Actual remote grid — 2026-11-07T21:03:54.619900+00:00
+
+8 / 8 new configurations completed on Barbora2 cn3. Parent: hb8, run `20261107T205633856166Z-afaa45400868`. Every run is fixed with original pre-R2 weights, except the independently labelled HB25 control outside this grid. Compare accepts all reported parent/HB8/HB5 pairs; source/environment/data/settings/account/plan identities match.
+
+Family verdict: **inconclusive mechanism: some PnL gains, no configuration passes the full preregistered criterion**. 0 configurations satisfy the numeric rule; all are public development-selection evidence. Workflow: archive this completed grid; no active promotion or submission. Strict-capacity and ladder results establish only an isolated probe, and still require controlled transfer.
+
+| Config | PnL | Delta parent | Positive pairs | Worst fold | Penalty | Max sampled fold drawdown | Rule pass |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| [warm-15-deadband-0p02](../runs/20261107T205847247124Z-5c443f38ded0/outcome.json) | 4836.23 | -4488.00 | 1/5 | -25763.00 | 487.77 | 41813.00 | False |
+| [warm-15-deadband-0p05](../runs/20261107T205908331329Z-1c48ca6605b2/outcome.json) | 9324.23 | +0.00 | 0/5 | -25763.00 | 437.77 | 41813.00 | False |
+| [warm-15-deadband-0p1](../runs/20261107T205908340219Z-0911a331100e/outcome.json) | 14137.23 | +4813.00 | 1/5 | -25763.00 | 437.77 | 41813.00 | False |
+| [warm-180-deadband-0p02](../runs/20261107T205929487728Z-724c071f352d/outcome.json) | 4706.23 | -4618.00 | 0/5 | -25763.00 | 487.77 | 41813.00 | False |
+| [warm-180-deadband-0p05](../runs/20261107T205929726986Z-8e60a5d09ef6/outcome.json) | 9324.23 | +0.00 | 0/5 | -25763.00 | 437.77 | 41813.00 | False |
+| [warm-180-deadband-0p1](../runs/20261107T205930051534Z-f72d5beb9f00/outcome.json) | 14137.23 | +4813.00 | 1/5 | -25763.00 | 437.77 | 41813.00 | False |
+| [warm-60-deadband-0p02](../runs/20261107T205908519569Z-71ed44f4c42c/outcome.json) | 4870.23 | -4454.00 | 1/5 | -25763.00 | 487.77 | 41813.00 | False |
+| [warm-60-deadband-0p1](../runs/20261107T205909545756Z-a105f0bb4a88/outcome.json) | 14137.23 | +4813.00 | 1/5 | -25763.00 | 437.77 | 41813.00 | False |
+
+Full params/fold deltas/runtime/RSS/order-type counts/inventory durations and final expert stats: [surface](../../research/yx_20261107/surface.json). Guarded comparisons: [parent](../../research/yx_20261107/comparisons/Yx25-parent.json), [HB8](../../research/yx_20261107/comparisons/Yx25-hb8.json), [HB5](../../research/yx_20261107/comparisons/Yx25-hb5.json). For negative parent PnL, the reported relative gain uses abs(parent); an improved losing probe is not a profitable production strategy. Equality is not a positive paired win. Best-point PnL 14137.23 does not establish a robust parameter plateau; the entire surface is retained.
+
+No causal regime classifier, queue-at-fill, matured markout, callback latency distribution or new coefficient fit was measured here. Such unavailable diagnostics limit the economic explanation. All account/online state resets count; sampled drawdown is the maximum of individual fold curves (peak starts at zero), not a concatenated equity curve. Penalty duration is amount / 10000 per second. LIMIT/IOC counts refer to submission type, not passive/aggressive liquidity roles.
+
+Attribution for all attempts: LufyCZ / gpt-6-astra / xhigh. Exact source/data/environment and actual fit intervals are in every request/source/fold record. No errors/timeouts occurred in the 65-candidate queue; preflight errors remain in audit.json.
+
+### Mechanism interpretation and next boundary
+
+Deadband .10 gives 14137.23 for every tested warm-up, but the entire +4813 occurs in fold 1; the other four paired deltas are exactly zero. Expert mean weight is zero in all five folds at .10. Warm-up changes at the original deadband .05 are exactly PnL-neutral. Thus the apparent high aggregate is one-fold expert suppression, not a four-fold supported adaptation mechanism; it fails the registered criterion. No broader confidence warm-up grid was measured.

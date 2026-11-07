@@ -1,7 +1,6 @@
 """Mechanical contracts for the preregistered Yx screen; no market-data access."""
 from pathlib import Path
 from types import SimpleNamespace
-import csv
 import json
 import tempfile
 import unittest
@@ -9,7 +8,7 @@ import numpy as np
 
 from simulator.main import load_strategy_from_file
 from simulator.simulator import ExchangeSimulator, SimulationConfig
-from simulator.models import OrderRequest, OrderType, OrderStatus, Side, PrivateOrderEvent, BookOrderView, OrderBookSnapshot
+from simulator.models import OrderRequest, OrderType, OrderStatus, Side, PrivateOrderEvent
 from simulator.strategy import BaseStrategy
 from experiment_tools.execution_observer import ExecutionObserver
 from experiment_tools.time_splits import Fold
