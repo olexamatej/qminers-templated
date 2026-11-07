@@ -23,6 +23,7 @@ První registrovaný pokus níže ověřuje infrastrukturu; nehledá obchodní v
 
 | ID / report | Metóda a parent / baseline | Vetva / kód | Stav / rozhodnutie | Výsledok a dôkazy | Povýšená stratégia |
 | --- | --- | --- | --- | --- | --- |
+| [r1-20261107-121554z-pnl-bound](r1-20261107-121554z-pnl-bound/README.md) | Offline flat-ending PnL upper bound; parent: none; baseline: no trading | `experiments/r1-20261107-121554z-pnl-bound` | planned / pending | not run; analysis tooling, not a trading strategy | — |
 | [r0-20261107-112900z-tracker-smoke](r0-20261107-112900z-tracker-smoke/README.md) | Nulová strategie; baseline: starter TemplateStrategy | `experiments/r0-20261107-112900z-tracker-smoke`; [kód](r0-20261107-112900z-tracker-smoke/strategy.py) | completed / archive | Train/validation/check: účet 0, 2 000 000 eventů; run důkazy v reportu; bez unseen tvrzení | — |
 
 Pre nový riadok použi tento formát a nahraď všetky zástupné hodnoty:
