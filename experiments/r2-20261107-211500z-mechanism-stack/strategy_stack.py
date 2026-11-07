@@ -1,3 +1,6 @@
+# r2-20261107-211500z-mechanism-stack: FROZEN r2vol stack = shock guard + MBO fair-value term + take-engine
+# tuning (remote walk-forward 118521, folds 28816/26851/19153/22723/20978, penalty 250). Inventory sizing
+# (SZ_RULE) and the CAL2 passive calibration stay available but default OFF (both hurt in the stack).
 # r2-20261107-211500z-mechanism-stack: four winning mechanisms ported onto hybrid_mm_hb5_r2vol, each behind
 # default-off constants so that all-off reproduces the 97133 baseline exactly:
 #   SG_*     shock guard      (experiments/r2-20261107-201000z-shock-guard)
@@ -70,7 +73,7 @@ class HybridTakeReplace(BaseStrategy):
     ORDER_SIZE = 200
     MAX_ORDERS = 5
     EDGE = 0.15
-    EDGE2 = 0.5
+    EDGE2 = 1.0               # frozen stack default (spread>=2 edge; baseline 0.5)
     QI_SCALE = 1.0
     MAX_IMPROVE = 1
     MAX_DEPTH = 2
@@ -97,7 +100,7 @@ class HybridTakeReplace(BaseStrategy):
 
     TAKE_TH = 0.85
     TAKE_MAX = 200
-    TAKE_COOLDOWN_US = 200_000
+    TAKE_COOLDOWN_US = 50_000  # frozen take-engine: faster take cadence (baseline 200_000)
     TAKE_CANCEL = False      # cancel same-side resting quotes to free band for the take
     TAKE_LIMIT = False        # marketable LIMIT instead of IOC: remainder rests at the old touch
     TAKE_REDUCE_ONLY = False  # only take when it moves inventory toward zero
@@ -138,21 +141,21 @@ class HybridTakeReplace(BaseStrategy):
     SIZE0 = 1.0
     SIZE_MIN = 0.0
     TAKE_OVERSUB = True      # take: cancel same-side passive quotes and size the IOC ignoring them (replace)
-    TAKE_TH_INC = 0.0         # extra threshold when the take does not reduce |inventory| (sign*inv >= 0)
+    TAKE_TH_INC = 0.45        # frozen take-engine: extra threshold when the take does not reduce |inventory| (baseline 0.0)
     TAKE_S1 = True           # take only when spread == 1
     TAKE_SLIP = 0             # take: IOC limit this many ticks through the touch
     ENTRY_U = -0.2            # track J/W: fair shift on the reducing side while our best order there is not at the touch
     ENTRY_ZLO = -0.6
     ENTRY_ZHI = -0.1
     TSL_MIN_US = 100_000      # track V: no take within this long after a mid change
-    OPPQ_LO = 30              # track V: no take when the taken touch has fewer market lots
+    OPPQ_LO = 50              # frozen take-engine: no take when the taken touch has fewer market lots (baseline 30)
     CAL_MODE = 1              # track V: online tail calibration of the take threshold (0 = off)
     CAL_LO = 0.6
     CAL_GAP_US = 100_000
     CAL_H_US = 1_000_000
     CAL_N = 300
     CAL_PRIOR_N = 300
-    K_REF = 0.9
+    K_REF = 0.8               # frozen take-engine: calibration prior slope (baseline 0.9)
     CAL_RMIN = 0.3
     FAIR_KF = 0.0             # fair += FAIR_KF * fast
     # ---- CAL2: online calibration of the forecast weight used by the PASSIVE decisions
@@ -190,13 +193,13 @@ class HybridTakeReplace(BaseStrategy):
     # ---- shock-guard overlay (r2-20261107-201000z-shock-guard; all off -> hybrid_mm_hb5_r2vol) ----
     # Unlike VG_PULL_ALL (which pulls both sides on realized vol), this blocks only the side the tape
     # just ran over, for a cooldown after a directional jump or a one-sided sweep.
-    SG_TICKS = 0.0            # |mid change over SG_WIN_US| >= this (ticks) -> shock (0 = off)
+    SG_TICKS = 4.0            # frozen shock guard: |mid change over SG_WIN_US| >= this (ticks) -> shock (0 = off)
     SG_WIN_US = 1_000_000     # causal jump window
     SG_STEP_US = 50_000       # sample the mid at most every this many us for the jump reference
     SG_LVLS = 0               # one callback's trades across >= this many prices on one side -> shock (0 = off)
     SG_LOTS = 0               # ... or >= this many lots on one side (0 = off)
-    SG_COOL_US = 5_000_000    # block the run-over side (or both) for this long after a shock
-    SG_BOTH = 0               # 1 = block both sides during cooldown, 0 = only the side run over
+    SG_COOL_US = 2_000_000    # frozen shock guard: block the run-over side (or both) for this long after a shock
+    SG_BOTH = 1               # frozen shock guard: 1 = block both sides during cooldown, 0 = only the side run over
     SG_FLAT = 0.0             # cover this fraction of inventory held against the shock with an IOC at the touch
     SG_FLAT_MIN = 0           # ... only when the adverse inventory is at least this many lots
     # ---- MBO order-tracking fair-value terms (r2-20261107-201000z-mbo-order-signals; 0 weight = off) ----
@@ -204,11 +207,11 @@ class HybridTakeReplace(BaseStrategy):
     # which the remote per-fold forecast refit requires unchanged). Age is time since an order id first
     # appeared in the public window; large share counts resting orders >= MBO_LARGE lots (R2 p90 = 144).
     # Both are demeaned by a causal EMA mean and tanh-scaled.
-    MBO_AGE_W = 0.0           # ticks per tanh unit of demeaned (mean ask age - bid age) at the touch
+    MBO_AGE_W = 0.075         # frozen MBO: ticks per tanh unit of demeaned (mean ask age - bid age) at the touch
     MBO_AGE_K = 0.10          # scale of that age difference, seconds
-    MBO_SH_W = 0.0            # ticks per tanh unit of demeaned (large share of ask queue - bid queue)
+    MBO_SH_W = 0.175          # frozen MBO: ticks per tanh unit of demeaned (large share of ask queue - bid queue)
     MBO_SH_K = 0.15           # scale of that share difference
-    MBO_EMA_US = 60_000_000   # EMA time constant for the online feature means subtracted before tanh
+    MBO_EMA_US = 120_000_000  # frozen MBO: EMA time constant for the online feature means (source froze 90 s)
     MBO_LARGE = 100           # lots; a resting order at least this big counts as large
     MBO_SH_DEN = 50           # share denominator floor: large_qty / (best_queue + this)
     MBO_SEEN_MAX = 400_000    # first-seen map pruning bound (never hit inside a 450 s fold)

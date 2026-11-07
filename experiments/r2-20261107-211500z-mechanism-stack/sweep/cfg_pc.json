@@ -1,0 +1,172 @@
+[
+ {
+  "name": "pc_parity",
+  "params": {}
+ },
+ {
+  "name": "pc_only",
+  "params": {
+   "FAIR_K_S2": 0.75,
+   "CAL2_MODE": 1,
+   "CAL2_SKEW_K": 0.55,
+   "CAL2_HL": 1200.0
+  }
+ },
+ {
+  "name": "pc_stack",
+  "params": {
+   "EDGE2": 1.0,
+   "SG_BOTH": 1,
+   "SG_TICKS": 4.0,
+   "SG_COOL_US": 2000000,
+   "MBO_AGE_W": 0.075,
+   "MBO_SH_W": 0.175,
+   "MBO_EMA_US": 90000000,
+   "TAKE_TH_INC": 0.45,
+   "OPPQ_LO": 50,
+   "TAKE_COOLDOWN_US": 50000,
+   "K_REF": 0.8,
+   "FAIR_K_S2": 0.75,
+   "CAL2_MODE": 1,
+   "CAL2_SKEW_K": 0.55,
+   "CAL2_HL": 1200.0
+  }
+ },
+ {
+  "name": "pc_stack_k045",
+  "params": {
+   "EDGE2": 1.0,
+   "SG_BOTH": 1,
+   "SG_TICKS": 4.0,
+   "SG_COOL_US": 2000000,
+   "MBO_AGE_W": 0.075,
+   "MBO_SH_W": 0.175,
+   "MBO_EMA_US": 90000000,
+   "TAKE_TH_INC": 0.45,
+   "OPPQ_LO": 50,
+   "TAKE_COOLDOWN_US": 50000,
+   "K_REF": 0.8,
+   "FAIR_K_S2": 0.75,
+   "CAL2_MODE": 1,
+   "CAL2_SKEW_K": 0.45,
+   "CAL2_HL": 1200.0
+  }
+ },
+ {
+  "name": "pc_stack_k065",
+  "params": {
+   "EDGE2": 1.0,
+   "SG_BOTH": 1,
+   "SG_TICKS": 4.0,
+   "SG_COOL_US": 2000000,
+   "MBO_AGE_W": 0.075,
+   "MBO_SH_W": 0.175,
+   "MBO_EMA_US": 90000000,
+   "TAKE_TH_INC": 0.45,
+   "OPPQ_LO": 50,
+   "TAKE_COOLDOWN_US": 50000,
+   "K_REF": 0.8,
+   "FAIR_K_S2": 0.75,
+   "CAL2_MODE": 1,
+   "CAL2_SKEW_K": 0.65,
+   "CAL2_HL": 1200.0
+  }
+ },
+ {
+  "name": "pc_stack_hl600",
+  "params": {
+   "EDGE2": 1.0,
+   "SG_BOTH": 1,
+   "SG_TICKS": 4.0,
+   "SG_COOL_US": 2000000,
+   "MBO_AGE_W": 0.075,
+   "MBO_SH_W": 0.175,
+   "MBO_EMA_US": 90000000,
+   "TAKE_TH_INC": 0.45,
+   "OPPQ_LO": 50,
+   "TAKE_COOLDOWN_US": 50000,
+   "K_REF": 0.8,
+   "FAIR_K_S2": 0.75,
+   "CAL2_MODE": 1,
+   "CAL2_SKEW_K": 0.55,
+   "CAL2_HL": 600.0
+  }
+ },
+ {
+  "name": "pc_stack_hl2400",
+  "params": {
+   "EDGE2": 1.0,
+   "SG_BOTH": 1,
+   "SG_TICKS": 4.0,
+   "SG_COOL_US": 2000000,
+   "MBO_AGE_W": 0.075,
+   "MBO_SH_W": 0.175,
+   "MBO_EMA_US": 90000000,
+   "TAKE_TH_INC": 0.45,
+   "OPPQ_LO": 50,
+   "TAKE_COOLDOWN_US": 50000,
+   "K_REF": 0.8,
+   "FAIR_K_S2": 0.75,
+   "CAL2_MODE": 1,
+   "CAL2_SKEW_K": 0.55,
+   "CAL2_HL": 2400.0
+  }
+ },
+ {
+  "name": "pc_stack_s2_06",
+  "params": {
+   "EDGE2": 1.0,
+   "SG_BOTH": 1,
+   "SG_TICKS": 4.0,
+   "SG_COOL_US": 2000000,
+   "MBO_AGE_W": 0.075,
+   "MBO_SH_W": 0.175,
+   "MBO_EMA_US": 90000000,
+   "TAKE_TH_INC": 0.45,
+   "OPPQ_LO": 50,
+   "TAKE_COOLDOWN_US": 50000,
+   "K_REF": 0.8,
+   "FAIR_K_S2": 0.6,
+   "CAL2_MODE": 1,
+   "CAL2_SKEW_K": 0.55,
+   "CAL2_HL": 1200.0
+  }
+ },
+ {
+  "name": "pc_stack_s2_09",
+  "params": {
+   "EDGE2": 1.0,
+   "SG_BOTH": 1,
+   "SG_TICKS": 4.0,
+   "SG_COOL_US": 2000000,
+   "MBO_AGE_W": 0.075,
+   "MBO_SH_W": 0.175,
+   "MBO_EMA_US": 90000000,
+   "TAKE_TH_INC": 0.45,
+   "OPPQ_LO": 50,
+   "TAKE_COOLDOWN_US": 50000,
+   "K_REF": 0.8,
+   "FAIR_K_S2": 0.9,
+   "CAL2_MODE": 1,
+   "CAL2_SKEW_K": 0.55,
+   "CAL2_HL": 1200.0
+  }
+ },
+ {
+  "name": "pc_stack_nomode",
+  "params": {
+   "EDGE2": 1.0,
+   "SG_BOTH": 1,
+   "SG_TICKS": 4.0,
+   "SG_COOL_US": 2000000,
+   "MBO_AGE_W": 0.075,
+   "MBO_SH_W": 0.175,
+   "MBO_EMA_US": 90000000,
+   "TAKE_TH_INC": 0.45,
+   "OPPQ_LO": 50,
+   "TAKE_COOLDOWN_US": 50000,
+   "K_REF": 0.8,
+   "FAIR_K_S2": 0.75
+  }
+ }
+]
