@@ -11,7 +11,7 @@ import re
 
 from flask import Flask, abort, jsonify, request, send_from_directory
 
-from . import analysis, market
+from . import analysis, market, transfer
 from .compare import compare
 from .sources import METRICS, Sources, checked_id
 
@@ -344,6 +344,13 @@ def create_app(root=None, logs_roots=()):
     @app.get('/api/report')
     def report():
         return jsonify(api.report(checked_id(request.args.get('id', ''))))
+
+    @app.get('/api/round2-transfer')
+    def round2_transfer():
+        try:
+            return jsonify(transfer.load_transfer(api.sources))
+        except FileNotFoundError:
+            abort(404, 'Uložené srovnání Round 2 v tomto checkoutu chybí.')
 
     @app.get('/static/<path:name>')
     def assets(name):
