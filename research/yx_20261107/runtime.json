@@ -70,10 +70,11 @@
     },
     "campaign_main_limit": 400,
     "candidate_workers": 4,
-    "completed_controls": 9,
+    "completed_controls": 18,
     "completed_early_crash": 3,
     "completed_forecast_stress": 8,
-    "completed_main": 45,
+    "completed_main": 121,
+    "completed_tranche2": 85,
     "controls_max": 9,
     "early_crash_max": 3,
     "first_tranche_main": 45,
@@ -84,11 +85,11 @@
     "timeout_seconds": 900,
     "tranche2_controls": 9,
     "tranche2_main": 76,
-    "unallocated_main_reserve": 244,
+    "tranche3_controls": 7,
     "tranche3_main": 35,
-    "tranche3_controls": 7
+    "unallocated_main_reserve": 244
   },
-  "checkpoint_utc": "2026-11-07T21:34:23.764379+00:00",
+  "checkpoint_utc": "2026-11-07T21:38:37.389389+00:00",
   "created_utc": "2026-11-07T20:48:23.639021+00:00",
   "dataset": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
   "experiment_ids": {
@@ -225,26 +226,32 @@
       "state": "done"
     },
     "Yx14.evaluate": {
-      "state": "planned"
+      "evidence": "experiments/r2-20261107-204823z-yx14-confidence-sizing/README.md",
+      "state": "done"
     },
     "Yx14.integrate": {
-      "state": "planned"
+      "evidence": "research/yx_20261107/tranche2-ranking.json",
+      "state": "done"
     },
     "Yx14.measure": {
-      "state": "planned"
+      "evidence": "experiments/r2-20261107-204823z-yx14-confidence-sizing/README.md",
+      "state": "done"
     },
     "Yx14.prepare": {
       "evidence": "research/yx_20261107/tranche2-queue.json",
       "state": "done"
     },
     "Yx15.evaluate": {
-      "state": "planned"
+      "evidence": "experiments/r2-20261107-204823z-yx15-deep-ioc/README.md",
+      "state": "done"
     },
     "Yx15.integrate": {
-      "state": "planned"
+      "evidence": "research/yx_20261107/tranche2-ranking.json",
+      "state": "done"
     },
     "Yx15.measure": {
-      "state": "planned"
+      "evidence": "experiments/r2-20261107-204823z-yx15-deep-ioc/README.md",
+      "state": "done"
     },
     "Yx15.prepare": {
       "evidence": "research/yx_20261107/tranche2-queue.json",
@@ -281,13 +288,16 @@
       "state": "done"
     },
     "Yx18.evaluate": {
-      "state": "planned"
+      "evidence": "experiments/r2-20261107-204823z-yx18-pending-risk/README.md",
+      "state": "done"
     },
     "Yx18.integrate": {
-      "state": "planned"
+      "evidence": "research/yx_20261107/tranche2-ranking.json",
+      "state": "done"
     },
     "Yx18.measure": {
-      "state": "planned"
+      "evidence": "experiments/r2-20261107-204823z-yx18-pending-risk/README.md",
+      "state": "done"
     },
     "Yx18.prepare": {
       "evidence": "research/yx_20261107/tranche2-queue.json",
@@ -443,13 +453,16 @@
       "state": "planned"
     },
     "Yx29.evaluate": {
-      "state": "planned"
+      "evidence": "experiments/r2-20261107-204823z-yx29-conditional-fair/README.md",
+      "state": "done"
     },
     "Yx29.integrate": {
-      "state": "planned"
+      "evidence": "research/yx_20261107/tranche2-ranking.json",
+      "state": "done"
     },
     "Yx29.measure": {
-      "state": "planned"
+      "evidence": "experiments/r2-20261107-204823z-yx29-conditional-fair/README.md",
+      "state": "done"
     },
     "Yx29.prepare": {
       "evidence": "research/yx_20261107/tranche2-queue.json",
@@ -472,13 +485,16 @@
       "state": "done"
     },
     "Yx30.evaluate": {
-      "state": "planned"
+      "evidence": "experiments/r2-20261107-204823z-yx30-toxic-l2/README.md",
+      "state": "done"
     },
     "Yx30.integrate": {
-      "state": "planned"
+      "evidence": "research/yx_20261107/tranche2-ranking.json",
+      "state": "done"
     },
     "Yx30.measure": {
-      "state": "planned"
+      "evidence": "experiments/r2-20261107-204823z-yx30-toxic-l2/README.md",
+      "state": "done"
     },
     "Yx30.prepare": {
       "evidence": "research/yx_20261107/tranche2-queue.json",
@@ -529,39 +545,48 @@
       "state": "done"
     },
     "Yx34.evaluate": {
-      "state": "planned"
+      "evidence": "experiments/r2-20261107-204823z-yx34-asymmetric-ladder/README.md",
+      "state": "done"
     },
     "Yx34.integrate": {
-      "state": "planned"
+      "evidence": "research/yx_20261107/tranche2-ranking.json",
+      "state": "done"
     },
     "Yx34.measure": {
-      "state": "planned"
+      "evidence": "experiments/r2-20261107-204823z-yx34-asymmetric-ladder/README.md",
+      "state": "done"
     },
     "Yx34.prepare": {
       "evidence": "research/yx_20261107/tranche2-queue.json",
       "state": "done"
     },
     "Yx35.evaluate": {
-      "state": "planned"
+      "evidence": "experiments/r2-20261107-204823z-yx35-conditional-capacity/README.md",
+      "state": "done"
     },
     "Yx35.integrate": {
-      "state": "planned"
+      "evidence": "research/yx_20261107/tranche2-ranking.json",
+      "state": "done"
     },
     "Yx35.measure": {
-      "state": "planned"
+      "evidence": "experiments/r2-20261107-204823z-yx35-conditional-capacity/README.md",
+      "state": "done"
     },
     "Yx35.prepare": {
       "evidence": "research/yx_20261107/tranche2-queue.json",
       "state": "done"
     },
     "Yx36.evaluate": {
-      "state": "planned"
+      "evidence": "experiments/r2-20261107-204823z-yx36-inventory-target/README.md",
+      "state": "done"
     },
     "Yx36.integrate": {
-      "state": "planned"
+      "evidence": "research/yx_20261107/tranche2-ranking.json",
+      "state": "done"
     },
     "Yx36.measure": {
-      "state": "planned"
+      "evidence": "experiments/r2-20261107-204823z-yx36-inventory-target/README.md",
+      "state": "done"
     },
     "Yx36.prepare": {
       "evidence": "research/yx_20261107/tranche2-queue.json",
@@ -917,39 +942,48 @@
       "state": "planned"
     },
     "Yx7.evaluate": {
-      "state": "planned"
+      "evidence": "experiments/r2-20261107-204823z-yx7-vol-hurdle/README.md",
+      "state": "done"
     },
     "Yx7.integrate": {
-      "state": "planned"
+      "evidence": "research/yx_20261107/tranche2-ranking.json",
+      "state": "done"
     },
     "Yx7.measure": {
-      "state": "planned"
+      "evidence": "experiments/r2-20261107-204823z-yx7-vol-hurdle/README.md",
+      "state": "done"
     },
     "Yx7.prepare": {
       "evidence": "research/yx_20261107/tranche2-queue.json",
       "state": "done"
     },
     "Yx8.evaluate": {
-      "state": "planned"
+      "evidence": "experiments/r2-20261107-204823z-yx8-forecast-hurdle/README.md",
+      "state": "done"
     },
     "Yx8.integrate": {
-      "state": "planned"
+      "evidence": "research/yx_20261107/tranche2-ranking.json",
+      "state": "done"
     },
     "Yx8.measure": {
-      "state": "planned"
+      "evidence": "experiments/r2-20261107-204823z-yx8-forecast-hurdle/README.md",
+      "state": "done"
     },
     "Yx8.prepare": {
       "evidence": "research/yx_20261107/tranche2-queue.json",
       "state": "done"
     },
     "Yx9.evaluate": {
-      "state": "planned"
+      "evidence": "experiments/r2-20261107-204823z-yx9-hybrid-hurdle/README.md",
+      "state": "done"
     },
     "Yx9.integrate": {
-      "state": "planned"
+      "evidence": "research/yx_20261107/tranche2-ranking.json",
+      "state": "done"
     },
     "Yx9.measure": {
-      "state": "planned"
+      "evidence": "experiments/r2-20261107-204823z-yx9-hybrid-hurdle/README.md",
+      "state": "done"
     },
     "Yx9.prepare": {
       "evidence": "research/yx_20261107/tranche2-queue.json",

@@ -34,7 +34,7 @@ class EvaluationSpec(Record):
     initial_train_fraction: float = Field(default=0.375, gt=0, lt=1)
     training_window_us: int | None = Field(default=None, gt=0)
     embargo_us: int = Field(default=0, ge=0)
-    fit: Literal['auto', 'fixed', 'hb25-ols-v1', 'hb8-ols-v1', 'hb8-flow-ewma-v1', 'hb8-winsor-v1'] = 'auto'
+    fit: Literal['auto', 'fixed', 'hb25-ols-v1', 'hb8-ols-v1', 'hb8-flow-ewma-v1', 'hb8-winsor-v1', 'yx-policy-v1', 'yx-model-v1'] = 'auto'
     observe_execution: bool = False
     observe_forecast: bool = False
     # Required for explicitly frozen learned models; no coefficient-OOS claim.
@@ -55,6 +55,18 @@ def make_plan(dataset, spec):
 
 def resolve_fit(source, spec):
     """Recognize the existing HB25 contract; arbitrary learned models need a recipe."""
+    if spec.fit == 'yx-model-v1':
+        from .yx_models import validate_source
+        if not spec.model_available_us:
+            raise ValueError('Historical quoting forecast needs model availability provenance')
+        validate_source(source)
+        return spec.fit
+    if spec.fit == 'yx-policy-v1':
+        from .yx_policy import validate_source
+        if not spec.model_available_us:
+            raise ValueError('Historical policy forecast needs model availability provenance')
+        validate_source(source)
+        return spec.fit
     if spec.fit in ('hb8-ols-v1', 'hb8-flow-ewma-v1', 'hb8-winsor-v1'):
         from .hb8 import validate_source
         if spec.protocol != PROTOCOL:
@@ -99,6 +111,12 @@ def run_evaluation(store, *, config, attribution, spec=None, timeout=900, fold_w
     fit = resolve_fit(relative_file(store.root, candidate.strategy).read_text(), spec)
     if fit == 'hb25-ols-v1' and any(k in candidate.params for k in ('COEF', 'INTERCEPT', 'COEF2')):
         raise ValueError('HB25 fitting conflicts with explicit coefficient overrides')
+    if fit == 'yx-model-v1' and any(k in candidate.params for k in ('MODEL_ARTIFACT','COEF','INTERCEPT','COEF2')):
+        raise ValueError('Take model fitting conflicts with learned or historical overrides')
+    if fit == 'yx-policy-v1':
+        from .yx_policy import FIELDS
+        if any(k in candidate.params for k in (*FIELDS, 'COEF', 'INTERCEPT', 'COEF2')):
+            raise ValueError('Policy calibration conflicts with fitted or forecast overrides')
     if fit in ('hb8-ols-v1', 'hb8-flow-ewma-v1', 'hb8-winsor-v1'):
         from .hb8 import ARTIFACT_FIELDS
         if any(k in candidate.params for k in (*ARTIFACT_FIELDS, 'USE_R', 'USE_U', 'COEF2')):
@@ -219,6 +237,25 @@ def _run_fold(index):
             publish(target / 'fit.json', (fitted_path / 'fit.json').read_bytes())
         fitted = read_json(target / 'fit.json')
         strategy.COEF, strategy.INTERCEPT = tuple(fitted['coef']), fitted['intercept']
+    elif plan['fit'] == 'yx-model-v1':
+        from . import yx_models
+        fitted_path, fit_cache = materialize('yx-model-fit',
+            {'training': fingerprint(context['training_inputs']), 'fold': fold.to_dict(),
+             'strategy': candidate.source_sha256[candidate.strategy],
+             'params': {k:getattr(strategy,k) for k in yx_models.PARAMETERS}},
+            lambda output: yx_models.fit(fold, context['cache'], output, strategy), fallback=target)
+        if fitted_path != target:
+            publish(target / 'fit.json', (fitted_path / 'fit.json').read_bytes())
+        yx_models.apply(strategy, read_json(target / 'fit.json'))
+    elif plan['fit'] == 'yx-policy-v1':
+        from . import yx_policy
+        fitted_path, fit_cache = materialize('yx-policy-fit',
+            {'training': fingerprint(context['training_inputs']), 'fold': fold.to_dict(),
+             'strategy': candidate.source_sha256[candidate.strategy], 'params': candidate.params},
+            lambda output: yx_policy.fit(fold, context['cache'], output, strategy), fallback=target)
+        if fitted_path != target:
+            publish(target / 'fit.json', (fitted_path / 'fit.json').read_bytes())
+        yx_policy.apply(strategy, read_json(target / 'fit.json'))
     elif plan['fit'] in ('hb8-ols-v1', 'hb8-flow-ewma-v1', 'hb8-winsor-v1'):
         from . import hb8
         fitted_path, fit_cache = materialize('hb8-fit',
@@ -239,7 +276,11 @@ def _run_fold(index):
     forecast = None
     if plan['requested_spec'].get('observe_forecast', False):
         from .forecast_observer import ForecastObserver
-        forecast = ForecastObserver(strategy, fold.validation)
+        if hasattr(strategy, 'MODEL'):
+            from .signal_observer import SignalObserver
+            forecast = SignalObserver(strategy, fold.validation)
+        else:
+            forecast = ForecastObserver(strategy, fold.validation)
     started = time.perf_counter()
     result = engine.run(context['data_path'], start_us=fold.validation[0], end_us=fold.validation[1])
     replay_seconds = time.perf_counter() - started
@@ -300,7 +341,7 @@ def worker(request_path, data_path, logs):
     cache = Path(logs) / 'training'
     caches = {'native': {'status': 'managed-by-build-native'}}
     training_inputs = None
-    if plan['fit'] == 'hb25-ols-v1':
+    if plan['fit'] in ('hb25-ols-v1', 'yx-policy-v1', 'yx-model-v1'):
         end_us = max(hi for f in folds for lo, hi in f.training)
         toolchain_inputs = None
         if 'build_native.py' in candidate.source_sha256:
@@ -311,7 +352,7 @@ def worker(request_path, data_path, logs):
             'environment': request['environment'], 'python': sys.version,
             'sources': {name: value for name, value in candidate.source_sha256.items()
                         if name.startswith('simulator/') or name in (
-                            'build_native.py', 'experiment_tools/hb25.py',
+                            'build_native.py', 'experiment_tools/hb25.py', 'experiment_tools/yx_policy.py', 'experiment_tools/yx_models.py',
                             'experiment_tools/time_splits.py', 'experiment_tools/evaluation.py')}}
         started = time.perf_counter()
         cache, caches['training'] = materialize('hb25-training', training_inputs,

@@ -5,20 +5,27 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: LufyCZ · gpt-6-astra · xhigh.
 
 Stav práce přebíráme z [evidence kampaně](../../research/yx_20261107/runtime.json).
 
 | Fáze | Stav |
 | --- | --- |
-| Příprava | Čeká na převzetí důkazu |
-| Měření | Čeká |
-| Vyhodnocení | Čeká |
-| Začlenění | Čeká |
+| Příprava | [Hotovo](../../research/yx_20261107/tranche2-queue.json) |
+| Měření | [Hotovo](README.md) |
+| Vyhodnocení | [Hotovo](README.md) |
+| Začlenění | [Hotovo](../../research/yx_20261107/tranche2-ranking.json) |
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T213028282881Z-88e04fa05a33](../runs/20261107T213028282881Z-88e04fa05a33/outcome.json) | r2-20261107-204823z-yx30-toxic-l2-T2-01 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 1702 | 40336 | 0 |
+| [20261107T213028674420Z-290740dae4e5](../runs/20261107T213028674420Z-290740dae4e5/outcome.json) | r2-20261107-204823z-yx30-toxic-l2-T2-02 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | -1067 | 41499 | 0 |
+| [20261107T213028897662Z-692b304196e6](../runs/20261107T213028897662Z-692b304196e6/outcome.json) | r2-20261107-204823z-yx30-toxic-l2-T2-03 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 831 | 39271 | 0 |
+| [20261107T213029016063Z-81b410f87f43](../runs/20261107T213029016063Z-81b410f87f43/outcome.json) | r2-20261107-204823z-yx30-toxic-l2-T2-04 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | -280 | 41170 | 0 |
+| [20261107T213041926367Z-8c604360b092](../runs/20261107T213041926367Z-8c604360b092/outcome.json) | r2-20261107-204823z-yx30-toxic-l2-T2-05 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | -8079 | 43605 | 0 |
+| [20261107T213041973376Z-72a140718249](../runs/20261107T213041973376Z-72a140718249/outcome.json) | r2-20261107-204823z-yx30-toxic-l2-T2-06 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | -4467 | 43355 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -49,8 +56,29 @@ New main candidate allocation: 6. Full settings are frozen in [tranche2-plan.jso
 
 ## 3. Actual results
 
-Not run. Verdict pending.
+All preregistered tranche2 evaluations completed remotely; see detailed evidence below.
 
 | UTC / attempt | Member / model / effort | Action | Outcome |
 | --- | --- | --- | --- |
 | 2026-11-07T21:21:28.235586+00:00 / tranche2 preregistration | LufyCZ / gpt-6-astra / xhigh | Freeze independent policy grid | not run |
+
+### Complete tranche2 surface
+
+Family verdict: **supported** within this declared grid. 2/6 pass the registered economic screen against the isolated parent; 2 also satisfy the applicable matched mechanism comparison. Workflow: archive research evidence; no active strategy change or submission. 
+
+Parent [20261107T212657651617Z-5d66c0838038](../runs/20261107T212657651617Z-5d66c0838038/outcome.json), exact controls and full params/fold deltas/execution counts/inventory/runtime/source identities are linked from [surface](../../research/yx_20261107/tranche2-surface.json) and [guarded comparisons](../../research/yx_20261107/tranche2-comparisons/Yx30-parent.json).
+
+| Config | PnL | Delta parent | Positive folds | Penalty | Worst fold | Batch seconds | Economic pass |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Yx30-T2-02 | -1067.00 | +3373.00 | 3/5 | 0.00 | -28281.00 | 11.73 | False |
+| Yx30-T2-01 | 1702.00 | +6142.00 | 4/5 | 0.00 | -27044.00 | 12.26 | True |
+| Yx30-T2-03 | 831.00 | +5271.00 | 3/5 | 0.00 | -25982.00 | 12.16 | False |
+| Yx30-T2-04 | -280.00 | +4160.00 | 4/5 | 0.00 | -27654.00 | 12.28 | True |
+| Yx30-T2-05 | -8079.00 | -3639.00 | 1/5 | 0.00 | -31424.00 | 12.03 | False |
+| Yx30-T2-06 | -4467.00 | -27.00 | 2/5 | 0.00 | -30433.00 | 12.10 | False |
+
+Sampled drawdown is max within each reset fold; penalty amount, time abs(I)>=80/90/100 and LIMIT/IOC requested/filled lots are in the surface. LIMIT is a submission type, not guaranteed passive. Queue-at-fill, callback p95 and matured fill markouts are unavailable in this source version. Timing includes prepare/fit/replay/cache; summed parallel phase CPU durations are not wall time. Maximum chosen grid point is development evidence only; no independent confirmation, no future-round claim.
+
+| 2026-11-07T21:36:41.578709+00:00 / complete remote surface | LufyCZ / gpt-6-astra / xhigh | 6 immutable five-fold candidates | supported; archive |
+
+Sampled drawdown by config (parent 43588.0): Yx30-T2-02 41499.00 (-4.8%); Yx30-T2-01 40336.00 (-7.5%); Yx30-T2-03 39271.00 (-9.9%); Yx30-T2-04 41170.00 (-5.5%); Yx30-T2-05 43605.00 (+0.0%); Yx30-T2-06 43355.00 (-0.5%).

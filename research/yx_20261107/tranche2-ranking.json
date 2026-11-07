@@ -1,0 +1,123 @@
+[
+  {
+    "best": "Yx7-T2-04",
+    "candidates": 12,
+    "delta": 5856.0,
+    "family": "Yx7",
+    "mechanism_passes": 1,
+    "passes": 1,
+    "pnl": 1416.0,
+    "run": "20261107T212721636237Z-f7699b56e84f",
+    "verdict": "supported"
+  },
+  {
+    "best": "Yx8-T2-01",
+    "candidates": 6,
+    "delta": 1635.0,
+    "family": "Yx8",
+    "mechanism_passes": 0,
+    "passes": 0,
+    "pnl": -2805.0,
+    "run": "20261107T212802237982Z-7c2b1e400776",
+    "verdict": "inconclusive"
+  },
+  {
+    "best": "Yx9-T2-05",
+    "candidates": 12,
+    "delta": 10570.0,
+    "family": "Yx9",
+    "mechanism_passes": 3,
+    "passes": 3,
+    "pnl": 6130.0,
+    "run": "20261107T212829397473Z-87dbb0700447",
+    "verdict": "supported"
+  },
+  {
+    "best": "Yx14-T2-02",
+    "candidates": 9,
+    "delta": 0.0,
+    "family": "Yx14",
+    "mechanism_passes": 0,
+    "passes": 0,
+    "pnl": -4440.0,
+    "run": "20261107T212856651989Z-9fce3ccf4a3d",
+    "verdict": "refuted within tested grid"
+  },
+  {
+    "best": "Yx15-T2-01",
+    "candidates": 6,
+    "delta": -3.0,
+    "family": "Yx15",
+    "mechanism_passes": 0,
+    "passes": 0,
+    "pnl": -4443.0,
+    "run": "20261107T212923675163Z-ae07c1b15664",
+    "verdict": "inconclusive"
+  },
+  {
+    "best": "Yx18-T2-02",
+    "candidates": 2,
+    "delta": 790.0,
+    "family": "Yx18",
+    "mechanism_passes": 0,
+    "passes": 0,
+    "pnl": -3650.0,
+    "run": "20261107T212949376590Z-c82a85283e04",
+    "verdict": "inconclusive"
+  },
+  {
+    "best": "Yx29-T2-06",
+    "candidates": 9,
+    "delta": 5008.0,
+    "family": "Yx29",
+    "mechanism_passes": 1,
+    "passes": 1,
+    "pnl": 568.0,
+    "run": "20261107T213015633816Z-74074108ce68",
+    "verdict": "supported"
+  },
+  {
+    "best": "Yx30-T2-01",
+    "candidates": 6,
+    "delta": 6142.0,
+    "family": "Yx30",
+    "mechanism_passes": 2,
+    "passes": 2,
+    "pnl": 1702.0,
+    "run": "20261107T213028282881Z-88e04fa05a33",
+    "verdict": "supported"
+  },
+  {
+    "best": "Yx34-T2-03",
+    "candidates": 4,
+    "delta": 1542.0,
+    "family": "Yx34",
+    "mechanism_passes": 0,
+    "passes": 0,
+    "pnl": -15203.0,
+    "run": "20261107T213055636907Z-b6e805c7dbdb",
+    "verdict": "inconclusive"
+  },
+  {
+    "best": "Yx35-T2-01",
+    "candidates": 6,
+    "delta": 27222.0,
+    "family": "Yx35",
+    "mechanism_passes": 0,
+    "passes": 0,
+    "pnl": 22782.0,
+    "run": "20261107T213058447716Z-004461875c2f",
+    "verdict": "inconclusive"
+  },
+  {
+    "best": "Yx36-T2-02",
+    "candidates": 4,
+    "delta": 31604.0,
+    "family": "Yx36",
+    "mechanism_passes": 1,
+    "passes": 1,
+    "pnl": 27164.0,
+    "run": "20261107T213125225237Z-77bc27968c9a",
+    "verdict": "supported"
+  }
+]

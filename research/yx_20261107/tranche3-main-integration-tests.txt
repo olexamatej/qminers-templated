@@ -1,0 +1,13 @@
+./home/lufy/hackathons/qminers/qminers-templated/.venv/lib/python3.13/site-packages/sklearn/linear_model/_quantile.py:259: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  result = linprog(
+/home/lufy/hackathons/qminers/qminers-templated/.venv/lib/python3.13/site-packages/sklearn/linear_model/_quantile.py:259: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  result = linprog(
+/home/lufy/hackathons/qminers/qminers-templated/.venv/lib/python3.13/site-packages/sklearn/linear_model/_quantile.py:259: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  result = linprog(
+/home/lufy/hackathons/qminers/qminers-templated/.venv/lib/python3.13/site-packages/sklearn/linear_model/_quantile.py:259: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  result = linprog(
+..........................................................
+----------------------------------------------------------------------
+Ran 59 tests in 45.746s
+
+OK
