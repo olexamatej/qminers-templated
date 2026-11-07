@@ -19,7 +19,7 @@ uv run python experiment.py run --config experiments/configs/<candidate>.json \
   --training-method rolling --folds 5 --plan-only
 ```
 
-Výstup obsahuje identitu protokolu, nastavení a absolutní `training`/`validation` intervaly v mikrosekundách. Vždy jde jen o existující segment **train**. Pro Round 1 je to [0.008661,7200), nikoli historický HB5 rozsah [0,9600). Metoda nezmění manifest ani neotevře validation/test. Historická autorizace HB5 neplatí automaticky pro jiné experimenty.
+Výstup obsahuje identitu protokolu, nastavení a absolutní `training`/`validation` intervaly v mikrosekundách. Vždy jde jen o existující segment **train**. Pro aktuální Round 2 je to [0.000067,3600); u archivovaného Round 1 [0.008661,7200). Historický HB5 rozsah [0,9600) se nepřebírá. Metoda nezmění manifest ani neotevře validation/test. Historická autorizace HB5 neplatí automaticky pro jiné experimenty.
 
 Bez `--plan-only` stejný příkaz provede skutečné měření. Pro nový běh musí být kandidát registrovaný a jeho zachycené zdroje shodné se zdroji na disku. Po změně evaluátoru registruj nový candidate ID; nikdy nepřepisuj staré balíky.
 
@@ -27,9 +27,9 @@ Bez `--plan-only` stejný příkaz provede skutečné měření. Pro nový běh 
 # Dosavadní default: prvních 37,5 % train, pak pět validačních oken.
 uv run python experiment.py run --config <candidate.json>
 
-# Stejná validační okna, ale pouze posledních 1800 s historie před každým oknem.
+# Stejná validační okna, ale pouze posledních 900 s historie před každým oknem.
 uv run python experiment.py run --config <candidate.json> \
-  --training-method rolling --training-window-us 1800000000
+  --training-method rolling --training-window-us 900000000
 
 # Doplňkový test pěti bloků, příklad 5 ms extra embarga po obou stranách.
 # Tuto hodnotu odvoď od skutečného experimentu; není univerzální doporučení.
