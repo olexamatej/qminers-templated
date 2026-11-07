@@ -99,3 +99,12 @@ Všechny běhy: R2 train, expanding WF 5 foldů, init 0.375, native, `--fit fixe
 | TSL0 + SIZE_K 1 / MIN .5 | `…5aceeae7d5c8` | 28027.06 | +975 vs TSL0 | 3/5 | −18122 | 675 | nejisté (penalta) |
 
 Diagnostika (`logs/r2if/`, lokální; souhrny v `research/r2_information_first_20261107/`): instrumentace neutrální; PnL = edge při fillu + okamžitý posun midu do dalšího callbacku + inventory MTM + terminal − penalta, nevysvětleno 0.0. Ztrátový fold 2 vs ziskový 1: edge +66k/+57k, MTM −73.5k/−28.1k, okamžitý posun −20.0k/−12.4k; pasivní 1s markout −0.30 vs +0.08; take markout +1.02/+2.02 (1/5 s). Epizody na ±100 krátké (medián 0.43 s), 562 přeskoků znaménka. `tools/markouts.py` a FIFO analyzér to nezávisle potvrzují. Test A: přírůstkové takes TSL0+CAL0 jsou převážně flipy s kladným markoutem (smíšený směr/unwind). Test B: ve ztrátových foldech mají pasivní flipy proti forecastu 1s markout −1.0..−1.6, ve ziskovém foldu ne. Opravy interpretace: markouty nejsou realizovaný PnL; nulová ablace neříká, že špatné predikce nezpůsobují část ztrát; TSL0 je efekt celé politiky.
+
+### Revize 6 — volatilitní edge (výsledek 2026-11-07 20:12 UTC)
+
+| Varianta | Run | Total | Δ vs TSL0 (stejný fit) | Párové výhry | Foldy | Nejhorší | Penalta | Loty |
+| --- | --- | ---: | ---: | --- | --- | ---: | ---: | ---: |
+| TSL0 + VOL_HI 21, fixed | `20261107T200914760734Z-bfdb92a2692a` | **49542.00** | +22489.65 | 4/5 | [18324, −8008, 6358, 13072, 19796] | −8008 | 300.00 | 369098 |
+| TSL0 + VOL_HI 21, refit | `20261107T200914766696Z-cacbe697918a` | **75271.16** | +43773.64 | 4/5 | [21907, 11496, 13922, 9823, 18123] | +9823 | 593.84 | 446703 |
+
+Obě předem daná kritéria splněna. Omezení: mechanismus byl zvolen po prohlédnutí diagnostik foldů 1–3 (práh 21 je z prefixu před všemi foldy, VOL_EDGE 1.0 předem pevné, jediné nastavení); zhruba 25 variant na stejných 5 foldech; R2 train je exponovaný. Vývojová selekce, ne potvrzení; bez promotion/submission.
