@@ -7,10 +7,22 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from research.round1_overview_20261107.analyze import BLOCK, DATASET, END, START, labels, stats, validate_input
+from research.round1_overview_20261107.analyze import BLOCK, DATASET, END, START, feature_arrays, labels, stats, validate_input
 
 
 class OverviewTests(unittest.TestCase):
+    def test_missing_transition_even_between_grid_points_invalidates_ofi(self):
+        t=np.arange(1,13)*100000
+        g=pd.DataFrame(dict(timestamp_us=t,bid_qty=np.ones(12)*3,ask_qty=np.ones(12),
+            bid=np.ones(12)*99,ask=np.ones(12)*101,ofi_cumulative=np.arange(1,13),ofi_valid_transitions=np.arange(1,13)))
+        imbalance,ofi,valid=feature_arrays(g,t-1)
+        np.testing.assert_equal(imbalance,np.ones(12)*.5)
+        np.testing.assert_equal(ofi[-2:],[10.,10.])
+        g.loc[5:,'ofi_valid_transitions']-=1
+        self.assertTrue(np.isnan(feature_arrays(g,t-1)[1][-1]))
+        g.loc[0,'ask']=np.nan
+        self.assertTrue(np.isnan(feature_arrays(g,t-1)[0][0]))
+
     def test_known_return_and_missing_stays_missing(self):
         g=pd.DataFrame(dict(timestamp_us=[100000,200000,300000,400000],
             source_timestamp_us=[90000,190000,290000,390000],mid=[100.,103.,np.nan,109.]))

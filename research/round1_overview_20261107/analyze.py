@@ -43,6 +43,16 @@ def corr(x, y):
     return float(np.corrcoef(x[ok], y[ok])[0,1]) if ok.sum()>2 and np.std(x[ok]) and np.std(y[ok]) else None
 
 
+def feature_arrays(g, event_timestamps):
+    t=g.timestamp_us.to_numpy(dtype=np.int64)
+    imbalance=((g.bid_qty-g.ask_qty)/(g.bid_qty+g.ask_qty)).to_numpy()
+    imbalance=np.where(np.isfinite(g.ask-g.bid),imbalance,np.nan)
+    ofi=g.ofi_cumulative.diff(10).to_numpy()
+    event_counts=pd.Series(np.searchsorted(event_timestamps,t,side='right'))
+    valid=((event_counts-event_counts.shift(10)).to_numpy()==g.ofi_valid_transitions.diff(10).to_numpy())
+    return imbalance,np.where(valid,ofi,np.nan),valid
+
+
 def validate_input(folder):
     s = json.loads((folder/'summary.json').read_text())
     if s['dataset'] != DATASET or s['interval_us'] != [START,END]:
@@ -68,9 +78,6 @@ def analyze(folder):
     bid, ask = g.bid.to_numpy(), g.ask.to_numpy()
     spread = ask-bid
     assert np.all(spread[np.isfinite(spread)]>0)
-    imbalance = ((g.bid_qty-g.ask_qty)/(g.bid_qty+g.ask_qty)).to_numpy()
-    imbalance[~np.isfinite(spread)]=np.nan
-    ofi = (g.ofi_cumulative-g.ofi_cumulative.shift(10)).to_numpy()
     second_counts, second_trade_events = np.zeros(7200,dtype=np.int64), np.zeros(7200,dtype=np.int64)
     types, side_types, sums, quality = {}, {}, {}, dict(nonpositive_insert=0, unknown_cancel=0,
         crossing_limit_inserts=0, ioc_without_fill=0, repeated_insert_ids=0)
@@ -132,9 +139,7 @@ def analyze(folder):
     ts=np.concatenate(timestamps)
     dt=np.diff(ts)
     # Reject OFI windows containing omitted transitions, including sub-grid empty books.
-    event_counts=pd.Series(np.searchsorted(ts,t,side='right'))
-    valid_ofi=((event_counts-event_counts.shift(10)).to_numpy()==g.ofi_valid_transitions.diff(10).to_numpy())
-    ofi[~valid_ofi]=np.nan
+    imbalance,ofi,valid_ofi=feature_arrays(g,ts)
     quality.update(timestamp_decreases=int((dt<0).sum()),same_timestamp_pairs=int((dt==0).sum()),
         grid_missing_mid=int(g.mid.isna().sum()),grid_rows=len(g),rows=n,volume_residual=residual,
         source_timestamp_after_grid=int((g.source_timestamp_us>t).sum()),
