@@ -1,0 +1,38 @@
+{
+  "status": "registered",
+  "baseline_sha256": "e20f087109b8fc9ef5e838a53705512c8c706fa824fd5cdde3c2534dce4b704e",
+  "lanes": {
+    "forecast": {
+      "experiment": "r2-20261107-230000z-gauntlet-forecast",
+      "status": "registered",
+      "task": "Audit causal feature/label boundaries and original-weight provenance; independently reproduce prefix features/OLS. Compare at most two causal forecast calibration alternatives, only with honest availability and compatible fitting. Do not refit on full tape."
+    },
+    "execution": {
+      "experiment": "r2-20261107-230000z-gauntlet-execution",
+      "status": "registered",
+      "task": "Stress pending sends/cancels, reject/partial-fill accounting and take/replace at 5ms. Use targeted synthetic histories plus at most two narrowly justified execution alternatives. Avoid refresh-clock/reload-hysteresis mechanisms already researched concurrently."
+    },
+    "inventory": {
+      "experiment": "r2-20261107-230000z-gauntlet-inventory",
+      "status": "registered",
+      "task": "Adversarially test position capacity, delayed fills, penalty and forced unwind on sparse/empty books. At most two bounded risk/sizing alternatives; avoid the concurrent inventory-value mechanism."
+    },
+    "regimes": {
+      "experiment": "r2-20261107-230000z-gauntlet-regimes",
+      "status": "registered",
+      "task": "Break down paired fold performance, concentration, sampled drawdown and volatility/thin-book regimes inside train. At most two simple volatility-gate/take-threshold alternatives; no broad grid or unseen-suffix access."
+    },
+    "ablations": {
+      "experiment": "r2-20261107-230000z-gauntlet-ablations",
+      "status": "registered",
+      "task": "Measure causal component contribution: at most four predeclared ablations of jump-take, confidence, slow-volatility pull, passive/take mix. Preserve mechanisms and report all negative results; prioritize attribution over tuning."
+    },
+    "compliance": {
+      "experiment": "r2-20261107-230000z-gauntlet-compliance",
+      "status": "registered",
+      "task": "Audit final standalone baseline against submission import/AST restrictions, size and callback/state bounds; native/reference parity on bounded synthetic streams, feature prefix-invariance and action-accounting checks. Prove concrete counterexamples; no economic tuning."
+    }
+  },
+  "experiment_ids": {},
+  "nodes": {}
+}

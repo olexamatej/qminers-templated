@@ -169,6 +169,12 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [Opakující se hodiny obnovy kotací](r2-20261107-225200z-niche-refresh-clock/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Absorpce, vyčerpání a doplnění cenové hladiny](r2-20261107-225200z-niche-reload-hysteresis/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Nesoučasná aktualizace bid a ask](r2-20261107-225200z-niche-side-leader/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [r2-20261107-230000z-gauntlet-ablations](r2-20261107-230000z-gauntlet-ablations/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [r2-20261107-230000z-gauntlet-compliance](r2-20261107-230000z-gauntlet-compliance/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [r2-20261107-230000z-gauntlet-execution](r2-20261107-230000z-gauntlet-execution/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [r2-20261107-230000z-gauntlet-forecast](r2-20261107-230000z-gauntlet-forecast/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [r2-20261107-230000z-gauntlet-inventory](r2-20261107-230000z-gauntlet-inventory/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [r2-20261107-230000z-gauntlet-regimes](r2-20261107-230000z-gauntlet-regimes/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->
 
