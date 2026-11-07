@@ -86,6 +86,18 @@ Dataset `362e8208…`, flat cold start, book rebuilt from the prefix, EOF drain,
 
 For reference, C001 (`strategies/inventory_market_maker.py`, the team's frozen selection) scored 245 851 on train and 88 384 on validation. HB1 is +36.8 % and +29.9 % above it. The train run contains the forecast's fit window `[0, 4740 s)`. The clean development comparisons were window `c` (+20.1 %) and window `ab` (+23.8 %); validation is the first look at those 40 minutes for this experiment.
 
+### Full Round 1 tape (user-requested, 14:28 UTC; exposes test for HB1)
+
+The user explicitly requested a full-tape PnL. This is outside the runner and outside the split protocol. **The test segment is therefore no longer unseen for HB1.** It had already been opened for C001 and run for queue_mm/C001 by queue-mm. This was one continuous run (no reset at split boundaries), on the native engine with CLI settings. Commands, hashes and the HB1 `result.json`/`metadata.json` are in [full-tape-20261107T142837Z/](full-tape-20261107T142837Z/). Full HB1 logs are local only in `logs/round1-full-hybrid-20261107T142837Z/`.
+
+| Strategy | Full tape PnL | train part | validation part | test part | Penalty | Volume | Final inv |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| C001 `inventory_market_maker.py` | 422 391 | 245 851 | 88 426 | 88 114 | 0 | 2 624 292 | 100 |
+| queue_mm | 455 359 | 274 691 | 91 071 | 89 597 | 309 | 2 170 698 | 100 |
+| **HB1 `hybrid_market_maker.py`** | **559 974** | 336 372 | 114 862 | **108 740** | 150 | 2 220 788 | 100 |
+
+Baselines reproduce their earlier full-file numbers exactly (422 391, 455 359). Segment parts are differences of the continuous PnL curve at 7 200 s and 9 600 s. HB1 on test is +21.4 % over queue_mm and +23.4 % over C001. Nothing was changed after this run.
+
 ### Conclusion and decision
 
 - **Supported.** Window `c` gave 117 003 ≥ 1.05 × 97 453, penalty 0. Full train is +22.5 %. Validation is +26.2 % with penalty 50 (0.04 %) and DD 567 ≤ 2 000, and HB1 wins every 10-min block. The pre-registered selection rule is met.
