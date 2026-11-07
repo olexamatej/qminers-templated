@@ -1,0 +1,93 @@
+# r2-20261107-203000z-toxicity-model — kauzální model toxicity pasivních fillů, IOC redukce a robustnost VOL21
+
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Kdo / model / reasoning effort: neuvedeno.
+
+Stav práce přebíráme z [evidence kampaně](../../research/r2_toxicity_model_20261107/runtime.json).
+
+| Fáze | Stav |
+| --- | --- |
+| Příprava | Běží |
+| Měření | Čeká |
+| Vyhodnocení | Čeká |
+| Začlenění | Čeká |
+
+Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
+
+V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
+
+| Pole | Hodnota |
+| --- | --- |
+| ID / kolo | r2-20261107-203000z-toxicity-model / 2 |
+| Člen týmu / model / reasoning effort | Dominik Huml / claude-opus-5-5 / high (lead od 20:31 UTC xhigh) |
+| Větev | `research/r2-toxicity-model` (worktree `/home/dev/.t3/worktrees/qminers-templated/research-r2-toxicity-model`), vychází z `493639b0` |
+| Vytvořeno | 2026-11-07 20:30 UTC |
+| Parent a zdroje | [information-first](../r2-20261107-193000z-information-first/README.md) (souběžná kampaň, vlastní no-flip test, vol-vs-trend proxy, VOL_SIDE, VOL sweepy), [KEY_FINDINGS](../KEY_FINDINGS.cs.md) |
+| Baseline | TSL0+VOL21 refit `20261107T200914766696Z-cacbe697918a` (75271.16) a TSL0 refit `20261107T200419379116Z-856547763c07` (31497.52); stejný plán (expanding 5 foldů, init 0.375, `hb25-ols-v1`, native) |
+| Experimentální kód | `research/r2_toxicity_model_20261107/`, varianty v `experiments/r2-20261107-203000z-toxicity-model/variants/` |
+
+## 1. Hypotézy (zapsáno před prvním měřením, 20:30 UTC)
+
+Scope: pouze R2 train `[67,3600000000)` µs, CSV `88ff641e…`, expanding WF 5 foldů, init 0.375, refit `hb25-ols-v1` na prefixu každého foldu, native backend. Validation/test se neotvírají. R2 train je exponovaný a na stejných 5 foldech už běželo ~30 variant (multiple comparisons) → výsledky jsou vývojová selekce, ne potvrzení. Pět foldů nedává statistickou významnost.
+
+**Společné kritérium kandidáta** (vůči TSL0+VOL21 refit 75271.16): vyšší total, ≥3/5 párových výher, nejhorší fold ≥ 9823 (nehorší), celková penalta ≤ 1009. Jinak archive (negativní výsledek zachovat).
+
+### D1 — model toxicity místo binárního flagu (TOX)
+
+Hypotéza: pokud se pasivní edge per strana rozšiřuje podle kauzálního odhadu očekávaného markoutu pasivního fillu (víceproměnný model fitovaný na prefixu foldu), pak je výběr rozšiřovaných stavů lepší než binární VOL21 (jedna proměnná, ruční práh, symetricky obě strany), protože toxicita závisí i na směru trendu vůči straně, toku a stavu fronty.
+
+Label (proxy maker fillu, nezávisí na našich orderech): z market-only callback řádků `hb25.prepare` (`market.npy`: ts, b, a, bq, aq, bq2, aq2, nb, na, bv, sv). Callback k s `bv_k>0` (agresivní nákupy) = hypotetický pasivní **prodej** na `a_{k-1}`; toxicita `y = mid(t_k + 1 s) − a_{k-1}` ticků/lot. Callback s `sv_k>0` = pasivní **nákup** na `b_{k-1}`; `y = b_{k-1} − mid(t_k + 1 s)`. `mid(t)` = poslední mid s ts ≤ t. Kladné y = ztráta makera. Váha = min(objem strany, 200). Cíl ořezán na [−5, 5]. Do fitu jen eventy s `t_k + 1 s < konec tréninku foldu` a `t_{k-1} − 10 s ≥ 67 µs`.
+
+Rysy (stav po callbacku k−1, tj. před obchodem; online se počítají z aktuálního snapshotu pro fill, který by přišel po něm). s = +1 pro maker na asku (prodej), −1 pro maker na bidu (nákup):
+1. `pv10` = Σ|Δmid| přes (t−10 s, t] (stejná definice jako VOL flag),
+2. `am10` = |mid_t − mid(t−10 s)|,
+3. `sm10` = s·(mid_t − mid(t−10 s)) (trend směrem nepříznivým pro danou stranu),
+4. `ltc` = log1p(sekundy od poslední změny midu),
+5. `fimb` = s·(bv−sv)/(bv+sv+1) přes (t−1 s, t] (agresivní tok proti makerovi),
+6. `spr` = min(a−b, 5),
+7. `lq` = log1p(market fronta na touchi strany makera: aq pro prodej, bq pro nákup).
+
+Strana vůči inventory (increase/reduce/flip) **nemůže být rys market-only labelu** (label je nezávislý na našem inventory). Proto se neučí; politika je vůči inventory symetrická a vliv strany se měří jako vedlejší produkt (pokud D1 vyhraje převážně na redukční straně, souhlasí to s VOL_SIDE souběžné kampaně).
+
+Model: vážená ridge regrese (alpha 1.0 na standardizovaných rysech, standardizace z prefixu), společná pro obě strany (rysy jsou orientované stranou). Fit per fold na expanding prefixu (fit recipe `hb25-ols-v1+tox-v1`: hb25 část beze změny, tox fit navíc ze stejného `market.npy`). Koeficienty a standardizace se zapisují do `fit.json` → vedlejší produkt: standardizované koeficienty `pv10` vs `am10`/`sm10` (vol vs trend). Samostatnou proxy analýzu nedělám.
+
+Práh: `τ` = kvantil predikované toxicity na prefixových label eventech na úrovni `1 − p_vol`, kde `p_vol` = podíl prefixových label eventů s `pv10 > 21` (aktivace VOL21 v prefixu). Tím má TOX stejnou četnost aktivace jako VOL21 → test řazení stavů, ne množství rozšíření.
+
+Dvě předem zvolená nastavení (žádný grid):
+- **TOX-A** (náhrada VOL flagu, binární per strana): nad TSL0, edge strany s += 1.0, když `tox_s > τ`. Vůči VOL21 se liší jen výběrem stavů a per-stranovostí.
+- **TOX-B** (spojitý nad VOL21): edge strany s += max(VOL21 přídavek 1.0·flag, min(2.0, max(0, 1.0 + (tox_s − τ))) pokud `tox_s > τ` jinak 0). Tj. VOL21 + navíc až +2 tick, když model vidí vyšší toxicitu, a per-stranové rozšíření i mimo VOL flag.
+
+Online výpočet rysů musí odpovídat offline referenci (test na stejných callbacích); flag off = přesná parita s rodičem (TSL0 resp. TSL0+VOL21).
+
+### D2 — redukce přes IOC ve vysoké volatilitě (RIOC)
+
+Hypotéza: místo čekání na toxický pasivní redukční/flip fill snížit pozici IOC na touchi, když je VOL21 flag aktivní a forecast je proti pozici, protože takes mají kladné markouty i ve ztrátových foldech a pasivní redukční/flip fills ve vysoké vol jsou toxické.
+
+Nastavení (jediné, nad TSL0+VOL21): když `vsum > 21`, `|inv| ≥ 50`, `inv·pred < 0` (forecast proti pozici), není pending take/unwind a od posledního RIOC uplynula ≥ 1 s → IOC na opačném touchi pro `min(|inv|, market fronta na touchi)` lotů (cíl flat, nikdy flip). Flag off = parita s TSL0+VOL21.
+
+### D3 — oddělení směrové pozice od spread capture
+
+Nejdřív read-only přezkum, zda/jak byly `FLIP`, `LIM_K`, `LIM0`, `LIM_HYST`, `TAKE_SLOW_TH`, `SLOW_EMA_US` testovány (R1) a zda běžely na R2. Až pak max 1–2 R2 refit WF běhy nad TSL0+VOL21 zapsané sem před během.
+
+### D4 — robustnost VOL21 (bez nových replayů)
+
+Párový rozdíl PnL VOL21−TSL0 po 30 s a 60 s blocích uvnitř foldů z `pnl.csv` receiptů (1 s vzorky), koncentrace (kolik top bloků nese 50 %/100 % zisku, total po odstranění top-5), fold-stratifikovaný kruhový blokový bootstrap (bloky 60 s), leave-one-fold-out. Kontroly: VOL21 − RAND20 (objemově srovnatelné), VOL_RED − TSL0. Popisné; bootstrap uvnitř foldů nepokrývá nejistotu mezi režimy.
+
+## 2. Mechanismus (navrženo, zatím neověřeno)
+
+Viz D1–D3. Tox fitter a strategie jsou kauzální: fit jen z prefixu před foldem, online rysy jen z minulých callbacků; strategie zůstává jeden soubor s numpy-free online výpočtem a koeficienty dodanými fit adapterem (pro submission by se koeficienty zafixovaly z celého R2 train).
+
+## 3. Výsledky
+
+### Průběžné pokusy
+
+| UTC | Člen / model / effort | Akce | Výsledek |
+| --- | --- | --- | --- |
+| 2026-11-07 20:30 | Dominik Huml / claude-opus-5-5 / high | Registrace D1–D4, D4 výpočet | viz níže |

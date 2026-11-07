@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "campaign": "r2-20261107-203000z-toxicity-model",
+  "dataset": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+  "base_commit": "493639b0",
+  "experiment_ids": {"TOX": "r2-20261107-203000z-toxicity-model"},
+  "limits": {"heavy_processes_both_campaigns": 12},
+  "nodes": {
+    "TOX.prepare": {"state": "running"},
+    "TOX.measure": {"state": "planned"},
+    "TOX.evaluate": {"state": "planned"},
+    "TOX.integrate": {"state": "planned"}
+  },
+  "workers": {}
+}
