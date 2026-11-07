@@ -56,10 +56,10 @@ class Dashboard(ThreadingHTTPServer):
         jobs = []
         for path in self.state.glob('*.json'):
             try:
-                signature = (path.stat().st_mtime_ns, path.stat().st_size)
                 previous = self.jobs.get(path.stem)
-                if previous and previous[0] == signature and previous[1]['status'] != 'running':
-                    jobs.append(previous[1])
+                # Terminal records are immutable; retries always receive a new job ID.
+                if previous and previous['status'] != 'running':
+                    jobs.append(previous)
                     continue
                 result = json.loads(path.read_text())
                 directory = self.state / path.stem
@@ -75,7 +75,7 @@ class Dashboard(ThreadingHTTPServer):
                              'hypothesis': meta.get('hypothesis', ''), 'run': result.get('run'),
                              'runtime_seconds': outcome.get('runtime_seconds'), 'metrics': outcome.get('metrics', {}),
                              'error': outcome.get('error'), 'performance': outcome.get('performance')}
-                self.jobs[path.stem] = (signature, row)
+                self.jobs[path.stem] = row
                 jobs.append(row)
             except (OSError, ValueError):
                 continue  # A concurrent upload may still be creating its metadata.
