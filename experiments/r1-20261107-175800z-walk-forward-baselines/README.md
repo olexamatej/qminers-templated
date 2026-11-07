@@ -5,11 +5,17 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: Dominik Huml · gpt-6.1-sol · low.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T180408655494Z-2f010072ba0d](../runs/20261107T180408655494Z-2f010072ba0d/outcome.json) | r1-20261107-175800z-walk-forward-baselines-v-5c508959fabe | Dominik Huml · gpt-6.1-sol · low | 362e8208 / train / walk-forward | Dokončeno | 258573 | 676 | 757.62 |
+| [20261107T180408655544Z-15d9f81a9993](../runs/20261107T180408655544Z-15d9f81a9993/outcome.json) | r1-20261107-175800z-walk-forward-baselines-hb5-5c508959fabe | Dominik Huml · gpt-6.1-sol · low | 362e8208 / train / walk-forward | Dokončeno | 262916 | 561 | 757.62 |
+| [20261107T180532476259Z-9eea1ee67731](../runs/20261107T180532476259Z-9eea1ee67731/outcome.json) | r1-20261107-175800z-walk-forward-baselines-g-5c508959fabe | Dominik Huml · gpt-6.1-sol · low | 362e8208 / train / walk-forward | Dokončeno | 255385 | 663 | 757.62 |
+| [20261107T180532911302Z-9c169c56ad9f](../runs/20261107T180532911302Z-9c169c56ad9f/outcome.json) | r1-20261107-175800z-walk-forward-baselines-hb1-5c508959fabe | Dominik Huml · gpt-6.1-sol · low | 362e8208 / train / walk-forward | Dokončeno | 218188 | 699 | 0 |
+| [20261107T180652423444Z-e45d1ca3978e](../runs/20261107T180652423444Z-e45d1ca3978e/outcome.json) | r1-20261107-175800z-walk-forward-baselines-queue-mm-5c508959fabe | Dominik Huml · gpt-6.1-sol · low | 362e8208 / train / walk-forward | Dokončeno | 179678 | 779 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -34,4 +40,4 @@ Public R1 je dříve prozkoumaná. Výsledky budou společná vývojová referen
 
 ## 3. Výsledky
 
-Not run at registration. Po dokončení budou připojena všechna run ID, párové fold výsledky a skutečné chyby. Historické výsledky zůstanou nezměněné. Stav runneru zobrazí generovaný katalog.
+Při registraci: not run. Nyní dokončeno všech 25/25 oken. [Společné výsledky a párové rozdíly](RESULTS.cs.md) mají přednost před historickým leaderboardem při porovnání nových kandidátů. HB5 vede proti V i G v každém okně. Žádné nastavení nebylo podle výsledků změněno; bez promotion a submission. Historická měření zůstávají zachovaná.

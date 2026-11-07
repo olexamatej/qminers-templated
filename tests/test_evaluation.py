@@ -82,6 +82,22 @@ class Evaluation(unittest.TestCase):
             compare(self.store, [different], wf)
         self.assertEqual((self.store.run_dir(legacy) / 'request.json').read_bytes(), original)
 
+    def test_display_changes_preserve_comparison_but_execution_changes_do_not(self):
+        import copy
+        from experiment_tools.store import publish,json_bytes
+        self.ready()
+        run=self.evaluate()
+        for field,identifier in (('experiment_tools/workflow.py','display-only'),
+                                 ('experiment_tools/evaluation.py','execution-changed')):
+            request=copy.deepcopy(self.store.request(run))
+            request['id']=identifier
+            request['candidate']['source_sha256'][field]='a'*64
+            publish(self.store.run_dir(identifier)/'request.json',json_bytes(request))
+            publish(self.store.run_dir(identifier)/'outcome.json',json_bytes(self.outcome(run)))
+        self.assertEqual(compare(self.store,['display-only'],run)['rows'][1]['delta_pnl'],0)
+        with self.assertRaisesRegex(ValueError,'execution_source'):
+            compare(self.store,['execution-changed'],run)
+
     def test_failed_later_fold_is_not_ranked_as_partial_success(self):
         self.ready('from simulator.strategy import BaseStrategy\nclass Strategy(BaseStrategy):\n'
                    ' def on_order_book_change(self,s,trades):\n'

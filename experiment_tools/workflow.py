@@ -87,8 +87,11 @@ def comparison_context(request, outcome):
     if request.get('evaluation'):
         from .evaluation import PROTOCOL
         plan = request['evaluation']
+        execution_modules = {'experiment.py', 'build_native.py', 'experiment_tools/evaluation.py',
+                             'experiment_tools/hb25.py', 'experiment_tools/time_splits.py',
+                             'experiment_tools/runner.py'}
         execution_source = {k: v for k, v in request['candidate']['source_sha256'].items()
-                            if k.startswith(('simulator/', 'experiment_tools/')) or k == 'experiment.py'}
+                            if k.startswith('simulator/') or k in execution_modules}
         return {'protocol': PROTOCOL, 'dataset': request['dataset']['id'],
                 'plan_sha256': plan['plan_sha256'], 'account_mode': request['account_mode'],
                 'environment': request['environment'], 'backend': outcome['backend'],
@@ -152,9 +155,10 @@ def comparison_table(result):
             lines.append(f'| {row["candidate"]} | {row["fit"]} | {m["pnl"]:g} | '
                          f'{row["delta_pnl"]:+g} | {m["pnl_per_second"]:.3f} | '
                          f'{m["worst_fold_pnl"]:g} | {m["breach_penalty"]:g} |')
-            lines.append('')
-            lines.append('Paired fold deltas: ' + ', '.join(f'{f["fold"]}: {f["delta_pnl"]:+g}'
-                                                           for f in row['folds']))
+        lines.append('')
+        for row in result['rows']:
+            lines.append(row['candidate'] + ' · Paired fold deltas: ' +
+                         ', '.join(f'{f["fold"]}: {f["delta_pnl"]:+g}' for f in row['folds']))
         return '\n'.join(lines)
     segment = context['segment']
     lines = [f'Dataset {context["dataset"]}; {segment["name"]} '

@@ -22,6 +22,10 @@ Pracovní základ je HB5. Uživatel potvrdil jeho submission a přibližně 701 
 
 HB6 skill gate, kauzální výběr forecast expertů R a blendy U/Z zaslouží samostatné ablace proti HB5. Některé mají lepší starou pásku, ale jejich výběr už tato data použil. HB6 nemá doložený private výsledek a Z nemělo dokončený finální handoff. Neoznačovat je automaticky jako lepší modely.
 
+## Nová společná reference
+
+[25 dokončených replayů](r1-20261107-175800z-walk-forward-baselines/RESULTS.cs.md) novým train-only defaultem dává HB5 262916, V 258573, G 255385, HB1 218188 a queue-mm 179678. HB5 poráží V i G ve všech pěti oknech. Tato čísla nahrazují míchání historických skóre pro budoucí porovnání; nejsou PnL celé pásky ani nově nezávislý holdout.
+
 ## Co se změnilo v evaluaci
 
 Pro nové experimenty použít [výchozí walk-forward](WALK_FORWARD.cs.md). Máme také dokončenou [HB5 CV studii](r1-20261107-165500z-hb5-cross-validation/COMPARISON.md): všech 15 oken ziskových, expanding měl vyšší průměr než rolling. Její rozsah zahrnoval i dřívější validation, takže její headline se nesrovnává s novým train-only defaultem.
