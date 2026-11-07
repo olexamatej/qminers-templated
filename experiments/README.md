@@ -22,6 +22,8 @@ Táto počiatočná inventúra pokrýva stratégie trackované na `d489cd6`. Cud
 
 ## Experimenty
 
+Historical source, trials and fill-markout evidence for the inventory maker are indexed in [the legacy research archive](../research/LEGACY_MARKET_MAKER.md). Those results use the old sample; the separate [Round 1 comparison](r1-20261107-125907z-legacy-mm/README.md) measures the original and current policies on train only.
+
 První registrovaný pokus níže ověřuje infrastrukturu; nehledá obchodní výhodu. Dřívější analýzy jsou [audit původního syntetického starteru](../research/sample_audit_20261107/REPORT.cs.md) a [recheck nahrazené pásky](../research/data_recheck_20261107/REPORT.cs.md). Jde o existující evidenci jiného vlákna, zde ji nepřebíráme ani zpětně nepředstíráme registraci před výsledky.
 
 | ID / report | Metóda a parent / baseline | Vetva / kód | Stav / rozhodnutie | Výsledok a dôkazy | Povýšená stratégia |

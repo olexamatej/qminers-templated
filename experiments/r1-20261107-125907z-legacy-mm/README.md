@@ -52,4 +52,4 @@ Exact snapshots: [original.py](original.py), [current.py](current.py). Reproduce
 - `train_strategy.py` and `audit_experiments.py`: legacy searches with obsolete sample splits and shared historical output locations; not the current Round 1 workflow.
 - Old JSON/CSV/report files: retain as historical evidence and provenance. Their PnL is from a different dataset and should not be interpreted as Round 1 performance.
 
-All remaining untracked research files are preserved; the user's requested deletions were limited to `sample.csv` and the two untracked tests. Validation and reserved test remain closed. No submission, parameter search or strategy promotion was performed.
+The remaining historical research files are preserved and indexed in [the legacy archive](../../research/LEGACY_MARKET_MAKER.md); the user's requested deletions were limited to `sample.csv` and the two untracked tests. Validation and reserved test remain closed. No submission, parameter search or strategy promotion was performed.
