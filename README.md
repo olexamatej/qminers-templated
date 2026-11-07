@@ -195,6 +195,10 @@ Market data comes from a precomputed, hash-pinned 1 s grid, never from the raw t
 
 The UI is React + shadcn/ui + ECharts in `dashboard/web`. The built bundle in `dashboard/static` is committed, so Node is needed only to change the UI: `cd dashboard/web && pnpm install && pnpm build`. Use `pnpm dev` for hot reload against a running dashboard.
 
+## Public-market stress charts
+
+The [ten-chart backtesting suite](tools/backtest_suite.md) contains reproducible public futures and equity event tapes, usage instructions, and conversion limitations.
+
 ## How the exchange works
 
 **One instrument, replayed.** Each CSV row is a market participant's action:

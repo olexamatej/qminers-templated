@@ -1,0 +1,72 @@
+# Ten public-market backtest charts
+
+`data/backtest_suite/` contains ten 10-minute, event-level tapes and a [chart overview](../data/backtest_suite/charts.svg). The data is from three public Databento sample files, not from the competition. These are **local stress tests**, not estimates of competition performance. Windows from the same instrument and date are related; the suite is not ten independent trading days.
+
+| Tape | Market and UTC start | Behavior in this window |
+| --- | --- | --- |
+| `es-quiet` | ESZ5, 2025-09-22 02:00 | Quiet overnight, sparse trades |
+| `es-selloff` | ESZ5, 2025-09-22 07:00 | Rise followed by selling |
+| `es-open` | ESZ5, 2025-09-22 13:30 | Equity open, bursty activity and reversal |
+| `es-uptrend` | ESZ5, 2025-09-22 14:00 | Active rising market |
+| `brent-quiet` | Brent, 2025-06-09 04:00 | Sparse trades and quiet book |
+| `brent-active` | Brent, 2025-06-09 08:00 | Active two-sided movement |
+| `brent-selloff` | Brent, 2025-06-09 13:00 | Selling with a late rebound |
+| `brent-rebound` | Brent, 2025-06-09 14:00 | Range followed by an upward move |
+| `nvda-open` | NVDA, 2025-09-16 13:30 | Opening burst and decline |
+| `nvda-selloff` | NVDA, 2025-09-16 15:00 | Active, persistent decline |
+
+The SVG shows the last *source trade* in each observed five-second bucket; it is a visual orientation aid, not an execution price or a synthetic path. Each CSV starts with the source book reconstructed from the beginning of that sample, followed by the window's market events. CSV times are seconds since the window start; source timestamps are receive times truncated to microseconds. Prices use integer ticks: ES 0.25, Brent 0.01, NVDA 0.01. Volumes are source quantities, not rescaled to Round 1 lots. `manifest.json` records the original and generated SHA-256 values and conversion counts.
+
+## Run a strategy
+
+```bash
+.venv/bin/exchange-simulator \
+  --strategy strategies/inventory_market_maker.py \
+  --backtest data/backtest_suite/es-open.csv \
+  --log-dir logs/suite-es-open --no-logs
+```
+
+Choose any of the ten names above. Omit `--no-logs` for the explorer. The normal simulator settings apply, including 5 ms latency, position limits in lots, and no fees. Price, size and tick values vary by instrument, so raw PnL and a fixed lot limit are not directly comparable across charts. A no-trade run checks replay, not profitability.
+
+For an exploratory run across the whole suite:
+
+```bash
+.venv/bin/python tools/compare.py \
+  -s strategies/inventory_market_maker.py -d data/backtest_suite/*.csv -j 1
+```
+
+Inspect results per tape; the tool's total PnL and overall ranking mix incompatible instrument units. Use the existing experiment runner and research workflow for recorded strategy research.
+
+## Rebuild
+
+Download the **L3 (MBO)** CSV samples from [Databento's sample page](https://databento.com/tick-data): CME Globex, ICE Europe Commodities, and Nasdaq TotalView ITCH. The exact samples used have the source hashes below. The builder rejects a different file rather than silently changing the suite; if Databento replaces a sample, obtain these exact versions or deliberately revise and revalidate the suite.
+
+```bash
+.venv/bin/python tools/build_backtest_suite.py \
+  --cme /path/to/cme-mbo.csv --ice /path/to/ice-mbo.csv \
+  --xnas /path/to/nasdaq-mbo.csv --output data/backtest_suite
+```
+
+The output directory must not exist; choose a new path to retain previous results. `data/` is git-ignored, so keep the generated files locally and preserve or reacquire the source files separately.
+
+To independently reconstruct the source books and check the generated tapes with the native simulator, run:
+
+```bash
+.venv/bin/python tools/validate_backtest_suite.py \
+  --cme /path/to/cme-mbo.csv --ice /path/to/ice-mbo.csv \
+  --xnas /path/to/nasdaq-mbo.csv --suite data/backtest_suite
+```
+
+| Source | SHA-256 |
+| --- | --- |
+| CME ESZ5 | `78583fb4f708f763b95f77cae4f84fdb9a9f823e6c46334b5332fb6828f450b4` |
+| ICE Brent | `40d66cee40d1243346db053fd44bbf5c11570dd7cd01f5edbecd4164e53cd842` |
+| Nasdaq NVDA | `e9edb1c50ea0ad85e20c67551e735caf855598c5650cfbae7bdc1ee34821ccd0` |
+
+## Conversion limits
+
+The feed is market-by-order, but the Arena CSV supports only complete cancels, limit inserts and IOC inserts. Partial source cancellations and modifications therefore become cancel-and-reinsert operations and **lose original queue priority**. Source fills become opposite-side IOCs; their corresponding source cancellations are accounted for once. A fill may consume a different resting order when priority diverges, especially after our strategy participates. Non-tick-aligned additions and fills missing from the reconstructed source book cannot be represented; conversion counts are in the manifest. The public feed can include hidden, implied, auction, or off-exchange trades that the simulator cannot reproduce. The feed's nanosecond timing is reduced to microseconds. Simulator event-by-event callbacks can expose intermediate states within an exchange event.
+
+These limitations make the tapes useful for stressing behavior, **not** exact historical queue or fill reconstruction. Compare best quotes and trade counts to the source when modifying the converter. Do not use these tapes to claim unseen Round 1 validation or change the locked Round 1 split.
+
+In no-trade native replays, both best prices matched an independently reconstructed source book at 582 of 590 ten-second checkpoints; both prices and displayed sizes matched at 384 of 590. This samples the book, not every event, and does not validate fills when a strategy trades. See `data/backtest_suite/validation.json` for per-window results.
