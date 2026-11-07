@@ -1,78 +1,62 @@
-# r2-20261107-220800z-ifj-jumpk2-fk07-remeasure — <názov metódy>
+# r2-20261107-220800z-ifj-jumpk2-fk07-remeasure — IFJ jumpk2 with FAIR_K 0.7, local re-measurement and full tape
 
-Toto je šablóna, nie vykonaný experiment. Pri kopírovaní túto vetu odstráň a nahraď zástupné hodnoty. Neznáme údaje označ `unknown`, nevykonané meranie `not run`.
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
 
-Člen tímu, model a reasoning effort sú povinné. Uveď presné ID modelu (napr. `claude-opus-5-5`) a effort, s ktorým session skutočne bežala; človek bez AI asistenta uvedie `none`. Ak experiment preberie iný člen alebo iný model/effort, nedopĺňaj hlavičku, ale zapíš to do tabuľky priebežných pokusov.
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-| Pole | Hodnota |
+Kdo / model / reasoning effort: Padias · claude-opus-5-5 · unknown; LufyCZ · claude-opus-5-5 · xhigh; Padi142 · claude-sonnet-5-5 · high. Zpětně doplněno v [attribution.json](../attribution.json): Original remote measurement, runner job 2ee0a7a42db24ecf841f598e492a1ba4 (lead-ifj-jumpk2-fairk jk2_fk07); the runner records member and model but not effort. This run is a local re-measurement by Padi142; Author of the base strategy final/ifj_jumpk2.py (r2-20261107-205200z-insert-fair-jump-mm).
+
+Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
+
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T220406129120Z-31d8909388c9](../runs/20261107T220406129120Z-31d8909388c9/outcome.json) | r2-20261107-220800z-ifj-jumpk2-fk07-remeasure-C001 | Padi142 · claude-sonnet-5-5 · high | 88ff641e / train / walk-forward | Dokončeno | 177456 | 3211 | 250 |
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
+
+| Field | Value |
 | --- | --- |
-| ID / kolo | r2-20261107-220800z-ifj-jumpk2-fk07-remeasure / <round alebo playground> |
-| Člen tímu / model / reasoning effort | Padi142 / `claude-sonnet-5-5` / `high` |
-| Vetva | `experiments/r2-20261107-220800z-ifj-jumpk2-fk07-remeasure` |
-| Vytvorené / aktualizované | <UTC časy> |
-| Parent a zdroje | <odkazy na staršie reporty, konkrétny zdroj a revíziu, prípadne paper + strana> |
-| Baseline | TODO: baseline measured under identical conditions |
-| Experimentálny / povýšený kód | <cesta k strategy.py na vetve; po merge relatívny odkaz> / none |
+| ID / round | r2-20261107-220800z-ifj-jumpk2-fk07-remeasure / 2 |
+| Original measurement | Padias / claude-opus-5-5 / effort not recorded, runner job `2ee0a7a42db24ecf841f598e492a1ba4`, run `20261107T215725971686Z-5d99cd4686b1` (`lead-ifj-jumpk2-fairk jk2_fk07`) |
+| Base strategy author | LufyCZ / claude-opus-5-5 / xhigh, [final/ifj_jumpk2.py](../r2-20261107-205200z-insert-fair-jump-mm/final/ifj_jumpk2.py), SHA-256 `d38d11fc…df8d` |
+| Re-measurement run by | Padi142 / claude-sonnet-5-5 / high |
+| Parent | [Insert-fair jump MM](../r2-20261107-205200z-insert-fair-jump-mm/README.md) |
+| Code | [strategy.py](strategy.py), SHA-256 `03a46317e4158b23f84b2a0737db89d08252359d8e38191bdf4463c9ea6b0b0c`; differs from the base by one line, `FAIR_K = 0.7` instead of `0.6` |
 
-## 1. Hypotéza
+## 1. Hypothesis
 
-Napíš pred prvým meraním: **Ak <signál alebo zmena>, potom <merateľný účinok> oproti <baseline>, pretože <mechanizmus>.**
+**If** Lukas's frozen `ifj_jumpk2.py` is run with only `FAIR_K` changed from 0.6 to 0.7, **then** it reproduces the runner job's walk-forward PnL of 177456, **because** the plan and simulator are deterministic.
 
-- Predikčný cieľ a horizont: <napr. zmena ceny po konkrétnom čase; alebo „bez predikčného modelu“>.
-- Čo sa oproti parent/baseline mení: <jedna hlavná zmena; pri viacerých navrhni abláciu>.
-- Kritérium úspechu: <vopred určený PnL delta / konzistencia okien / limity risku a runtime; čo hypotézu vyvráti>.
-- Dáta a prístup: [locked dataset](../datasets/88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4.json); Round 2 public input supplied by Matyas on 2026-11-07 as a signed organizer R2 download (backtests/public/b37ca084-2486-4ea5-bf65-c8cf910bb741/round2_public.csv, signed 18:15:55 UTC); downloaded and imported by Padias with claude-opus-5-5 (effort low) about 18:19 UTC, byte-identical to the download, recompressed with gzip -9 -n. Import read the header, row count, Time monotonicity and hashes; a download sanity check printed 3 head rows and 2 tail rows, nothing else (no prices analysed, no LOB, features or strategy evaluation). Splits 60/20/20 minutes fixed from duration only, mirroring the Round 1 proportions on this 100-minute tape. Last 20 minutes reserved for one frozen final candidate; report any prior exploration before opening..
-- Protokol: <časové train/validation/holdout okná; label purge podľa horizontu; warm-up knihy a stav stratégie na hraniciach; čo sa smie tunovať a koľko variantov>.
+- Purpose: the remote API returns metrics but no run record or PnL curve, so the dashboard could not show this result. This is a reproduction, not a new idea, and changes nothing else.
+- Provenance of the original upload: stated by the agent that ran it (base file plus `FAIR_K`). The runner does not expose the upload's hash, so identity is checked by matching every fold metric instead of bytes.
+- Success criterion: per-fold PnL, penalty, fills and volume equal the runner job.
+- Protocol: Round 2 train, default expanding walk-forward (5 folds, initial fraction 0.375), dataset `88ff641e…f9f4`. The full-tape replay below is a separate, user-requested measurement.
 
-Zmeny hypotézy po prvých výsledkoch zapíš ako nové pozorovanie alebo nadväzujúci experiment. Už prehliadnuté dáta nepremenúvaj na unseen holdout.
+## 2. Mechanism
 
-## 2. Čo funguje a ako to funguje
+Unchanged from the [parent report](../r2-20261107-205200z-insert-fair-jump-mm/README.md): insert-price fair-value forecast, volatility gate and in-band jump-onset take. `FAIR_K` scales how far the forecast moves fair value away from the mid (`fair = mid + FAIR_K * pred`), so 0.7 skews quotes and takes slightly harder than 0.6.
 
-Pred spustením označ mechanizmus ako **navrhnutý, zatiaľ neoverený**. Po spustení oddeľ overené pozorovania od vysvetľujúcich hypotéz.
+## 3. Results
 
-- Vstupy → feature → predikcia/signál → príkaz: <konkrétny tok, vzorce/algoritmus a jednotky>.
-- Kauzalita: <aké dáta sú k dispozícii v čase rozhodnutia; tréning/scaling bez budúcnosti; online aktualizácie>.
-- Parametre: <presné hodnoty, rozsahy sweepu, seed; kde ich prepnúť>.
-- Execution a risk: <IOC/LIMIT, spread/latencia/fronta, fills, pending cancel/reject, inventory budget>.
-- Overené súčasti: <zdroj alebo konkrétny test/run; bez dôkazu napíš „zatiaľ neoverené“>.
-- Ablácia / kontrola: <čo ukáže, či prispieva samotný signál, execution alebo náhodná expozícia>.
-- Znovupoužiteľné časti: <presné súbory/funkcie/flagy a parent väzby>.
-- Kedy zlyháva a obmedzenia: <napr. režim trhu, spread, málo fillov, model mismatch>.
+Runs are in the generated block above.
 
-## 3. Výsledky po spustení
+| Measure | Runner job (Padias) | Local, walk-forward | Local, full tape |
+| --- | ---: | ---: | ---: |
+| PnL | 177456 | 177456 | **481670.05** |
+| Penalty | 250 | 250 | 666.95 |
+| Fills | 4493 | 4493 | 11765 |
+| Traded volume | 478667 | 478667 | 1239844 |
 
-Běhy a metriky zobrazí generovaná část po `python experiment.py catalog --write`. Zde vysvětli, co skutečný výsledek znamená a co se nepodařilo ověřit.
+- **Reproduction holds.** All five folds are identical on PnL, penalty, fills, volume, inventory, drawdown and cash, so the local file behaves exactly like the upload.
+- **Effect of `FAIR_K` 0.7.** Against the unmodified `ifj_jumpk2` the walk-forward gain is about +1.8k (175644 → 177456, about 1 %); on the full tape it is about +1.6k (480099 → 481670). A small gain from one tuned parameter on data already used for tuning, not evidence of a new mechanism.
+- **Full tape.** Continuous replay of the whole 100-minute tape, requested by the user. It includes the explored [3600, 6000) window, so it is not holdout evidence; the whole tape was already economically exposed (see [ROUND2_SPLITS](../ROUND2_SPLITS.cs.md)). Raw result: [results/full-tape-result.json](results/full-tape-result.json); dashboard record: [whole-dataset-results.json](whole-dataset-results.json).
 
-### Reprodukcia a dôkazy
+## Progress
 
-Pre candidate aj baseline vytvor samostatné `runs/<run-id>/` podľa centrálneho indexu `experiments/README.md`. Odkazy z tohto reportu používajú relatívne cesty príslušného experimentu.
-
-Při použití [runneru](../WORKFLOW.cs.md) odkazuj na společné `../runs/<run-id>/request.json`, `source/`, `result.json`, `metadata.json` a `outcome.json`; důkazy nekopíruj podruhé. ID reportu použij jako ID hypotézy. Uveď zamknutý dataset manifest, revizi hypotézy, kandidáta, run ID baseline a důvody následných revizí. Původní tvrzení a strojové záznamy nepřepisuj; přidávej nové revize/poznámky.
-
-| Run / rola | Zdroj + SHA-256 / commit | Dáta + SHA-256 / okno | Parametre / konfigurácia / prostredie | Príkaz / dôkazy / čas / runtime / exit status |
-| --- | --- | --- | --- | --- |
-| <run-id> / baseline | <snapshot> | <vstup, pôvod a rozsah> | <provenance.md> | <command.txt, result.json, metadata.json alebo chyba> |
-| <run-id> / candidate | <snapshot> | <identický vstup a rozsah> | <provenance.md> | <command.txt, result.json, metadata.json alebo chyba> |
-
-Nespoliehaj sa na to, že `HEAD` alebo `strategy.py` stále ukazuje na meranú verziu. Zdrojový snapshot a hashe identifikujú skutočne spustený kód; code commit identifikuje simulátor a zvyšok prostredia. Ak simulátor alebo závislosti mali lokálne zmeny, uchovaj ich presný diff alebo ich najprv commitni.
-
-### Merania
-
-Pri predikcii navyše uveď metriky cieľa podľa horizontu (napr. MAE, koreláciu či kalibráciu), počet príkladov a jednoduchý naivný predictor. Vždy ukáž aj výsledok obchodnej politiky; lepšia predikcia sama nepotvrdzuje lepší PnL. `pnl_se` z lokálneho simulátora nie je dôkaz významnosti. Nevykonané/nepodporované metriky označ, nevymýšľaj ich.
-
-### Záver a rozhodnutie
-
-- Čo meranie podporilo/vyvrátilo: <konkrétne pozorovanie, oddelene od jeho možného vysvetlenia>.
-- Čo nevieme: <miera expozície dát, robustnosť, dostupnosť dát a ďalšie obmedzenia>.
-- Rozhodnutie: `pending` / `promote` / `archive`; <porovnanie s vopred určeným kritériom>.
-- Pri `promote`: <povýšený súbor, presný validačný run/hash, overenie preneseného artefaktu, rozsah platnosti>.
-- Pri `archive`: <prečo, čo má zmysel znovu použiť a za akých podmienok pokus zopakovať>.
-- Ďalší pokus: <odkaz alebo konkrétna otázka, nie dodatočne prepísaná pôvodná hypotéza>.
-
-### Priebežné pokusy
-
-| UTC / run / commit | Člen / model / effort | Čo sme skúsili | Výsledok / chyba / poučenie |
+| UTC / attempt | Member / model / effort | Action | Result |
 | --- | --- | --- | --- |
-| <čas> | <člen> / <model> / <effort> | <pokus vrátane neúspešného> | <pozorovanie alebo not run> |
-
-Aktualizuj pri checkpoint commitoch najmenej každých 30 minút aktívneho výskumu. Uzavretý report a run artefakty zachovaj; opravu záveru označ dátumom a novým dôkazom.
+| 2026-11-07 22:03 / registration | Padi142 / claude-sonnet-5-5 / high | Register hypothesis and candidate | not run |
+| 2026-11-07 22:04 / walk-forward run | Padi142 / claude-sonnet-5-5 / high | Five-fold walk-forward, native simulator | 177456, identical to the runner job |
+| 2026-11-07 22:06 / full tape | Padi142 / claude-sonnet-5-5 / high | Continuous full-tape replay, user-requested | 481670.05, penalty 666.95 |
