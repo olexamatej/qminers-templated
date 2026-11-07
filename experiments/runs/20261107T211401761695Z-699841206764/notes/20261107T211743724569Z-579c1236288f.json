@@ -1,0 +1,11 @@
+{
+  "attribution": {
+    "member": "LufyCZ",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "xhigh"
+  },
+  "conclusion": "refuted",
+  "created_utc": "2026-11-07T21:17:43.724523+00:00",
+  "run": "20261107T211401761695Z-699841206764",
+  "text": "Zx6 complete causal raw-unit HB8 refit failed: PnL -2970.78 vs fixed 9324.23, 2/5 positive deltas, penalty 1306.78 vs437.77, worst fold -38629.12 vs-25763, max fold drawdown50459.12 vs41813. No sweep, all three remote batches complete. Original HB8 remains parent; refit is only a rejected ablation control for future explicitly registered mechanisms."
+}

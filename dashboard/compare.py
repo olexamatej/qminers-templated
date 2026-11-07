@@ -1,6 +1,6 @@
 """Saved-run comparison; never compares with the dashboard host environment."""
 from dataclasses import dataclass
-from .sources import RISK
+from .sources import RISK, REMOTE_RECEIPT
 
 SCIENCE = ('numpy', 'pandas', 'scipy', 'scikit-learn')
 
@@ -23,6 +23,8 @@ def compare(candidate, baseline):
     check('completed', candidate.status, baseline.status,
           valid=candidate.status == baseline.status == 'completed')
     a, b = candidate.request, baseline.request
+    if any(r.get('evidence_origin') == REMOTE_RECEIPT for r in (a, b)):
+        check('úplná provenance vzdáleného běhu', a.get('evidence_origin'), b.get('evidence_origin'), valid=False)
     check('evaluation protocol', a.get('evaluation', {}).get('protocol', 'legacy-single-window-v1'),
           b.get('evaluation', {}).get('protocol', 'legacy-single-window-v1'))
     check('fold schedule', a.get('evaluation', {}).get('plan_sha256'),

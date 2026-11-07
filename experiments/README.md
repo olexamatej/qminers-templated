@@ -17,6 +17,7 @@ Generováno z `strategies/active.json`; modely jsou reference, nikoli nové tvrz
 | [hb8](../strategies/hybrid_mm_hb8.py) | candidate | Track Z (R + U), zachovaný R1 kandidát; R2 dosud neověřeno. Viz research/hb8_import_20261107/README.cs.md. |
 | [hb5-r2vol](../strategies/hybrid_mm_hb5_r2vol.py) | candidate | HB5-R2 + pull-all realized-volatility gate (10 s, 1.5 ticks/sqrt(s)), MAX_POS 100, HB25 refit on R2 train; R2 WF 97133 vs HB5-R2 27174. See experiments/r2-20261107-202500z-hb5-vol-extension/README.md. |
 | [r2-pnlmax](../strategies/hybrid_mm_r2_pnlmax.py) | candidate | Maximum of 47 R2 train expanding-WF settings: 107900 vs 97133; deliberately selected on development PnL. See experiments/r2-20261107-210000z-pnl-max/README.md. |
+| [round2-hindsight-ioc](../strategies/round2_hindsight_ioc.py) | oracle-reference | Full Round 2 tape schedule; IOC only; 1137360.42 net PnL. Future information intentionally embedded; not a private-data model. See experiments/r2-20261107-210700z-oracle-ioc/README.md. |
 <!-- active-models:end -->
 
 <!-- canonical-train-eval:pointer -->
@@ -177,6 +178,7 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [Volatility-aware HB5 for Round 2](r2-20261107-202500z-hb5-vol-extension/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [kompaktný execution observer](r2-20261107-202539z-zx2-observer/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 3 |
 | [safe reservation bez zmeny HB8 alpha](r2-20261107-203925z-zx3-safe-reservation/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 4 |
+| [Directional-efficiency inventory controller on the remote runner](r2-20261107-204000z-directional-efficiency/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padi142 · gpt-6.1-sol · high | 89 |
 | [Volatility gate on HB8 vs HB5](r2-20261107-204500z-hb8-vol-gate/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Yx1: audit — nepotvrdené](r2-20261107-204823z-yx1-audit/README.md) | [Hotovo](../research/yx_20261107/audit.json) | [Hotovo](../research/yx_20261107/audit.json) | [Hotovo](../research/yx_20261107/audit.json) | [Začleněno](../research/yx_20261107/CHECKPOINT.md) | neuvedeno | 0 |
 | [Yx10: logistic-takes — nepotvrdené](r2-20261107-204823z-yx10-logistic-takes/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
@@ -239,12 +241,18 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [Yx7: vol-hurdle — nepotvrdené](r2-20261107-204823z-yx7-vol-hurdle/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
 | [Yx8: forecast-hurdle — nepotvrdené](r2-20261107-204823z-yx8-forecast-hurdle/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
 | [Yx9: hybrid-hurdle — nepotvrdené](r2-20261107-204823z-yx9-hybrid-hurdle/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
+| [Causal price-channel breaks with explicit short inventory](r2-20261107-205000z-channel-break-short/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padi142 · gpt-6.1-sol · high | 175 |
+| [Online fill-feedback quote edges above the volatility-gated baseline](r2-20261107-205000z-fill-feedback/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padi142 · gpt-6.1-sol · high | 98 |
 | [forecast škála a expert gate, bez zmeny politiky](r2-20261107-205019z-zx4-forecast-scale/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 4 |
 | [Insert-price fair value maker-taker with jump protection](r2-20261107-205200z-insert-fair-jump-mm/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Round 2 PnL maximization](r2-20261107-210000z-pnl-max/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · high | 78 |
+| [Shock recovery hysteresis](r2-20261107-210000z-shock-recovery/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Round 2 full-tape IOC hindsight optimizer](r2-20261107-210700z-oracle-ioc/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [complete causal HB8 fit adapter](r2-20261107-210707z-zx5-hb8-fit/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
-| [complete Round2 HB8 prefix refit](r2-20261107-211218z-zx6-hb8-refit/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Spread-compensated volatility gate](r2-20261107-211000z-spread-vol-gate/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [complete Round2 HB8 prefix refit](r2-20261107-211218z-zx6-hb8-refit/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 3 |
+| [bounded-preserving flow scale EWMA](r2-20261107-211854z-zx7-flow-ewma/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [target 1.3 million](r2-20261107-212100z-oracle-impact/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [provenance bridge](upload/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 1 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->
