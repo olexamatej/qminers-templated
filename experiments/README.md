@@ -23,6 +23,7 @@ První registrovaný pokus níže ověřuje infrastrukturu; nehledá obchodní v
 
 | ID / report | Metóda a parent / baseline | Vetva / kód | Stav / rozhodnutie | Výsledok a dôkazy | Povýšená stratégia |
 | --- | --- | --- | --- | --- | --- |
+| [r1-20261107-122133z-executable-hindsight](r1-20261107-122133z-executable-hindsight/README.md) | Engine-replayed one-second hindsight IOC policy; parent: static bound; baseline: no trading | `experiments/r1-20261107-122133z-executable-hindsight` | planned / pending | not run; achievable benchmark, not an exact maximum | — |
 | [r1-20261107-121554z-pnl-bound](r1-20261107-121554z-pnl-bound/README.md) | Offline flat-ending PnL upper bound; parent: none; baseline: no trading | `experiments/r1-20261107-121554z-pnl-bound` | completed / archive | Flat-ending upper bound **1,543,548,883**; [code](../pnl_upper_bound.py), [result](r1-20261107-121554z-pnl-bound/result.json); not an attainable simulator optimum | — |
 | [r0-20261107-112900z-tracker-smoke](r0-20261107-112900z-tracker-smoke/README.md) | Nulová strategie; baseline: starter TemplateStrategy | `experiments/r0-20261107-112900z-tracker-smoke`; [kód](r0-20261107-112900z-tracker-smoke/strategy.py) | completed / archive | Train/validation/check: účet 0, 2 000 000 eventů; run důkazy v reportu; bez unseen tvrzení | — |
 
