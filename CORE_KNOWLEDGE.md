@@ -2,6 +2,12 @@
 
 Číst před vývojem, experimentem a submission. Jen zásadní soutěžní pravidla a skutečný kontrakt tohoto repozitáře. Obecná kvantová rešerše zůstává v `my-quant`; tento dokument je primární rozcestník pro aktuální hackathon.
 
+## Aktualizace dat — 7. 11. 2026, commit 13bf260
+
+- Týmový commit `13bf260` **nahradil** `data/sample.csv.gz`: nyní 2 000 000 eventů, čas 0,027441–5749,896405 s, gzip SHA-256 `adc91a0e8d02003c421f26b215069a7893f355d5ffc37a408ee6fcee31688b7f`.
+- Není to původní syntetický starter s 53 758 řádky. Zdroj stažení, round a reálný/generovaný původ nového souboru nejsou v commitu doložené; **neodvozovat je z názvu sample**. Starý README popis a staré audit/split manifesty platí pro původní hash.
+- [Recheck nových dat](research/data_recheck_20261107/REPORT.cs.md) a [HTML](research/data_recheck_20261107/overview.html) ověřují matching proti lokálnímu enginu. Pevná trendová sonda při 5 ms ztrácí ve všech časových blocích; výsledky původního starteru nelze přenášet. Jde o lokální výzkum, nikoli oficiální pravidla nebo private skóre.
+
 ## Zdroje a platnost
 
 - **[Getting Started, 7. 11. 2026](docs/Algo%20Trade%20Arena%20Getting%20Started.pdf)**: přečten celý text všech 51 slidů; níže jsou odkazy na čísla stran PDF. Soubor z přílohy je totožný s verzí staženou z repozitáře (SHA-256 `e0c145376b08d27b3185b406d3d6014bd433d3c8aeb73e918b525ec7743634d8`).
