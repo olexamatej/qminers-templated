@@ -37,7 +37,7 @@ Navržený, neověřený. První praktický důkaz má přednost před širokým
 
 ## 3. Výsledky
 
-Not run. WF a full reportovat odděleně. Full zatím unavailable; součet foldů jej nenahrazuje. Rozhodnutí pending.
+Prefixový test dokončen, periodic-clock gate neprošel; rozhodnutí archive. Ekonomické WF běhy not run, full unavailable. Podrobné skutečné výsledky jsou níže.
 
 ## Předregistrace konkrétního testu (před měřením)
 

@@ -1,0 +1,13 @@
+{
+  "artifacts": [],
+  "candidate": "r2-20261107-230500z-burst-quote-pause-burst20",
+  "created_utc": "2026-11-07T23:08:54.112665+00:00",
+  "dataset": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+  "hypothesis_revision": "r2-20261107-230500z-burst-quote-pause-r1",
+  "params": {},
+  "seed": 0,
+  "source_sha256": {
+    "experiments/r2-20261107-230500z-burst-quote-pause/uploads/burst20.py": "98ac5afc298bbba44bf25d24d05242dc66c0de01c5d4a5c3a50e327d12b129c1"
+  },
+  "strategy": "experiments/r2-20261107-230500z-burst-quote-pause/uploads/burst20.py"
+}
