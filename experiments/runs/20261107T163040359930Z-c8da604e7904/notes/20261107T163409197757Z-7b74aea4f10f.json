@@ -1,0 +1,11 @@
+{
+  "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+  },
+  "conclusion": "supported",
+  "created_utc": "2026-11-07T16:34:09.197725+00:00",
+  "run": "20261107T163040359930Z-c8da604e7904",
+  "text": "Old tape dd4e00 sum train+validation+check: G 276928 vs HB2-fairk 280692 (ratio 0.9866, criterion >= 0.98 met) and HB1 272931. G loses to HB2-fairk on all three old-tape splits (-1981 / -389 / -1394) and beats HB1 on all three: the take overlay does not transfer to this regime; it degrades to roughly HB2-fairk."
+}
