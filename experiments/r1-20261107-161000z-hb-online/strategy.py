@@ -117,6 +117,7 @@ class HybridMarketMaker(BaseStrategy):
     ONL_INT_LAM = 1e-3            # intercept prior strength relative to ONL_LAM
     # Activity scaling of the forecast shift: pred *= clip((mid changes/s over 60 s / VOL_REF)^VOL_ALPHA).
     VOL_ALPHA = 0.0
+    SIDE_MAX = 0                  # >0: cap total resting quantity per side (limits single-sweep exposure)
     VOL_REF = 2.6
 
     def __init__(self):
@@ -579,6 +580,8 @@ class HybridMarketMaker(BaseStrategy):
         if not target or active >= self.MAX_ORDERS:
             return
         cap = self.MAX_POS - sign * self.inv - expo
+        if self.SIDE_MAX and cap > self.SIDE_MAX - expo:
+            cap = self.SIDE_MAX - expo
         qty = self.ORDER_SIZE if self.ORDER_SIZE < cap else cap
         if qty < 1:
             return
