@@ -27,8 +27,9 @@ function drawMarket(){
  const key=document.getElementById('metric').value,lo=block?(block-1)*2400:0,hi=block?block*2400:7200;
  const rows=DATA.chart.filter(r=>r.seconds>=lo&&r.seconds<hi&&r[key]!==null);
  const vals=rows.map(r=>r[key]);let ymin=Math.min(...vals),ymax=Math.max(...vals),pad=Math.max((ymax-ymin)*.08,.01);ymin-=pad;ymax+=pad;
- const X=t=>56+(t-lo)/(hi-lo)*603,Y=v=>211-(v-ymin)/(ymax-ymin)*180;
- let svg='';for(let j=0;j<=4;j++){let y=211-j*45;svg+=`<path class="gridline" d="M56 ${y}H659"/><text x="48" y="${y+4}" text-anchor="end">${f(ymin+(ymax-ymin)*j/4,key==='mid'?1:key==='spread'?2:0)}</text>`;}
+ const chart=document.getElementById('marketChart'),W=chart.getBoundingClientRect().width,left=48,right=W-10;chart.setAttribute('viewBox',`0 0 ${W} 250`);
+ const X=t=>left+(t-lo)/(hi-lo)*(right-left),Y=v=>211-(v-ymin)/(ymax-ymin)*180;
+ let svg='';for(let j=0;j<=4;j++){let y=211-j*45;svg+=`<path class="gridline" d="M${left} ${y}H${right}"/><text x="${left-7}" y="${y+4}" text-anchor="end">${f(ymin+(ymax-ymin)*j/4,key==='mid'?1:key==='spread'?2:0)}</text>`;}
  for(let j=0;j<=4;j++){let t=lo+(hi-lo)*j/4;svg+=`<text x="${X(t)}" y="234" text-anchor="middle">${f(t/60,0)} min</text>`;}
  for(let t of [2400,4800])if(t>lo&&t<hi)svg+=`<path class="boundary" d="M${X(t)} 25V211"/>`;
  const points=rows.map(r=>`${X(r.seconds).toFixed(2)},${Y(r[key]).toFixed(2)}`);
@@ -38,15 +39,16 @@ function drawMarket(){
 }
 function drawSignal(){
  const h=+document.getElementById('horizon').value,rows=DATA.signals.filter(r=>r.horizon_seconds===h),max=Math.max(...rows.map(r=>r.cluster_ci_high))+.025;
- const X=b=>100+(b-1)*210,Y=v=>204-v/max*175;
- let svg='';for(let j=0;j<=4;j++){let v=max*j/4;svg+=`<path class="gridline" d="M56 ${Y(v)}H659"/><text x="48" y="${Y(v)+4}" text-anchor="end">${f(v,2)}</text>`;}
- rows.forEach(r=>{const x=X(r.block)+(r.signal==='touch_imbalance'?0:44),color=r.signal==='touch_imbalance'?'var(--chart-1,#2563eb)':'var(--chart-2,#0d9488)';svg+=`<rect x="${x}" y="${Y(r.signed_move_ticks)}" width="29" height="${204-Y(r.signed_move_ticks)}" rx="3" fill="${color}" opacity=".75"/><path d="M${x+14.5} ${Y(r.cluster_ci_low)}V${Y(r.cluster_ci_high)}m-5 0h10M${x+9.5} ${Y(r.cluster_ci_low)}h10" stroke="${color}" stroke-width="1.5"/>`;});
- for(let b=1;b<=3;b++)svg+=`<text x="${X(b)+35}" y="232" text-anchor="middle">blok ${b}</text>`;
+ const chart=document.getElementById('signalChart'),W=chart.getBoundingClientRect().width,left=48,right=W-10,step=(right-left)/3,bar=Math.min(29,step*.29),gap=5;chart.setAttribute('viewBox',`0 0 ${W} 250`);
+ const X=b=>left+(b-.5)*step-bar-gap/2,Y=v=>204-v/max*175;
+ let svg='';for(let j=0;j<=4;j++){let v=max*j/4;svg+=`<path class="gridline" d="M${left} ${Y(v)}H${right}"/><text x="${left-7}" y="${Y(v)+4}" text-anchor="end">${f(v,2)}</text>`;}
+ rows.forEach(r=>{const x=X(r.block)+(r.signal==='touch_imbalance'?0:bar+gap),color=r.signal==='touch_imbalance'?'var(--chart-1,#2563eb)':'var(--chart-2,#0d9488)';svg+=`<rect x="${x}" y="${Y(r.signed_move_ticks)}" width="${bar}" height="${204-Y(r.signed_move_ticks)}" rx="3" fill="${color}" opacity=".75"/><path d="M${x+bar/2} ${Y(r.cluster_ci_low)}V${Y(r.cluster_ci_high)}m-5 0h10M${x+bar/2-5} ${Y(r.cluster_ci_low)}h10" stroke="${color}" stroke-width="1.5"/>`;});
+ for(let b=1;b<=3;b++)svg+=`<text x="${left+(b-.5)*step}" y="232" text-anchor="middle">blok ${b}</text>`;
  document.getElementById('signalChart').innerHTML=svg;
  document.querySelector('#signals tbody').innerHTML=rows.map(r=>`<tr><td>${r.signal==='touch_imbalance'?'Imbalance':'OFI'} · ${r.block}</td><td>+${f(r.signed_move_ticks,3)}</td><td>${f(r.correlation,3)}</td><td>${r.minute_clusters}</td></tr>`).join('');
  const a=rows.filter(r=>r.signal==='touch_imbalance');
  document.getElementById('signalSummary').innerHTML=`<span class="signal-number">+${f(Math.min(...a.map(r=>r.signed_move_ticks)),3)} až +${f(Math.max(...a.map(r=>r.signed_move_ticks)),3)} ticku</span><br><span class="muted">Imbalance na ${h===.1?'100 ms':h+' s'}. Pro kontext: spread ${f(DATA.exact_time_weighted.spread,2)} ticku. Skutečná taker exekuce ani maker fill nejsou v tomto čísle.</span>`;
 }
 document.querySelectorAll('[data-block]').forEach(b=>b.addEventListener('click',()=>{block=+b.dataset.block;document.querySelectorAll('[data-block]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));drawMarket();}));
-document.getElementById('metric').addEventListener('change',drawMarket);document.getElementById('horizon').addEventListener('change',drawSignal);drawMarket();drawSignal();
+document.getElementById('metric').addEventListener('change',drawMarket);document.getElementById('horizon').addEventListener('change',drawSignal);drawMarket();drawSignal();window.addEventListener('resize',()=>{drawMarket();drawSignal();});
 </script></body></html>
