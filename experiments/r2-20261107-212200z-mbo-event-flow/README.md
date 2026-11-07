@@ -23,7 +23,7 @@ Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky t
 | Parents | [hb5-vol-extension](../r2-20261107-202500z-hb5-vol-extension/README.md) (`strategies/hybrid_mm_hb5_r2vol.py`), [volatility diagnosis](../r2-20261107-185500z-vol-regime-params/README.md), [ordinary volatility](../r2-20261107-193300z-noncrash-volatility/REPORT.md) |
 | Baselines | [strategies/hybrid_mm_hb5_r2vol.py](../../strategies/hybrid_mm_hb5_r2vol.py) SHA-256 `1c3f9358…a2c` (remote runner WF `97133`, folds `29014 / 25885 / 13601 / 13091 / 15542`), plus `hb5_r2vol + EDGE2=1.0` (`e2ref`, remote WF `103573`, folds `29510 / 24763 / 13214 / 17586 / 18500`) and a fast midpoint-jump cooldown control (`jmp_ref`) |
 | Experimental code | `experiments/r2-20261107-212200z-mbo-event-flow/strategy.py` on `experiments/r2-20261107-212200z-mbo-event-flow` / none |
-| Decision | pending |
+| Decision | archive (superseded before measurement by merged `r2-20261107-205200z-insert-fair-jump-mm`, continued in `r2-20261107-213100z-ifj-reload-and-mbo-v2`) |
 
 ## 1. Hypothesis
 
@@ -57,10 +57,11 @@ Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky t
 
 ## 3. Results
 
-not run
+Archived without measurement: immediately after registration on `main`, `LufyCZ` merged `r2-20261107-205200z-insert-fair-jump-mm` (`InsertFairMM`, `171682` / `173027` remote WF, `469088` full tape), which already replaces `HB5` with a standalone insert-price fair-value maker-taker. Our planned MBO cancel-flow, shrinkage/volume-weighted insert features, and inventory-reload mechanisms are moved directly onto the new `InsertFairMM` baseline in [r2-20261107-213100z-ifj-reload-and-mbo-v2](../r2-20261107-213100z-ifj-reload-and-mbo-v2/README.md).
 
 ### Progress
 
 | UTC / attempt | Member / model / effort | Action | Result |
 | --- | --- | --- | --- |
 | 2026-11-07 21:22 / registration | Padias / gemini-4-argon / low | Register hypothesis, MBO insert/cancel mechanisms, ablations, and remote runner budget on `main` | not run |
+| 2026-11-07 21:31 / archive | Padias / gemini-4-argon / low | Superseded before measurement by merged `r2-20261107-205200z-insert-fair-jump-mm`; continued in `r2-20261107-213100z-ifj-reload-and-mbo-v2` | archive |
