@@ -117,6 +117,7 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [Standard-protocol replay of the 422k market maker](r1-20261107-132026z-maker-replay/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 2 |
 | [Jednotná reprodukce a audit experimentů](r1-20261107-132300z-alignment/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 10 |
 | [Round 1: prevzatie a meranie plánov 01–12](r1-20261107-133000z-plans-evaluation/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · high | 2 |
+| [F35: standalone C004 a sizing kontrola](r1-20261107-135748z-c004-standalone/README.md) | [Hotovo](r1-20261107-135748z-c004-standalone/summary.json) | [Hotovo](r1-20261107-135748z-c004-standalone/summary.json) | [Hotovo](r1-20261107-135748z-c004-standalone/summary.json) | [Začleněno](r1-20261107-135748z-c004-standalone/summary.json) | neuvedeno | 4 |
 | [Maximum Round 1 gain: perfect-foresight oracle executed by the real simulator](r1-20261107-140335z-oracle-max-gain/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · xhigh | 0 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->

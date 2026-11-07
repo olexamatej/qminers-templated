@@ -35,7 +35,8 @@
     "R30": "r1-20261107-121500z-r30",
     "R31": "r1-20261107-121500z-r31",
     "R32": "r1-20261107-121500z-r32",
-    "R30M": "r1-20261107-125500z-r30m"
+    "R30M": "r1-20261107-125500z-r30m",
+    "F35": "r1-20261107-135748z-c004-standalone"
   },
   "limits": {
     "luna": 40,
@@ -1654,6 +1655,30 @@
       "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
       "runs": [],
       "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
+    },
+    "F35.prepare": {
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-135748z-c004-standalone/summary.json",
+      "scope": "local worktree commit only; no main integration requested"
+    },
+    "F35.measure": {
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-135748z-c004-standalone/summary.json",
+      "scope": "local worktree commit only; no main integration requested"
+    },
+    "F35.evaluate": {
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-135748z-c004-standalone/summary.json",
+      "scope": "local worktree commit only; no main integration requested"
+    },
+    "F35.integrate": {
+      "state": "integrated",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-135748z-c004-standalone/summary.json",
+      "scope": "main integration explicitly authorized by subsequent user request"
     }
   },
   "environment": {
@@ -1768,5 +1793,28 @@
     "scope": "25 frozen TRAIN configurations, 4 latency treatments, causal analytics, source/report archival; concurrent validation selection preserved.",
     "exposure_evidence": "research/experiment_alignment_20261107/exposure-audit.json",
     "test_access": "No new test run by alignment. Prior full-tape economic access independently confirmed from historical source/provenance; no untouched holdout claim."
+  },
+  "followup": {
+    "id": "r1-20261107-135748z-c004-standalone",
+    "scope": "two TRAIN-only checks, local worktree only; no changes to frozen validation selection",
+    "baseline": "20261107T132925000872Z-c686eaefeacb",
+    "replay_limit": 2,
+    "replays_reserved": 0,
+    "main_write": false,
+    "validation_write": false,
+    "test_write": false,
+    "status": "completed",
+    "runs": [
+      "20261107T140211006308Z-c500ada30b9a",
+      "20261107T140312728279Z-6df9a2989470"
+    ],
+    "summary": "experiments/r1-20261107-135748z-c004-standalone/summary.json",
+    "delivery": "strategies/inventory_market_maker_cap20.py",
+    "decision": "retain C004 lot20; standalone verified, lot10 sensitivity documented",
+    "publication": {
+      "user_authorized": true,
+      "target": "main",
+      "method": "--no-ff merge and normal push; no squash/rebase/force"
+    }
   }
 }

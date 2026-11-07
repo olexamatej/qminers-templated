@@ -1,0 +1,122 @@
+{
+  "experiment_id": "r1-20261107-135748z-c004-standalone",
+  "status": "completed",
+  "standalone_reproduces_baseline_exactly": true,
+  "baseline_run": "20261107T132925000872Z-c686eaefeacb",
+  "byte_identical_baseline_outputs": [
+    "fills.csv",
+    "events.csv",
+    "book_deltas.csv",
+    "pnl.csv",
+    "trades.csv"
+  ],
+  "new_completed_runs": [
+    {
+      "candidate": "r1-20261107-135748z-c004-standalone-C001",
+      "run": "20261107T140211006308Z-c500ada30b9a",
+      "params": {},
+      "metrics": {
+        "abs_inventory_q50": 20,
+        "abs_inventory_q68": 20,
+        "abs_inventory_q95": 20,
+        "abs_inventory_q997": 20,
+        "breach_penalty": 0.0,
+        "cash": -113134,
+        "closed_position_cycles": 10069,
+        "drawdown_sampled": 107.0,
+        "fills": 23200,
+        "inventory": 20,
+        "mark_price": 10052.0,
+        "own_fill_events": 26382,
+        "pnl": 87906.0,
+        "pnl_se": 1854.816481876115,
+        "terminal_markout": 201040.0,
+        "traded_volume": 400634
+      },
+      "runtime_seconds": 26.70034050499089,
+      "blocks": [
+        28756.0,
+        29634.0,
+        29516.0
+      ],
+      "risk_bounds": {
+        "buy_upper": 20,
+        "sell_lower": -20
+      },
+      "risk_submission_checks": 40114,
+      "request_sha256": "5e94eeb91b80ca8ab4963e8d5d85321d94a4d4291df0f14403ed4aae72f79212",
+      "outcome_sha256": "f381ca85007d1a38bf4d75e21365c562b6724d439b50c13e2558992cd12d6fd5"
+    },
+    {
+      "candidate": "r1-20261107-135748z-c004-standalone-C002",
+      "run": "20261107T140312728279Z-6df9a2989470",
+      "params": {
+        "lot_size": 10
+      },
+      "metrics": {
+        "abs_inventory_q50": 13,
+        "abs_inventory_q68": 20,
+        "abs_inventory_q95": 20,
+        "abs_inventory_q997": 20,
+        "breach_penalty": 0.0,
+        "cash": -129601,
+        "closed_position_cycles": 10257,
+        "drawdown_sampled": 120.0,
+        "fills": 37746,
+        "inventory": 20,
+        "mark_price": 10052.0,
+        "own_fill_events": 40375,
+        "pnl": 71439.0,
+        "pnl_se": 1672.6122971681018,
+        "terminal_markout": 201040.0,
+        "traded_volume": 350970
+      },
+      "runtime_seconds": 17.31431775901001,
+      "blocks": [
+        23393.0,
+        23834.0,
+        24212.0
+      ],
+      "risk_bounds": {
+        "buy_upper": 20,
+        "sell_lower": -20
+      },
+      "risk_submission_checks": 62039,
+      "request_sha256": "a330c08d4861aeb352843e4c6d9e768f997fba723042ad4727d91f9034cdbf81",
+      "outcome_sha256": "2605b6654a44c453daa47dc4702e4ecb91522a8a8fe84c6d00420b91ae69fb9c"
+    }
+  ],
+  "lot10_pnl_ratio": 0.8126749027370146,
+  "lot10_delta_pnl": -16467.0,
+  "delivery_file": "strategies/inventory_market_maker_cap20.py",
+  "delivery_sha256": "ab0441c64f70784de35f579dd338d77ec738a36a605dd844f674e3b8996d8f26",
+  "delivery_defaults": {
+    "lot_size": 20,
+    "max_position": 20,
+    "max_orders": 3,
+    "skew": 0.0,
+    "edge": 0.5,
+    "improve": 1
+  },
+  "decision": "Standalone lot20/cap20 is an exact behavior-preserving delivery of C004 on TRAIN. Lot10 positive in all three blocks, but lower PnL and higher sampled DD; retain lot20. No validation reselection.",
+  "interrupted_attempts": [
+    "20261107T135924395456Z-6f296d7bfd08",
+    "20261107T135924446604Z-b59bc78f3cd2"
+  ],
+  "scope": {
+    "local_only": true,
+    "native_backend": true,
+    "train_only": true,
+    "new_validation_runs": 0,
+    "new_test_runs": 0,
+    "submission": false,
+    "main_write": false,
+    "push": false
+  },
+  "limitations": [
+    "Only one prespecified sizing perturbation on already explored TRAIN; not a sweep or independent statistical confirmation.",
+    "Continuous block boundaries use as-of one-second PnL samples, not flat-start replays.",
+    "Two startup attempts interrupted with observed session exit130; no successful result asserted for them.",
+    "Other checkout remains independently active; shared package environment and main were not modified."
+  ]
+}
