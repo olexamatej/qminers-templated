@@ -43,6 +43,8 @@ def export(plan_path, segment, levels, output):
     if segment == 'final':
         raise ValueError('Final is closed; use a separately frozen evaluation protocol')
     data = plan['data']
+    if str(data['path']).endswith('.gz'):
+        raise ValueError('Decompress to plain CSV before preparing the plan; preserve archive hash separately')
     if h.sha(data['path']) != (data['archive_sha256'] or data['csv_sha256']):
         raise ValueError('Data hash changed')
     window = plan['windows'][segment]
@@ -136,12 +138,28 @@ def runtime(model_path, template, output, mode='ridge'):
         f.write(features+'\n'+source)
 
 
+def score(model_path, features_path, output):
+    model=json.loads(Path(model_path).read_text())
+    meta=json.loads(Path(str(features_path)+'.json').read_text())
+    if meta['segment']=='final' or meta['levels']!=model['levels']:
+        raise ValueError('Incompatible features or closed final')
+    if h.sha(features_path)!=meta['csv_sha256'] or meta['plan']!=model['meta']['plan']:
+        raise ValueError('Changed export or different dataset/splits')
+    a=np.loadtxt(features_path,delimiter=',',skiprows=1,ndmin=2)
+    z=(a[:,2:]-model['mean'])/model['scale']; y=a[:,1]
+    pred=z@model['coefficients']+model['intercept']
+    qi=model['intercept']+model['qi_coefficient']*z[:,0]
+    write(output,dict(segment=meta['segment'], rows=len(y), mse=dict(
+        ridge=float(np.mean((pred-y)**2)),zero=float(np.mean(y*y)),qi=float(np.mean((qi-y)**2)))))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest='action', required=True)
     m = sub.add_parser('prepare'); m.add_argument('data'); m.add_argument('output'); m.add_argument('--origin', required=True); m.add_argument('--round', required=True); m.add_argument('--access',required=True)
     e = sub.add_parser('export'); e.add_argument('plan'); e.add_argument('segment',choices=['train','validation1','validation2']); e.add_argument('output'); e.add_argument('--levels',type=int,choices=[1,3],default=1)
     f = sub.add_parser('fit'); f.add_argument('features'); f.add_argument('output')
+    q = sub.add_parser('score'); q.add_argument('model'); q.add_argument('features'); q.add_argument('output')
     r = sub.add_parser('runtime'); r.add_argument('model'); r.add_argument('template'); r.add_argument('output'); r.add_argument('--mode',choices=['ridge','zero','qi'],default='ridge')
     a = p.parse_args()
     if a.action == 'prepare':
@@ -150,6 +168,7 @@ def main():
         write(a.output, plan)
     elif a.action == 'export': export(a.plan,a.segment,a.levels,a.output)
     elif a.action == 'fit': fit(a.features,a.output)
+    elif a.action == 'score': score(a.model,a.features,a.output)
     else: runtime(a.model,a.template,a.output,a.mode)
 
 if __name__ == '__main__': main()

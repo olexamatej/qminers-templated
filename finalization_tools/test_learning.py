@@ -40,7 +40,7 @@ class LearningTests(unittest.TestCase):
     def test_label_boundary_equal_timestamps_staleness_and_empty(self):
         self.assertEqual(labels([0,5000,5000,55000],[100,101,102,105],0,56000)[0],3)
         self.assertIsNone(labels([0,5000,55000],[100,101,105],0,55000)[0])
-        self.assertIsNone(labels([0,55000],[100,105],0,56000)[0])
+        self.assertIsNone(labels([0,5000,40000],[100,101,105],0,56000)[0])
         self.assertIsNone(labels([0,5000,55000],[100,None,105],0,56000)[0])
 
     def test_fit_export_scalar_and_runtime_features(self):
