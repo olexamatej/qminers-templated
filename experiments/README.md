@@ -69,6 +69,7 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [Certified maximum-PnL interval](r1-20261107-125829z-certified-pnl/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
 | [Legacy market maker versus current replenishment on Round 1 train](r1-20261107-125907z-legacy-mm/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
 | [Jednotná reprodukce a audit experimentů](r1-20261107-132300z-alignment/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 5 |
+| [F35: standalone C004 a sizing kontrola](r1-20261107-135748z-c004-standalone/README.md) | [Hotovo](r1-20261107-135748z-c004-standalone/preflight.json) | [Čeká](r1-20261107-135748z-c004-standalone/preflight.json) | [Čeká](r1-20261107-135748z-c004-standalone/preflight.json) | [Čeká](r1-20261107-135748z-c004-standalone/preflight.json) | 0 |
 <!-- experiment-catalog:end -->
 
 ## Strategie v repozitáři
