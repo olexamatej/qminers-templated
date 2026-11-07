@@ -1,0 +1,103 @@
+[
+{
+"name": "i1_parity",
+"params": {}
+},
+{
+"name": "i1_fk045",
+"params": {
+"FAIR_K": 0.45
+}
+},
+{
+"name": "i1_fk075",
+"params": {
+"FAIR_K": 0.75
+}
+},
+{
+"name": "i1_pull045",
+"params": {
+"PULL_TH": 0.45
+}
+},
+{
+"name": "i1_pull08",
+"params": {
+"PULL_TH": 0.8
+}
+},
+{
+"name": "i1_m1_hl30",
+"params": {
+"CAL2_MODE": 1,
+"CAL2_HL": 30.0
+}
+},
+{
+"name": "i1_m1_hl120",
+"params": {
+"CAL2_MODE": 1,
+"CAL2_HL": 120.0
+}
+},
+{
+"name": "i1_m1_hl600",
+"params": {
+"CAL2_MODE": 1,
+"CAL2_HL": 600.0
+}
+},
+{
+"name": "i1_m2_hl120",
+"params": {
+"CAL2_MODE": 2,
+"CAL2_HL": 120.0
+}
+},
+{
+"name": "i1_m2_hl600",
+"params": {
+"CAL2_MODE": 2,
+"CAL2_HL": 600.0
+}
+},
+{
+"name": "i1_m3_hl120",
+"params": {
+"CAL2_MODE": 3,
+"CAL2_HL": 120.0
+}
+},
+{
+"name": "i1_m3_hl600",
+"params": {
+"CAL2_MODE": 3,
+"CAL2_HL": 600.0
+}
+},
+{
+"name": "i1_m1k05_hl120",
+"params": {
+"CAL2_MODE": 1,
+"CAL2_SKEW_K": 0.5,
+"CAL2_HL": 120.0
+}
+},
+{
+"name": "i1_m1k05_hl600",
+"params": {
+"CAL2_MODE": 1,
+"CAL2_SKEW_K": 0.5,
+"CAL2_HL": 600.0
+}
+},
+{
+"name": "i1_m1_lo1",
+"params": {
+"CAL2_MODE": 1,
+"CAL2_LO": 1.0,
+"CAL2_HL": 600.0
+}
+}
+]
