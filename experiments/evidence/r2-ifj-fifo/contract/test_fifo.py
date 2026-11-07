@@ -12,8 +12,9 @@ from simulator.models import OrderRequest, OrderType, Side
 from simulator.simulator import ExchangeSimulator, SimulationConfig
 from simulator.strategy import BaseStrategy
 
-ROOT = Path('/home/dev/.t3/worktrees/qminers-templated/research-r2-jump-risk')
-OUT = Path('/tmp/ifj-fifo-proof')
+ROOT = Path(os.environ.get('FIFO_PROOF_ROOT', Path(__file__).resolve().parents[4]))
+OUT = Path(os.environ.get('FIFO_PROOF_OUT', '/tmp/ifj-fifo-proof'))
+OUT.mkdir(parents=True, exist_ok=True)
 TRACES = []
 
 

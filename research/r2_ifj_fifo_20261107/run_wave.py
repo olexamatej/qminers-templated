@@ -119,7 +119,8 @@ def main():
         assert base['metrics']['pnl']==171682,'Unexpected exact IFJ baseline; stop'
     if args.wave==2:
         previous=json.loads(Path('experiments/evidence/r2-ifj-fifo/wave1-decision.json').read_text())
-        assert previous['continue_registered_grid'],'Preregistered weak-effect stop'
+        if not previous['continue_registered_grid']:
+            raise RuntimeError('Preregistered weak-effect stop: wave 2 must not upload')
     entries=[e for e in MANIFEST if e['wave']==args.wave]
     with ThreadPoolExecutor(max_workers=4) as pool:list(pool.map(run_one,entries))
     if args.wave>0:decide(args.wave)

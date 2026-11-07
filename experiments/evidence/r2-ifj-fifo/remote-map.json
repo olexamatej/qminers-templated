@@ -1,0 +1,346 @@
+[
+  {
+    "name": "baseline",
+    "source_sha256": "e5e5fe0247820c6b0b024f9adc86bbb18ed76bf516287ef3b1188d7001ef058b",
+    "job": "1d04429a025b4ccbbf12e06851ee29a6",
+    "remote_run": "20261107T215418597264Z-65d1e63224f7",
+    "client_run": "client-ifj-fifo-baseline",
+    "folds": [
+      31793.0,
+      51006.0,
+      40462.0,
+      23242.0,
+      25179.0
+    ],
+    "pnl": 171682.0,
+    "penalty": 250.0,
+    "DD": 3311.0,
+    "lots": 509057,
+    "full_pnl": null,
+    "full_status": "unavailable; deferred by user",
+    "fit": "fixed OLS R2 prefix1350, unchanged IFJ weights",
+    "fold_intervals_us": [
+      [
+        1350000041,
+        1800000032
+      ],
+      [
+        1800000032,
+        2250000024
+      ],
+      [
+        2250000024,
+        2700000016
+      ],
+      [
+        2700000016,
+        3150000008
+      ],
+      [
+        3150000008,
+        3600000000
+      ]
+    ]
+  },
+  {
+    "name": "disabled",
+    "source_sha256": "7cbd57cba7ab495f6776ab551c29476a2c362132bfff85ca64721cd3c8af6ae8",
+    "job": "95538d4943694ee796d25f081269d909",
+    "remote_run": "20261107T215418596416Z-9d3480c1a484",
+    "client_run": "client-ifj-fifo-disabled",
+    "folds": [
+      31793.0,
+      51006.0,
+      40462.0,
+      23242.0,
+      25179.0
+    ],
+    "pnl": 171682.0,
+    "penalty": 250.0,
+    "DD": 3311.0,
+    "lots": 509057,
+    "full_pnl": null,
+    "full_status": "unavailable; deferred by user",
+    "fit": "fixed OLS R2 prefix1350, unchanged IFJ weights",
+    "fold_intervals_us": [
+      [
+        1350000041,
+        1800000032
+      ],
+      [
+        1800000032,
+        2250000024
+      ],
+      [
+        2250000024,
+        2700000016
+      ],
+      [
+        2700000016,
+        3150000008
+      ],
+      [
+        3150000008,
+        3600000000
+      ]
+    ]
+  },
+  {
+    "name": "q0-p0p0-g100",
+    "source_sha256": "d62f98b90f6762e3a704b006ba378150cc51fb513c30836bed224c0ba22e7a29",
+    "job": "68fc9cb98aa74a3d83d1488ce7c4e38d",
+    "remote_run": "20261107T215511722929Z-f682c78bd83e",
+    "client_run": "client-ifj-fifo-q0-p0p0-g100",
+    "folds": [
+      31527.0,
+      50596.0,
+      39631.0,
+      23581.0,
+      25138.0
+    ],
+    "pnl": 170473.0,
+    "penalty": 250.0,
+    "DD": 3311.0,
+    "lots": 504389,
+    "full_pnl": null,
+    "full_status": "unavailable; deferred by user",
+    "fit": "fixed OLS R2 prefix1350, unchanged IFJ weights",
+    "fold_intervals_us": [
+      [
+        1350000041,
+        1800000032
+      ],
+      [
+        1800000032,
+        2250000024
+      ],
+      [
+        2250000024,
+        2700000016
+      ],
+      [
+        2700000016,
+        3150000008
+      ],
+      [
+        3150000008,
+        3600000000
+      ]
+    ]
+  },
+  {
+    "name": "q0-p0p2-g100",
+    "source_sha256": "974aa0bb21987a41cacc738687c948ba4feaa75fd0a581077e237ba07d79d5e4",
+    "job": "8967f07755ee471c9b828a69998179aa",
+    "remote_run": "20261107T215510914967Z-5892d8a809a9",
+    "client_run": "client-ifj-fifo-q0-p0p2-g100",
+    "folds": [
+      31423.0,
+      50613.0,
+      39613.0,
+      23306.0,
+      25087.0
+    ],
+    "pnl": 170042.0,
+    "penalty": 250.0,
+    "DD": 3311.0,
+    "lots": 505819,
+    "full_pnl": null,
+    "full_status": "unavailable; deferred by user",
+    "fit": "fixed OLS R2 prefix1350, unchanged IFJ weights",
+    "fold_intervals_us": [
+      [
+        1350000041,
+        1800000032
+      ],
+      [
+        1800000032,
+        2250000024
+      ],
+      [
+        2250000024,
+        2700000016
+      ],
+      [
+        2700000016,
+        3150000008
+      ],
+      [
+        3150000008,
+        3600000000
+      ]
+    ]
+  },
+  {
+    "name": "q25-p0p0-g100",
+    "source_sha256": "f2511181e8d86636545414f6809b5d3ca05c108e679914766c166a0baf7d32c8",
+    "job": "2f29fced9d5f4a1dbc795f3736bd08e3",
+    "remote_run": "20261107T215511037497Z-0af0f9036f52",
+    "client_run": "client-ifj-fifo-q25-p0p0-g100",
+    "folds": [
+      31432.0,
+      50946.0,
+      39514.0,
+      23181.0,
+      15578.0
+    ],
+    "pnl": 160651.0,
+    "penalty": 250.0,
+    "DD": 4614.0,
+    "lots": 502157,
+    "full_pnl": null,
+    "full_status": "unavailable; deferred by user",
+    "fit": "fixed OLS R2 prefix1350, unchanged IFJ weights",
+    "fold_intervals_us": [
+      [
+        1350000041,
+        1800000032
+      ],
+      [
+        1800000032,
+        2250000024
+      ],
+      [
+        2250000024,
+        2700000016
+      ],
+      [
+        2700000016,
+        3150000008
+      ],
+      [
+        3150000008,
+        3600000000
+      ]
+    ]
+  },
+  {
+    "name": "q25-p0p2-g100",
+    "source_sha256": "c6963493caabd5ddfdc7bdb06e71ae75974a01a237b34da7fd04b6c99a51cdf9",
+    "job": "acd2fcf0746948fa842431a29a4f131e",
+    "remote_run": "20261107T215510889736Z-5d04b1a10f6b",
+    "client_run": "client-ifj-fifo-q25-p0p2-g100",
+    "folds": [
+      31487.0,
+      51013.0,
+      39620.0,
+      22906.0,
+      15272.0
+    ],
+    "pnl": 160298.0,
+    "penalty": 250.0,
+    "DD": 4614.0,
+    "lots": 503903,
+    "full_pnl": null,
+    "full_status": "unavailable; deferred by user",
+    "fit": "fixed OLS R2 prefix1350, unchanged IFJ weights",
+    "fold_intervals_us": [
+      [
+        1350000041,
+        1800000032
+      ],
+      [
+        1800000032,
+        2250000024
+      ],
+      [
+        2250000024,
+        2700000016
+      ],
+      [
+        2700000016,
+        3150000008
+      ],
+      [
+        3150000008,
+        3600000000
+      ]
+    ]
+  },
+  {
+    "name": "q100-p0p0-g100",
+    "source_sha256": "6fb0c88f13eb23f717c6a46131295150a48b73a3d13de0c3372fa57adbc7a106",
+    "job": "66d70e6dee664866b338b136acbb5578",
+    "remote_run": "20261107T215531381519Z-6be7a0abbe35",
+    "client_run": "client-ifj-fifo-q100-p0p0-g100",
+    "folds": [
+      31135.0,
+      50647.0,
+      40044.0,
+      22345.0,
+      15224.0
+    ],
+    "pnl": 159395.0,
+    "penalty": 200.0,
+    "DD": 4614.0,
+    "lots": 499131,
+    "full_pnl": null,
+    "full_status": "unavailable; deferred by user",
+    "fit": "fixed OLS R2 prefix1350, unchanged IFJ weights",
+    "fold_intervals_us": [
+      [
+        1350000041,
+        1800000032
+      ],
+      [
+        1800000032,
+        2250000024
+      ],
+      [
+        2250000024,
+        2700000016
+      ],
+      [
+        2700000016,
+        3150000008
+      ],
+      [
+        3150000008,
+        3600000000
+      ]
+    ]
+  },
+  {
+    "name": "q100-p0p2-g100",
+    "source_sha256": "210123f65020718250e413e37496d42b867e5d36de4826bcb6098ac114b30359",
+    "job": "cc92cd1950144b11b3607f949cc16d38",
+    "remote_run": "20261107T215531374822Z-9713da0d4924",
+    "client_run": "client-ifj-fifo-q100-p0p2-g100",
+    "folds": [
+      31190.0,
+      50890.0,
+      39928.0,
+      22657.0,
+      14975.0
+    ],
+    "pnl": 159640.0,
+    "penalty": 200.0,
+    "DD": 4614.0,
+    "lots": 501663,
+    "full_pnl": null,
+    "full_status": "unavailable; deferred by user",
+    "fit": "fixed OLS R2 prefix1350, unchanged IFJ weights",
+    "fold_intervals_us": [
+      [
+        1350000041,
+        1800000032
+      ],
+      [
+        1800000032,
+        2250000024
+      ],
+      [
+        2250000024,
+        2700000016
+      ],
+      [
+        2700000016,
+        3150000008
+      ],
+      [
+        3150000008,
+        3600000000
+      ]
+    ]
+  }
+]
