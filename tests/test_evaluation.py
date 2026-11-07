@@ -322,6 +322,66 @@ class Evaluation(unittest.TestCase):
         source = (fixtures.PROJECT/'strategies/hybrid_mm_hb8.py').read_text()
         self._verify_complete_hb8_fit(source, 'hb8-ols-v1', {})
 
+    def test_ifj_marker_runs_real_prefix_fits_from_captured_source(self):
+        from experiment_tools.ifj import RECIPE
+        from experiment_tools.store import digest
+        frozen = fixtures.PROJECT / 'experiments/r2-20261107-205200z-insert-fair-jump-mm/submission/ifj_submit_r2.py'
+        source = frozen.read_text().replace('class InsertFairMM(BaseStrategy):',
+                    "class InsertFairMM(BaseStrategy):\n    FIT_RECIPE = 'ifj-ols-v1'", 1)
+        self.strategy.write_text(source)
+        rows = ['Time,Operation,OrderId,Side,Volume,Price,Lifespan',
+                '0,Insert,1,B,200,99,G', '0.000067,Insert,2,A,150,100,G']
+        for number in range(1, 441):
+            if number > 1:
+                rows.append(f'{number / 2},Cancel,{number + 1},,,,')
+            rows.append(f'{number / 2 + .001},Insert,{number + 2},B,10,98,G')
+        self.tape.write_text('\n'.join(rows) + '\n')
+        self.segments = [dict(name=name, start_us=lo, end_us=hi, initial_exposure='explored')
+                         for name, lo, hi in [('train', 0, 200000000),
+                                              ('validation', 200000000, 210000000),
+                                              ('check', 210000000, 220001001)]]
+        self.register()
+        with patch.dict('os.environ', {'QMINERS_CACHE_DIR': str(self.root / 'cache'),
+                                       'QMINERS_FOLD_JOBS': '1'}):
+            run = self.evaluate()  # Same auto selection used by HTTP uploads.
+            self.assertEqual(self.outcome(run)['status'], 'completed', self.outcome(run))
+            request = self.store.request(run)
+            self.assertEqual(request['evaluation']['fit'], RECIPE)
+            self.assertIn('experiment_tools/ifj.py', request['candidate']['source_sha256'])
+            saved = self.store.run_dir(run) / 'source/strategies/probe.py'
+            self.assertEqual(saved.read_text(), source)  # No fitted vectors baked into the source.
+            counts = []
+            for number in range(1, 6):
+                fitted = read_json(self.store.run_dir(run) / f'folds/{number}/fit.json')
+                self.assertEqual(fitted['mode'], RECIPE)
+                self.assertEqual(len(fitted['coef']), 15)
+                self.assertEqual(fitted['extraction']['source_sha256'], digest(saved))
+                self.assertLess(fitted['information_end_us'], fitted['fold']['training'][0][1])
+                self.assertEqual(fitted['information_start_us'], 0)
+                self.assertEqual(fitted['label']['start_us'], 0)
+                self.assertGreaterEqual(fitted['first_training_us'], 60000000)
+                counts.append(fitted['training_rows'])
+            self.assertTrue(all(a < b for a, b in zip(counts, counts[1:])))
+            performance = read_json(self.store.run_dir(run) / 'performance.json')
+            first_key = performance['cache']['training']['key']
+            self.strategy.write_text(source + '\n# distinct captured source\n')
+            self.store.add_candidate({'candidate': 'C002', 'hypothesis_revision': 'H001-r1',
+                'dataset': self.dataset.id, 'strategy': 'strategies/probe.py', 'params': {}})
+            self.config = self.store.base / 'configs/C002.json'
+            second = self.evaluate()
+            self.assertEqual(self.outcome(second)['status'], 'completed', self.outcome(second))
+            changed = read_json(self.store.run_dir(second) / 'performance.json')
+            self.assertNotEqual(first_key, changed['cache']['training']['key'])
+
+    def test_ifj_rejects_incompatible_forecast_observer_before_allocating_a_run(self):
+        frozen = fixtures.PROJECT / 'experiments/r2-20261107-205200z-insert-fair-jump-mm/submission/ifj_submit_r2.py'
+        self.strategy.write_text(frozen.read_text().replace('class InsertFairMM(BaseStrategy):',
+            "class InsertFairMM(BaseStrategy):\n    FIT_RECIPE = 'ifj-ols-v1'", 1))
+        self.register()
+        with self.assertRaisesRegex(ValueError, 'HB8-only forecast observer'):
+            self.evaluate(spec=EvaluationSpec(observe_forecast=True))
+        self.assertEqual(self.store.list_runs(), [])
+
     def test_normalized_hb8_recipe_runs_all_folds_with_transformed_artifact(self):
         source = (fixtures.PROJECT/'experiments/r2-20261107-211854z-zx7-flow-ewma/strategy.py').read_text()
         self._verify_complete_hb8_fit(source, 'hb8-flow-ewma-v1', {'flow_normalize': True})
