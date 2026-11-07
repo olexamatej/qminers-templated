@@ -279,7 +279,7 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [Sweep-continuation quote withdrawal above the volatility gate](r2-20261107-211300z-sweep-continuation/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padi142 · claude-opus-5-5 · high | 56 |
 | [Předstih varování před skokem](r2-20261107-211500z-jump-risk/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Dominik Huml · gpt-6.1-sol · xhigh | 3 |
 | [Stack the winning mechanisms on the volatility-gated HB5](r2-20261107-211500z-mechanism-stack/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
-| [separate regular and volatile strategy states](r2-20261107-211600z-regime-switch/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · xhigh | 0 |
+| [separate regular and volatile strategy states](r2-20261107-211600z-regime-switch/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · xhigh | 5 |
 | [bounded-preserving flow scale EWMA](r2-20261107-211854z-zx7-flow-ewma/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 3 |
 | [target 1.3 million](r2-20261107-212100z-oracle-impact/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Causal MBO insert-price innovation and cancel-cascade guard on volatility-gated HB5](r2-20261107-212200z-mbo-event-flow/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |

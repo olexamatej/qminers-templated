@@ -1,0 +1,119 @@
+{
+  "provenance": "LufyCZ / claude-opus-5-5 / xhigh. Existing full-tape rows use base source + class-constant overrides. Verified base SHA-256, then materialized those overrides with tools/runner_client.py and required byte identity with the frozen runner upload. All Round 2 already explored. No new replay or organizer submission.",
+  "results": {
+    "regime-mm-selected": {
+      "dataset": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "strategy_sha256": "f7c6ff4f4e1f581b2661e94c236028f19e66e5bd9f480fa4c613e8769f273e84",
+      "params": {},
+      "seed": 0,
+      "pnl": 416001.52,
+      "source": "experiments/r2-20261107-211600z-regime-switch/results/stage6_p30.jsonl",
+      "source_row": "s6_base",
+      "attribution": {
+        "member": "LufyCZ",
+        "model": "claude-opus-5-5",
+        "reasoning_effort": "xhigh"
+      },
+      "base_sha256": "c582295f0d1e7a9f73f1a9ca3909e57b72453057ea6604bb8f6fc306a2102876",
+      "materialized_params": {
+        "VT_TSL_US": 0,
+        "VT_COOL_US": 50000,
+        "VT_TH": 0.5,
+        "VG_WIN_US": 5000000,
+        "VT_NOCAL": true
+      }
+    },
+    "regime-ifj-hb08-cool0": {
+      "dataset": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "strategy_sha256": "12798fd0f07df1bf30c98e2f36d5c99e5598882281c944b6849baaca1e492e99",
+      "params": {},
+      "seed": 0,
+      "pnl": 481846.05,
+      "source": "experiments/r2-20261107-211600z-regime-switch/results/ifj2_p30.jsonl",
+      "source_row": "h_th0.8_tsl100_cool0",
+      "attribution": {
+        "member": "LufyCZ",
+        "model": "claude-opus-5-5",
+        "reasoning_effort": "xhigh"
+      },
+      "base_sha256": "76c37279f1e4a10f0d0ae29484bc615a3eb5312ea875046109595dcefab41377",
+      "materialized_params": {
+        "HB_ON": 1,
+        "HB_TH": 0.8,
+        "HB_TSL_US": 100000,
+        "VT_COOL_US": 0
+      }
+    },
+    "regime-ifj-joint": {
+      "dataset": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "strategy_sha256": "80123c78a02edd419ea54ac8f56a12fae1ae91990617984d51311229084ec9da",
+      "params": {},
+      "seed": 0,
+      "pnl": 485147.05,
+      "source": "experiments/r2-20261107-211600z-regime-switch/results/joint_full.jsonl",
+      "source_row": "j_c0_g0.15_v1.5_h1",
+      "attribution": {
+        "member": "LufyCZ",
+        "model": "claude-opus-5-5",
+        "reasoning_effort": "xhigh"
+      },
+      "base_sha256": "76c37279f1e4a10f0d0ae29484bc615a3eb5312ea875046109595dcefab41377",
+      "materialized_params": {
+        "VT_COOL_US": 0,
+        "TAKE_TH_G": 0.15,
+        "VG_TH": 1.5,
+        "HB_ON": 1,
+        "HB_TH": 0.8,
+        "HB_TSL_US": 100000
+      }
+    },
+    "regime-ifj-joint2": {
+      "dataset": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "strategy_sha256": "f367bb37cc9eaef02521d853a94019c642989efc90c497d0eb459bc34f22cd83",
+      "params": {},
+      "seed": 0,
+      "pnl": 487280.05,
+      "source": "experiments/r2-20261107-211600z-regime-switch/results/joint2_full.jsonl",
+      "source_row": "k_g0.2_hb1.0_t50",
+      "attribution": {
+        "member": "LufyCZ",
+        "model": "claude-opus-5-5",
+        "reasoning_effort": "xhigh"
+      },
+      "base_sha256": "76c37279f1e4a10f0d0ae29484bc615a3eb5312ea875046109595dcefab41377",
+      "materialized_params": {
+        "VT_COOL_US": 0,
+        "TAKE_TH_G": 0.2,
+        "VG_TH": 1.5,
+        "HB_ON": 1,
+        "HB_TH": 1.0,
+        "HB_TSL_US": 50000
+      }
+    },
+    "regime-ifj-joint3": {
+      "dataset": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "strategy_sha256": "0e235ca390a9158c265edf6cb92f148d47d8cf064093aba2a378fc5764059552",
+      "params": {},
+      "seed": 0,
+      "pnl": 490519.05,
+      "source": "experiments/r2-20261107-211600z-regime-switch/results/joint4_full.jsonl",
+      "source_row": "n_vx3_0.1",
+      "attribution": {
+        "member": "LufyCZ",
+        "model": "claude-opus-5-5",
+        "reasoning_effort": "xhigh"
+      },
+      "base_sha256": "76c37279f1e4a10f0d0ae29484bc615a3eb5312ea875046109595dcefab41377",
+      "materialized_params": {
+        "VT_COOL_US": 0,
+        "TAKE_TH_G": 0.2,
+        "VG_TH": 1.5,
+        "HB_ON": 1,
+        "HB_TH": 1.0,
+        "HB_TSL_US": 50000,
+        "VX_TH": 3.0,
+        "VX_TH_G": 0.1
+      }
+    }
+  }
+}

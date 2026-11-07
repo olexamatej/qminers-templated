@@ -9,7 +9,13 @@ Kdo / model / reasoning effort: LufyCZ · claude-opus-5-5 · xhigh. Zpětně dop
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T222702563280Z-65e64325abae](../runs/20261107T222702563280Z-65e64325abae/outcome.json) | regime-ifj-hb08-cool0 | LufyCZ · claude-opus-5-5 · xhigh | 88ff641e / train / walk-forward | Dokončeno | 177685 | 3542 | 200 |
+| [20261107T222702704786Z-a9bf6aec8a61](../runs/20261107T222702704786Z-a9bf6aec8a61/outcome.json) | regime-mm-selected | LufyCZ · claude-opus-5-5 · xhigh | 88ff641e / train / walk-forward | Dokončeno | 125877 | 3344 | 350 |
+| [20261107T223714089655Z-108db0d0f2ff](../runs/20261107T223714089655Z-108db0d0f2ff/outcome.json) | regime-ifj-joint | LufyCZ · claude-opus-5-5 · xhigh | 88ff641e / train / walk-forward | Dokončeno | 178743 | 3428 | 200 |
+| [20261107T224912601164Z-afa8e6e5fa87](../runs/20261107T224912601164Z-afa8e6e5fa87/outcome.json) | regime-ifj-joint2 | LufyCZ · claude-opus-5-5 · xhigh | 88ff641e / train / walk-forward | Dokončeno | 179429 | 3536 | 200 |
+| [20261107T225640657484Z-367d4d0d41f7](../runs/20261107T225640657484Z-367d4d0d41f7/outcome.json) | regime-ifj-joint3 | LufyCZ · claude-opus-5-5 · xhigh | 88ff641e / train / walk-forward | Dokončeno | 180773 | 3612 | 200 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -244,3 +250,9 @@ On the user's explicit request ("push it up and submit"), main was pushed to ori
 | UTC / attempt | Member / model / effort | Action | Result |
 | --- | --- | --- | --- |
 | 2026-11-07 23:00 / push + arena submission | LufyCZ / claude-opus-5-5 / xhigh | Push main; upload regime_ifj_joint3.py (0e235ca3…) | evaluationId 2eaaba8e-d42b-426c-938e-363dd5b80ed8; outcome pending on dashboard |
+
+### Dashboard publication, 2026-11-07
+
+On the user's request, Padi142 / gpt-6.1-sol / high imported the five frozen selections' existing HTTP evaluation responses into the dashboard registry: [import manifest](dashboard-import.json). Their original attribution remains **LufyCZ / claude-opus-5-5 / xhigh**. [Whole-tape audit records](whole-dataset-results.json) attach the already recorded continuous PnL separately from five-fold PnL, including the latest `regime-ifj-joint3` at **180773 WF / 490519.05 full tape** and the original `regime-mm-selected` at **125877 / 416001.52**.
+
+The full-tape JSONL records identify a base source plus class-constant overrides. For each selection the import verified that base SHA-256 and materialized its recorded overrides with `tools/runner_client.py`; the resulting bytes matched both the frozen file and the recorded runner upload hash. No new evaluation or submission was made. HTTP receipts remain partial evidence without complete worker source bundles or fold curves; all full-tape results include already-explored public data.

@@ -1,0 +1,55 @@
+{
+  "imported_by": {
+    "member": "Padi142",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "high"
+  },
+  "source_commit": "ccfa8cb45b565d2bfa066f517bf5e43c17cdd809",
+  "attribution": {
+    "member": "LufyCZ",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "xhigh"
+  },
+  "results": [
+    {
+      "candidate": "regime-mm-selected",
+      "run": "20261107T222702704786Z-a9bf6aec8a61",
+      "job": "7dc1d890264e4a50984454f212cb04a1",
+      "strategy_sha256": "f7c6ff4f4e1f581b2661e94c236028f19e66e5bd9f480fa4c613e8769f273e84",
+      "walk_forward_pnl": 125877.0,
+      "full_tape_pnl": 416001.52
+    },
+    {
+      "candidate": "regime-ifj-hb08-cool0",
+      "run": "20261107T222702563280Z-65e64325abae",
+      "job": "0bb5ce90367744b79e6f45ff0b4aaada",
+      "strategy_sha256": "12798fd0f07df1bf30c98e2f36d5c99e5598882281c944b6849baaca1e492e99",
+      "walk_forward_pnl": 177685.0,
+      "full_tape_pnl": 481846.05
+    },
+    {
+      "candidate": "regime-ifj-joint",
+      "run": "20261107T223714089655Z-108db0d0f2ff",
+      "job": "5a88092c8ae84fae9336fa4e34213c14",
+      "strategy_sha256": "80123c78a02edd419ea54ac8f56a12fae1ae91990617984d51311229084ec9da",
+      "walk_forward_pnl": 178743.0,
+      "full_tape_pnl": 485147.05
+    },
+    {
+      "candidate": "regime-ifj-joint2",
+      "run": "20261107T224912601164Z-afa8e6e5fa87",
+      "job": "d6145f65af5147ac8532e6013f176024",
+      "strategy_sha256": "f367bb37cc9eaef02521d853a94019c642989efc90c497d0eb459bc34f22cd83",
+      "walk_forward_pnl": 179429.0,
+      "full_tape_pnl": 487280.05
+    },
+    {
+      "candidate": "regime-ifj-joint3",
+      "run": "20261107T225640657484Z-367d4d0d41f7",
+      "job": "fbd87565b62445c38a1a0b6309d1511d",
+      "strategy_sha256": "0e235ca390a9158c265edf6cb92f148d47d8cf064093aba2a378fc5764059552",
+      "walk_forward_pnl": 180773.0,
+      "full_tape_pnl": 490519.05
+    }
+  ]
+}
