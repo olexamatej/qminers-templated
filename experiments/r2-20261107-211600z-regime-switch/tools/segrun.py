@@ -36,7 +36,7 @@ def run_one(strat_path, data_path, cfg, seg):
     t0 = time.time()
     res = sim.run(Path(data_path), start_us=seg.get('start_us'), end_us=seg.get('end_us'))
     r = res.model_dump(mode='json')
-    keep = {k: r.get(k) for k in ('pnl', 'penalty', 'fills', 'volume', 'final_inventory', 'max_drawdown',
+    keep = {k: r.get(k) for k in ('pnl', 'breach_penalty', 'fills', 'traded_volume', 'final_inventory', 'max_drawdown',
                                   'cash', 'inventory', 'events') if k in r}
     keep.update(config=cfg['name'], params=cfg['params'], segment=seg['name'], kind=seg['kind'],
                 start_us=seg.get('start_us'), end_us=seg.get('end_us'), runtime_s=round(time.time() - t0, 2),
@@ -100,7 +100,7 @@ def summarize(outp, names=None):
             cnt[j['config']]['errors'] += 1
             continue
         agg[j['config']][j['kind']] += j['pnl']
-        agg[j['config']][j['kind'] + '_pen'] += j.get('penalty') or 0
+        agg[j['config']][j['kind'] + '_pen'] += j.get('breach_penalty') or 0
         cnt[j['config']][j['kind']] += 1
     for name in (names or sorted(agg)):
         g = agg[name]
