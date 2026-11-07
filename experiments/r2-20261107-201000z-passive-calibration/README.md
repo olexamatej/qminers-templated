@@ -269,8 +269,10 @@ and `r2_parity2` reproduced 97133 again after the gate code was added. Every rem
   in the strategy, passive exposure during bad seconds is already cut; a second, slower gate only removes quotes that
   still earn spread. `CAL2_CAP = -1` (stop quoting) is the worst variant tested.
 - **Worked:** using the slope as a *weight on the fair-value skew* with damping, `CAL2_MODE 1, CAL2_SKEW_K 0.5` →
-  **105608** (+2035 over 103573), i.e. letting the online slope pull the quote skew *toward* the unadjusted mid rather
-  than scaling it at full weight.
+  105608 at half-life 300 s and **106060** at 600 s (+2487 over 103573), i.e. letting the online slope pull the quote
+  skew *toward* the unadjusted mid instead of scaling it at full weight. The plateau: `CAL2_SKEW_K` 0.45/0.5/0.55 at
+  `PULL_TH 0.65` gives 106178/106357/106109 and `CAL2_HL` 600/1200/2400 gives 106060/106068/106068, while 0.25 (103805),
+  1.0 (103573) and 2.0 (96567) weights and 120 s memory (104898) are worse.
 - **Worked (attribution):** the constant `FAIR_K` ladder (0.65 104142, 0.55 104737, 0.45 105003, 0.35 105218,
   0.30 103462, 0.25 102513, 0.20 102470) shows a smaller constant skew is itself worth +1.6k; the online weight on top
   of it is worth ≈ +0.8k and is what the frozen candidate keeps.
@@ -299,6 +301,9 @@ Remote expanding walk-forward on Round 2 train with per-fold forecast refit: **1
   property of forecast staleness, not of the estimator.
 - Deliberate robustness choice: `PULL_TH = 0.65` measured +297 more (106357, `r4_k05_hl600_pull065`) but sits next to a
   cliff (`PULL_TH 0.70` → 97420, fold 3 collapses), so the frozen candidate keeps the baseline threshold 0.6.
+- Per the 20:55 UTC pivot this remote runner record replaces the local `experiment.py run --fit fixed` record, so this
+  experiment publishes no `candidate.json`; the frozen file plus the run id above are the record. Nothing was submitted
+  to the arena from this branch.
 - Caveats: one path, 5 folds, no independent confirmation window; the gain is ≈ 2.4 % of the baseline and inside the
   range where a different tape could flip it. The candidate is not submitted to the arena by this experiment.
 
