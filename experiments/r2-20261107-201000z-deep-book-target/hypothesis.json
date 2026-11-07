@@ -1,0 +1,7 @@
+{
+  "claim": "Depth-weighted volume imbalance over book levels 2-20, unused by the touch-only forecast, predicts multi-second drift and raises walk-forward PnL when it sets an inventory target the maker skews quotes toward.",
+  "id": "r2-20261107-201000z-deep-book-target",
+  "rationale": "The public snapshot carries 20 ticks per side as individual orders; existing HB forecasts use only the touch. Exploration on train [0,1350) s showed the beyond-touch imbalance is negatively related to the next 10-30 s midpoint move (Pearson -0.05 at 30 s, same sign in all thirds) with small incremental R2 over the level-1 block. Actuated five ways (fair skew toward an inventory target, asymmetric cap, band shift, pull gate, symmetric de-risk, forecast term), always causal, computed in the quoting path and reset per fold.",
+  "revision": 1,
+  "success_criterion": "Aggregate expanding walk-forward PnL above the reference baseline with >=4/5 positive folds and penalty <= baseline + 2000, and the selected point must beat its own parameter neighbours (no knife-edge). Baselines: 32702.87 local on hb5_r2ref (frozen weights) and 103573 remote on hybrid_mm_hb5_r2vol with EDGE2 1.0 (HB25 refit per fold). Every tested configuration is recorded under sweep/."
+}

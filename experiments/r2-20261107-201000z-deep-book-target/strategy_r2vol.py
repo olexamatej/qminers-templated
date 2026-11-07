@@ -1,3 +1,7 @@
+# Deep-book overlay ported onto strategies/hybrid_mm_hb5_r2vol.py (experiment # r2-20261107-201000z-deep-book-target). Frozen defaults reproduce the team baseline
+# EDGE2 1.0 (remote walk-forward 103573); every DEEP_* control is OFF (archive).
+# Best measured overlay: DEEP_SYM 0.5, DEEP_SYM_TH 0.8 -> 104413, inside the noise
+# band of its own neighbourhood (see README section 3), so it is not promoted.
 # HB5-R2-VOL frozen candidate (r2-20261107-202500z-hb5-vol-extension): pull-all realized-volatility gate
 # (10 s window, 1.5 ticks/sqrt(s)), MAX_POS 100; HB25 forecast refit on Round 2 train [67, 3600 s).
 # Base: HB5-R2 reference + causal
@@ -64,7 +68,7 @@ class HybridTakeReplace(BaseStrategy):
     ORDER_SIZE = 200
     MAX_ORDERS = 5
     EDGE = 0.15
-    EDGE2 = 0.5
+    EDGE2 = 1.0
     QI_SCALE = 1.0
     MAX_IMPROVE = 1
     MAX_DEPTH = 2
