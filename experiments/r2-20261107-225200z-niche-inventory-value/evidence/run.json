@@ -1,0 +1,50 @@
+{
+  "created_utc": "2026-11-07T23:00:36.193240+00:00",
+  "member": "Dominik Huml",
+  "model": "gpt-6-astra",
+  "reasoning_effort": "high",
+  "branch": "t3/inventory-value-markout",
+  "base_head": "c9e03b8c834c69179d5002e200b9ee8f3311f8e8",
+  "environment": {
+    "backend": "simulator._engine_native",
+    "native_file": "/home/dev/projects/personal/qminers-templated/simulator/_engine_native.cpython-313-x86_64-linux-gnu.so",
+    "python": "3.13.15"
+  },
+  "runs": [
+    {
+      "command": [
+        "/home/dev/projects/personal/qminers-templated/.venv/bin/python",
+        "/home/dev/.t3/worktrees/qminers-templated/t3-0b3d75ac/experiments/r2-20261107-225200z-niche-inventory-value/checkpoint_probe.py"
+      ],
+      "cwd": "/tmp",
+      "PYTHONPATH": "/home/dev/projects/personal/qminers-templated",
+      "exit_code": 0,
+      "elapsed_seconds": 0.1308932860265486
+    },
+    {
+      "command": [
+        "/home/dev/projects/personal/qminers-templated/.venv/bin/python",
+        "/home/dev/.t3/worktrees/qminers-templated/t3-0b3d75ac/experiments/r2-20261107-225200z-niche-inventory-value/ifj_pair_probe.py"
+      ],
+      "cwd": "/tmp",
+      "PYTHONPATH": "/home/dev/projects/personal/qminers-templated",
+      "exit_code": 0,
+      "elapsed_seconds": 0.11737436300609261
+    }
+  ],
+  "economic_runs": 0,
+  "market_data_read": false,
+  "fixture_only": true,
+  "checks": [
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": "/home/dev/projects/personal/qminers-templated/.venv/bin/python experiment.py catalog --check",
+      "exit_code": 1,
+      "stdout": "Stale experiment views: experiments/README.md\nRun: python experiment.py catalog --write",
+      "limitation": "Shared generated index outside worker write scope; parent regenerates on integration."
+    }
+  ]
+}
