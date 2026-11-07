@@ -24,4 +24,6 @@ Default remote five expanding folds, fraction .375, Round 2 locked train [67,360
 Unverified: effective volatility threshold = VG_TH * min(cap, 1 + weight * (spread-1)). Weights .25,.5,1; caps 1.5,2; thresholds 1.25,1.5. Current market-only spread available causally; no new labels. Orders, reservations and risk unchanged. Weight zero must reproduce baseline.
 
 ## 3. Results
-Not run. Exact sources and remote outcomes will be retained. No submission authorization.
+All 14 remote evaluations completed (70 folds), native backend. Disabled control matches baseline on every fold and recorded metric. Baseline 97133; best extension 90187.0 (spread-00, parameters {'SPREAD_WEIGHT': 0.25, 'SPREAD_CAP': 1.5, 'VG_TH': 1.25}). All 12 extensions lose to baseline. Decision: archive, no promotion. A wider spread does not justify relaxing this volatility gate on the measured training windows. It may itself signal stress; that explanation remains a hypothesis.
+
+Evidence: results.jsonl contains parameters, source SHA256, remote IDs, fold metrics and runtime; sources/ contains exact uploads; remote/ contains full API outcomes. Source committed at e789c5f before measurements. Attribution throughout Padi142 / gpt-6-astra / medium. No validation/test or organizer submission. Existing HB25 fit contract unchanged. Source parses; full disabled-control replay validates parity.
