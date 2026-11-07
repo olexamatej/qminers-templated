@@ -1,0 +1,4 @@
+/home/dev/projects/personal/qminers-templated/.venv/bin/python experiments/r2-20261107-210700z-prejump-thin-book/diagnose.py --market /tmp/r2-anatomy-measure-02/market.npy --out experiments/r2-20261107-210700z-prejump-thin-book/results/diagnostic-01.json
+/home/dev/projects/personal/qminers-templated/.venv/bin/python experiments/r2-20261107-210700z-prejump-thin-book/verify.py --market /tmp/r2-anatomy-measure-02/market.npy --receipt experiments/r2-20261107-210700z-prejump-thin-book/results/diagnostic-01.json
+/home/dev/projects/personal/qminers-templated/.venv/bin/python -m unittest discover -s experiments/r2-20261107-210700z-prejump-thin-book -p 'test_*.py' -v
+/home/dev/projects/personal/qminers-templated/.venv/bin/python -m unittest discover -s tests -p test_experiment_catalog.py -v
