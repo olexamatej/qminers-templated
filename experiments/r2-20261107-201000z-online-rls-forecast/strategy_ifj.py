@@ -113,9 +113,10 @@ class InsertFairMM(BaseStrategy):
     SN_HOLD_US = 300_000
     # ---- research only
     REC_GAP_US = 50_000
-    # ---- online RLS forecast layer. Frozen candidate (WF 173906, run 20261107T215949753561Z-38e4dd9d07cd):
-    # the values below are the winner. RLS_ON=0 restores exact insert_fair_mm.py parity (173027).
-    RLS_ON = 1
+    # ---- online RLS forecast layer. Archived after lead review: the winning gate combo
+    # (RLS_ON=1, RLS_BLEND=1.0, RLS_LAM=0.9995, RLS_GATE=1.4) scored 173906 but won only fold 1 of 5,
+    # below the >=4/5 criterion. Defaults keep exact insert_fair_mm.py parity (173027).
+    RLS_ON = 0
     RLS_BLEND = 1.0           # pred used = (1-BLEND) * literal-weights pred + BLEND * online-weights pred
     RLS_LAM = 0.9995          # forgetting factor per matured label
     RLS_P0 = 0.1              # prior covariance scale: P0 * I around the literal weights

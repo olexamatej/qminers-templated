@@ -23,7 +23,7 @@ Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky t
 | Parent | [HB8 parameter retune / R2 reference](../r2-20261107-191000z-hb8-params/README.md); [volatility diagnosis](../r2-20261107-185500z-vol-regime-params/README.md); [ordinary volatility](../r2-20261107-193300z-noncrash-volatility/REPORT.md) |
 | Baseline | [hb5_r2ref.py](../r2-20261107-191000z-hb8-params/hb5_r2ref.py) (HB5 + MAX_POS 50 + PULL_TH 0.6), SHA-256 `b48141d6…5d01`; runner record [20261107T194336961708Z-30d6c3867be7](../runs/20261107T194336961708Z-30d6c3867be7/outcome.json): walk-forward total 32702.87, folds 10965 / −6103 / 3048.87 / 10992 / 13800 |
 | Experimental code | `experiments/r2-20261107-201000z-online-rls-forecast/strategy.py` on the experiment branch |
-| Decision | r2vol: negative (mechanism off). IFJ: marginal positive `RLS_GATE 1.4` = 173906 (+879 vs 173027), ridge-supported, not promoted without lead review |
+| Decision | archive (IFJ: +879 from one fold; wins 1/5; RLS rarely active). r2vol: negative |
 
 New strategy idea, not derived from the HB family (may reuse HB5 parts as an overlay base). One of 16 parallel pi-subagent experiments launched 2026-11-07 20:10 UTC; each develops on its own branch and worktree.
 
@@ -81,12 +81,5 @@ Runner record of the frozen config: `20261107T215949753561Z-38e4dd9d07cd` (repro
 
 ## 4. Decision
 
-`strategy_r2vol.py` keeps the layer default-off (negative result). `strategy_ifj.py` ships with the frozen winner as file defaults (`RLS_ON=1, RLS_BLEND=1.0, RLS_LAM=0.9995, RLS_GATE=1.4`): as-committed it scores 173906 with no parameter overrides (run `20261107T220341022410Z-733d1cc4608e`); with `{"RLS_ON": 0}` it is the exact 173027 baseline. Honest summary: online RLS cannot beat an offline fit on the fit's own data within a fold; its only causal edge - realizing mid-fold that it is winning - was harvested by the evidence gate for +0.5%, concentrated in one segment. r2vol: clear negative, archived.
-
-## Progress
-
-| UTC | Member / model / effort | Attempt | Result |
-| --- | --- | --- | --- |
-| 2026-11-07 20:10 | Padias / claude-opus-5-5 / high | Registration | not run |
-| 2026-11-07 20:10-22:40 | Padias / metacentrum nvidia Qwen3.8-Flash-Next-NVFP4 / medium (pi subagent) | r2vol RLS layer + 26 remote configs (waves 1-2) | negative: parity 97133 exact, best adaptive 91862 |
-| 2026-11-07 22:45-23:20 | Padias / metacentrum nvidia Qwen3.8-Flash-Next-NVFP4 / medium (pi subagent) | PIVOT 2: RLS on IFJ forecast; gate/mode/topk, 20 remote configs (waves 1-4) + final | parity 173027 exact; gated g1.4 = **173906** (20261107T215949753561Z-38e4dd9d07cd), ridge-supported, single-fold-driven |
+**Archived after lead review.** IFJ: `RLS_GATE 1.4` = 173906 is +879 over parity but folds 2-4 are byte-identical to IFJ (52505 / 40641 / 23242) because the gate barely activates; the delta is fold 1 +1464 minus fold 5 -585, i.e. it wins only 1/5 folds, below the >=4/5 criterion. r2vol: clear negative (every blend below parity, monotone toward free drift). `strategy_ifj.py` defaults are back to `RLS_ON=0` and reproduce the exact 173027 baseline (parity run `20261107T220738027105Z-85b632c3b1e1`, 173027 exact); the winning gate combo is kept in the sweep records for reference.
+| 2026-11-07 23:35 | Padias / metacentrum nvidia Qwen3.8-Flash-Next-NVFP4 / medium (pi subagent) | Lead review outcome: archive; defaults back to RLS off | parity re-recorded 173027 (20261107T220738027105Z-85b632c3b1e1) |
