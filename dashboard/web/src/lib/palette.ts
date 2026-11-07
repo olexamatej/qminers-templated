@@ -6,8 +6,8 @@ export const seriesColor = (slot: number, dark: boolean) => (dark ? DARK : LIGHT
 
 export function chrome(dark: boolean) {
   return dark
-    ? { surface: '#1a1a19', text: '#c3c2b7', muted: '#8b8a83', grid: '#2c2c2a', axis: '#3d3d3a', price: '#e8e7e2', up: '#3987e5', down: '#e66767', neutral: '#383835' }
-    : { surface: '#fcfcfb', text: '#52514e', muted: '#8b8a83', grid: '#ecebe8', axis: '#d6d5d0', price: '#2a2a28', up: '#2a78d6', down: '#e34948', neutral: '#f0efec' }
+    ? { surface: '#1b1e24', text: '#c4c8d0', muted: '#878d99', grid: '#262a31', axis: '#363b44', price: '#e6e9ee', up: '#3987e5', down: '#e66767', neutral: '#2c3038' }
+    : { surface: '#ffffff', text: '#4b5160', muted: '#868c99', grid: '#eceef2', axis: '#d5d9e0', price: '#232833', up: '#2a78d6', down: '#e34948', neutral: '#eef0f3' }
 }
 
 /** Diverging blue (positive) / red (negative) cell background around a gray midpoint. */

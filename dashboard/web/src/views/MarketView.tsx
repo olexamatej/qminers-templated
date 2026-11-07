@@ -1,13 +1,15 @@
 import { useEffect, useMemo, useState } from 'react'
-import { AlertTriangle, TrendingDown, TrendingUp } from 'lucide-react'
+import { AlertTriangle, PanelRightOpen } from 'lucide-react'
 import { EChart, type EChartsOption } from '@/components/EChart'
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
+import { Pnl, WholePnl } from '@/components/Pnl'
+import { SCOPE } from '@/lib/scope'
+import { Button } from '@/components/ui/button'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
-import { Badge } from '@/components/ui/badge'
 import { get, type Fill, type Run, type Series } from '@/lib/api'
 import { chrome } from '@/lib/palette'
 import { clock, fmt, shortName, tone } from '@/lib/format'
 import type { Micro } from '@/lib/url'
+import { cn } from '@/lib/utils'
 
 const MICRO: { key: Micro; label: string; unit: string; hint: string }[] = [
   { key: 'flow', label: 'Flow', unit: 'lot', hint: 'Σ podepsaný objem obchodů v bloku; + = agresivní nákupy' },
@@ -20,10 +22,10 @@ const MICRO: { key: Micro; label: string; unit: string; hint: string }[] = [
 type Props = {
   dataset: string; series: Series; runs: Run[]; colors: Record<string, string>; dark: boolean
   zoom: [number, number] | null; micro: Micro
-  onZoom: (range: [number, number] | null) => void; onMicro: (m: Micro) => void
+  onZoom: (range: [number, number] | null) => void; onMicro: (m: Micro) => void; onOpen: (id: string) => void
 }
 
-export function MarketView({ dataset, series, runs, colors, dark, zoom, micro, onZoom, onMicro }: Props) {
+export function MarketView({ dataset, series, runs, colors, dark, zoom, micro, onZoom, onMicro, onOpen }: Props) {
   const c = chrome(dark)
   const focus = runs.find((r) => series.runs[r.id]?.status === 'ověřeno')
   const [fills, setFills] = useState<{ status: string; fills: Fill[] } | null>(null)
@@ -47,7 +49,7 @@ export function MarketView({ dataset, series, runs, colors, dark, zoom, micro, o
     const axes = [0, 1, 2, 3]
     const grids = [
       { top: 28, height: '30%' }, { top: '38%', height: '22%' }, { top: '63%', height: '12%' }, { top: '78%', height: '11%' },
-    ].map((g) => ({ ...g, left: 72, right: 24 }))
+    ].map((g) => ({ ...g, left: 64, right: 20 }))
     const xAxis = axes.map((i) => ({
       type: 'value', gridIndex: i, min: lo, max: hi, axisLine: { lineStyle: { color: c.axis } }, splitLine: { show: false },
       axisTick: { show: i === 3 }, axisLabel: { show: i === 3, color: c.muted, formatter: (v: number) => clock(v), hideOverlap: true },
@@ -105,8 +107,8 @@ export function MarketView({ dataset, series, runs, colors, dark, zoom, micro, o
       grid: grids, xAxis, yAxis, series: out,
       axisPointer: { link: [{ xAxisIndex: 'all' }], lineStyle: { color: c.muted, type: 'dashed' }, label: { show: false } },
       tooltip: {
-        trigger: 'axis', confine: true, backgroundColor: dark ? '#262624' : '#ffffff', borderColor: c.axis,
-        textStyle: { color: dark ? '#f0efec' : '#0b0b0b', fontSize: 12 },
+        trigger: 'axis', confine: true, backgroundColor: dark ? '#232730' : '#ffffff', borderColor: c.axis,
+        textStyle: { color: dark ? '#e6e9ee' : '#232833', fontSize: 12 },
         formatter: (items: { seriesId: string; seriesName: string; value: number[]; color: string; axisValue: number }[]) => {
           if (!items.length) return ''
           const t = items[0].axisValue
@@ -145,118 +147,135 @@ export function MarketView({ dataset, series, runs, colors, dark, zoom, micro, o
       low: mids.length ? Math.min(...mids) : null, flow: sum('signed_volume'), ofi: sum('ofi'), spread: avg('spread'), imbalance: avg('imbalance'), pnl }
   }, [series, runs, range[0], range[1]])
 
+
   const stressCount = series.blocks.filter((b) => b.stress).length
+  const height = useChartHeight()
   return (
-    <div className="flex flex-col gap-4">
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
-        <Stat label="Δ mid v okně" value={fmt(stats.move, { signed: true })} className={tone(stats.move)} sub={`${fmt(stats.low)} – ${fmt(stats.high)}`} />
-        <Stat label="Flow (Σ podepsaný objem)" value={fmt(stats.flow, { signed: true, compact: true })} className={tone(stats.flow)} sub="+ = agresivní nákupy" />
-        <Stat label="OFI" value={fmt(stats.ofi, { signed: true, compact: true })} className={tone(stats.ofi)} sub="best-level order flow" />
-        <Stat label="Ø spread" value={fmt(stats.spread, { digits: 2 })} sub="tick" />
-        <Stat label="Ø imbalance" value={fmt(stats.imbalance, { digits: 3, signed: true })} sub="na nejlepší ceně" />
-        <Stat label="Stresové bloky" value={String(stressCount)} sub="|Δmid| ≥ 2σ bloků" />
+    <section className="bg-card rounded-lg border">
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 px-4 pt-3 pb-3">
+        <h2 className="text-sm font-medium">
+          Trh × PnL <span className="text-muted-foreground font-normal tabular-nums">{zoom ? `${clock(zoom[0])}–${clock(zoom[1])}` : 'celý split'}</span>
+        </h2>
+        <dl className="flex flex-wrap gap-x-5 gap-y-1 text-xs">
+          <Stat label="Δ mid" value={fmt(stats.move, { signed: true })} className={tone(stats.move)} title={`Rozsah ${fmt(stats.low)} – ${fmt(stats.high)} tick`} />
+          <Stat label="Flow" value={fmt(stats.flow, { signed: true, compact: true })} className={tone(stats.flow)} title="Σ podepsaný objem obchodů; + = agresivní nákupy" />
+          <Stat label="OFI" value={fmt(stats.ofi, { signed: true, compact: true })} className={tone(stats.ofi)} title="Σ order-flow imbalance na nejlepších cenách" />
+          <Stat label="Ø spread" value={fmt(stats.spread, { digits: 2 })} title="tick" />
+          <Stat label="Ø imbalance" value={fmt(stats.imbalance, { digits: 3, signed: true })} title="na nejlepší ceně" />
+          <Stat label="Stres" value={String(stressCount)} title="Bloky s |Δmid| ≥ 2σ, podbarvené v grafu" />
+        </dl>
+        <ToggleGroup className="ml-auto" value={[micro]} onValueChange={(v) => v[0] && onMicro(v[0] as Micro)} variant="outline" size="sm" aria-label="Spodní panel">
+          {MICRO.map((m) => <ToggleGroupItem key={m.key} value={m.key} title={m.hint}>{m.label}</ToggleGroupItem>)}
+        </ToggleGroup>
       </div>
-      {runs.length > 0 && (
-        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-          {runs.map((r) => {
-            const s = series.summary[r.id]
-            const p = stats.pnl[r.id]
-            return (
-              <Card key={r.id} size="sm" className="gap-1">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-sm"><span className="size-2.5 rounded-sm" style={{ background: colors[r.id] }} />{shortName(r.candidate)}</CardTitle>
-                </CardHeader>
-                <CardContent className="flex flex-col gap-3">
-                  <div title={r.whole_dataset?.source}>
-                    <div className="text-muted-foreground text-xs">PnL celého datasetu</div>
-                    <div className={`text-2xl font-semibold tabular-nums ${tone(r.whole_dataset?.pnl)}`}>{fmt(r.whole_dataset?.pnl, { signed: true })}</div>
-                    <div className="text-muted-foreground text-[11px]">{r.whole_dataset ? 'tick·lot · uložený audit celé pásky' : 'Výsledek celé pásky není uložen.'}</div>
-                  </div>
-                  <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
-                    <span className="text-muted-foreground">PnL splitu · {r.split}</span><span className={`text-right font-medium tabular-nums ${tone(r.metrics?.pnl)}`}>{fmt(r.metrics?.pnl, { signed: true })}</span>
-                    <span className="text-muted-foreground">PnL v okně</span><span className={`text-right font-medium tabular-nums ${tone(p)}`}>{fmt(p, { signed: true })}</span>
-                    {s ? <>
-                      <span className="text-muted-foreground">corr(ΔPnL, Δmid)</span><span className="text-right tabular-nums">{fmt(s.corr_ret, { digits: 2 })}</span>
-                      <span className="text-muted-foreground">β na Δmid</span><span className="text-right tabular-nums">{fmt(s.beta_ret, { digits: 1 })}</span>
-                      <span className="text-muted-foreground">PnL ve stresu</span><span className={`text-right tabular-nums ${tone(s.stress_pnl)}`}>{fmt(s.stress_pnl, { signed: true })}</span>
-                      <span className="text-muted-foreground">Nejhorší blok</span><span className="text-right tabular-nums">{s.worst_block !== null ? clock(s.worst_block / 1e6) : '—'} · {fmt(s.worst_pnl, { signed: true })}</span>
-                    </> : <span className="text-muted-foreground col-span-2">{series.runs[r.id]?.status ?? '—'}</span>}
-                  </div>
-                </CardContent>
-              </Card>
-            )
-          })}
+
+      {runs.length > 0 ? <Ledger runs={runs} series={series} colors={colors} windowPnl={stats.pnl} zoom={zoom} onOpen={onOpen} />
+        : <p className="text-muted-foreground border-t px-4 py-2.5 text-sm">Vyber běhy vlevo pro PnL a pozici.</p>}
+
+      {series.market.status !== 'ověřeno' && (
+        <div className="mx-4 mt-3 flex items-center gap-2 rounded-md border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-sm">
+          <AlertTriangle className="size-4 text-amber-500" /> {series.market.status}
         </div>
       )}
-      <Card className="gap-2 pb-2">
-        <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-3">
-          <div>
-            <CardTitle>Trh × PnL {zoom && <span className="text-muted-foreground font-normal">· {clock(zoom[0])}–{clock(zoom[1])}</span>}</CardTitle>
-            <CardDescription>
-              Sdílená časová osa. Podbarvené bloky: trh se pohnul ≥ 2σ (červeně dolů, modře nahoru). Táhni / scrolluj pro zoom; pod 30 min se zobrazí naše filly.
-            </CardDescription>
-          </div>
-          <ToggleGroup value={[micro]} onValueChange={(v) => v[0] && onMicro(v[0] as Micro)} variant="outline" size="sm">
-            {MICRO.map((m) => <ToggleGroupItem key={m.key} value={m.key} title={m.hint}>{m.label}</ToggleGroupItem>)}
-          </ToggleGroup>
-        </CardHeader>
-        <CardContent className="px-2">
-          {series.market.status !== 'ověřeno' && (
-            <div className="mx-4 mb-2 flex items-center gap-2 rounded-md border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-sm">
-              <AlertTriangle className="size-4 text-amber-500" /> {series.market.status}
-            </div>
-          )}
-          <EChart option={option} height={720} onZoom={onZoom} />
-          <p className="text-muted-foreground px-4 text-xs">
-            {fills ? (fills.status === 'ověřeno' ? `${fills.fills.length} fillů běhu ${shortName(focus!.candidate)} v okně.` : fills.status)
-              : focus ? 'Přibliž pod 30 min pro jednotlivé filly prvního vybraného běhu.' : 'Vyber běhy vlevo pro PnL a pozici.'}
-            {' '}Mid/spread/imbalance: sekundové vzorky; flow/OFI/objem: součty za blok ({series.block / 60} min).
-          </p>
-        </CardContent>
-      </Card>
-      <ReadHint runs={runs} series={series} />
+      <div className="px-1 pt-2"><EChart option={option} height={height} onZoom={onZoom} /></div>
+      <div className="text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-1 border-t px-4 py-2 text-xs">
+        <span className="flex items-center gap-1.5"><Swatch color={c.down} />stres dolů</span>
+        <span className="flex items-center gap-1.5"><Swatch color={c.up} />stres nahoru</span>
+        <span>
+          {fills ? (fills.status === 'ověřeno' ? `${fills.fills.length} fillů ${shortName(focus!.candidate)} v okně` : fills.status)
+            : focus ? 'Filly prvního běhu se ukážou pod 30 min.' : null}
+        </span>
+        <span className="ml-auto">Blok {series.block / 60} min · táhni nebo scrolluj pro zoom</span>
+      </div>
+    </section>
+  )
+}
+
+/** Chart height follows the viewport so the whole panel stays in view on laptops and grows on tall screens. */
+function useChartHeight() {
+  const pick = () => Math.round(Math.min(780, Math.max(480, window.innerHeight - 300)))
+  const [height, setHeight] = useState(pick)
+  useEffect(() => {
+    const onResize = () => setHeight(pick())
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+  return height
+}
+
+function Swatch({ color }: { color: string }) {
+  return <span aria-hidden className="size-2.5 rounded-[3px] opacity-60" style={{ background: color }} />
+}
+
+function Stat({ label, value, title, className }: { label: string; value: string; title?: string; className?: string }) {
+  return (
+    <div className="flex items-baseline gap-1.5" title={title}>
+      <dt className="text-muted-foreground">{label}</dt>
+      <dd className={cn('font-medium tabular-nums', className)}>{value}</dd>
     </div>
   )
 }
 
-function Stat({ label, value, sub, className }: { label: string; value: string; sub?: string; className?: string }) {
-  return (
-    <Card size="sm" className="gap-0.5 py-3">
-      <CardContent className="flex flex-col gap-0.5">
-        <span className="text-muted-foreground text-xs">{label}</span>
-        <span className={`text-lg font-semibold tabular-nums ${className ?? ''}`}>{value}</span>
-        {sub && <span className="text-muted-foreground text-[11px]">{sub}</span>}
-      </CardContent>
-    </Card>
-  )
+type LedgerProps = {
+  runs: Run[]; series: Series; colors: Record<string, string>; windowPnl: Record<string, number | null>
+  zoom: [number, number] | null; onOpen: (id: string) => void
 }
 
-/** One-line plain reading of the strongest relationship; descriptive, not causal proof. */
-function ReadHint({ runs, series }: { runs: Run[]; series: Series }) {
-  const lines = runs.flatMap((r) => {
-    const s = series.summary[r.id]
-    if (!s || s.corr_ret === null) return []
-    const strong = Math.abs(s.corr_ret) >= 0.5
-    return [{ r, s, strong }]
-  })
-  if (!lines.length) return null
+/**
+ * One row per selected run. Scope columns run widest to narrowest: whole tape, split, zoom window
+ * (the window column appears only while zoomed, so it is never mistaken for the split result).
+ */
+function Ledger({ runs, series, colors, windowPnl, zoom, onOpen }: LedgerProps) {
+  const split = runs[0]?.split ?? ''
+  const head = 'text-muted-foreground h-8 px-3 text-right text-[11px] font-normal whitespace-nowrap'
   return (
-    <Card size="sm">
-      <CardContent className="flex flex-col gap-1.5 text-sm">
-        {lines.map(({ r, s, strong }) => (
-          <div key={r.id} className="flex flex-wrap items-center gap-2">
-            {s.corr_ret! > 0 ? <TrendingUp className="size-4" /> : <TrendingDown className="size-4" />}
-            <b>{shortName(r.candidate)}</b>
-            <span className="text-muted-foreground">
-              {strong
-                ? `PnL po blocích výrazně sleduje směr trhu (corr ${fmt(s.corr_ret, { digits: 2 })}) — jde spíš o směrovou expozici než o spread capture.`
-                : `PnL po blocích slabě závisí na směru trhu (corr ${fmt(s.corr_ret, { digits: 2 })}).`}
-            </span>
-            {s.stress_pnl !== null && <Badge variant={s.stress_pnl < 0 ? 'destructive' : 'secondary'}>stres {fmt(s.stress_pnl, { signed: true })}</Badge>}
-          </div>
-        ))}
-        <span className="text-muted-foreground text-xs">Popisná korelace přes {series.blocks.length} bloků jednoho úseku pásky; bloky nejsou nezávislé, nejde o důkaz příčiny.</span>
-      </CardContent>
-    </Card>
+    <div className="overflow-x-auto border-t">
+      <table className="w-full text-sm tabular-nums">
+        <thead className="border-b">
+          <tr>
+            <th className={cn(head, 'pl-4 text-left')}>Běh</th>
+            <th className={head} title="Uložený audit celé pásky">{SCOPE.whole}</th>
+            <th className={head} title={`Účet splitu ${split}, resetovaný na jeho začátku`}>{SCOPE.split(split)}</th>
+            {zoom && <th className={cn(head, 'text-foreground')}>{SCOPE.window} {clock(zoom[0])}–{clock(zoom[1])}</th>}
+            <th className={head} title="Korelace ΔPnL a Δmid po blocích; popisná, bloky nejsou nezávislé">corr Δmid</th>
+            <th className={head} title="Sklon ΔPnL na Δmid po blocích">β</th>
+            <th className={head} title="Součet ΔPnL v blocích s |Δmid| ≥ 2σ">Ve stresu</th>
+            <th className={head}>Nejhorší blok</th>
+            <th className="w-8" />
+          </tr>
+        </thead>
+        <tbody>
+          {runs.map((r) => {
+            const s = series.summary[r.id]
+            const directional = s?.corr_ret != null && Math.abs(s.corr_ret) >= 0.5
+            return (
+              <tr key={r.id} className="border-b last:border-0">
+                <td className="max-w-64 py-1.5 pr-3 pl-4">
+                  <span className="flex min-w-0 items-center gap-2">
+                    <span className="size-2.5 shrink-0 rounded-[3px]" style={{ background: colors[r.id] }} />
+                    <span className="truncate font-medium" title={r.candidate}>{shortName(r.candidate)}</span>
+                  </span>
+                </td>
+                <td className="px-3 text-right"><WholePnl run={r} signed className="font-semibold" /></td>
+                <td className="px-3 text-right"><Pnl value={r.metrics?.pnl} signed /></td>
+                {zoom && <td className="bg-muted/50 px-3 text-right"><Pnl value={windowPnl[r.id]} signed /></td>}
+                {s ? <>
+                  <td className={cn('px-3 text-right', directional && 'text-amber-600 dark:text-amber-400')}
+                    title={directional ? 'PnL výrazně sleduje směr trhu: spíš směrová expozice než spread capture' : undefined}>{fmt(s.corr_ret, { digits: 2 })}</td>
+                  <td className="px-3 text-right">{fmt(s.beta_ret, { digits: 1 })}</td>
+                  <td className="px-3 text-right"><Pnl value={s.stress_pnl} signed /></td>
+                  <td className="px-3 text-right whitespace-nowrap">
+                    <span className="text-muted-foreground mr-1.5">{s.worst_block !== null ? clock(s.worst_block / 1e6) : '—'}</span><Pnl value={s.worst_pnl} signed />
+                  </td>
+                </> : <td colSpan={4} className="text-muted-foreground px-3 text-right text-xs">{series.runs[r.id]?.status ?? '—'}</td>}
+                <td className="pr-2 text-right">
+                  <Button variant="ghost" size="icon-xs" className="text-muted-foreground" aria-label={`Detail ${r.candidate}`} onClick={() => onOpen(r.id)}><PanelRightOpen /></Button>
+                </td>
+              </tr>
+            )
+          })}
+        </tbody>
+      </table>
+    </div>
   )
 }
