@@ -523,5 +523,14 @@
       "confidence": "evidence",
       "source": "Manual segment-suite runs and remote-runner uploads (headers recorded in results/wf1_runner.jsonl) without local central runner records; attribution resolved by experiment_tools.attribution for this Claude Code session"
     }
+  ],
+  "r2-20261107-222600z-leaderboard-top100": [
+    {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "experiments/r2-20261107-222600z-leaderboard-top100/provenance.json"
+    }
   ]
 }
