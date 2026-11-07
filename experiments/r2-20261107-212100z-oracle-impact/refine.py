@@ -47,6 +47,21 @@ def conditional_books(reference, tape, data):
     return ops,final,result.model_dump(mode='json')
 
 
+def densify(tape, spacing):
+    import numpy as np
+    times=tape['T']
+    callbacks=np.searchsorted(times,times-5000,side='right')-1
+    legal=(callbacks>=0) & (times[np.maximum(callbacks,0)]>np.r_[times[0],times[:-1]]-5000)
+    legal[0]=False
+    legal[1:] &= times[1:]!=times[:-1]
+    selected={i:(i,c,b,a) for i,c,b,a in tape['taker_slots']}
+    previous=-10**18
+    for i in np.flatnonzero(legal):
+        if times[i]-previous>=spacing:
+            selected[int(i)]=(int(i),int(callbacks[i]),[],[]);previous=int(times[i])
+    return dict(tape,taker_slots=[selected[i] for i in sorted(selected)])
+
+
 def self_check():
     from types import SimpleNamespace
     book=[SimpleNamespace(owner='market',price=10,quantity=2),
@@ -55,6 +70,13 @@ def self_check():
           SimpleNamespace(owner='market',price=9,quantity=2000)]
     assert depth(book)==[(10,5),(9,2000)]
     PARENT['self_check']()
+    import numpy as np
+    small=dict(T=np.array([0,1000,7000,12000,20000]),taker_slots=[])
+    dense=densify(small,5000)
+    assert dense['taker_slots']
+    for i,c,*_ in dense['taker_slots']:
+        assert small['T'][i-1]<small['T'][c]+5000<=small['T'][i]
+
 
 
 def main():
@@ -62,6 +84,7 @@ def main():
     parser.add_argument('--reference',type=Path,required=True)
     parser.add_argument('--data',type=Path,required=True)
     parser.add_argument('--round',required=True)
+    parser.add_argument('--grid-us',type=int,default=0)
     parser.add_argument('--weights',type=float,nargs='+',default=[1.,1.5,2.,3.])
     args=parser.parse_args();self_check()
     assert ExchangeSimulator.__module__=='simulator._engine_native'
@@ -69,10 +92,13 @@ def main():
     assert all(0<w<100 for w in args.weights)
     root=Path(__file__).parent;out=root/args.round;out.mkdir(exist_ok=False)
     with Path('/tmp/r2-oracle-dense-v1.pkl').open('rb') as f:tape=pickle.load(f)
+    if args.grid_us:
+        assert args.grid_us>=5000
+        tape=densify(tape,args.grid_us)
     print('Collecting conditional books',str(args.reference),flush=True)
     ops,final,baseline=conditional_books(args.reference,tape,args.data)
     metadata=dict(reference=str(args.reference),reference_sha256=sha256(args.reference),baseline=baseline,
-                  slots=len(ops),command=sys.argv,config=CONFIG,data_sha256=sha256(args.data),
+                  slots=len(ops),grid_us=args.grid_us,command=sys.argv,config=CONFIG,data_sha256=sha256(args.data),
                   script_sha256=sha256(Path(__file__)),member='LufyCZ',model='gpt-6.1-sol',effort='high')
     (out/'reference.json').write_text(json.dumps(metadata,indent=2)+'\n')
     print('Reference',baseline['pnl'],len(ops),'slots',flush=True)
