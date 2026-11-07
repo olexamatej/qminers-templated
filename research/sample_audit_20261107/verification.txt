@@ -1,0 +1,6 @@
+.........                                                                [100%]
+9 passed in 0.40s
+Reproduction: 35 data/figure files byte-identical; manifests identical except argv --out; source/output SHA-256 verified at source HEAD 2a384dd9262ebb0f6d724320756a4adbfdfc090e.
+Acceptance: 32 report links resolve, 4 SVGs parse, 9 probes cash/PnL/flat, all sample events/trades match engine, conservation residual zero, integer grid has 3600 missing midpoints.
+Visual: inspected all 4 PNG exports; labels, units and clipping reviewed.
+Commands: Python 3.13.15, pytest -q -p no:cacheprovider research/sample_audit_20261107/test_analysis.py; analyze.py with default output and with --out /tmp/qminers-audit-reproduction-20261107; MPLCONFIGDIR=/tmp/qminers-mpl.
