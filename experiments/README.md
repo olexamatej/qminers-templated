@@ -170,6 +170,22 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [Round 2 loss diagnosis and HB5 parameter-only retune](r2-20261107-185500z-vol-regime-params/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [HB8 on Round 2 and parameter-only retune](r2-20261107-191000z-hb8-params/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · xhigh | 8 |
 | [Round 2 ordinary volatility and execution capture](r2-20261107-193300z-noncrash-volatility/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Avellaneda-Stoikov maker with online volatility and intensity (new strategy)](r2-20261107-201000z-adaptive-as-mm/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Asymmetric forecast pull](r2-20261107-201000z-asym-pull/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Deep-book imbalance inventory target (new strategy)](r2-20261107-201000z-deep-book-target/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Inventory-aware quote sizing](r2-20261107-201000z-inv-sizing/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Inventory stop-loss and time stop](r2-20261107-201000z-inv-stop/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Market-by-order signals from individual order IDs (new strategy)](r2-20261107-201000z-mbo-order-signals/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Online recursive least squares forecast (new strategy)](r2-20261107-201000z-online-rls-forecast/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Online forecast calibration for passive skew](r2-20261107-201000z-passive-calibration/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Queue-position expected-value maker (new strategy)](r2-20261107-201000z-queue-value-mm/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Jump and sweep shock guard](r2-20261107-201000z-shock-guard/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Slow 30 s reversal as inventory target](r2-20261107-201000z-slow-reversal/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Deep ladder that catches overshoots (new strategy)](r2-20261107-201000z-spike-ladder/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Sweep continuation taker (new strategy)](r2-20261107-201000z-sweep-follow/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [G-style take volume on the R2 reference maker](r2-20261107-201000z-take-engine/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Causal volatility gate on passive quoting](r2-20261107-201000z-vol-gate/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Volatility-regime momentum taker (new strategy)](r2-20261107-201000z-vol-momentum-taker/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->
 
