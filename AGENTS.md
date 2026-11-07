@@ -3,6 +3,7 @@
 - **Read [the agent briefing](CORE-KNOWLEDGE-AGENTIC.md) first.** Load only task-relevant sections of [CORE_KNOWLEDGE.md](CORE_KNOWLEDGE.md), the authoritative competition reference; do not load it all by default.
 - Keep organizer material, verified changes, source/page references and discrepancies in the full core document; preserve original sources. General quant research stays in [my-quant](https://github.com/olexamatej/my-quant/tree/master/wiki).
 - Verify behavior against source/tests. Distinguish organizer claims, observed implementation and research hypotheses.
+- For a descriptive market overview, follow [the quant data pack guide](data/README.md#quant-parser-a-prehľad-pre-agenta): `uv run python -m tools.profile_data` builds `data/quant/round2-train/AGENT_REPORT.md`, typed grids, dips and offline charts from Round 2 train only. Read its `manifest.json` for scope, hashes and retrospective fields before using it; the pack is not strategy evidence.
 
 ## Backtests
 

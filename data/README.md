@@ -1,5 +1,55 @@
 # Event tapes a tréningové snímky
 
+## Quant parser a prehľad pre agenta
+
+```bash
+uv run python -m tools.profile_data --input data/round2.csv.gz
+```
+
+Predvolene spracuje iba **Round 2 train [0, 3600) s** a vytvorí
+`data/quant/round2-train/`. Začni súborom `AGENT_REPORT.md`, alebo otvor
+`overview.html` s interaktívnymi grafmi (funguje aj offline). Parser používa
+nativný simulátor bez odosielania objednávok; ak build chýba alebo je zastaraný,
+spusť `uv run --extra native python build_native.py`.
+
+- `events.csv.gz`: normalizované udalosti v pôvodnom poradí; celočíselný
+  `timestamp_us`, nepriehľadné string ID, tickové ceny, loty; prázdny insert payload
+  pri Cancel. Súbor obsahuje prefix od začiatku po `--end` pre rekonštrukciu knihy.
+- `grid_1s.csv.gz` a `grid_1s.npz`: sekundové L1/L2 (20 tickových offsetov),
+  event OHLC midpointu, spread, imbalance, agresívny a podpísaný objem, OFI,
+  trailing 10/60 s volatilita, drawdown a runup. NPZ zachováva numerické typy
+  a plnú presnosť bez potreby Parquet závislosti.
+- `bars_60s.csv.gz`: minútové OHLC, realizovaná volatilita, likvidita a aktivita;
+  čiastočné minúty majú explicitné počty vzoriek.
+- `dips.csv.gz`: peak → trough → recovery, veľkosť a trvanie prepadu;
+  nezotavené dipy sú označené. Recovery je retrospektívna anotácia.
+- `summary.json`, `manifest.json`: kvantily, najväčšie pohyby/dipy, ACF,
+  kontrola vstupu, časové okno, typy stĺpcov, vzorce, zdrojové aj výstupné hashe.
+
+Načítanie pre ďalšiu analýzu:
+
+```python
+import pandas as pd
+import numpy as np
+grid = pd.read_csv('data/quant/round2-train/grid_1s.csv.gz')
+with np.load('data/quant/round2-train/grid_1s.npz', allow_pickle=False) as pack:
+    midpoint = pack['mid']
+```
+
+Podporované sú `.csv` aj `.csv.gz` s hlavičkou uvedenou nižšie. Parser odmietne
+nezoradený čas, neplatné insert hodnoty a časy jemnejšie než mikrosekundy;
+neusporadúva udalosti, pretože by zmenil FIFO. Cancel sa spracuje podľa ID.
+Snímka v `t` obsahuje všetky udalosti `<= t`, prírastky pokrývajú `(t-1, t]`.
+Za koniec vstupu sa dáta nepredlžujú. Prázdna strana knihy ostáva medzerou,
+výnosy a volatilita ju nepreklenujú. Ceny aj volatilita sú v tickoch;
+anualizácia ani kalendár sa nepredpokladajú.
+
+`--start 600 --end 1200 --out-dir data/quant/round2-600-1200` vyberie menšie
+okno, ale stále prehrá prefix od nuly. `--end` je exkluzívny. Existujúci pack
+sa neprepisuje. Iné časové okno samo neautorizuje otvorenie validation/test;
+Round 1 je iba historický archív. Dátový prehľad nie je dôkaz prediktívnej
+výhody ani náhrada expanding walk-forward experimentu.
+
 Pre **Insert/Cancel pásky do simulátora** použi
 [`tools.generate_event_tapes`](../tools/event_tapes.md). Vytvorí samostatné
 baseline/fast/thin/large-ioc scenáre z tréningového okna vrátane počiatočných
