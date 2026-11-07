@@ -60,7 +60,7 @@ class HybridTakeReplace(BaseStrategy):
     ORDER_SIZE = 200
     MAX_ORDERS = 5
     EDGE = 0.15
-    EDGE2 = 0.5
+    EDGE2 = 1.0
     QI_SCALE = 1.0
     MAX_IMPROVE = 1
     MAX_DEPTH = 2
@@ -95,12 +95,13 @@ class HybridTakeReplace(BaseStrategy):
     PULL_TH = 0.6
     # Asymmetric pull (r2-20261107-201000z-asym-pull): with either INC/RED set, it replaces the
     # symmetric PULL_TH block. The inventory-increasing side is pulled at PULL_INC_TH; the
-    # inventory-reducing side only at PULL_RED_TH (0 = never pull exits). Defaults 0 = off
-    # (behaviour identical to the hb5_r2ref baseline).
-    PULL_INC_TH = 0.0
-    PULL_RED_TH = 0.0
-    INV_PULL_FRAC = 0.0         # 0 = off; |inv| > this * MAX_POS -> any adverse pred pulls the increasing side
-    IMP_RED_TH = 0.0            # 0 = off; spread >= 2 and side*pred > this -> improving quote 1 tick inside the spread
+    # inventory-reducing side only at PULL_RED_TH (0 = never pull exits). Frozen best from the
+    # walk-forward sweep: pull the increasing side early (0.5), exit side keeps the baseline
+    # threshold (0.6), and above 0.8*MAX_POS any adverse forecast pulls the increasing side.
+    PULL_INC_TH = 0.5
+    PULL_RED_TH = 0.6
+    INV_PULL_FRAC = 0.8         # 0 = off; |inv| > this * MAX_POS -> any adverse pred pulls the increasing side
+    IMP_RED_TH = 0.0            # 0 = off; spread >= 2 and side*pred > this -> improving quote 1 tick inside the spread (swept: clearly harmful)
     FAIR_K = 0.75
     INV_SKEW = 0.0            # fair -= INV_SKEW * inventory (ticks per lot)
     TRACK_AHEAD = False
