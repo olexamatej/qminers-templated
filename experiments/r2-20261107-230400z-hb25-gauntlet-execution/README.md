@@ -32,7 +32,7 @@ Proposed, not measured. Worker fills concrete hypothesis and predeclares alterna
 
 ## 3. Actual results
 
-Not run. Decision pending. Worker owns this report and experiment directory on isolated branch; main catalog integrated by parent. Exact model/effort and outcomes recorded per attempt.
+Technical findings completed and integrated on main. Corrected economic runs are blocked by the documented HB25 training scope; no promotion. Detailed actual results and provenance follow below.
 
 ## Source correction before new measurements
 
@@ -63,3 +63,7 @@ All25 `COEF_HB` literals and `INTERCEPT_HB` exactly match [hb25-train-fit.json](
 These fixed HB25 weights are not available before first score1350000041us and overlap every requested scoring fold. **Zero corrected economic runs; baseline/candidate run IDs are null.** No availability timestamp is supplied, and no hidden-validation or approximate full-public score is used for tuning/comparison. A verified dual-model causal fitter and fresh paired baseline would be needed to measure the intended protocol. That would change the fitted model, so this lane does not silently substitute weights. Original IFJ historical extraction provenance remains separately unresolved.
 
 Recommended concrete artifact: [check_execution.py](check_execution.py), with the source snapshot and bounded failure trace. Keep the one reservation variant as an unmeasured technical alternative, not a promoted strategy. The original wrong-target runs and their negative economic verdict remain exclusively in the [old report](../r2-20261107-230000z-gauntlet-execution/README.md); none transfers to this corrected model. Parent handles catalog/runtime integration.
+
+### Parent integration verification
+
+Dominik Huml / gpt-6.1-sol / high re-ran the merged seven-test suite on main: native7/7 passed. A supplementary Python-reference invocation passed6/7 and failed the deliberate native-backend assertion in `test_native_latency_race` before that test's race assertions; this suite does not claim reference race parity. The inventory lane separately checks its own risk scenarios in both engines. No measured strategy or immutable run bytes changed.
