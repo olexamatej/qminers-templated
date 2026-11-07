@@ -123,8 +123,8 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [Short-biased HB1 maker (persistent short inventory target)](r1-20261107-151317z-short-bias/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padias · claude-opus-5-5 · low | 25 |
 | [Conditional short-only 1 s forecast taker](r1-20261107-151839z-short-flow-taker/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Subtractive ablation of the HB1 forecast](r1-20261107-152300z-hybrid-ablation/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
-| [Sweep fade: deep resting orders that catch and fade multi-level sweeps](r1-20261107-152413z-sweep-fade/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
-| [Wall pennying: quote in front of large visible resting orders](r1-20261107-152413z-wall-penny/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Sweep fade: deep resting orders that catch and fade multi-level sweeps](r1-20261107-152413z-sweep-fade/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padias · claude-opus-5-5 · low | 5 |
+| [Wall pennying: quote in front of large visible resting orders](r1-20261107-152413z-wall-penny/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padias · claude-opus-5-5 · low | 4 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->
 
