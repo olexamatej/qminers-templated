@@ -106,9 +106,11 @@ class HybridMarketMaker(BaseStrategy):
     # Queue bank: an aged reserve order one tick behind the touch that is NOT counted against the band while
     # it is not at risk. Priority survives modify-down, so when its level becomes live it is shrunk to the free
     # band (or promoted whole) instead of joining the back of the queue.
+    SIZEFLOW = False          # v4: 18 size-split signed-flow features after the 28 v3 features (needs 46 COEF)
     TOUCH_CAP = 0             # max lots resting at the touch (or better) per side; 0 = no cap (HB3)
     TOUCH_CAP_RED = 0         # cap for the side that reduces |inventory| (0 = TOUCH_CAP)
     TOUCH_SHRINK = True       # trim an over-cap touch order with modify (priority kept) instead of leaving it
+    NEWBACK = -1              # >=0: if we already hold the touch and its market queue >= this, add band one tick back
     LADDER = False            # with a cap: rest the remaining band one tick behind the touch
     LADDER_MIN = 10
     EDGE_V = 0.0              # extra edge per unit of log1p(1 s traded volume) above EDGE_V0 (volatility-scaled edge)
@@ -141,6 +143,10 @@ class HybridMarketMaker(BaseStrategy):
         self.ev_t = [-1]
         self.ev_f = [0]
         self.ev_v = [0]
+        self.tq_b = 0
+        self.tq_a = 0
+        self.cx = [0, 0, 0, 0, 0, 0]          # cumulative signed volume/count per taker-size bucket (s, m, l)
+        self.ev_x = [(0, 0, 0, 0, 0, 0)]
         self.cf = 0
         self.cv = 0
         self.fw = (100_000, 300_000, 1_000_000, 3_000_000, 10_000_000)
@@ -166,10 +172,15 @@ class HybridMarketMaker(BaseStrategy):
     def _features(self, now, b1, a1, bq, aq, bq2, aq2, nb, na, trades):
         f = 0
         v = 0
+        bvc = 0
         for t in trades:
             if t.taker_owner == 'market':
                 v += t.quantity
-                f += t.quantity if t.book_side == 'ask' else -t.quantity
+                if t.book_side == 'ask':
+                    f += t.quantity
+                    bvc += t.quantity
+                else:
+                    f -= t.quantity
         ev_t = self.ev_t
         ev_f = self.ev_f
         if v:
@@ -178,6 +189,19 @@ class HybridMarketMaker(BaseStrategy):
             ev_t.append(now)
             ev_f.append(self.cf)
             self.ev_v.append(self.cv)
+            if self.SIZEFLOW:
+                # size buckets of this callback's taker volume per side: [0,60), [60,300), [300,inf)
+                svc = v - bvc
+                cx = self.cx
+                if bvc:
+                    j = 0 if bvc < 60 else (2 if bvc < 300 else 4)
+                    cx[j] += bvc
+                    cx[j + 1] += 1
+                if svc:
+                    j = 0 if svc < 60 else (2 if svc < 300 else 4)
+                    cx[j] -= svc
+                    cx[j + 1] -= 1
+                self.ev_x.append(tuple(cx))
         fp = self.fp
         n = len(ev_t)
         fsum = [0, 0, 0, 0, 0]
@@ -194,6 +218,9 @@ class HybridMarketMaker(BaseStrategy):
             del ev_t[1:cut]
             del ev_f[1:cut]
             del self.ev_v[1:cut]
+            if self.SIZEFLOW:
+                del self.ev_x[1:cut]
+                self.ev_x[0] = self.ev_x[1] if len(self.ev_x) > 1 else tuple(self.cx)
             ev_f[0] = ev_f[1] if len(ev_f) > 1 else self.cf
             self.ev_v[0] = self.ev_v[1] if len(self.ev_v) > 1 else self.cv
             for k in range(5):
@@ -243,6 +270,18 @@ class HybridMarketMaker(BaseStrategy):
             nb2, nb3, na2, na3 = self.n23
             x = x + ((nb2 - na2) / (nb2 + na2 + 1), (nb3 - na3) / (nb3 + na3 + 1),
                      (nb + nb2 - na - na2) / (nb + nb2 + na + na2 + 1))
+        if self.SIZEFLOW:
+            cx = self.cx
+            ev_x = self.ev_x
+            b0 = ev_x[fp[0] - 1]
+            b2 = ev_x[fp[2] - 1]
+            b4 = ev_x[fp[4] - 1]
+            x = x + (tanh((cx[0] - b0[0]) / 300.0), cx[1] - b0[1], tanh((cx[0] - b2[0]) / 1000.0), cx[1] - b2[1],
+                     tanh((cx[0] - b4[0]) / 3000.0), cx[1] - b4[1],
+                     tanh((cx[2] - b0[2]) / 300.0), cx[3] - b0[3], tanh((cx[2] - b2[2]) / 1000.0), cx[3] - b2[3],
+                     tanh((cx[2] - b4[2]) / 3000.0), cx[3] - b4[3],
+                     tanh((cx[4] - b0[4]) / 300.0), cx[5] - b0[5], tanh((cx[4] - b2[4]) / 1000.0), cx[5] - b2[5],
+                     tanh((cx[4] - b4[4]) / 3000.0), cx[5] - b4[5])
         self.x = x
         p = self.INTERCEPT
         for c, xi in zip(self.COEF, x):
@@ -409,6 +448,8 @@ class HybridMarketMaker(BaseStrategy):
                 sell = a1 + 1
         self.b1 = b1
         self.a1 = a1
+        self.tq_b = bq
+        self.tq_a = aq
         if self.inv > self.MAX_POS or -self.inv > self.MAX_POS:
             self._unwind()
         if self.TAKE_TH and self.unwind_id is None and now - self.last_take_us >= self.TAKE_COOLDOWN_US:
@@ -544,7 +585,7 @@ class HybridMarketMaker(BaseStrategy):
         reducing = sign * self.inv < 0
         tcap = self.TOUCH_CAP_RED if (reducing and self.TOUCH_CAP_RED) else self.TOUCH_CAP
         capped = tcap and target and sign * (target - touch) >= 0
-        ladder = self.LADDER and capped and not over
+        ladder = ((self.LADDER and capped) or (self.NEWBACK >= 0 and target == touch)) and not over
         lpx = target - sign
         at_t = []
         at_t_q = 0
@@ -607,13 +648,18 @@ class HybridMarketMaker(BaseStrategy):
         qty = self.ORDER_SIZE if self.ORDER_SIZE < cap else cap
         if capped and qty > tcap - at_t_q:
             qty = tcap - at_t_q
+        if (self.NEWBACK >= 0 and target == touch and at_t and lad_q == 0
+                and (self.tq_b if sign > 0 else self.tq_a) >= self.NEWBACK):
+            # We already hold the touch: extra band goes one tick back (front of the next level) instead of the
+            # back of a long touch queue, where it would fill only as the level depletes.
+            qty = 0
         if qty >= 1:
             oid = self.send_order(OrderRequest(side=_BUY if sign > 0 else _SELL, price=target,
                                                quantity=qty, order_type=_LIMIT))
             self.orders[oid] = [sign, target, qty, 0, sign * (target - touch)]
             self.n_sent += 1
             cap -= qty
-        if ladder and lad_q == 0 and cap >= self.LADDER_MIN:
+        if ladder and lad_q == 0 and cap >= self.LADDER_MIN and (self.LADDER or at_t):
             oid = self.send_order(OrderRequest(side=_BUY if sign > 0 else _SELL, price=lpx,
                                                quantity=cap, order_type=_LIMIT))
             self.orders[oid] = [sign, lpx, cap, 0, sign * (lpx - touch)]

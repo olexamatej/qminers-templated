@@ -12,14 +12,19 @@ from cv_eval import summarize  # noqa: E402
 
 S = str(Path(__file__).resolve().parents[1] / 'strategy.py')
 V3 = [json.load(open(HB / 'cv' / f'v3_coef_cv_f{k}.json')) for k in range(5)]
+HERE = Path(__file__).resolve().parent
+V4 = [json.load(open(HERE / 'cv' / f'v4_coef_cv_f{k}.json')) for k in range(5)] if (HERE / 'cv' / 'v4_coef_cv_f0.json').exists() else None
 
 
 def jobs(tag, params, strategy=S):
     out = []
     for k in range(5):
         p = dict(params)
-        p['COEF'] = V3[k]['coef']
-        p['INTERCEPT'] = V3[k]['intercept']
+        cs = V4 if p.pop('_coef', 'v3') == 'v4' else V3
+        if cs is V4:
+            p['SIZEFLOW'] = True
+        p['COEF'] = cs[k]['coef']
+        p['INTERCEPT'] = cs[k]['intercept']
         out.append({'strategy': strategy, 'params': p, 'window': f'f{k}', 'tag': tag})
     return out
 
