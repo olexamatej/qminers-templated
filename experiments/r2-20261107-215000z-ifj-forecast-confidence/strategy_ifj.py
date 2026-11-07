@@ -89,16 +89,16 @@ class InsertFairMM(BaseStrategy):
     TAKE_TH_RED = None        # take margin when the take reduces |inventory| (None = no special case)
     TAKE_SLIP_TH = 1.5
     TAKE_COOL_US = 50_000
-    # ---- forecast confidence (r2-20261107-215000z-ifj-forecast-confidence; all off = IFJ parity)
-    CF_MODE = 0         # 0 off | 1 insert count c=min(1,cnt/CF_N) | 2 horizon agreement | 3 component agreement
+    # ---- forecast confidence (r2-20261107-215000z-ifj-forecast-confidence; frozen: mode 1 takes while gated)
+    CF_MODE = 1         # 0 off | 1 insert count c=min(1,cnt/CF_N) | 2 horizon agreement | 3 component agreement
     CF_SKEW = 0         # 1: fair skew scale = CF_FLOOR + (1-CF_FLOOR)*c applied to FAIR_K*pred
-    CF_TAKE = 0         # 1: take margin tm /= max(c, CF_MINC); skip takes when c < CF_TAKE_MIN
-    CF_N = 30           # mode 1: insert count in the 100 ms window that saturates confidence at 1
+    CF_TAKE = 1         # 1: take margin tm /= max(c, CF_MINC); skip takes when c < CF_TAKE_MIN
+    CF_N = 28           # mode 1: insert count in the 100 ms window that saturates confidence at 1
     CF_LO = 0.3         # modes 2/3: confidence assigned when horizons/components disagree
     CF_FLOOR = 0.0      # minimum skew scale at c = 0
-    CF_MINC = 0.25      # lower bound on c used in the take-threshold division
+    CF_MINC = 0.2       # lower bound on c used in the take-threshold division
     CF_TAKE_MIN = 0.0   # skip takes entirely when c is below this (0 = never skip)
-    CF_TAKE_G = 0       # take confidence scope: 0 always | 1 only while volatility-gated | 2 only while not gated
+    CF_TAKE_G = 1       # take confidence scope: 0 always | 1 only while volatility-gated | 2 only while not gated
     TAKE_MAX_SPREAD = 2
     OPPQ_LO = 1
     COEF_T = None             # optional separate take forecast (same features)
