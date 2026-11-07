@@ -1,0 +1,7 @@
+{
+  "id": "r1-20261107-121500z-r30",
+  "revision": 1,
+  "claim": "Výsledek netvoří jen krátké příznivé období.",
+  "rationale": "Round 1 campaign R30: Stabilita v čase. Mechanism and dependencies: D06, T18. Prior sample conclusions are not transferred.",
+  "success_criterion": "Příspěvky equity po blocích, nejhorší blok, expozice a počty; nepředstírat nezávislost. Trading: penalty=0, declared cap <=20 except explicit size/risk experiment; train PnL delta >0 versus corresponding baseline and no-trade for promotion, runtime <=900 s. Analytical: disclose all horizons/blocks and missingness; no trading PnL claim."
+}
