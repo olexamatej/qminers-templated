@@ -1,0 +1,21 @@
+{
+  "fills": 2429,
+  "traded_volume": 2429,
+  "inventory": -13,
+  "cash": 131164.0,
+  "mark_price": 9986.0,
+  "breach_penalty": 0.0,
+  "pnl": 1346.0,
+  "pnl_se": 387.82409226970617,
+  "abs_inventory_q50": 12,
+  "abs_inventory_q68": 15,
+  "abs_inventory_q95": 24,
+  "abs_inventory_q997": 25,
+  "runtime_s": 48.553425337999215,
+  "sampled_max_drawdown": 155.0,
+  "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+  "sample_intervals_s": [
+    0.944767,
+    1.0
+  ]
+}

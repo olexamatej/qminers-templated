@@ -92,7 +92,7 @@ def collect(window,taus):
             train_fit = json.loads((D/'fit.json').read_text())[str(tau)]['train'] if window != 'train' else None
             item=metrics(xx,yy,train_fit['coefficient'] if train_fit else None)
             item['block_slope'] = float(xx@yy/(xx@xx)) if xx@xx else 0.0
-            item.update(enter=entry,exit=exit,max_reference_staleness_us=int(np.max(ts[mask]+5000-t[i[mask]])) if mask.any() else None,
+            item.update(enter=train_fit['enter'] if train_fit else entry,exit=train_fit['exit'] if train_fit else exit,max_reference_staleness_us=int(np.max(ts[mask]+5000-t[i[mask]])) if mask.any() else None,
                         max_target_staleness_us=int(np.max(ts[mask]+55000-t[j[mask]])) if mask.any() else None)
             if len(xx):
                 edges=np.asarray(train_fit['bucket_edges']) if train_fit else np.unique(np.quantile(xx,[0,.2,.4,.6,.8,1]))
