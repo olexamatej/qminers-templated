@@ -1,6 +1,7 @@
 """Observable numerical and causal invariants of the contracted HMM trainer."""
 import importlib.util
 import itertools
+import json
 from pathlib import Path
 import unittest
 
@@ -87,6 +88,54 @@ class HMMTrainingTests(unittest.TestCase):
         np.testing.assert_array_equal(b, 1)
         a, b, _ = t.calibrate(pred, np.full(400, 100.), np.ones((400, 1)))
         self.assertEqual(a[0], .5)
+
+    def test_iid_has_no_memory_after_uniform_cold_start(self):
+        means, variances = np.array([[-2.], [2.]]), np.ones((2, 1))
+        transition = np.array([[.99, .01], [.01, .99]])
+        prior, occupancy = np.array([.5, .5]), np.array([.8, .2])
+        def run(first, iid):
+            return t.forward_filter(np.array([[first], [.3]]), means, variances,
+                                    transition, prior, iid, occupancy)[0]
+        np.testing.assert_array_equal(run(-5, True)[1], run(5, True)[1])
+        self.assertGreater(np.abs(run(-5, False)[1] - run(5, False)[1]).max(), .1)
+
+    def test_saved_models_exact_contract_and_emission_reuse(self):
+        models = json.loads((HERE/'fit/models.json').read_text())
+        expected = {'full', 'a01_one_state', 'a02_iid', 'a03_hard',
+                    'a04_no_intercept', 'a05_no_gain', 'a06_passive_only',
+                    'a07_takes_only', 'a08_no_price', 'a09_no_flow_depth', 'a10_two_states'}
+        self.assertEqual(set(models), expected)
+        for name, model in models.items():
+            k, d = model['n_states'], len(model['dims'])
+            for key, shape in [('center', (6,)), ('scale', (6,)), ('means', (k,d)),
+                               ('vars', (k,d)), ('transition', (k,k)), ('prior', (k,)),
+                               ('occupancy', (k,)), ('calibration_a', (k,)), ('calibration_b', (k,))]:
+                value = np.asarray(model[key])
+                self.assertEqual(value.shape, shape, (name, key))
+                self.assertTrue(np.isfinite(value).all(), (name, key))
+            self.assertTrue(np.all(np.asarray(model['vars']) >= .001))
+            np.testing.assert_allclose(np.sum(model['transition'], axis=1), 1)
+            np.testing.assert_allclose(np.sum(model['occupancy']), 1)
+            np.testing.assert_allclose(model['prior'], np.full(k, 1/k))
+        for name in ('a02_iid', 'a03_hard', 'a04_no_intercept', 'a05_no_gain',
+                     'a06_passive_only', 'a07_takes_only'):
+            for key in ('means', 'vars', 'transition', 'prior', 'occupancy'):
+                self.assertEqual(models[name][key], models['full'][key])
+        self.assertEqual(models['a08_no_price']['dims'], [3,4,5])
+        self.assertEqual(models['a09_no_flow_depth']['dims'], [0,1,2,3])
+        self.assertEqual(models['a01_one_state']['n_states'], 1)
+        self.assertEqual(models['a10_two_states']['n_states'], 2)
+        self.assertTrue(models['a02_iid']['iid'])
+        self.assertTrue(models['a03_hard']['hard'])
+        self.assertFalse(models['a06_passive_only']['takes'])
+        self.assertTrue(models['a06_passive_only']['passive'])
+        self.assertFalse(models['a07_takes_only']['passive'])
+        self.assertTrue(models['a07_takes_only']['takes'])
+        np.testing.assert_array_equal(models['a04_no_intercept']['calibration_a'], 0)
+        np.testing.assert_array_equal(models['a05_no_gain']['calibration_b'], 1)
+        for name in ('a06_passive_only', 'a07_takes_only'):
+            for key in ('calibration_a', 'calibration_b'):
+                self.assertEqual(models[name][key], models['full'][key])
 
     def test_emission_order_and_frozen_constants(self):
         source = (HERE/'baseline.py').read_bytes()
