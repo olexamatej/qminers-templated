@@ -33,3 +33,29 @@ Proposed, not measured. Worker fills concrete hypothesis and predeclares alterna
 ## 3. Actual results
 
 Not run. Decision pending. Worker owns this report and experiment directory on isolated branch; main catalog integrated by parent. Exact model/effort and outcomes recorded per attempt.
+
+### Premeasurement decision, 2026-11-07 23:01 UTC
+
+Dominik Huml / gpt-6-astra / high. One alternative only: `reserve_cancel.py`, `RESERVE_CANCEL=1`, retains same-side remaining quantity until cancellation acknowledgment in quote/take/jump-take sizing and exposure. Hypothesis: reduce 5ms cancel-fill-replace overshoot; success uses the registered criterion above. `RESERVE_CANCEL=0` retains original behavior. Coefficients and learned features unchanged; original availability declaration 1350000000 us is provenance-limited, not independently verified fitting. Synthetic tests check sends, partial fills, reject cleanup and exact 5ms ordering on the actual strategy consumers.
+
+### Completed old-target evidence — superseded by user correction
+
+Decision **archive**. These runs are for SHA256 `e20f0871…`, not the subsequently supplied HB25 strategy. They completed before the correction; no result is relabelled. Member Dominik Huml / gpt-6-astra / high. The premeasurement heading above has an approximate timestamp; immutable hypothesis publication was 22:59:57 UTC and baseline began 22:59:58 UTC.
+
+Fresh baseline [20261107T225958631902Z-044a9b7994ec](../runs/20261107T225958631902Z-044a9b7994ec/outcome.json) exactly reproduced 181377. Candidate [20261107T230110889601Z-96d41882d948](../runs/20261107T230110889601Z-96d41882d948/outcome.json) returned 169924, delta −11453; **0/5** winning folds. `experiment.py compare` accepted identical protocol, plan, native backend and settings; see [comparison.json](comparison.json). Penalty decreased 250→0; sampled maximum fold drawdown stayed 3099. Fills 4240→4167; lots 458532→425130; runtime including captured build 47.24→48.23 seconds (not a benchmark).
+
+| Fold | Baseline | Reserve | Delta | Final inventory baseline / reserve | Absolute inventory q95 both |
+| --- | ---: | ---: | ---: | --- | ---: |
+| 1 | 34933 | 29628 | -5305 | 100 / 100 | 100 |
+| 2 | 54241 | 54008 | -233 | 100 / 100 | 100 |
+| 3 | 41971 | 39806 | -2165 | -1 / -1 | 100 |
+| 4 | 24466 | 22641 | -1825 | 58 / 87 | 100 |
+| 5 | 25766 | 23841 | -1925 | 97 / 100 | 100 |
+
+All five accounts reset; market prefix reconstruction only, scored windows [1350000041,1800000032), [1800000032,2250000024), [2250000024,2700000016), [2700000016,3150000008), [3150000008,3600000000). Fixed original IFJ coefficients with declared 1350000000us availability; historical extraction/fit mismatch remains unresolved and no coefficient OOS-refit claim is made.
+
+Six synthetic checks passed: 600 fill partitions, 234 sizing/flag-off cases, six native boundary histories and six native rejection/IOC/pending-send histories. The cancel-fill-take race reaches inventory140 before the real unwind restores100 after another5ms, costing50 in the constructed case; reserve avoids that overshoot. Reject/partial-fill accounting stayed consistent with engine inventory. This is bounded technical evidence, not market edge.
+
+Setup failure retained: first cache command failed because this checkout lacked the Round2 registration manifest. Restored the exact source-repository manifest locally, then cache succeeded; no economic run failed. Dataset restoration is not a new registration. Native build succeeded. Source/feature checks in [source-check.json](source-check.json); source diff [mechanism.patch](mechanism.patch). No simulator/runner edit. Parent owns catalog regeneration.
+
+The alternative sacrifices immediate replacement capacity; delayed fills and changed inventory paths plausibly explain the observed loss, but no fill-level causal decomposition was measured. Do not promote. Current task evidence is in the [corrected report](../r2-20261107-230400z-hb25-gauntlet-execution/README.md).

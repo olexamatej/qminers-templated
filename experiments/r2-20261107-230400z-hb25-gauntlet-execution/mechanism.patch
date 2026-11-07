@@ -1,0 +1,79 @@
+--- experiments/r2-20261107-230400z-hb25-gauntlet-execution/baseline_hb25.py
++++ experiments/r2-20261107-230400z-hb25-gauntlet-execution/reserve_cancel.py
+@@ -47,6 +47,7 @@
+ 
+ class InsertFairMM(BaseStrategy):
+     # ---- risk / sizing
++    RESERVE_CANCEL = 1
+     MAX_POS = 100
+     ORDER_SIZE = 200
+     UNWIND_SLIP = 1
+@@ -826,7 +827,7 @@
+     def _expo(self, sign):
+         e = 0
+         for o in self.orders.values():
+-            if o[0] == sign and o[3] != 2:
++            if o[0] == sign and (self.RESERVE_CANCEL or o[3] != 2):
+                 e += o[2]
+         return e
+ 
+@@ -842,7 +843,11 @@
+         expo = 0
+         kd = self.KEEP_DEEP
+         for oid, o in orders.items():
+-            if o[0] != sign or o[3] == 2:
++            if o[0] != sign:
++                continue
++            if o[3] == 2:
++                if self.RESERVE_CANCEL:
++                    expo += o[2]
+                 continue
+             if o[4] != _QUOTE:
+                 expo += o[2]
+@@ -855,6 +860,8 @@
+                 continue
+             self.cancel_order(oid)
+             o[3] = 2
++            if self.RESERVE_CANCEL:
++                expo += o[2]
+         if not target or over:
+             return
+         cap = lim + self.CAP_EXTRA - sign * self.inv - expo
+@@ -877,11 +884,17 @@
+                 return
+         expo = 0
+         for oid, o in self.orders.items():
+-            if o[0] != sign or o[3] == 2:
++            if o[0] != sign:
++                continue
++            if o[3] == 2:
++                if self.RESERVE_CANCEL:
++                    expo += o[2]
+                 continue
+             if o[4] == _QUOTE:
+                 self.cancel_order(oid)
+                 o[3] = 2
++                if self.RESERVE_CANCEL:
++                    expo += o[2]
+             else:
+                 expo += o[2]
+         qty = self.MAX_POS - sign * self.inv - expo
+@@ -898,11 +911,17 @@
+     def _jtake(self, sign, price, now):
+         expo = 0
+         for oid, o in self.orders.items():
+-            if o[0] != sign or o[3] == 2:
++            if o[0] != sign:
++                continue
++            if o[3] == 2:
++                if self.RESERVE_CANCEL:
++                    expo += o[2]
+                 continue
+             if o[4] == _QUOTE:
+                 self.cancel_order(oid)
+                 o[3] = 2
++                if self.RESERVE_CANCEL:
++                    expo += o[2]
+             else:
+                 expo += o[2]
+         qty = self.MAX_POS - sign * self.inv - expo
