@@ -22,6 +22,10 @@ Historické TRAIN → EVAL výsledky 78 ID, odlišný protokol než nový walk-f
 
 Tady najdeš, co jsme zkoušeli, co vyšlo a co zatím čeká na měření. Každý pokus má vlastní report s postupem, kódem a výsledky.
 
+## Výběr trénování a validace
+
+[Společný návod k trénovacím protokolům](TRAINING.cs.md): výchozí expanding walk-forward, volitelný rolling a purged K-fold nad stejným runnerem. `--plan-only` umožňuje zvolit a prohlédnout časový plán bez spuštění experimentu. Původní [HB5 srovnání 15 foldů](r1-20261107-165500z-hb5-cross-validation/COMPARISON.md) a [souvislý full replay](r1-20261107-165500z-hb5-cross-validation/FULL_REPLAY.md) zůstávají samostatnou historickou evidencí.
+
 ## Jak číst výsledky
 
 Aktuální stav práce a všechny uložené běhy jsou v generovaném přehledu níže a na začátku jednotlivých reportů. Čísla pocházejí přímo z runneru, stav práce z existující evidence kampaně. Přehled nevybírá vítěze a nečte výsledky testovací rezervy.
@@ -157,7 +161,10 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [HB5 promotion](r1-20261107-164500z-hb5-promotion/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Pareto front take-replace G: zisk × riziko × agresivita](r1-20261107-164500z-take-replace-pareto/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Dominik Huml · claude-opus-5-5 · high | 1 |
 | [HB5 cross-validation](r1-20261107-165500z-hb5-cross-validation/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | olexamatej · gpt-6.1-sol · medium | 0 |
+| [Public-market basket: HB5, G and G-calm](r1-20261107-174700z-public-market-basket/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Společné walk-forward baseline po migraci evaluátoru](r1-20261107-175800z-walk-forward-baselines/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Dominik Huml · gpt-6.1-sol · low | 5 |
+| [Crypto exchange-scale stress test](r1-20261107-crypto-native-scale/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [BTC and ETH transfer stress test](r1-20261107-crypto-transfer/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->
 

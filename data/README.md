@@ -1,4 +1,11 @@
-# Generovanie tréningových snímok
+# Event tapes a tréningové snímky
+
+Pre **Insert/Cancel pásky do simulátora** použi
+[`tools.generate_event_tapes`](../tools/event_tapes.md). Vytvorí samostatné
+baseline/fast/thin/large-ioc scenáre z tréningového okna vrátane počiatočných
+FIFO frontov. Nasledujúci generátor vytvára iba ML snímky.
+
+## Generovanie tréningových snímok
 
 Z vybraného CSV alebo CSV.GZ vytvoríš L2 snímky a ich augmentované kópie:
 

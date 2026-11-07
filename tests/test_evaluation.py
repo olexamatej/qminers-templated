@@ -51,6 +51,46 @@ class Evaluation(unittest.TestCase):
         self.assertFalse((self.store.base / 'final').exists())
         self.assertTrue((self.store.run_dir(run) / 'source/experiment_tools/evaluation.py').is_file())
 
+    def test_optional_methods_execute_and_stay_separate(self):
+        from dashboard.sources import Sources
+        from dashboard.app import Api
+        self.ready()
+        runs=[]
+        for protocol in ('rolling-walk-forward-v1','purged-kfold-v1'):
+            run=self.evaluate(spec=EvaluationSpec(protocol=protocol,folds=2,embargo_us=1000))
+            self.assertEqual(self.outcome(run)['status'],'completed',self.outcome(run))
+            plan=self.store.request(run)['evaluation']
+            self.assertEqual(plan['protocol'],protocol)
+            self.assertEqual(plan['scope'],'train-only')
+            for f in plan['folds']:
+                self.assertLessEqual(f['validation'][1],self.dataset.segments[0].end_us)
+                for lo,hi in f['training']:
+                    self.assertTrue(hi<=f['validation'][0]-1000 or lo>=f['validation'][1]+1000)
+            runs.append(run)
+        with self.assertRaisesRegex(ValueError,'protocol'):
+            compare(self.store,[runs[1]],runs[0])
+        self.assertIn('Paired fold deltas',comparison_table(compare(self.store,[],runs[1])))
+        source=Sources(self.root)
+        viewed={r.id:r for r in source.runs()}
+        self.assertEqual(viewed[runs[0]].split,'rolling-walk-forward')
+        self.assertEqual(viewed[runs[1]].split,'purged-kfold')
+        self.assertEqual(viewed[runs[1]].status,'completed',viewed[runs[1]].error)
+        labels={s['name'] for s in Api(source).state()['datasets'][0]['segments']}
+        self.assertTrue({'rolling-walk-forward','purged-kfold'}<=labels)
+
+    def test_plan_only_cli_creates_no_runs_or_fits(self):
+        self.ready()
+        before=list((self.store.base/'runs').glob('*'))
+        proc=subprocess.run([sys.executable,str(fixtures.PROJECT/'experiment.py'),'--root',str(self.root),
+               'run','--config',str(self.config),'--training-method','rolling','--plan-only',
+               '--member','tester','--model','none','--effort','none'],capture_output=True,text=True)
+        self.assertEqual(proc.returncode,0,proc.stderr)
+        plan=json.loads(proc.stdout)
+        self.assertEqual(plan['protocol'],'rolling-walk-forward-v1')
+        self.assertEqual(len(plan['folds']),5)
+        self.assertEqual(before,list((self.store.base/'runs').glob('*')))
+        self.assertFalse((self.root/'logs').exists())
+
     def test_trades_really_execute_and_paired_comparison_works(self):
         self.ready('from simulator.strategy import BaseStrategy\n'
                    'from simulator.models import OrderRequest, Side, OrderType\n'

@@ -32,7 +32,19 @@ gzip -dk data/round2.csv.gz                     # retain the archive; simulator 
 
 The current input is the Round 2 public tape `data/round2.csv.gz` (2,193,064 events, 100 minutes), supplied by Matyas on November 7, 2026. **[Round 2 splits are locked](experiments/ROUND2_SPLITS.cs.md): train before 3600 s, validation 3600–4800 s, test from 4800 s. Use the experiment runner; do not inspect/backtest the full tape while the test is reserved.** The Round 1 tape is archived as `data/archive/round1_ARCHIVED_DO_NOT_USE.csv.gz`; don't use it for new work. See [CORE_KNOWLEDGE.md](CORE_KNOWLEDGE.md) for file hashes and historical dataset details. `strategies/trend_follower.py` is a simple trend-following example with a known order-lifecycle issue documented in the core knowledge; it is not a validated baseline. Official rounds use recorded market data.
 
-## Generating training snapshots
+## Generating event tapes and training snapshots
+
+For simulator-ready execution stress tapes, run:
+
+```bash
+uv run python -m tools.generate_event_tapes --input data/round1.csv.gz \
+  --start 60 --end 660 --out-dir data/event_stress
+```
+
+This creates separate baseline, faster, thinner-liquidity and larger-IOC tapes
+from a training window, with reconstructed starting queues and a provenance
+manifest. See [the usage and replay instructions](tools/event_tapes.md).
+These are related stress cases, not independent synthetic markets.
 
 Use `uv run python data/generate_snapshots.py --input data/round2.csv.gz --out-dir data/lob_synthetic`
 to reconstruct train-only L2 snapshots and generate augmented copies. See
@@ -196,6 +208,10 @@ A read-only view over registered experiment runs, with four tabs:
 Market data comes from a precomputed, hash-pinned 1 s grid, never from the raw tape at request time. Rebuild it with `uv run python -m dashboard.build_market --dataset <sha> --through train`, then register the printed hash in `dashboard/market.py`. Round rules allow charts on train only, so each grid stops at the end of train. The test split is never sampled.
 
 The UI is React + shadcn/ui + ECharts in `dashboard/web`. The built bundle in `dashboard/static` is committed, so Node is needed only to change the UI: `cd dashboard/web && pnpm install && pnpm build`. Use `pnpm dev` for hot reload against a running dashboard.
+
+## Public-market stress charts
+
+The [ten-chart backtesting suite](tools/backtest_suite.md) contains reproducible public futures and equity event tapes, usage instructions, and conversion limitations.
 
 ## How the exchange works
 
