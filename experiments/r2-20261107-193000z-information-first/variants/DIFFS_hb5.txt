@@ -61,3 +61,17 @@
 <     MAX_DEPTH = 2
 ---
 >     MAX_DEPTH = 0
+== tsl0_size100.py vs hb5_tsl0.py
+59c59
+<     ORDER_SIZE = 200
+---
+>     ORDER_SIZE = 100
+== tsl0_sizek.py vs hb5_tsl0.py
+126c126
+<     SIZE_K = 0.0              # confidence size: qty *= clip(SIZE0 + SIZE_K*side*pred, SIZE_MIN, 1)
+---
+>     SIZE_K = 1.0              # confidence size: qty *= clip(SIZE0 + SIZE_K*side*pred, SIZE_MIN, 1)
+128c128
+<     SIZE_MIN = 0.0
+---
+>     SIZE_MIN = 0.5
