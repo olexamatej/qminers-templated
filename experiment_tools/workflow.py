@@ -67,15 +67,13 @@ def scaffold(store, identifier, dataset_id, baseline=None):
     directory = store.base / identifier
     directory.mkdir(exist_ok=False)
     hypothesis = {'id': identifier, 'revision': 1, 'claim': '', 'rationale': '', 'success_criterion': ''}
-    index_row = (f'| [{identifier}]({identifier}/README.md) | {baseline_text} | '
-                 f'`experiments/{identifier}` | planned / pending | not run | — |\n')
     for name, content in {'README.md': report.encode(), 'strategy.py': strategy,
-                          'hypothesis.json': json_bytes(hypothesis), 'candidate.json': json_bytes(candidate.model_dump()),
-                          'index-row.md': index_row.replace('(../runs/', '(runs/').encode()}.items():
+                          'hypothesis.json': json_bytes(hypothesis),
+                          'candidate.json': json_bytes(candidate.model_dump())}.items():
         publish(directory / name, content)
     return {'directory': str(directory), 'registered': False,
             'next': ['Fill hypothesis.json and the report; no runs or registry records were created.',
-                     'Add index-row.md to experiments/README.md; commit only report/index on main.',
+                     'Run python experiment.py catalog --write; commit report/index on main.',
                      'Develop strategy on experiments/<id>; then publish hypothesis and candidate with --file.',
                      'Start on train. Changing code/params needs a new candidate; keep all attempts.']}
 

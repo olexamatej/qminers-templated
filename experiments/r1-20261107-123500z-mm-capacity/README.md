@@ -1,5 +1,21 @@
 # r1-20261107-123500z-mm-capacity — market maker using the full inventory budget
 
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
+
+| Běh | Kandidát | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T125429496274Z-0a0eb06d4931](../runs/20261107T125429496274Z-0a0eb06d4931/outcome.json) | r1-20261107-123500z-mm-capacity-C005 | 362e8208 / train | Dokončeno | 245851 | 899 | 0 |
+| [20261107T125429535155Z-4b20207f4133](../runs/20261107T125429535155Z-4b20207f4133/outcome.json) | r1-20261107-123500z-mm-capacity-C003 | 362e8208 / train | Dokončeno | 122225 | 306 | 0 |
+| [20261107T125429712453Z-06074daafa96](../runs/20261107T125429712453Z-06074daafa96/outcome.json) | r1-20261107-123500z-mm-capacity-C004 | 362e8208 / train | Dokončeno | 178899 | 604 | 0 |
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
+
 | Field | Value |
 | --- | --- |
 | ID / round / author | r1-20261107-123500z-mm-capacity / Round 1 / Matyas + Claude agent |

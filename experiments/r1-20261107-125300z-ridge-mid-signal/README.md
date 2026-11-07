@@ -1,10 +1,21 @@
 # r1-20261107-125300z-ridge-mid-signal — Kauzální ridge predikce mid z L1/L3 knihy a toku
 
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
+
+V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
+
 | Pole | Hodnota |
 | --- | --- |
 | ID / kolo / autor | r1-20261107-125300z-ridge-mid-signal / Round 1 / Matyas + Claude agent |
 | Vetva | `experiments/r1-20261107-125300z-ridge-mid-signal` |
-| Stav / rozhodnutie | `completed` / `archive` (signál podpořen; nejde o strategii – koeficienty předány do alpha-mm-combos) |
 | Vytvorené / aktualizované | 2026-11-07 12:53 UTC / 13:05 UTC |
 | Parent a zdroje | Kampaň S09 (QI touch), S10 (více cen), S11 (event OFI), S12 (agresivní objem), S13/S14 (momentum/návrat) – zde jako jeden společný lineární model, ne jejich samostatné scany. Vstupy pro [alpha-mm-combos](../r1-20261107-125300z-alpha-mm-combos/README.md). |
 | Baseline | Nulový prediktor; jednorozměrné OLS jen na `qi1` (fit na stejném fit bloku) |

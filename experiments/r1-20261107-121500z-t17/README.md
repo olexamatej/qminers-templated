@@ -1,4 +1,27 @@
-# r1-20261107-121500z-t17 — No trade
+# r1-20261107-121500z-t17 — Strategie bez obchodů
+
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_20261107/runtime.json).
+
+| Fáze | Stav |
+| --- | --- |
+| Příprava | [Hotovo](handoff.json) |
+| Měření | [Hotovo](../runs/20261107T122828140921Z-bffc725b80ee/outcome.json) |
+| Vyhodnocení | [Hotovo](../runs/20261107T122828140921Z-bffc725b80ee/outcome.json) |
+| Začlenění | [Začleněno](../runs/20261107T122828140921Z-bffc725b80ee/outcome.json) |
+
+Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
+
+| Běh | Kandidát | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T122828140921Z-bffc725b80ee](../runs/20261107T122828140921Z-bffc725b80ee/outcome.json) | r1-20261107-121500z-t17-C001 | 362e8208 / train | Dokončeno | 0 | 0 | 0 |
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
 
 ## 1. Hypotéza
 

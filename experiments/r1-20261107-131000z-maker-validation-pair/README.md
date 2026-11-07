@@ -1,10 +1,21 @@
 # r1-20261107-131000z-maker-validation-pair — Ověření C001 a A2 na validation
 
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
+
+V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
+
 | Pole | Hodnota |
 | --- | --- |
 | ID / kolo / autor | r1-20261107-131000z-maker-validation-pair / Round 1 / Matyas + Claude agent (na pokyn Matyase) |
 | Vetva | `experiments/r1-20261107-131000z-maker-validation-pair` |
-| Stav / rozhodnutie | `completed` / `promote` C001 (validation, vývojová evidence); A2 `archive` |
 | Vytvorené | 2026-11-07 13:10 UTC |
 | Parent | Zmrazené train běhy C001 [`…e23134dc6c55`](../runs/20261107T123523886847Z-e23134dc6c55/outcome.json) a A2 [`…0f40e9192f74`](../runs/20261107T125746134776Z-0f40e9192f74/outcome.json) |
 | Baseline | C001 na stejném validation bloku |
@@ -16,6 +27,7 @@
 - Spuštění: `experiment.py run --from <train-run> --split validation` – přesně uložený kód, parametry a prostředí, bez úprav.
 - Validation rozpočet: tyto 2 konfigurace jsou první 2 z týmových 12. Jiné Round 1 validation běhy přes runner zatím neexistují.
 - Pravidlo výběru (předem): obě penalty 0 a PnL > 0; vyšší validation PnL vyhrává, při rozdílu < 2 % se volí jednodušší C001.
+- **Doplněno po běhu (13:20 UTC):** souběžně koordinátor kampaně zmrazil vlastní validační kohortu tří konfigurací (T17-C002, T20-C002, inventory-mm-audit-C004 = cap 20); ještě neběžela. S našimi dvěma běhy jde o 5 z 12 konfigurací. Pokus queue-mm mezitím mimo runner spustil InventoryMarketMaker i na testu, takže test už pro tuto strategii není neviděný.
 - Omezení předem: validation není týmově neprohlédnutá – [mm-capacity](../r1-20261107-123500z-mm-capacity/README.md) dříve vyhodnotil 75 % tohoto bloku (jiná strategie) a archivovaná větev analyzovala celý soubor. Výběr C001/A2 ale validation nepoužil. Test se neotevírá.
 
 ## 2. Čo funguje a ako to funguje

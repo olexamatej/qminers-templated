@@ -1,10 +1,37 @@
 # r1-20261107-125300z-alpha-mm-combos — Market making s predikcí ceny a kombinace
 
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
+
+| Běh | Kandidát | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T125746134765Z-f43ec054b9aa](../runs/20261107T125746134765Z-f43ec054b9aa/outcome.json) | r1-20261107-125300z-alpha-mm-combos-C123 | 362e8208 / train | Dokončeno | 120936 | 1018 | 0 |
+| [20261107T125746134776Z-0f40e9192f74](../runs/20261107T125746134776Z-0f40e9192f74/outcome.json) | r1-20261107-125300z-alpha-mm-combos-A2 | 362e8208 / train | Dokončeno | 248473 | 1017 | 0 |
+| [20261107T125746134885Z-5c08d7728d52](../runs/20261107T125746134885Z-5c08d7728d52/outcome.json) | r1-20261107-125300z-alpha-mm-combos-A0 | 362e8208 / train | Dokončeno | 245851 | 899 | 0 |
+| [20261107T125746135253Z-a9f243d9b0aa](../runs/20261107T125746135253Z-a9f243d9b0aa/outcome.json) | r1-20261107-125300z-alpha-mm-combos-A1 | 362e8208 / train | Dokončeno | 208096 | 1131 | 0 |
+| [20261107T125746135798Z-49f6b63ad270](../runs/20261107T125746135798Z-49f6b63ad270/outcome.json) | r1-20261107-125300z-alpha-mm-combos-A3 | 362e8208 / train | Dokončeno | 182801 | 679 | 0 |
+| [20261107T125746137134Z-02903c017e20](../runs/20261107T125746137134Z-02903c017e20/outcome.json) | r1-20261107-125300z-alpha-mm-combos-A4 | 362e8208 / train | Dokončeno | 246122 | 1119 | 0 |
+| [20261107T125746137835Z-53d7468a5387](../runs/20261107T125746137835Z-53d7468a5387/outcome.json) | r1-20261107-125300z-alpha-mm-combos-C12 | 362e8208 / train | Dokončeno | 174034 | 1104 | 0 |
+| [20261107T125746138017Z-aa97968173c4](../runs/20261107T125746138017Z-aa97968173c4/outcome.json) | r1-20261107-125300z-alpha-mm-combos-C1234 | 362e8208 / train | Dokončeno | 121247 | 1018 | 0 |
+| [20261107T130010827129Z-f48e9d4fcb81](../runs/20261107T130010827129Z-f48e9d4fcb81/outcome.json) | r1-20261107-125300z-alpha-mm-combos-P03 | 362e8208 / train | Dokončeno | 225693 | 951 | 0 |
+| [20261107T130010827212Z-a50a817351f2](../runs/20261107T130010827212Z-a50a817351f2/outcome.json) | r1-20261107-125300z-alpha-mm-combos-P05 | 362e8208 / train | Dokončeno | 248473 | 1017 | 0 |
+| [20261107T130010827791Z-30a022ebeb3b](../runs/20261107T130010827791Z-30a022ebeb3b/outcome.json) | r1-20261107-125300z-alpha-mm-combos-P10 | 362e8208 / train | Dokončeno | 246181 | 1041 | 0 |
+| [20261107T130010828596Z-1806a587c40d](../runs/20261107T130010828596Z-1806a587c40d/outcome.json) | r1-20261107-125300z-alpha-mm-combos-F05 | 362e8208 / train | Dokončeno | 188125 | 1422 | 0 |
+| [20261107T130010829022Z-60e73184540f](../runs/20261107T130010829022Z-60e73184540f/outcome.json) | r1-20261107-125300z-alpha-mm-combos-P07 | 362e8208 / train | Dokončeno | 246366 | 899 | 0 |
+| [20261107T130010829646Z-b6f402401872](../runs/20261107T130010829646Z-b6f402401872/outcome.json) | r1-20261107-125300z-alpha-mm-combos-R05 | 362e8208 / train | Dokončeno | 213140 | 1305 | 0 |
+| [20261107T131215916157Z-8d575f266205](../runs/20261107T131215916157Z-8d575f266205/outcome.json) | r1-20261107-125300z-alpha-mm-combos-A2 | 362e8208 / validation | Dokončeno | 88123 | 678 | 0 |
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
+
 | Pole | Hodnota |
 | --- | --- |
 | ID / kolo / autor | r1-20261107-125300z-alpha-mm-combos / Round 1 / Matyas + Claude agent |
 | Vetva | `experiments/r1-20261107-125300z-alpha-mm-combos` |
-| Stav / rozhodnutie | `completed` / `pending` (A2/P05 splnil kritérium; kandidát do validation shortlistu vedle C001) |
 | Vytvorené / aktualizované | 2026-11-07 12:53 UTC / 13:10 UTC |
 | Parent a zdroje | [inventory-mm-audit](../r1-20261107-123100z-inventory-mm-audit/README.md) C001; predikce z [ridge-mid-signal](../r1-20261107-125300z-ridge-mid-signal/README.md) (koeficienty zmrazené z fit bloku `[0, 80 min)`). Kampaň T21 (imbalance filtr), T22 (OFI filtr), R27 (velikost/ladder), R31 (náhodný filtr) – zde nezávislý pokus, vlastnictví uzlů nepřebírá. |
 | Baseline | C001 InventoryMarketMaker, run [`20261107T123523886847Z-e23134dc6c55`](../runs/20261107T123523886847Z-e23134dc6c55/outcome.json), stejný dataset/split/engine/prostředí; no-trade [`…481792756873`](../runs/20261107T123523886770Z-481792756873/outcome.json) |

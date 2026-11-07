@@ -1,10 +1,28 @@
 # r1-20261107-123100z-inventory-mm-audit — Audit týmového InventoryMarketMaker na Round 1 train
 
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
+
+| Běh | Kandidát | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T123523886700Z-610148d71a1f](../runs/20261107T123523886700Z-610148d71a1f/outcome.json) | r1-20261107-123100z-inventory-mm-audit-C002 | 362e8208 / train | Dokončeno | 87906 | 107 | 0 |
+| [20261107T123523886734Z-956a4b2f4826](../runs/20261107T123523886734Z-956a4b2f4826/outcome.json) | r1-20261107-123100z-inventory-mm-audit-C003 | 362e8208 / train | Dokončeno | 130019 | 1071 | 0 |
+| [20261107T123523886770Z-481792756873](../runs/20261107T123523886770Z-481792756873/outcome.json) | r1-20261107-123100z-inventory-mm-audit-C000 | 362e8208 / train | Dokončeno | 0 | 0 | 0 |
+| [20261107T123523886847Z-e23134dc6c55](../runs/20261107T123523886847Z-e23134dc6c55/outcome.json) | r1-20261107-123100z-inventory-mm-audit-C001 | 362e8208 / train | Dokončeno | 245851 | 899 | 0 |
+| [20261107T130321897144Z-618a74af9460](../runs/20261107T130321897144Z-618a74af9460/outcome.json) | r1-20261107-123100z-inventory-mm-audit-C004 | 362e8208 / train | Dokončeno | 87906 | 107 | 0 |
+| [20261107T131215916157Z-ca3f34244fe9](../runs/20261107T131215916157Z-ca3f34244fe9/outcome.json) | r1-20261107-123100z-inventory-mm-audit-C001 | 362e8208 / validation | Dokončeno | 88384 | 697 | 0 |
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
+
 | Pole | Hodnota |
 | --- | --- |
 | ID / kolo / autor | r1-20261107-123100z-inventory-mm-audit / Round 1 / Matyas + Claude agent |
 | Vetva | `experiments/r1-20261107-123100z-inventory-mm-audit` |
-| Stav / rozhodnutie | `completed` / `promote` (pouze Round 1 train, vývojová evidence) |
 | Vytvorené / aktualizované | 2026-11-07 12:31 UTC / 2026-11-07 12:45 UTC |
 | Parent a zdroje | [`strategies/inventory_market_maker.py`](../../strategies/inventory_market_maker.py), SHA-256 `ff12c8d5…dc3507f`, commit `d8f7e02` (LufyCZ), merge `f57626b`. Bez reportu a bez měření; komentář „selected on the original training windows“ odkazuje na starou pásku `dd4e00…`, jejíž výsledky se nepřenášejí. Odpovídá kampaňovým uzlům T17/T18/T20/R27, ale nepřebírá jejich vlastnictví. |
 | Baseline | T17 no-trade: kopie `strategies/template_strategy.py` (SHA-256 `f6513d77…d9d2f3`) jako kandidát C000 na identickém splitu/enginu/prostředí |

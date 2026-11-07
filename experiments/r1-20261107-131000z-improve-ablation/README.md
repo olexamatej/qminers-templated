@@ -1,10 +1,23 @@
 # r1-20261107-131000z-improve-ablation — Přínos zlepšení ceny o tick u InventoryMarketMaker
 
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
+
+| Běh | Kandidát | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T131437534663Z-c8ec63bff493](../runs/20261107T131437534663Z-c8ec63bff493/outcome.json) | r1-20261107-131000z-improve-ablation-I0 | 362e8208 / train | Dokončeno | 243941 | 899 | 0 |
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
+
 | Pole | Hodnota |
 | --- | --- |
 | ID / kolo / autor | r1-20261107-131000z-improve-ablation / Round 1 / Matyas + Claude agent |
 | Vetva | `experiments/r1-20261107-131000z-modify-shrink-pull` (sdílený kód a baseline běh B0) |
-| Stav / rozhodnutie | `completed` / `archive` (hypotéza podpořena) |
 | Vytvorené | 2026-11-07 13:10 UTC |
 | Parent | [inventory-mm-audit](../r1-20261107-123100z-inventory-mm-audit/README.md); požadavek z [vyhodnocení experimentů](../../research/experiment_evaluation_20261107/REPORT.md) na ablaci `improve` |
 | Baseline | B0 z [modify-shrink-pull](../r1-20261107-131000z-modify-shrink-pull/README.md) (C001 chování, stejný engine) |

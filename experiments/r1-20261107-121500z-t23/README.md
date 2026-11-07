@@ -1,4 +1,25 @@
-# r1-20261107-121500z-t23 — Taker momentum
+# r1-20261107-121500z-t23 — Obchodování ve směru cenového pohybu
+
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_20261107/runtime.json).
+
+| Fáze | Stav |
+| --- | --- |
+| Příprava | [Hotovo](handoff.adapter.json) |
+| Měření | Čeká |
+| Vyhodnocení | Čeká |
+| Začlenění | Čeká |
+
+Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
+
+V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
 
 ## 1. Hypotéza
 
@@ -96,7 +117,7 @@ dense/equal-time callbacks, bounded history, cold start, EOF entry/exit drain an
 synthetic suffix invariance both during full execution and at a replay boundary.
 See [verification.json](verification.json) and [handoff.adapter.json](handoff.adapter.json).
 
-**Economic results: not run / pending.** No original tape, shared D02 economic
+Při předání této přípravy ještě neproběhlo měření na trhu. Aktuální stav je v generované části nahoře. No original tape, shared D02 economic
 artifacts, train replay, validation or test was read/run. No cache restore,
 tracker run, candidate registration, network, submission or promotion. S12/S13
 signal measurement is unavailable; fixed defaults express the hypothesis only.
