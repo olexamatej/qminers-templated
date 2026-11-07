@@ -26,7 +26,7 @@ První registrovaný pokus níže ověřuje infrastrukturu; nehledá obchodní v
 
 | ID / report | Metóda a parent / baseline | Vetva / kód | Stav / rozhodnutie | Výsledok a dôkazy | Povýšená stratégia |
 | --- | --- | --- | --- | --- | --- |
-| [r1-20261107-125829z-certified-pnl](r1-20261107-125829z-certified-pnl/README.md) | Certified global PnL interval; baseline: existing maker; whole-tape oracle explicitly authorized | `experiments/r1-20261107-125829z-certified-pnl` | planned / pending | not run; records prior full-tape exposure discrepancy | — |
+| [r1-20261107-125829z-certified-pnl](r1-20261107-125829z-certified-pnl/README.md) | Certified global PnL interval; baseline: existing maker; whole-tape oracle explicitly authorized | `experiments/r1-20261107-125829z-certified-pnl` | completed / archive | **422,391 <= max <= 104,715,702**; gap 104,293,311; [calculator](../maximum_pnl.py), [certificate](r1-20261107-125829z-certified-pnl/runs/03-final-native-gzip/result.json); exact maximum unresolved | — |
 | [r0-20261107-112900z-tracker-smoke](r0-20261107-112900z-tracker-smoke/README.md) | Nulová strategie; baseline: starter TemplateStrategy | `experiments/r0-20261107-112900z-tracker-smoke`; [kód](r0-20261107-112900z-tracker-smoke/strategy.py) | completed / archive | Train/validation/check: účet 0, 2 000 000 eventů; run důkazy v reportu; bez unseen tvrzení | — |
 
 Pre nový riadok použi tento formát a nahraď všetky zástupné hodnoty:

@@ -1,0 +1,2 @@
+PYTHONDONTWRITEBYTECODE=1 /home/lufy/hackathons/qminers/qminers-templated/.venv/bin/python maximum_pnl.py /home/lufy/hackathons/qminers/qminers-templated/data/round1.csv.gz --strategy /home/lufy/hackathons/qminers/qminers-templated/logs/round1-inventory-market-maker-20261107T121011Z/strategy.py --output /tmp/round1-certified-pnl-final.json
+Source commit: 52c0d9c. Native runs executed byte-identical /tmp/maximum_pnl.py with PYTHONPATH=/home/lufy/hackathons/qminers/qminers-templated; reference ran in the isolated worktree.
