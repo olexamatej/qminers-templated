@@ -6,11 +6,12 @@ Tady najdeš, co jsme zkoušeli, co vyšlo a co zatím čeká na měření. Kaž
 
 - [InventoryMarketMaker](r1-20261107-123100z-inventory-mm-audit/README.md) vydělal na trénovací části Round 1 **245 851**, bez pokut. Všech šest časových bloků skončilo v plusu. Varianta s limitem pozice 20 vydělala 87 906, varianta s posunem kotací `skew0.02` vydělala 130 019. [Srovnání běhů](r1-20261107-123100z-inventory-mm-audit/compare-train.md).
 - [Porovnání původního a současného market makera](r1-20261107-125907z-legacy-mm/README.md): původní strategie vydělala na Round 1 train **154 944**, současná **245 851** (+58,67 %). Obě bez pokut, se stejným limitem pozice ±100. Současná varianta drží větší pozici; nejde o nezávislé ověření.
+- [Market maker s plným pásmem pozice (queue-mm)](r1-20261107-130600z-queue-mm/README.md) vydělal na Round 1 train **274 712**, na validation **91 022** a na testu **89 543** (týmový maker 245 851 / 88 384 / 88 060). Na validation a testu je výsledek statisticky nerozlišitelný od týmového makera. **Pozor: tento pokus otevřel validation i test Round 1 mimo týmový postup**, včetně běhů týmového makera. Podrobnosti v reportu.
 - [Základní pasivní kotování T18](r1-20261107-121500z-t18/README.md) vydělalo na trénovacích datech 2 836. Největší propad byl 532, pokuty 0, limit pozice 20.
 - [Strategie bez obchodů T17](r1-20261107-121500z-t17/README.md) skončila podle očekávání na nule. Ověřuje spouštění a účtování simulátoru.
 - Ostatní pokusy jsou rozepsané v tabulce níže. Úspěšné testy kódu samy o sobě neznamenají, že strategie vydělává.
 
-Tyto obchodní výsledky pocházejí z trénovacích dat. Ověřovací a testovací část zatím nebyly použity pro tyto strategie, takže jejich ziskovost na nových datech neznáme.
+Tyto obchodní výsledky pocházejí z trénovacích dat. Ověřovací a testovací část zatím nebyly použity pro tyto strategie, takže jejich ziskovost na nových datech neznáme. Výjimka: [queue-mm](r1-20261107-130600z-queue-mm/README.md) spustil své varianty, původní i současný týmový maker a no-trade na validation i na testu Round 1 a také přes celý soubor. Pro tyto strategie test už není neviděný.
 
 ## Která data smíme použít
 
@@ -71,6 +72,7 @@ ID odkazuje na celý report. „Připraveno“ znamená, že existuje kód nebo 
 | --- | --- | --- | --- |
 | [Certifikovaný interval maximálního PnL](r1-20261107-125829z-certified-pnl/README.md) | Horní a dolní mez dosažitelného zisku; srovnání se současným makerem | Naplánováno | Zatím nespuštěno; report zachovává výslovnou autorizaci celosouborového oracle a rozpor v dosavadním přístupu k datům |
 | [Původní versus současný market maker](r1-20261107-125907z-legacy-mm/README.md) | Jedna objednávka na stranu versus doplňování kapacity; stejný limit ±100 | Dokončeno, archivováno | Round 1 train: 154 944 versus 245 851; rozdíl +90 907; pokuty 0; bez ladění |
+| [Market maker s plným pásmem pozice (queue-mm)](r1-20261107-130600z-queue-mm/README.md) | Kotovat celou volnou kapacitu ±100 bez cenového skew, stojící kotace pro pořadí ve frontě, náhrada objednávky bez čekání na potvrzení cancelu | Dokončeno, rozhodnutí čeká na tým | Round 1 train/validation/test: 274 712 / 91 022 / 89 543 (týmový maker 245 851 / 88 384 / 88 060); pokuty ≤ 209; **otevřel validation i test mimo týmový postup**; [kód](r1-20261107-130600z-queue-mm/strategy.py), [ledger](r1-20261107-130600z-queue-mm/research/trial_ledger.csv) |
 
 ## Strategie v repozitáři
 
@@ -78,7 +80,7 @@ ID odkazuje na celý report. „Připraveno“ znamená, že existuje kód nebo 
 | --- | --- | --- |
 | [TemplateStrategy](../strategies/template_strategy.py) | Neposílá objednávky. Slouží jako srovnání s nulovým obchodováním. | [Kontrola infrastruktury](r0-20261107-112900z-tracker-smoke/README.md): na třech tehdejších blocích byly hotovost, pozice, zisk, pokuty a počet vyplněných objednávek nulové. Jde o starší dataset. |
 | [TrendFollowerStrategy](../strategies/trend_follower.py) | Posílá okamžité jednolotové příkazy podle směru toku obchodů a střídá strany. | Má známou chybu: po `CANCELED` nebo `REJECTED` neuvolní příznak čekající objednávky. V archivu nemá uložené měření. [Podrobnosti](../CORE_KNOWLEDGE.md). |
-| [InventoryMarketMaker](../strategies/inventory_market_maker.py) | Kotuje na nejlepších cenách. Při rozpětí alespoň 3 ticků nabídne o tick lepší cenu. Hlídá pozici ±100 včetně čekajících příkazů. | [Audit na trénovacích datech Round 1](r1-20261107-123100z-inventory-mm-audit/README.md): zisk +245 851 proti nulové strategii, bez pokut. Ověřovací ani testovací část nebyla otevřena. Původní týmová verze: LufyCZ, `d8f7e02`. |
+| [InventoryMarketMaker](../strategies/inventory_market_maker.py) | Kotuje na nejlepších cenách. Při rozpětí alespoň 3 ticků nabídne o tick lepší cenu. Hlídá pozici ±100 včetně čekajících příkazů. | [Audit na trénovacích datech Round 1](r1-20261107-123100z-inventory-mm-audit/README.md): zisk +245 851 proti nulové strategii, bez pokut. Audit samotný validation ani test neotevřel; [queue-mm](r1-20261107-130600z-queue-mm/README.md) ale tuto strategii na validation i testu spustil (88 384 / 88 060). Původní týmová verze: LufyCZ, `d8f7e02`. |
 
 Samotné umístění v `strategies/` neznamená prokázaný přínos. Při přidání strategie doplň odkaz na experiment a měření.
 
