@@ -25,11 +25,19 @@ Obchodní politika nebo její parametrická varianta. Přesný původní postup,
 
 ## Výsledky a závěr
 
-Historické měření je doloženo v původní evidenci. Rozsah a omezení jsou uvedeny v archivu a generovaném přehledu; nové jednotné přeměření má vlastní záznam.
+<!-- alignment-evidence:begin -->
+Aktuální společné vyhodnocení 7. 11. 2026; původní hypotéza a všechny historické výsledky zůstávají v nezměněném archivu.
 
-Nový výsledek lze tvrdit až podle dokončeného běhu ve společné evidenci. Zachování původního reportu není potvrzením jeho závěrů. Nezměřené nebo neaplikovatelné položky se nedoplňují odhadem.
+Nově dokončeno **1** zmrazených konfigurací na společném nativním Round 1 train; všechny requesty jsou train/!final a strict compare přijal společný kontext.
 
-- Samostatný popis mechanismu v původním reportu chyběl; nelze jej nahrazovat generickou předregistrací.
+| Konfigurace / původní označení | Nový run | PnL | Δ no-trade | Δ T18 | DD sampled | Penalty | Fills ID / matche / lots | PnL/lot | Koncová I | abs(I) q50 / q68 / q95 / q99.7 | Cash / terminal sweep | Cykly | Runtime s / exit |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **A004** R28 C001 | [20261107T132848897698Z-6a93523e1155](../runs/20261107T132848897698Z-6a93523e1155/outcome.json) | 2041 | 2041 | -795 | 174 | 0 | 17175 / 17175 / 17175 | 0.118836 | 7 | 5 / 7 / 10 / 10 | -68323 / 70364 | 791 | 35.560 / 0 |
+
+Přesné efektivní parametry a risk: [neměnný plán včetně aliasů](../../research/experiment_alignment_20261107/plan.json). Rozdílné cap/size nejsou izolovaný signál.
+
+Společné podmínky, definice metrik a omezení: [úplný audit](../../research/experiment_alignment_20261107/REPORT.cs.md). Train evidence není unseen výhoda, významnost ani nové povýšení.
+<!-- alignment-evidence:end -->
 
 ## Historie a důkazy
 
@@ -48,15 +56,16 @@ Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_2
 | Fáze | Stav |
 | --- | --- |
 | Příprava | [Hotovo](../configs/r1-20261107-121500z-r28-C001.json) |
-| Měření | [Hotovo](../runs/20261107T125851072737Z-bf4d5d98c215/outcome.json) |
-| Vyhodnocení | Čeká |
-| Začlenění | Čeká |
+| Měření | [Hotovo](../../research/experiment_alignment_20261107/results.json) |
+| Vyhodnocení | [Hotovo](../../research/experiment_alignment_20261107/REPORT.cs.md) |
+| Začlenění | [Začleněno](../../research/experiment_alignment_20261107/REPORT.cs.md) |
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
 | Běh | Kandidát | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
 | --- | --- | --- | --- | ---: | ---: | ---: |
 | [20261107T125851072737Z-bf4d5d98c215](../runs/20261107T125851072737Z-bf4d5d98c215/outcome.json) | r1-20261107-121500z-r28-C001 | 362e8208 / train | Dokončeno | 2041 | 174 | 0 |
+| [20261107T132848897698Z-6a93523e1155](../runs/20261107T132848897698Z-6a93523e1155/outcome.json) | r1-20261107-132300z-alignment-A004 | 362e8208 / train | Dokončeno | 2041 | 174 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->

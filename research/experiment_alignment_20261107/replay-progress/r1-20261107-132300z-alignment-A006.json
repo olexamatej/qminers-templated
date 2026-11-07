@@ -1,0 +1,106 @@
+{
+  "aliases": [
+    {
+      "hypothesis_revision": "r1-20261107-121500z-r31-r1",
+      "kind": "registered-candidate",
+      "label": "r1-20261107-121500z-r31-C002",
+      "original_config": "experiments/configs/r1-20261107-121500z-r31-C002.json",
+      "original_dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+      "original_strategy": "experiments/r1-20261107-121500z-r31/strategy.py",
+      "params": {
+        "buy_probability": 0.4994279994279994,
+        "position_limit": 20,
+        "quantity": 1,
+        "quote_offset": 0,
+        "refresh_us": 100000,
+        "seed": 23,
+        "sell_probability": 0.5007150620673875
+      },
+      "recovered_from": "experiments/r1-20261107-121500z-r31/strategy.py",
+      "seed": 23
+    }
+  ],
+  "candidate": "r1-20261107-132300z-alignment-A006",
+  "effective_params": {
+    "buy_probability": 0.4994279994279994,
+    "position_limit": 20,
+    "quantity": 1,
+    "quote_offset": 0,
+    "refresh_us": 100000,
+    "seed": 23,
+    "sell_probability": 0.5007150620673875
+  },
+  "outcome": {
+    "actual_end_us": 7199997241,
+    "backend": "simulator._engine_native",
+    "execution_config": {
+      "book_delta_log_path": "/home/dev/projects/personal/qminers-templated/logs/experiments/20261107T132848878787Z-1b67b1b5244c/book_deltas.csv",
+      "event_log_path": "/home/dev/projects/personal/qminers-templated/logs/experiments/20261107T132848878787Z-1b67b1b5244c/events.csv",
+      "max_position": 100,
+      "max_potential_position": 1000,
+      "min_log_level": "INFO",
+      "order_accept_delay_ms": 5,
+      "position_breach_penalty_per_second": 10000.0,
+      "progress_fd": 2,
+      "public_depth": 20,
+      "run_log_path": "/home/dev/projects/personal/qminers-templated/logs/experiments/20261107T132848878787Z-1b67b1b5244c/run.jsonl",
+      "show_progress": false,
+      "trade_log_path": "/home/dev/projects/personal/qminers-templated/logs/experiments/20261107T132848878787Z-1b67b1b5244c/trades.csv"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-11-07T13:29:25.488504+00:00",
+    "last_market_event_us": 7199997241,
+    "measured_events": 2646627,
+    "metrics": {
+      "abs_inventory_q50": 11,
+      "abs_inventory_q68": 14,
+      "abs_inventory_q95": 19,
+      "abs_inventory_q997": 20,
+      "breach_penalty": 0.0,
+      "cash": 722,
+      "closed_position_cycles": 160,
+      "drawdown_sampled": 788.0,
+      "fills": 4926,
+      "inventory": 0,
+      "mark_price": 10053.0,
+      "own_fill_events": 4926,
+      "pnl": 722.0,
+      "pnl_se": 969.3555150079064,
+      "terminal_markout": 0.0,
+      "traded_volume": 4926
+    },
+    "output_sha256": {
+      "book_deltas.csv": "48df52901f87ebd28a056f8ed302e9b8813fc6a3125b4704e7c2b72b87f88a70",
+      "events.csv": "af6273c3e93474b605981b6f7bd5835b8a5e69dbadb975da6290e5e42e18a815",
+      "fills.csv": "2a42f28076bdccbab6b5605bf63a778961cad58b2b7e1f0708a11709b854460f",
+      "metadata.json": "5d8c0cf0a29c116716acfb65f327eed06186ee12895005c1b209fd0a2734c5b2",
+      "pnl.csv": "a78cc8c9fb8b59fbe3207e32a31cc57f5c782c6ff114540ba3a406a772d3c33f",
+      "result.json": "6cf80cd2be73583e8f55c14690a40da31d620fb1c1a6a0f6da904ad69b846bb9",
+      "run.jsonl": "375d5caccf994ae9ebf5aca4943d743698c0f7b2ef60d3d1327dc96ee99a1247",
+      "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trades.csv": "ac3295934abf20f3378ee64bad211fa1e20bc32736f1e41e1b5c12dc86ea8edb",
+      "worker_result.json": "fdabcf391410a830696766746d36876b9e85b318fde07e9d5015affb6b4e2350"
+    },
+    "runtime_seconds": 36.66003850498237,
+    "status": "completed",
+    "strategy_class": "RandomizedMakerStrategy"
+  },
+  "params": {
+    "buy_probability": 0.4994279994279994,
+    "position_limit": 20,
+    "quantity": 1,
+    "quote_offset": 0,
+    "refresh_us": 100000,
+    "seed": 23,
+    "sell_probability": 0.5007150620673875
+  },
+  "pnl_per_traded_lot": 0.1465692245229395,
+  "resolved_strategy_settings": {
+    "class_constants": {},
+    "dataclasses": {},
+    "module_constants": {}
+  },
+  "run": "20261107T132848878787Z-1b67b1b5244c",
+  "status": "completed"
+}

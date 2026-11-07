@@ -1,0 +1,134 @@
+{
+  "results": [
+    {
+      "experiment": "d04",
+      "command": [
+        "/home/dev/projects/personal/qminers-templated/.venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "experiments/r1-20261107-121500z-d04",
+        "-p",
+        "test_*.py"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.004s\n\nOK\n"
+    },
+    {
+      "experiment": "d07",
+      "command": [
+        "/home/dev/projects/personal/qminers-templated/.venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "experiments/r1-20261107-121500z-d07",
+        "-p",
+        "test_*.py"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.000s\n\nOK\n"
+    },
+    {
+      "experiment": "s10",
+      "command": [
+        "/home/dev/projects/personal/qminers-templated/.venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "experiments/r1-20261107-121500z-s10",
+        "-p",
+        "test_*.py"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.001s\n\nOK\n"
+    },
+    {
+      "experiment": "s12",
+      "command": [
+        "/home/dev/projects/personal/qminers-templated/.venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "experiments/r1-20261107-121500z-s12",
+        "-p",
+        "test_*.py"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.010s\n\nOK\n"
+    },
+    {
+      "experiment": "s14",
+      "command": [
+        "/home/dev/projects/personal/qminers-templated/.venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "experiments/r1-20261107-121500z-s14",
+        "-p",
+        "test_*.py"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.018s\n\nOK\n"
+    },
+    {
+      "experiment": "s15",
+      "command": [
+        "/home/dev/projects/personal/qminers-templated/.venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "experiments/r1-20261107-121500z-s15",
+        "-p",
+        "test_*.py"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "........\n----------------------------------------------------------------------\nRan 8 tests in 0.003s\n\nOK\n"
+    },
+    {
+      "experiment": "s16",
+      "command": [
+        "/home/dev/projects/personal/qminers-templated/.venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "experiments/r1-20261107-121500z-s16",
+        "-p",
+        "test_*.py"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.011s\n\nOK\n"
+    },
+    {
+      "experiment": "adapters",
+      "command": [
+        "/home/dev/projects/personal/qminers-templated/.venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "research/experiment_alignment_20261107",
+        "-p",
+        "test_diagnostics.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_depth_adapter_passes_marginal_not_cumulative_levels (test_diagnostics.AlignmentAdapters.test_depth_adapter_passes_marginal_not_cumulative_levels) ... ok\ntest_labels_do_not_substitute_next_grid_for_absent_exact_target (test_diagnostics.AlignmentAdapters.test_labels_do_not_substitute_next_grid_for_absent_exact_target) ... ok\ntest_labels_purge_nominal_target_at_block_end_even_if_source_is_earlier (test_diagnostics.AlignmentAdapters.test_labels_purge_nominal_target_at_block_end_even_if_source_is_earlier) ... ok\ntest_touch_flow_adapter_preserves_same_timestamp_source_order (test_diagnostics.AlignmentAdapters.test_touch_flow_adapter_preserves_same_timestamp_source_order) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.005s\n\nOK\n"
+    }
+  ],
+  "all_passed": true
+}

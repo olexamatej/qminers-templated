@@ -29,6 +29,24 @@ def impulse(
 
 
 class EventStudyTests(unittest.TestCase):
+    def test_latest_missing_post_grid_does_not_reuse_an_older_valid_price(self):
+        rows = [grid_row(0, 100), grid_row(100, 101),
+                {'grid_time_us': 200, 'source_time_us': 200, 'mid': None, 'is_missing': True}]
+        result = aggregate_event_study(rows, [impulse('gap', 100, 'buy', 1)],
+                                       horizons_us={'test': 100}, train_start_us=0, train_end_us=300)
+        summary = result['horizons']['test']
+        self.assertEqual(summary['eligible_events'], 0)
+        self.assertEqual(summary['excluded_events']['missing_post_mid'], 1)
+
+    def test_optional_block_purge_rejects_crossing_nominal_target_with_stale_source(self):
+        grid = [grid_row(0, 100), grid_row(90, 101), grid_row(110, 102, source_time_us=95)]
+        kwargs = dict(horizons_us={'test': 20}, train_start_us=0, train_end_us=200, block_us=100)
+        events = [impulse('cross', 90, 'buy', 1)]
+        self.assertEqual(aggregate_event_study(grid, events, **kwargs)['horizons']['test']['eligible_events'], 1)
+        summary = aggregate_event_study(grid, events, purge_block_boundaries=True, **kwargs)['horizons']['test']
+        self.assertEqual(summary['eligible_events'], 0)
+        self.assertEqual(summary['excluded_events']['boundary_purged'], 1)
+
     def test_defaults_cover_the_three_registered_horizons(self) -> None:
         result = aggregate_event_study(
             [grid_row(0, 100)],

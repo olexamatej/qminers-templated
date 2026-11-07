@@ -768,19 +768,25 @@
       "verification": "Coordinator reran 4 synthetic tests PASS; physical D02 adapter pending"
     },
     "D04.measure": {
-      "state": "skipped",
-      "valid": false,
-      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
+      "state": "done",
+      "valid": true,
+      "evidence": "research/experiment_alignment_20261107/diagnostics-d04-native/d04-summary.json",
+      "runs": [],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "D04.evaluate": {
-      "state": "skipped",
-      "valid": false,
-      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
+      "state": "done",
+      "valid": true,
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "D04.integrate": {
-      "state": "skipped",
-      "valid": false,
-      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
+      "state": "integrated",
+      "valid": true,
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "D05.prepare": {
       "state": "done",
@@ -839,19 +845,25 @@
       "verification": "Coordinator reran 10 synthetic tests PASS; physical D02 adapter pending"
     },
     "D07.measure": {
-      "state": "skipped",
-      "valid": false,
-      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
+      "state": "done",
+      "valid": true,
+      "evidence": "research/experiment_alignment_20261107/diagnostics-results-v3/d07.json",
+      "runs": [],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "D07.evaluate": {
-      "state": "skipped",
-      "valid": false,
-      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
+      "state": "done",
+      "valid": true,
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "D07.integrate": {
-      "state": "skipped",
-      "valid": false,
-      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
+      "state": "integrated",
+      "valid": true,
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "D08.prepare": {
       "state": "done",
@@ -911,19 +923,25 @@
       "verification": "Coordinator reran 6 focused tests: PASS"
     },
     "S10.measure": {
-      "state": "skipped",
-      "valid": false,
-      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
+      "state": "done",
+      "valid": true,
+      "evidence": "research/experiment_alignment_20261107/diagnostics-results-v3/s10.json",
+      "runs": [],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "S10.evaluate": {
-      "state": "skipped",
-      "valid": false,
-      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
+      "state": "done",
+      "valid": true,
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "S10.integrate": {
-      "state": "skipped",
-      "valid": false,
-      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
+      "state": "integrated",
+      "valid": true,
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "S11.prepare": {
       "state": "done",
@@ -957,19 +975,25 @@
       "verification": "Coordinator reran 9 synthetic tests PASS; physical D02 adapter pending"
     },
     "S12.measure": {
-      "state": "skipped",
-      "valid": false,
-      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
+      "state": "done",
+      "valid": true,
+      "evidence": "research/experiment_alignment_20261107/diagnostics-results-v3/s12.json",
+      "runs": [],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "S12.evaluate": {
-      "state": "skipped",
-      "valid": false,
-      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
+      "state": "done",
+      "valid": true,
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "S12.integrate": {
-      "state": "skipped",
-      "valid": false,
-      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
+      "state": "integrated",
+      "valid": true,
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "S13.prepare": {
       "state": "done",
@@ -1005,19 +1029,25 @@
       "verification": "Coordinator reran 6 synthetic tests PASS; physical D02 adapter pending"
     },
     "S14.measure": {
-      "state": "skipped",
-      "valid": false,
-      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
+      "state": "done",
+      "valid": true,
+      "evidence": "research/experiment_alignment_20261107/diagnostics-results-v3/s14.json",
+      "runs": [],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "S14.evaluate": {
-      "state": "skipped",
-      "valid": false,
-      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
+      "state": "done",
+      "valid": true,
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "S14.integrate": {
-      "state": "skipped",
-      "valid": false,
-      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
+      "state": "integrated",
+      "valid": true,
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "S15.prepare": {
       "state": "done",
@@ -1026,19 +1056,25 @@
       "verification": "Coordinator reran 7 synthetic tests PASS; physical D02 adapter pending"
     },
     "S15.measure": {
-      "state": "skipped",
-      "valid": false,
-      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
+      "state": "done",
+      "valid": true,
+      "evidence": "research/experiment_alignment_20261107/diagnostics-results-v3/s15.json",
+      "runs": [],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "S15.evaluate": {
-      "state": "skipped",
-      "valid": false,
-      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
+      "state": "done",
+      "valid": true,
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "S15.integrate": {
-      "state": "skipped",
-      "valid": false,
-      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
+      "state": "integrated",
+      "valid": true,
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "S16.prepare": {
       "state": "done",
@@ -1047,19 +1083,25 @@
       "verification": "Coordinator reran 7 synthetic tests PASS; physical D02 adapter pending"
     },
     "S16.measure": {
-      "state": "skipped",
-      "valid": false,
-      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
+      "state": "done",
+      "valid": true,
+      "evidence": "research/experiment_alignment_20261107/diagnostics-results-v3/s16.json",
+      "runs": [],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "S16.evaluate": {
-      "state": "skipped",
-      "valid": false,
-      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
+      "state": "done",
+      "valid": true,
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "S16.integrate": {
-      "state": "skipped",
-      "valid": false,
-      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
+      "state": "integrated",
+      "valid": true,
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "T17.prepare": {
       "state": "done",
@@ -1071,24 +1113,29 @@
     "T17.measure": {
       "state": "done",
       "valid": true,
-      "run": "20261107T122828140921Z-bffc725b80ee",
-      "candidate": "r1-20261107-121500z-t17-C001",
-      "evidence": "experiments/runs/20261107T122828140921Z-bffc725b80ee/outcome.json",
-      "resource_reserved": null
+      "evidence": "research/experiment_alignment_20261107/results.json",
+      "runs": [
+        "20261107T132848833821Z-654d9030eca3"
+      ],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "T17.evaluate": {
       "state": "done",
       "valid": true,
-      "run": "20261107T122828140921Z-bffc725b80ee",
-      "evidence": "experiments/runs/20261107T122828140921Z-bffc725b80ee/outcome.json",
-      "verification": "Coordinator actual request/outcome assertions: 8 zero account metrics, 2646627 events, expected hash/train/account"
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [
+        "20261107T132848833821Z-654d9030eca3"
+      ],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "T17.integrate": {
       "state": "integrated",
       "valid": true,
-      "run": "20261107T122828140921Z-bffc725b80ee",
-      "evidence": "experiments/runs/20261107T122828140921Z-bffc725b80ee/outcome.json",
-      "verification": "Coordinator actual request/outcome assertions: 8 zero account metrics, 2646627 events, expected hash/train/account"
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [
+        "20261107T132848833821Z-654d9030eca3"
+      ],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "T18.prepare": {
       "state": "done",
@@ -1100,26 +1147,29 @@
     "T18.measure": {
       "state": "done",
       "valid": true,
-      "run": "20261107T123924222920Z-86e76db35419",
-      "candidate": "r1-20261107-121500z-t18-C001",
-      "evidence": "experiments/runs/20261107T123924222920Z-86e76db35419/outcome.json",
-      "resource_reserved": null
+      "evidence": "research/experiment_alignment_20261107/results.json",
+      "runs": [
+        "20261107T132848879422Z-cbdb20ffbb1b"
+      ],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "T18.evaluate": {
       "state": "done",
       "valid": true,
-      "run": "20261107T123924222920Z-86e76db35419",
-      "candidate": "r1-20261107-121500z-t18-C001",
-      "evidence": "experiments/r1-20261107-121500z-t18/coordinator-verification.json",
-      "verification": "Actual request/outcome/source/compatible compare checked; every fill independently reconstructed; maximum abs inventory20; PnL2836/penalty0; TRAIN only"
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [
+        "20261107T132848879422Z-cbdb20ffbb1b"
+      ],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "T18.integrate": {
       "state": "integrated",
       "valid": true,
-      "run": "20261107T123924222920Z-86e76db35419",
-      "candidate": "r1-20261107-121500z-t18-C001",
-      "evidence": "experiments/r1-20261107-121500z-t18/coordinator-verification.json",
-      "verification": "Actual request/outcome/source/compatible compare checked; every fill independently reconstructed; maximum abs inventory20; PnL2836/penalty0; TRAIN only"
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [
+        "20261107T132848879422Z-cbdb20ffbb1b"
+      ],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "T19.prepare": {
       "state": "done",
@@ -1130,22 +1180,29 @@
     "T19.measure": {
       "state": "done",
       "valid": true,
-      "run": "20261107T125725154616Z-aa3dbd14595a",
-      "candidate": "r1-20261107-121500z-t19-C001",
-      "evidence": "experiments/runs/20261107T125725154616Z-aa3dbd14595a/outcome.json",
-      "resource_reserved": null
+      "evidence": "research/experiment_alignment_20261107/results.json",
+      "runs": [
+        "20261107T132901701673Z-63a5e91b11d7"
+      ],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "T19.evaluate": {
       "state": "done",
       "valid": true,
-      "evidence": "experiments/r1-20261107-121500z-t19/coordinator-verification.json",
-      "reason": "Actual TRAIN run retained and reviewed; see final shortlist decision. No additional run."
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [
+        "20261107T132901701673Z-63a5e91b11d7"
+      ],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "T19.integrate": {
       "state": "integrated",
       "valid": true,
-      "evidence": "experiments/r1-20261107-121500z-t19/coordinator-verification.json",
-      "reason": "Actual TRAIN run retained and reviewed; see final shortlist decision. No additional run."
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [
+        "20261107T132901701673Z-63a5e91b11d7"
+      ],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "T20.prepare": {
       "state": "done",
@@ -1157,22 +1214,29 @@
     "T20.measure": {
       "state": "done",
       "valid": true,
-      "run": "20261107T125519628183Z-ea8aed8cea8e",
-      "candidate": "r1-20261107-121500z-t20-C001",
-      "evidence": "experiments/runs/20261107T125519628183Z-ea8aed8cea8e/outcome.json",
-      "resource_reserved": null
+      "evidence": "research/experiment_alignment_20261107/results.json",
+      "runs": [
+        "20261107T132919411406Z-0d3d2b8ce6e3"
+      ],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "T20.evaluate": {
       "state": "done",
       "valid": true,
-      "evidence": "experiments/r1-20261107-121500z-t20/coordinator-verification.json",
-      "reason": "Actual TRAIN run retained and reviewed; see final shortlist decision. No additional run."
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [
+        "20261107T132919411406Z-0d3d2b8ce6e3"
+      ],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "T20.integrate": {
       "state": "integrated",
       "valid": true,
-      "evidence": "experiments/r1-20261107-121500z-t20/coordinator-verification.json",
-      "reason": "Actual TRAIN run retained and reviewed; see final shortlist decision. No additional run."
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [
+        "20261107T132919411406Z-0d3d2b8ce6e3"
+      ],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "T21.prepare": {
       "state": "done",
@@ -1184,22 +1248,29 @@
     "T21.measure": {
       "state": "done",
       "valid": true,
-      "run": "20261107T125520781258Z-7582baa6c91c",
-      "candidate": "r1-20261107-121500z-t21-C001",
-      "evidence": "experiments/runs/20261107T125520781258Z-7582baa6c91c/outcome.json",
-      "resource_reserved": null
+      "evidence": "research/experiment_alignment_20261107/results.json",
+      "runs": [
+        "20261107T132921276844Z-dd5cc10d31bd"
+      ],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "T21.evaluate": {
       "state": "done",
       "valid": true,
-      "evidence": "experiments/r1-20261107-121500z-t21/coordinator-verification.json",
-      "reason": "Actual TRAIN run retained and reviewed; see final shortlist decision. No additional run."
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [
+        "20261107T132921276844Z-dd5cc10d31bd"
+      ],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "T21.integrate": {
       "state": "integrated",
       "valid": true,
-      "evidence": "experiments/r1-20261107-121500z-t21/coordinator-verification.json",
-      "reason": "Actual TRAIN run retained and reviewed; see final shortlist decision. No additional run."
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [
+        "20261107T132921276844Z-dd5cc10d31bd"
+      ],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "T22.prepare": {
       "state": "done",
@@ -1211,22 +1282,29 @@
     "T22.measure": {
       "state": "done",
       "valid": true,
-      "run": "20261107T125627781749Z-74ceb63b207e",
-      "candidate": "r1-20261107-121500z-t22-C001",
-      "evidence": "experiments/runs/20261107T125627781749Z-74ceb63b207e/outcome.json",
-      "resource_reserved": null
+      "evidence": "research/experiment_alignment_20261107/results.json",
+      "runs": [
+        "20261107T132922967042Z-77c77132171d"
+      ],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "T22.evaluate": {
       "state": "done",
       "valid": true,
-      "evidence": "experiments/r1-20261107-121500z-t22/coordinator-verification.json",
-      "reason": "Actual TRAIN run retained and reviewed; see final shortlist decision. No additional run."
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [
+        "20261107T132922967042Z-77c77132171d"
+      ],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "T22.integrate": {
       "state": "integrated",
       "valid": true,
-      "evidence": "experiments/r1-20261107-121500z-t22/coordinator-verification.json",
-      "reason": "Actual TRAIN run retained and reviewed; see final shortlist decision. No additional run."
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [
+        "20261107T132922967042Z-77c77132171d"
+      ],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "T23.prepare": {
       "state": "done",
@@ -1236,19 +1314,31 @@
       "verification": "Coordinator reran 19 tests PASS; exact D08 core prefix"
     },
     "T23.measure": {
-      "state": "skipped",
-      "valid": false,
-      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
+      "state": "done",
+      "valid": true,
+      "evidence": "research/experiment_alignment_20261107/results.json",
+      "runs": [
+        "20261107T132945745136Z-68c69d998921"
+      ],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "T23.evaluate": {
-      "state": "skipped",
-      "valid": false,
-      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
+      "state": "done",
+      "valid": true,
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [
+        "20261107T132945745136Z-68c69d998921"
+      ],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "T23.integrate": {
-      "state": "skipped",
-      "valid": false,
-      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
+      "state": "integrated",
+      "valid": true,
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [
+        "20261107T132945745136Z-68c69d998921"
+      ],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "T24.prepare": {
       "state": "done",
@@ -1258,39 +1348,58 @@
       "verification": "Coordinator reran 25 targeted tests PASS; no economic measurement"
     },
     "T24.measure": {
-      "state": "skipped",
-      "valid": false,
-      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
+      "state": "done",
+      "valid": true,
+      "evidence": "research/experiment_alignment_20261107/results.json",
+      "runs": [
+        "20261107T132949294571Z-9db90c46660d"
+      ],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "T24.evaluate": {
-      "state": "skipped",
-      "valid": false,
-      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
+      "state": "done",
+      "valid": true,
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [
+        "20261107T132949294571Z-9db90c46660d"
+      ],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "T24.integrate": {
-      "state": "skipped",
-      "valid": false,
-      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
+      "state": "integrated",
+      "valid": true,
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [
+        "20261107T132949294571Z-9db90c46660d"
+      ],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "R25.prepare": {
-      "state": "skipped",
-      "valid": false,
-      "reason": "Unsupported alternative latency in frozen engine; no implicit infrastructure/engine change authorized for this convergence."
+      "state": "done",
+      "valid": true,
+      "evidence": "research/experiment_alignment_20261107/risk-checks/20261107T133411022787Z-a47cb2b24790/plan.json",
+      "verification": "Latency stresses preregistered before measurement; R32 explicitly retrospective reuse of already observed TRAIN outcomes."
     },
     "R25.measure": {
-      "state": "skipped",
-      "valid": false,
-      "reason": "Unsupported alternative latency in frozen engine; no implicit infrastructure/engine change authorized for this convergence."
+      "state": "done",
+      "valid": true,
+      "evidence": "research/experiment_alignment_20261107/risk-checks/20261107T133411022787Z-a47cb2b24790/r25.json",
+      "runs": [],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "R25.evaluate": {
-      "state": "skipped",
-      "valid": false,
-      "reason": "Unsupported alternative latency in frozen engine; no implicit infrastructure/engine change authorized for this convergence."
+      "state": "done",
+      "valid": true,
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "R25.integrate": {
-      "state": "skipped",
-      "valid": false,
-      "reason": "Unsupported alternative latency in frozen engine; no implicit infrastructure/engine change authorized for this convergence."
+      "state": "integrated",
+      "valid": true,
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "R26.prepare": {
       "state": "done",
@@ -1301,22 +1410,29 @@
     "R26.measure": {
       "state": "done",
       "valid": true,
-      "run": "20261107T130012496288Z-d48249baba1e",
-      "candidate": "r1-20261107-121500z-r26-C001",
-      "evidence": "experiments/runs/20261107T130012496288Z-d48249baba1e/outcome.json",
-      "resource_reserved": null
+      "evidence": "research/experiment_alignment_20261107/results.json",
+      "runs": [
+        "20261107T132848835463Z-cc24c0b33faa"
+      ],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "R26.evaluate": {
       "state": "done",
       "valid": true,
-      "evidence": "experiments/r1-20261107-121500z-r26/coordinator-verification.json",
-      "reason": "Actual TRAIN run retained and reviewed; see final shortlist decision. No additional run."
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [
+        "20261107T132848835463Z-cc24c0b33faa"
+      ],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "R26.integrate": {
       "state": "integrated",
       "valid": true,
-      "evidence": "experiments/r1-20261107-121500z-r26/coordinator-verification.json",
-      "reason": "Actual TRAIN run retained and reviewed; see final shortlist decision. No additional run."
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [
+        "20261107T132848835463Z-cc24c0b33faa"
+      ],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "R27.prepare": {
       "state": "done",
@@ -1327,22 +1443,29 @@
     "R27.measure": {
       "state": "done",
       "valid": true,
-      "run": "20261107T125806381402Z-d078c1701bb1",
-      "candidate": "r1-20261107-121500z-r27-C001",
-      "evidence": "experiments/runs/20261107T125806381402Z-d078c1701bb1/outcome.json",
-      "resource_reserved": null
+      "evidence": "research/experiment_alignment_20261107/results.json",
+      "runs": [
+        "20261107T132848896713Z-2e98185139a4"
+      ],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "R27.evaluate": {
       "state": "done",
       "valid": true,
-      "evidence": "experiments/r1-20261107-121500z-r27/coordinator-verification.json",
-      "reason": "Actual TRAIN run retained and reviewed; see final shortlist decision. No additional run."
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [
+        "20261107T132848896713Z-2e98185139a4"
+      ],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "R27.integrate": {
       "state": "integrated",
       "valid": true,
-      "evidence": "experiments/r1-20261107-121500z-r27/coordinator-verification.json",
-      "reason": "Actual TRAIN run retained and reviewed; see final shortlist decision. No additional run."
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [
+        "20261107T132848896713Z-2e98185139a4"
+      ],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "R28.prepare": {
       "state": "done",
@@ -1353,22 +1476,29 @@
     "R28.measure": {
       "state": "done",
       "valid": true,
-      "run": "20261107T125851072737Z-bf4d5d98c215",
-      "candidate": "r1-20261107-121500z-r28-C001",
-      "evidence": "experiments/runs/20261107T125851072737Z-bf4d5d98c215/outcome.json",
-      "resource_reserved": null
+      "evidence": "research/experiment_alignment_20261107/results.json",
+      "runs": [
+        "20261107T132848897698Z-6a93523e1155"
+      ],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "R28.evaluate": {
       "state": "done",
       "valid": true,
-      "evidence": "experiments/r1-20261107-121500z-r28/coordinator-verification.json",
-      "reason": "Actual TRAIN run retained and reviewed; see final shortlist decision. No additional run."
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [
+        "20261107T132848897698Z-6a93523e1155"
+      ],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "R28.integrate": {
       "state": "integrated",
       "valid": true,
-      "evidence": "experiments/r1-20261107-121500z-r28/coordinator-verification.json",
-      "reason": "Actual TRAIN run retained and reviewed; see final shortlist decision. No additional run."
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [
+        "20261107T132848897698Z-6a93523e1155"
+      ],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "R29.prepare": {
       "state": "done",
@@ -1380,23 +1510,23 @@
     "R29.measure": {
       "state": "done",
       "valid": true,
-      "evidence": "experiments/r1-20261107-121500z-r29/results.measure.json",
-      "verification": "Actual handoff and output hash checked; evidence/source reviewed; no repeated replay or test suite",
-      "integration_scope": "coordinator branch; full main merge awaits foreign dirty work"
+      "evidence": "research/experiment_alignment_20261107/trading-diagnostics/index.json",
+      "runs": [],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "R29.evaluate": {
       "state": "done",
       "valid": true,
-      "evidence": "experiments/r1-20261107-121500z-r29/results.measure.json",
-      "verification": "Actual handoff and output hash checked; evidence/source reviewed; no repeated replay or test suite",
-      "integration_scope": "coordinator branch; full main merge awaits foreign dirty work"
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "R29.integrate": {
       "state": "integrated",
       "valid": true,
-      "evidence": "experiments/r1-20261107-121500z-r29/results.measure.json",
-      "verification": "Actual handoff and output hash checked; evidence/source reviewed; no repeated replay or test suite",
-      "integration_scope": "coordinator branch; full main merge awaits foreign dirty work"
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "R30.prepare": {
       "state": "done",
@@ -1407,23 +1537,23 @@
     "R30.measure": {
       "state": "done",
       "valid": true,
-      "evidence": "experiments/r1-20261107-121500z-r30/results.measure.json",
-      "verification": "Actual handoff and output hash checked; evidence/source reviewed; no repeated replay or test suite",
-      "integration_scope": "coordinator branch; full main merge awaits foreign dirty work"
+      "evidence": "research/experiment_alignment_20261107/trading-diagnostics/index.json",
+      "runs": [],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "R30.evaluate": {
       "state": "done",
       "valid": true,
-      "evidence": "experiments/r1-20261107-121500z-r30/results.measure.json",
-      "verification": "Actual handoff and output hash checked; evidence/source reviewed; no repeated replay or test suite",
-      "integration_scope": "coordinator branch; full main merge awaits foreign dirty work"
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "R30.integrate": {
       "state": "integrated",
       "valid": true,
-      "evidence": "experiments/r1-20261107-121500z-r30/results.measure.json",
-      "verification": "Actual handoff and output hash checked; evidence/source reviewed; no repeated replay or test suite",
-      "integration_scope": "coordinator branch; full main merge awaits foreign dirty work"
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "R31.prepare": {
       "state": "done",
@@ -1433,45 +1563,64 @@
       "sha256": "62e2c0c3311cb343b0c9bcb665ca61ca375ee67ba85c843afaff460543eb7590"
     },
     "R31.measure": {
-      "state": "skipped",
-      "valid": false,
-      "measured_seeds": [
-        11,
-        23
+      "state": "done",
+      "valid": true,
+      "evidence": "research/experiment_alignment_20261107/results.json",
+      "runs": [
+        "20261107T132848878787Z-1b67b1b5244c",
+        "20261107T132848879743Z-261d51694b32",
+        "20261107T132848892309Z-bdc895d4cdb7"
       ],
-      "unrun_seed": 47,
-      "reason": "User convergence priority; T21 filter excluded shortlist; no complete3seed-control claim",
-      "completion": "partial: two measured seeds retained; third seed deferred by user convergence priority"
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "R31.evaluate": {
-      "state": "skipped",
-      "valid": false,
-      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
+      "state": "done",
+      "valid": true,
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [
+        "20261107T132848878787Z-1b67b1b5244c",
+        "20261107T132848879743Z-261d51694b32",
+        "20261107T132848892309Z-bdc895d4cdb7"
+      ],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "R31.integrate": {
-      "state": "skipped",
-      "valid": false,
-      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
+      "state": "integrated",
+      "valid": true,
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [
+        "20261107T132848878787Z-1b67b1b5244c",
+        "20261107T132848879743Z-261d51694b32",
+        "20261107T132848892309Z-bdc895d4cdb7"
+      ],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "R32.prepare": {
-      "state": "skipped",
-      "valid": false,
-      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
+      "state": "done",
+      "valid": true,
+      "evidence": "research/experiment_alignment_20261107/risk-checks/20261107T133411022787Z-a47cb2b24790/plan.json",
+      "verification": "Latency stresses preregistered before measurement; R32 explicitly retrospective reuse of already observed TRAIN outcomes."
     },
     "R32.measure": {
-      "state": "skipped",
-      "valid": false,
-      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
+      "state": "done",
+      "valid": true,
+      "evidence": "research/experiment_alignment_20261107/risk-checks/20261107T133411022787Z-a47cb2b24790/r32-v2.json",
+      "runs": [],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "R32.evaluate": {
-      "state": "skipped",
-      "valid": false,
-      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
+      "state": "done",
+      "valid": true,
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "R32.integrate": {
-      "state": "skipped",
-      "valid": false,
-      "reason": "User convergence priority: stop remaining research after frozen C004/T20/control selection; no measurement or PnL invented."
+      "state": "integrated",
+      "valid": true,
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "G01.dataset": {
       "state": "done",
@@ -1488,23 +1637,23 @@
     "R30M.measure": {
       "state": "done",
       "valid": true,
-      "evidence": "experiments/r1-20261107-125500z-r30m/markout_measure.json",
-      "verification": "Actual handoff and output hash checked; evidence/source reviewed; no repeated replay or test suite",
-      "integration_scope": "coordinator branch; full main merge awaits foreign dirty work"
+      "evidence": "research/experiment_alignment_20261107/trading-diagnostics/index.json",
+      "runs": [],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "R30M.evaluate": {
       "state": "done",
       "valid": true,
-      "evidence": "experiments/r1-20261107-125500z-r30m/markout_measure.json",
-      "verification": "Actual handoff and output hash checked; evidence/source reviewed; no repeated replay or test suite",
-      "integration_scope": "coordinator branch; full main merge awaits foreign dirty work"
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     },
     "R30M.integrate": {
       "state": "integrated",
       "valid": true,
-      "evidence": "experiments/r1-20261107-125500z-r30m/markout_measure.json",
-      "verification": "Actual handoff and output hash checked; evidence/source reviewed; no repeated replay or test suite",
-      "integration_scope": "coordinator branch; full main merge awaits foreign dirty work"
+      "evidence": "research/experiment_alignment_20261107/REPORT.cs.md",
+      "runs": [],
+      "verification": "2026-11-07 alignment: actual completed TRAIN receipts and source correspondence reviewed; descriptive reproduction, no new promotion or untouched holdout claim."
     }
   },
   "environment": {
@@ -1611,5 +1760,13 @@
     "all_cohort_processes_completed": true,
     "frozen_run_sources_unchanged": true
   },
-  "final_report": "research/round1_execution_20261107/FINAL.cs.md"
+  "final_report": "research/round1_execution_20261107/FINAL.cs.md",
+  "alignment_audit": {
+    "results": "research/experiment_alignment_20261107/results.json",
+    "report": "research/experiment_alignment_20261107/REPORT.cs.md",
+    "previous_runtime": "research/experiment_alignment_20261107/runtime-before-alignment-integration.json",
+    "scope": "25 frozen TRAIN configurations, 4 latency treatments, causal analytics, source/report archival; concurrent validation selection preserved.",
+    "exposure_evidence": "research/experiment_alignment_20261107/exposure-audit.json",
+    "test_access": "No new test run by alignment. Prior full-tape economic access independently confirmed from historical source/provenance; no untouched holdout claim."
+  }
 }

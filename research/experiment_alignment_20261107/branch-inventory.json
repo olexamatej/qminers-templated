@@ -1,0 +1,4072 @@
+{
+  "schema": "cached-branch-experiment-inventory-v1",
+  "initial_main": "c4d0752727492bda5debbc94af339ed17fac4a1c",
+  "initial_main_reports": 39,
+  "observed_head": "483750a2bca34102c0e1d96ecf63b4d825ed7d67",
+  "current_main_reports": 40,
+  "local_head_refs_scanned": 48,
+  "cached_remote_refs_scanned": 10,
+  "network_fetch_performed": false,
+  "new_data_or_economic_test_values_read": false,
+  "missing_from_current_main": 38,
+  "missing_from_initial_main": 38,
+  "union_current_main_and_cached_refs": 78,
+  "completeness_limit": "All49local branch tips plus10locally cached remote-ref tips were enumerated; remote freshness was not checked. Existing audit measured main cohort only;38additional reports discovered in cached remote-tracking refs were indexed, not integrated or rerun because user requested finalization only. No unreachable/deleted-ref history exhaustive search was performed.",
+  "ref_heads": {
+    "refs/heads/docs/next-round-campaign-20261107": "6bf5db4440e30730dac582c9c778bdad9453c896",
+    "refs/heads/docs/parallel-experiment-dag-20261107": "e4a7b45a9273914094fb107f50846491263c8c68",
+    "refs/heads/experiments/r0-20261107-112900z-tracker-smoke": "258d81fd90aa4314cb88db001ebe6ee62aebc109",
+    "refs/heads/experiments/r1-20261107-122600z-overview-splits": "357b82428e4cdfff87818e33ee0b8cc18638b075",
+    "refs/heads/main": "483750a2bca34102c0e1d96ecf63b4d825ed7d67",
+    "refs/heads/research/round1-dag-execution-20261107": "2c2d4a953466b843039b0156fc9dd125a633fc67",
+    "refs/heads/t3/activation-timing-diagnostic": "e24edcddf67d7c6034c2f26d605a395b0098e4b7",
+    "refs/heads/t3/analyze-queue-replenishment": "c5ffa4ab84c5e6f392452d9514c89e797750bff4",
+    "refs/heads/t3/audit-risk-ledger": "1c5b00758205944dc43cde0526c7a8049ff415eb",
+    "refs/heads/t3/calibrate-market-opportunities": "31299e2a52cbac493333cfadcf7c7ae93b7f0c92",
+    "refs/heads/t3/compare-fixed-quantity": "81c2114df45c80f1c3643e3c6965931cf6579d90",
+    "refs/heads/t3/d06-train-grid-analysis": "27659e60badce1075fc9d0240e7b8e2c790257f3",
+    "refs/heads/t3/dashboard-ui-cleanup": "910a172c08aa7a96699905325c1072ea543781a4",
+    "refs/heads/t3/design-experiment-market-dashboard": "fae2504e5bba1dfb6b32065532d00f658232552d",
+    "refs/heads/t3/equity-block-diagnostic": "2751f2fb0b71ff8fa48eb67d0d8d9d981f0df0a4",
+    "refs/heads/t3/event-ofi-consumer": "7bfb5c33358500003c4d5488dad0d052ecc3c0f8",
+    "refs/heads/t3/experiment-market-dashboard": "3a6dd08ae55d03f9032d50a1f8a4a12a411bf969",
+    "refs/heads/t3/implement-t23-momentum-probe": "2d48cf14dfdb2093cba956d0e15b11af8fb52e26",
+    "refs/heads/t3/implement-t24-prepare": "fa68500be15734b3f5fa54a0e3b67456db097eee",
+    "refs/heads/t3/inventory-skew-maker": "dd8cfe1e8f550655c33bfd46982507d6c637031f",
+    "refs/heads/t3/measure-fee-stress-and-pnl-blocks": "2b387ac13cba20d9830b51a6cf417ec3a722a94a",
+    "refs/heads/t3/measure-grid-consumer": "3f74e00b3b9fa12f2eeac835b94133f3cb16b24d",
+    "refs/heads/t3/measure-grid-momentum": "31e8fdc6c82b17f826f472bc7ccc19090341ec8d",
+    "refs/heads/t3/measure-orderbook-depth": "e6bdf3cf6c293f9b202e0094cd3b1697b2fc544a",
+    "refs/heads/t3/momentum-grid-consumer": "4282e2b65746bf8054ff6fdb77cccf64c700a6df",
+    "refs/heads/t3/order-lifecycle-core": "d4022939a7c91c5264f424a4ce02faf5f0dfb860",
+    "refs/heads/t3/prepare-causal-grid-diagnostics": "aee709d590896d84a8a7ee73e383f74dcb96c30c",
+    "refs/heads/t3/prepare-d05-book-metrics": "a08522fb49fc4d0f89ac9cb965bb7efd9af2fa02",
+    "refs/heads/t3/prepare-depth-imbalance-diagnostic": "1d32c48e50e4c000c1926a14a85eb9b4b05129c2",
+    "refs/heads/t3/prepare-event-ofi-filter": "61adfb3091cf6876ed2e02a096f9a53022a9a8e0",
+    "refs/heads/t3/prepare-event-study": "5eb2a1dd3a369767fd62648585e643a0df20acb5",
+    "refs/heads/t3/prepare-maker-refresh-candidates": "5f1f979ea2289e6486af69b816cc83e94113219c",
+    "refs/heads/t3/prepare-no-trade-check": "012bd2b2b3e67287466be9f8bc6862c75bbebbd4",
+    "refs/heads/t3/prepare-order-flow-diagnostics": "1c6858050d70c122e9c04f09cf4004107beb6257",
+    "refs/heads/t3/prepare-r28-cap-variants": "6e3ffb09f0badedc6a05e85447994a52dfb42579",
+    "refs/heads/t3/prepare-s14-deviation-analysis": "73ee281977dca90856c5c176aaab10a48676bc7f",
+    "refs/heads/t3/r29-fee-stress": "8a31676fe7fc242e75ffd08b91cb965283fa84a3",
+    "refs/heads/t3/r30m-stream-markout-diagnostic": "93438f7ff11b535e66957c335f59ffbe9bf8f961",
+    "refs/heads/t3/randomized-maker-control": "805dcb4088217554f786f558a723867136ddc884",
+    "refs/heads/t3/regime-paired-signal-analysis": "a5ce65b40b7214d2adf8df42e2a43919de4ca3ed",
+    "refs/heads/t3/s11-d02-analytics": "40c8de7649a62cdefee55f1aa6257912606d0af5",
+    "refs/heads/t3/s11-measure-adapter": "6b0ec324baa8483c77b8d8b7c115c5169f195f51",
+    "refs/heads/t3/t18-prepare-maker-strategy": "4f5aca7ee961116da8c5bef33a711955657f4df0",
+    "refs/heads/t3/t21-touch-imbalance-filter": "fde821b7c9550f8cc6a49899058c723f16ca05c1",
+    "refs/heads/t3/touch-imbalance-analysis": "57de5a4d90abbf5306581c4e10e8d5fd82d7f0ba",
+    "refs/heads/t3/trade-flow-diagnostic": "ddbbbc5779a9d00051b32a64e1f8908d33e314b8",
+    "refs/heads/t3/train-causal-artifacts": "5db5082211c6f04582c8898555245aca69274df6",
+    "refs/heads/t3/train-event-timing": "d9481df3a4933a4a33f7f1107967daeb2a1119ea",
+    "refs/remotes/origin/HEAD": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d",
+    "refs/remotes/origin/experiments/finalization-09-12-20261107": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+    "refs/remotes/origin/experiments/finalization-handoff-20261107": "75484c2e085073ff0c669f5363429dea4d3d7129",
+    "refs/remotes/origin/experiments/r1-20261107-123100z-inventory-mm-audit": "a79464860ccfb74f8f711aa25aa3f96aad54f4fa",
+    "refs/remotes/origin/experiments/r1-20261107-125300z-alpha-mm-combos": "9aefa9865e42acac65c0118417d5ec2335d84ac5",
+    "refs/remotes/origin/experiments/r1-20261107-125300z-ridge-mid-signal": "4ecc70fa698de3da27d56bdd7757f6da35dae7be",
+    "refs/remotes/origin/experiments/r1-20261107-130600z-queue-mm": "d33a26edc6008e74727147313869c8a08b0957b5",
+    "refs/remotes/origin/experiments/r1-20261107-131000z-maker-validation-pair": "fb8fef18e4111a20df2d126f641dbe94b6c32666",
+    "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull": "ab032bb31df4f5e6e0b0ff269c471df9c2074777",
+    "refs/remotes/origin/main": "9ce05c3a6a1259fb88c65a533f4150af4cfd631d"
+  },
+  "additional_experiments": [
+    {
+      "id": "r0-20261107-114016z-order-lifecycle",
+      "owning_refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "report_versions": [
+        {
+          "git_blob": "f6fb03dfc2a0973c7c90f83f590d71aee7d1b783",
+          "path": "experiments/r0-20261107-114016z-order-lifecycle/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ],
+          "sha256": "46f5b1e0f9fab787633553c928b3e3950b50f171d6863bb2c624526f0dc1c0af",
+          "bytes": 8728
+        }
+      ],
+      "source_versions": [
+        {
+          "git_blob": "aac42558279495fdec3aa1077b3e20441671df2e",
+          "paths": [
+            "experiments/r0-20261107-114016z-order-lifecycle/run_evidence.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "c54ff9cc2425b037dbf67dd75b83ec818f12b8fa",
+          "paths": [
+            "experiments/r0-20261107-114016z-order-lifecycle/run_smoke.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "c79411f029687ba09af96d1486e6d42d35f89dd2",
+          "paths": [
+            "experiments/r0-20261107-114016z-order-lifecycle/runs/contract-01/strategy.py",
+            "experiments/r0-20261107-114016z-order-lifecycle/runs/contract-02/strategy.py",
+            "experiments/r0-20261107-114016z-order-lifecycle/runs/contract-03/strategy.py",
+            "experiments/r0-20261107-114016z-order-lifecycle/runs/smoke-candidate-01/strategy.py",
+            "experiments/r0-20261107-114016z-order-lifecycle/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "d49c4fb0c1494f7962c3c520fb561d6d400f2525",
+          "paths": [
+            "experiments/r0-20261107-114016z-order-lifecycle/runs/contract-01/test_lifecycle.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "9f5742eebee498d98799432a4c1acbcb30138269",
+          "paths": [
+            "experiments/r0-20261107-114016z-order-lifecycle/runs/contract-02/test_lifecycle.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "35b9743654ebff9050338fb703e2f356853b94fd",
+          "paths": [
+            "experiments/r0-20261107-114016z-order-lifecycle/runs/contract-03/test_lifecycle.py",
+            "experiments/r0-20261107-114016z-order-lifecycle/test_lifecycle.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "7a57bd3e0c28c70662b90d4804a22cc6fde651ce",
+          "paths": [
+            "experiments/r0-20261107-114016z-order-lifecycle/runs/smoke-baseline-01/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        }
+      ],
+      "classification": "historical technical harness by identifier; no new economic verification",
+      "new_measurement_status": "not performed; user requested finish existing audit only",
+      "source_blob_count": 7,
+      "top_level_strategy_paths": [
+        "experiments/r0-20261107-114016z-order-lifecycle/strategy.py"
+      ]
+    },
+    {
+      "id": "r0-20261107-114016z-validation-harness",
+      "owning_refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "report_versions": [
+        {
+          "git_blob": "ca65b7cbf98ab89bc90ed9ec1e596d601276adc1",
+          "path": "experiments/r0-20261107-114016z-validation-harness/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ],
+          "sha256": "ea0a00c3fdf7dc537af4e4e7d2585d611b1bd3cdae3e08c17098ded6ad710089",
+          "bytes": 10226
+        }
+      ],
+      "source_versions": [
+        {
+          "git_blob": "16eb28eae860a78d8739f42bda49a2105f9aaead",
+          "paths": [
+            "experiments/r0-20261107-114016z-validation-harness/diagnostics.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "7308c9234c5fc639bfe7823d845506b83cc436a0",
+          "paths": [
+            "experiments/r0-20261107-114016z-validation-harness/harness.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "a252cb1022663e6d402357311a0683ba6e3a5a90",
+          "paths": [
+            "experiments/r0-20261107-114016z-validation-harness/observer.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "76ee4bf1865a1796f8456c7cb8092c3ac075093f",
+          "paths": [
+            "experiments/r0-20261107-114016z-validation-harness/record_evidence.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "a6669302b7cf40e4796c7858a6e8e0b2a62ad289",
+          "paths": [
+            "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114601-95506b53c4/source.py",
+            "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-9f8f9828a7/source.py",
+            "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114625-1228a1b081/source.py",
+            "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114646-3e575f8413/source.py",
+            "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114728-29a63639a9/source.py",
+            "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-a50fd23e50/source.py",
+            "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114747-18a269bb4d/source.py",
+            "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114806-5144c6c685/source.py",
+            "experiments/r0-20261107-114016z-validation-harness/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "c1cafb24cec55e3868b884f92b28e6765c63f24e",
+          "paths": [
+            "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114601-95506b53c4/strategy.py",
+            "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114728-29a63639a9/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "de4719ba3032b10456302a22c1f0e7caaf141f4a",
+          "paths": [
+            "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-1c4130d079/source.py",
+            "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-c8864a8d28/source.py",
+            "experiments/r0-20261107-114016z-validation-harness/synthetic-failure.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "7a8afbfa6d6089a07ca5c9f1e98988703bc25152",
+          "paths": [
+            "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-1c4130d079/strategy.py",
+            "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-c8864a8d28/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "2d5c9fb15c8aa6a35a8ff50243c1bbbecc6bda88",
+          "paths": [
+            "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-288fbb0756/source.py",
+            "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-90a6b18370/source.py",
+            "experiments/r0-20261107-114016z-validation-harness/synthetic-buy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "aa6ac75f5017f2993030f252e89168b88c26f7d1",
+          "paths": [
+            "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-288fbb0756/strategy.py",
+            "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-90a6b18370/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "aff990dac86336162c1471cfb0931d0f4400cdbb",
+          "paths": [
+            "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-9f8f9828a7/strategy.py",
+            "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114625-1228a1b081/strategy.py",
+            "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-a50fd23e50/strategy.py",
+            "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114747-18a269bb4d/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "b7c727cd75ceb51aeee824771c321be80cd6214e",
+          "paths": [
+            "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114646-3e575f8413/strategy.py",
+            "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114806-5144c6c685/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "8b2da80c6ff64fe4031ffc87a467f4bf11a78964",
+          "paths": [
+            "experiments/r0-20261107-114016z-validation-harness/test_harness.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        }
+      ],
+      "classification": "historical technical harness by identifier; no new economic verification",
+      "new_measurement_status": "not performed; user requested finish existing audit only",
+      "source_blob_count": 13,
+      "top_level_strategy_paths": [
+        "experiments/r0-20261107-114016z-validation-harness/strategy.py"
+      ]
+    },
+    {
+      "id": "r0-20261107-114338z-l1-ofi",
+      "owning_refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "report_versions": [
+        {
+          "git_blob": "71df729065e2943bc93c09699b24e71ed1e0c0a5",
+          "path": "experiments/r0-20261107-114338z-l1-ofi/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ],
+          "sha256": "e6e0c511e742f3a8e681bc687f85d2d30c0573d5b4c1422ef20a59c5e38af609",
+          "bytes": 13421
+        }
+      ],
+      "source_versions": [
+        {
+          "git_blob": "fd4699c52270404d3d516884f13bbcd37486acd6",
+          "paths": [
+            "experiments/r0-20261107-114338z-l1-ofi/candidate-tau1000000.py",
+            "experiments/r0-20261107-114338z-l1-ofi/runs/20261107T121035-f0cb90239f/source.py",
+            "experiments/r0-20261107-114338z-l1-ofi/runs/20261107T121404-37d1db55ea/source.py",
+            "experiments/r0-20261107-114338z-l1-ofi/runs/20261107T121428-d2fb8f0ed0/source.py",
+            "experiments/r0-20261107-114338z-l1-ofi/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "5803d0fc637386a206ce557f6810fb93701916bc",
+          "paths": [
+            "experiments/r0-20261107-114338z-l1-ofi/candidate-tau250000.py",
+            "experiments/r0-20261107-114338z-l1-ofi/runs/20261107T120945-b830f854ec/source.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "ccd6f991fe43a30e7e0a3c0449e8abe79e815bb4",
+          "paths": [
+            "experiments/r0-20261107-114338z-l1-ofi/candidate-tau50000.py",
+            "experiments/r0-20261107-114338z-l1-ofi/runs/20261107T120858-1de6a069db/source.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "16eb28eae860a78d8739f42bda49a2105f9aaead",
+          "paths": [
+            "experiments/r0-20261107-114338z-l1-ofi/diagnostics.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "be097169c909e074367f1033eef65b6e5e354234",
+          "paths": [
+            "experiments/r0-20261107-114338z-l1-ofi/features.py",
+            "experiments/r0-20261107-114338z-l1-ofi/signal-runs/train-fit-01/features.py",
+            "experiments/r0-20261107-114338z-l1-ofi/signal-runs/validation-01/features.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "2c461d3d059308f137e7985f33e459df8ffe61b8",
+          "paths": [
+            "experiments/r0-20261107-114338z-l1-ofi/fit_batch.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "7308c9234c5fc639bfe7823d845506b83cc436a0",
+          "paths": [
+            "experiments/r0-20261107-114338z-l1-ofi/harness.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "a252cb1022663e6d402357311a0683ba6e3a5a90",
+          "paths": [
+            "experiments/r0-20261107-114338z-l1-ofi/observer.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "c3da4531b86caf05aee3c9eba937cbcc78a1de44",
+          "paths": [
+            "experiments/r0-20261107-114338z-l1-ofi/off-tau1000000.py",
+            "experiments/r0-20261107-114338z-l1-ofi/runs/20261107T121240-b839d87205/source.py",
+            "experiments/r0-20261107-114338z-l1-ofi/runs/20261107T121242-cd82391af0/source.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "c3740eafc45a84028b5cf4e4392353b3d64f21c1",
+          "paths": [
+            "experiments/r0-20261107-114338z-l1-ofi/off-tau250000.py",
+            "experiments/r0-20261107-114338z-l1-ofi/runs/20261107T120819-a5163920c7/source.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "d21c62f53bb23020b2ec4212e65b0d227f43fd09",
+          "paths": [
+            "experiments/r0-20261107-114338z-l1-ofi/off-tau50000.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "4bf39fb3e594ee04b64cd096c5946bf42686f9ff",
+          "paths": [
+            "experiments/r0-20261107-114338z-l1-ofi/parent.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "295d0c36ce554fc9af39ae8a0baa7f6da9bfac74",
+          "paths": [
+            "experiments/r0-20261107-114338z-l1-ofi/prepare_new_data.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "69f6ff9b652a26fa81ce2c814cead9033f3de3d8",
+          "paths": [
+            "experiments/r0-20261107-114338z-l1-ofi/research.py",
+            "experiments/r0-20261107-114338z-l1-ofi/runs/20261107T121240-b839d87205/observer-source.py",
+            "experiments/r0-20261107-114338z-l1-ofi/runs/20261107T121242-cd82391af0/observer-source.py",
+            "experiments/r0-20261107-114338z-l1-ofi/runs/20261107T121404-37d1db55ea/observer-source.py",
+            "experiments/r0-20261107-114338z-l1-ofi/runs/20261107T121428-d2fb8f0ed0/observer-source.py",
+            "experiments/r0-20261107-114338z-l1-ofi/signal-runs/validation-01/research.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "aaa4cbeda6cd98f83d181e74e39674d048e34f26",
+          "paths": [
+            "experiments/r0-20261107-114338z-l1-ofi/runs/20261107T120819-a5163920c7/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "6672fec1cc424e1c8c39e9b3ee0a78b3c2988e69",
+          "paths": [
+            "experiments/r0-20261107-114338z-l1-ofi/runs/20261107T120858-1de6a069db/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "246af37f7be341f1726b666800c605ce782a7baf",
+          "paths": [
+            "experiments/r0-20261107-114338z-l1-ofi/runs/20261107T120945-b830f854ec/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "6bd6575cee2987c7399c6d8b04850977a4960517",
+          "paths": [
+            "experiments/r0-20261107-114338z-l1-ofi/runs/20261107T121035-f0cb90239f/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "503a3845e7a8df987d50a8205f75ecb70deea96b",
+          "paths": [
+            "experiments/r0-20261107-114338z-l1-ofi/runs/20261107T121240-b839d87205/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "a5e6a16a3d55bcbccf16c53d3593c5dfc7df50ed",
+          "paths": [
+            "experiments/r0-20261107-114338z-l1-ofi/runs/20261107T121242-cd82391af0/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "ea237a02f475f2481ef2327804a951c747fb4bbb",
+          "paths": [
+            "experiments/r0-20261107-114338z-l1-ofi/runs/20261107T121404-37d1db55ea/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "d552e870ba0b3110c96ae897780aba6b72a6f0f3",
+          "paths": [
+            "experiments/r0-20261107-114338z-l1-ofi/runs/20261107T121428-d2fb8f0ed0/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "f00c1dcceb143488df3d1ce02af5f3bf7f9a434b",
+          "paths": [
+            "experiments/r0-20261107-114338z-l1-ofi/signal-runs/train-fit-01/research.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "958b17c8f3043844ab1863a213565c10d7272ddf",
+          "paths": [
+            "experiments/r0-20261107-114338z-l1-ofi/signal_validation_batch.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "e5d16c9e67aeb57acfbcb3fe912222e0a3b4dac4",
+          "paths": [
+            "experiments/r0-20261107-114338z-l1-ofi/test_features.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "fc22fe37926c9cfc72b6a9b9cec02dcbe6c2acf8",
+          "paths": [
+            "experiments/r0-20261107-114338z-l1-ofi/test_new_data.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "7fef537b697c1108c56ce45502fd7d86b7a2484f",
+          "paths": [
+            "experiments/r0-20261107-114338z-l1-ofi/test_policy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "358007d6bda137678c0e266b3c6f234d29c2f9c8",
+          "paths": [
+            "experiments/r0-20261107-114338z-l1-ofi/train_batch.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "d83f35f1caa732c053b90e11bfc27539f8540022",
+          "paths": [
+            "experiments/r0-20261107-114338z-l1-ofi/validate_batch.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        }
+      ],
+      "classification": "historical-playground; dataset/access not reassessed",
+      "new_measurement_status": "not performed; user requested finish existing audit only",
+      "source_blob_count": 29,
+      "top_level_strategy_paths": [
+        "experiments/r0-20261107-114338z-l1-ofi/strategy.py"
+      ]
+    },
+    {
+      "id": "r0-20261107-114338z-market-trade-flow",
+      "owning_refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "report_versions": [
+        {
+          "git_blob": "a1a0c2391100f090837f291b16913ca92fe4cfa6",
+          "path": "experiments/r0-20261107-114338z-market-trade-flow/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ],
+          "sha256": "7c3af18b498983b0e2f49ae219bfcb44a3f159507e8f1e750f4da35de1dffae9",
+          "bytes": 13349
+        }
+      ],
+      "source_versions": [
+        {
+          "git_blob": "e0cda48bd5287e4929efd42a219ac2026d60475b",
+          "paths": [
+            "experiments/r0-20261107-114338z-market-trade-flow/candidate-tau1000000.py",
+            "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121037-213fe24763/source.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "73bb457fff45cd3f1e51f540de45d39d8f1a23f8",
+          "paths": [
+            "experiments/r0-20261107-114338z-market-trade-flow/candidate-tau250000.py",
+            "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120950-cc231a765d/source.py",
+            "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121408-381c393b15/source.py",
+            "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121425-c2f8959bbe/source.py",
+            "experiments/r0-20261107-114338z-market-trade-flow/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "d5393e901ec1c694edaf67ce1391d4eadd0e5079",
+          "paths": [
+            "experiments/r0-20261107-114338z-market-trade-flow/candidate-tau50000.py",
+            "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120905-e65ad5a5f4/source.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "16eb28eae860a78d8739f42bda49a2105f9aaead",
+          "paths": [
+            "experiments/r0-20261107-114338z-market-trade-flow/diagnostics.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "be097169c909e074367f1033eef65b6e5e354234",
+          "paths": [
+            "experiments/r0-20261107-114338z-market-trade-flow/features.py",
+            "experiments/r0-20261107-114338z-market-trade-flow/signal-runs/train-fit-01/features.py",
+            "experiments/r0-20261107-114338z-market-trade-flow/signal-runs/validation-01/features.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "2c461d3d059308f137e7985f33e459df8ffe61b8",
+          "paths": [
+            "experiments/r0-20261107-114338z-market-trade-flow/fit_batch.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "7308c9234c5fc639bfe7823d845506b83cc436a0",
+          "paths": [
+            "experiments/r0-20261107-114338z-market-trade-flow/harness.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "a252cb1022663e6d402357311a0683ba6e3a5a90",
+          "paths": [
+            "experiments/r0-20261107-114338z-market-trade-flow/observer.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "3b88ecc88c449041b75bd76571cc58b8e9082764",
+          "paths": [
+            "experiments/r0-20261107-114338z-market-trade-flow/off-tau1000000.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "344919b46569fdc97d806b4aaed5ebbf2e6e4a7a",
+          "paths": [
+            "experiments/r0-20261107-114338z-market-trade-flow/off-tau250000.py",
+            "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120825-c8366b1cec/source.py",
+            "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121243-d8eb8063c1/source.py",
+            "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121244-933d32aecc/source.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "611ce81c179b1f9f2bb24d67ca9d15761f81f1c4",
+          "paths": [
+            "experiments/r0-20261107-114338z-market-trade-flow/off-tau50000.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "4bf39fb3e594ee04b64cd096c5946bf42686f9ff",
+          "paths": [
+            "experiments/r0-20261107-114338z-market-trade-flow/parent.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "295d0c36ce554fc9af39ae8a0baa7f6da9bfac74",
+          "paths": [
+            "experiments/r0-20261107-114338z-market-trade-flow/prepare_new_data.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "69f6ff9b652a26fa81ce2c814cead9033f3de3d8",
+          "paths": [
+            "experiments/r0-20261107-114338z-market-trade-flow/research.py",
+            "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121243-d8eb8063c1/observer-source.py",
+            "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121244-933d32aecc/observer-source.py",
+            "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121408-381c393b15/observer-source.py",
+            "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121425-c2f8959bbe/observer-source.py",
+            "experiments/r0-20261107-114338z-market-trade-flow/signal-runs/validation-01/research.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "0d2bf86acd653afdb6dd891598c38559558670a0",
+          "paths": [
+            "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120825-c8366b1cec/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "b3daf00b1db0c6656140997d906dad73bc666a8a",
+          "paths": [
+            "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120905-e65ad5a5f4/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "7d3c14d112309a03bc2008231e8174fff0e0d8df",
+          "paths": [
+            "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120950-cc231a765d/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "e865eca6000d3555ef8d024cd32b66480cda6513",
+          "paths": [
+            "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121037-213fe24763/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "23e6ddc21a9c05e1e54e2998af35e3adc05060b5",
+          "paths": [
+            "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121243-d8eb8063c1/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "9554eb26ab64c43f11ba2b8a5403f435d12745fd",
+          "paths": [
+            "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121244-933d32aecc/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "f77bde3bf7782557bfd6f8254a90666a1299b609",
+          "paths": [
+            "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121408-381c393b15/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "47789be0c7bf6a1f160d56ce738611cebbad3d26",
+          "paths": [
+            "experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T121425-c2f8959bbe/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "f00c1dcceb143488df3d1ce02af5f3bf7f9a434b",
+          "paths": [
+            "experiments/r0-20261107-114338z-market-trade-flow/signal-runs/train-fit-01/research.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "958b17c8f3043844ab1863a213565c10d7272ddf",
+          "paths": [
+            "experiments/r0-20261107-114338z-market-trade-flow/signal_validation_batch.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "e5d16c9e67aeb57acfbcb3fe912222e0a3b4dac4",
+          "paths": [
+            "experiments/r0-20261107-114338z-market-trade-flow/test_features.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "fc22fe37926c9cfc72b6a9b9cec02dcbe6c2acf8",
+          "paths": [
+            "experiments/r0-20261107-114338z-market-trade-flow/test_new_data.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "7fef537b697c1108c56ce45502fd7d86b7a2484f",
+          "paths": [
+            "experiments/r0-20261107-114338z-market-trade-flow/test_policy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "358007d6bda137678c0e266b3c6f234d29c2f9c8",
+          "paths": [
+            "experiments/r0-20261107-114338z-market-trade-flow/train_batch.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "d83f35f1caa732c053b90e11bfc27539f8540022",
+          "paths": [
+            "experiments/r0-20261107-114338z-market-trade-flow/validate_batch.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        }
+      ],
+      "classification": "historical-playground; dataset/access not reassessed",
+      "new_measurement_status": "not performed; user requested finish existing audit only",
+      "source_blob_count": 29,
+      "top_level_strategy_paths": [
+        "experiments/r0-20261107-114338z-market-trade-flow/strategy.py"
+      ]
+    },
+    {
+      "id": "r0-20261107-114338z-one-lot-passive",
+      "owning_refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "report_versions": [
+        {
+          "git_blob": "2db3cecc77a4003cbd05393440334b34c0e39c6d",
+          "path": "experiments/r0-20261107-114338z-one-lot-passive/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ],
+          "sha256": "3be79d1a93003b4c0b9e2d3b792285c6a0b21cad9b1b4c451eb3c8ab6db12a67",
+          "bytes": 8845
+        }
+      ],
+      "source_versions": [
+        {
+          "git_blob": "df550022df67487cc658eef50bd0f3b0849081b9",
+          "paths": [
+            "experiments/r0-20261107-114338z-one-lot-passive/analyze.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "a100b07d3c227849d1873499553172b1e17878c1",
+          "paths": [
+            "experiments/r0-20261107-114338z-one-lot-passive/batch.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "7308c9234c5fc639bfe7823d845506b83cc436a0",
+          "paths": [
+            "experiments/r0-20261107-114338z-one-lot-passive/harness.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "06ab414f9681c9f4404717d1ccbdd5c54cb26094",
+          "paths": [
+            "experiments/r0-20261107-114338z-one-lot-passive/no_trade.py",
+            "experiments/r0-20261107-114338z-one-lot-passive/runs/20261107T115508-f07003cc06/source.py",
+            "experiments/r0-20261107-114338z-one-lot-passive/runs/20261107T120943-8b7d4a24dd/source.py",
+            "experiments/r0-20261107-114338z-one-lot-passive/runs/20261107T120944-a51145744a/source.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "4ed2cf07277ca0034209621d3362af9c92b1beff",
+          "paths": [
+            "experiments/r0-20261107-114338z-one-lot-passive/observe.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "4bf39fb3e594ee04b64cd096c5946bf42686f9ff",
+          "paths": [
+            "experiments/r0-20261107-114338z-one-lot-passive/runs/20261107T115459-6e349fc816/source.py",
+            "experiments/r0-20261107-114338z-one-lot-passive/runs/20261107T115521-f358f0d4a4/source.py",
+            "experiments/r0-20261107-114338z-one-lot-passive/runs/20261107T121045-cf96808679/source.py",
+            "experiments/r0-20261107-114338z-one-lot-passive/runs/20261107T121105-eabc39a526/source.py",
+            "experiments/r0-20261107-114338z-one-lot-passive/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "11be6a7c3017df91846f2b74b6cf23515a86b9c4",
+          "paths": [
+            "experiments/r0-20261107-114338z-one-lot-passive/runs/20261107T115459-6e349fc816/strategy.py",
+            "experiments/r0-20261107-114338z-one-lot-passive/runs/20261107T115521-f358f0d4a4/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "2cf67c0c6addf5ee3b4532d1840a6f466f3fb32b",
+          "paths": [
+            "experiments/r0-20261107-114338z-one-lot-passive/runs/20261107T115508-f07003cc06/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "e4965f223607c459fa3d8553983d031df5d1f0da",
+          "paths": [
+            "experiments/r0-20261107-114338z-one-lot-passive/runs/20261107T120943-8b7d4a24dd/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "8c58ece1f804964faa336c0ba25655bda363ecd6",
+          "paths": [
+            "experiments/r0-20261107-114338z-one-lot-passive/runs/20261107T120944-a51145744a/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "d39c9fd063dce6c6ba208f5cc2588fb7e48c5d2a",
+          "paths": [
+            "experiments/r0-20261107-114338z-one-lot-passive/runs/20261107T121045-cf96808679/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "9c59b1c01e9085467c7d031b44a67bbd567feb16",
+          "paths": [
+            "experiments/r0-20261107-114338z-one-lot-passive/runs/20261107T121105-eabc39a526/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "28c28bcf75510dcf27f21ddf3d8ec57895a2e21f",
+          "paths": [
+            "experiments/r0-20261107-114338z-one-lot-passive/test_strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "b7143bf5588d61109674ef21d1aea0d906019fc8",
+          "paths": [
+            "experiments/r0-20261107-114338z-one-lot-passive/validate.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        }
+      ],
+      "classification": "historical-playground; dataset/access not reassessed",
+      "new_measurement_status": "not performed; user requested finish existing audit only",
+      "source_blob_count": 14,
+      "top_level_strategy_paths": [
+        "experiments/r0-20261107-114338z-one-lot-passive/strategy.py"
+      ]
+    },
+    {
+      "id": "r0-20261107-114338z-passive-inventory-skew",
+      "owning_refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "report_versions": [
+        {
+          "git_blob": "435ba9d190b8cc3b2344e62d436cb0533ffebc47",
+          "path": "experiments/r0-20261107-114338z-passive-inventory-skew/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ],
+          "sha256": "9ce9e498f2a2cc504e4a52f4209c9f3d36408e58b70850c62077f0c21ba3044f",
+          "bytes": 9176
+        }
+      ],
+      "source_versions": [
+        {
+          "git_blob": "a100b07d3c227849d1873499553172b1e17878c1",
+          "paths": [
+            "experiments/r0-20261107-114338z-passive-inventory-skew/batch.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "7308c9234c5fc639bfe7823d845506b83cc436a0",
+          "paths": [
+            "experiments/r0-20261107-114338z-passive-inventory-skew/harness.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "4ed2cf07277ca0034209621d3362af9c92b1beff",
+          "paths": [
+            "experiments/r0-20261107-114338z-passive-inventory-skew/observe.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "9bcc507d4da7c885f256731a9db52b2b28b79632",
+          "paths": [
+            "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115509-6f5acebbbf/source.py",
+            "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121201-153f240ac7/source.py",
+            "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121238-f01a5cfa87/source.py",
+            "experiments/r0-20261107-114338z-passive-inventory-skew/soft25.py",
+            "experiments/r0-20261107-114338z-passive-inventory-skew/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "78302cf8885186d094cb82121582ef73fa6baaeb",
+          "paths": [
+            "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115509-6f5acebbbf/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "09631f20bc0f6559183613fb39d2b8f962d3fa42",
+          "paths": [
+            "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115522-90c1182101/source.py",
+            "experiments/r0-20261107-114338z-passive-inventory-skew/soft50.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "b7c34ac6d2c3b399dfda583c6ccbc3fe5d38b5bd",
+          "paths": [
+            "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115522-90c1182101/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "abdf62828f8a336130bad92d740fe6015043531e",
+          "paths": [
+            "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115524-191cce9a5a/source.py",
+            "experiments/r0-20261107-114338z-passive-inventory-skew/soft75.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "cd7ffe8f95640ca8122bac684bd7614c10dd1b55",
+          "paths": [
+            "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T115524-191cce9a5a/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "08402875805c1056e5c5be9b8a7f9a8a93b3401f",
+          "paths": [
+            "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121201-153f240ac7/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "54e8820462f4ef697844ebb51484ebbc62e2c125",
+          "paths": [
+            "experiments/r0-20261107-114338z-passive-inventory-skew/runs/20261107T121238-f01a5cfa87/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        }
+      ],
+      "classification": "historical-playground; dataset/access not reassessed",
+      "new_measurement_status": "not performed; user requested finish existing audit only",
+      "source_blob_count": 11,
+      "top_level_strategy_paths": [
+        "experiments/r0-20261107-114338z-passive-inventory-skew/strategy.py"
+      ]
+    },
+    {
+      "id": "r0-20261107-114338z-qi-withdrawal",
+      "owning_refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "report_versions": [
+        {
+          "git_blob": "96b00bbd00963f47d5b68f9ae90577ff5b77af0d",
+          "path": "experiments/r0-20261107-114338z-qi-withdrawal/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ],
+          "sha256": "926197308b993b26acb0344b69ddee33ba1eedfb45f4131205c2c7d7136a2491",
+          "bytes": 12567
+        }
+      ],
+      "source_versions": [
+        {
+          "git_blob": "4bf39fb3e594ee04b64cd096c5946bf42686f9ff",
+          "paths": [
+            "experiments/r0-20261107-114338z-qi-withdrawal/baseline03-frozen.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "9bcc507d4da7c885f256731a9db52b2b28b79632",
+          "paths": [
+            "experiments/r0-20261107-114338z-qi-withdrawal/baseline03-selected-raw.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "d97d5a71a05928d997546c6171dc42cd3e57f8a0",
+          "paths": [
+            "experiments/r0-20261107-114338z-qi-withdrawal/batch.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "4b5d22467057256b41cc43550cb5341788415875",
+          "paths": [
+            "experiments/r0-20261107-114338z-qi-withdrawal/candidate.py",
+            "experiments/r0-20261107-114338z-qi-withdrawal/strategy.py",
+            "experiments/r0-20261107-114338z-qi-withdrawal/variants/pair1.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "9c06d605cce9329f1f3ef94977bd5ebeb5ec7240",
+          "paths": [
+            "experiments/r0-20261107-114338z-qi-withdrawal/finalize.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "fa57c030da8307e74149b975bc5dc65935455932",
+          "paths": [
+            "experiments/r0-20261107-114338z-qi-withdrawal/no_trade.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "8465f8499ffc27af31d843e7f58e874727de5d55",
+          "paths": [
+            "experiments/r0-20261107-114338z-qi-withdrawal/research.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "c60b650087c6097d84f15f2eb7aae59c3da18736",
+          "paths": [
+            "experiments/r0-20261107-114338z-qi-withdrawal/runs/train-baseline/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "d7271f00f2b1bfe69f0f5e5a88e066ec3dbea641",
+          "paths": [
+            "experiments/r0-20261107-114338z-qi-withdrawal/runs/train-fit/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "dbff606861102802421e481a9bb7a891cc0e5bf0",
+          "paths": [
+            "experiments/r0-20261107-114338z-qi-withdrawal/runs/train-off/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "37c6f10c92a727f09335ebd659159705e9288179",
+          "paths": [
+            "experiments/r0-20261107-114338z-qi-withdrawal/runs/train-pair1/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "221d7a02af1fca9681174b86647cd8da1a631336",
+          "paths": [
+            "experiments/r0-20261107-114338z-qi-withdrawal/runs/train-pair2/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "9a44cd71b8a393813cc80a4d239eb368a2a7dd4b",
+          "paths": [
+            "experiments/r0-20261107-114338z-qi-withdrawal/runs/train-pair3/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "b21e78ea5cc3010cfc561df7b5d71288bf03db81",
+          "paths": [
+            "experiments/r0-20261107-114338z-qi-withdrawal/strategy-template.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "6ab03f6291670376b446fc23c728724cff242b2a",
+          "paths": [
+            "experiments/r0-20261107-114338z-qi-withdrawal/test_research.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "5671278731053417047137138f40e58b8c060887",
+          "paths": [
+            "experiments/r0-20261107-114338z-qi-withdrawal/test_strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "d36e1173379bb581d0cc05cd85ff0164ab55b935",
+          "paths": [
+            "experiments/r0-20261107-114338z-qi-withdrawal/variants/baseline.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "d0c9e31ad2bc5e75e21e8a301d9f86f2707d7353",
+          "paths": [
+            "experiments/r0-20261107-114338z-qi-withdrawal/variants/off.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "3ba0ccee552b021ef5a00fb647f920bdacafbbf0",
+          "paths": [
+            "experiments/r0-20261107-114338z-qi-withdrawal/variants/pair2.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "df585440d2b1b6df596558ed1078d7634f35bfa7",
+          "paths": [
+            "experiments/r0-20261107-114338z-qi-withdrawal/variants/pair3.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        }
+      ],
+      "classification": "historical-playground; dataset/access not reassessed",
+      "new_measurement_status": "not performed; user requested finish existing audit only",
+      "source_blob_count": 20,
+      "top_level_strategy_paths": [
+        "experiments/r0-20261107-114338z-qi-withdrawal/strategy.py"
+      ]
+    },
+    {
+      "id": "r0-20261107-114421z-queue-conditioned-cancel",
+      "owning_refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "report_versions": [
+        {
+          "git_blob": "73e98419968d692c78ddad458fffab3bf878d6ae",
+          "path": "experiments/r0-20261107-114421z-queue-conditioned-cancel/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ],
+          "sha256": "4c2aeab647816e3961e57365cc475d98d887dcf162a2d13b03167b3b3591776c",
+          "bytes": 11892
+        }
+      ],
+      "source_versions": [
+        {
+          "git_blob": "106b250a67aa74129a45559a85692cce7fda2fec",
+          "paths": [
+            "experiments/r0-20261107-114421z-queue-conditioned-cancel/diagnostics.py",
+            "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/contracts-01/diagnostics.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "da0748dd197b20921300b3545bfb0a35c125045b",
+          "paths": [
+            "experiments/r0-20261107-114421z-queue-conditioned-cancel/run_smoke.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "77708ef52967a82a5b2dcabedfccd657a83db06a",
+          "paths": [
+            "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/contracts-01/strategy.py",
+            "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-02-blind/strategy.py",
+            "experiments/r0-20261107-114421z-queue-conditioned-cancel/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "d0e1ccc3207cd29bdb377f06f6910dbaa6ff5f99",
+          "paths": [
+            "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/contracts-01/test_strategy.py",
+            "experiments/r0-20261107-114421z-queue-conditioned-cancel/test_strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "398d36e62047d6882ba5c409145a62428773881a",
+          "paths": [
+            "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-01-blind/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "cc3afd83b8f9782221bc94dfdf446fc9da994eb8",
+          "paths": [
+            "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-01-deep/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "c1cd2ef56fe31d0e12459ddb35c10d58a4c76a4c",
+          "paths": [
+            "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-01-gemini/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "6aafa6ae31444f1f3f979f59a305dd418f732868",
+          "paths": [
+            "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-02-deep/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "c47758e5bf144fd811a35f9c96a98397d412f6af",
+          "paths": [
+            "experiments/r0-20261107-114421z-queue-conditioned-cancel/runs/smoke-02-gemini/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        }
+      ],
+      "classification": "historical-playground; dataset/access not reassessed",
+      "new_measurement_status": "not performed; user requested finish existing audit only",
+      "source_blob_count": 9,
+      "top_level_strategy_paths": [
+        "experiments/r0-20261107-114421z-queue-conditioned-cancel/strategy.py"
+      ]
+    },
+    {
+      "id": "r0-20261107-114421z-queue-persistence",
+      "owning_refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "report_versions": [
+        {
+          "git_blob": "61efe323d1b73b631b75a6a2141a7fbae20cc360",
+          "path": "experiments/r0-20261107-114421z-queue-persistence/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ],
+          "sha256": "cb65d96efc799c51389185d526b8dae408b9ebf52746bca162f21b51f1059d71",
+          "bytes": 11596
+        }
+      ],
+      "source_versions": [
+        {
+          "git_blob": "106b250a67aa74129a45559a85692cce7fda2fec",
+          "paths": [
+            "experiments/r0-20261107-114421z-queue-persistence/diagnostics.py",
+            "experiments/r0-20261107-114421z-queue-persistence/runs/contracts-01/diagnostics.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "da0748dd197b20921300b3545bfb0a35c125045b",
+          "paths": [
+            "experiments/r0-20261107-114421z-queue-persistence/run_smoke.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "0588dd6fa2308b31c0249d0b62bb6978480df262",
+          "paths": [
+            "experiments/r0-20261107-114421z-queue-persistence/runs/contracts-01/strategy.py",
+            "experiments/r0-20261107-114421z-queue-persistence/runs/smoke-02-keep/strategy.py",
+            "experiments/r0-20261107-114421z-queue-persistence/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "dc907e904bb14f630769ae7c538a5624b4e6e891",
+          "paths": [
+            "experiments/r0-20261107-114421z-queue-persistence/runs/contracts-01/test_strategy.py",
+            "experiments/r0-20261107-114421z-queue-persistence/test_strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "b5add5e6a93dc9333db1cb012bb73206e646114a",
+          "paths": [
+            "experiments/r0-20261107-114421z-queue-persistence/runs/smoke-01-keep/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "63f7a94854c8201cbd982cfd2b8c99bff69f5d4f",
+          "paths": [
+            "experiments/r0-20261107-114421z-queue-persistence/runs/smoke-01-requote/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "12d4c52b5a966272409ad1f47dcc4c70adaa7efe",
+          "paths": [
+            "experiments/r0-20261107-114421z-queue-persistence/runs/smoke-02-requote/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        }
+      ],
+      "classification": "historical-playground; dataset/access not reassessed",
+      "new_measurement_status": "not performed; user requested finish existing audit only",
+      "source_blob_count": 7,
+      "top_level_strategy_paths": [
+        "experiments/r0-20261107-114421z-queue-persistence/strategy.py"
+      ]
+    },
+    {
+      "id": "r0-20261107-115523z-inventory-participation",
+      "owning_refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "report_versions": [
+        {
+          "git_blob": "3fe59f3445a99fdf655f13b4f427256697d7670e",
+          "path": "experiments/r0-20261107-115523z-inventory-participation/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ],
+          "sha256": "2081211aa75bfb25e540378f579a30d43da0c8ee05553ba208d3d4d88e9f0132",
+          "bytes": 8170
+        }
+      ],
+      "source_versions": [
+        {
+          "git_blob": "3b76738b504c5a979f570d1d5605b6a62c33f5a1",
+          "paths": [
+            "experiments/r0-20261107-115523z-inventory-participation/diagnostics.py",
+            "experiments/r0-20261107-115523z-inventory-participation/runs/contracts-04/diagnostics.py",
+            "experiments/r0-20261107-115523z-inventory-participation/runs/contracts-05/diagnostics.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "92ccf402869abbe23876010452ebc2bbdfd08b74",
+          "paths": [
+            "experiments/r0-20261107-115523z-inventory-participation/run_evidence.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "dde48c066b5046a6640830e03858480a1fe00cff",
+          "paths": [
+            "experiments/r0-20261107-115523z-inventory-participation/run_smoke.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "1f0d29899181b2c9ac6933518cdbdf7a2f5bc483",
+          "paths": [
+            "experiments/r0-20261107-115523z-inventory-participation/runs/contracts-02/strategy.py",
+            "experiments/r0-20261107-115523z-inventory-participation/runs/contracts-04/strategy.py",
+            "experiments/r0-20261107-115523z-inventory-participation/runs/smoke-01-candidate/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "3c6efb3d5f7295dc950e8d589953c028ff30f4a2",
+          "paths": [
+            "experiments/r0-20261107-115523z-inventory-participation/runs/contracts-02/test_strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "9c77f6a2c266d088b0ec09836a679d282cab867b",
+          "paths": [
+            "experiments/r0-20261107-115523z-inventory-participation/runs/contracts-04/test_strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "f09157325e1076f073ff101b379b754e3c19ebae",
+          "paths": [
+            "experiments/r0-20261107-115523z-inventory-participation/runs/contracts-05/strategy.py",
+            "experiments/r0-20261107-115523z-inventory-participation/runs/smoke-02-candidate/strategy.py",
+            "experiments/r0-20261107-115523z-inventory-participation/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "e363e9f7f0a45cf263432b6206430b7eab474a41",
+          "paths": [
+            "experiments/r0-20261107-115523z-inventory-participation/runs/contracts-05/test_strategy.py",
+            "experiments/r0-20261107-115523z-inventory-participation/test_strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "defda5ab456c00baeebf0adb14e6181a19af1857",
+          "paths": [
+            "experiments/r0-20261107-115523z-inventory-participation/runs/smoke-01-baseline/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "679bf871096a00a80b87863ce07b217930d3e8d9",
+          "paths": [
+            "experiments/r0-20261107-115523z-inventory-participation/runs/smoke-02-baseline/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        }
+      ],
+      "classification": "historical-playground; dataset/access not reassessed",
+      "new_measurement_status": "not performed; user requested finish existing audit only",
+      "source_blob_count": 10,
+      "top_level_strategy_paths": [
+        "experiments/r0-20261107-115523z-inventory-participation/strategy.py"
+      ]
+    },
+    {
+      "id": "r0-20261107-115523z-inventory-price-skew",
+      "owning_refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "report_versions": [
+        {
+          "git_blob": "c7432b4320470ce3b6db698a693139de2c24b503",
+          "path": "experiments/r0-20261107-115523z-inventory-price-skew/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ],
+          "sha256": "ea16bfacaf85b71674e85b3a6e5a2f68ab0230417aad20994418f612a5a73417",
+          "bytes": 8252
+        }
+      ],
+      "source_versions": [
+        {
+          "git_blob": "3b76738b504c5a979f570d1d5605b6a62c33f5a1",
+          "paths": [
+            "experiments/r0-20261107-115523z-inventory-price-skew/diagnostics.py",
+            "experiments/r0-20261107-115523z-inventory-price-skew/runs/contracts-04/diagnostics.py",
+            "experiments/r0-20261107-115523z-inventory-price-skew/runs/contracts-05/diagnostics.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "92ccf402869abbe23876010452ebc2bbdfd08b74",
+          "paths": [
+            "experiments/r0-20261107-115523z-inventory-price-skew/run_evidence.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "dde48c066b5046a6640830e03858480a1fe00cff",
+          "paths": [
+            "experiments/r0-20261107-115523z-inventory-price-skew/run_smoke.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "a30c65c48f8335a7e1099d11c60b789153f52417",
+          "paths": [
+            "experiments/r0-20261107-115523z-inventory-price-skew/runs/contracts-02/strategy.py",
+            "experiments/r0-20261107-115523z-inventory-price-skew/runs/contracts-04/strategy.py",
+            "experiments/r0-20261107-115523z-inventory-price-skew/runs/smoke-01-candidate/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "3c6efb3d5f7295dc950e8d589953c028ff30f4a2",
+          "paths": [
+            "experiments/r0-20261107-115523z-inventory-price-skew/runs/contracts-02/test_strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "9c77f6a2c266d088b0ec09836a679d282cab867b",
+          "paths": [
+            "experiments/r0-20261107-115523z-inventory-price-skew/runs/contracts-04/test_strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "14d6da10ad0f559cc30e545ae9c6f226665d2427",
+          "paths": [
+            "experiments/r0-20261107-115523z-inventory-price-skew/runs/contracts-05/strategy.py",
+            "experiments/r0-20261107-115523z-inventory-price-skew/runs/smoke-02-candidate/strategy.py",
+            "experiments/r0-20261107-115523z-inventory-price-skew/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "e363e9f7f0a45cf263432b6206430b7eab474a41",
+          "paths": [
+            "experiments/r0-20261107-115523z-inventory-price-skew/runs/contracts-05/test_strategy.py",
+            "experiments/r0-20261107-115523z-inventory-price-skew/test_strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "defda5ab456c00baeebf0adb14e6181a19af1857",
+          "paths": [
+            "experiments/r0-20261107-115523z-inventory-price-skew/runs/smoke-01-baseline/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "679bf871096a00a80b87863ce07b217930d3e8d9",
+          "paths": [
+            "experiments/r0-20261107-115523z-inventory-price-skew/runs/smoke-02-baseline/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        }
+      ],
+      "classification": "historical-playground; dataset/access not reassessed",
+      "new_measurement_status": "not performed; user requested finish existing audit only",
+      "source_blob_count": 10,
+      "top_level_strategy_paths": [
+        "experiments/r0-20261107-115523z-inventory-price-skew/strategy.py"
+      ]
+    },
+    {
+      "id": "r0-20261107-115523z-risk-ioc-valve",
+      "owning_refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "report_versions": [
+        {
+          "git_blob": "2b7afe0e0587f0ff2b53646cc59a0c07c09b26b9",
+          "path": "experiments/r0-20261107-115523z-risk-ioc-valve/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ],
+          "sha256": "a506afc00239055de9e4ad1a6b1ffa5e00f12097ffa2413e55f4ab5902de9d39",
+          "bytes": 8425
+        }
+      ],
+      "source_versions": [
+        {
+          "git_blob": "3b76738b504c5a979f570d1d5605b6a62c33f5a1",
+          "paths": [
+            "experiments/r0-20261107-115523z-risk-ioc-valve/diagnostics.py",
+            "experiments/r0-20261107-115523z-risk-ioc-valve/runs/contracts-03/diagnostics.py",
+            "experiments/r0-20261107-115523z-risk-ioc-valve/runs/contracts-04/diagnostics.py",
+            "experiments/r0-20261107-115523z-risk-ioc-valve/runs/contracts-05/diagnostics.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "92ccf402869abbe23876010452ebc2bbdfd08b74",
+          "paths": [
+            "experiments/r0-20261107-115523z-risk-ioc-valve/run_evidence.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "dde48c066b5046a6640830e03858480a1fe00cff",
+          "paths": [
+            "experiments/r0-20261107-115523z-risk-ioc-valve/run_smoke.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "00f49052825f9ed8313181256ef1f6041263d580",
+          "paths": [
+            "experiments/r0-20261107-115523z-risk-ioc-valve/runs/contracts-01/strategy.py",
+            "experiments/r0-20261107-115523z-risk-ioc-valve/runs/contracts-02/strategy.py",
+            "experiments/r0-20261107-115523z-risk-ioc-valve/runs/contracts-03/strategy.py",
+            "experiments/r0-20261107-115523z-risk-ioc-valve/runs/contracts-04/strategy.py",
+            "experiments/r0-20261107-115523z-risk-ioc-valve/runs/smoke-01-candidate/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "55a71a11a9dabc8aeed6a2ce98c768218b786496",
+          "paths": [
+            "experiments/r0-20261107-115523z-risk-ioc-valve/runs/contracts-01/test_strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "3c6efb3d5f7295dc950e8d589953c028ff30f4a2",
+          "paths": [
+            "experiments/r0-20261107-115523z-risk-ioc-valve/runs/contracts-02/test_strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "9c77f6a2c266d088b0ec09836a679d282cab867b",
+          "paths": [
+            "experiments/r0-20261107-115523z-risk-ioc-valve/runs/contracts-03/test_strategy.py",
+            "experiments/r0-20261107-115523z-risk-ioc-valve/runs/contracts-04/test_strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "fd5ee02ab89fe3fb95b218be3176e8f66daeb19e",
+          "paths": [
+            "experiments/r0-20261107-115523z-risk-ioc-valve/runs/contracts-05/strategy.py",
+            "experiments/r0-20261107-115523z-risk-ioc-valve/runs/smoke-02-candidate/strategy.py",
+            "experiments/r0-20261107-115523z-risk-ioc-valve/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "e363e9f7f0a45cf263432b6206430b7eab474a41",
+          "paths": [
+            "experiments/r0-20261107-115523z-risk-ioc-valve/runs/contracts-05/test_strategy.py",
+            "experiments/r0-20261107-115523z-risk-ioc-valve/test_strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "defda5ab456c00baeebf0adb14e6181a19af1857",
+          "paths": [
+            "experiments/r0-20261107-115523z-risk-ioc-valve/runs/smoke-01-baseline/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "679bf871096a00a80b87863ce07b217930d3e8d9",
+          "paths": [
+            "experiments/r0-20261107-115523z-risk-ioc-valve/runs/smoke-02-baseline/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        }
+      ],
+      "classification": "historical-playground; dataset/access not reassessed",
+      "new_measurement_status": "not performed; user requested finish existing audit only",
+      "source_blob_count": 11,
+      "top_level_strategy_paths": [
+        "experiments/r0-20261107-115523z-risk-ioc-valve/strategy.py"
+      ]
+    },
+    {
+      "id": "r0-20261107-115523z-size-robustness",
+      "owning_refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "report_versions": [
+        {
+          "git_blob": "bbd08913e9a4ee7cef6740e6d7fc4be48f44054f",
+          "path": "experiments/r0-20261107-115523z-size-robustness/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ],
+          "sha256": "b3b1106130250e60364c4d2606dbfbd2e015aead03430670130ea599bdc6fcef",
+          "bytes": 9079
+        }
+      ],
+      "source_versions": [
+        {
+          "git_blob": "2166c0b04d55ad3b14a4e33cbacf1d6a7a8d9283",
+          "paths": [
+            "experiments/r0-20261107-115523z-size-robustness/calibrate.py",
+            "experiments/r0-20261107-115523z-size-robustness/runs/contracts-02/calibrate.py",
+            "experiments/r0-20261107-115523z-size-robustness/runs/contracts-04/calibrate.py",
+            "experiments/r0-20261107-115523z-size-robustness/runs/contracts-05/calibrate.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "3b76738b504c5a979f570d1d5605b6a62c33f5a1",
+          "paths": [
+            "experiments/r0-20261107-115523z-size-robustness/diagnostics.py",
+            "experiments/r0-20261107-115523z-size-robustness/runs/contracts-04/diagnostics.py",
+            "experiments/r0-20261107-115523z-size-robustness/runs/contracts-05/diagnostics.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "92ccf402869abbe23876010452ebc2bbdfd08b74",
+          "paths": [
+            "experiments/r0-20261107-115523z-size-robustness/run_evidence.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "dde48c066b5046a6640830e03858480a1fe00cff",
+          "paths": [
+            "experiments/r0-20261107-115523z-size-robustness/run_smoke.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "defda5ab456c00baeebf0adb14e6181a19af1857",
+          "paths": [
+            "experiments/r0-20261107-115523z-size-robustness/runs/contracts-02/strategy.py",
+            "experiments/r0-20261107-115523z-size-robustness/runs/contracts-04/strategy.py",
+            "experiments/r0-20261107-115523z-size-robustness/runs/smoke-01-baseline/strategy.py",
+            "experiments/r0-20261107-115523z-size-robustness/runs/smoke-01-candidate/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "3c6efb3d5f7295dc950e8d589953c028ff30f4a2",
+          "paths": [
+            "experiments/r0-20261107-115523z-size-robustness/runs/contracts-02/test_strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "9c77f6a2c266d088b0ec09836a679d282cab867b",
+          "paths": [
+            "experiments/r0-20261107-115523z-size-robustness/runs/contracts-04/test_strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "679bf871096a00a80b87863ce07b217930d3e8d9",
+          "paths": [
+            "experiments/r0-20261107-115523z-size-robustness/runs/contracts-05/strategy.py",
+            "experiments/r0-20261107-115523z-size-robustness/runs/smoke-02-baseline/strategy.py",
+            "experiments/r0-20261107-115523z-size-robustness/runs/smoke-02-candidate/strategy.py",
+            "experiments/r0-20261107-115523z-size-robustness/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "e363e9f7f0a45cf263432b6206430b7eab474a41",
+          "paths": [
+            "experiments/r0-20261107-115523z-size-robustness/runs/contracts-05/test_strategy.py",
+            "experiments/r0-20261107-115523z-size-robustness/test_strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        }
+      ],
+      "classification": "historical-playground; dataset/access not reassessed",
+      "new_measurement_status": "not performed; user requested finish existing audit only",
+      "source_blob_count": 9,
+      "top_level_strategy_paths": [
+        "experiments/r0-20261107-115523z-size-robustness/strategy.py"
+      ]
+    },
+    {
+      "id": "r0-20261107-115622z-cost-gated-ioc",
+      "owning_refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "report_versions": [
+        {
+          "git_blob": "5be80d5fe92fcc169f460384bc487849e623c88a",
+          "path": "experiments/r0-20261107-115622z-cost-gated-ioc/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ],
+          "sha256": "dd3844da9e56be2f360ce8e3210dd4dbb505291e0b2def11c6992939e1916a49",
+          "bytes": 15681
+        }
+      ],
+      "source_versions": [
+        {
+          "git_blob": "090a4b31ea4d4fbdc9a45a0758f7b600d4837e64",
+          "paths": [
+            "experiments/r0-20261107-115622z-cost-gated-ioc/calibrate.py",
+            "experiments/r0-20261107-115622z-cost-gated-ioc/runs/contracts-01/calibrate.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "4b9f7dc4511f8f1dbe25e9667a7b13ee6dd9f792",
+          "paths": [
+            "experiments/r0-20261107-115622z-cost-gated-ioc/diagnostics.py",
+            "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121113-a2d7c26fb0/diagnostics.py",
+            "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121114-d623e21855/diagnostics.py",
+            "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121149-2ecf5cf9df/diagnostics.py",
+            "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e/diagnostics.py",
+            "experiments/r0-20261107-115622z-cost-gated-ioc/runs/contracts-01/diagnostics.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "9a4e74786af845e60d49caa6dcf6ad258d152284",
+          "paths": [
+            "experiments/r0-20261107-115622z-cost-gated-ioc/measure.py",
+            "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121113-a2d7c26fb0/measure.py",
+            "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121114-d623e21855/measure.py",
+            "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121149-2ecf5cf9df/measure.py",
+            "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e/measure.py",
+            "experiments/r0-20261107-115622z-cost-gated-ioc/runs/contracts-01/measure.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "701aa31a16d4c647f7dc38ceb518d777c7c23251",
+          "paths": [
+            "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121113-a2d7c26fb0/source.py",
+            "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121149-2ecf5cf9df/source.py",
+            "experiments/r0-20261107-115622z-cost-gated-ioc/runs/contracts-01/strategy.py",
+            "experiments/r0-20261107-115622z-cost-gated-ioc/runs/train-calibration-01/strategy.py",
+            "experiments/r0-20261107-115622z-cost-gated-ioc/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "3c4e113265df3b79e0e683dd98a98c6ef4eda481",
+          "paths": [
+            "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121113-a2d7c26fb0/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "9fd35a35710bde79e67fb88fc5812d6749bae7e7",
+          "paths": [
+            "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121114-d623e21855/source.py",
+            "experiments/r0-20261107-115622z-cost-gated-ioc/synthetic_strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "127c72b6b5b8a882ed4cc60ce8976ea9e8c9a0d2",
+          "paths": [
+            "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121114-d623e21855/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "9d6af31c4e3fb10c7882e801a0fef893b4646205",
+          "paths": [
+            "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121149-2ecf5cf9df/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "200bc71a56d314230cb54427036a85aab3183296",
+          "paths": [
+            "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e/source.py",
+            "experiments/r0-20261107-115622z-cost-gated-ioc/runs/train-calibration-01/frozen_strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "e86d061f0028264e70a7c35e6b1e932b2edf63d6",
+          "paths": [
+            "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "b0eefcab1fd5ac64d5ef51eae67f700dda0e48f9",
+          "paths": [
+            "experiments/r0-20261107-115622z-cost-gated-ioc/runs/contracts-01/test_strategy.py",
+            "experiments/r0-20261107-115622z-cost-gated-ioc/test_strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        },
+        {
+          "git_blob": "0fe280fb5b6cf5519777fe1c3778955b724326ea",
+          "paths": [
+            "experiments/r0-20261107-115622z-cost-gated-ioc/runs/train-calibration-01/calibrate.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ]
+        }
+      ],
+      "classification": "historical-playground; dataset/access not reassessed",
+      "new_measurement_status": "not performed; user requested finish existing audit only",
+      "source_blob_count": 12,
+      "top_level_strategy_paths": [
+        "experiments/r0-20261107-115622z-cost-gated-ioc/strategy.py"
+      ]
+    },
+    {
+      "id": "r0-20261107-120000z-deeplob-lite",
+      "owning_refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "report_versions": [
+        {
+          "git_blob": "3413671e0c07670dff91f76d9bc4953d96fc673b",
+          "path": "experiments/r0-20261107-120000z-deeplob-lite/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ],
+          "sha256": "254754d4abb59d61c8d30cd6761fd735476e6a129cf86dd3dbf18aa4e6148c66",
+          "bytes": 5923
+        }
+      ],
+      "source_versions": [],
+      "classification": "historical-playground; dataset/access not reassessed",
+      "new_measurement_status": "not performed; user requested finish existing audit only",
+      "source_blob_count": 0,
+      "top_level_strategy_paths": []
+    },
+    {
+      "id": "r0-20261107-120000z-glft-event-ofi",
+      "owning_refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "report_versions": [
+        {
+          "git_blob": "310a0b42572b227096b5925a9edca98623796687",
+          "path": "experiments/r0-20261107-120000z-glft-event-ofi/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ],
+          "sha256": "80e0f179c145c697a1788cd54c449a69c078b877100185a505ebb698bf7313f0",
+          "bytes": 6583
+        }
+      ],
+      "source_versions": [],
+      "classification": "historical-playground; dataset/access not reassessed",
+      "new_measurement_status": "not performed; user requested finish existing audit only",
+      "source_blob_count": 0,
+      "top_level_strategy_paths": []
+    },
+    {
+      "id": "r0-20261107-120000z-offline-basket",
+      "owning_refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "report_versions": [
+        {
+          "git_blob": "f3db8f3f58f906b89c7af379fec731f9d98cda85",
+          "path": "experiments/r0-20261107-120000z-offline-basket/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ],
+          "sha256": "ea304284c7f47d59039666508728e6a8e9b3f4db1f698b5d23f9b5eb2fc2d492",
+          "bytes": 5119
+        }
+      ],
+      "source_versions": [],
+      "classification": "historical-playground; dataset/access not reassessed",
+      "new_measurement_status": "not performed; user requested finish existing audit only",
+      "source_blob_count": 0,
+      "top_level_strategy_paths": []
+    },
+    {
+      "id": "r0-20261107-121533z-glft-correctness-audit",
+      "owning_refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "report_versions": [
+        {
+          "git_blob": "11d639ba95d040108692881905482198be283f2d",
+          "path": "experiments/r0-20261107-121533z-glft-correctness-audit/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ],
+          "sha256": "094c7e44e13e712d38d52b5f608848fcf3f8ec601065717d6121e89e66cea83f",
+          "bytes": 4865
+        }
+      ],
+      "source_versions": [],
+      "classification": "historical-playground; dataset/access not reassessed",
+      "new_measurement_status": "not performed; user requested finish existing audit only",
+      "source_blob_count": 0,
+      "top_level_strategy_paths": []
+    },
+    {
+      "id": "r0-20261107-121533z-glft-passive-comparison",
+      "owning_refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "report_versions": [
+        {
+          "git_blob": "3d9bbb34ac940cc629f76aefb7079936e103ceb6",
+          "path": "experiments/r0-20261107-121533z-glft-passive-comparison/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ],
+          "sha256": "75b1f1d313398f93b34365dc030aca5651eed6c909c2ec63afabd3eaa6eb3adc",
+          "bytes": 4899
+        }
+      ],
+      "source_versions": [],
+      "classification": "historical-playground; dataset/access not reassessed",
+      "new_measurement_status": "not performed; user requested finish existing audit only",
+      "source_blob_count": 0,
+      "top_level_strategy_paths": []
+    },
+    {
+      "id": "r0-20261107-121533z-linear-l1-alpha",
+      "owning_refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "report_versions": [
+        {
+          "git_blob": "ca5ac8a982fea6095c660b8506ff4aad0ba0f872",
+          "path": "experiments/r0-20261107-121533z-linear-l1-alpha/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ],
+          "sha256": "8a7d7417156004892865052330c0ea411740cedc75de656e71562dddc967006a",
+          "bytes": 4739
+        }
+      ],
+      "source_versions": [],
+      "classification": "historical-playground; dataset/access not reassessed",
+      "new_measurement_status": "not performed; user requested finish existing audit only",
+      "source_blob_count": 0,
+      "top_level_strategy_paths": []
+    },
+    {
+      "id": "r0-20261107-121533z-mlofi-increment",
+      "owning_refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "report_versions": [
+        {
+          "git_blob": "e68d91b8af60d5b30b5cf32f478eb03009082ea2",
+          "path": "experiments/r0-20261107-121533z-mlofi-increment/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ],
+          "sha256": "ec6583d00194c6265b586a09f32b20b86d5151bcf896e0316255daff0f2c79b6",
+          "bytes": 4732
+        }
+      ],
+      "source_versions": [],
+      "classification": "historical-playground; dataset/access not reassessed",
+      "new_measurement_status": "not performed; user requested finish existing audit only",
+      "source_blob_count": 0,
+      "top_level_strategy_paths": []
+    },
+    {
+      "id": "r0-20261107-121533z-qas-alpha-price",
+      "owning_refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "report_versions": [
+        {
+          "git_blob": "f62f8de6bd7ddee3a4216e68cc25ebe22191e0e9",
+          "path": "experiments/r0-20261107-121533z-qas-alpha-price/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ],
+          "sha256": "53f4ab9d318515990336092387ad6aeda54f696b7c77f279ea12ceb4d24fbc88",
+          "bytes": 4830
+        }
+      ],
+      "source_versions": [],
+      "classification": "historical-playground; dataset/access not reassessed",
+      "new_measurement_status": "not performed; user requested finish existing audit only",
+      "source_blob_count": 0,
+      "top_level_strategy_paths": []
+    },
+    {
+      "id": "r0-20261107-121533z-qas-inventory-price",
+      "owning_refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "report_versions": [
+        {
+          "git_blob": "6aeaf0703af7da51a5aac202f6057223e4abe881",
+          "path": "experiments/r0-20261107-121533z-qas-inventory-price/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107",
+            "refs/remotes/origin/experiments/finalization-handoff-20261107"
+          ],
+          "sha256": "84193391fc8fba690773d01f994514140fe2c68e2f7c812cf93e020999dd473c",
+          "bytes": 4823
+        }
+      ],
+      "source_versions": [],
+      "classification": "historical-playground; dataset/access not reassessed",
+      "new_measurement_status": "not performed; user requested finish existing audit only",
+      "source_blob_count": 0,
+      "top_level_strategy_paths": []
+    },
+    {
+      "id": "r0-20261107-123500z-glft-correctness-audit",
+      "owning_refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107"
+      ],
+      "report_versions": [
+        {
+          "git_blob": "b15dfc9c628f6340e1b7ecb03dad98f6e35f75c0",
+          "path": "experiments/r0-20261107-123500z-glft-correctness-audit/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ],
+          "sha256": "d7437581a6942e2a811767c63ac09a139f425b613ff84f6ffec2f8988600d67f",
+          "bytes": 3494
+        }
+      ],
+      "source_versions": [
+        {
+          "git_blob": "a746a4bd5266d361c07265bc6b57e49c3af1c00e",
+          "paths": [
+            "experiments/r0-20261107-123500z-glft-correctness-audit/control.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "9add04d56c25a53eb345441e898ac714cd5f2c14",
+          "paths": [
+            "experiments/r0-20261107-123500z-glft-correctness-audit/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "a038e1756a6469833aa1868d7269cfdd7b6ccf31",
+          "paths": [
+            "experiments/r0-20261107-123500z-glft-correctness-audit/test_audit.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        }
+      ],
+      "classification": "historical-playground; dataset/access not reassessed",
+      "new_measurement_status": "not performed; user requested finish existing audit only",
+      "source_blob_count": 3,
+      "top_level_strategy_paths": [
+        "experiments/r0-20261107-123500z-glft-correctness-audit/control.py",
+        "experiments/r0-20261107-123500z-glft-correctness-audit/strategy.py"
+      ]
+    },
+    {
+      "id": "r0-20261107-123500z-glft-passive-comparison",
+      "owning_refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107"
+      ],
+      "report_versions": [
+        {
+          "git_blob": "89ff7a647b451ec8448e6363004676ce3f270f4c",
+          "path": "experiments/r0-20261107-123500z-glft-passive-comparison/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ],
+          "sha256": "6e5a482eaa61620f86fa21616f9e9a83333d9eb86273be71ebb4b719bf67bdba",
+          "bytes": 2446
+        }
+      ],
+      "source_versions": [
+        {
+          "git_blob": "a746a4bd5266d361c07265bc6b57e49c3af1c00e",
+          "paths": [
+            "experiments/r0-20261107-123500z-glft-passive-comparison/control.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "de1ca2b80d7cda2ed5d905b55cd1e398bbd4dc3b",
+          "paths": [
+            "experiments/r0-20261107-123500z-glft-passive-comparison/simple.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "9add04d56c25a53eb345441e898ac714cd5f2c14",
+          "paths": [
+            "experiments/r0-20261107-123500z-glft-passive-comparison/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        }
+      ],
+      "classification": "historical-playground; dataset/access not reassessed",
+      "new_measurement_status": "not performed; user requested finish existing audit only",
+      "source_blob_count": 3,
+      "top_level_strategy_paths": [
+        "experiments/r0-20261107-123500z-glft-passive-comparison/control.py",
+        "experiments/r0-20261107-123500z-glft-passive-comparison/strategy.py"
+      ]
+    },
+    {
+      "id": "r0-20261107-123500z-integration-artifacts",
+      "owning_refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107"
+      ],
+      "report_versions": [
+        {
+          "git_blob": "d9fa50fb52c5ed9b46f212a6e30adb3020bb8d23",
+          "path": "experiments/r0-20261107-123500z-integration-artifacts/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ],
+          "sha256": "f69e755a98b96d423050ba860d7a0ae18e2a09156b3f6b0a082b6b9c73b95568",
+          "bytes": 3467
+        }
+      ],
+      "source_versions": [
+        {
+          "git_blob": "14f722e8b41fc92639dce214e255b4cc034f7fdc",
+          "paths": [
+            "experiments/r0-20261107-123500z-integration-artifacts/candidate.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-01/integration-cli/20261107T124109-592b217fe1/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-01/qas-cli/20261107T124107-f9d5947d5c/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-02/integration-cli/20261107T124229-22d9d43193/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-02/qas-cli/20261107T124228-0959d721b5/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-03/integration-cli/20261107T124320-295000b50e/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-03/qas-cli/20261107T124319-547523ac3b/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-04/integration-cli/20261107T124454-441b5f4a15/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-04/inventory-cli/20261107T124453-83736012a8/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-04/qas-cli/20261107T124453-71b1bde1f8/source.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "de1ca2b80d7cda2ed5d905b55cd1e398bbd4dc3b",
+          "paths": [
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-01/glft-cli/20261107T124108-540661a9b3/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-02/glft-cli/20261107T124229-1e3472979a/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-03/glft-cli/20261107T124319-4ccee59464/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-04/glft-cli/20261107T124453-e35eabd737/source.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "1474dc0b1381b8718d81a53448aee68af97f8fae",
+          "paths": [
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-01/glft-cli/20261107T124108-540661a9b3/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-02/glft-cli/20261107T124229-1e3472979a/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-03/glft-cli/20261107T124319-4ccee59464/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-04/glft-cli/20261107T124453-e35eabd737/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "9add04d56c25a53eb345441e898ac714cd5f2c14",
+          "paths": [
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-01/glft-cli/20261107T124108-61212dc95d/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-02/glft-cli/20261107T124229-10c01ffa82/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-03/glft-cli/20261107T124320-ab77c85ea7/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-04/glft-cli/20261107T124454-7d5e7e5c60/source.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "bee9a5ac2cdc18f50bcc04a852bd17930a62a3b9",
+          "paths": [
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-01/glft-cli/20261107T124108-61212dc95d/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-02/glft-cli/20261107T124229-10c01ffa82/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-03/glft-cli/20261107T124320-ab77c85ea7/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-04/glft-cli/20261107T124454-7d5e7e5c60/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "a746a4bd5266d361c07265bc6b57e49c3af1c00e",
+          "paths": [
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-01/glft-cli/20261107T124108-e668f75bdf/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-02/glft-cli/20261107T124229-185569d911/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-03/glft-cli/20261107T124320-145a03a0c3/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-04/glft-cli/20261107T124453-72f72e116d/source.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "4ca7c044743cd7099782442e4ad99aa894f78f28",
+          "paths": [
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-01/glft-cli/20261107T124108-e668f75bdf/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-02/glft-cli/20261107T124229-185569d911/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-03/glft-cli/20261107T124320-145a03a0c3/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-04/glft-cli/20261107T124453-72f72e116d/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "9bcc507d4da7c885f256731a9db52b2b28b79632",
+          "paths": [
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-01/integration-cli/20261107T124108-d1473e2efc/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-02/integration-cli/20261107T124229-71a320cdba/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-03/integration-cli/20261107T124320-f90418559a/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-04/integration-cli/20261107T124454-3e9da321ec/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/fallback.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "68dc2d6e9dc2b4243246d04ac5ab85d8f7dc414f",
+          "paths": [
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-01/integration-cli/20261107T124108-d1473e2efc/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-02/integration-cli/20261107T124229-71a320cdba/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-03/integration-cli/20261107T124320-f90418559a/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-04/integration-cli/20261107T124454-3e9da321ec/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "9f7f3a32e566b02e09f0cd25ec6736dd797564f4",
+          "paths": [
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-01/integration-cli/20261107T124109-592b217fe1/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-01/qas-cli/20261107T124107-f9d5947d5c/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-02/integration-cli/20261107T124229-22d9d43193/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-02/qas-cli/20261107T124228-0959d721b5/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-03/integration-cli/20261107T124320-295000b50e/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-03/qas-cli/20261107T124319-547523ac3b/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-04/integration-cli/20261107T124454-441b5f4a15/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-04/inventory-cli/20261107T124453-83736012a8/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-04/qas-cli/20261107T124453-71b1bde1f8/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "1c9b21b85b698c7b2240f9b888304f6f586ff09d",
+          "paths": [
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-01/learned1-cli/20261107T124106-17a81f851c/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-01/learned1-zero.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-02/learned1-cli/20261107T124227-0bc18841b3/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-02/learned1-zero.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-03/learned1-cli/20261107T124318-d2ba2783af/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-03/learned1-zero.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-04/learned1-cli/20261107T124451-4dc072e201/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-04/learned1-zero.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "7a436296b924c2176d7922d03fbfbd7c8b57dfc2",
+          "paths": [
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-01/learned1-cli/20261107T124106-17a81f851c/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-02/learned1-cli/20261107T124227-0bc18841b3/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-03/learned1-cli/20261107T124318-d2ba2783af/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-04/learned1-cli/20261107T124451-4dc072e201/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "db7f7cd3ac663693f5109354249fdee82c495507",
+          "paths": [
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-01/learned1-cli/20261107T124106-4c50ddf453/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-01/learned1-qi.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-02/learned1-cli/20261107T124227-da3f1c3a80/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-02/learned1-qi.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-03/learned1-cli/20261107T124318-c4e1889f9f/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-03/learned1-qi.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-04/learned1-cli/20261107T124452-2012436b58/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-04/learned1-qi.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "19a421414c24099ece6e01cf7e774cdcb9b8b644",
+          "paths": [
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-01/learned1-cli/20261107T124106-4c50ddf453/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-02/learned1-cli/20261107T124227-da3f1c3a80/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-03/learned1-cli/20261107T124318-c4e1889f9f/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-04/learned1-cli/20261107T124452-2012436b58/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "ae704c098a85b0c28ce379a54d145ce8cb707fc8",
+          "paths": [
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-01/learned1-cli/20261107T124107-2f00a3c4a7/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-01/learned1-ridge.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-02/learned1-cli/20261107T124227-32ecba3ebd/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-02/learned1-ridge.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-03/learned1-cli/20261107T124318-d6e25e7d83/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-03/learned1-ridge.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-04/learned1-cli/20261107T124452-f6b8b24bc4/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-04/learned1-ridge.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "46c5fd15cee9429f93ee075a7d339f579baed4f3",
+          "paths": [
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-01/learned1-cli/20261107T124107-2f00a3c4a7/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-02/learned1-cli/20261107T124227-32ecba3ebd/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-03/learned1-cli/20261107T124318-d6e25e7d83/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-04/learned1-cli/20261107T124452-f6b8b24bc4/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "a67dac3320741534639b587b46b85ddd6896fef5",
+          "paths": [
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-01/learned3-cli/20261107T124107-361391fab4/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-01/learned3-zero.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-02/learned3-cli/20261107T124228-a70a9a5dd1/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-02/learned3-zero.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-03/learned3-cli/20261107T124318-50f4ffc65e/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-03/learned3-zero.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-04/learned3-cli/20261107T124452-38fce6eb17/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-04/learned3-zero.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "bcd82412d51adc496eb40605c545c7c2ff65323c",
+          "paths": [
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-01/learned3-cli/20261107T124107-361391fab4/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-02/learned3-cli/20261107T124228-a70a9a5dd1/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-03/learned3-cli/20261107T124318-50f4ffc65e/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-04/learned3-cli/20261107T124452-38fce6eb17/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "8025dcb5f5533a28f24fc672236df6f9e692fe35",
+          "paths": [
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-01/learned3-cli/20261107T124107-5ba2c1aede/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-01/learned3-qi.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-02/learned3-cli/20261107T124228-820d64af00/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-02/learned3-qi.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-03/learned3-cli/20261107T124319-2048acb91d/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-03/learned3-qi.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-04/learned3-cli/20261107T124452-d5e9104068/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-04/learned3-qi.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "7d0d4d9a3715637fe70676088aa536127b609b77",
+          "paths": [
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-01/learned3-cli/20261107T124107-5ba2c1aede/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-02/learned3-cli/20261107T124228-820d64af00/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-03/learned3-cli/20261107T124319-2048acb91d/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-04/learned3-cli/20261107T124452-d5e9104068/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "24340e34a626f9872f8362c83e0d1e25fd43a3de",
+          "paths": [
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-01/learned3-cli/20261107T124107-ea338bbff4/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-01/learned3-ridge.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-02/learned3-cli/20261107T124228-7474957c04/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-02/learned3-ridge.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-03/learned3-cli/20261107T124319-32ddeeb47b/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-03/learned3-ridge.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-04/learned3-cli/20261107T124452-a076aacb43/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-04/learned3-ridge.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "850d6c6a94c389e6aa9a5bfe9dea6401885cf058",
+          "paths": [
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-01/learned3-cli/20261107T124107-ea338bbff4/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-02/learned3-cli/20261107T124228-7474957c04/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-03/learned3-cli/20261107T124319-32ddeeb47b/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-04/learned3-cli/20261107T124452-a076aacb43/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "b653079d6d71a4ef879f0ca2cf6dc5233731f8ca",
+          "paths": [
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-01/qas-cli/20261107T124108-053bc90dfc/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-02/qas-cli/20261107T124228-92f305f201/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-03/qas-cli/20261107T124319-6293adf2e9/source.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-04/qas-cli/20261107T124453-1759bd7a9d/source.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "46544f39624808587644d83f4d1c96934f6c4e1d",
+          "paths": [
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-01/qas-cli/20261107T124108-053bc90dfc/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-02/qas-cli/20261107T124228-92f305f201/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-03/qas-cli/20261107T124319-6293adf2e9/strategy.py",
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-04/qas-cli/20261107T124453-1759bd7a9d/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "42fea9c0b49d4a2fc6838e07f4ae2110a97ff259",
+          "paths": [
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-04/inventory-cli/20261107T124453-cc7e22adc5/source.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "6e39cd0812176e6d76dbe05f45312a5bd2791308",
+          "paths": [
+            "experiments/r0-20261107-123500z-integration-artifacts/evidence/technical-04/inventory-cli/20261107T124453-cc7e22adc5/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        }
+      ],
+      "classification": "historical-playground; dataset/access not reassessed",
+      "new_measurement_status": "not performed; user requested finish existing audit only",
+      "source_blob_count": 26,
+      "top_level_strategy_paths": [
+        "experiments/r0-20261107-123500z-integration-artifacts/fallback.py"
+      ]
+    },
+    {
+      "id": "r0-20261107-123500z-linear-l1-alpha",
+      "owning_refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107"
+      ],
+      "report_versions": [
+        {
+          "git_blob": "5d47e6741e54ac6ac0698f4b69a0dda80f78e7a4",
+          "path": "experiments/r0-20261107-123500z-linear-l1-alpha/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ],
+          "sha256": "842d4e087fb6ed6d120760107b770d02abfc88c569dee0880f5158e085f622e8",
+          "bytes": 2947
+        }
+      ],
+      "source_versions": [
+        {
+          "git_blob": "5b7129c904ac74ec79f41a5b01aae4ea675090e2",
+          "paths": [
+            "experiments/r0-20261107-123500z-linear-l1-alpha/template.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        }
+      ],
+      "classification": "historical-playground; dataset/access not reassessed",
+      "new_measurement_status": "not performed; user requested finish existing audit only",
+      "source_blob_count": 1,
+      "top_level_strategy_paths": [
+        "experiments/r0-20261107-123500z-linear-l1-alpha/template.py"
+      ]
+    },
+    {
+      "id": "r0-20261107-123500z-mlofi-increment",
+      "owning_refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107"
+      ],
+      "report_versions": [
+        {
+          "git_blob": "476eb42534bafdc0631c3bf3f3895f08c6968938",
+          "path": "experiments/r0-20261107-123500z-mlofi-increment/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ],
+          "sha256": "6820dbee54bebd9e5598ded69845f1864c1d368d3ed2f6d99778ead7feac0ef3",
+          "bytes": 2739
+        }
+      ],
+      "source_versions": [],
+      "classification": "historical-playground; dataset/access not reassessed",
+      "new_measurement_status": "not performed; user requested finish existing audit only",
+      "source_blob_count": 0,
+      "top_level_strategy_paths": []
+    },
+    {
+      "id": "r0-20261107-123500z-qas-alpha-price",
+      "owning_refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107"
+      ],
+      "report_versions": [
+        {
+          "git_blob": "1175b21c48d03ebe16fef8c50364be17f648854b",
+          "path": "experiments/r0-20261107-123500z-qas-alpha-price/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ],
+          "sha256": "7bbad318c0d2c7d7ecc41fae21d770a5345bcea8e259b432e90cadbbf3f33756",
+          "bytes": 2293
+        }
+      ],
+      "source_versions": [
+        {
+          "git_blob": "14f722e8b41fc92639dce214e255b4cc034f7fdc",
+          "paths": [
+            "experiments/r0-20261107-123500z-qas-alpha-price/control.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "b653079d6d71a4ef879f0ca2cf6dc5233731f8ca",
+          "paths": [
+            "experiments/r0-20261107-123500z-qas-alpha-price/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "1707df210b344a77c4d9109f86bb607acea81515",
+          "paths": [
+            "experiments/r0-20261107-123500z-qas-alpha-price/test_contract.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        }
+      ],
+      "classification": "historical-playground; dataset/access not reassessed",
+      "new_measurement_status": "not performed; user requested finish existing audit only",
+      "source_blob_count": 3,
+      "top_level_strategy_paths": [
+        "experiments/r0-20261107-123500z-qas-alpha-price/control.py",
+        "experiments/r0-20261107-123500z-qas-alpha-price/strategy.py"
+      ]
+    },
+    {
+      "id": "r0-20261107-123500z-qas-inventory-price",
+      "owning_refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107"
+      ],
+      "report_versions": [
+        {
+          "git_blob": "59f7e89318e9cae2455333ac6e91d2668821f33c",
+          "path": "experiments/r0-20261107-123500z-qas-inventory-price/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ],
+          "sha256": "c07d668760b98755095ece305c6780cd576b454e063baf917c65ef71840fe2a1",
+          "bytes": 3156
+        }
+      ],
+      "source_versions": [
+        {
+          "git_blob": "42fea9c0b49d4a2fc6838e07f4ae2110a97ff259",
+          "paths": [
+            "experiments/r0-20261107-123500z-qas-inventory-price/control.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "14f722e8b41fc92639dce214e255b4cc034f7fdc",
+          "paths": [
+            "experiments/r0-20261107-123500z-qas-inventory-price/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "1707df210b344a77c4d9109f86bb607acea81515",
+          "paths": [
+            "experiments/r0-20261107-123500z-qas-inventory-price/test_contract.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        }
+      ],
+      "classification": "historical-playground; dataset/access not reassessed",
+      "new_measurement_status": "not performed; user requested finish existing audit only",
+      "source_blob_count": 3,
+      "top_level_strategy_paths": [
+        "experiments/r0-20261107-123500z-qas-inventory-price/control.py",
+        "experiments/r0-20261107-123500z-qas-inventory-price/strategy.py"
+      ]
+    },
+    {
+      "id": "r1-20261107-121554z-pnl-bound",
+      "owning_refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107"
+      ],
+      "report_versions": [
+        {
+          "git_blob": "a724cc07c7910f7bf0d408cdebe648e7405c7c7c",
+          "path": "experiments/r1-20261107-121554z-pnl-bound/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ],
+          "sha256": "fc9c0bd7c15f496bf57ca255c2988774611805a89a30f5fb703ee7f688f14f13",
+          "bytes": 5189
+        }
+      ],
+      "source_versions": [],
+      "classification": "offline PnL bound by identifier; economic contents deliberately not inspected; not a causal strategy claim",
+      "new_measurement_status": "not performed; user requested finish existing audit only",
+      "source_blob_count": 0,
+      "top_level_strategy_paths": []
+    },
+    {
+      "id": "r1-20261107-122133z-executable-hindsight",
+      "owning_refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107"
+      ],
+      "report_versions": [
+        {
+          "git_blob": "b7d7a002b605ed447d52ec3f5036fd5e51bc0c09",
+          "path": "experiments/r1-20261107-122133z-executable-hindsight/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ],
+          "sha256": "db629c0593205b6fa30a729317c55e586db283fd80a9dfe6a12ea5953dd5c8c8",
+          "bytes": 5546
+        }
+      ],
+      "source_versions": [
+        {
+          "git_blob": "d26118f69a5eaad8bdebc2966ddec407f44600a7",
+          "paths": [
+            "experiments/r1-20261107-122133z-executable-hindsight/runs/20261107-hindsight-1s-100/source/build_native.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "72f6d51d7137c3b25636f55c3236d6dda9ad0e7f",
+          "paths": [
+            "experiments/r1-20261107-122133z-executable-hindsight/runs/20261107-hindsight-1s-100/source/hindsight_pnl.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "09f1740eb368beeb0f6269514aeed235f16b5927",
+          "paths": [
+            "experiments/r1-20261107-122133z-executable-hindsight/runs/20261107-hindsight-1s-100/source/simulator/__init__.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "ac3533d3d3a2af76fc4ee49a0293122819d19a2d",
+          "paths": [
+            "experiments/r1-20261107-122133z-executable-hindsight/runs/20261107-hindsight-1s-100/source/simulator/_engine_native.pxd"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "22c12937bcff216bcd9269539a1886cc91d22caa",
+          "paths": [
+            "experiments/r1-20261107-122133z-executable-hindsight/runs/20261107-hindsight-1s-100/source/simulator/_engine_native_helpers.pxi"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "791e90253a07b4d6d4a30e87de18861eff0ded2a",
+          "paths": [
+            "experiments/r1-20261107-122133z-executable-hindsight/runs/20261107-hindsight-1s-100/source/simulator/_models_native.pxd"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "c819f6282fb407be0273e50a4c7e7c9b8c10ff68",
+          "paths": [
+            "experiments/r1-20261107-122133z-executable-hindsight/runs/20261107-hindsight-1s-100/source/simulator/_native_manifest.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "fc16036f9f552fc7874f01f89db5d94dde39ea67",
+          "paths": [
+            "experiments/r1-20261107-122133z-executable-hindsight/runs/20261107-hindsight-1s-100/source/simulator/_strategy_native.pyx"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "482f8460cc2548274947770dbe81c4ee36e1ae39",
+          "paths": [
+            "experiments/r1-20261107-122133z-executable-hindsight/runs/20261107-hindsight-1s-100/source/simulator/_trend_native.pyx"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "4b26c060b76a55d493e56b3966242623b4e792ee",
+          "paths": [
+            "experiments/r1-20261107-122133z-executable-hindsight/runs/20261107-hindsight-1s-100/source/simulator/models.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "203b50cb2616117614f078643e03f896227e5626",
+          "paths": [
+            "experiments/r1-20261107-122133z-executable-hindsight/runs/20261107-hindsight-1s-100/source/simulator/native.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "f1be204cf881bf6ce8d1ddf4feb53180168a1cf6",
+          "paths": [
+            "experiments/r1-20261107-122133z-executable-hindsight/runs/20261107-hindsight-1s-100/source/simulator/simulator.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        },
+        {
+          "git_blob": "0024d5c4c6d628dbc9d5eba384202a3a664cb96f",
+          "paths": [
+            "experiments/r1-20261107-122133z-executable-hindsight/runs/20261107-hindsight-1s-100/source/simulator/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/experiments/finalization-09-12-20261107"
+          ]
+        }
+      ],
+      "classification": "full-Round1 hindsight economic access confirmed by historical receipts; see exposure-audit.json",
+      "new_measurement_status": "not performed; user requested finish existing audit only",
+      "source_blob_count": 13,
+      "top_level_strategy_paths": []
+    },
+    {
+      "id": "r1-20261107-125300z-alpha-mm-combos",
+      "owning_refs": [
+        "refs/remotes/origin/HEAD",
+        "refs/remotes/origin/experiments/r1-20261107-125300z-alpha-mm-combos",
+        "refs/remotes/origin/experiments/r1-20261107-125300z-ridge-mid-signal",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-maker-validation-pair",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull",
+        "refs/remotes/origin/main"
+      ],
+      "report_versions": [
+        {
+          "git_blob": "98c0b0410d811c6557ddf5311bada3bd338a8d77",
+          "path": "experiments/r1-20261107-125300z-alpha-mm-combos/README.md",
+          "refs": [
+            "refs/remotes/origin/HEAD",
+            "refs/remotes/origin/main"
+          ],
+          "sha256": "566fd13b7e4925b2f2fb15e82a5b3706d7438bc8ccb686233b036492b738c440",
+          "bytes": 12650
+        },
+        {
+          "git_blob": "ed19a55cc33ed3a514c1e2e2f675d3340a47f7eb",
+          "path": "experiments/r1-20261107-125300z-alpha-mm-combos/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/r1-20261107-125300z-alpha-mm-combos",
+            "refs/remotes/origin/experiments/r1-20261107-131000z-maker-validation-pair",
+            "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull"
+          ],
+          "sha256": "e54743d8130150bc5b294fd087ec09039090d127f66470156024082907e633db",
+          "bytes": 8898
+        },
+        {
+          "git_blob": "d4ec40f2ee8d9d624e04a898c07478b2ed610667",
+          "path": "experiments/r1-20261107-125300z-alpha-mm-combos/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/r1-20261107-125300z-ridge-mid-signal"
+          ],
+          "sha256": "930672cce0b8985e1e15c69ad7bab5a88bc12e839738e3da625b302652cef304",
+          "bytes": 2919
+        }
+      ],
+      "source_versions": [
+        {
+          "git_blob": "4fd3cb6d35e71720ee2031488ac9aad7830ced19",
+          "paths": [
+            "experiments/r1-20261107-125300z-alpha-mm-combos/diagnostics.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/HEAD",
+            "refs/remotes/origin/experiments/r1-20261107-125300z-alpha-mm-combos",
+            "refs/remotes/origin/experiments/r1-20261107-131000z-maker-validation-pair",
+            "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull",
+            "refs/remotes/origin/main"
+          ]
+        },
+        {
+          "git_blob": "d63d9ab4780ba438d3b7efb7ffd349ce98ab089a",
+          "paths": [
+            "experiments/r1-20261107-125300z-alpha-mm-combos/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/HEAD",
+            "refs/remotes/origin/experiments/r1-20261107-125300z-alpha-mm-combos",
+            "refs/remotes/origin/experiments/r1-20261107-131000z-maker-validation-pair",
+            "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull",
+            "refs/remotes/origin/main"
+          ]
+        },
+        {
+          "git_blob": "d31f1611de0541aa933f35bcfe1261844f2e2c53",
+          "paths": [
+            "experiments/r1-20261107-125300z-alpha-mm-combos/strategy_r2.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/HEAD",
+            "refs/remotes/origin/experiments/r1-20261107-125300z-alpha-mm-combos",
+            "refs/remotes/origin/experiments/r1-20261107-131000z-maker-validation-pair",
+            "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull",
+            "refs/remotes/origin/main"
+          ]
+        },
+        {
+          "git_blob": "0e14189ff510d69a9d562273d14f7a2f85f71377",
+          "paths": [
+            "experiments/r1-20261107-125300z-alpha-mm-combos/test_strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/HEAD",
+            "refs/remotes/origin/experiments/r1-20261107-125300z-alpha-mm-combos",
+            "refs/remotes/origin/experiments/r1-20261107-131000z-maker-validation-pair",
+            "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull",
+            "refs/remotes/origin/main"
+          ]
+        }
+      ],
+      "classification": "additional-round1-research; dataset/access not reassessed",
+      "new_measurement_status": "not performed; user requested finish existing audit only",
+      "source_blob_count": 4,
+      "top_level_strategy_paths": [
+        "experiments/r1-20261107-125300z-alpha-mm-combos/strategy.py",
+        "experiments/r1-20261107-125300z-alpha-mm-combos/strategy_r2.py"
+      ]
+    },
+    {
+      "id": "r1-20261107-125300z-ridge-mid-signal",
+      "owning_refs": [
+        "refs/remotes/origin/HEAD",
+        "refs/remotes/origin/experiments/r1-20261107-125300z-alpha-mm-combos",
+        "refs/remotes/origin/experiments/r1-20261107-125300z-ridge-mid-signal",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-maker-validation-pair",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull",
+        "refs/remotes/origin/main"
+      ],
+      "report_versions": [
+        {
+          "git_blob": "927035e29b5c516780959fd0678033c0c1f5dc23",
+          "path": "experiments/r1-20261107-125300z-ridge-mid-signal/README.md",
+          "refs": [
+            "refs/remotes/origin/HEAD",
+            "refs/remotes/origin/main"
+          ],
+          "sha256": "9c848a6ca4fdf7d8a49d165b02f9c0c96f2d9ba5e04a511d4a41b1625e7ee557",
+          "bytes": 6845
+        },
+        {
+          "git_blob": "67472e3e0122012c36a87fa49f9d38fe2b0a3d6f",
+          "path": "experiments/r1-20261107-125300z-ridge-mid-signal/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/r1-20261107-125300z-alpha-mm-combos",
+            "refs/remotes/origin/experiments/r1-20261107-131000z-maker-validation-pair",
+            "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull"
+          ],
+          "sha256": "868be15e15868c9dbefe5a289af22f614c65de5cc403ce7b441e8eca7f8fd08b",
+          "bytes": 6073
+        },
+        {
+          "git_blob": "ca1db51d8a22517dc35258a5cd2ac7bb127d288a",
+          "path": "experiments/r1-20261107-125300z-ridge-mid-signal/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/r1-20261107-125300z-ridge-mid-signal"
+          ],
+          "sha256": "0435fcae7e9af69f4445e9216ed5ffba75d8128533f8219d073501d031f2d4d3",
+          "bytes": 5711
+        }
+      ],
+      "source_versions": [
+        {
+          "git_blob": "a88afdc9aa683f5cff03c0447f9fc9a3b8547670",
+          "paths": [
+            "experiments/r1-20261107-125300z-ridge-mid-signal/features.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/HEAD",
+            "refs/remotes/origin/experiments/r1-20261107-125300z-alpha-mm-combos",
+            "refs/remotes/origin/experiments/r1-20261107-125300z-ridge-mid-signal",
+            "refs/remotes/origin/experiments/r1-20261107-131000z-maker-validation-pair",
+            "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull",
+            "refs/remotes/origin/main"
+          ]
+        },
+        {
+          "git_blob": "5e32041dee319c7ba7557bd319df36a385baa880",
+          "paths": [
+            "experiments/r1-20261107-125300z-ridge-mid-signal/fit.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/HEAD",
+            "refs/remotes/origin/experiments/r1-20261107-125300z-alpha-mm-combos",
+            "refs/remotes/origin/experiments/r1-20261107-125300z-ridge-mid-signal",
+            "refs/remotes/origin/experiments/r1-20261107-131000z-maker-validation-pair",
+            "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull",
+            "refs/remotes/origin/main"
+          ]
+        },
+        {
+          "git_blob": "22dba90d3787b2fa76b22da15640d582b78138be",
+          "paths": [
+            "experiments/r1-20261107-125300z-ridge-mid-signal/record.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/HEAD",
+            "refs/remotes/origin/experiments/r1-20261107-125300z-alpha-mm-combos",
+            "refs/remotes/origin/experiments/r1-20261107-125300z-ridge-mid-signal",
+            "refs/remotes/origin/experiments/r1-20261107-131000z-maker-validation-pair",
+            "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull",
+            "refs/remotes/origin/main"
+          ]
+        },
+        {
+          "git_blob": "02753faa4dd808a1469979d15103750d48a61fcd",
+          "paths": [
+            "experiments/r1-20261107-125300z-ridge-mid-signal/test_features.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/HEAD",
+            "refs/remotes/origin/experiments/r1-20261107-125300z-alpha-mm-combos",
+            "refs/remotes/origin/experiments/r1-20261107-125300z-ridge-mid-signal",
+            "refs/remotes/origin/experiments/r1-20261107-131000z-maker-validation-pair",
+            "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull",
+            "refs/remotes/origin/main"
+          ]
+        }
+      ],
+      "classification": "additional-round1-research; dataset/access not reassessed",
+      "new_measurement_status": "not performed; user requested finish existing audit only",
+      "source_blob_count": 4,
+      "top_level_strategy_paths": []
+    },
+    {
+      "id": "r1-20261107-130600z-queue-mm",
+      "owning_refs": [
+        "refs/remotes/origin/HEAD",
+        "refs/remotes/origin/experiments/r1-20261107-130600z-queue-mm",
+        "refs/remotes/origin/main"
+      ],
+      "report_versions": [
+        {
+          "git_blob": "d18b539170d899e8b982b6d1f37a79694fe2af6e",
+          "path": "experiments/r1-20261107-130600z-queue-mm/README.md",
+          "refs": [
+            "refs/remotes/origin/HEAD",
+            "refs/remotes/origin/main"
+          ],
+          "sha256": "2c63060988ac9f2701b0a1f331d589f66100e9313ead16343577f458f0585bfa",
+          "bytes": 8679
+        },
+        {
+          "git_blob": "58e075a9da15af60445952dde31c9835aad0aadc",
+          "path": "experiments/r1-20261107-130600z-queue-mm/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/r1-20261107-130600z-queue-mm"
+          ],
+          "sha256": "a3050304d1f72bf4fb808a541b33719d167aac12426c5b1016ebf21bdc3ccd79",
+          "bytes": 7914
+        }
+      ],
+      "source_versions": [
+        {
+          "git_blob": "45d7f56f39546b77ef743d0791ce3078c8e76d29",
+          "paths": [
+            "experiments/r1-20261107-130600z-queue-mm/research/baseline_imm.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/HEAD",
+            "refs/remotes/origin/experiments/r1-20261107-130600z-queue-mm",
+            "refs/remotes/origin/main"
+          ]
+        },
+        {
+          "git_blob": "ad4aced8a3f0acc834902a3484125fae5d6ef7ff",
+          "paths": [
+            "experiments/r1-20261107-130600z-queue-mm/research/baseline_imm_v2.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/HEAD",
+            "refs/remotes/origin/experiments/r1-20261107-130600z-queue-mm",
+            "refs/remotes/origin/main"
+          ]
+        },
+        {
+          "git_blob": "5fe812d654c8d8c6f9d467306234f4cf1f2f0b9a",
+          "paths": [
+            "experiments/r1-20261107-130600z-queue-mm/research/diag.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/HEAD",
+            "refs/remotes/origin/experiments/r1-20261107-130600z-queue-mm",
+            "refs/remotes/origin/main"
+          ]
+        },
+        {
+          "git_blob": "eced826067211fd2bedf5d4887e400781a88b30b",
+          "paths": [
+            "experiments/r1-20261107-130600z-queue-mm/research/fair_features.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/HEAD",
+            "refs/remotes/origin/experiments/r1-20261107-130600z-queue-mm",
+            "refs/remotes/origin/main"
+          ]
+        },
+        {
+          "git_blob": "f7904e8816522a350040e459e0501ee5d28cd5e3",
+          "paths": [
+            "experiments/r1-20261107-130600z-queue-mm/research/harness.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/HEAD",
+            "refs/remotes/origin/experiments/r1-20261107-130600z-queue-mm",
+            "refs/remotes/origin/main"
+          ]
+        },
+        {
+          "git_blob": "f731542e65c97b71897800d4bde6e1eb0933c151",
+          "paths": [
+            "experiments/r1-20261107-130600z-queue-mm/research/markouts.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/HEAD",
+            "refs/remotes/origin/experiments/r1-20261107-130600z-queue-mm",
+            "refs/remotes/origin/main"
+          ]
+        },
+        {
+          "git_blob": "4ce3743462c79f710e77b9de21e8825b05c21075",
+          "paths": [
+            "experiments/r1-20261107-130600z-queue-mm/research/pinned.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/HEAD",
+            "refs/remotes/origin/experiments/r1-20261107-130600z-queue-mm",
+            "refs/remotes/origin/main"
+          ]
+        },
+        {
+          "git_blob": "fe7ec28a70d28fde5cc78bf5c236f77990d2a26b",
+          "paths": [
+            "experiments/r1-20261107-130600z-queue-mm/research/qmm.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/HEAD",
+            "refs/remotes/origin/experiments/r1-20261107-130600z-queue-mm",
+            "refs/remotes/origin/main"
+          ]
+        },
+        {
+          "git_blob": "a575aefe7fefba0446ce87601dce7449b5baf683",
+          "paths": [
+            "experiments/r1-20261107-130600z-queue-mm/research/reconstruct.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/HEAD",
+            "refs/remotes/origin/experiments/r1-20261107-130600z-queue-mm",
+            "refs/remotes/origin/main"
+          ]
+        },
+        {
+          "git_blob": "79f7020cd4acd20e04a4164a7eb8a9fa33150b4c",
+          "paths": [
+            "experiments/r1-20261107-130600z-queue-mm/research/sweep.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/HEAD",
+            "refs/remotes/origin/experiments/r1-20261107-130600z-queue-mm",
+            "refs/remotes/origin/main"
+          ]
+        },
+        {
+          "git_blob": "4c9bed6660f47d7890407961080cc3b4c90ada84",
+          "paths": [
+            "experiments/r1-20261107-130600z-queue-mm/research/test_queue_mm.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/HEAD",
+            "refs/remotes/origin/experiments/r1-20261107-130600z-queue-mm",
+            "refs/remotes/origin/main"
+          ]
+        },
+        {
+          "git_blob": "5cae107758bd479b6ee9d7461c3f408a792ca5bf",
+          "paths": [
+            "experiments/r1-20261107-130600z-queue-mm/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/HEAD",
+            "refs/remotes/origin/experiments/r1-20261107-130600z-queue-mm",
+            "refs/remotes/origin/main"
+          ]
+        }
+      ],
+      "classification": "additional-round1-research; dataset/access not reassessed",
+      "new_measurement_status": "not performed; user requested finish existing audit only",
+      "source_blob_count": 12,
+      "top_level_strategy_paths": [
+        "experiments/r1-20261107-130600z-queue-mm/strategy.py"
+      ]
+    },
+    {
+      "id": "r1-20261107-131000z-improve-ablation",
+      "owning_refs": [
+        "refs/remotes/origin/HEAD",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-maker-validation-pair",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull",
+        "refs/remotes/origin/main"
+      ],
+      "report_versions": [
+        {
+          "git_blob": "ccb2917b3f88e9ec2c335b957f7f4f0aa6e0ee1b",
+          "path": "experiments/r1-20261107-131000z-improve-ablation/README.md",
+          "refs": [
+            "refs/remotes/origin/HEAD",
+            "refs/remotes/origin/main"
+          ],
+          "sha256": "85b26e35619ad378c2538ee30a6068d0814781d5fbd93cedb056cd28f31f9f12",
+          "bytes": 3323
+        },
+        {
+          "git_blob": "20f450a1ba99ee4b7a31ef9dc3f2b32a5501ad32",
+          "path": "experiments/r1-20261107-131000z-improve-ablation/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/r1-20261107-131000z-maker-validation-pair"
+          ],
+          "sha256": "d9ad16d69ee933f9b1dee6a5028c54a6de110e1c7a59675588f1643cfd7268d3",
+          "bytes": 1291
+        },
+        {
+          "git_blob": "8a8b80bd062a2224f803f895189a9b64c8a256ef",
+          "path": "experiments/r1-20261107-131000z-improve-ablation/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull"
+          ],
+          "sha256": "9ed9fd0340e5c730881cb97256e59bd1f8b5aba5ef220b4fd4db23fd5172d4f6",
+          "bytes": 2317
+        }
+      ],
+      "source_versions": [],
+      "classification": "additional-round1-research; dataset/access not reassessed",
+      "new_measurement_status": "not performed; user requested finish existing audit only",
+      "source_blob_count": 0,
+      "top_level_strategy_paths": []
+    },
+    {
+      "id": "r1-20261107-131000z-maker-validation-pair",
+      "owning_refs": [
+        "refs/remotes/origin/HEAD",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-maker-validation-pair",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull",
+        "refs/remotes/origin/main"
+      ],
+      "report_versions": [
+        {
+          "git_blob": "eea00051f3c5079bbdb6889e6da79b513c143222",
+          "path": "experiments/r1-20261107-131000z-maker-validation-pair/README.md",
+          "refs": [
+            "refs/remotes/origin/HEAD",
+            "refs/remotes/origin/main"
+          ],
+          "sha256": "036307585d17b3f3f114dcc3fa53681f85860c99961b1db75d0970406a20f8e8",
+          "bytes": 4569
+        },
+        {
+          "git_blob": "f30290807cc107fbedc0e07f17fb6bb1c7043954",
+          "path": "experiments/r1-20261107-131000z-maker-validation-pair/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/r1-20261107-131000z-maker-validation-pair"
+          ],
+          "sha256": "6aaccb599bc36be7eeaeb5e4e10412fdea3efca45540a0d84569f70329b1aaf7",
+          "bytes": 3382
+        },
+        {
+          "git_blob": "7ab4b92ca9d36ce89b22f1676dd6f30200615f81",
+          "path": "experiments/r1-20261107-131000z-maker-validation-pair/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull"
+          ],
+          "sha256": "86c541186bee540e1ce5e0c6bcc272c1af21eadc0ed920090ada8f6026cd9cd7",
+          "bytes": 1673
+        }
+      ],
+      "source_versions": [
+        {
+          "git_blob": "4fd3cb6d35e71720ee2031488ac9aad7830ced19",
+          "paths": [
+            "experiments/r1-20261107-131000z-maker-validation-pair/diagnostics.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/HEAD",
+            "refs/remotes/origin/experiments/r1-20261107-131000z-maker-validation-pair",
+            "refs/remotes/origin/main"
+          ]
+        }
+      ],
+      "classification": "additional-round1-research; dataset/access not reassessed",
+      "new_measurement_status": "not performed; user requested finish existing audit only",
+      "source_blob_count": 1,
+      "top_level_strategy_paths": []
+    },
+    {
+      "id": "r1-20261107-131000z-modify-shrink-pull",
+      "owning_refs": [
+        "refs/remotes/origin/HEAD",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-maker-validation-pair",
+        "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull",
+        "refs/remotes/origin/main"
+      ],
+      "report_versions": [
+        {
+          "git_blob": "1c70c9f1e2a2bdc9e03d2d1f7bd790a59bdb5408",
+          "path": "experiments/r1-20261107-131000z-modify-shrink-pull/README.md",
+          "refs": [
+            "refs/remotes/origin/HEAD",
+            "refs/remotes/origin/main"
+          ],
+          "sha256": "54066c848cdc132bc8e7b4934e5b879eefe385ea7e5931c53557a6da21736d09",
+          "bytes": 6192
+        },
+        {
+          "git_blob": "e8888eaf8e02220246349dafabeabc2834f9ff25",
+          "path": "experiments/r1-20261107-131000z-modify-shrink-pull/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/r1-20261107-131000z-maker-validation-pair"
+          ],
+          "sha256": "5b26b9c28f348a41ee6f904b9b9fa730aa9d622225f8cc5dc23848cf22b369c7",
+          "bytes": 1800
+        },
+        {
+          "git_blob": "61dc12a6543d28d6b6367c2ea95900b95bf3f191",
+          "path": "experiments/r1-20261107-131000z-modify-shrink-pull/README.md",
+          "refs": [
+            "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull"
+          ],
+          "sha256": "f7f06e0ad44e348401141d4eb3e17777e3c7179a588fba1b0291c260dc38c341",
+          "bytes": 4555
+        }
+      ],
+      "source_versions": [
+        {
+          "git_blob": "4fd3cb6d35e71720ee2031488ac9aad7830ced19",
+          "paths": [
+            "experiments/r1-20261107-131000z-modify-shrink-pull/diagnostics.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/HEAD",
+            "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull",
+            "refs/remotes/origin/main"
+          ]
+        },
+        {
+          "git_blob": "a4541d85fead7a02e4ba21ba13dae9dff2fc4644",
+          "paths": [
+            "experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/HEAD",
+            "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull",
+            "refs/remotes/origin/main"
+          ]
+        },
+        {
+          "git_blob": "8ac81e70e3aa5f1bcc9c467f66d9c73d7da31164",
+          "paths": [
+            "experiments/r1-20261107-131000z-modify-shrink-pull/test_strategy.py"
+          ],
+          "refs": [
+            "refs/remotes/origin/HEAD",
+            "refs/remotes/origin/experiments/r1-20261107-131000z-modify-shrink-pull",
+            "refs/remotes/origin/main"
+          ]
+        }
+      ],
+      "classification": "additional-round1-research; dataset/access not reassessed",
+      "new_measurement_status": "not performed; user requested finish existing audit only",
+      "source_blob_count": 3,
+      "top_level_strategy_paths": [
+        "experiments/r1-20261107-131000z-modify-shrink-pull/strategy.py"
+      ]
+    }
+  ],
+  "archive_policy": "Metadata-only archive preserves owning refs, immutable Git blob IDs and report SHA256 without copying or displaying economic report contents. Git branches remain unchanged."
+}

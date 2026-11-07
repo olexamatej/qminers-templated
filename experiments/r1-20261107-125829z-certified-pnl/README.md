@@ -29,11 +29,15 @@ Samostatná analýza; viz původní předregistrace. Přesný původní postup, 
 
 ## Výsledky a závěr
 
-not run: původní certifikát byl pouze plánovaný. Hlášení o dřívějším full-tape přístupu je rozpor v reportech, nikoli tímto auditem ověřené otevření testu.
+<!-- alignment-evidence:begin -->
+Aktuální společné vyhodnocení 7. 11. 2026; původní hypotéza a všechny historické výsledky zůstávají v nezměněném archivu.
 
-Nový výsledek lze tvrdit až podle dokončeného běhu ve společné evidenci. Zachování původního reportu není potvrzením jeho závěrů. Nezměřené nebo neaplikovatelné položky se nedoplňují odhadem.
+**not performed**: kompletní proveditelná implementace této otázky není doložena. Původní koncept je zachován v [původní předregistraci](archive/20261107-before-alignment.md). Audit nepřidává smyšlený run, PnL ani certifikát.
 
-- Oracle/upper bound není kauzálně realizovatelná strategie. Tvrzení o dřívější expozici nelze změnou formátu ani opakováním train odstranit.
+Historický full-Round1 přístup z c7aeb3f je nyní doložen shodným hash datasetu a posledním zpracovaným časem na konci celé pásky; původní prohlášení uninspected není týmovou unseen garancí. Audit nečetl ekonomické výsledky testu. Důkaz: [audit historické expozice](../../research/experiment_alignment_20261107/EXPOSURE_AUDIT.cs.md) a [metadata/source receipt](../../research/experiment_alignment_20261107/exposure-audit.json).
+
+Společné podmínky, definice metrik a omezení: [úplný audit](../../research/experiment_alignment_20261107/REPORT.cs.md). Train evidence není unseen výhoda, významnost ani nové povýšení.
+<!-- alignment-evidence:end -->
 
 ## Historie a důkazy
 
