@@ -54,3 +54,5 @@ Scope: spoločný evaluátor/CLI, samostatný observer, compatibility source che
 [Initial remote attempts](remote-runs-initial.json), [compatible comparison](compare-initial.json). All five result.json and pnl.csv files are identical off/on. Tail criterion is met in 5/5 folds (matured tail samples 514/739/646/439/461). However, schema-v1 `gate_switches` counts **every continuous expert_weight change**, not discrete state transitions. Preserve those values as weight updates only; do not relabel them as discrete expert switches.
 
 Correct observer schema to separately report weight updates and transitions among exact weight regions 0 / (0,1) / 1. Registered repair budget: one new off and one new on five-fold remote batch on identical source and plan; no strategy tuning or expanded score interval. These add two attempts to the original budget, for four batches total. Current trading parent remains original HB8. Attribution LufyCZ / gpt-6-astra / xhigh.
+
+Repair also includes two frozen first-score-window full-log diagnostic replays (off/on), committed before execution, to verify orders/trades byte-for-byte. No additional score interval or strategy tuning.

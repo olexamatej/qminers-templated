@@ -58,3 +58,19 @@ class ForecastTests(unittest.TestCase):
         self.assertEqual(result['overall']['tail']['count'], 0)
         self.assertIsNone(result['overall']['tail']['mean_signed_move'])
         self.assertEqual(result['blocks_300s']['4']['score_interval_us'], [1350000041, 1500000000])
+
+    def test_continuous_weight_changes_are_not_all_region_transitions(self):
+        s = load_strategy_from_file(PATH)
+        original = s._features
+        weights = iter([0, .2, .4, 1, .8, 0])
+        def controlled(*args):
+            value = original(*args)
+            s.expert_weight = next(weights)
+            return value
+        s._features = controlled
+        observer = ForecastObserver(s, (0, 2000000))
+        for i in range(6):
+            features(s, i * 100000, 100)
+        result = observer.result()['overall']
+        self.assertEqual(result['gate_weight_updates'], 5)
+        self.assertEqual(result['gate_region_transitions'], 4)

@@ -27,7 +27,10 @@ class ForecastObserver:
             block = self._block(now)
             gate = strategy.expert_weight
             if self.previous_gate is not None and gate != self.previous_gate:
-                block['switches'] += 1
+                block['weight_updates'] += 1
+                before = 0 if self.previous_gate == 0 else (2 if self.previous_gate == 1 else 1)
+                after = 0 if gate == 0 else (2 if gate == 1 else 1)
+                block['region_transitions'] += before != after
             self.previous_gate = gate
             if now >= self.next_sample_us:
                 x = strategy.feature_x
@@ -60,7 +63,7 @@ class ForecastObserver:
         strategy._features, strategy._take = on_features, on_take
 
     def _block(self, now):
-        return self.blocks.setdefault(now // 300000000, {'values': [], 'labels': [], 'switches': 0, 'takes': 0})
+        return self.blocks.setdefault(now // 300000000, {'values': [], 'labels': [], 'weight_updates': 0, 'region_transitions': 0, 'takes': 0})
 
     def _mature(self, now):
         while self.starts and self.starts[0][0] < now:
@@ -72,7 +75,7 @@ class ForecastObserver:
             self.blocks[row[2]]['labels'].append([row[3], self.previous_mid - row[4]])
 
     @staticmethod
-    def _summary(values, labels, switches, takes, seconds):
+    def _summary(values, labels, weight_updates, region_transitions, takes, seconds):
         x = np.asarray(values, dtype=float).reshape(-1, len(FIELDS))
         metrics = {name: {'mean': float(x[:, i].mean()), 'sd': float(x[:, i].std()),
                           'p95_abs': float(np.quantile(abs(x[:, i]), .95)),
@@ -90,25 +93,28 @@ class ForecastObserver:
             matured.update(mean_move=float(y[:, 1].mean()), mse=float(np.mean((y[:, 0] - y[:, 1]) ** 2)),
                            slope_through_origin=float(np.sum(y[:, 0] * y[:, 1]) / denom) if denom else None)
         return {'sample_count': len(x), 'score_seconds': seconds, 'moments': metrics, 'labels': matured,
-                'tail': tail_metrics, 'gate_switches': switches, 'take_requests': takes,
+                'tail': tail_metrics, 'gate_weight_updates': weight_updates, 'gate_region_transitions': region_transitions, 'take_requests': takes,
                 'takes_per_hour': takes * 3600 / seconds if seconds else None}
 
     def result(self):
         blocks = {}
         values, labels = [], []
-        switches = takes = 0
+        weight_updates = region_transitions = takes = 0
         for number, block in sorted(self.blocks.items()):
             lo, hi = max(self.interval[0], number * 300000000), min(self.interval[1], (number + 1) * 300000000)
-            blocks[str(number)] = {**self._summary(block['values'], block['labels'], block['switches'],
-                                                   block['takes'], (hi - lo) / 1000000),
+            blocks[str(number)] = {**self._summary(block['values'], block['labels'], block['weight_updates'],
+                                                   block['region_transitions'], block['takes'], (hi - lo) / 1000000),
                                    'score_interval_us': [lo, hi]}
             values.extend(block['values']); labels.extend(block['labels'])
-            switches += block['switches']; takes += block['takes']
-        return {'schema_version': 1, 'overall': self._summary(values, labels, switches, takes,
+            weight_updates += block['weight_updates']
+            region_transitions += block['region_transitions']
+            takes += block['takes']
+        return {'schema_version': 2, 'overall': self._summary(values, labels, weight_updates, region_transitions, takes,
                     (self.interval[1] - self.interval[0]) / 1000000), 'blocks_300s': blocks,
                 'unmatured_labels': len(self.starts) + len(self.ends),
                 'final_expert_losses': [self.strategy.expert_loss0, self.strategy.expert_loss1],
                 'definitions': {
+                    'gate': 'Weight updates count any change; region transitions count changes among exactly 0 / between 0 and 1 / exactly 1.',
                     'sampling': 'First valid callback at least 50000us after previous sample; no backward filling.',
                     'label': 'Last valid market-only mid at t+1005000 minus at t+5000; mature strictly after endpoint.',
                     'tail': 'abs(final prediction)>=0.9; signed move is sign(prediction)*label, not fill markout.',
