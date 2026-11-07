@@ -54,7 +54,7 @@ def main():
             load_strategy_from_file(output)
             generated.append(output)
         compare(planfile,'train',[out/f'learned{levels}-zero.py',out/f'learned{levels}-qi.py',out/f'learned{levels}-ridge.py'],out/f'learned{levels}-cli',True)
-    specs=[('qas','qas-alpha-price',['control.py','strategy.py']),('glft','glft-passive-comparison',['simple.py','control.py','strategy.py']),('integration','integration-artifacts',['fallback.py','candidate.py'])]
+    specs=[('inventory','qas-inventory-price',['control.py','strategy.py']),('qas','qas-alpha-price',['control.py','strategy.py']),('glft','glft-passive-comparison',['simple.py','control.py','strategy.py']),('integration','integration-artifacts',['fallback.py','candidate.py'])]
     artifacts=[]
     for label,name,files in specs:
         d=ROOT/'experiments'/('r0-20261107-123500z-'+name)

@@ -18,8 +18,8 @@ class QASMaker(BaseStrategy):
         self.volatility_widening = False
         self.queue_toxicity = False
         self.speculative_ioc = False
-        self.skew_k1 = .025
-        self.skew_k2 = .120
+        self.skew_k1 = 0.0
+        self.skew_k2 = 0.0
         self.hysteresis = .30
         self.alpha_weight = 0.0
         self.last_signal = 0.0
