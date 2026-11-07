@@ -185,7 +185,7 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [Sweep continuation taker (new strategy)](r2-20261107-201000z-sweep-follow/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [G-style take volume on the R2 reference maker](r2-20261107-201000z-take-engine/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Causal volatility gate on passive quoting](r2-20261107-201000z-vol-gate/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
-| [Volatility-regime momentum taker (new strategy)](r2-20261107-201000z-vol-momentum-taker/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Vol-regime momentum taker](r2-20261107-201000z-vol-momentum-taker/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->
 

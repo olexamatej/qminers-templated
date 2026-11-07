@@ -1,4 +1,4 @@
-# r2-20261107-201000z-vol-momentum-taker — Volatility-regime momentum taker (new strategy)
+# Vol-regime momentum taker
 
 <!-- experiment-catalog:begin -->
 ## Aktuální stav a uložené běhy
@@ -14,38 +14,79 @@ V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Ana
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
 
-| Field | Value |
-| --- | --- |
-| ID / round | r2-20261107-201000z-vol-momentum-taker / 2 |
-| Team member / model / reasoning effort | Padias / metacentrum/nvidia/Qwen3.8-Flash-Next-NVFP4 / medium (pi subagent); registered by claude-opus-5-5 / high |
-| Branch | `experiments/r2-20261107-201000z-vol-momentum-taker` |
-| Created | 2026-11-07 20:10 UTC |
-| Parent | [HB8 parameter retune / R2 reference](../r2-20261107-191000z-hb8-params/README.md); [volatility diagnosis](../r2-20261107-185500z-vol-regime-params/README.md); [ordinary volatility](../r2-20261107-193300z-noncrash-volatility/REPORT.md) |
-| Baseline | [hb5_r2ref.py](../r2-20261107-191000z-hb8-params/hb5_r2ref.py) (HB5 + MAX_POS 50 + PULL_TH 0.6), SHA-256 `b48141d6…5d01`; runner record [20261107T194336961708Z-30d6c3867be7](../runs/20261107T194336961708Z-30d6c3867be7/outcome.json): walk-forward total 32702.87, folds 10965 / −6103 / 3048.87 / 10992 / 13800 |
-| Experimental code | `experiments/r2-20261107-201000z-vol-momentum-taker/strategy.py` on the experiment branch |
-| Decision | pending |
+- Experiment ID: `r2-20261107-201000z-vol-momentum-taker`
+- Branch: `experiments/r2-20261107-201000z-vol-momentum-taker`
+- Status: archived (negative result — taker never beats `hybrid_mm_hb5_r2vol + EDGE2`)
+- Owner: olexamatej + Pi agent (`nvidia/Qwen3.8-Flash-Next-NVFP4`)
 
-New strategy idea, not derived from the HB family (may reuse HB5 parts as an overlay base). One of 16 parallel pi-subagent experiments launched 2026-11-07 20:10 UTC; each develops on its own branch and worktree.
+## 1. Hypothesis and mechanism
 
-## 1. Hypothesis
+**Hypothesis.** In the locked Round 2 train segment, high short-term volatility
+regimes have momentum persistence large enough that paying spread + fees to
+cross the book (aggressive IOC) is profitable, whereas in low-vol regimes the
+same trades lose to spread. A volatility-gated momentum taker should therefore
+beat the low-vol maker baseline in the gate-active intervals without the
+adverse-selection cost in calm intervals.
 
-A standalone strategy that, only in high trailing volatility, follows multi-second midpoint moves confirmed by aggressive flow with IOC entries and trailing-stop exits (|inv| <= 100), and stays flat or makes markets otherwise, earns positive walk-forward PnL and can beat the R2 reference.
+**Mechanism (causal, evaluated on expanding walk-forward).**
+- Vol state: causal trailing realized vol (RMS of 1 s mid changes) over `VOL_WIN` (30 s default).
+- Direction: mid change over `MOM_WIN_S` (2/5/10 s) must be ≥ `ENTRY_TICKS` and be confirmed by the sign of aggressive trade flow (market-order taker-side volume from the trade feed) over the same window (`FLOW_MIN` lots).
+- Entry: IOC at the touch when both conditions hold, adding toward `±POS` (`POS ≤ 100`), only while vol ≥ `VOL_ON`.
+- Exit: trailing stop `TRAIL` ticks from the best exit-side touch since entry, timeout `HOLD_S`, or momentum reversal.
+- No forecast model, no cross-round transfer — pure causal tape reaction.
 
-- Motivation from earlier evidence: IOC takes keep positive 1-30 s markouts in R2; R2 has 3-6x the R1 1 s volatility including a 363-tick crash.
-- Success criterion: walk-forward aggregate PnL above 32702.87 on the identical plan, with at least 4/5 positive folds and total penalty no more than the baseline's + 2000. Report every tested configuration, not only the best.
-- Data: Round 2 `88ff641e…f9f4`, locked train `[67,3600000000)` µs only. Validation and test are not opened by this experiment.
-- Protocol: default expanding walk-forward (5 folds, initial train fraction 0.375, fold plan of the baseline run), `--fit fixed --model-available-us 67` for frozen weights; online learning must be causal and reset per fold. Fast development sweeps use [wf_sweep.py](../r2-20261107-191000z-hb8-params/tools/wf_sweep.py), which reproduces the baseline runner record exactly; the final candidate also gets a runner record.
+## 2. Protocol
 
-## 2. Mechanism
+- Expanding walk-forward, five folds, initial train fraction 0.375 (project default), train-only.
+- Remote (`strategy_r2vol.py` overlays): `qminers-remote-sweep` (per-fold refit), request `20261107T162503423945Z-e2a742243825`, official runner.
+- Local crash/parity checks only (`tools/wf_sweep.py --setattr`, frozen weights): baseline `hybrid_mm_hb5_r2vol` parity 96355 local / 97133 remote; `EDGE2=1.0` 103573 remote.
 
-Proposed, not yet verified.
+## 3. Results and decision
 
-## 3. Results
+### Standalone taker (no maker) — local, frozen weights, best 5-fold totals
 
-not run
+| Config | Total | Note |
+| --- | --- | --- |
+| m10 e6 both-dir | −3 185 | shorts destroy fold 1 (crash fold) |
+| long-only m10 e6 pos100 | +9 520 | |
+| long-only mw5 e4 pos100 | +19 029 | plateau; mw5e4 variants 18.1–19.1k |
+| + trail 2/5 | −2 112 / −350k | tight trail fatal (re-entry churn) |
+| + tp 8/15, hold 90, dir −1 | −789 / +788 / −8 809 / −8 300 | all worse |
 
-## Progress
+Standalone ceiling ≈ 19 k ⇒ cannot beat the 32.7 k (old) or 97.1 k (team) baselines alone ⇒ overlay required.
 
-| UTC | Member / model / effort | Attempt | Result |
-| --- | --- | --- | --- |
-| 2026-11-07 20:10 | Padias / claude-opus-5-5 / high | Registration | not run |
+### Overlay on `hybrid_mm_hb5_r2vol` (team baseline) — remote, per-fold refit
+
+Key controls: parity `TK_ON=0` → **97 133**; `EDGE2=1.0` → **103 573**;
+`VG_NOTAKE` alone (suppress forecast takes while gated) → **89 978** (forecast takes under the gate are worth ≈ +13.6 k, mostly fold 1).
+
+| Variant (all +EDGE2 unless noted) | Remote total | Fold PNLS |
+| --- | --- | --- |
+| taker replaces forecast takes (hold 60 s) | −1 170 … −21 821 (hold 15/60; TK_VOL 0/2.5) | fold 1 −66 k … +11 k |
+| taker replaces takes, hold 45 s | 82 749 | [27083, 11347, 8972, **18580**, 16767] — only fold 3 beats edge2 |
+| taker + trail 5/10 | −140 778 / −140 255 | trailing-stop re-entry churn, fatal |
+| coexistent add-on (takes kept, no hold exit, best size gates) | **102 555** (r-c24) | [29510, 24868, 12121, 17586, 18470] |
+| coexistent add-on (other sizes/windows) | 98 080 – 101 890 | never ≥ 103 573 |
+
+47 taker configs + 3 controls on the official runner (`sweep/tk_stage{1..4}_remote.jsonl`).
+
+**Decision: ARCHIVE (negative result).** The vol-gated momentum taker never
+reaches the team baseline `hybrid_mm_hb5_r2vol + EDGE2=1.0` (103 573). The
+gate regime is already monetized better by the calibrated forecast IOC take;
+raw tape momentum under the gate adds interference (band/room competition with
+takes, crash-regime bounces that mean-revert within the hold window).
+Best taker config (r-c24, `TK_VOL=2.0, TK_ENTRY=6, TK_QUI=30`, no exits) is
+−1 018 vs edge2 with no fold win. Default `TK_ON=0` keeps exact parity.
+One reusable fact: **the gated regime's value is in forecast-driven taking**
+(VG_NOTAKE control) — future taker ideas must be forecast-conditioned, not
+raw-momentum. Trailing stops on 100-lot IOC positions re-enter into the same
+shock and are fatal (−140 k twice).
+
+Ran: Pi agent on `nvidia/Qwen3.8-Flash-Next-NVFP4` (reasoning effort: session default).
+
+## 4. Artifacts
+
+- `strategy.py` — standalone momentum taker (sweep-able constants; local-only).
+- `strategy_r2vol.py` — r2vol + taker overlay behind `TK_*` switches (`TK_ON=0` = exact parity).
+- `overlay.py`, `tools/*` — offline tape analysis + standalone experiments.
+- `sweep/*.jsonl` — all measured configurations (local + remote, incl. failures).
