@@ -1,0 +1,44 @@
+[
+{
+"name": "e2_inc0.2_red0.7",
+"params": {
+"EDGE2": 1.0,
+"PULL_INC_TH": 0.2,
+"PULL_RED_TH": 0.7
+}
+},
+{
+"name": "e2_inc0.4_red0.7",
+"params": {
+"EDGE2": 1.0,
+"PULL_INC_TH": 0.4,
+"PULL_RED_TH": 0.7
+}
+},
+{
+"name": "e2_inc0.5_red0.6",
+"params": {
+"EDGE2": 1.0,
+"PULL_INC_TH": 0.5,
+"PULL_RED_TH": 0.6
+}
+},
+{
+"name": "e2_i40_r60_frac0.8",
+"params": {
+"EDGE2": 1.0,
+"PULL_INC_TH": 0.4,
+"PULL_RED_TH": 0.6,
+"INV_PULL_FRAC": 0.8
+}
+},
+{
+"name": "e2_i20_r70_frac0.8",
+"params": {
+"EDGE2": 1.0,
+"PULL_INC_TH": 0.2,
+"PULL_RED_TH": 0.7,
+"INV_PULL_FRAC": 0.8
+}
+}
+]
