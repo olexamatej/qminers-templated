@@ -68,8 +68,11 @@ class HybridMarketMaker(BaseStrategy):
     TAKE_MAX = 200
     TAKE_COOLDOWN_US = 0
     TAKE_CANCEL = False      # cancel same-side resting quotes to free band for the take
+    TAKE_REDUCE_ONLY = False  # only take when it moves inventory toward zero
+    TAKE_MIN_INV = 0          # ... and only when |inventory| >= this
     PULL_TH = 0.0
     FAIR_K = 0.0
+    INV_SKEW = 0.0            # fair -= INV_SKEW * inventory (ticks per lot)
     USE_QMM_FAIR = True
 
     def __init__(self):
@@ -182,6 +185,8 @@ class HybridMarketMaker(BaseStrategy):
             fair += self.QI_SCALE * adj
         if self.FAIR_K:
             fair += self.FAIR_K * pred
+        if self.INV_SKEW:
+            fair -= self.INV_SKEW * self.inv
 
         edge = self.EDGE if spread == 1 else self.EDGE2
         buy = min(a1 - 1, b1 + self.MAX_IMPROVE, floor(fair - edge))
@@ -200,9 +205,11 @@ class HybridMarketMaker(BaseStrategy):
         if self.inv > self.MAX_POS or -self.inv > self.MAX_POS:
             self._unwind()
         if self.TAKE_TH and self.unwind_id is None and now - self.last_take_us >= self.TAKE_COOLDOWN_US:
-            if pred > self.TAKE_TH:
+            if pred > self.TAKE_TH and (not self.TAKE_REDUCE_ONLY or -self.inv >= self.TAKE_MIN_INV > 0
+                                         or (self.TAKE_MIN_INV == 0 and self.inv < 0)):
                 self._take(1, a1, now)
-            elif pred < -self.TAKE_TH:
+            elif pred < -self.TAKE_TH and (not self.TAKE_REDUCE_ONLY or self.inv >= self.TAKE_MIN_INV > 0
+                                           or (self.TAKE_MIN_INV == 0 and self.inv > 0)):
                 self._take(-1, b1, now)
         self._side(1, buy, b1)
         self._side(-1, sell, a1)
@@ -228,6 +235,8 @@ class HybridMarketMaker(BaseStrategy):
                     o[3] = 2
                     self.n_cancel += 1
         qty = min(self.TAKE_MAX, room)
+        if self.TAKE_REDUCE_ONLY:
+            qty = min(qty, sign * -self.inv)
         if qty < 1:
             return
         oid = self.send_order(OrderRequest(side=_BUY if sign > 0 else _SELL, price=price,
