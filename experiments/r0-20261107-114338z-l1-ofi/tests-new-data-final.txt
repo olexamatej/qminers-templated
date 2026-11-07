@@ -1,0 +1,10 @@
+/home/metju/qminers-templated/.venv/bin/python -m unittest discover -s /tmp/qminers-r0-20261107-114338z-l1-ofi/experiments/r0-20261107-114338z-l1-ofi -p test_new_data.py -v
+test_new_workspace_manifest_and_no_overwrite (test_new_data.NewDataTest.test_new_workspace_manifest_and_no_overwrite) ... ok
+test_short_tape_is_rejected_without_output (test_new_data.NewDataTest.test_short_tape_is_rejected_without_output) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.020s
+
+OK
+
+Exit 0
