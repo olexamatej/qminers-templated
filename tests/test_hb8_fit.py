@@ -98,6 +98,37 @@ class HB8Fit(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'expanding'):
                 hb8.fit(Fold('rolling',1,fold.training,fold.validation), root, root/'bad')
 
+    def test_winsorization_uses_only_eligible_labels_and_keeps_raw_targets(self):
+        rng = np.random.default_rng(88)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            x = rng.normal(size=(400,130))
+            y = rng.normal(size=400)*8
+            ts = 67 + np.arange(400)*50000
+            end = ts + 1005000
+            fold = Fold('expanding',1,((67,15000067),),(15000067,20000067))
+            mask = end < 15000067
+            np.save(root/'features.npy',x)
+            def labels():
+                np.savez(root/'labels.npz',ts=ts,y=y,spread=np.ones(400),
+                    information_start=np.full(400,67),information_end=end,label_available=np.ones(400,dtype=bool))
+            labels()
+            frozen = load_strategy_from_file(PATH)
+            hb8.save(root/'fallback.json',{'ALT_COEF':list(frozen.ALT_COEF),'ALT_COEF_WIDE':list(frozen.ALT_COEF_WIDE)})
+            hb8.save(root/'extraction.json',{'synthetic':True})
+            before = (root/'labels.npz').read_bytes()
+            fitted = hb8.fit(fold,root,root/'fit',hb8.WINSOR_RECIPE)
+            self.assertEqual((root/'labels.npz').read_bytes(),before)
+            clipped=np.clip(y[mask],-4.5,4.5)
+            self.assertEqual(fitted['clipped_labels'],int(np.sum(abs(y[mask])>4.5)))
+            self.assertEqual(fitted['target_mean_removed'],float(clipped.mean()))
+            design=np.column_stack((np.ones(mask.sum()),x[mask,:25]))
+            expected=np.linalg.lstsq(design,clipped-clipped.mean(),rcond=1e-8)[0]
+            np.testing.assert_allclose([fitted['weights']['INTERCEPT'],*fitted['weights']['COEF']],expected)
+            self.assertAlmostEqual(fitted['solvers']['base']['mse_unclipped_target'],float(np.mean((design@expected-y[mask])**2)))
+            y[~mask]=1e9;labels()
+            self.assertEqual(hb8.fit(fold,root,root/'again',hb8.WINSOR_RECIPE),fitted)
+
     def test_native_prefix_extraction_never_places_orders(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

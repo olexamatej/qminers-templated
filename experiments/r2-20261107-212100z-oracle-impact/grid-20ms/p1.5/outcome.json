@@ -1,0 +1,5 @@
+{
+  "status": "interrupted",
+  "reason": "Owned worker interrupted to release retained planner arrays before the 1.5x result completed; resumed as grid-20ms-resume with explicit context/cycle cleanup.",
+  "economic_metrics": null
+}

@@ -1,0 +1,23 @@
+{
+  "weight": 1.25,
+  "result": {
+    "fills": 5444,
+    "traded_volume": 524466,
+    "inventory": 0,
+    "cash": 2116142.0,
+    "mark_price": 9689.0,
+    "breach_penalty": 661727.1299999977,
+    "pnl": 1454414.8700000024,
+    "pnl_se": 178436.01336135963,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 1000
+  },
+  "planning_value": 1751687.0750000374,
+  "schedule_orders": 6705,
+  "strategy_sha256": "e9a1120f8ed78339f1efb41a2557a75ec775e3f2c5041c3661f99419ead6413b",
+  "standalone_exact_parity": true,
+  "elapsed_seconds": 48.345000728964806,
+  "reference_sha256": "ee944b2ec67267c06c89734716814668fdbc873595bb6f5c9beca807f575fcb0"
+}
