@@ -19,6 +19,7 @@ Registrované technické experimenty sú uvedené nižšie. Štartovacie príkla
 
 | ID / report | Metóda a parent / baseline | Vetva / kód | Stav / rozhodnutie | Výsledok a dôkazy | Povýšená stratégia |
 | --- | --- | --- | --- | --- | --- |
+| [r0-20261107-115622z-cost-gated-ioc](r0-20261107-115622z-cost-gated-ioc/README.md) | Plan08 cost-gated IOC; nový kód, QI timing/cost test; baseline no-trade | `experiments/r0-20261107-115622z-cost-gated-ioc` | planned / pending | not run | — |
 | [r0-20261107-114338z-one-lot-passive](r0-20261107-114338z-one-lot-passive/README.md) | One-lot passive; parent/baseline: report | `experiments/r0-20261107-114338z-one-lot-passive` | planned / pending | not run | — |
 | [r0-20261107-114338z-passive-inventory-skew](r0-20261107-114338z-passive-inventory-skew/README.md) | Inventory participation skew; parent/baseline: report | `experiments/r0-20261107-114338z-passive-inventory-skew` | planned / pending | not run | — |
 | [r0-20261107-114338z-qi-withdrawal](r0-20261107-114338z-qi-withdrawal/README.md) | QI filter; parent/baseline: report | `experiments/r0-20261107-114338z-qi-withdrawal` | planned / pending | not run | — |
