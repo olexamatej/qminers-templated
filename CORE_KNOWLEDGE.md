@@ -1,6 +1,8 @@
-# Qminers Arena — core znalosti (HIGH PRIORITY)
+# Qminers Arena — CORE KNOWLEDGE and Deep Research Brief
 
-Číst před vývojem, experimentem a submission. Jen zásadní soutěžní pravidla a skutečný kontrakt tohoto repozitáře. Obecná kvantová rešerše zůstává v `my-quant`; tento dokument je primární rozcestník pro aktuální hackathon.
+Standalone context for a person or research model: data, simulator, strategy API, evaluation, rules, and research questions. The entire document can be shared without the other files; links provide access to supporting details. Read before development, experiments, or submission.
+
+**Verified on November 7, 2026 against revision `d489cd6152e4f4fc395faef66dcad295ed887d8b`.** The data profile applies only to the stated SHA-256. This document provides context and a proposed research workflow; it does not report a proven profitable strategy.
 
 ## Aktualizace dat — 7. 11. 2026, commit 13bf260
 
@@ -8,113 +10,420 @@
 - Není to původní syntetický starter s 53 758 řádky. Zdroj stažení, round a reálný/generovaný původ nového souboru nejsou v commitu doložené; **neodvozovat je z názvu sample**. Starý README popis a staré audit/split manifesty platí pro původní hash.
 - [Recheck nových dat](research/data_recheck_20261107/REPORT.cs.md) a [HTML](research/data_recheck_20261107/overview.html) ověřují matching proti lokálnímu enginu. Pevná trendová sonda při 5 ms ztrácí ve všech časových blocích; výsledky původního starteru nelze přenášet. Jde o lokální výzkum, nikoli oficiální pravidla nebo private skóre.
 
-## Zdroje a platnost
+Current locked splits and immutable experiment records: [runner workflow](experiments/WORKFLOW.cs.md). The final block of this already explored tape is `check`, not unseen `test`.
 
-- **[Getting Started, 7. 11. 2026](docs/Algo%20Trade%20Arena%20Getting%20Started.pdf)**: přečten celý text všech 51 slidů; níže jsou odkazy na čísla stran PDF. Soubor z přílohy je totožný s verzí staženou z repozitáře (SHA-256 `e0c145376b08d27b3185b406d3d6014bd433d3c8aeb73e918b525ec7743634d8`).
-- **[Dashboard Info](https://arena.qminers.com/dashboard/info)**: úplný text dodal uživatel 7. 11. 2026; přihlášená stránka nebyla nezávisle ověřena. Zdroj soutěžního scoringu, limitů, historie a harmonogramu.
-- **[README](README.md), [simulátor](simulator/simulator.py), [CLI konfigurace](simulator/main.py), [modely](simulator/models.py), [submit CLI](submit_strategy.py)**: ověřeno čtením zdrojů na commitu `3414b72` po fetch + fast-forward dne 7. 11. 2026. Neznamená ověření nasazeného serveru. Rozpory jsou výslovně uvedeny níže.
+## 1. Context at a glance
 
-## Povinné minimum: historie, soukromí, pravidla
+- Trading involves **one anonymized instrument**. We observe orders and trades, without the asset name, fundamentals, or news.
+- Input is a chronological CSV stream of other participants' instructions: **Insert/Cancel**, with integer prices in ticks and integer quantities in lots. It contains neither OHLCV bars nor ready-made book snapshots.
+- The simulator builds an order book with **price-time/FIFO priority**. Our orders join the book and can trade with market orders. The future input stream does not react to us.
+- After each market event, we receive individual orders within **20 ticks on each side**, plus trades since the previous callback. Separate private updates describe our own orders.
+- Send, cancel, and modify all have **5 ms latency**. There are no fees; costs still include the spread, adverse selection, price movement during latency, and inventory markout.
+- **Inventory from −100 to +100 inclusive incurs no penalty.** Outside that band, the penalty is 10 000 monetary units per second. Orders are also checked against a potential position limit of ±1000.
+- The objective for one run is `PnL = cash + markout(inventory) − penalty`. Markout uses available market orders across price levels rather than the midpoint.
+- Public data and public evaluation support development/validation; competition scores come from a **private backtest**. Each round allows 10 submissions, with one evaluation at a time.
+- The current `data/sample.csv.gz` contains **2 000 000 events spanning approximately 95.8 minutes**. The README/PDF description of a synthetic hour with 53 758 rows refers to an older sample; the new file's provenance is undocumented.
 
-- Tým musí mít **privátní Git repo** vytvořené z template, ne veřejný fork. Oficiální starter: <https://github.com/QminersOrg/qminers-algo-arena> (PDF s. 4).
-- Přizvat tým a GitHub účet **`antoninkriz` s Read přístupem**, ideálně před 1. kolem. Nastavení tohoto repa ani pozvánka zde nejsou ověřené.
-- Při aktivní práci **commit nejméně každých 30 minut**, i bez zlepšení. Uložit i neúspěšné experimenty se stručným „co jsme zkusili → výsledek“.
-- **Žádný squash, rebase ani force-push.** Organizátoři kontrolují skutečný průběh výzkumu všech týmů.
-- Užitečné mechanismy zachovat pro další kola za parametrem/flagem; nemazat jen kvůli neúspěchu v jednom kole.
-- Každý tým pracuje samostatně. Nesdílet kód, strategie ani výsledky mezi týmy; nežádat pomoc mimo tým na fórech či v chatech. Dotazy organizátorům přes Discord. **AI asistenti jsou povoleni.** Porušení pravidel nebo pokus obejít sandbox znamená diskvalifikaci.
+## 2. Sources, verification, and scope
 
-## Data a první spuštění
+| Source | Information used | Verification status |
+| --- | --- | --- |
+| [Getting Started PDF](docs/Algo%20Trade%20Arena%20Getting%20Started.pdf) | Setup, CSV, matching, feeds, latency, limits, sandbox, and explorer | Text of all 51 pages reviewed; references use PDF page numbers |
+| `docs/rules.md` (local, untracked summary) | Local summary of PDF restrictions | Reviewed locally; a secondary summary rather than an independent source of rules |
+| [README.md](README.md), [pyproject.toml](pyproject.toml) | CLI, environment, packages, and local knowledge base | Compared with the implementation |
+| [simulator/simulator.py](simulator/simulator.py) | Parser, event loop, book, matching, risk, accounting, and logs | Source reviewed; small probes executed for timing, end-of-tape behavior, and fill counting |
+| [models.py](simulator/models.py), [strategy.py](simulator/strategy.py), [main.py](simulator/main.py) | Data types, public API, loader, and CLI configuration | Sources reviewed |
+| [Strategies](strategies/), [explorer loader](explorer/data/loader.py), [submission CLI](submit_strategy.py) | Baselines, outputs, and submission | Sources reviewed; trend follower bug confirmed with a probe |
+| [Dashboard Info](https://arena.qminers.com/dashboard/info) | History requirements, limits, scoring, and schedule | Carried over from the previous CORE KNOWLEDGE: full text supplied by the user on November 7, 2026; the authenticated page was not independently verified here |
+| [my-quant wiki](https://github.com/olexamatej/my-quant/wiki) | General quantitative research and methodology | Online wiki could not be loaded; local `wiki/index.md`, `agent-interface`, `arena-technical-rules`, `data-and-simulator-selection`, and the Arena entity page were read through `kb.py` |
+
+PDF SHA-256: `e0c145376b08d27b3185b406d3d6014bd433d3c8aeb73e918b525ec7743634d8`.
+
+**Distinguish three layers:** official organizer statements, observed local implementation behavior, and research hypotheses. The PDF states that the simulator is the same as the scoring simulator (p. 5); equivalence with the currently deployed server has not been verified. Small probes do not constitute a comprehensive matching-engine test suite. Existing `tests/test_submit_strategy.py` tests cover the submission CLI with mocked networking, not trading performance or the server sandbox.
+
+## 3. Repository map and reproducible execution
+
+| Path | Purpose |
+| --- | --- |
+| `data/` | Market CSV files; downloaded rounds are git-ignored, while the bundled `sample.csv.gz` is versioned |
+| `strategies/template_strategy.py` | Empty `BaseStrategy` template for a new strategy |
+| `strategies/trend_follower.py` | One-lot IOC baseline driven by signed trade flow; has a known bug, see §12 |
+| `simulator/simulator.py` | `OrderBook`, `ExchangeSimulator`, `SimulationConfig`, parser, and loggers |
+| `simulator/models.py` | `Side`, `OrderType`, request, snapshot, private event, trade, and result |
+| `simulator/main.py` | Loader and CLI with the local competition risk/latency constants |
+| `explorer/` | Dash application for the full logs of one run |
+| `submit_strategy.py` | Uploads one `.py` file and queues an evaluation through the Arena API |
+| `logs/` | Git-ignored results; use a new directory for each experiment |
+
+Python must be **3.13** (`>=3.13,<3.14`). `uv sync` prepares `.venv`. Allowed scientific package versions according to README/pyproject: numpy **2.5.4**, pandas **3.0.6**, scipy **1.18.1**, scikit-learn **1.9.1**. A package installed for the explorer or simulator is not necessarily allowed in a submission.
 
 ```bash
 uv sync
-uv run python -m gzip -d data/sample.csv.gz
-uv run exchange-simulator --strategy strategies/trend_follower.py --backtest data/sample.csv --log-dir logs/sample --progress
-uv run backtest-explorer --log-dir logs/sample
+
+# Preserve the versioned .gz and refuse to overwrite an existing CSV.
+python3 - <<'PY'
+import gzip
+import shutil
+with gzip.open('data/sample.csv.gz', 'rb') as source:
+    with open('data/sample.csv', 'xb') as target:
+        shutil.copyfileobj(source, target)
+PY
+
+# No-trade accounting check; not a proposed competition strategy.
+uv run exchange-simulator --strategy strategies/template_strategy.py \
+  --backtest data/sample.csv --log-dir logs/no_trade_001 --no-logs --progress
+
+# Diagnostic run; account for the trend follower bug when interpreting results.
+uv run exchange-simulator --strategy strategies/trend_follower.py \
+  --backtest data/sample.csv --log-dir logs/trend_diagnostic_001 --progress
+uv run backtest-explorer --log-dir logs/trend_diagnostic_001
 ```
 
-- `uv` zajistí Python 3.13. Simulátor čte **nekomprimovaný CSV**, `.gz` nejdřív rozbalit (PDF s. 6–8).
-- `sample.csv` je **1 syntetická hodina trendujících cen**, 53 758 řádků dle prezentace; slouží k rozběhání kódu. PnL na sample není důkaz fungování na reálných kolech. README výslovně říká, že soutěžní kola jsou zaznamenaná tržní data a vypadají jinak. PDF s. 43 také uvádí sample na webu: původ každého staženého souboru určit zvlášť.
-- Pro každé kolo stáhnout „Download public backtest data“ z dashboardu do `data/`; nezaměňovat s přibaleným sample.
-- `--no-logs` ponechá `result.json` a sekundovou `pnl.csv`, výrazně zrychluje běh. Explorer potřebuje **plné logy**; standardně běží na <http://127.0.0.1:8050> (PDF s. 8, 39–41).
-- Explorer: bid/ask + vlastní fills, synchronizovaný PnL graf, kniha a event log v kliknutém čase. Při propadu PnL kontrolovat fills, následný pohyb ceny a `Add Failed` / `Cancel Failed`.
+These full backtests were not executed as part of this documentation update.
 
-## Kontrakt trhu a strategie
+**Direct engine use requires care:** `SimulationConfig()` defaults to 5 ms/20 ticks, but has no position limits or nonzero penalty configured. The CLI in `main.py` supplies 100/1000/10 000. A custom research harness must explicitly use those values to evaluate the same environment.
 
-**Jeden anonymizovaný instrument**, ceny v celých tickách, objemy v celých lotech. Pevný market tape nereaguje na strategii; vlastní objednávky ale vstupují do stejné knihy a ovlivňují matching (PDF s. 10, 17–19).
+## 4. Exact data format
 
-CSV: `Time,Operation,OrderId,Side,Volume,Price,Lifespan`. `Time` v sekundách, `Operation` = Insert/Cancel, `Side` = B/A (buy/sell), `Lifespan` G = LIMIT, F = IOC. Tape neobsahuje samostatné fill eventy: trades vznikají matchingem.
+### 4.1 CSV schema and parser
 
-- **Price-time priority**: lepší cena první, na stejné ceně FIFO. Fill za cenu odpočívajícího maker orderu.
-- **LIMIT**: zkříží dostupné protější objednávky v limitu; zbytek se zařadí na konec fronty. **IOC**: totéž, ale nevyplněný zbytek se zruší. Agresivně naceněný IOC nahrazuje market order.
-- Market objednávky mohou vyplnit naše objednávky; naše objednávky mezi sebou neobchodují. **Žádné poplatky**, ale crossing spreadu a markout stále stojí peníze (PDF s. 20–28).
-- `send_order`, `cancel_order` i `modify_order` mají **5 ms latenci**. Provedou se před prvním market eventem s časem ≥ odeslání + 5 ms. Skutečné čekání tedy může být delší.
-- Pořadí každého řádku: aktivace splatných vlastních příkazů → market event → `on_order_book_change`. Vlastní fill notifikace se volají synchronně během matchingu (PDF s. 29–32).
-- **Odeslaný cancel ≠ potvrzený cancel.** Objednávka může mezitím dostat fill; inventory počítat z fills, kapacitu i z dosud živých/pending orders.
+Schema example from PDF p. 18; the second row cancels a specific order:
 
-Jedna `.py` strategie, jedna třída odvozená z `BaseStrategy`, konstruktor bez argumentů. Lokální loader při více třídách vybírá první abecedně; spoléhat na to při submission není vhodné.
+```csv
+Time,Operation,OrderId,Side,Volume,Price,Lifespan
+0.003823,Insert,1000001,B,43,9999,G
+0.491183,Cancel,1000001,,,,
+```
 
-| Rozhraní | Význam |
+| Column | Meaning and processing |
 | --- | --- |
-| `on_order_book_change(snapshot, trades)` | Po každém market eventu, aktuální kniha a trades od minula, včetně market–market trades |
-| `snapshot.bids`, `snapshot.asks` | Jednotlivé objednávky, nejlepší ceny první; `.price`, `.quantity`, `.owner` (`market`/`user`) |
-| Public depth | Default **20 ticků od nejlepší ceny na každé straně**, nikoli 20 objednávek nebo 20 obsazených cenových hladin |
-| `Trade.book_side` | Strana pasivního makera: `ask` znamená agresivní nákup (+flow), `bid` agresivní prodej (−flow) |
-| `on_private_order_update(event)` | Jen vlastní orders; order id, status, fill price/quantity a remaining quantity; událost pro každý fill |
-| `send_order(OrderRequest(side, price, quantity, order_type))` | ID vrací hned; akceptace a matching až po latenci |
-| `cancel_order(id)` | Zrušení vlastní resting objednávky po latenci |
-| `modify_order(id, new_quantity)` | Pouze zmenšení vlastní resting objednávky; drží místo ve frontě |
-| `now_us()` | Simulační čas v mikrosekundách |
+| `Time` | Simulation seconds; the parser uses `int(round(float(Time) * 1_000_000))`; internal time is in microseconds |
+| `Operation` | Exactly `Insert` or `Cancel`; any other operation raises an error |
+| `OrderId` | Order ID preserved as a string; **not a trader identity** |
+| `Side` | For Insert, `B` = buy and `A` = sell; ignored for Cancel |
+| `Volume` | For Insert, a positive integer order quantity in lots; not necessarily executed volume |
+| `Price` | For Insert, a positive integer limit price in ticks |
+| `Lifespan` | `F` = IOC, `G` = LIMIT; the implementation also treats a missing column/other value as LIMIT, which does not justify generating nonstandard data |
 
-Stavy: `ACCEPTED`, `PARTIALLY_FILLED`, `FILLED`, `CANCELED`, `MODIFIED`, `REJECTED`. IOC zbytek končí `CANCELED`. Neznámý modify se dle zdroje ignoruje, neplatný cancel se rejectuje. Stav strategie musí zpracovat i neúspěšný příkaz (PDF s. 33–34).
+The headers `Time,Operation,OrderId,Side,Volume,Price` must exist. Cancel requires time, operation, and ID; other fields may be empty. Unknown market Cancel IDs are ignored. The tape has no separate `Modify` or `Trade` rows; trades arise from matching.
 
-## Risk a PnL: dvě různé hranice
+The simulator streams **plain CSV** and preserves row order. It does not automatically sort timestamps or validate whole-file monotonicity. Row order matters for equal timestamps; a public callback follows each row. The strategy callback does not receive raw CSV rows; it receives the resulting book and trades.
 
-Při přijetí příkazu se kontroluje `abs(I + s*(R + q)) > 1000` → **REJECTED**. `I` je podepsaná inventory, `s` +1 buy / −1 sell, `R` vlastní resting quantity na stejné straně, `q` nový objem.
+### 4.2 Current bundled file — measured rather than copied from README
 
-Už při **`abs(I) > 100`** se účtuje **10 000 peněžních jednotek za sekundu** po přesný čas překročení. Přesně ±100 je bez penalizace. Hard limit 1000 není bezpečná obchodní inventory (PDF s. 35).
+The entire gzip CSV was read to inspect its schema and compute the following aggregates. No strategy tuning was performed on it. Any later claim of an unseen holdout must disclose this prior inspection scope.
 
-`PnL = cash + markout(inventory) − breach_penalty`
+| Property of `data/sample.csv.gz` | Observed value |
+| --- | --- |
+| File update | Commit `13bf260` — `chore(data): update sample dataset` |
+| Compressed size | 16 009 314 bytes |
+| Compressed file SHA-256 | `adc91a0e8d02003c421f26b215069a7893f355d5ffc37a408ee6fcee31688b7f` |
+| Data rows excluding header | **2 000 000** |
+| First / last timestamp | `0.027441` / `5749.896405` seconds |
+| Elapsed span | `5749.868964` seconds, approximately **95.8 minutes** |
+| Insert / Cancel | **1 067 532 / 932 468** |
+| Buy / sell Insert | **533 840 / 533 692** |
+| LIMIT (`G`) / IOC (`F`) Insert | **1 033 029 / 34 503** |
+| Minimum/maximum Insert price | **9963 / 10026 ticks**; not the range of executed trade prices |
+| Minimum/maximum Insert quantity | **1 / 21 367 lots**; not available book depth or a recommended order size |
+| Decreasing / adjacent equal timestamps | **0 / 0** in this file |
 
-Markout není midpoint: dlouhou pozici hypoteticky prodá do resting **market bids**, krátkou nakoupí z market asks, od nejlepší ceny hlouběji. Vlastní objednávky se nepočítají. Zbytek nad dostupnou hloubku se ocení poslední swept cenou, při prázdné protistraně poslední trade cenou (zdroj `_mark_out_value`; PDF s. 36 ukazuje sweep příklad).
+The first three actual rows of the current file:
 
-`result.json` obsahuje mimo jiné PnL, cash, inventory, mark price, penalty, traded volume, fills a `pnl_se`. Lokální `pnl_se` je `stdev(sekundových přírůstků PnL)*sqrt(n)`, nikoli důkaz statistické významnosti nebo edge.
+```csv
+Time,Operation,OrderId,Side,Volume,Price,Lifespan
+0.027441,Insert,1000001,A,26,10001,G
+0.030469,Insert,1000002,B,29,9998,G
+0.031217,Insert,1000003,B,25,9999,G
+```
 
-## Submission a vítězství
+**Provenance remains unresolved:** the name `sample`, numeric statistics, and commit message cannot establish whether the data is synthetic, recorded market data, or a particular competition round. README and PDF describe an older synthetic trending hour with 53 758 events. That description must not be transferred to the current file without further evidence. Confirm its origin and any equivalence with the public download with the team/organizers.
 
-- **1 Python soubor ≤1 MiB; 1 CPU, 2 GB RAM, limit 15 minut, bez sítě.**
-- Python 3.13; povolené balíky dle README: numpy 2.5.4, pandas 3.0.6, scipy 1.18.1, scikit-learn 1.9.1. Ze simulátoru jen veřejné `simulator.models` a `simulator.strategy.BaseStrategy`.
-- Statická kontrola zakazuje mj. `os`, `sys`, `io`, `pathlib`, `socket`, `subprocess`, threading/introspection/import mechanismy; `open`, `eval`, `exec`, `getattr`, `type`, dunder atributy a `str.format`. PDF výslovně připouští `__init__`. Příklady nejsou kompletní allowlist (PDF s. 37, Dashboard Info).
-- **10 submissions na kolo**, současně pouze jedna evaluace. Veřejná evaluace běží na stejném public datasetu a ověřuje běh v sandboxu; výsledek soutěže určuje **private backtest** po uzávěrce.
-- Default final je poslední úspěšný submission; do uzávěrky lze vybrat jiný. Neúspěch nepřepíše fungující final. **Výběr final vždy zkontrolovat v dashboardu.**
-- 4 kola s rostoucí obtížností. Po kole se zveřejní private leaderboard; po 4. kole až závěrečné vyhlášení/Discord.
-- Celkové pořadí: **`0.8*z1 + 1.0*z2 + 1.0*z3 + 1.2*z4`**, kde `zr` standardizuje private PnL vzhledem k týmům v daném kole. Týmy s PnL ≤0 nebo bez final se vynechají z výpočtu průměru a odchylky a skórují jako PnL 0. Není tím řečeno, že jejich `z` je 0. Degenerované případy (např. nulová odchylka) dodaný text neřeší.
+For each later round, save a manifest: origin, round, download time, filename, SHA-256 of both `.gz` and decompressed CSV, event count, time range, units, and known transformations. Downloaded data belongs in `data/`, not in the submitted strategy.
 
-### Nově stažené submit CLI
+## 5. How the simulator works
 
-`python3 submit_strategy.py strategies/<strategy>.py` vyžádá token skrytým promptem nebo použije `QMINERS_TOKEN`. Požádá o upload URL, nahraje soubor a založí evaluaci. Token necommitovat. Pokud o něj agent potřebuje požádat, použije soukromý secret nástroj.
+### 5.1 Order book and matching
 
-Zdroj sám neprovádí samostatnou volbu final; serverový default final z Dashboard Info tím není vyvrácen. Při timeoutu nejdřív zkontrolovat dashboard, neopakovat naslepo: může vzniknout duplicitní evaluace. Lokální CLI nekontroluje limit 1 MiB ani neprokazuje průchod sandboxem. **V rámci ingestu nebyl proveden žádný submission.**
+The engine starts with an empty book, zero cash, and zero inventory. Each Insert first attempts to trade as a taker; a LIMIT residual joins the back of its price queue, while an IOC residual is discarded. Buys match asks at `<= limit`; sells match bids at `>= limit`. Best price has priority, with FIFO at the same price. Each match executes at the **resting maker order's price** (PDF pp. 19–28).
 
-## Důležité rozpory a omezení
+A market taker can match both market and user orders. Our taker skips our own opposite-side orders: **self-trading does not occur**. Our resting orders are nevertheless visible in the public snapshot and can affect its best bid/ask. A signal intended to measure exogenous liquidity should deliberately handle `owner == 'market'`; the public depth cutoff may already have hidden some market orders.
 
-1. **Trend follower se může po prvním nevyplněném IOC zaseknout.** PDF s. 49 při `CANCELED`/`REJECTED` nastavuje `_order_in_flight = False` a obrací stranu. `strategies/trend_follower.py` na `3414b72` stranu obrací, ale busy příznak neresetuje. Výsledek uvedený na slidu (PnL 1878, 305 fills) není ověřený výsledek aktuálního souboru. Tento ingest chybu v kódu neopravuje.
-2. PDF zkráceně říká „20 levels“; skutečná konfigurace a feed používají **20 ticků hloubky**. Počet jednotlivých orders může být větší.
-3. PnL je skóre jednoho backtestu (PDF), ale **celkový vítěz se určuje váženými standardizovanými private PnL** (Dashboard Info).
-4. Výzkumné reporty nejsou další oficiální pravidla. Již analyzovaný celý dataset nelze zpětným rozdělením vydávat za zcela neviděný test. Pro trénink/tuning rozdělovat časově a zabránit úniku budoucnosti; konkrétní protokol připravuje samostatný výzkum.
+The prescribed future tape does not change in response to our actions, but the shared book, subsequent fills, and trades can change because we consumed or supplied liquidity. What is absent is **a response by future input participants**, not every effect of our orders. Large sizes can produce unrealistic replay results.
 
-## Harmonogram podle Dashboard Info
+### 5.2 Exact ordering and timing
 
-Časy jsou přepsané ze zdroje; timezone v dodaném textu není uvedena. PDF identifikuje událost jako 7. listopad 2026, IMPAKT, MFF UK Praha.
+For each market row at time `T`:
 
-| Den | Čas | Program |
+1. The engine selects pending send/cancel/modify actions with `ready_at_us <= T`, sorts them by ready time, and executes them. Equal ready times preserve insertion order within the processed batch.
+2. For each pending action, time advances to `max(current_ts_us, ready_at_us)`. Penalties and one-second PnL samples accrue during the advance. Execution uses the book state preceding the next market row.
+3. Time advances to `T`, and the market Insert/Cancel is processed; matching produces trades and immediate private notifications.
+4. `on_order_book_change(snapshot, trades)` is called at `T`, with trades since the previous public callback.
+
+**PDF/README clarification:** although actions are computed while processing the first row after they become due, private events normally carry the **ready time**, not the later row's timestamp. Probe: send at `0 ms`, next row at `6 ms` → ACCEPTED/fill at **5 ms**, public callback at **6 ms**. Between market events, the book has no further external changes. A user-order activation alone does not trigger a public callback.
+
+`on_private_order_update` runs synchronously during matching. Our position state is updated before the next public snapshot. Multiple trades can occur between public callbacks. The API provides no independent timer; regular public decisions cannot be scheduled in the absence of market events.
+
+Actions created by a private callback enter the pending queue for a later activation pass; do not rely on recursive execution within the batch currently being processed.
+
+### 5.3 End of tape and terminal valuation
+
+After the last market row, the engine performs **one more activation pass over all actions pending at that point**, including those due after the tape ends. Additional fills/private callbacks can occur, and internal time can exceed the final row's timestamp. No new public callback follows; chains of actions created by private callbacks at EOF are not guaranteed to complete.
+
+Final inventory is **hypothetically valued**; the engine does not automatically close it with an actual order. Resting orders are not automatically filled by this valuation. `pnl.csv` places final PnL, including this pending-action completion, at the last market row's timestamp so runs on the same tape have matching time coordinates. The final point can therefore include outcomes from actions with later internal timestamps. Evaluate terminal fills and inventory as well as the chart endpoint.
+
+## 6. Strategy API and observability
+
+One `.py` file, one `BaseStrategy` subclass, and a constructor requiring no arguments. Call `super().__init__()` if defining a custom `__init__`. Public interface:
+
+```python
+from simulator.models import (
+    OrderBookSnapshot, OrderRequest, OrderStatus, OrderType,
+    PrivateOrderEvent, Side, Trade,
+)
+from simulator.strategy import BaseStrategy
+
+class MyStrategy(BaseStrategy):
+    def on_order_book_change(self, snapshot: OrderBookSnapshot, trades: list[Trade]) -> None:
+        pass
+
+    def on_private_order_update(self, event: PrivateOrderEvent) -> None:
+        pass
+```
+
+| API / type | Exact meaning |
+| --- | --- |
+| `snapshot.timestamp_us` | Simulation time of the public snapshot |
+| `snapshot.bids`, `snapshot.asks` | **Individual** resting orders, best price first and FIFO within a price; not an aggregated L2 table |
+| `BookOrderView` | `order_id`, `side`, `price`, `quantity` = remaining quantity, `owner` = `market`/`user`; frozen dataclass |
+| Snapshot depth | Prices at a distance **less than 20** from that side's best price; best bid 10000 → visible bid prices 10000 through 9981, excluding 9980 |
+| `Trade` | `timestamp_us`, `price`, `quantity`, `taker_order_id`, `maker_order_id`, `taker_owner`, `maker_owner`, `book_side` |
+| `Trade.book_side` | Passive maker's side: `ask` = aggressive buy, `bid` = aggressive sell; not the taker's side |
+| `self.send_order(request)` | Returns an ID such as `u000000001` immediately; acceptance/fill occurs after latency |
+| `OrderRequest(...)` | Keyword arguments: `side=Side.BUY`, `price=...`, `quantity=...`, `order_type=OrderType.LIMIT` or `IOC`; optional `client_order_id=None` |
+| `self.cancel_order(order_id)` | Cancels our resting order after 5 ms |
+| `self.modify_order(order_id, new_quantity)` | At activation, requires `0 < new_quantity < current remaining`; preserves FIFO and does not change price |
+| `self.now_us()` | Internal time; inside a private callback it may differ from the last public snapshot's time |
+| `PrivateOrderEvent` | `timestamp_us`, `order_id`, `status`, `filled_quantity`, `remaining_quantity`, `fill_price`, `message` |
+
+One or both snapshot sides may be empty. L2 features require summing quantities at the same price. The feed contains no stable participant identities, latent fair value, future rows, or complete book beyond the depth cutoff. An order disappearing from the visible window need not indicate cancellation/fill; it may simply have moved outside the 20-tick range.
+
+Private states:
+
+- `ACCEPTED`: validation passed before matching; **does not mean a fill** or imply that the full quantity will rest.
+- `PARTIALLY_FILLED` / `FILLED`: one notification per match. `filled_quantity` is the quantity of **this match**, not cumulative order volume. Update inventory/cash from these events and the side of the corresponding user order.
+- `CANCELED`: our cancellation or an unfilled IOC residual; `remaining_quantity` reports the canceled residual, not capacity that remains live.
+- `MODIFIED`: confirmed size reduction; release capacity according to the confirmation.
+- `REJECTED`: a rejected new order, cancellation of an already filled order, or invalid modification. A rejected cancel/modify does not itself cancel an existing order.
+- Modifying an unknown/other owner's order produces no private rejection, only a possible `modify_failed` log. Canceling such an ID produces `REJECTED` with a message.
+
+Maintain a map from ID to side, submitted/accepted/remaining quantity, pending cancel/modify, and terminal state. Do not count the same fill twice through private and public feeds. Decide explicitly whether flow features include our own trades; an independent signal can use market–market trades only, with the choice tested through ablation.
+
+## 7. Risk, accounting, and metric definitions
+
+At acceptance, a user order is checked against:
+
+```text
+abs(I + s * (R + q)) > 1000  => REJECTED
+I = signed inventory
+s = +1 for buy, -1 for sell
+R = our resting quantity on the same side
+q = new order quantity
+```
+
+`R` does not include every pending action waiting out latency. An action is checked at activation against current inventory and the resting book. The strategy should conservatively reserve capacity for other in-flight orders and assess buy/sell risk separately. The hard limit of 1000 is not a safe target: penalties start above an absolute position of 100.
+
+```text
+buy fill q @ p:   inventory += q; cash -= q*p
+sell fill q @ p:  inventory -= q; cash += q*p
+penalty = 10000 * integral 1[abs(inventory(t)) > 100] dt_in_seconds
+PnL = cash + markout(inventory) - penalty
+```
+
+Long inventory is marked out against market bids from best price downward; short inventory against market asks upward, including prices **beyond the public 20-tick window**. Our own orders are ignored. Quantity beyond available depth is valued at the last swept price; if the opposite side is empty, the last trade price is used. `PnL = cash + I * mid` does not hold generally.
+
+Example from PDF p. 36: buying 30 lots at 10001 gives cash −300030; liquidation against bids `12@10000 + 10@9999 + 8@9998` yields 299974; PnL before penalties is **−56**. Entry/exit incurs spread and depth costs even without fees.
+
+| Field in `result.json` | Actual meaning |
+| --- | --- |
+| `fills` | Number of **distinct user order IDs with at least one fill**; not the number of matches or round trips |
+| `traded_volume` | Total matched quantity involving our orders; buys and sells count separately |
+| `inventory`, `cash` | Final signed position and cash ledger |
+| `mark_price` | With nonzero inventory, average markout price (`markout / I`); when flat, last trade price or 0, not necessarily mid |
+| `breach_penalty`, `pnl` | Accumulated penalty and net PnL after subtracting it |
+| `pnl_se` | `statistics.stdev(one-second PnL increments) * sqrt(n)`; `None` with fewer than two increments; not a robust correction for autocorrelation/multiple testing |
+| `abs_inventory_q50/q68/q95/q997` | Time-weighted absolute inventory quantiles, not quantiles over callback counts |
+
+Probe: a buy order filled in two matches and a sell order filled in one match produce `fills=2`, not 3. `pnl_se` uses internal one-second samples rather than all exported curve points; the final partial interval can be represented differently. It does not by itself establish a p-value or stable profitability.
+
+## 8. CLI, outputs, and diagnostics
+
+| Option | Purpose |
+| --- | --- |
+| `--strategy`, `--backtest`, `--log-dir` | Required strategy, plain CSV, and output directory paths |
+| `--no-logs` | Disables detailed JSONL/CSV logs; retains **metadata.json, result.json, pnl.csv** |
+| `--public-depth N` | Defaults to 20 ticks; another value changes the environment and must not be assumed available in competition |
+| `--run-log-level info/debug` | Debug adds market/private events and visible public snapshots; substantially larger output |
+| `--progress`, `--progress-fd` | Progress reporting; stderr by default, JSON progress rows outside a terminal |
+
+| Output | Contents |
+| --- | --- |
+| `metadata.json` | Strategy class, data path, latency, limits, penalty rate, trader, and run timestamp |
+| `result.json` | Final metrics defined in §7 |
+| `pnl.csv` | `elapsed_s,pnl`; one-second samples from the first event plus the final point |
+| `events.csv` | `timestamp_us,source,operation,order_id,side,price,quantity`; send/add/cancel/modify and failed actions |
+| `trades.csv` | `timestamp_us,price,taker_side,quantity,taker_order_id,maker_order_id,taker_owner,maker_owner` |
+| `book_deltas.csv` | `timestamp_us,side,price,owner,qty_diff`; quantity changes for book reconstruction |
+| `run.jsonl` | `seq,timestamp_us,kind,payload,level`; scope depends on info/debug |
+
+Side conventions matter: `trades.csv.taker_side=B` corresponds to `Trade.book_side='ask'`, and `A` corresponds to `'bid'`. `book_deltas.csv` is not the original order-level tape. The `events.csv:add` operation is logged when a residual rests in the book, so it alone does not provide a complete ledger of accepted/immediately filled IOC orders. Use private fills/trades and the result.
+
+Detailed logs can occupy hundreds of MB or more. Use `--no-logs` for parameter sweeps; select specific full-log runs for diagnosis. The explorer requires `events.csv`, `trades.csv`, and `book_deltas.csv`. It defaults to `http://127.0.0.1:8050`; change the port with `--port`.
+
+In the explorer, inspect fills against bid/ask, post-fill prices, PnL drops, inventory, and `Add Failed`/`Cancel Failed`. Multiple steps can share a timestamp; a chart alone does not establish the exact decision/fill ordering.
+
+## 9. Competition rules, sandbox, and submission
+
+### History and team
+
+- Use a private repository created from the template, not a public fork (PDF p. 4). Starter: `https://github.com/QminersOrg/qminers-algo-arena`.
+- Invite the team and organizer GitHub account **`antoninkriz` with Read access**, ideally before round 1. Repository settings and the invitation have not been verified here.
+- During active work, commit at least every **30 minutes**, including failed experiments with a short attempt → outcome note. Preserve Git identity and use Conventional Commits.
+- **Never squash, rebase, or force-push research history.** Preserve useful mechanisms behind parameters/flags even after a poor round.
+- Teams work independently; do not share code, strategies, or results across teams or request outside help on forums/chats. Ask organizers on Discord. **AI assistance is allowed.** Research must respect team independence and the prohibition on bypassing the sandbox.
+
+### Runtime and allowed code
+
+- One `.py` file **≤1 MiB**, one `BaseStrategy` subclass, and no additional constructor arguments.
+- **1 CPU, 2 GB RAM, 15-minute limit, no network**, according to the supplied Dashboard Info. Millions of callbacks require bounded buffers rather than unbounded history.
+- Restricted Python 3.13 standard library; numpy/pandas/scipy/scikit-learn at the versions in §3. Simulator imports are limited to public `simulator.models` and `from simulator.strategy import BaseStrategy`.
+- Static checks reject, among other things, `os`, `sys`, `io`, `pathlib`, `socket`, `subprocess`, `threading`, `importlib`, `inspect`, `gc`, system/file/introspection mechanisms, `open`, `eval`, `exec`, `getattr`, `type`, dunder attributes, and `str.format`. PDF p. 37 explicitly permits `__init__`; examples do not constitute a complete allowlist.
+- Restrictions apply to submitted code. Local research scripts can process permitted public data; the final strategy must not read it from files or access future tape. A notebook, external checkpoint, or additional `.py` files are not automatically submitted with the strategy.
+- The local loader imports the module and selects the alphabetically first subclass. **A successful local backtest does not demonstrate server sandbox acceptance.** No complete local sandbox checker has been established here.
+
+### Submission and scoring
+
+- **10 submissions per round**, one evaluation at a time. Public evaluation uses public data; competition scoring uses private data after the deadline.
+- According to the supplied Dashboard Info, the default final is the latest successful submission; a different one can be selected. A failed submission does not replace a successful final. Check the selection in the dashboard.
+- Four progressively harder rounds. Private leaderboards are released after each round, except round 4, which is released at the announcement/on Discord.
+- Supplied overall scoring: **`0.8*z1 + 1.0*z2 + 1.0*z3 + 1.2*z4`**, where `zr` standardizes a round's private PnL across teams. Teams with PnL ≤0 or no final are excluded from mean/deviation estimation and scored as having PnL 0; this **does not imply `z=0`**. The available text does not specify zero-deviation behavior, the standard deviation convention, or tie-break rules.
+
+```bash
+# This command actually submits a strategy and queues an evaluation.
+python3 submit_strategy.py strategies/my_strategy.py
+```
+
+The CLI requests a bearer token through a hidden prompt or uses `QMINERS_TOKEN`: request upload URL → upload exact bytes → queue evaluation. Never commit tokens or include them in a research prompt. The CLI does not independently select the final; this does not contradict the server default. After a timeout, inspect the dashboard before retrying to avoid duplicate evaluations. The CLI does not validate the full sandbox or the 1 MiB limit. **No submission was made while preparing this document.**
+
+## 10. Research workflow for this environment
+
+The following are **proposed experiments**, not organizer rules or demonstrated edges. General theory and broader literature belong in my-quant; this section covers specific implications of the Arena contract.
+
+### 10.1 What can be measured
+
+For a new public file, inspect schema, hash, ordering, duplicate IDs/timestamps, unknown cancels, empty sides, and spread/depth after replay. Measure event rate, quantities, IOC share, volatility changes, and regimes. **Insert counts/prices alone cannot establish fill rates, spreads, or trade returns without matching.**
+
+Snapshots support causal best bid/ask, midpoint, spread, quantity at the best/visible prices, queue imbalance, best-price changes, trade flow, and event intensity. For example, `QI=(Qbid-Qask)/(Qbid+Qask)` when the denominator is nonzero; a candidate weighted midpoint is `(ask*Qbid + bid*Qask)/(Qbid+Qask)`. It is not a guaranteed fair value.
+
+For OFI, define the update rule for changes in both best price and quantity. Book OFI, signed trade volume, and snapshot imbalance are different features. Raw tape is order-level, while the callback delivers a depth-limited snapshot; do not claim complete external cancellation or hidden-queue information from callbacks. An order ID is not a participant ID.
+
+### 10.2 Candidates and deep research questions
+
+| Candidate | What to verify in this Arena | How to identify its contribution |
 | --- | --- | --- |
-| Sobota | 08–09 / 09–09:30 / 09:30–10:30 | Registrace / zahájení / workshop |
-| Sobota | 10:30–12 / 12–13 | Playground / oběd |
-| Sobota | **13–18** | **Kolo 1** |
-| Sobota | 18–19 | Večeře |
-| Sobota → neděle | **19–00** | **Kolo 2** |
-| Neděle | 00–01 | Coffee break |
-| Neděle | **01–06** | **Kolo 3** |
-| Neděle | 06–07 | Snídaně |
-| Neděle | **07–12** | **Kolo 4** |
-| Neděle | 12–13 / 13–14 | Oběd / závěrečné vyhlášení |
+| No-trade | Zero ledger/risk and runtime | Accounting check and minimum baseline |
+| Small passive maker | FIFO fill probability, waiting time, and negative markouts | Same maker without/with signal under the same inventory budget |
+| Inventory-skew maker | Whether adjusting quotes/sizes reduces risk and markout costs | With/without skew; penalty, drawdown, terminal inventory |
+| Imbalance / OFI overlay | Prediction of executable future prices after 5 ms rather than explanation of the current move | Separate QI, book OFI, and trade-flow ablations |
+| Momentum / mean reversion | Edge sign by horizon, volatility, and regime | Simple causal signal and out-of-time results |
+| Cost-gated IOC | Whether movement pays for spread, depth, and price changes during latency | Same signal with IOC, passive execution, and no trading |
+| Simple learned model | Leakage-free features/labels, stability, single-file inference, and runtime | Compare against a simple linear/rule-based baseline, not just in-sample fit |
+
+Do not automatically transfer pairs/baskets/options/conversion strategies: the current environment has one instrument and no such API. Optimize execution-aware net PnL and inventory rather than prediction accuracy or trade counts alone.
+
+### 10.3 Validation without future leakage
+
+1. Declare chronological train/validation/final segments or a walk-forward plan before tuning. Randomly shuffling events is unsuitable for this stateful stream.
+2. **Do not truncate CSV at the validation start without reconstructing the book.** Orders inserted before the boundary may remain live. Replay the prefix to build the book, enabling trading under a predefined protocol; separately define signal warmup and position resets.
+3. The CLI has no `--start/--end` or split scoring. Do not present a complete prefix+validation run as the score of a clean validation window. The harness and boundary accounting still need implementation/verification.
+4. Features at time `t` use only snapshots/trades and user state available then. Forward labels must not cross split boundaries; use an appropriate time gap for overlapping horizons. Fit scalers/parameters on training data only.
+5. Preserve event order and intervals. Define horizons in time: 100 events span different durations across regimes. Account for 5 ms execution latency and empty opposite sides.
+6. Compare identical windows, limits, depth, latency, and terminal protocols. Test size, turnover, and more conservative assumptions; label configuration changes as stress tests.
+7. Record every trial and the number of variants; freeze parameters before the final test. Do not retrospectively label an inspected/tuned segment unseen. The private leaderboard is not an additional free validation loop.
+
+For each result, save the strategy commit/hash, data hash, configuration, split/warmup/end rules, parameters, runtime, outputs, and conclusion including failures. CLI metadata **does not automatically include code/data hashes or research splits**; add them to the manifest.
+
+### 10.4 Required research report
+
+Beyond net PnL, include: comparison with no-trade and simple baselines, results by block, maximum drawdown with the PnL curve's sampling frequency, inventory/time outside limits, penalties, fill/cancel/reject diagnostics, spread at decision/fill time, maker/taker volume, waiting time, and post-fill markouts at multiple defined horizons. Additional metrics require calculation; they are not all in `result.json`.
+
+Separate lifecycle/risk bugs from weak signals, and adverse selection from crossing costs and terminal markout. Report runtime/RAM and verification of the single-file submission. Use primary literature sources and explain how their execution models differ from this Arena. Public/synthetic results do not demonstrate private scores or real-market profitability.
+
+## 11. Using my-quant without conflating simulators
+
+Start at the [my-quant wiki](https://github.com/olexamatej/my-quant/wiki) or its [versioned pages](https://github.com/olexamatej/my-quant/tree/master/wiki). The local checkout is a read-only research resource and requires no server:
+
+```bash
+KB=/home/metju/my-quant  # adjust to the checkout location
+PYTHONDONTWRITEBYTECODE=1 python3 "$KB/kb.py" brief
+PYTHONDONTWRITEBYTECODE=1 python3 "$KB/kb.py" search "queue imbalance" --scope wiki --limit 5
+PYTHONDONTWRITEBYTECODE=1 python3 "$KB/kb.py" read wiki/analyses/model-guide.md --lines 120
+PYTHONDONTWRITEBYTECODE=1 python3 "$KB/kb.py" methods
+```
+
+Use brief → search/read → methods → experiment in Arena. Relevant pages: [agent interface](https://github.com/olexamatej/my-quant/blob/master/wiki/analyses/agent-interface.md), [data/simulator selection](https://github.com/olexamatej/my-quant/blob/master/wiki/analyses/data-and-simulator-selection.md), [technical adaptation](https://github.com/olexamatej/my-quant/blob/master/wiki/analyses/arena-technical-rules.md). Preserve their dates and caveats.
+
+The my-quant lab and mock data use **a different schema and policy API**. They are not Arena CSV, the Arena engine, or a current leaderboard. Do not import my-quant into a submission; implement candidates against this repository's `BaseStrategy` API. Tests and synthetic results establish only what that lab's own contract measures. Do not write experiments or new exports into the read-only my-quant checkout.
+
+## 12. Discrepancies, known bugs, and limitations
+
+| Topic | Source versus observed behavior | Implication |
+| --- | --- | --- |
+| Sample | PDF pp. 7/18/31 and README: synthetic hour, 53 758 events. Current gzip: 2M events, ~95.8 minutes | Do not benchmark against old statistics or slide PnL; new data provenance is unresolved |
+| Stuck trend follower | PDF p. 49 resets `_order_in_flight` on `CANCELED/REJECTED`; local file only flips the side | Can remain busy after the first unfilled/rejected IOC. Confirmed by probe; this documentation update does not fix the code |
+| Slide results | PDF p. 8: 305 fills, PnL 1878 on the old sample | Not a measured result for the current code/data |
+| Depth | PDF p. 15 loosely says “20 levels”; p. 32 and code specify 20 ticks | Do not confuse 20 orders/occupied levels with 20 ticks |
+| Latency timestamp | PDF p. 29 emphasizes the next market event; code timestamps private events at ready time | Use actual callback timestamps and account for EOF completion |
+| Fills | Common “match count” interpretation versus `len(_filled_order_ids)` | Distinguish unique filled orders from match count |
+| Direct engine API | Default `SimulationConfig()` versus CLI configuration | A harness without explicit limits/penalties measures different conditions |
+| Sandbox | Local loader only imports; server imposes additional restrictions | Backtest success does not confirm a valid submission |
+| Older my-quant information | Local Arena entity dated November 2: weights 10/20/30/40 % and unknown technical rules | More recent supplied Dashboard Info specifies 0.8/1/1/1.2 and standardized PnL; code/PDF now describe the mechanics. Older wiki content is not the current specification |
+| Final selection | CLI does not itself select final; Dashboard Info defines a server default | Upload can affect the default final; check dashboard state |
+
+Uncertainty in `pnl_se`, the exogenous future tape, and prior data inspection remain limitations even with positive results. The local wiki was not modified by this update.
+
+## 13. Open questions before strong conclusions
+
+- What is the 2M sample's provenance and relationship to round public data? Do rounds share the instrument/regime or only the API?
+- Does the deployed server match the local revision, especially timestamps, EOF handling, and sandbox behavior?
+- What is the complete allowlist, and what are the exact rules for embedded trained parameters? Do not assume external files/imports are permitted.
+- Which standardization convention, tie-break, and zero-deviation behavior apply? Verify Dashboard Info; it conflicts with the older wiki.
+- Which validation/warmup/end protocol will the team adopt, and what has already been inspected during model selection? Splitting an analyzed file does not create a new unseen test.
+- Are repository privacy and `antoninkriz` Read access actually configured? They are unconfirmed here.
+
+## 14. Prompt to accompany deep research
+
+Use the following block together with the complete document:
+
+> Propose and critically compare a small number of implementable strategies for the Qminers Arena described here. Use the verified data/execution contract, distinguish hypotheses from rules, and support research claims with primary sources. Do not guess missing properties of the data or private server.
+>
+> Account for one anonymized instrument, an order-level Insert/Cancel tape, a public snapshot after every event with a 20-tick depth cutoff, FIFO, 5 ms send/cancel/modify latency, private fills, an exogenous future tape, markout against the market book, and inventory penalties beyond ±100. Examine entry/exit costs, queue position, adverse selection, and EOF handling. Public data is not a private score.
+>
+> Deliver: (1) mechanisms and causal features, (2) profitability and failure conditions, (3) a prioritized experiment/ablation matrix, (4) chronological validation with book reconstruction and leakage prevention, (5) risk management and order lifecycle, (6) metrics and decision criteria, (7) a single-file implementation plan for Python 3.13/1 CPU/2 GB/15 minutes and permitted imports, (8) open questions. Do not treat the buggy trend follower or original sample as evidence of an edge. Do not invent results; identify required data/experiments as next steps.
+
+## 15. Schedule from the supplied Dashboard Info
+
+Times are transcribed from the source; **the supplied text did not specify a timezone**. The PDF identifies the event as November 7, 2026, IMPAKT, MFF UK Prague. This schedule is not a machine-verified current deadline.
+
+| Day | Time | Program |
+| --- | --- | --- |
+| Saturday | 08–09 / 09–09:30 / 09:30–10:30 | Registration / opening / workshop |
+| Saturday | 10:30–12 / 12–13 | Playground / lunch |
+| Saturday | **13–18** | **Round 1** |
+| Saturday | 18–19 | Dinner |
+| Saturday → Sunday | **19–00** | **Round 2** |
+| Sunday | 00–01 | Coffee break |
+| Sunday | **01–06** | **Round 3** |
+| Sunday | 06–07 | Breakfast |
+| Sunday | **07–12** | **Round 4** |
+| Sunday | 12–13 / 13–14 | Lunch / closing announcement |
