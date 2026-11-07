@@ -69,6 +69,13 @@ class MarketMakerParams:
     hard_limit: int = 95
     # Leave a resting quote alone unless its target moved by at least this many ticks.
     requote_ticks: int = 1
+    # Price levels quoted per side, each `quote_size` (inner levels get headroom first),
+    # `level_step` ticks apart.
+    levels: int = 1
+    level_step: int = 1
+    # When |inventory| exceeds `flatten_above`, send an IOC at the opposite touch back to `flatten_to`.
+    flatten_above: int = 1000
+    flatten_to: int = 0
 
 
 @dataclass
@@ -76,6 +83,8 @@ class _OpenOrder:
     side: Side
     price: int
     remaining: int
+    # Quote level it occupies, None for a flattening IOC.
+    level: int | None
     accepted: bool = False
     canceling: bool = False
 
@@ -84,14 +93,15 @@ _SIGN = {Side.BUY: 1, Side.SELL: -1}
 
 
 class MarketMakerStrategy(BaseStrategy):
-    """Quote both sides around a skewed fair value, one working order per side."""
+    """Quote both sides around a skewed fair value, one working order per side and level."""
 
     def __init__(self) -> None:
         super().__init__()
         self.params = MarketMakerParams()
         self._inventory = 0
         self._orders: dict[str, _OpenOrder] = {}
-        self._quote: dict[Side, str | None] = {Side.BUY: None, Side.SELL: None}
+        self._quote: dict[tuple[Side, int], str] = {}
+        self._flatten_id: str | None = None
         self._flow = 0.0
         self._flow_ts_us: int | None = None
 
@@ -118,8 +128,17 @@ class MarketMakerStrategy(BaseStrategy):
         ask_price = max(math.ceil(fair + p.edge), best_ask - p.max_improve, best_bid + 1)
 
         imbalance = (bid_qty - ask_qty) / (bid_qty + ask_qty)
-        self._work_side(Side.BUY, None if imbalance < -p.pull_imbalance else bid_price)
-        self._work_side(Side.SELL, None if imbalance > p.pull_imbalance else ask_price)
+        pull_bid = imbalance < -p.pull_imbalance
+        pull_ask = imbalance > p.pull_imbalance
+        for level in range(p.levels):
+            offset = level * p.level_step
+            self._work_quote(Side.BUY, level, None if pull_bid else bid_price - offset)
+            self._work_quote(Side.SELL, level, None if pull_ask else ask_price + offset)
+
+        if abs(self._inventory) > p.flatten_above and self._flatten_id is None:
+            side = Side.SELL if self._inventory > 0 else Side.BUY
+            price = best_bid if side is Side.SELL else best_ask
+            self._flatten_id = self._send(side, price, abs(self._inventory) - p.flatten_to, None)
 
     def on_private_order_update(self, event: PrivateOrderEvent) -> None:
         """Track inventory from fills and forget orders once they are done."""
@@ -144,9 +163,9 @@ class MarketMakerStrategy(BaseStrategy):
             else:
                 order.canceling = False
 
-    def _work_side(self, side: Side, target: int | None) -> None:
-        """Keep one quote on `side` at `target` (None: no quote): cancel a stale one, or place a new one if allowed."""
-        order_id = self._quote[side]
+    def _work_quote(self, side: Side, level: int, target: int | None) -> None:
+        """Keep one quote per side and level at `target` (None: none): cancel a stale one, or place a new one if allowed."""
+        order_id = self._quote.get((side, level))
         if order_id is not None:
             order = self._orders[order_id]
             stale = target is None or abs(order.price - target) >= self.params.requote_ticks
@@ -160,7 +179,7 @@ class MarketMakerStrategy(BaseStrategy):
         size = self._allowed_size(side)
         if size <= 0:
             return
-        self._quote[side] = self._send(side, target, size)
+        self._quote[(side, level)] = self._send(side, target, size, level)
 
     def _allowed_size(self, side: Side) -> int:
         """Largest size that keeps worst-case inventory within the limits if everything fills."""
@@ -172,15 +191,19 @@ class MarketMakerStrategy(BaseStrategy):
         headroom = p.hard_limit - sign * self._inventory - open_qty
         return min(p.quote_size, headroom)
 
-    def _send(self, side: Side, price: int, quantity: int) -> str:
-        order_id = self.send_order(OrderRequest(side=side, price=price, quantity=quantity, order_type=OrderType.LIMIT))
-        self._orders[order_id] = _OpenOrder(side=side, price=price, remaining=quantity)
+    def _send(self, side: Side, price: int, quantity: int, level: int | None) -> str:
+        """A LIMIT quote for `level`, or an IOC (flattening) when `level` is None."""
+        order_type = OrderType.IOC if level is None else OrderType.LIMIT
+        order_id = self.send_order(OrderRequest(side=side, price=price, quantity=quantity, order_type=order_type))
+        self._orders[order_id] = _OpenOrder(side=side, price=price, remaining=quantity, level=level)
         return order_id
 
     def _forget(self, order_id: str) -> None:
         order = self._orders.pop(order_id)
-        if self._quote[order.side] == order_id:
-            self._quote[order.side] = None
+        if order.level is None:
+            self._flatten_id = None
+        elif self._quote.get((order.side, order.level)) == order_id:
+            del self._quote[(order.side, order.level)]
 
     def _update_flow(self, now_us: int, trades: list[Trade]) -> None:
         """Exponentially decay the net market taker volume (buys positive) and add the new trades."""
