@@ -43,6 +43,15 @@ def notify(s, oid, status, remaining=0, filled=0, price=None, ts=5000):
 
 
 class QueueContracts(unittest.TestCase):
+    def test_warmup_observes_without_orders(self):
+        s, _, requests, cancels, modifies = setup_fake()
+        snapshot = OrderBookSnapshot(1000,
+            [BookOrderView('bid', Side.BUY, 100, 10, 'market')],
+            [BookOrderView('ask', Side.SELL, 104, 10, 'market')])
+        s.on_warmup(snapshot, [])
+        self.assertEqual((requests, cancels, modifies), ([], [], []))
+        self.assertEqual((s.inventory, s.cash), (0, 0))
+
     def test_multiple_own_orders_and_price_reset(self):
         def view(oid, price, qty, owner='market'):
             return BookOrderView(oid, Side.BUY, price, qty, owner)
