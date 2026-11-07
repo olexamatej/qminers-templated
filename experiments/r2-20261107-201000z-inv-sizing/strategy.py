@@ -72,7 +72,6 @@ class HybridTakeReplace(BaseStrategy):
     ORDER_SIZE = 200
     MAX_ORDERS = 5
     EDGE = 0.15
-    EDGE2 = 0.5
     QI_SCALE = 1.0
     MAX_IMPROVE = 1
     MAX_DEPTH = 2
@@ -104,6 +103,7 @@ class HybridTakeReplace(BaseStrategy):
     TAKE_LIMIT = False        # marketable LIMIT instead of IOC: remainder rests at the old touch
     TAKE_REDUCE_ONLY = False  # only take when it moves inventory toward zero
     TAKE_MIN_INV = 0          # ... and only when |inventory| >= this
+    EDGE2 = 1.0               # frozen best (stage 3): spread>=2 edge, combined with MIN_LOT sizing
     PULL_TH = 0.6
     FAIR_K = 0.75
     INV_SKEW = 0.0            # fair -= INV_SKEW * inventory (ticks per lot)
@@ -157,11 +157,12 @@ class HybridTakeReplace(BaseStrategy):
     K_REF = 0.9
     CAL_RMIN = 0.3
     FAIR_KF = 0.0             # fair += FAIR_KF * fast
-    # ---- r2-20261107-201000z-inv-sizing overlays (0/off == hb5_r2ref) ----
-    SZ_RULE = 0               # 1 = inventory-aware quote sizing in _side
-    SIZE_EXTRA = 0            # SZ_RULE: reducing-side quote size = |inv| + SIZE_EXTRA
-    MIN_LOT = 0               # SZ_RULE: skip the increasing side when its room < MIN_LOT
-    GUARD_MODIFY = 0          # 1 = _guard shrinks resting quotes via modify before cancelling
+    # ---- r2-20261107-201000z-inv-sizing overlays (frozen best config) ----
+    SZ_RULE = 1               # inventory-aware quote sizing in _side
+    SIZE_EXTRA = 50           # reducing-side quote size = |inv| + SIZE_EXTRA (at MAX_POS 50 this
+                              # equals the full band room, i.e. baseline reducing behavior)
+    MIN_LOT = 25              # skip the increasing side when its room < MIN_LOT (frozen lever)
+    GUARD_MODIFY = 0          # measured no-op through cap 100 (see sweep); kept for reference
 
     def __init__(self):
         super().__init__()
