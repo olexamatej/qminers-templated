@@ -5,11 +5,15 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: LufyCZ · gpt-6.1-sol · xhigh.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T183342580805Z-cffb3448ab74](../runs/20261107T183342580805Z-cffb3448ab74/outcome.json) | r2-20261107-183000z-top-three-v | LufyCZ · gpt-6.1-sol · xhigh | 88ff641e / train / walk-forward | Dokončeno | 6522.64 | 45561 | 1209.36 |
+| [20261107T183343744518Z-877ab4b8f0ec](../runs/20261107T183343744518Z-877ab4b8f0ec/outcome.json) | r2-20261107-183000z-top-three-g | LufyCZ · gpt-6.1-sol · xhigh | 88ff641e / train / walk-forward | Dokončeno | 10086.1 | 30130.2 | 1872.87 |
+| [20261107T183344112005Z-a7af836057c5](../runs/20261107T183344112005Z-a7af836057c5/outcome.json) | r2-20261107-183000z-top-three-hb5 | LufyCZ · gpt-6.1-sol · xhigh | 88ff641e / train / walk-forward | Dokončeno | 9994.64 | 45488 | 1009.36 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -22,7 +26,7 @@ Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky t
 | Created | 2026-11-07 18:31 UTC |
 | Parent | [Comparable Round 1 baselines](../r1-20261107-175800z-walk-forward-baselines/RESULTS.cs.md) |
 | Baseline / code | [HB5](../../strategies/hybrid_mm_hb5.py), [V](../r1-20261107-175800z-walk-forward-baselines/v.py), [G](../r1-20261107-151500z-take-replace/strategy.py), exact hashes in [active.json](../../strategies/active.json) |
-| Decision | pending; no promotion or submission |
+| Decision | archive: completed baseline evidence; no promotion or submission |
 
 ## Hypothesis and criterion registered before measurement
 
@@ -49,3 +53,35 @@ Not run at registration. Central runner records will retain captured code, data/
 | UTC / attempt | Member / model / effort | Action | Result |
 | --- | --- | --- | --- |
 | 2026-11-07 18:31 / registration | LufyCZ / gpt-6.1-sol / xhigh | Select HB5, V and G from the prior comparable ranking; lock default expanding evaluation | not run |
+
+## Observed outcome, 2026-11-07 18:35 UTC
+
+All 15/15 folds completed on the native engine, using identical plan and source identities verified against active.json. The runner comparison accepted all three runs as comparable; [machine comparison](comparison.json) retains the exact context and paired differences. No policy or schedule was changed after results.
+
+| Model / evidence | Total PnL | PnL/s | Positive folds | Total penalty | Maximum fold sampled drawdown | Fills / traded lots |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [HB5](../runs/20261107T183344112005Z-a7af836057c5/outcome.json) | 9994.64 | 4.4421 | 3/5 | 1009.36 | 45488.00 | 5017 / 505112 |
+| [V](../runs/20261107T183342580805Z-cffb3448ab74/outcome.json) | 6522.64 | 2.8990 | 3/5 | 1209.36 | 45561.00 | 5076 / 510202 |
+| [G](../runs/20261107T183343744518Z-877ab4b8f0ec/outcome.json) | 10086.13 | 4.4827 | 3/5 | 1872.87 | 30130.17 | 5795 / 611924 |
+
+Per-fold PnL: HB5 [18840.00, -32968.00, -8679.36, 13766.00, 19036.00]; V [17585.00, -33914.00, -9272.36, 13646.00, 18478.00]; G [17125.16, -19469.17, -6500.59, 5834.00, 13096.73].
+
+G has the highest aggregate by 91.49 over HB5, but wins only folds 2 and 3 and has 863.51 more penalty. It fails the predeclared challenger criterion. All three have positive aggregate PnL but only 3/5 positive folds, so the predeclared transfer criterion is not supported. Two material losing windows limit the positive aggregate. This observation alone does not identify the economic cause and does not establish statistical significance.
+
+Decision: archive the completed comparison as reusable Round 2 train baseline evidence. Retain HB5 as the existing incumbent; no new policy was promoted. Validation and reserved test were not opened, no full-tape run or submission was performed. Aggregate PnL sums five reset accounts over 2249.999959 scored seconds and is not a full-tape total or continuous-account result.
+
+### Actual fit intervals
+
+All timestamps below are absolute microseconds. These are HB5 fit receipts; V and G use the same HB25 extractor and mask hashes. Every actual information interval is contained inside its train prefix; endpoints are extrema of the rows actually fitted, including any older price-change anchor. Extra embargo is 0. Fold-specific coefficients and receipts remain under each central run's `folds/<n>/fit.json`.
+
+| Fold | Train interval [start,end) | Scored interval [start,end) | Fit rows | First–last fitted row | Earliest feature dependency–latest label endpoint |
+| --- | --- | --- | ---: | --- | --- |
+| 1 | (67, 1350000041) | (1350000041, 1800000032) | 469502 | 60000857–1348993568 | 857–1349998568 |
+| 2 | (67, 1800000032) | (1800000032, 2250000024) | 633032 | 60000857–1798994956 | 857–1799999956 |
+| 3 | (67, 2250000024) | (2250000024, 2700000016) | 797444 | 60000857–2248994213 | 857–2249999213 |
+| 4 | (67, 2700000016) | (2700000016, 3150000008) | 962135 | 60000857–2698991511 | 857–2699996511 |
+| 5 | (67, 3150000008) | (3150000008, 3600000000) | 1126839 | 60000857–3148992910 | 857–3149997910 |
+
+| UTC / attempt | Member / model / effort | Action | Result |
+| --- | --- | --- | --- |
+| 2026-11-07 18:34 / three central runs | LufyCZ / gpt-6.1-sol / xhigh | Three unchanged policies, five expanding HB25 refits each | 15/15 completed; transfer criterion not supported (3/5 positive folds each); archive evidence |
