@@ -248,6 +248,28 @@ class LifecycleTests(unittest.TestCase):
                     lambda s, snap, engine: None,
                     lambda s: setattr(s, 'ioc_enabled', True), policy=True)
 
+    def test_sell_accounting_and_pending_ioc_capacity(self):
+        def action(s, snap, engine):
+            if snap.timestamp_us == 0:
+                s.send_reserved(A, 100, 80, G)
+                self.assertEqual(s.capacity_for_new(A), 10)
+                s.send_reserved(A, 99, 50, F)
+                self.assertEqual(s.reserved(A), 90)
+                self.assertIsNone(s.send_reserved(A, 99, 1, F))
+            elif snap.timestamp_us == 6000:
+                self.assertEqual((s.inventory, s.cash, s.reserved(A)), (-3, 300, 77))
+                self.assertEqual(s.capacity_for_new(A), 10)
+                self.assertEqual(s.capacity_for_new(B), 93)
+        self.replay([row(0), row(6000, 'buy', 'B', 3, 100)], action)
+
+    def test_activation_at_equal_market_timestamp_uses_pre_row_book(self):
+        def action(s, snap, engine):
+            if snap.timestamp_us == 0:
+                s.send_reserved(B, 101, 2, F)
+        s, _, trace = self.replay([row(0, 'ask', 'A', 2, 101, 'G'), cancel(5000, 'ask')], action)
+        self.assertEqual((s.inventory, s.cash), (2, -202))
+        self.assertEqual([t['time'] for t in trace if t['status'] == 'filled'], [5000])
+
     def test_standalone_shape(self):
         source = (HERE / 'strategy.py').read_bytes()
         tree = ast.parse(source)
