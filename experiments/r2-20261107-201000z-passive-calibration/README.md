@@ -338,7 +338,9 @@ Full responses: [remote/final.json](remote/final.json), [remote/final_v2.json](r
 conditions (≥ 4/5 positive folds, penalty ≤ baseline + 2000) hold.
 
 Robustness: the frozen point sits on a plateau rather than a spike — `CAL2_HL` 300/600/1200/2400 gives
-106879/107024/107157/107131 and `CAL2_SKEW_K` 0.45/0.5/0.55 gives 106778/107024/107087. It is *not* the maximum found on
+106879/107024/107157/107131 and `CAL2_SKEW_K` 0.45/0.5/0.55 gives 106778/107024/107087. Those plateaus are stated *at the
+frozen `PULL_TH = 0.6`*: at `PULL_TH 0.65` the same memory sweep collapses (R5: `HL` 300/1200 → 102918/103025 against
+106357 at 600), so the response surface is pull-conditional and the plateau must not be read across pull settings. It is *not* the maximum found on
 this tape (`r4_k05_hl600_pull065` with `PULL_TH 0.65` measured more at the previous point, and `PULL_TH 0.70` right next
 to it collapses fold 3 to 6487), so the baseline pull threshold was deliberately left alone.
 
