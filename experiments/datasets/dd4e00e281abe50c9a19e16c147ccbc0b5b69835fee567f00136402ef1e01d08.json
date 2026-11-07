@@ -1,0 +1,31 @@
+{
+  "created_utc": "2026-11-07T11:31:39.936467+00:00",
+  "first_us": 27441,
+  "id": "dd4e00e281abe50c9a19e16c147ccbc0b5b69835fee567f00136402ef1e01d08",
+  "last_us": 5749896405,
+  "name": "replacement-tape-20261107",
+  "original_path": "/home/dev/projects/personal/qminers-templated/data/sample.csv.gz",
+  "original_sha256": "adc91a0e8d02003c421f26b215069a7893f355d5ffc37a408ee6fcee31688b7f",
+  "provenance": "Team commit 13bf260 replaced bundled starter; download source, real/synthetic origin and round unknown. Entire tape already explored by research/data_recheck_20261107. Boundaries copied from its frozen_plan.json; final block is explored check, never unseen.",
+  "rows": 2000000,
+  "segments": [
+    {
+      "end_us": 2874961923,
+      "initial_exposure": "explored",
+      "name": "train",
+      "start_us": 27441
+    },
+    {
+      "end_us": 4312429164,
+      "initial_exposure": "explored",
+      "name": "validation",
+      "start_us": 2874961923
+    },
+    {
+      "end_us": 5749896406,
+      "initial_exposure": "explored",
+      "name": "check",
+      "start_us": 4312429164
+    }
+  ]
+}

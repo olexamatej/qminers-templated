@@ -2,14 +2,18 @@
 
 **Start with [CORE_KNOWLEDGE.md](CORE_KNOWLEDGE.md)** for essential competition rules, exchange mechanics, submission limits and known discrepancies.
 
+**For strategy research, start with the [experiment and strategy index](experiments/README.md).** Every experiment has its own branch and a report with its hypothesis, mechanism and measured results. All attempts remain available on `main` under `experiments/`; demonstrated contributions also enter `strategies/`. Agents follow [AGENTS.md](AGENTS.md) and the local [market-experiment skill](skills/market-experiment/SKILL.md).
+
 ```
-strategies/   template_strategy.py, an empty strategy to copy and fill in; trend_follower.py, a simple working one
-              market_maker.py, a passive quoter joining the touch, skewed by inventory; tuned on the recorded sample
+strategies/   standalone strategies and starter examples; see the index for evidence and known issues
+              market_maker.py, a passive quoter joining the touch, skewed by inventory
               as_market_maker.py, Avellaneda-Stoikov quoting with online volatility and a markout-driven adverse-selection gate
               signal_taker.py, cost-gated IOC taker on a mean-reversion / momentum / microprice forecast
 tools/        compare.py, backtests strategies x data files x parameter grids in parallel, ranked by pnl and pnl/se
               markouts.py, what the mid did 0.1 s, 1 s, ... after each of your fills, from a full-logs run
-data/         sample.csv.gz, a synthetic hour of trending prices to start on; the rounds downloaded from the website go here too (git-ignored)
+experiments/  central index, report template and reproducible archives of all attempts
+skills/       repository-local agent research workflow
+data/         round1.csv.gz and downloaded round inputs; confirm provenance in CORE_KNOWLEDGE.md
 logs/         simulator output (git-ignored)
 simulator/    the exchange simulator package
 explorer/     the backtest explorer package
@@ -21,10 +25,48 @@ explorer/     the backtest explorer package
 
 ```bash
 uv sync                                        # Python 3.13 and everything else, into .venv
-uv run python -m gzip -d data/sample.csv.gz    # the simulator reads plain CSV only; one file at a time, the same for each downloaded round
+gzip -dk data/round1.csv.gz                     # retain the archive; simulator reads plain CSV
 ```
 
-`data/sample.csv.gz` is synthetic and its price trends: one resting order per side, and every few seconds an aggressive order takes part of the touch, after which the quotes keep moving in that direction tick by tick for a few seconds and then give part of the move back. `strategies/trend_follower.py` is a simple trend-following strategy: it sends a one-lot IOC order at the touch in the direction of the trades it has just seen. The rounds are recorded market data and look nothing like the sample.
+The current input is `data/round1.csv.gz`, supplied by Matyas as `~/Downloads/round1.csv` on November 7, 2026. It replaces the previous sample files. See [CORE_KNOWLEDGE.md](CORE_KNOWLEDGE.md) for file hashes and historical dataset details. `strategies/trend_follower.py` is a simple trend-following example: it sends a one-lot IOC order at the touch in the direction of the trades it has just seen. It has a known order-lifecycle issue documented in the core knowledge; it is not a validated baseline. Official rounds use recorded market data.
+
+## Using the my-quant knowledge base
+
+The adjacent `../my-quant` checkout provides curated trading research, the
+executable training lab, implemented/tested policy evidence and deterministic
+mock data. It is an on-demand local interface: **no server needs to be started
+and this repository does not need to vendor it**. Use an absolute entrypoint so
+that it also works when the caller is not in this repository's root:
+
+```bash
+KB=/home/metju/my-quant       # adjust when the checkout lives elsewhere
+python3 "$KB/kb.py" doctor   # check availability and lab imports
+python3 "$KB/kb.py" brief    # read this before research or strategy changes
+python3 "$KB/kb.py" search "queue imbalance" --scope wiki --limit 5
+python3 "$KB/kb.py" read wiki/analyses/model-guide.md --lines 120
+python3 "$KB/kb.py" methods  # live policies plus measured-example caveats
+python3 "$KB/kb.py" mock --seed 1000 --steps 12 --out /tmp/my-quant-mock.json
+```
+
+Search results and report paths are relative to `$KB`. `catalog --scope wiki`
+and `catalog --scope lab` enumerate available resources. Add `--json` to
+`catalog`, `search`, `read` or `methods` for structured output; their default
+output is concise text. Read the full integration contract with
+`python3 "$KB/kb.py" read wiki/analyses/agent-interface.md`. A committed small
+fixture is at `$KB/training/data/mock-synthetic.json`; additional exports must
+go to an explicit consumer-owned output path. Treat the my-quant checkout as
+read-only, especially its immutable `raw/` sources.
+
+Use the workflow **brief → search/read → methods → experiment locally**. A
+my-quant backtest or unit test is evidence only for its own simulator and data.
+Its mock books are not Algo Arena CSV files, and its policy API is not the
+`BaseStrategy` API documented below. Do not import `my-quant` from a submitted
+strategy: use it during research, implement the candidate against this
+repository's public models, and validate it with this simulator. Preserve the
+my-quant evidence labels and holdout restrictions; synthetic or unit-tested
+results are not evidence of real-market profitability or an official Arena
+round score. Repository source and official rules take precedence for current
+Qminers execution behavior.
 
 ## Writing a strategy
 
@@ -72,10 +114,10 @@ avoid queuing a duplicate evaluation.
 ## Running a backtest
 
 ```bash
-uv run exchange-simulator --strategy strategies/trend_follower.py --backtest data/sample.csv --log-dir logs/sample --progress
+uv run exchange-simulator --strategy strategies/trend_follower.py --backtest data/round1.csv --log-dir logs/round1 --progress
 ```
 
-`logs/sample/result.json` holds the outcome (`pnl`, `cash`, `inventory`, `mark_price`, `breach_penalty`, `traded_volume`, `fills`, `pnl_se`, time-weighted quantiles of `|inventory|`) and `pnl.csv` the PnL sampled every second. Without `--no-logs` the directory also gets `run.jsonl`, `events.csv`, `book_deltas.csv` and `trades.csv`, several hundred MB per full round. Use `--no-logs` when you only need the result and the PnL curve; it is much faster. `--public-depth N` (default 20) sets how many ticks of the book you see.
+`logs/round1/result.json` holds the outcome (`pnl`, `cash`, `inventory`, `mark_price`, `breach_penalty`, `traded_volume`, `fills`, `pnl_se`, time-weighted quantiles of `|inventory|`) and `pnl.csv` the PnL sampled every second. Without `--no-logs` the directory also gets `run.jsonl`, `events.csv`, `book_deltas.csv` and `trades.csv`, several hundred MB per full round. Use `--no-logs` when you only need the result and the PnL curve; it is much faster. `--public-depth N` (default 20) sets how many ticks of the book you see.
 
 To compare strategies or sweep a strategy's `params` dataclass over every data file at once:
 
@@ -89,7 +131,7 @@ For an out-of-sample check, tune on a prefix of the tape and add `--after SECOND
 ## Exploring a backtest
 
 ```bash
-uv run backtest-explorer --log-dir logs/sample     # http://127.0.0.1:8050, --port to change
+uv run backtest-explorer --log-dir logs/round1     # http://127.0.0.1:8050, --port to change
 ```
 
 A Dash app over a full-logs run (not `--no-logs`): best bid/ask with your fills marked, your PnL over time, the reconstructed order book at any clicked time, and the event log.

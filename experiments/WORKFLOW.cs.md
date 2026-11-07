@@ -1,0 +1,162 @@
+# Zamknutá data → hypotéza → kandidát → běh → interpretace
+
+[Katalog](README.md) a reporty vysvětlují výzkum. `experiment.py` k nim ukládá neměnné vstupy a výsledky. Je to jeden workflow: report odkazuje na záznamy runneru, nic ručně nekopíruj do druhého archivu. Existující ruční běhy zůstávají platné podle své doložené evidence.
+
+## Spuštění
+
+Standardní prostředí: Python 3.13 a instalace ze zamknutých závislostí. Na tomto devboxu je nyní plné prostředí připravené včetně numpy/pandas/scipy/sklearn a exploreru:
+
+```bash
+uv sync --frozen
+.venv/bin/python experiment.py doctor
+.venv/bin/python experiment.py list
+.venv/bin/python -m unittest discover -s tests -v
+```
+
+`doctor` nespouští backtest ani nic neinstaluje: zkontroluje Python, importy/verze požadované v pyproject a hashe lokálních kopií zamknutých dat. Chyba vrací exit code 1; volitelné `--dataset <hash>` omezí kontrolu na jednu pásku. V nové cloně/worktree nejprve proveď `uv sync --frozen` a obnov cache dat. `.venv` ani logy se nepřenášejí Gitem.
+
+Runner zapisuje skutečně instalované verze všech distribucí. `--from` při jiném prostředí zaznamená chybu; prostředí sám neobnovuje. Původní smoke běhy z 11:33 UTC vznikly v menším prostředí s pydantic 2.14.1; jejich záznamy zůstaly beze změny. Číst a porovnávat je lze i nyní, opakovat přes `--from` pouze v původním prostředí. Nové kandidáty registruj a spouštěj v nynějším prostředí.
+
+## Rychlé založení a porovnání
+
+```bash
+.venv/bin/python experiment.py new r0-20261107-120000z-example \
+  --dataset dd4e00e281abe50c9a19e16c147ccbc0b5b69835fee567f00136402ef1e01d08
+```
+
+Vznikne adresář s reportem ze šablony, kopií starter strategie, `hypothesis.json`, `candidate.json` a připraveným `index-row.md`. Jde o **editovatelné drafty**, zatím nejsou registrované a nic neběželo. Vyplň hlavně tvrzení, důvod a číselné kritérium v `hypothesis.json`; prázdné hodnoty při registraci neprojdou. Volitelné `--baseline <run-id>` připojí existující vývojovou baseline ze stejného datasetu. `new` existující adresář nepřepíše.
+
+Přenes řádek z `index-row.md` do katalogu a na `main` commitni jen report a katalog. Na vlastní experimentové větvi uprav strategii, publikuj hypotézu a kandidáta příkazy níže, pak měř. CLI samo nevytváří větve, nemění sdílený katalog ani necommituje.
+
+```bash
+.venv/bin/python experiment.py hypothesis --file experiments/<id>/hypothesis.json
+.venv/bin/python experiment.py candidate --file experiments/<id>/candidate.json
+# Po změření baseline i varianty na stejném splitu:
+.venv/bin/python experiment.py compare <candidate-run-id> --baseline <baseline-run-id>
+.venv/bin/python experiment.py compare <run-A> <run-B> --baseline <baseline-run-id> --json
+```
+
+`compare` vypíše tabulku PnL, rozdílu proti baseline, vzorkovaného propadu, penalty, fills/objemu, pozice/q95 a runtime; `--json` přidá kontext a parametry pro agenta. Zachová zadané pořadí, sám nevybírá vítěze. Odmítne nedokončené/selhané běhy, jiný dataset nebo split, prostředí, engine/účetní runner, nastavení simulátoru či jiný rozsah měřených eventů. Nastavení rizika uvnitř strategie se mohou lišit; z tabulky a reportu musíš posoudit, zda zlepšení není jen větší expozice. Final/test se tímto příkazem neporovnává a jeho výsledky se nečtou. Výstup tabulky můžeš přímo vložit do reportu; původní outcome se nezmění.
+
+Pro diagnostiku lokálních plných logů:
+
+```bash
+uv run --no-sync backtest-explorer --log-dir logs/experiments/<run-id>
+```
+
+Explorer přizpůsobí i metadata starších runner běhů bez přepisování. Kniha, fills, klikání a PnL sdílejí čas 0 na začátku bloku. Graf ukazuje měřenou část; starší delty zůstávají pro rekonstrukci knihy. Běžné výstupy původního simulator CLI jsou nadále podporované. Plné logy musí být dostupné lokálně.
+
+## 1. Dataset a splity jednou
+
+Registrace spojuje původ a zamknuté hranice v **jednom souboru** `datasets/<sha256 CSV>.json`. Hash rozbalených bajtů zabrání druhé registraci stejné pásky přebalené do jiného gzipu. Pásku nepřerovnávej; pořadí řádků se stejným časem ovlivňuje FIFO. Nástroj nezjistí překryv mezi jinak vyexportovanými soubory: původ, překryvy a předchozí přístupy ověřuje tým.
+
+Současná registrace: [`dd4e00…`](datasets/dd4e00e281abe50c9a19e16c147ccbc0b5b69835fee567f00136402ef1e01d08.json), 2 000 000 eventů, gzip hash `adc91a0e…`. Soubor nahradil původní syntetický starter v commitu `13bf260`; zdroj/round a skutečný či generovaný původ nejsou doložené. Celý obsah již prošel výzkumem.
+
+| Část | Absolutní sekundy CSV, `[od, do)` | Použití |
+| --- | --- | --- |
+| train | `[0.027441, 2874.961923)` | Vývoj a případný fit |
+| validation | `[2874.961923, 4312.429164)` | Omezené porovnání kandidátů |
+| check | `[4312.429164, 5749.896406)` | Kontrola vybrané varianty, **již prozkoumaná** |
+
+Hranice přebírají [existující audit](../research/data_recheck_20261107/frozen_plan.json). Poměr není obecné doporučení; zachováváme již provedenou volbu. **Zde není unseen test.** Staré manifesty 53tisícového syntetického starteru mají jiný hash. Syntetická data používej pro účetnictví, chyby a řízené scénáře; jejich PnL neprokazuje výhodu na round datech.
+
+Nový dataset před grafy a tuningem:
+
+```bash
+.venv/bin/python experiment.py dataset --file data/round.csv.gz \
+  --splits /tmp/round-splits.json --name round-1-public \
+  --provenance 'Ověřený zdroj, čas stažení, round a dosavadní přístupy týmu'
+```
+
+Vstup splitů je `{"segments":[{"name":"train","start_us":0,"end_us":1000000,"initial_exposure":"explored"}, ...]}`. Jsou právě tři navazující bloky přes celou pásku, poslední končí `last_us + 1`. Poslední je buď `check`, nebo `test` s `initial_exposure: "uninspected"`. Registrace čte schéma a časy, nekreslí ceny ani nevyhodnocuje strategii. Příznak neprozkoumání je prohlášení týmu, nikoli automatické zjištění.
+
+Délky zvol před výsledky podle délky historie, různých období trhu, horizontu a odhadu samostatných obchodních cyklů z train. Miliony překrývajících se řádků nejsou miliony nezávislých pokusů. Krátká páska nemusí vystačit na věrohodný holdout; pak to přiznej a vyčkej dalších dat. Univerzální 60/20/20 nepoužívej.
+
+V novém checkoutu obnovíš ignorovanou kopii dat, **bez nové registrace**:
+
+```bash
+.venv/bin/python experiment.py cache \
+  --dataset dd4e00e281abe50c9a19e16c147ccbc0b5b69835fee567f00136402ef1e01d08 \
+  --file data/sample.csv.gz
+```
+
+## 2. Hypotéza před výsledkem
+
+Zaregistruj report v katalogu na `main`, kód strategie vyvíjej na `experiments/<id>` podle [market-experiment](../skills/market-experiment/SKILL.md). Použij experiment ID i jako ID hypotézy, ať je vazba přímá. Draft JSON piš mimo registry, například `/tmp/hypothesis.json`:
+
+```json
+{
+  "id": "r1-20261107-130000z-example",
+  "revision": 1,
+  "claim": "Konkrétní změna zlepší předem zvolenou metriku oproti uvedené baseline.",
+  "rationale": "Mechanismus, zdroj a odkaz na parent report, pokud existuje.",
+  "success_criterion": "Před během doplnit číselnou metriku, risk limit a baseline."
+}
+```
+
+```bash
+.venv/bin/python experiment.py hypothesis --file /tmp/hypothesis.json
+```
+
+Toto je tvar, nikoli dostatečná výzkumná hypotéza. Při změně vysvětlení přidej revizi 2 s `parent: "<id>-r1"`, `change_reason` a `based_on_runs: ["<run-id>"]`. Podstatně jiná hypotéza má nový experiment ID s odkazem na předchozí report. Původní tvrzení nepřepisuj podle výsledku.
+
+## 3. Konkrétní kandidát a průchod splity
+
+Draft `/tmp/candidate.json`:
+
+```json
+{
+  "candidate": "r1-example-C001",
+  "hypothesis_revision": "r1-20261107-130000z-example-r1",
+  "dataset": "dd4e00e281abe50c9a19e16c147ccbc0b5b69835fee567f00136402ef1e01d08",
+  "strategy": "experiments/r1-20261107-130000z-example/strategy.py",
+  "params": {},
+  "seed": 0,
+  "artifacts": []
+}
+```
+
+`params` jsou explicitní argumenty konstruktoru s defaults; neznámý parametr je chyba. Kód, parametry či modelový artefakt se změnil → nové candidate ID. Runner zachytí engine, runner, strategii, pyproject/lockfile a soubory v `artifacts`; další lokální importy musíš uvést také. Model/scaler musí strategie umět načíst; nástroj je sám neučí ani automaticky nenačítá. Soutěžní soubor musí dál fungovat samostatně bez povinných argumentů.
+
+```bash
+.venv/bin/python experiment.py candidate --file /tmp/candidate.json
+.venv/bin/python experiment.py run --config experiments/configs/r1-example-C001.json --split train
+# Z výstupu vezmi nové run ID:
+.venv/bin/python experiment.py run --from <train-run-id> --split validation
+.venv/bin/python experiment.py run --from <validation-run-id> --split check
+.venv/bin/python experiment.py note --run <run-id> --conclusion inconclusive \
+  --text 'Co ukázal výsledek, omezení a proč následuje další pokus.'
+.venv/bin/python experiment.py history r1-20261107-130000z-example
+```
+
+`--from` používá uložený kód a parametry, nikoli aktuální pracovní soubory. Přenáší definici pokusu; účet ani stav strategie nepřenáší. Každé opakování má nové run ID. Změna pracovních zdrojů od registrace kandidáta je při novém `--config` odmítnuta jako zaznamenané selhání.
+
+Před tuningem stanov hlavní metriku, velikost pozic a limit propadu. Pro současnou krátkou pásku je **dočasná týmová politika nejvýše 12 konfigurací na validation**, nikoli limit vynucovaný CLI nebo statistická záruka. Každá ruční změna pravidla je pokus i bez ML tréninku. Uchovej všechny výsledky včetně chyb; reportuj baseline na stejném splitu, risku a účetním režimu.
+
+## Účet a čas
+
+Náhodné řádky míchají minulost s budoucností a rozbijí rekonstrukci knihy. Zde jsou časové bloky. Před jejich začátkem engine přehraje starší market historii pro správnou knihu a FIFO, bez callbacků strategie a obchodování. Strategie i účet začínají znovu: cash 0, inventory 0, žádné vlastní objednávky. Příznaky se zahřívají až uvnitř měřeného úseku; čekání se počítá do výsledku.
+
+Za koncem bloku se nepoužijí další market eventy. Zachovává se původní EOF doběh čekajících vlastních příkazů a ocenění zbylé pozice proti dostupné knize. Proto ukládáme poslední market čas i skutečný konec doběhu, který může být pozdější než hranice. Pokud poslední event i doběh skončí před hranicí, čas se uměle neprodlužuje až do ní; PnL a penalizace odpovídají uloženému skutečnému konci. Ztráta ani penalizace nezmizí resetem. Součet resetovaných bloků není výsledek souvislého provozu. Přenos inventory/cash/pending orders a interního stavu by vyžadoval jiný explicitní protokol a společné účtování, v této verzi není.
+
+Pro ML patří scaler, výběr příznaků i fit modelu **jen na train**. Např. label „cena za 5 s“ u příkladu z času 99 s nesmí do train končícího v 100 s: potřebuje budoucnost do 104 s. Vyřaď každý příklad, jehož skutečný konec labelu dosáhne dalšího bloku; u proměnlivých horizontů kontroluj skutečný konec každého labelu. Runner labely nezná a purge za tebe neprovede.
+
+Walk-forward lze předem naplánovat **uvnitř train**: fit na starším prefixu → skóre na následujícím bloku → posunout čas vpřed, znovu fit pouze na tehdejší minulosti. Předchozí bloky mohou později vstoupit do fitu. Počet kroků a horizonty zapiš před výsledky, na každé hranici purge; validation a test tím nevyčerpej. Tento CLI zatím nemá automatický ML/walk-forward runner.
+
+## Budoucí final a soutěžní skóre
+
+Na dosud neprozkoumaných datech: vývoj train → omezený výběr validation → zmrazení jednoho kandidáta → zvláštní `experiment.py final --from <validation-run-id>`. Běžné `run` test nepovolí. První otevření atomicky zamkne dataset na přesný balík kandidáta a prostředí; souběžný/jiný kandidát neprojde. Technické selhání lze opakovat přes `--retry <failed-final-id>` se stejným balíkem, jednou pro každý skutečně autorizovaný selhaný pokus. Úspěšný test se k výběru znovu nepoužívá. Změna po přečtení testu potřebuje nová neprozkoumaná data.
+
+Ochrana je lokální pravidlo našich příkazů, nikoli ochrana proti ručnímu čtení/mazání nebo jinému checkoutu bez sdílených záznamů. Final otevírá jeden určený člen týmu na společně aktualizované historii; nezávislé clony nejsou globální zámek.
+
+Public soutěžní evaluace znovu měří známá public data a sandbox; není nezávislý test výhody. Soutěž rozhodují private data po uzávěrce. Lokální final je metodické označení úseku, neposílá submission. Limit 10 soutěžních uploadů na kolo platí odděleně.
+
+## Co zůstává dohledatelné
+
+- `datasets/`: neměnný původ, hash a jediné splity; `hypotheses/<id>/rN.json`: původní tvrzení a důvod revize; `configs/`: konkrétní kandidáti a hashe zdrojů.
+- `runs/<id>/request.json`: vstupy, parent, prostředí, Git HEAD a skutečný worker command; `source/`: skutečný kód; `result.json`, `metadata.json`, `outcome.json`: malý důkaz nebo chyba; `notes/`: nové interpretace.
+- `logs/experiments/<id>/`: plné eventy, obchody, fills s cash/inventory, sekundová PnL řada a stdout/stderr; ignorované Gitem. `data/snapshots/<hash>.csv`: ignorovaná kopie dat ověřovaná před i po běhu.
+
+`list` ukáže i chyby a pokusy bez outcome jako nedokončené. Timeout je nejvýše 900 s; neúplný běh se nepřepisuje, založíš nový. U selhání uchováváme také posledních 8 KiB stderr ve verzovaném outcome. Výsledky a hypotézy se příkazy nepřepisují, katalog/report se průběžně aktualizuje s historií v Gitu. Runner nic automaticky necommituje; zachovej 30min cadence a merge `--no-ff`.
+
+`drawdown_sampled` je propad ze sekundových vzorků, nemusí zachytit propad mezi nimi. `closed_position_cycles` počítá návraty/přechody pozice přes nulu, ne statisticky nezávislé obchody. `fills` enginu jsou unikátní vyplněná order ID, `own_fill_events` jednotlivé matche. Seedy a zaznamenané verze pomáhají opakování, nejsou zárukou determinismu libovolné strategie ani binární reprodukce závislostí.
