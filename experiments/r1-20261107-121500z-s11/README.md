@@ -14,8 +14,35 @@ DAG: S11; tracking: external_analysis; parent: research/next_round_campaign_2026
 
 ## 2. Mechanismus a ověření
 
-planned; not run. Implementace, přesné parametry a ověření budou připojeny před měřením. Engine 5 ms, FIFO, explicitní fees 0, public depth 20; flat-cold-start-market-history-eof-drain-v1. Pending cancel rezervuje kapacitu až do potvrzení.
+S11.prepare: implementované čisté funkce v [ofi.py](ofi.py) a analytický
+konzument v [consumer.py](consumer.py). Přesná event formule, prázdné strany,
+agregace jednotlivých příkazů na touch, očekávané D02 sloupce a společný mask/target
+pro S09 jsou v [ARTIFACT_CONTRACT.md](ARTIFACT_CONTRACT.md).
+
+Feature je kumulativní event OFI za `(t−100ms,t]`, ne OFI vypočtené pouze ze dvou
+vzorkovaných BBO. Hodnotíme horizonty 100ms/1s/5s na třech pevných 40min train
+blocích. Konzument vypočítá counts, mean signed target, korelaci a párové rozdíly
+proti touch imbalance na totožných příkladech. Bootstrap používá 60s časové bloky,
+2 000 replikací, seed 20261107, s purge labelů na každé hranici bloku.
+
+Ověření: syntetické příklady a generované vztahy proti indikátorové referenci,
+cenová reflexe, kauzalita a timestamp ties, rozdíl event/sample OFI, známé targety
+na celé syntetické mřížce, missingness a bootstrap proti přímému resamplování.
+Příkaz: `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python -m unittest discover -s experiments/r1-20261107-121500z-s11 -p 'test_*.py' -v`.
+Výsledek: **10/10 passed**; projektový `-m unittest discover -s tests -v`:
+**37/37 passed**. Přesné příkazy a omezení jsou ve [verification.json](verification.json).
+
+Engine ani runner se nemění: 5 ms, FIFO, fees 0, public depth 20;
+flat-cold-start-market-history-eof-drain-v1. Původní strategy.py je nedotčený
+starter, nikoli kandidát tohoto analytického experimentu.
 
 ## 3. Výsledky a rozhodnutí
 
-not run / pending. Zdrojové request/outcome zůstanou v trackeru, analytické malé výstupy v tomto reportu. Žádné tvrzení o unseen výhodě.
+Ekonomické měření: **not run / pending**. Dataset nebyl skenován; validation ani
+test nebyly otevřeny. Žádné PnL, kandidátní registrace ani falešné tracker běhy.
+
+Chybí ověřený train artefakt D02 s kumulativním event OFI a source/hash/provenance,
+potvrzení mapování jeho schématu a párování se S09. Koordinátor také vlastní
+přijetí návazné evidence D04/D05/D06 a autorizaci S11.measure. Následující test:
+po dodání D02 porovnat jeho kumulativní OFI s touto referencí na řízeném fixture,
+včetně zpřesnění ceny a následného návratu uvnitř jednoho grid intervalu.
