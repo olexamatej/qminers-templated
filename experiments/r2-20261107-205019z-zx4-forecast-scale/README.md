@@ -13,6 +13,8 @@ Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou
 | --- | --- | --- | --- | --- | ---: | ---: | ---: |
 | [20261107T205442515414Z-9d2c8e1ac981](../runs/20261107T205442515414Z-9d2c8e1ac981/outcome.json) | r2-20261107-205019z-zx4-forecast-scale-Zx4-off | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 9324.23 | 41813 | 437.77 |
 | [20261107T205503134877Z-17e377eed0e4](../runs/20261107T205503134877Z-17e377eed0e4/outcome.json) | r2-20261107-205019z-zx4-forecast-scale-Zx4-on | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 9324.23 | 41813 | 437.77 |
+| [20261107T205956338522Z-933548c836c0](../runs/20261107T205956338522Z-933548c836c0/outcome.json) | r2-20261107-205019z-zx4-forecast-scale-Zx4-off-v2 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 9324.23 | 41813 | 437.77 |
+| [20261107T210028104374Z-f54fdb36e6a6](../runs/20261107T210028104374Z-f54fdb36e6a6/outcome.json) | r2-20261107-205019z-zx4-forecast-scale-Zx4-on-v2 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | 9324.23 | 41813 | 437.77 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -33,7 +35,7 @@ R2 train SHA 88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4, e
 
 ## 2. Čo funguje a ako
 
-Navrhnuté: evaluator-side `--observe-forecast`, iba originálne `_features` a `_take` callbacks. Najviac 1 vzorka za 50ms na validnom market-only touch. Merané originálne base/U/blend/R výstupy, HB25 flow vs bounded-nonflow vs unbounded-nonflow príspevky, gate switches, losses, takes/h podľa skutočného score času; per fold a absolútny 300s blok. U extra váhy majú 105 vstupov; neskracovať ich na 103.
+Navrhnuté: evaluator-side `--observe-forecast`, iba originálne `_features` a `_take` callbacks. Najviac 1 vzorka za 50ms na validnom market-only touch. Merané originálne base/U/blend/R výstupy, HB25 flow vs bounded-nonflow vs unbounded-nonflow príspevky, gate weight updates / region transitions, losses, takes/h podľa skutočného score času; per fold a absolútny 300s blok. U extra váhy majú 105 vstupov; neskracovať ich na 103.
 
 Label mid(t+1.005s)−mid(t+0.005s), posledný platný market-only mid na endpoint vrátane všetkých same-timestamp market eventov. Mature iba keď callback čas striktne prekročí endpoint, EOF nedozreté vylúčiť/spočítať. Nejde o net fill markout. Flow príspevok nie je tvrdenie, že vstup je unbounded: pôvodné flow už často používajú tanh.
 
@@ -41,7 +43,7 @@ Scope: spoločný evaluátor/CLI, samostatný observer, compatibility source che
 
 ## 3. Výsledky po spustení
 
-**NEPOTVRDENÉ / not run.** Rozhodnutie pending. Runner vlastní kompaktné sidecary s run/fold/source identitou a definíciami. Ďalší krok Zx5 musí pripraviť celý skutočný 25+105 R/U fit kontrakt, nie HB25-only refit.
+**Diagnostic supported; technical observer accepted; no alpha promotion.** Runner vlastní kompaktné sidecary s run/fold/source identitou a definíciami. Ďalší krok Zx5 musí pripraviť celý skutočný 25+105 R/U fit kontrakt, nie HB25-only refit.
 
 ### Priebežné pokusy
 
@@ -56,3 +58,23 @@ Scope: spoločný evaluátor/CLI, samostatný observer, compatibility source che
 Correct observer schema to separately report weight updates and transitions among exact weight regions 0 / (0,1) / 1. Registered repair budget: one new off and one new on five-fold remote batch on identical source and plan; no strategy tuning or expanded score interval. These add two attempts to the original budget, for four batches total. Current trading parent remains original HB8. Attribution LufyCZ / gpt-6-astra / xhigh.
 
 Repair also includes two frozen first-score-window full-log diagnostic replays (off/on), committed before execution, to verify orders/trades byte-for-byte. No additional score interval or strategy tuning.
+
+### Corrected complete remote evidence
+
+[All corrected runs](remote-runs-v2.json), [compatible comparison](compare-v2.json), [frozen order/trade log parity](log-parity-v2.json), [remote provenance](remote-provenance-v2.json). Four complete five-fold batches total (including the initial metric-naming repair), plus two frozen first-window diagnostic replays. All economic runs used the existing experiment.py on Barbora2 in the existing runner sandbox. No local economic replay.
+
+| Fold | Matured tail samples | Mean abs prediction | Mean signed move | Weight updates / region transitions | Takes/h | EOF excluded |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 514 | 1.6464 | -0.4407 | 894 / 10 | 232.00 | 19 |
+| 2 | 739 | 1.4310 | 1.0609 | 0 / 0 | 448.00 | 19 |
+| 3 | 646 | 1.5109 | 1.0728 | 0 / 0 | 200.00 | 19 |
+| 4 | 439 | 1.6903 | 1.0729 | 0 / 0 | 80.00 | 19 |
+| 5 | 461 | 1.7169 | 0.5445 | 0 / 0 | 56.00 | 19 |
+
+All five result.json and pnl.csv files match off/on exactly: aggregate PnL 9324.23, penalty 437.77, worst fold -25763, max sampled fold drawdown 41813. Full first-score-window orders.csv/trades.csv hashes match too. Batch runtime off=29.0069s, on=24.1490s, relative overhead=-16.75% in one remote pair; this is noisy wall-clock evidence, not a stable callback-cost estimate.
+
+The predeclared tail-scale criterion is supported in 5/5 folds. These are sampled signed mid moves, not net fill markouts; observations overlap and are not independent. Metrics per 300s block, component moments, losses and exact source hashes remain in runner fold sidecars. T1 not evaluated. Original frozen HB8 stays the trading parent; no strategy activation or submission. Next small step: Zx5 complete causal fit recipe for the audited 25+105 contract, followed by a separately registered Zx6 refit measurement.
+
+| UTC | Member / model / effort | Attempt | Result |
+| --- | --- | --- | --- |
+| 2026-11-07T21:00Z | LufyCZ / gpt-6-astra / xhigh | Two corrected five-fold batches + frozen off/on log parity | Diagnostic supported; no policy change |
