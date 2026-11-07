@@ -73,3 +73,7 @@ Běh revize 3 byl spuštěn 20:00 UTC; výsledek jsem před zapsáním tohoto od
 ### Robustnost TSL0+CAL0 vůči vahám forecastu, kritérium před během (2026-11-07 20:07 UTC)
 
 Stejný kandidát `…-tsl0-cal0` se spustí s `--fit hb25-ols-v1` (refit HB25 na expanding prefixu každého foldu, žádná jiná změna). Baseline: existující HB5 refit WF `20261107T183344112005Z-a7af836057c5` (9994.64; stejný plán, fit a engine, jiný registrovaný kandidát). Podpora přenosu: vyšší total, ≥3/5 párových výher a penalta ≤ 1009.36. Jinak je zisk vázaný na R1 váhy.
+
+Výsledek (20:10 UTC): TSL0+CAL0 refit `20261107T200311672107Z-2b87775cc9c5` 17418.72 vs 9994.64, folds [18704, −16037, −5070, 6587, 13235] vs [18840, −32968, −8679, 13766, 19036], 2/5 výher, penalta 1401.28 > 1009.36 → **přenos nepodporován**; zlepšení jen ve ztrátových foldech 2–3.
+
+Rozlišující test před během (20:11 UTC): TSL0 a CAL0 samostatně s `--fit hb25-ols-v1` proti stejné refit baseline a stejnému kritériu. Otázka: je na vahách závislá CAL (bez kalibrace prahu refit váhy dávají jiný tail), nebo TSL?
