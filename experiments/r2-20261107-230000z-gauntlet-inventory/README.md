@@ -28,8 +28,26 @@ Success for policy contribution: positive total paired delta, at least 4/5 winni
 
 ## 2. Mechanism and verification
 
-Proposed, not measured. Worker fills concrete hypothesis and predeclares alternatives before running. Native simulator; 5ms; depth20; free position100; hard1000; penalty10000/s. One active simulation per worker, BLAS threads1; no simulator or shared-runner edits. Feature-verification: behavior examples, causal/value relationships, synthetic lifecycle histories as relevant, actual native run receipts and paired folds. Synthetic performance is not market evidence.
+Premeasurement declaration (Dominik Huml / gpt-6-astra / high):
+1. `reserve.py`: reserve cancel-pending remaining quantity until terminal acknowledgement, including cancellations sent within the current callback, for passive quotes, takes, jump takes and sniper capacity. Hypothesis: less transient over-band inventory and penalty; cost: missed fills during the 5ms cancellation interval. No inventory-value mechanism or forecast changes.
+2. `sparse.py`: allow excess-position unwind on a one-sided book when the reducing side exists; block an unwind when its required side is absent. Hypothesis: avoid stuck excess positions and unnecessary penalty without changing ordinary two-sided decisions.
+Verification: real strategy callback histories with delayed fill/cancel events and asymmetric/empty snapshots, plus same-protocol native market receipts. No learned features or weights change. Native simulator; 5ms; depth20; free position100; hard1000; penalty10000/s. One active simulation per worker, BLAS threads1; no simulator or shared-runner edits. Feature-verification: behavior examples, causal/value relationships, synthetic lifecycle histories as relevant, actual native run receipts and paired folds. Synthetic performance is not market evidence.
 
 ## 3. Actual results
 
-Not run. Decision pending. Worker owns this report and experiment directory on isolated branch; main catalog integrated by parent. Exact model/effort and outcomes recorded per attempt.
+**ARCHIVE: user source correction establishes this is the wrong target.** All three economic runs completed before the correction; none is evidence about the corrected HB25 strategy. Preserve these immutable IDs and artifacts. New work lives in [the corrected report](../r2-20261107-230400z-hb25-gauntlet-inventory/README.md).
+
+Member / AI / effort for every attempt: Dominik Huml / gpt-6-astra / high. Baseline reproduced 181377 exactly under the declared fixed-weight five-fold protocol. Historical IFJ extraction/fit mismatch remains unresolved; no coefficient OOS refit claim. No validation/test access.
+
+| Variant | Run ID | PnL | Delta | Penalty | Fills / lots | Worst sampled DD | Runtime s |
+| --- | --- | ---: | ---: | ---: | --- | ---: | ---: |
+
+| baseline | 20261107T225953532863Z-9d65e4e360fa | 181377.0 | +0 | 250.0 | 4240 / 458532 | 3099.0 | 46.40 |
+| reserve | 20261107T230057311742Z-b278ddae4e8a | 169924.0 | -11453 | 0.0 | 4167 / 425130 | 3099.0 | 49.03 |
+| sparse | 20261107T230159833884Z-19403c897b0f | 181377.0 | +0 | 250.0 | 4240 / 458532 | 3099.0 | 49.02 |
+
+Reserve loses all five folds while eliminating 250 penalty; reject as an economic improvement. Sparse is exactly neutral on all five market folds, retaining a synthetic robustness finding. See `verdict.json` for per-fold PnL, penalty, terminal inventory, quantiles, fills and sampled drawdown; compare outputs check matching protocol and execution. Runtime is single-run elapsed time on a shared busy host, not a speed comparison.
+
+Synthetic evidence: `verification-initial.json` retains the initial cases. `verification.json` strengthens the real-engine histories: cancel/fill race peaks at 200 versus 100 inventory (50 versus zero penalty); first unwind fails after reducing liquidity disappears, then liquidity returns on only one side—baseline stays at +/-150 while sparse recovers to +/-100 (150 versus 120 penalty). 1098 bounded capacity properties and six empty/asymmetric book cases pass. Synthetic PnL is not market evidence. Tests are lane-local, outside normal CI discovery.
+
+Reproduction: `commands.sh`, exact source deltas in `*.patch`, frozen runner sources and source hash verification in `source-verification.json`. Setup attempts: cache initially failed because this checkout lacked the existing R2 manifest; copied the unchanged source-repo registration locally and cache/doctor then passed. `uv run --extra native` failed PyPI DNS; direct supplied Python3.13 build succeeded and native module assertion passed. Dataset manifest is setup-only and omitted from this lane commit. No shared runner/engine/catalog/runtime changes.
