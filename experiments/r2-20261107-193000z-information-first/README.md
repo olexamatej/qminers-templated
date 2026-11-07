@@ -136,3 +136,9 @@ Integrováno 20:22 UTC: Sol2 out-of-discovery kontrola premisy (refit; F4 PASS: 
 | C = A + VOL21 všude | `20261107T202913449699Z-f4362ab1a83e` | **83142.00** | +51644.48 | [20973, 21196, 13021, 12938, 15014] | 350.00 | 4916 | 367590 |
 
 A reprodukuje refit okenní replay Opus A (+22923) přesně. C − A po foldech je [+1266, +23354, +5486, −516, −869]: kladné ve 3/5 foldech a součet přes F1, F4 a F5 je −119. Předem dané kritérium (≥4/5 a součet přes F1, F4, F5 > 0) **neprošlo**. Samostatný přínos volatilitního gatingu nad statickým EDGE2 mimo discovery foldy F2/F3 tedy není doložen a podle pravidla preferuji jednodušší A. C má nejvyšší PnL a výrazně nižší riziko (nejhorší fold +12938, DD 4916), ale jeho náskok před A je soustředěn ve F2. EDGE2 1.5 je také post-hoc nález (Opus A, jedna hodnota) a na stejných 5 foldech jsme testovali kolem 40 variant.
+
+**Nesrovnalost v kritériu revize 9 (zapsáno 20:35 UTC).** Opus A formuloval kritérium jako „VOL21 − A > 0 v ≥4/5 foldech a součet přes F1, F4, F5 > 0“, tedy volatilitní gating *místo* statického EDGE2. Lead ho do `hypothesis-r9.json` zaregistroval jako **C − A**, tedy gating *navíc k* EDGE2. Výsledky:
+- **Registrované C − A:** [+1266, +23354, +5486, −516, −869], 3/5 foldů, součet přes F1, F4, F5 −119. **Neprošlo.**
+- **Původní formulace VOL21 − A:** [+2200, +13654, +6387, −3631, +2240], 4/5 foldů, součet přes F1, F4, F5 +809. Prošlo hraničně a přesně podle predikce z replayů Opus A.
+
+Rozhoduje registrované kritérium, takže samostatný přínos gatingu nad EDGE2 není doložen. Jako náhrada statického EDGE2 vychází gating hraničně lépe a jeho přínos je soustředěn ve F2.
