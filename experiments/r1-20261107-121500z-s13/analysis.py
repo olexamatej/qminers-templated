@@ -26,6 +26,60 @@ UNCERTAINTY_BLOCK_US = 60_000_000
 SPREAD_GROUPS = ("spread_1", "spread_2", "spread_3plus")
 
 _REQUIRED_COLUMNS = ("time_us", "source_time_us", "mid", "bid", "ask")
+_D02_REQUIRED_COLUMNS = (
+    "timestamp_us",
+    "source_timestamp_us",
+    "mid",
+    "bid",
+    "ask",
+    "bid_missing",
+    "ask_missing",
+)
+
+
+def _d02_missing_flag(grid: pd.DataFrame, name: str) -> np.ndarray:
+    values = grid[name]
+    if values.isna().any():
+        raise ValueError(f"D02 missingness flag {name!r} cannot be null")
+    if pd.api.types.is_bool_dtype(values.dtype):
+        return values.to_numpy(dtype=bool)
+    try:
+        numeric = pd.to_numeric(values, errors="raise").to_numpy(
+            dtype=np.float64, na_value=np.nan
+        )
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"D02 missingness flag {name!r} must contain 0 or 1") from exc
+    if not np.isfinite(numeric).all() or not np.isin(numeric, (0, 1)).all():
+        raise ValueError(f"D02 missingness flag {name!r} must contain 0 or 1")
+    return numeric.astype(bool)
+
+
+def project_d02_grid(grid: pd.DataFrame) -> pd.DataFrame:
+    """Project D02's physical grid columns without filling or reordering rows."""
+    if not isinstance(grid, pd.DataFrame):
+        raise TypeError("grid must be a pandas DataFrame")
+    missing = set(_D02_REQUIRED_COLUMNS) - set(grid.columns)
+    if missing:
+        raise ValueError(f"D02 grid is missing required columns: {sorted(missing)}")
+
+    bid_missing = _d02_missing_flag(grid, "bid_missing")
+    ask_missing = _d02_missing_flag(grid, "ask_missing")
+    bid_is_missing = grid["bid"].isna().to_numpy()
+    ask_is_missing = grid["ask"].isna().to_numpy()
+    if not np.array_equal(bid_missing, bid_is_missing):
+        raise ValueError("D02 bid_missing flag does not match missing bid values")
+    if not np.array_equal(ask_missing, ask_is_missing):
+        raise ValueError("D02 ask_missing flag does not match missing ask values")
+    if ((bid_missing | ask_missing) & ~grid["mid"].isna().to_numpy()).any():
+        raise ValueError("D02 mid must be missing when either side is missing")
+
+    projected = grid.loc[:, list(_D02_REQUIRED_COLUMNS)].rename(
+        columns={
+            "timestamp_us": "time_us",
+            "source_timestamp_us": "source_time_us",
+        }
+    )
+    return projected.loc[:, list(_REQUIRED_COLUMNS)].copy()
 
 
 def _numeric_column(grid: pd.DataFrame, name: str) -> np.ndarray:

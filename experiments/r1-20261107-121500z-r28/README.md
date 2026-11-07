@@ -10,13 +10,15 @@ Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_2
 | Fáze | Stav |
 | --- | --- |
 | Příprava | [Hotovo](../configs/r1-20261107-121500z-r28-C001.json) |
-| Měření | Čeká na převzetí důkazu |
+| Měření | [Hotovo](../runs/20261107T125851072737Z-bf4d5d98c215/outcome.json) |
 | Vyhodnocení | Čeká |
 | Začlenění | Čeká |
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T125851072737Z-bf4d5d98c215](../runs/20261107T125851072737Z-bf4d5d98c215/outcome.json) | r1-20261107-121500z-r28-C001 | 362e8208 / train | Dokončeno | 2041 | 174 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -38,3 +40,5 @@ DAG: R28; tracking: runner; parent: research/next_round_campaign_20261107. Jedin
 
 
 ## 3. Výsledky a rozhodnutí
+
+Menší cap omezil vzorkovaný propad i PnL proti T18. Archivovat jako risk diagnostiku; [nezávislé ověření](coordinator-verification.json).

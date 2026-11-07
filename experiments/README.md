@@ -39,18 +39,18 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [D07: Změna ceny po události](r1-20261107-121500z-d07/README.md) | [Hotovo](r1-20261107-121500z-d07/handoff.json) | Čeká | Čeká | Čeká | 0 |
 | [D08: Správa objednávek](r1-20261107-121500z-d08/README.md) | [Hotovo](r1-20261107-121500z-d08/handoff.json) | [Hotovo](r1-20261107-121500z-d08/verification.json) | [Hotovo](r1-20261107-121500z-d08/verification.json) | [Začleněno](r1-20261107-121500z-d08/verification.json) | 0 |
 | [R25: Vliv zpoždění příkazů](r1-20261107-121500z-r25/README.md) | Čeká | Čeká | Čeká | Čeká | 0 |
-| [R26: Obnovování objednávek a pořadí ve frontě](r1-20261107-121500z-r26/README.md) | Běží | Čeká | Čeká | Čeká | 0 |
-| [R27: Velikost objednávek](r1-20261107-121500z-r27/README.md) | [Hotovo](configs/r1-20261107-121500z-r27-C001.json) | Čeká na převzetí důkazu | Čeká | Čeká | 0 |
-| [R28: Limit otevřené pozice](r1-20261107-121500z-r28/README.md) | [Hotovo](configs/r1-20261107-121500z-r28-C001.json) | Čeká na převzetí důkazu | Čeká | Čeká | 0 |
-| [R29: Odolnost výsledku vůči nákladům](r1-20261107-121500z-r29/README.md) | [Hotovo](r1-20261107-121500z-r29/handoff.json) | Běží | Čeká | Čeká | 0 |
-| [R30: Stabilita výsledku v čase](r1-20261107-121500z-r30/README.md) | [Hotovo](r1-20261107-121500z-r30/handoff.json) | Běží | Čeká | Čeká | 0 |
-| [R31: Srovnání s náhodným filtrem](r1-20261107-121500z-r31/README.md) | [Hotovo](r1-20261107-121500z-r31/handoff.prepare.json) | Čeká | Čeká | Čeká | 0 |
+| [R26: Obnovování objednávek a pořadí ve frontě](r1-20261107-121500z-r26/README.md) | [Hotovo](configs/r1-20261107-121500z-r26-C001.json) | [Hotovo](runs/20261107T130012496288Z-d48249baba1e/outcome.json) | Čeká | Čeká | 1 |
+| [R27: Velikost objednávek](r1-20261107-121500z-r27/README.md) | [Hotovo](configs/r1-20261107-121500z-r27-C001.json) | [Hotovo](runs/20261107T125806381402Z-d078c1701bb1/outcome.json) | Čeká | Čeká | 1 |
+| [R28: Limit otevřené pozice](r1-20261107-121500z-r28/README.md) | [Hotovo](configs/r1-20261107-121500z-r28-C001.json) | [Hotovo](runs/20261107T125851072737Z-bf4d5d98c215/outcome.json) | Čeká | Čeká | 1 |
+| [R29: Odolnost výsledku vůči nákladům](r1-20261107-121500z-r29/README.md) | [Hotovo](r1-20261107-121500z-r29/handoff.json) | [Hotovo](r1-20261107-121500z-r29/results.measure.json) | [Hotovo](r1-20261107-121500z-r29/results.measure.json) | [Začleněno](r1-20261107-121500z-r29/results.measure.json) | 0 |
+| [R30: Stabilita výsledku v čase](r1-20261107-121500z-r30/README.md) | [Hotovo](r1-20261107-121500z-r30/handoff.json) | [Hotovo](r1-20261107-121500z-r30/results.measure.json) | [Hotovo](r1-20261107-121500z-r30/results.measure.json) | [Začleněno](r1-20261107-121500z-r30/results.measure.json) | 0 |
+| [R31: Srovnání s náhodným filtrem](r1-20261107-121500z-r31/README.md) | [Hotovo](r1-20261107-121500z-r31/handoff.prepare.json) | Vynecháno | Čeká | Čeká | 2 |
 | [R32: Přínos jednotlivých částí strategie](r1-20261107-121500z-r32/README.md) | Čeká | Čeká | Čeká | Čeká | 0 |
 | [S09: Poměr objemů na nejlepších cenách](r1-20261107-121500z-s09/README.md) | [Hotovo](r1-20261107-121500z-s09/handoff.json) | [Hotovo](r1-20261107-121500z-s09/analysis-result.json) | [Hotovo](r1-20261107-121500z-s09/analysis-result.json) | [Začleněno](r1-20261107-121500z-s09/analysis-result.json) | 0 |
 | [S10: Poměr objemů na více cenách](r1-20261107-121500z-s10/README.md) | [Hotovo](r1-20261107-121500z-s10/handoff.json) | Čeká | Čeká | Čeká | 0 |
 | [S11: Změny nabídky a poptávky v knize (OFI)](r1-20261107-121500z-s11/README.md) | [Hotovo](r1-20261107-121500z-s11/handoff.json) | [Hotovo](r1-20261107-121500z-s11/analysis-d02-train-v1.json) | [Hotovo](r1-20261107-121500z-s11/analysis-d02-train-v1.json) | [Začleněno](r1-20261107-121500z-s11/analysis-d02-train-v1.json) | 0 |
 | [S12: Objem nákupů a prodejů beroucích likviditu](r1-20261107-121500z-s12/README.md) | [Hotovo](r1-20261107-121500z-s12/handoff.json) | Čeká | Čeká | Čeká | 0 |
-| [S13: Pokračování cenového pohybu](r1-20261107-121500z-s13/README.md) | [Hotovo](r1-20261107-121500z-s13/handoff.json) | Běží | Čeká | Čeká | 0 |
+| [S13: Pokračování cenového pohybu](r1-20261107-121500z-s13/README.md) | [Hotovo](r1-20261107-121500z-s13/handoff.json) | [Hotovo](r1-20261107-121500z-s13/train-analysis.json) | [Hotovo](r1-20261107-121500z-s13/train-analysis.json) | [Začleněno](r1-20261107-121500z-s13/train-analysis.json) | 0 |
 | [S14: Návrat ceny k průměru](r1-20261107-121500z-s14/README.md) | [Hotovo](r1-20261107-121500z-s14/handoff.json) | Čeká | Čeká | Čeká | 0 |
 | [S15: Úbytek likvidity](r1-20261107-121500z-s15/README.md) | [Hotovo](r1-20261107-121500z-s15/handoff.json) | Čeká | Čeká | Čeká | 0 |
 | [S16: Závislost signálu na chování trhu](r1-20261107-121500z-s16/README.md) | [Hotovo](r1-20261107-121500z-s16/handoff.json) | Čeká | Čeká | Čeká | 0 |
@@ -65,7 +65,7 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [Round 1: přehled train a posouzení splitů](r1-20261107-122600z-overview-splits/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
 | [Audit týmového InventoryMarketMaker na Round 1 train](r1-20261107-123100z-inventory-mm-audit/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 5 |
 | [market maker using the full inventory budget](r1-20261107-123500z-mm-capacity/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 3 |
-| [R30M: skutečné fill markouty z replay logů](r1-20261107-125500z-r30m/README.md) | Čeká | Čeká | Čeká | Čeká | 0 |
+| [R30M: skutečné fill markouty z replay logů](r1-20261107-125500z-r30m/README.md) | [Hotovo](r1-20261107-125500z-r30m/markout_measure.json) | [Hotovo](r1-20261107-125500z-r30m/markout_measure.json) | [Hotovo](r1-20261107-125500z-r30m/markout_measure.json) | [Začleněno](r1-20261107-125500z-r30m/markout_measure.json) | 0 |
 | [Certified maximum-PnL interval](r1-20261107-125829z-certified-pnl/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
 | [Legacy market maker versus current replenishment on Round 1 train](r1-20261107-125907z-legacy-mm/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
 <!-- experiment-catalog:end -->

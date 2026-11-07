@@ -3,24 +3,25 @@
 ## Input
 
 `prepare_momentum_rows(grid)` consumes a pandas DataFrame projected from the
-D02 causal grid. D02's contract provides an as-of 100 ms grid with source time,
-missingness, mid, best bid/ask, bid/ask quantities, five depth levels per side,
-cumulative event OFI, and cumulative signed market trade volume. S13 reads only
-these canonical columns:
+D02 causal grid. The physical fields are `timestamp_us` and
+`source_timestamp_us`; the adapter `project_d02_grid` renames them to the
+consumer fields below. It checks the explicit integer/boolean missingness flags
+against the nullable bid/ask values, rejects a nonmissing mid when either side
+is missing, and does not sort, fill, or alter prices. D02 also provides bid/ask
+quantities, five depth levels per side, cumulative event OFI, and cumulative
+signed market trade volume; this consumer does not read those fields.
 
 | Column | Meaning | Rule |
 | --- | --- | --- |
-| `time_us` | Grid timestamp in microseconds | Strictly increasing, complete 100 ms lattice, `< 7_200_000_000` |
-| `source_time_us` | Source market timestamp for the as-of row | Integer microseconds, at or before `time_us`; nullable only when all market values on that row are missing |
+| `time_us` | D02 `timestamp_us`, in microseconds | Strictly increasing, complete 100 ms lattice, `< 7_200_000_000` |
+| `source_time_us` | D02 `source_timestamp_us`, source time for the as-of row | Integer microseconds, at or before `time_us`; may be `-1` before the first market event |
 | `mid` | Mid price in ticks | Numeric; missing values remain missing |
-| `bid` | Best bid in ticks | Numeric; needed with `ask` for spread grouping |
-| `ask` | Best ask in ticks | Numeric; needed with `bid` for spread grouping |
+| `bid` | Best bid in ticks | Numeric; D02 `bid_missing` must match nullness; needed with `ask` for spread grouping |
+| `ask` | Best ask in ticks | Numeric; D02 `ask_missing` must match nullness; needed with `bid` for spread grouping |
 
-The remaining D02 fields are not consumed by this S13 diagnostic. The physical
-D02 artifact and its final column names have not arrived yet. An adapter may
-rename its fields to this projection after checking that the mapping preserves
-the meanings above. The consumer rejects out-of-order, irregular, future-sourced,
-or suffix timestamps; it never sorts, interpolates, or fills values.
+The consumer rejects out-of-order, irregular, future-sourced, or suffix
+timestamps; it never sorts, interpolates, or fills values. D02's producer schema
+and train artifact details are recorded in `handoff.measure.json`.
 
 ## Prepared rows
 
@@ -61,8 +62,9 @@ fewer than three usable clusters remain or any replicate statistic is undefined.
 This is a dependence-aware descriptive uncertainty measure, not a significance
 claim. No trading PnL is calculated.
 
-## Preparation status
+## Measurement status
 
-The consumer is covered by synthetic fixtures only. The immutable D02 grid is a
-prerequisite for checking physical column mapping and producing economic
-summaries. No Round 1 tape scan has been run in this preparation phase.
+Synthetic tests cover the physical projection, missingness preservation,
+causality, and fixed block boundaries. The real input is only the immutable D02
+TRAIN grid; no original tape or suffix data is loaded. See `train-analysis.json`
+and `handoff.measure.json` for input hashes and measured counts/results.

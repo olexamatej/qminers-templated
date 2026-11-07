@@ -40,3 +40,5 @@ DAG: T19; tracking: runner; parent: research/next_round_campaign_20261107. Jedin
 
 
 ## 3. Výsledky a rozhodnutí
+
+Kotace o tick dál nezlepšila PnL ani vzorkovaný propad proti T18. Archivovat; [nezávislé ověření](coordinator-verification.json).

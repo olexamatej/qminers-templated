@@ -10,13 +10,15 @@ Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_2
 | Fáze | Stav |
 | --- | --- |
 | Příprava | [Hotovo](../configs/r1-20261107-121500z-r27-C001.json) |
-| Měření | Čeká na převzetí důkazu |
+| Měření | [Hotovo](../runs/20261107T125806381402Z-d078c1701bb1/outcome.json) |
 | Vyhodnocení | Čeká |
 | Začlenění | Čeká |
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T125806381402Z-d078c1701bb1](../runs/20261107T125806381402Z-d078c1701bb1/outcome.json) | r1-20261107-121500z-r27-C001 | 362e8208 / train | Dokončeno | 4101 | 331 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -38,3 +40,5 @@ DAG: R27; tracking: runner; parent: research/next_round_campaign_20261107. Jedin
 
 
 ## 3. Výsledky a rozhodnutí
+
+Vyšší objem zvýšil absolutní PnL, ale nikoli výnos na lot proti T18. Archivovat jako sizing diagnostiku; [nezávislé ověření](coordinator-verification.json). Pro zmrazenou validation kohortu vybrány C004 a T20.

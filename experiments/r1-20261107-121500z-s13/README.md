@@ -10,9 +10,9 @@ Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_2
 | Fáze | Stav |
 | --- | --- |
 | Příprava | [Hotovo](handoff.json) |
-| Měření | Běží |
-| Vyhodnocení | Čeká |
-| Začlenění | Čeká |
+| Měření | [Hotovo](train-analysis.json) |
+| Vyhodnocení | [Hotovo](train-analysis.json) |
+| Začlenění | [Začleněno](train-analysis.json) |
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 

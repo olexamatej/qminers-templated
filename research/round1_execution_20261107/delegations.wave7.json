@@ -1,0 +1,34 @@
+{
+  "gate": {
+    "taskId": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Af95f6683-d2b1-4a4d-a23e-89f85888223c",
+    "childThreadId": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Af95f6683-d2b1-4a4d-a23e-89f85888223c",
+    "link": "[Round1 decision gate · actual risk and three blocks](t3-thread://v1/thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Af95f6683-d2b1-4a4d-a23e-89f85888223c)",
+    "childRunId": "run:thread:thread%3Adelegated-task%3Acommand%253Amcp%253A1e3907f0-7c93-46ad-8311-e00158274f9e%253Adelegate-task%253Af95f6683-d2b1-4a4d-a23e-89f85888223c:ordinal:1",
+    "childNodeId": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Af95f6683-d2b1-4a4d-a23e-89f85888223c",
+    "status": "running",
+    "workState": "working",
+    "hasPendingChildRuns": false,
+    "latestTerminalRunId": null,
+    "latestTerminalStatus": null,
+    "latestTerminalSummary": null,
+    "latestTerminalResultContextTransferId": null,
+    "providerInstanceId": "codex-hub",
+    "model": "gpt-6-luna",
+    "options": [
+      {
+        "id": "reasoningEffort",
+        "value": "xhigh"
+      },
+      {
+        "id": "serviceTier",
+        "value": "priority"
+      }
+    ],
+    "summary": null,
+    "resultContextTransferId": null,
+    "hasPendingQuestion": false,
+    "pendingApproval": null,
+    "waitTimedOut": false,
+    "next": "Completion wakes this thread, so end your turn. Do not wait on it or poll it."
+  }
+}
