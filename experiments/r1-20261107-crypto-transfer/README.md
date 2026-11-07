@@ -31,10 +31,20 @@ Use the unchanged strategy files and native simulator defaults (5 ms latency, 20
 
 ## Results
 
-Not run.
+| Market | HB5 PnL | G PnL | G-calm PnL | Penalty | Fills per strategy | Final inventory |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| BTC/USD | [331,020](runs/hb5--btcusd/result.json) | [331,020](runs/g--btcusd/result.json) | [331,020](runs/g-calm--btcusd/result.json) | 0 | 41 | -100 |
+| ETH/USD | [36,500](runs/hb5--ethusd/result.json) | [36,500](runs/g--ethusd/result.json) | [36,500](runs/g-calm--ethusd/result.json) | 0 | 13 | -100 |
+
+PnL is simulator ticks × lots, net of the simulator's penalty. With $0.01 price ticks and the chosen lot sizes, the BTC result corresponds to approximately $0.0033102 and ETH to $0.00365, before fees. These are mechanical unit conversions, not an estimate of realizable profit. All three strategies were at absolute inventory 100 for at least 50% of sampled time, and all three produced identical results per market. No policy ranking or causal explanation can be established from these two windows.
+
+Both windows were positive for all three strategies, meeting the narrow arithmetic criterion, but approximate execution and only two related contemporaneous ten-minute windows prevent a claim of generalization. The book was reconstructed from the Bitstamp individual-order stream and a generated snapshot; the tape is an approximation, particularly for queue priority and skipped/rounded events. No-trade price match: BTC 55/59, ETH 59/59; price-and-size match BTC 42/59, ETH 56/59. Source trades represented: BTC 112/119, ETH 42/42. These checks sample the book and do not verify trading fills. The conversion and lot-size limits are described in [the suite documentation](../../tools/backtest_suite.md#bitcoin-and-ether); [validation](validation.json) and [source/tape hashes](data-manifest.json) are retained. No fees were simulated.
+
+Decision: `archive` as a smoke and transfer stress test, with no strategy promotion or submission. Further work requires an execution model and quantity calibration suitable for crypto and independent market periods.
 
 ## Progress
 
 | UTC | Attribution | Action | Result |
 | --- | --- | --- | --- |
 | 2026-11-07 | LufyCZ / `gpt-6.1-terra` / `high` | Register two-market comparison | not run |
+| 2026-11-07 | LufyCZ / `gpt-6.1-terra` / `high` | Snapshot timing correction, quote validation, six native runs | All six completed; see results |

@@ -70,3 +70,35 @@ The feed is market-by-order, but the Arena CSV supports only complete cancels, l
 These limitations make the tapes useful for stressing behavior, **not** exact historical queue or fill reconstruction. Compare best quotes and trade counts to the source when modifying the converter. Do not use these tapes to claim unseen Round 1 validation or change the locked Round 1 split.
 
 In no-trade native replays, both best prices matched an independently reconstructed source book at 582 of 590 ten-second checkpoints; both prices and displayed sizes matched at 384 of 590. This samples the book, not every event, and does not validate fills when a strategy trades. See `data/backtest_suite/validation.json` for per-window results.
+
+## Bitcoin and Ether
+
+Two additional local tapes, `data/crypto_backtest_suite/btcusd.csv` and `ethusd.csv`, replay Bitstamp BTC/USD and ETH/USD spot order and trade events from 2025-06-01 00:01–00:11 UTC. See their [source-trade charts](../data/crypto_backtest_suite/charts.svg). They supplement the original ten; do not add PnL across instruments. Both prices use $0.01 ticks. One BTC lot is 0.000001 BTC; one ETH lot is 0.00001 ETH. The usual 100-lot penalty-free limit therefore represents 0.0001 BTC or 0.001 ETH. Quantities below one lot are rounded down; fees are omitted. These scales were selected for conversion, not calibrated for the strategies.
+
+The public source is [Tardis's Bitstamp raw feeds](https://docs.tardis.dev/historical-data-details/bitstamp): first-of-month historical feeds need no key. Each per-minute NDJSON file contains both `live_orders` and `live_trades` for `btcusd` and `ethusd`. The raw files used locally are in `data/crypto_source_bitstamp_20250601/`, with their SHA-256 hashes in the generated manifest. `00.ndjson` through `10.ndjson` are minute offsets 0 through 10. Fetch them with:
+
+```bash
+mkdir -p data/crypto_source_bitstamp_20250601
+for minute in $(seq 0 10); do
+  curl --fail --silent --show-error --compressed --get 'https://api.tardis.dev/v1/data-feeds/bitstamp' \
+    --data-urlencode 'from=2025-06-01' --data-urlencode "offset=$minute" \
+    --data-urlencode 'filters=[{"channel":"live_orders","symbols":["btcusd","ethusd"]},{"channel":"live_trades","symbols":["btcusd","ethusd"]}]' \
+    -o "data/crypto_source_bitstamp_20250601/$(printf '%02d' "$minute").ndjson"
+done
+.venv/bin/python -m tools.build_crypto_backtest \
+  --source data/crypto_source_bitstamp_20250601 --output data/crypto_backtest_suite
+.venv/bin/python -m tools.validate_crypto_backtest --suite data/crypto_backtest_suite
+```
+
+The output path must not already exist. The builder applies pre-snapshot order updates that occurred after the snapshot's exchange timestamp, then reconstructs the book up to the window start. It represents observed trades as IOC orders when the indicated maker is known, and avoids replaying delayed aggressor order messages as new liquidity. Remaining source changes cancel and reinsert orders, losing queue priority; delayed aggressors with resting residuals are omitted. These approximations, rounded volume, exchange-feed timing, omitted market-order entries and skipped unknown makers make this a stress test, not a faithful fill or queue simulation.
+
+For these files, 112 of 119 BTC trades and all 42 ETH trades could be represented. In native no-trade replays, both best prices matched source-book checkpoints every ten seconds at 55/59 BTC checkpoints and 59/59 ETH checkpoints; prices **and sizes** matched at 42/59 and 56/59, respectively. These are sampled book checks, not a validation of historical execution. See `validation.json` and `manifest.json` for details. Full book snapshots may expose intermediate initialization states to strategy callbacks.
+
+To include both crypto tapes when comparing a strategy with the original ten:
+
+```bash
+.venv/bin/python tools/compare.py -s strategies/inventory_market_maker.py \
+  -d data/backtest_suite/*.csv data/crypto_backtest_suite/*.csv -j 1
+```
+
+Inspect each result independently; aggregated PnL mixes different tick and lot units.
