@@ -32,7 +32,7 @@ Staré záznamy bez pole `evaluation` zůstávají `legacy-single-window-v1` př
 Explicitní původní replay je nadále dostupný:
 
 ```bash
-uv run python experiment.py run --config <candidate.json> --split train
+uv run python experiment.py run --config <candidate.json> --split train --legacy-replay
 uv run python experiment.py run --from <train-run> --split validation
 ```
 

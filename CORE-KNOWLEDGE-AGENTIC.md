@@ -21,6 +21,8 @@ Default briefing for agents. Read only task-relevant sections of [CORE_KNOWLEDGE
 
 ## Run and validate
 
+- **Required for new work: expanding walk-forward on current Round 2 train only** (CSV SHA-256 `88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4`, train `[67,3600000000)` microseconds). Single-window train/check reproduction requires `--legacy-replay`; rolling/K-fold are supplementary diagnostics. Validation/test stay separate and closed until frozen-candidate confirmation.
+
 - New experiments default to [expanding walk-forward](experiments/WALK_FORWARD.cs.md): `uv run python experiment.py run --config <published candidate>`. Read [key findings](experiments/KEY_FINDINGS.cs.md) and `strategies/active.json` first. Explicit `--split` is legacy reproduction/confirmation. Historical full/split/CV PnL is not comparable to the new protocol.
 
 ```bash

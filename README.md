@@ -136,10 +136,10 @@ avoid queuing a duplicate evaluation.
 ## Running a backtest
 
 ```bash
-uv run --no-sync python experiment.py run --config experiments/configs/<candidate-id>.json --split train
+uv run --no-sync python experiment.py run --config experiments/configs/<candidate-id>.json
 ```
 
-First register your hypothesis/candidate using the [workflow](experiments/WORKFLOW.cs.md). The runner returns a new run ID, stores immutable inputs/results in `experiments/runs/<run-id>/`, and writes full local logs plus `pnl.csv` to `logs/experiments/<run-id>/`. PnL includes cash, terminal inventory markout and penalties. The underlying `exchange-simulator` CLI can replay a whole tape, so use the runner's locked segments for Round 2.
+First register your hypothesis/candidate using the [workflow](experiments/WORKFLOW.cs.md). The runner returns a new run ID, stores immutable inputs/results in `experiments/runs/<run-id>/`, and writes full local logs plus `pnl.csv` to `logs/experiments/<run-id>/`. PnL includes cash, terminal inventory markout and penalties. The underlying `exchange-simulator` CLI can replay a whole tape, so use the runner's five expanding walk-forward folds inside the current round's locked train segment (Round 2). Single-window train/check reproduction requires `--legacy-replay`; validation and final are separate frozen-candidate confirmations.
 
 ## Optional native backtests
 
