@@ -222,6 +222,8 @@ A read-only view over registered experiment runs, with four tabs:
 - **Srovnání**: all metrics side by side, with Δ against the first selected run, comparability checks and only the parameters that differ.
 - **Hypotézy**: experiments and their reports.
 
+Remote HTTP upload receipts show the reported fold and aggregate metrics after checking the saved response, scored schedule and uploaded source hash. They carry a provenance warning: the API does not export the worker environment, fit records or curve files. They remain excluded from verified comparisons; missing curves are not reconstructed from aggregate totals.
+
 Market data comes from a precomputed, hash-pinned 1 s grid, never from the raw tape at request time. Rebuild it with `uv run python -m dashboard.build_market --dataset <sha> --through train`, then register the printed hash in `dashboard/market.py`. Round rules allow charts on train only, so each grid stops at the end of train. The test split is never sampled.
 
 The UI is React + shadcn/ui + ECharts in `dashboard/web`. The built bundle in `dashboard/static` is committed, so Node is needed only to change the UI: `cd dashboard/web && pnpm install && pnpm build`. Use `pnpm dev` for hot reload against a running dashboard.

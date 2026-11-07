@@ -7,6 +7,7 @@ import math
 import os
 from pathlib import Path
 import random
+import resource
 import subprocess
 import sys
 import time
@@ -34,6 +35,7 @@ class EvaluationSpec(Record):
     training_window_us: int | None = Field(default=None, gt=0)
     embargo_us: int = Field(default=0, ge=0)
     fit: Literal['auto', 'fixed', 'hb25-ols-v1'] = 'auto'
+    observe_execution: bool = False
     # Required for explicitly frozen learned models; no coefficient-OOS claim.
     model_available_us: int = Field(default=0, ge=0)
 
@@ -211,9 +213,14 @@ def _run_fold(index):
                 'model_available_us': plan['model_available_us'], 'coefficient_oos_claim': False}))
     engine = ExchangeSimulator(strategy, config)
     fit_seconds = time.perf_counter() - started
+    observer = None
+    if plan['requested_spec'].get('observe_execution', False):
+        from .execution_observer import ExecutionObserver
+        observer = ExecutionObserver(strategy)
     started = time.perf_counter()
     result = engine.run(context['data_path'], start_us=fold.validation[0], end_us=fold.validation[1])
     replay_seconds = time.perf_counter() - started
+    runtime = replay_seconds
     points = engine.pnl_curve(result.pnl)
     peak = dd = 0.
     for _, pnl in points:
@@ -226,12 +233,18 @@ def _run_fold(index):
     publish(target / 'result.json', json_bytes(result.model_dump(mode='json')))
     publish(target / 'metadata.json', json_bytes({'backend': ExchangeSimulator.__module__,
             'execution_config': config.model_dump(mode='json'), 'measured_events': engine.measured_events,
-            'last_market_event_us': engine.last_event_us, 'actual_end_us': engine.current_ts_us}))
+            'last_market_event_us': engine.last_event_us, 'actual_end_us': engine.current_ts_us,
+            'runtime_seconds': runtime, 'process_max_rss_kib': resource.getrusage(resource.RUSAGE_SELF).ru_maxrss}))
     with (target / 'pnl.csv').open('x', newline='') as stream:
         writer = csv.writer(stream)
         writer.writerow(('timestamp_us', 'pnl'))
         writer.writerows(points)
     row['output_sha256'] = {'pnl.csv': digest(target / 'pnl.csv')}
+    if observer is not None:
+        publish(target / 'execution.json', json_bytes({**observer.result(),
+                'run': context['request_id'], 'fold': fold.fold, 'score_interval_us': fold.validation,
+                'source_sha256': candidate.source_sha256}))
+        row['output_sha256']['execution.json'] = digest(target / 'execution.json')
     publish(target / 'outcome.json', json_bytes({'status': 'completed', **row}))
     publish(target / 'performance.json', json_bytes({'fit_seconds': fit_seconds,
             'replay_seconds': replay_seconds, 'fit_cache': fit_cache}))
