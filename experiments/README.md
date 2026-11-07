@@ -240,6 +240,7 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [Yx9: hybrid-hurdle — nepotvrdené](r2-20261107-204823z-yx9-hybrid-hurdle/README.md) | Čeká | Čeká | Čeká | Čeká | neuvedeno | 0 |
 | [forecast škála a expert gate, bez zmeny politiky](r2-20261107-205019z-zx4-forecast-scale/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Insert-price fair value maker-taker with jump protection](r2-20261107-205200z-insert-fair-jump-mm/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Round 2 PnL maximization](r2-20261107-210000z-pnl-max/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [provenance bridge](upload/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 1 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->
