@@ -17,6 +17,9 @@ Prítomnosť v tomto adresári sama osebe neznamená overený prínos. Nové pov
 | [TemplateStrategy](../strategies/template_strategy.py) | Starter: prázdne callbacky, neposiela objednávky; nulová baseline | Ověřeno na třech zamknutých blocích aktuální pásky: cash/pozice/PnL/penalty/fills 0; pouze kontrola infrastruktury | [Tracker smoke](r0-20261107-112900z-tracker-smoke/README.md) |
 | [TrendFollowerStrategy](../strategies/trend_follower.py) | Starter: čistý tok obchodov → jednolotový IOC v smere toku, striedanie strán | **Známa chyba:** po `CANCELED`/`REJECTED` neuvoľní príznak in-flight; [zdrojový rozpor s prezentáciou](../CORE_KNOWLEDGE.md). Bez uloženého merania v tomto archíve; nie overená stratégia | Starter, bez experimentu |
 | [InventoryMarketMaker](../strategies/inventory_market_maker.py) | Tým (LufyCZ, `d8f7e02`): pasivní touch maker, +1 tick při spreadu ≥3, pozice ±100 včetně pending | Round 1 **train**: +245 851 vs no-trade, penalty 0, 6/6 bloků; validation/test neotevřeny; vývojová evidence | [r1-20261107-123100z-inventory-mm-audit](r1-20261107-123100z-inventory-mm-audit/README.md) |
+| [MarketMakerStrategy](../strategies/market_maker.py) | Pasivní touch maker, jedna LIMIT kotace na stranu a úroveň (2 úrovně), inventory skew 0.01, worst-case limit 95 včetně pending | Round 1 **train**: 178 899 (předchozí defaulty 122 225), penalty 0, 6/6 bloků; pod InventoryMarketMaker (245 851). Validation [7200, 9000 s) už vystavena před zamknutím, viz report | [r1-20261107-123500z-mm-capacity](r1-20261107-123500z-mm-capacity/README.md) |
+| [ASMarketMakerStrategy](../strategies/as_market_maker.py) | Avellaneda–Stoikov + EWMA volatilita + markout gate (port z my-quant) | Bez runner měření; compare.py na [0, 6000 s) Round 1: 6 756; neověřená | bez experimentu |
+| [SignalTakerStrategy](../strategies/signal_taker.py) | Cost-gated IOC taker (mean reversion / momentum / microprice) | Bez runner měření; compare.py na [0, 6000 s) Round 1: 600 (61 fills); neověřená | bez experimentu |
 
 Táto počiatočná inventúra pokrýva stratégie trackované na `d489cd6`. Cudzie necommitnuté súbory neboli prevzaté. Pri pridaní ďalšieho `strategies/*.py` doplň riadok, aj keď jeho dôkazy sú zatiaľ neznáme.
 
@@ -27,6 +30,7 @@ První registrovaný pokus níže ověřuje infrastrukturu; nehledá obchodní v
 | ID / report | Metóda a parent / baseline | Vetva / kód | Stav / rozhodnutie | Výsledok a dôkazy | Povýšená stratégia |
 | --- | --- | --- | --- | --- | --- |
 | [r0-20261107-112900z-tracker-smoke](r0-20261107-112900z-tracker-smoke/README.md) | Nulová strategie; baseline: starter TemplateStrategy | `experiments/r0-20261107-112900z-tracker-smoke`; [kód](r0-20261107-112900z-tracker-smoke/strategy.py) | completed / archive | Train/validation/check: účet 0, 2 000 000 eventů; run důkazy v reportu; bez unseen tvrzení | — |
+| [r1-20261107-123500z-mm-capacity](r1-20261107-123500z-mm-capacity/README.md) | Plné využití inventory budgetu (95 lotů, 2 úrovně, soft 80, skew 0.01); parent: market_maker `d0de030`; baseline: C003 předchozí defaulty; reference C005 InventoryMarketMaker | `experiments/r1-20261107-123500z-mm-capacity`; [kód](r1-20261107-123500z-mm-capacity/strategy.py) | completed / promote (train) | Train 178 899 vs 122 225 (1.46×), penalty 0, 6/6 bloků; C005 245 851; [běhy v reportu](r1-20261107-123500z-mm-capacity/README.md). **Pozor:** část validation viděna před zamknutím | [market_maker.py](../strategies/market_maker.py) |
 
 Pre nový riadok použi tento formát a nahraď všetky zástupné hodnoty:
 
