@@ -33,7 +33,7 @@ class EvaluationSpec(Record):
     initial_train_fraction: float = Field(default=0.375, gt=0, lt=1)
     training_window_us: int | None = Field(default=None, gt=0)
     embargo_us: int = Field(default=0, ge=0)
-    fit: Literal['auto', 'fixed', 'hb25-ols-v1'] = 'auto'
+    fit: Literal['auto', 'fixed', 'hb25-ols-v1', 'hb25-ols-v1+tox-v1'] = 'auto'
     # Required for explicitly frozen learned models; no coefficient-OOS claim.
     model_available_us: int = Field(default=0, ge=0)
 
@@ -64,7 +64,7 @@ def resolve_fit(source, spec):
     if spec.fit != 'auto':
         if spec.fit == 'fixed' and declared is not None and not spec.model_available_us:
             raise ValueError('A fixed learned model needs --model-available-us provenance')
-        if spec.fit == 'hb25-ols-v1' and tuple(declared or ()) != FEATURES:
+        if spec.fit in ('hb25-ols-v1', 'hb25-ols-v1+tox-v1') and tuple(declared or ()) != FEATURES:
             raise ValueError('HB25 fitter requires the exact supported 25-feature contract')
         if spec.fit == 'fixed':
             return spec.fit
@@ -75,7 +75,7 @@ def resolve_fit(source, spec):
     expected = '620bbb2752228f7b03c64c9d2fda6878b9c01de52d7749df03badff790e5e06f'
     if features_method is None or hashlib.sha256(ast.dump(features_method, include_attributes=False).encode()).hexdigest() != expected:
         raise ValueError('HB25 feature computation changed; update and verify its training adapter')
-    return 'hb25-ols-v1'
+    return 'hb25-ols-v1+tox-v1' if spec.fit == 'hb25-ols-v1+tox-v1' else 'hb25-ols-v1'
 
 
 def run_evaluation(store, *, config, attribution, spec=None, timeout=900):
@@ -88,7 +88,7 @@ def run_evaluation(store, *, config, attribution, spec=None, timeout=900):
     dataset = store.dataset(candidate.dataset)
     folds = make_plan(dataset, spec)
     fit = resolve_fit(relative_file(store.root, candidate.strategy).read_text(), spec)
-    if fit == 'hb25-ols-v1' and any(k in candidate.params for k in ('COEF', 'INTERCEPT', 'COEF2')):
+    if fit in ('hb25-ols-v1', 'hb25-ols-v1+tox-v1') and any(k in candidate.params for k in ('COEF', 'INTERCEPT', 'COEF2')):
         raise ValueError('HB25 fitting conflicts with explicit coefficient overrides')
     # Check before allocating an attempt: old candidate bundles must be recaptured.
     for name, expected in candidate.source_sha256.items():
@@ -171,7 +171,7 @@ def worker(request_path, data_path, logs):
     folds = [Fold(f['method'], f['fold'], tuple(tuple(x) for x in f['training']),
                   tuple(f['validation'])) for f in plan['folds']]
     cache = Path(logs) / 'training'
-    if plan['fit'] == 'hb25-ols-v1':
+    if plan['fit'] in ('hb25-ols-v1', 'hb25-ols-v1+tox-v1'):
         hb25.prepare(Path(data_path), cache, max(hi for f in folds for lo, hi in f.training))
     results = []
     config = SimulationConfig(public_depth=20, order_accept_delay_ms=5, max_position=100,
@@ -185,7 +185,7 @@ def worker(request_path, data_path, logs):
         import numpy as np
         np.random.seed(candidate.seed % 2**32)
         strategy = load_strategy_from_file(candidate.strategy, parameters=candidate.params)
-        if plan['fit'] == 'hb25-ols-v1':
+        if plan['fit'] in ('hb25-ols-v1', 'hb25-ols-v1+tox-v1'):
             if tuple(strategy.FEATS) != hb25.FEATURES or getattr(strategy, 'COEF2', None) is not None:
                 raise ValueError('HB25 fitting requires unchanged feature order and no second forecast')
             fitted = hb25.fit(fold, cache, target)
@@ -193,6 +193,11 @@ def worker(request_path, data_path, logs):
         else:
             publish(target / 'fit.json', json_bytes({'mode': 'fixed',
                     'model_available_us': plan['model_available_us'], 'coefficient_oos_claim': False}))
+        if plan['fit'] == 'hb25-ols-v1+tox-v1':
+            from . import tox
+            toxicity = tox.fit(fold, cache, target)
+            for key in ('coef', 'intercept', 'mu', 'sd', 'tau'):
+                setattr(strategy, 'TOX_' + key.upper(), toxicity[key])
         engine = ExchangeSimulator(strategy, config)
         result = engine.run(Path(data_path), start_us=fold.validation[0], end_us=fold.validation[1])
         points = engine.pnl_curve(result.pnl)
