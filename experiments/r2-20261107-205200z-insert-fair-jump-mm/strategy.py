@@ -19,7 +19,7 @@ Engine facts relied on: penalty only while |inventory| > 100 (10000/s), resting 
 ticks of each side's best, best first, including ours (owner 'user').
 """
 
-from math import ceil, floor, sqrt, tanh
+from math import ceil, floor, log1p, sqrt, tanh
 
 from simulator.models import OrderRequest, OrderStatus, OrderType, Side
 from simulator.strategy import BaseStrategy
@@ -61,6 +61,12 @@ class InsertFairMM(BaseStrategy):
     TYP_A0 = 1.04
     TYP_ALPHA = 0.0002
     PRED_CLIP = 6.0
+    FSET = 1                  # 1: 15-feature set (FEATURE_NAMES); 2: extended set (FEATURE_NAMES2, uses COEF/INTERCEPT)
+    FEATURE_NAMES2 = ('ib25', 'ia25', 'ib50', 'ia50', 'ib100', 'ia100', 'ib250', 'ia250', 'ib500', 'ia500',
+                      'ib1000', 'ia1000', 'icnt', 'imp100', 'imp500', 'join100', 'join500', 'qi', 'qi2', 'qis',
+                      'f50', 'f100', 'f250', 'f1s', 'f5s', 'dm100', 'dm1s', 'dm10s', 'half', 'sp2', 'dimb',
+                      'lbq', 'laq')
+    INS_WINS = (25_000, 50_000, 100_000, 250_000, 500_000, 1_000_000)
     # ---- quoting
     FAIR_K = 0.6
     EDGE1 = 0.15
@@ -73,6 +79,7 @@ class InsertFairMM(BaseStrategy):
     INV_SKEW = 0.0            # fair -= INV_SKEW * inventory (ticks per lot)
     EDGE_RED = None           # edge for the side that reduces |inventory| (None = same as EDGE1/EDGE2)
     VG_RED = 0                # while gated: keep reduce-only passive quotes instead of pulling all
+    VG_WIDE = 0               # while gated: quote VG_WIDE ticks outside the touch instead of pulling (0 = off)
     THIN_D = 0                # pull passive quotes when visible market depth on a side < THIN_D (0 = off)
     THIN_MODE = 2             # 1: pull the thin side only, 2: pull both sides
     # ---- takes
@@ -97,6 +104,15 @@ class InsertFairMM(BaseStrategy):
     SN_QTY = 500
     SN_PRED = 1.0
     SN_HOLD_US = 300_000
+    # ---- jump-onset take: a fresh insert improves its own touch by >= IMPJ_K ticks and lands within IMPJ_GAP of the
+    # opposite (stale) touch -> IOC into the stale touch in the improver's direction
+    IMPJ_K = 0                # 0 = off
+    IMPJ_GAP = 1
+    IMPJ_MAXD = 0             # only when stale-side visible depth < IMPJ_MAXD (0 = any)
+    IMPJ_QTY = 0              # extra lots beyond the +-MAX_POS band (pays the breach penalty while held)
+    IMPJ_HOLD_US = 300_000    # keep an over-band position this long before the unwind may fire
+    IMPJ_SLIP = 0             # IOC limit this many ticks through the stale touch
+    IMPJ_COOL_US = 100_000
     # ---- research only
     REC_GAP_US = 50_000
 
@@ -148,6 +164,20 @@ class InsertFairMM(BaseStrategy):
         self.n_unwind = 0
         self.n_snipe = 0
         self.rec = None           # research: list of feature rows when not None
+        self.hold_until = -1
+        self.now_cb = 0
+        self.last_impj = -10**18
+        self.n_impj = 0
+        nw = len(self.INS_WINS)
+        self.wp = [0] * nw
+        self.ws = [[0.0, 0.0] for _ in range(nw)]   # per window: [sum bid rel, sum ask rel]
+        self.wn = [[0, 0] for _ in range(nw)]
+        self.in_k = []                                # insert kind: 1 improving, 0 joining, -1 deeper
+        self.kp = [0, 0]
+        self.kc = [[0, 0], [0, 0]]                    # per window(100ms, 500ms): [net improving, net joining]
+        self.fp2 = [1, 1, 1, 1, 1]
+        self.dbv = 0
+        self.dav = 0
         self.rec_mid = None
         self.rec_last = -10**18
 
@@ -195,7 +225,10 @@ class InsertFairMM(BaseStrategy):
                     new = []
                 new.append((-1, p, oid))
         self.prev_ids = ids
+        self.dbv = dbv
+        self.dav = dav
         pm = self.last_mid
+        jcand = None
         if new is not None and pm:
             mx = self.max_id
             clip = self.INS_CLIP
@@ -209,7 +242,15 @@ class InsertFairMM(BaseStrategy):
                 self.max_id = k
                 r = p - pm
                 r = clip if r > clip else (-clip if r < -clip else r)
-                self._ins(now, s, r)
+                if s > 0:
+                    kd = 1 if p > self.b1 else (0 if p == self.b1 else -1)
+                    imp = p - self.b1
+                else:
+                    kd = 1 if p < self.a1 else (0 if p == self.a1 else -1)
+                    imp = self.a1 - p
+                if self.IMPJ_K and self.b1 and imp >= self.IMPJ_K:
+                    jcand = (s, p)
+                self._ins(now, s, r, kd)
         elif new is not None:
             for s, p, oid in new:
                 try:
@@ -231,7 +272,10 @@ class InsertFairMM(BaseStrategy):
             self.cf += f
             self.fl_t.append(now)
             self.fl_c.append(self.cf)
-        x = self._features(now, mid, b1, a1, bq, aq, bq2, aq2)
+        if self.FSET == 2:
+            x = self._features2(now, mid, b1, a1, bq, aq, bq2, aq2)
+        else:
+            x = self._features(now, mid, b1, a1, bq, aq, bq2, aq2)
         p = self.INTERCEPT
         for c, xi in zip(self.COEF, x):
             p += c * xi
@@ -258,6 +302,13 @@ class InsertFairMM(BaseStrategy):
                 self.rec.append((now, mid, a1 - b1, bq, aq) + tuple(x))
         self._vol(now, mid)
         spread = a1 - b1
+        self.now_cb = now
+        if jcand is not None and now - self.last_impj >= self.IMPJ_COOL_US:
+            js, jp = jcand
+            gap = (a1 - jp) if js > 0 else (jp - b1)
+            sd = dav if js > 0 else dbv
+            if 0 < gap <= self.IMPJ_GAP and (not self.IMPJ_MAXD or sd < self.IMPJ_MAXD):
+                self._jtake(js, a1 if js > 0 else b1, now)
         if self.inv > self.MAX_POS or -self.inv > self.MAX_POS:
             self._unwind()
         if self.SNIPE:
@@ -283,6 +334,18 @@ class InsertFairMM(BaseStrategy):
                 self._take(-1, b1 - (1 if sl and -pt > sl else 0), now)
         # ---- passive quotes
         red_only = False
+        if self.gated and self.VG_WIDE and self.QUOTE:
+            w = self.VG_WIDE
+            buy = b1 - w
+            sell = a1 + w
+            if pred < -self.PULL_TH:
+                buy = 0
+            elif pred > self.PULL_TH:
+                sell = 0
+            self.ro = False
+            self._side(1, buy)
+            self._side(-1, sell)
+            return
         if not self.QUOTE or (self.gated and not self.VG_RED):
             self._cancel_quotes()
             return
@@ -335,10 +398,20 @@ class InsertFairMM(BaseStrategy):
         self._side(-1, sell)
 
     # ------------------------------------------------------------------ features
-    def _ins(self, now, s, r):
+    def _ins(self, now, s, r, kd=-1):
         self.in_t.append(now)
         self.in_s.append(s)
         self.in_r.append(r)
+        self.in_k.append(kd)
+        if self.FSET == 2:
+            j = 0 if s > 0 else 1
+            for w in self.ws:
+                w[j] += r
+            for w in self.wn:
+                w[j] += 1
+            if kd >= 0:
+                for c in self.kc:
+                    c[1 - kd] += s
         a = self.TYP_ALPHA
         if s > 0:
             self.sb1 += r
@@ -380,10 +453,11 @@ class InsertFairMM(BaseStrategy):
                 self.na2 -= 1
             j += 1
         self.p2 = j
-        if j > 20000:
+        if j > 20000 and self.FSET == 1:
             del in_t[:j]
             del in_s[:j]
             del in_r[:j]
+            del self.in_k[:j]
             self.p1 -= j
             self.p2 = 0
         tb = self.typ_b
@@ -446,6 +520,114 @@ class InsertFairMM(BaseStrategy):
         sq = 1.0 if qi > 0 else (-1.0 if qi < 0 else 0.0)
         return (ib1, ia1, ib2, ia2, icnt, qi, qi2, qi * spread, tanh(f100 / 300.0), tanh(f1s / 1000.0),
                 lags[0], lags[1], lags[2], sq if spread % 2 == 1 else 0.0, 1.0 if spread > 1 else 0.0)
+
+    def _features2(self, now, mid, b1, a1, bq, aq, bq2, aq2):
+        in_t = self.in_t
+        in_s = self.in_s
+        in_r = self.in_r
+        in_k = self.in_k
+        n = len(in_t)
+        wp = self.wp
+        ws = self.ws
+        wn = self.wn
+        for k, w in enumerate(self.INS_WINS):
+            cut = now - w
+            i = wp[k]
+            sk = ws[k]
+            nk = wn[k]
+            while i < n and in_t[i] <= cut:
+                j = 0 if in_s[i] > 0 else 1
+                sk[j] -= in_r[i]
+                nk[j] -= 1
+                i += 1
+            wp[k] = i
+        for k, w in ((0, 100_000), (1, 500_000)):
+            cut = now - w
+            i = self.kp[k]
+            c = self.kc[k]
+            while i < n and in_t[i] <= cut:
+                kd = in_k[i]
+                if kd >= 0:
+                    c[1 - kd] -= in_s[i]
+                i += 1
+            self.kp[k] = i
+        lo = wp[-1]
+        if self.kp[1] < lo:
+            lo = self.kp[1]
+        if lo > 20000:
+            del in_t[:lo]
+            del in_s[:lo]
+            del in_r[:lo]
+            del in_k[:lo]
+            for k in range(len(wp)):
+                wp[k] -= lo
+            self.kp[0] -= lo
+            self.kp[1] -= lo
+        tb = self.typ_b
+        ta = self.typ_a
+        out = []
+        for k in range(len(wp)):
+            sk = ws[k]
+            nk = wn[k]
+            out.append(sk[0] / nk[0] - tb if nk[0] > 0 else 0.0)
+            out.append(sk[1] / nk[1] - ta if nk[1] > 0 else 0.0)
+        out.append(tanh((wn[2][0] - wn[2][1]) * 0.2))
+        out.append(float(self.kc[0][0]))
+        out.append(float(self.kc[1][0]))
+        out.append(float(self.kc[0][1]))
+        out.append(float(self.kc[1][1]))
+        fl_t = self.fl_t
+        fl_c = self.fl_c
+        nf = len(fl_t)
+        fp = self.fp2
+        fs = []
+        for k, (w, sc) in enumerate(((50_000, 200.0), (100_000, 300.0), (250_000, 500.0), (1_000_000, 1000.0),
+                                     (5_000_000, 2000.0))):
+            cut = now - w
+            i = fp[k]
+            while i < nf and fl_t[i] <= cut:
+                i += 1
+            fp[k] = i
+            fs.append(tanh((self.cf - fl_c[i - 1]) / sc))
+        if fp[0] > 20000 and fp[4] > 2:
+            k = fp[4] - 1
+            del fl_t[1:k]
+            del fl_c[1:k]
+            fl_c[0] = fl_c[1] if len(fl_c) > 1 else self.cf
+            for q in range(5):
+                fp[q] -= k - 1
+        m_t = self.m_t
+        m_v = self.m_v
+        if not m_v or mid != m_v[-1]:
+            m_t.append(now)
+            m_v.append(mid)
+        nm = len(m_t)
+        mp = self.mp
+        lags = [0.0, 0.0, 0.0]
+        for k, w in ((0, 100_000), (1, 1_000_000), (2, 10_000_000)):
+            cut = now - w
+            i = mp[k]
+            while i + 1 < nm and m_t[i + 1] <= cut:
+                i += 1
+            mp[k] = i
+            lags[k] = mid - m_v[i]
+        if mp[2] > 20000:
+            k = mp[2]
+            del m_t[:k]
+            del m_v[:k]
+            mp[0] -= k
+            mp[1] -= k
+            mp[2] = 0
+        spread = a1 - b1
+        qi = (bq - aq) / (bq + aq)
+        qi2 = (bq2 - aq2) / (bq2 + aq2 + 1)
+        sq = 1.0 if qi > 0 else (-1.0 if qi < 0 else 0.0)
+        db = self.dbv
+        da = self.dav
+        out.extend((qi, qi2, qi * spread, fs[0], fs[1], fs[2], fs[3], fs[4], lags[0], lags[1], lags[2],
+                    sq if spread % 2 == 1 else 0.0, 1.0 if spread > 1 else 0.0, (db - da) / (db + da + 1.0),
+                    log1p(bq), log1p(aq)))
+        return out
 
     def _vol(self, now, mid):
         vm = self.vmid
@@ -548,6 +730,34 @@ class InsertFairMM(BaseStrategy):
         self.last_take = now
         self.n_take += 1
 
+    def _jtake(self, sign, price, now):
+        expo = 0
+        for oid, o in self.orders.items():
+            if o[0] != sign or o[3] == 2:
+                continue
+            if o[4] == _QUOTE:
+                self.cancel_order(oid)
+                o[3] = 2
+            else:
+                expo += o[2]
+        qty = self.MAX_POS - sign * self.inv - expo
+        extra = self.IMPJ_QTY
+        if extra:
+            room = 950 - sign * self.inv - expo
+            qty = qty + extra if qty + extra < room else room
+        if qty < 1:
+            return
+        px = price + sign * self.IMPJ_SLIP
+        if px <= 0:
+            return
+        oid = self.send_order(OrderRequest(side=_BUY if sign > 0 else _SELL, price=px, quantity=qty, order_type=_IOC))
+        self.orders[oid] = [sign, px, qty, 0, _SNIPE]
+        self.last_impj = now
+        self.last_take = now
+        self.n_impj += 1
+        if extra:
+            self.hold_until = now + self.IMPJ_HOLD_US
+
     def _snipe(self, now, b1, a1, bq, aq, pred, pb1, pa1):
         """Stale-side cancel cascade: the touch queue collapses without a price change while the forecast agrees."""
         if now - self.last_sn < self.SN_HOLD_US:
@@ -597,7 +807,7 @@ class InsertFairMM(BaseStrategy):
             expo -= o[2]
 
     def _unwind(self):
-        if self.unwind_id is not None or not self.b1:
+        if self.unwind_id is not None or not self.b1 or self.now_cb < self.hold_until:
             return
         excess = (self.inv if self.inv > 0 else -self.inv) - self.MAX_POS
         if excess <= 0:
@@ -651,5 +861,5 @@ class InsertFairMM(BaseStrategy):
         self._rec_lastmid = None
 
     def stats(self):
-        return {'takes': self.n_take, 'unwinds': self.n_unwind, 'snipes': self.n_snipe, 'inv': self.inv,
+        return {'takes': self.n_take, 'unwinds': self.n_unwind, 'snipes': self.n_snipe, 'impj': self.n_impj, 'inv': self.inv,
                 'open': len(self.orders), 'typ_b': round(self.typ_b, 3), 'typ_a': round(self.typ_a, 3)}

@@ -71,3 +71,5 @@ Volitelné `--observe-execution` přidá do každého foldu `execution.json`: po
 ### Complete HB8 fit
 
 Explicit `--fit hb8-ols-v1` refits the audited 25+105 R/U stack, using actual online features and an expanding prefix only. It is not the historical HB8 training recipe. Sampling is 50ms, label is mid(t+1.005s)-mid(t+5ms); full-prefix feature information and label endpoints pass Fold.training_mask. Raw-unit least squares rcond=1e-8 fits base/U intercepts and spread-specific zero-intercept R alternatives; the complete artifact is archived per fold. U_MIX stays .5 and gate/execution stay unchanged. Sparse R subsets (<=25 rows) explicitly retain historical R weights. No rolling/purged fit support; `auto` does not silently choose this new recipe. See the Zx5 report for preregistered details.
+
+`hb8-flow-ewma-v1` uses the same complete fit with the separately verified Zx7 flow-scale feature contract. It normalizes only six unbounded log volume/count terms; all bounded terms are preserved. Each feature's RMS uses half-life120s, floor1 and a fixed unit prior reset at each score start; fits never reuse historical weights on transformed inputs.

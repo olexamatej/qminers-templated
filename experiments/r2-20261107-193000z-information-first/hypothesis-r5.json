@@ -1,0 +1,14 @@
+{
+  "based_on_runs": [
+    "20261107T195628249786Z-b97c04caa0f2",
+    "20261107T200419379116Z-856547763c07",
+    "20261107T200419369590Z-36bbfc3af02b"
+  ],
+  "change_reason": "Refit check: TSL0 gain persists with R2 refit weights (+21503), CAL0 does not (-5060), so TSL0 is the robust base. Test B: in loss folds 2/3 passive flip fills against the forecast (s*pred<0) mark out -1.0..-1.6 ticks/lot at 1 s on ~20-30k lots; ORDER_SIZE 200 lets one fill flip +100 to -100.",
+  "claim": "On the TSL0 base, preventing one-fill passive flips (ORDER_SIZE 100) or capping passive size when the forecast opposes the fill (SIZE_K 1.0, SIZE_MIN 0.5: at s*pred<=-0.5 a quote at the limit can only flatten) raises R2 train expanding-WF PnL.",
+  "id": "r2-20261107-193000z-information-first",
+  "parent": "r2-20261107-193000z-information-first-r4",
+  "rationale": "Adverse passive flips concentrate in loss folds where the forecast flags them. Two variants, one pre-chosen setting each; no sweep.",
+  "revision": 5,
+  "success_criterion": "Versus TSL0 20261107T195628249786Z-b97c04caa0f2 (27052.35, fixed weights): higher total, >=3/5 paired wins, worst fold >= -20411.65, penalty <= 545.13. Otherwise archive. Development selection on exposed R2 train."
+}

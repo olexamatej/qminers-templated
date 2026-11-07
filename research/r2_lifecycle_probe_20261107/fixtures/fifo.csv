@@ -1,0 +1,7 @@
+Time,Operation,OrderId,Side,Volume,Price,Lifespan
+0,Insert,ahead,B,1,100,G
+0.005,Cancel,x,,,,
+0.006,Insert,behind,B,5,100,G
+0.007,Cancel,x,,,,
+0.011999,Cancel,x,,,,
+0.012,Insert,sell,A,3,100,F

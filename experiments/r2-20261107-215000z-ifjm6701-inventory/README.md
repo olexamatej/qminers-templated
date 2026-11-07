@@ -5,7 +5,7 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: olexamatej · gpt-6.1-sol · medium.
 
 Stav práce přebíráme z [evidence kampaně](../../research/ifjm67xx_20261107/runtime.json).
 
@@ -18,7 +18,11 @@ Stav práce přebíráme z [evidence kampaně](../../research/ifjm67xx_20261107/
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T215524316438Z-cbaecad2b2b6](../runs/20261107T215524316438Z-cbaecad2b2b6/outcome.json) | IFJm67xx-baseline | olexamatej · gpt-6.1-sol · medium | 88ff641e / train / walk-forward | Selhalo | — | — | — |
+| [20261107T215551538431Z-38eb06a87d0d](../runs/20261107T215551538431Z-38eb06a87d0d/outcome.json) | IFJm67xx-baseline | olexamatej · gpt-6.1-sol · medium | 88ff641e / train / walk-forward | Dokončeno | 173027 | 3311 | 250 |
+| [20261107T215849076841Z-f75046c3a889](../runs/20261107T215849076841Z-f75046c3a889/outcome.json) | IFJm6701-selected | olexamatej · gpt-6.1-sol · medium | 88ff641e / train / walk-forward | Dokončeno | 172803 | 3311 | 200 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->

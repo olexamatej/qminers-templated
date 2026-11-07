@@ -1,0 +1,17 @@
+test_active_registry_drives_navigation_and_rejects_source_drift (test_experiment_catalog.Catalog.test_active_registry_drives_navigation_and_rejects_source_drift) ... ok
+test_all_attempts_are_visible_without_selecting_only_the_winner (test_experiment_catalog.Catalog.test_all_attempts_are_visible_without_selecting_only_the_winner) ... ok
+test_backfilled_and_recorded_attribution_reach_both_views (test_experiment_catalog.Catalog.test_backfilled_and_recorded_attribution_reach_both_views) ... ok
+test_check_is_read_only_and_write_is_repeatable_preserving_prose (test_experiment_catalog.Catalog.test_check_is_read_only_and_write_is_repeatable_preserving_prose) ... ok
+test_cli_fails_on_stale_views_and_names_the_repair (test_experiment_catalog.Catalog.test_cli_fails_on_stale_views_and_names_the_repair) ... ok
+test_invalid_owners_states_and_missing_reports_are_rejected (test_experiment_catalog.Catalog.test_invalid_owners_states_and_missing_reports_are_rejected) ... ok
+test_manual_index_fragments_are_rejected (test_experiment_catalog.Catalog.test_manual_index_fragments_are_rejected) ... ok
+test_missing_worker_output_is_not_presented_as_completed_measurement (test_experiment_catalog.Catalog.test_missing_worker_output_is_not_presented_as_completed_measurement) ... ok
+test_new_outcome_invalidates_both_views (test_experiment_catalog.Catalog.test_new_outcome_invalidates_both_views) ... ok
+test_new_reports_are_discovered_without_a_manual_index_row (test_experiment_catalog.Catalog.test_new_reports_are_discovered_without_a_manual_index_row) ... ok
+test_original_774f77b_error_stale_report_disagrees_with_accepted_preparation (test_experiment_catalog.Catalog.test_original_774f77b_error_stale_report_disagrees_with_accepted_preparation) ... ok
+test_checked_in_views_match_their_sources (test_experiment_catalog.RepositoryCatalog.test_checked_in_views_match_their_sources) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.645s
+
+OK

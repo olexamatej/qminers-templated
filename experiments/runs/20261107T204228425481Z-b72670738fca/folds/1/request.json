@@ -1,0 +1,18 @@
+{
+  "fit": "hb25-ols-v1+tox-v1",
+  "fold": {
+    "fold": 1,
+    "method": "expanding",
+    "training": [
+      [
+        67,
+        1350000041
+      ]
+    ],
+    "validation": [
+      1350000041,
+      1800000032
+    ]
+  },
+  "parent": "20261107T204228425481Z-b72670738fca"
+}

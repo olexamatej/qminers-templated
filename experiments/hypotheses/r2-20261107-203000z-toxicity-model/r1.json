@@ -1,0 +1,11 @@
+{
+  "based_on_runs": [],
+  "change_reason": null,
+  "claim": "A causal multivariate toxicity model of passive fills (market-proxy label, refit on each fold's expanding prefix) selects quote-widening states better than the single-variable VOL21 flag; IOC reduction in high vol beats waiting for toxic passive reducing fills.",
+  "created_utc": "2026-11-07T20:32:33.797021+00:00",
+  "id": "r2-20261107-203000z-toxicity-model",
+  "parent": null,
+  "rationale": "VOL21 refit 75271.16 vs TSL0 31497.52, but 63% of the delta is fold 2, the mechanism came from fold 1-3 logs and VOL21 is a hand-picked binary threshold on one variable. Random widening at matched volume loses (24497.44), VOL_RED carries 82% of the gain. See README D1-D4 for exact label, features, model, threshold and the two predeclared settings TOX-A/TOX-B and one RIOC setting.",
+  "revision": 1,
+  "success_criterion": "R2 train expanding WF, 5 folds, init 0.375, fit hb25-ols-v1 (+tox-v1 for TOX), native. Candidate vs TSL0+VOL21 refit 75271.16 (run 20261107T200914766696Z-cacbe697918a): higher total, >=3/5 paired fold wins, worst fold >= 9823, total penalty <= 1009. Otherwise archive. Also reported vs TSL0 refit 31497.52. No promotion/submission; validation/test stay closed."
+}

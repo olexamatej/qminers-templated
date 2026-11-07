@@ -1,0 +1,33 @@
+146a147,149
+>     VOL_HI = 21.0              # >0: widen passive edges by VOL_EDGE while the trailing VOL_WIN_US |dmid| path exceeds this
+>     VOL_EDGE = 1.0
+>     VOL_WIN_US = 10_000_000
+193a197,201
+>         self.vq_t = []
+>         self.vq_v = []
+>         self.vq_i = 0
+>         self.vsum = 0.0
+>         self.vprev = 0.0
+384a393,414
+>         if self.VOL_HI:
+>             if self.vprev and mid != self.vprev:
+>                 self.vq_t.append(now)
+>                 d = mid - self.vprev
+>                 d = d if d > 0 else -d
+>                 self.vq_v.append(d)
+>                 self.vsum += d
+>             self.vprev = mid
+>             vt = self.vq_t
+>             vi = self.vq_i
+>             cut = now - self.VOL_WIN_US
+>             while vi < len(vt) and vt[vi] <= cut:
+>                 self.vsum -= self.vq_v[vi]
+>                 vi += 1
+>             if vi > 5000:
+>                 del vt[:vi]
+>                 del self.vq_v[:vi]
+>                 vi = 0
+>             self.vq_i = vi
+>             if self.vsum > self.VOL_HI + 1e-9:
+>                 eb += self.VOL_EDGE
+>                 es += self.VOL_EDGE
