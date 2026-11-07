@@ -25,9 +25,19 @@ Samostatná analýza; viz původní předregistrace. Přesný původní postup, 
 
 ## Výsledky a závěr
 
-Dokončená infrastrukturní kontrola na historickém datasetu; archivováno. Není důkazem Round 1 obchodní výhody.
+<!-- alignment-evidence:begin -->
+Aktuální společné vyhodnocení 7. 11. 2026; původní hypotéza a všechny historické výsledky zůstávají v nezměněném archivu.
 
-Nový výsledek lze tvrdit až podle dokončeného běhu ve společné evidenci. Zachování původního reportu není potvrzením jeho závěrů. Nezměřené nebo neaplikovatelné položky se nedoplňují odhadem.
+Nově dokončeno **1** zmrazených konfigurací na společném nativním Round 1 train; všechny requesty jsou train/!final a strict compare přijal společný kontext.
+
+| Konfigurace / původní označení | Nový run | PnL | Δ no-trade | Δ T18 | DD sampled | Penalty | Fills ID / matche / lots | PnL/lot | Koncová I | abs(I) q50 / q68 / q95 / q99.7 | Cash / terminal sweep | Cykly | Runtime s / exit |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **A001** r0-tracker-smoke-C001, T17 C001, T17 C002, INVENTORY-MM-AUDIT C000 | [20261107T132848833821Z-654d9030eca3](../runs/20261107T132848833821Z-654d9030eca3/outcome.json) | 0 | 0 | -2836 | 0 | 0 | 0 / 0 / 0 | N/A | 0 | 0 / 0 / 0 / 0 | 0 / 0 | 0 | 12.710 / 0 |
+
+Přesné efektivní parametry a risk: [neměnný plán včetně aliasů](../../research/experiment_alignment_20261107/plan.json). Rozdílné cap/size nejsou izolovaný signál.
+
+Společné podmínky, definice metrik a omezení: [úplný audit](../../research/experiment_alignment_20261107/REPORT.cs.md). Train evidence není unseen výhoda, významnost ani nové povýšení.
+<!-- alignment-evidence:end -->
 
 ## Historie a důkazy
 
@@ -50,6 +60,7 @@ Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou
 | [20261107T113303592051Z-7254ee725782](../runs/20261107T113303592051Z-7254ee725782/outcome.json) | r0-tracker-smoke-C001 | — | dd4e00e2 / train | Dokončeno | 0 | 0 | 0 |
 | [20261107T113331338003Z-b3c6a6ecd6aa](../runs/20261107T113331338003Z-b3c6a6ecd6aa/outcome.json) | r0-tracker-smoke-C001 | — | dd4e00e2 / validation | Dokončeno | 0 | 0 | 0 |
 | [20261107T113400378375Z-42d66bd98399](../runs/20261107T113400378375Z-42d66bd98399/outcome.json) | r0-tracker-smoke-C001 | — | dd4e00e2 / check | Dokončeno | 0 | 0 | 0 |
+| [20261107T132848833821Z-654d9030eca3](../runs/20261107T132848833821Z-654d9030eca3/outcome.json) | r1-20261107-132300z-alignment-A001 | — | 362e8208 / train | Dokončeno | 0 | 0 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->

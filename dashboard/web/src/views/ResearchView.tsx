@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { get, type Hypotheses, type Run } from '@/lib/api'
-import { fmt, shortName, tone } from '@/lib/format'
+import { fmt, memberNames, shortName, tone } from '@/lib/format'
 
 type Props = { dataset: string; runs: Run[]; selected: string[]; onSelect: (ids: string[]) => void }
 
@@ -14,6 +14,8 @@ export function ResearchView({ dataset, runs, selected, onSelect }: Props) {
   const [report, setReport] = useState<{ id: string; markdown: string } | null>(null)
   useEffect(() => { get<Hypotheses>('hypotheses', { dataset }).then(setData).catch(() => setData({ hypotheses: [] })) }, [dataset])
   const byId = Object.fromEntries(runs.map((r) => [r.id, r]))
+  const membersOf = (h: Hypotheses['hypotheses'][number]) =>
+    memberNames(h.revisions.flatMap((r) => r.runs.flatMap((id) => byId[id] ?? [])))
   const open = (id: string) => get<{ markdown: string }>('report', { id }).then((r) => setReport({ id, markdown: r.markdown }))
     .catch((e) => setReport({ id, markdown: `_${e.message}_` }))
 
@@ -24,7 +26,7 @@ export function ResearchView({ dataset, runs, selected, onSelect }: Props) {
           <CardHeader className="flex flex-row items-start justify-between gap-2">
             <div className="min-w-0">
               <CardTitle className="truncate text-sm">{h.id}</CardTitle>
-              <CardDescription>{h.revisions.length} revize · {h.revisions.reduce((a, r) => a + r.runs.length, 0)} běhů</CardDescription>
+              <CardDescription>{h.revisions.length} revize · {h.revisions.reduce((a, r) => a + r.runs.length, 0)} běhů{membersOf(h) && ` · ${membersOf(h)}`}</CardDescription>
             </div>
             <div className="flex shrink-0 gap-1">
               <Button size="xs" variant="outline" onClick={() => onSelect(h.revisions.flatMap((r) => r.runs).filter((id) => byId[id]?.status === 'completed').slice(0, 8))}>Porovnat</Button>

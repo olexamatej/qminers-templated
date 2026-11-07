@@ -25,9 +25,15 @@ Analýza predikčního signálu. Přesný původní postup, zdroj a parametry js
 
 ## Výsledky a závěr
 
-Historické měření je doloženo v původní evidenci. Rozsah a omezení jsou uvedeny v archivu a generovaném přehledu; nové jednotné přeměření má vlastní záznam.
+<!-- alignment-evidence:begin -->
+Aktuální společné vyhodnocení 7. 11. 2026; původní hypotéza a všechny historické výsledky zůstávají v nezměněném archivu.
 
-Nový výsledek lze tvrdit až podle dokončeného běhu ve společné evidenci. Zachování původního reportu není potvrzením jeho závěrů. Nezměřené nebo neaplikovatelné položky se nedoplňují odhadem.
+Původní párové S11/S09 měření na společné masce zachováno; neprokázalo převahu OFI nad touch.
+
+Důkaz: [analysis-d02-train-v1.json](analysis-d02-train-v1.json).
+
+Společné podmínky, definice metrik a omezení: [úplný audit](../../research/experiment_alignment_20261107/REPORT.cs.md). Train evidence není unseen výhoda, významnost ani nové povýšení.
+<!-- alignment-evidence:end -->
 
 ## Historie a důkazy
 

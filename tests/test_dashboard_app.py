@@ -35,6 +35,21 @@ class AppTests(Fixture):
         self.assertEqual({r['id']: r['split'] for r in runs}, {'a': 'train', 'b': 'validation'})
         self.get('/api/runs', 404, dataset='missing')
 
+    def test_run_author_prefers_its_own_attribution_over_the_backfill(self):
+        experiment = self.make_run('a')[1]['hypothesis']['id']
+        directory, request, _ = self.make_run('c')
+        request['attribution'] = {'member': 'Eva', 'model': 'claude-opus-5-5', 'reasoning_effort': 'high'}
+        write(directory / 'request.json', request)
+        write(self.root / 'experiments/attribution.json', {experiment: [
+            {'member': 'Karel', 'model': 'gpt-x', 'reasoning_effort': 'low', 'confidence': 'guess', 'source': 'test'}]})
+        authors = {r['id']: r['author'] for r in self.get('/api/runs', dataset=self.dataset_id)['runs']}
+        self.assertEqual(authors['c'], {'member': 'Eva', 'model': 'claude-opus-5-5', 'reasoning_effort': 'high', 'estimated': False})
+        self.assertEqual(authors['a'], {'member': 'Karel', 'model': 'gpt-x', 'reasoning_effort': 'low', 'estimated': True})
+
+    def test_run_author_is_null_without_any_attribution(self):
+        runs = self.get('/api/runs', dataset=self.dataset_id)['runs']
+        self.assertTrue(all(r['author'] is None for r in runs))
+
     def test_series_requires_runs_from_the_requested_split(self):
         series = self.get('/api/series', dataset=self.dataset_id, split='train', runs='a', block=60)
         self.assertEqual(series['runs']['a']['status'], 'chybí')

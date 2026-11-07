@@ -129,6 +129,25 @@ class Sources:
         self.base = self.root / 'experiments'
         self.logs_roots = tuple(Path(p).absolute() for p in logs_roots)
         self.errors = []
+        self._backfill = None
+
+    def backfilled_attribution(self):
+        """experiments/attribution.json: per experiment, who did work recorded before runs captured it.
+
+        Cached on file identity, so a deploy that rewrites the file is picked up without a restart."""
+        path = self.base / 'attribution.json'
+        try:
+            info = path.stat()
+        except OSError:
+            return {}
+        identity = (info.st_mtime_ns, info.st_size)
+        if self._backfill is None or self._backfill[0] != identity:
+            try:
+                self._backfill = (identity, read_json(path))
+            except (ValueError, OSError) as error:
+                self.errors.append(f'attribution.json: {error}')
+                self._backfill = (identity, {})
+        return self._backfill[1]
 
     def datasets(self):
         result = {}

@@ -25,11 +25,23 @@ Obchodní politika nebo její parametrická varianta. Přesný původní postup,
 
 ## Výsledky a závěr
 
-Částečné měření: doloženy dva ze tří plánovaných seedů. Kompletní kontrola nebyla dokončena; původní prose o nepřítomnosti běhů je historická.
+<!-- alignment-evidence:begin -->
+Aktuální společné vyhodnocení 7. 11. 2026; původní hypotéza a všechny historické výsledky zůstávají v nezměněném archivu.
 
-Nový výsledek lze tvrdit až podle dokončeného běhu ve společné evidenci. Zachování původního reportu není potvrzením jeho závěrů. Nezměřené nebo neaplikovatelné položky se nedoplňují odhadem.
+Nově dokončeno **3** zmrazených konfigurací na společném nativním Round 1 train; všechny requesty jsou train/!final a strict compare přijal společný kontext.
 
-- Přípravné tvrzení „not run“ v archivu platí pro okamžik předávky, nikoli pro všechny pozdější běhy.
+| Konfigurace / původní označení | Nový run | PnL | Δ no-trade | Δ T18 | DD sampled | Penalty | Fills ID / matche / lots | PnL/lot | Koncová I | abs(I) q50 / q68 / q95 / q99.7 | Cash / terminal sweep | Cykly | Runtime s / exit |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **A005** R31 C001 | [20261107T132848879743Z-261d51694b32](../runs/20261107T132848879743Z-261d51694b32/outcome.json) | -325 | -325 | -3161 | 833 | 0 | 4977 / 4977 / 4977 | -0.0653004 | 19 | 10 / 14 / 19 / 20 | -191313 / 190988 | 147 | 32.219 / 0 |
+| **A006** R31 C002 | [20261107T132848878787Z-1b67b1b5244c](../runs/20261107T132848878787Z-1b67b1b5244c/outcome.json) | 722 | 722 | -2114 | 788 | 0 | 4926 / 4926 / 4926 | 0.146569 | 0 | 11 / 14 / 19 / 20 | 722 / 0 | 160 | 36.660 / 0 |
+| **A007** R31 C003 | [20261107T132848892309Z-bdc895d4cdb7](../runs/20261107T132848892309Z-bdc895d4cdb7/outcome.json) | 8 | 8 | -2828 | 834 | 0 | 4971 / 4971 / 4971 | 0.00160933 | -5 | 10 / 14 / 20 / 20 | 50273 / -50265 | 133 | 30.378 / 0 |
+
+Přesné efektivní parametry a risk: [neměnný plán včetně aliasů](../../research/experiment_alignment_20261107/plan.json). Rozdílné cap/size nejsou izolovaný signál.
+
+Všechny tři seedy 11/23/47 byly dokončeny. Hodnotí se společně, bez výběru vítězného seedu; starý neúplný pokus je historie.
+
+Společné podmínky, definice metrik a omezení: [úplný audit](../../research/experiment_alignment_20261107/REPORT.cs.md). Train evidence není unseen výhoda, významnost ani nové povýšení.
+<!-- alignment-evidence:end -->
 
 ## Historie a důkazy
 
@@ -50,9 +62,9 @@ Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_2
 | Fáze | Stav |
 | --- | --- |
 | Příprava | [Hotovo](handoff.prepare.json) |
-| Měření | Vynecháno |
-| Vyhodnocení | Vynecháno |
-| Začlenění | Vynecháno |
+| Měření | [Hotovo](../../research/experiment_alignment_20261107/results.json) |
+| Vyhodnocení | [Hotovo](../../research/experiment_alignment_20261107/REPORT.cs.md) |
+| Začlenění | [Začleněno](../../research/experiment_alignment_20261107/REPORT.cs.md) |
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
@@ -60,6 +72,9 @@ Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 | --- | --- | --- | --- | --- | ---: | ---: | ---: |
 | [20261107T130603288941Z-dba617f14733](../runs/20261107T130603288941Z-dba617f14733/outcome.json) | r1-20261107-121500z-r31-C001 | — | 362e8208 / train | Dokončeno | -325 | 833 | 0 |
 | [20261107T130604053025Z-0ba359797640](../runs/20261107T130604053025Z-0ba359797640/outcome.json) | r1-20261107-121500z-r31-C002 | — | 362e8208 / train | Dokončeno | 722 | 788 | 0 |
+| [20261107T132848878787Z-1b67b1b5244c](../runs/20261107T132848878787Z-1b67b1b5244c/outcome.json) | r1-20261107-132300z-alignment-A006 | — | 362e8208 / train | Dokončeno | 722 | 788 | 0 |
+| [20261107T132848879743Z-261d51694b32](../runs/20261107T132848879743Z-261d51694b32/outcome.json) | r1-20261107-132300z-alignment-A005 | — | 362e8208 / train | Dokončeno | -325 | 833 | 0 |
+| [20261107T132848892309Z-bdc895d4cdb7](../runs/20261107T132848892309Z-bdc895d4cdb7/outcome.json) | r1-20261107-132300z-alignment-A007 | — | 362e8208 / train | Dokončeno | 8 | 834 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->

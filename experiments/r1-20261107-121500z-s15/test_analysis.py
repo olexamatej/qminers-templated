@@ -133,6 +133,17 @@ class NearTouchAggregationTests(unittest.TestCase):
 
 
 class PairedComparisonTests(unittest.TestCase):
+    def test_fit_purges_nominal_target_even_when_future_grid_has_stale_source(self):
+        grid, flows = prediction_rows(count=20)
+        for row in grid:
+            row['label_source_1000ms_us'] = row['time_us']
+        result = paired_predictive_comparison(grid, flows, horizons_us=(1_000_000,), evaluation_blocks=1)
+        block = result['horizons']['1000000']['blocks'][0]
+        expected = sum(row['time_us'] < block['start_us'] and
+                       row['time_us'] + 1_000_000 < block['start_us'] for row in grid)
+        self.assertEqual(block['train_count'], expected)
+        self.assertLess(expected, 10)
+
     def test_compares_touch_only_and_augmented_models_on_paired_rows(self):
         grid, flows = prediction_rows()
 
@@ -155,7 +166,7 @@ class PairedComparisonTests(unittest.TestCase):
 
         first = result["horizons"]["100000"]["blocks"][0]
         self.assertEqual(first["start_us"], grid[4]["time_us"])
-        self.assertEqual(first["train_count"], 4)
+        self.assertEqual(first["train_count"], 3)
 
     def test_rejects_noncausal_sources_and_suffix_labels(self):
         grid, flows = prediction_rows(count=10)

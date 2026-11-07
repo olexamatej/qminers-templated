@@ -25,11 +25,20 @@ Samostatná analýza; viz původní předregistrace. Přesný původní postup, 
 
 ## Výsledky a závěr
 
-Historické měření je doloženo v původním reportu; pro jednotné srovnání použij samostatnou novou evidenci.
+<!-- alignment-evidence:begin -->
+Aktuální společné vyhodnocení 7. 11. 2026; původní hypotéza a všechny historické výsledky zůstávají v nezměněném archivu.
 
-Nový výsledek lze tvrdit až podle dokončeného běhu ve společné evidenci. Zachování původního reportu není potvrzením jeho závěrů. Nezměřené nebo neaplikovatelné položky se nedoplňují odhadem.
+Nově dokončeno **2** zmrazených konfigurací na společném nativním Round 1 train; všechny requesty jsou train/!final a strict compare přijal společný kontext.
 
-- Ruční záznamy a cap100 jsou historická evidence; nový runnerový záznam a cap20 představují samostatné podmínky.
+| Konfigurace / původní označení | Nový run | PnL | Δ no-trade | Δ T18 | DD sampled | Penalty | Fills ID / matche / lots | PnL/lot | Koncová I | abs(I) q50 / q68 / q95 / q99.7 | Cash / terminal sweep | Cykly | Runtime s / exit |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **A018** MM-CAPACITY C005, strategies/inventory_market_maker.py, experiments/r1-20261107-125907z-legacy-mm/current.py | [20261107T132944192393Z-3ba9500b369c](../runs/20261107T132944192393Z-3ba9500b369c/outcome.json) | 245851 | 245851 | 243015 | 899 | 0 | 17800 / 29853 / 1571277 | 0.156466 | 49 | 97 / 100 / 100 / 100 | -246697 / 492548 | 8133 | 22.784 / 0 |
+| **A025** experiments/r1-20261107-125907z-legacy-mm/original.py | [20261107T133005855650Z-e73127a1a0c7](../runs/20261107T133005855650Z-e73127a1a0c7/outcome.json) | 154944 | 154944 | 152108 | 922 | 0 | 16212 / 25430 / 1153760 | 0.134295 | 0 | 49 / 84 / 100 / 100 | 154944 / 0 | 7192 | 19.733 / 0 |
+
+Přesné efektivní parametry a risk: [neměnný plán včetně aliasů](../../research/experiment_alignment_20261107/plan.json). Rozdílné cap/size nejsou izolovaný signál.
+
+Společné podmínky, definice metrik a omezení: [úplný audit](../../research/experiment_alignment_20261107/REPORT.cs.md). Train evidence není unseen výhoda, významnost ani nové povýšení.
+<!-- alignment-evidence:end -->
 
 ## Historie a důkazy
 

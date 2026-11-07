@@ -29,6 +29,10 @@ export function RunSheet({ dataset, id, metrics, definitions, eof, onClose }: Pr
               <Badge variant={run.status === 'completed' ? 'secondary' : 'destructive'}>{run.status}</Badge>
               <Badge variant={run.log_status === 'ověřeno' ? 'outline' : 'destructive'}>křivka: {run.log_status}</Badge>
             </div>
+            {run.author && (
+              <p><span className="text-muted-foreground">Autor: </span>{run.author.member}
+                <span className="text-muted-foreground"> · {run.author.model} · {run.author.reasoning_effort}{run.author.estimated && ' (odhad)'}</span></p>
+            )}
             {run.claim && <p><span className="text-muted-foreground">Hypotéza: </span>{run.claim}</p>}
             {run.error && <p className="text-destructive">{run.error}</p>}
             {run.warnings.map((w) => <p key={w} className="text-amber-600">{w}</p>)}

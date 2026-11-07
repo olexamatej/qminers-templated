@@ -25,11 +25,13 @@ Samostatná analýza; viz původní předregistrace. Přesný původní postup, 
 
 ## Výsledky a závěr
 
-Historické měření je doloženo v původním reportu; pro jednotné srovnání použij samostatnou novou evidenci.
+<!-- alignment-evidence:begin -->
+Aktuální společné vyhodnocení 7. 11. 2026; původní hypotéza a všechny historické výsledky zůstávají v nezměněném archivu.
 
-Nový výsledek lze tvrdit až podle dokončeného běhu ve společné evidenci. Zachování původního reportu není potvrzením jeho závěrů. Nezměřené nebo neaplikovatelné položky se nedoplňují odhadem.
+Nové diagnostické receipts konkrétních společných běhů: [20261107T132924619294Z-eeae043f0520/r30m.json](../../research/experiment_alignment_20261107/trading-diagnostics/20261107T132924619294Z-eeae043f0520/r30m.json) · [20261107T132925000872Z-c686eaefeacb/r30m.json](../../research/experiment_alignment_20261107/trading-diagnostics/20261107T132925000872Z-c686eaefeacb/r30m.json) · [20261107T132919411406Z-0d3d2b8ce6e3/r30m.json](../../research/experiment_alignment_20261107/trading-diagnostics/20261107T132919411406Z-0d3d2b8ce6e3/r30m.json) · [20261107T132848879422Z-cbdb20ffbb1b/r30m.json](../../research/experiment_alignment_20261107/trading-diagnostics/20261107T132848879422Z-cbdb20ffbb1b/r30m.json) · [20261107T132944192393Z-3ba9500b369c/r30m.json](../../research/experiment_alignment_20261107/trading-diagnostics/20261107T132944192393Z-3ba9500b369c/r30m.json) · [20261107T133005855650Z-e73127a1a0c7/r30m.json](../../research/experiment_alignment_20261107/trading-diagnostics/20261107T133005855650Z-e73127a1a0c7/r30m.json). Nejde o další strategický replay ani nezávislý PnL.
 
-- Fill markout je podmíněná diagnostika skutečných fillů; není PnL ani důkaz obecného market alpha.
+Společné podmínky, definice metrik a omezení: [úplný audit](../../research/experiment_alignment_20261107/REPORT.cs.md). Train evidence není unseen výhoda, významnost ani nové povýšení.
+<!-- alignment-evidence:end -->
 
 ## Historie a důkazy
 
@@ -50,9 +52,9 @@ Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_2
 | Fáze | Stav |
 | --- | --- |
 | Příprava | [Hotovo](markout_measure.json) |
-| Měření | [Hotovo](markout_measure.json) |
-| Vyhodnocení | [Hotovo](markout_measure.json) |
-| Začlenění | [Začleněno](markout_measure.json) |
+| Měření | [Hotovo](../../research/experiment_alignment_20261107/trading-diagnostics/index.json) |
+| Vyhodnocení | [Hotovo](../../research/experiment_alignment_20261107/REPORT.cs.md) |
+| Začlenění | [Začleněno](../../research/experiment_alignment_20261107/REPORT.cs.md) |
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
