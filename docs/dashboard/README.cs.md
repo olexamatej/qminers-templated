@@ -28,4 +28,4 @@ Ověření:
 PYTHONPATH="$PWD" /home/dev/projects/personal/qminers-templated/.venv/bin/python -m unittest discover -s tests -p 'test_dashboard_*.py' -v
 ```
 
-Testy A1–A12 pokrývají bezpečné načítání, explicitní baseline, srovnatelnost uložených prostředí, řezy, hash corruption, legitimní EOF fills, zámek testu přes HTTP callbacky, čtení bez zápisů a uložené smoke běhy + 5 750 bodů. UI testy navíc ověřují zkrácenou tabulku, sbalené chyby, ovladače podle záložky, jedinou cenovou osu, přepínání linie/svíček a viditelnou penalizaci. Browser smoke a screenshoty se drží mimo repository. Přesné desktop/mobile výsledky předává implementační worker při handoffu.
+Testy A1–A12 pokrývají bezpečné načítání, explicitní baseline, srovnatelnost uložených prostředí, řezy, hash corruption, legitimní EOF fills, zámek testu přes HTTP callbacky, čtení bez zápisů a uložené smoke běhy + 5 750 bodů. UI testy navíc ověřují zkrácenou tabulku, sbalené chyby, ovladače podle záložky, jedinou cenovou osu, přepínání linie/svíček a viditelnou penalizaci. Browser smoke a screenshoty se drží mimo repository. Aktuální rozsah ověření je desktop; mobil není součástí tohoto cleanupu.

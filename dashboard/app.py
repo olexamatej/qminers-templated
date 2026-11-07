@@ -338,7 +338,7 @@ def create_app(root=None, logs_roots=(), baseline=None):
         show = lambda yes: {} if yes else {'display': 'none'}
         line = ('Test zamčen' if dataset and any(s['name'] == 'test' for s in dataset['segments']) and not sources.opening(dataset) else '')
         return tuple([encode(state), content, line] + [state.get(name) for name in control_ids] +
-                     [[{'label': d['name'].replace('replacement-tape-20261107', 'Původní vzorek · 7. 11.').replace('round-1-public-20261107', 'Round 1 · 7. 11.'), 'value': key} for key, d in datasets.items()], split_options,
+                     [[{'label': d['name'].replace('replacement-tape-20261107', 'Vývojová páska · 7. 11.').replace('round-1-public-20261107', 'Round 1 · 7. 11.'), 'value': key} for key, d in datasets.items()], split_options,
                       options([r for r in completed if r.split == state.get('split') and r.split != 'test']), options(visible), options([r for r in completed if r.split == state.get('split')])] +
                      [show(not market_tab), show(market_tab), show(candle is not None), show(not market_tab), show(market_tab)])
 
