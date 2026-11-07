@@ -6,7 +6,7 @@ usage: segrun.py <strategy.py> <data.csv> <segments.json> <configs.json> <out.js
 configs.json: list of {"name": str, "params": {CONST: value}} (class-constant overrides) — or a single dict.
 --full additionally runs each config as one continuous account over the whole tape (segment name 'FULL').
 One JSON line per (config, segment); a per-config summary (sum over each kind) is printed at the end.
-Standard CLI risk settings; native engine asserted.
+Standard CLI risk settings; native engine asserted unless QMINERS_PYTHON=1 (explicit reference parity run).
 """
 import argparse
 import hashlib
@@ -21,7 +21,9 @@ def run_one(strat_path, data_path, cfg, seg):
     from simulator.main import (MAX_POSITION, MAX_POTENTIAL_POSITION, ORDER_ACCEPT_DELAY_MS,
                                 POSITION_BREACH_PENALTY_PER_SECOND, load_strategy_from_file)
     from simulator.simulator import ExchangeSimulator, SimulationConfig
-    assert ExchangeSimulator.__module__ == 'simulator._engine_native', ExchangeSimulator.__module__
+    import os
+    if os.environ.get('QMINERS_PYTHON') != '1':  # reference parity runs set QMINERS_PYTHON=1 explicitly
+        assert ExchangeSimulator.__module__ == 'simulator._engine_native', ExchangeSimulator.__module__
     s = load_strategy_from_file(strat_path)
     for k, v in cfg['params'].items():
         if not hasattr(type(s), k):
