@@ -1,0 +1,33 @@
+{
+  "attribution": {
+    "member": "Dominik Huml",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "high"
+  },
+  "environment": {
+    "PYTHONPATH": "/home/dev/projects/personal/qminers-templated",
+    "python": "/home/dev/projects/personal/qminers-templated/.venv/bin/python"
+  },
+  "diagnostic_command": [
+    "/home/dev/projects/personal/qminers-templated/.venv/bin/python",
+    "experiments/r2-20261107-225200z-niche-latent-placement/diagnose.py"
+  ],
+  "diagnostic_exit_code": 0,
+  "test_command": [
+    "/home/dev/projects/personal/qminers-templated/.venv/bin/python",
+    "experiments/r2-20261107-225200z-niche-latent-placement/test_diagnostic.py",
+    "-v"
+  ],
+  "test_exit_code": 0,
+  "source_head_at_measurement": "c9e03b8c834c69179d5002e200b9ee8f3311f8e8",
+  "created_utc": "2026-11-07T22:58:53.514622+00:00",
+  "economic_jobs": [],
+  "remote_requests": [],
+  "limitations": [
+    "No economic replay after failed preregistered screen. No claim of fresh 181377 reproduction.",
+    "No remote evaluator/build hash available; API not called.",
+    "Prefix arrays in /tmp/niche-latent-placement-prefix.npz are disposable; diagnose.py reconstructs them."
+  ],
+  "branch_observed_at_start": "t3/1740d14e",
+  "branch_observed_at_handoff": "t3/latent-placement-value"
+}

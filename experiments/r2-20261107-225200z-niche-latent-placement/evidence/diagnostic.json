@@ -1,0 +1,66 @@
+{
+  "attribution": {
+    "member": "Dominik Huml",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "high"
+  },
+  "kind": "no-action-prefix-diagnostic-not-economic",
+  "parent_sha256": "e20f087109b8fc9ef5e838a53705512c8c706fa824fd5cdde3c2534dce4b704e",
+  "script_sha256": "a71f40038956a9a71fa515471968b8501ece35b87d33b4a56b2e19c894e8e3c4",
+  "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+  "rows": 25459,
+  "last_market_us": 1349807420,
+  "screens": [
+    {
+      "fit_end_s": 900,
+      "rows": 2824,
+      "fixed_parent_mse": 0.5158078548699961,
+      "control_mse": 0.5298331905693353,
+      "shape_mse": 0.5325464757175972,
+      "relative_improvement": -0.00512101770247031,
+      "weights": [
+        -0.08884627797465551,
+        -0.2056562062640498,
+        -0.05632303770055947,
+        -0.06221238910376457
+      ],
+      "max_fit_control_covariance": 4.0165204495679063e-11
+    },
+    {
+      "fit_end_s": 1050,
+      "rows": 2816,
+      "fixed_parent_mse": 0.8478683868018735,
+      "control_mse": 0.8920852813425335,
+      "shape_mse": 0.8912989896982282,
+      "relative_improvement": 0.0008814086060494608,
+      "weights": [
+        -0.09062696550921315,
+        -0.17681065379665184,
+        -0.03854016679688389,
+        -0.05538617033274616
+      ],
+      "max_fit_control_covariance": 1.7220003201146028e-11
+    },
+    {
+      "fit_end_s": 1200,
+      "rows": 2815,
+      "fixed_parent_mse": 1.1936464271603393,
+      "control_mse": 1.2341374494049087,
+      "shape_mse": 1.2314955922510995,
+      "relative_improvement": 0.002140650666652255,
+      "weights": [
+        -0.08593635705969793,
+        -0.16603366741093337,
+        -0.024174498310237328,
+        -0.0661574458152806
+      ],
+      "max_fit_control_covariance": 5.336175945558352e-12
+    }
+  ],
+  "pooled_relative_improvement": 0.000265782701216577,
+  "passed": false,
+  "synthetic_checks": "passed",
+  "no_action_assertions": "passed",
+  "native_module": "simulator._engine_native",
+  "runtime_seconds": 7.661415783979464
+}
