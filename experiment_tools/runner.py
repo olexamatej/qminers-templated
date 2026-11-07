@@ -82,6 +82,9 @@ def run_candidate(store, *, attribution: Attribution, config=None, parent=None, 
         source_root = store.root
     else:
         previous = store.completed(parent)
+        if previous.get('evaluation'):
+            raise ValueError('A walk-forward batch is not a single frozen fitted candidate; '
+                             'freeze and register the selected fitted artifact before legacy validation/final')
         candidate = Candidate.model_validate(previous['candidate'])
         dataset = Dataset.model_validate(previous['dataset'])
         hypothesis = previous['hypothesis']
@@ -195,14 +198,19 @@ def fill_ledger(logs):
             'closed_position_cycles': cycles}
 
 
-def worker(request_path, data_path, logs):
-    """Invoked only from the captured source tree, with a fresh strategy and account."""
-    request = read_json(request_path)
-    candidate = Candidate.model_validate(request['candidate'])
+def prepare_backend(candidate):
+    """Build captured native sources before importing simulator modules."""
     builder = Path(__file__).resolve().parents[1] / 'build_native.py'
     if builder.is_file() and not any(name.endswith(('.so', '.pyd')) for name in candidate.source_sha256):
         # Rebuild captured source inputs; preserve legacy frozen-binary bundles.
         subprocess.run([sys.executable, str(builder)], cwd=builder.parent, check=True)
+
+
+def worker(request_path, data_path, logs):
+    """Invoked only from the captured source tree, with a fresh strategy and account."""
+    request = read_json(request_path)
+    candidate = Candidate.model_validate(request['candidate'])
+    prepare_backend(candidate)
     from simulator.main import (MAX_POSITION, MAX_POTENTIAL_POSITION, ORDER_ACCEPT_DELAY_MS,
                                 POSITION_BREACH_PENALTY_PER_SECOND, load_strategy_from_file)
     from simulator.simulator import ExchangeSimulator, SimulationConfig

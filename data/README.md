@@ -11,9 +11,9 @@ Z vybraného CSV alebo CSV.GZ vytvoríš L2 snímky a ich augmentované kópie:
 
 ```bash
 uv run python data/generate_snapshots.py \
-  --input data/round1.csv.gz \
+  --input data/round2.csv.gz \
   --out-dir data/lob_synthetic \
-  --train-end 7200 \
+  --train-end 3600 \
   --copies 3 --seed 42
 ```
 
@@ -31,7 +31,7 @@ Výstup v `--out-dir` (opakované spustenie ho prepíše):
 
 | Parameter | Predvolené | Význam |
 | --- | --- | --- |
-| `--train-end` | `7200` | Exkluzívny koniec tréningových dát v sekundách |
+| `--train-end` | `3600` | Exkluzívny koniec tréningových dát v sekundách (koniec Round 2 train) |
 | `--warmup` | `60` | Najskorší čas snímky; prefix sa stále prehráva |
 | `--interval` | `1` | Odstup snímok v sekundách, celé mikrosekundy |
 | `--horizon` | `5` | Horizont labelu; celočíselný násobok intervalu |
@@ -59,4 +59,4 @@ a labelov nie sú modelové vstupy; zoznam cenových/objemových vstupov vracia
 Ide o **ML tréningové snímky, nie Insert/Cancel pásku pre simulátor**.
 Kópie nevytvárajú nezávislé pozorovania a prínos zrkadlenia treba overiť.
 Validation/test oddeľ pred augmentáciou a nepoužívaj náhodné delenie výsledných
-riadkov. Pre Round 1 nechaj `--train-end 7200`; rezervované časti sa nepoužívajú.
+riadkov. Pre Round 2 nechaj `--train-end 3600`; rezervované časti sa nepoužívajú. Archivovaný Round 1 (`data/archive/…`, train do 7200 s) len na reprodukciu starších výsledkov.

@@ -7,7 +7,11 @@ __pycache__/
 # The rounds' market data, downloaded from the website
 data/*
 !data/.gitkeep
-!data/round1.csv.gz
+!data/round2.csv.gz
+# Superseded Round 1 tape, renamed so agents don't pick it up by accident
+!data/archive/
+data/archive/*
+!data/archive/round1_ARCHIVED_DO_NOT_USE.csv.gz
 !data/generate_snapshots.py
 !data/README.md
 # Simulator output

@@ -21,9 +21,12 @@ Default briefing for agents. Read only task-relevant sections of [CORE_KNOWLEDGE
 
 ## Run and validate
 
+- New experiments default to [expanding walk-forward](experiments/WALK_FORWARD.cs.md): `uv run python experiment.py run --config <published candidate>`. Read [key findings](experiments/KEY_FINDINGS.cs.md) and `strategies/active.json` first. Explicit `--split` is legacy reproduction/confirmation. Historical full/split/CV PnL is not comparable to the new protocol.
+
 ```bash
 uv sync
-# Decompress .csv.gz before use; retain the original archive.
+gzip -dk data/round2.csv.gz   # retain the archive; the simulator reads plain CSV
+# Research runs go through experiment.py on locked segments (see below), not the full tape.
 uv run exchange-simulator --strategy strategies/<name>.py \
   --backtest data/<file>.csv --log-dir logs/<unique-run> --no-logs --progress
 ```
@@ -32,9 +35,8 @@ uv run exchange-simulator --strategy strategies/<name>.py \
 - `--no-logs` retains `metadata.json`, `result.json`, and `pnl.csv`. Omit it for explorer diagnostics. `fills` counts distinct filled user order IDs, not individual matches.
 - For strategy experiments, follow [the experiment index](experiments/README.md) and the workflow in `AGENTS.md` before implementation/runs. Use identical data/settings for baselines; record code/data identity and actual outcomes.
 - Validate chronologically with causal features and train-only fitting. Reconstruct the book from the prefix at split boundaries. Public/sample results are development evidence; private data determines competition scores.
-- Current input: `data/round1.csv.gz`, supplied by Matyas as `~/Downloads/round1.csv` on November 7, 2026; plain CSV SHA-256 `362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940`, 4,411,336 events. Import/locking inspected metadata and integrity only. **Round 1 splits are locked:** train `[0.008661,7200)`, validation `[7200,9600)`, reserved test `[9600,11999.999026)` seconds. Follow [Round 1 rules/manifest](experiments/ROUND1_SPLITS.cs.md); no new full-tape price analysis/backtest. **Prior full-tape access is now verified** from same-hash historical receipts in `c7aeb3f`; the tail is not an untouched holdout despite the immutable manifest's original `uninspected` declaration. See [exposure audit](research/experiment_alignment_20261107/exposure-audit.json). Keep boundaries and historical records; independent holdout claims require new data. Old sample research/splits apply only to the previous hash.
-
-**Later access disclosure:** archived whole-tape hindsight reports exist for the same Round 1 hash; team-wide unseen validation/test status is not certified. Keep the locked boundaries and do not open the suffix for ordinary research. Read the [source-backed discrepancy](CORE_KNOWLEDGE.md#current-data--round-1-november-7-2026) before making holdout claims or final selections.
+- **Current input: Round 2, `data/round2.csv.gz`** (plain `data/round2.csv`), organizer R2 download supplied by Matyas on November 7, 2026 at ~18:16 UTC; plain CSV SHA-256 `88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4`, 2,193,064 events, 100 minutes. Import/locking inspected metadata and integrity only. **Round 2 splits are locked:** train `[0.000067,3600)`, validation `[3600,4800)`, reserved test `[4800,5999.996014)` seconds. Follow [Round 2 rules/manifest](experiments/ROUND2_SPLITS.cs.md); no full-tape price analysis/backtest while the test is reserved.
+- **Round 1 is archived — do not use it for new work.** The tape `362e8208…` now lives at `data/archive/round1_ARCHIVED_DO_NOT_USE.csv.gz`. Its whole tape, including the reserved test, was already economically inspected ([exposure audit](research/experiment_alignment_20261107/exposure-audit.json)). Historical Round 1 reports and experiment records still say `data/round1.csv(.gz)`; treat those paths as the archive and use it only to reproduce them. Round 1 results are prior evidence; re-check any carried-over strategy or parameter on Round 2 train before relying on it.
 
 ## Submission constraints
 

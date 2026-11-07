@@ -1,0 +1,38 @@
+{
+  "artifacts": [],
+  "candidate": "r1-20261107-152413z-wall-penny-W300",
+  "created_utc": "2026-11-07T15:24:27.284009+00:00",
+  "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+  "hypothesis_revision": "r1-20261107-152413z-wall-penny-r1",
+  "params": {
+    "TP": 1,
+    "WALL_MIN": 300
+  },
+  "seed": 0,
+  "source_sha256": {
+    "build_native.py": "01fa2f86481104b8adc68fd6ea3ebebb8692a73388c37527e5740011342c1dca",
+    "experiment.py": "3b796a564ca65595a5f77e30f294404f833cb0b737aadde8c1080bbda7d04a2d",
+    "experiment_tools/__init__.py": "f894e59a85654d2c402e141ad70fcbbff21863a72f8d5e6b01f37b2807bf413a",
+    "experiment_tools/attribution.py": "bf3ff060688428f2354251de20c7527d69099fc77d320d4624d770c75f85ae06",
+    "experiment_tools/catalog.py": "20265bfee308d1fc32914ac63f0ed7c3c7fdcf33c5a0eb7316f5a9999bcc466c",
+    "experiment_tools/models.py": "8ec8a115cbcbe339ad55d61042e6e096cf620c81ba972e113331683e17a71b3e",
+    "experiment_tools/runner.py": "c0c178fae8603b9f957c9fad8b3e1ee5df04bcc2d29bf2688b73fc589b308deb",
+    "experiment_tools/store.py": "94b4dd4fbe662f57866b88eafe4264b54fb3fb63b99643db715255427f1d8336",
+    "experiment_tools/workflow.py": "b7bba9a3244156dd1cd6983b461a0169de551288b87c447173fb440dd98bf05f",
+    "experiments/r1-20261107-152413z-wall-penny/strategy.py": "64502033ab09e547f324d0939640e2dc86818473bd423b7c7c6fa93474ddc9f6",
+    "pyproject.toml": "cfddf512b55bb61536b4419e59540f9aa3d51f9faeb1b84caa05e3454982fd2b",
+    "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+    "simulator/_engine_native.pxd": "524c7b522cf3689102997ba358b81210df1c58cccacd25cc2a40d53bfc061cbf",
+    "simulator/_engine_native_helpers.pxi": "f343bc86b2b1861be1484033a422cb71ab7f1ea6263275c558a05c9b4fec64f8",
+    "simulator/_models_native.pxd": "3f31d27a5304bf2e83c48e41376ccede014c7c7273e180b2998d048508d100aa",
+    "simulator/_strategy_native.pyx": "8b7513fc82d17d6175853e4a8431fe7f74dc7def85e05ce56630d6b57e04c3e6",
+    "simulator/_trend_native.pyx": "27e255e81c360be22eddbf877508c9b2c0958e9a48ebbc31bd1c08e22ee5272f",
+    "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+    "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+    "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+    "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+    "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+    "uv.lock": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0"
+  },
+  "strategy": "experiments/r1-20261107-152413z-wall-penny/strategy.py"
+}

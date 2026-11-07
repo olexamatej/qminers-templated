@@ -4,16 +4,27 @@ Standalone context for a person or research model: data, simulator, strategy API
 
 **Verified on November 7, 2026 against revision `d489cd6152e4f4fc395faef66dcad295ed887d8b`.** The data profile applies only to the stated SHA-256. This document provides context and a proposed research workflow; it does not report a proven profitable strategy.
 
-## Current data — Round 1, November 7, 2026
+## Current data — Round 2, November 7, 2026
+
+- Matyas supplied a signed organizer R2 download (`backtests/public/b37ca084-2486-4ea5-bf65-c8cf910bb741/round2_public.csv`, signed 18:15:55 UTC, valid one hour) as the Round 2 public input. It was saved byte-for-byte as `data/round2.csv` (git-ignored); the versioned file is `data/round2.csv.gz`, made with `gzip -9 -n` (18 MB), SHA-256 `def3c12fc72316da991c1b6ef08542b6146ffba7fe9cc1efb2656c1e2a0e8253`. Decompress with `gzip -dk data/round2.csv.gz`.
+- Plain CSV: 2 193 064 data rows, SHA-256 `88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4`, first `Time` 0.000067 s, last 5999.996013 s (100 minutes, half the Round 1 duration). Header matches the Arena schema and `Time` is non-decreasing. Import read metadata/integrity only, plus a 3-head/2-tail-row download sanity print; no market analysis or strategy evaluation.
+- **Round 2 registered and locked:** [manifest](experiments/datasets/88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4.json), [rationale/access policy](experiments/ROUND2_SPLITS.cs.md). Train `[0.000067,3600)`, validation `[3600,4800)`, reserved test `[4800,5999.996014)` seconds (60/20/20 minutes, the Round 1 proportions). Use the runner; do not run full-tape analysis or backtests while the test is reserved.
+- Overlap with Round 1 or the earlier sample was not examined. Round 1 findings are hypotheses for Round 2, not evidence; re-measure on Round 2 train.
+
+## Previous data — Round 1, November 7, 2026 (archived, do not use for new work)
+
+- **Archived during Round 2 import:** `data/round1.csv.gz` was renamed to `data/archive/round1_ARCHIVED_DO_NOT_USE.csv.gz` (same bytes and hash). Historical reports and runner records below still cite `data/round1.csv(.gz)`; that path now means the archive. Restore the runner cache with `experiment.py cache --dataset 362e8208… --file data/archive/round1_ARCHIVED_DO_NOT_USE.csv.gz` only to reproduce those records.
 
 - Matyas supplied `~/Downloads/round1.csv` as the new Round 1 input. It is copied byte-for-byte to `data/round1.csv`; the download is preserved. Its dashboard origin has not been independently verified.
 - The versioned file is `data/round1.csv.gz` (36 332 583 bytes), SHA-256 `7546b737c03c858705c29e65e6c880c1f12fbe63ab65a46b3b0ee057d41d6b6d`. Decompress with `gzip -dk data/round1.csv.gz` to retain the archive.
 - Plain CSV: 161 219 988 bytes, 4 411 336 data rows, SHA-256 `362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940`. Header matches the Arena schema. The copied CSV and decompressed archive were verified against the download by SHA-256; no strategy evaluation or market analysis was performed during import.
-- Both previous `data/sample.csv` and `data/sample.csv.gz` were removed from the working tree. Their history and research records remain available. The sample statistics, old audit results and locked splits below describe the previous dataset, **not Round 1**; use the separate Round 1 registration below.
+- Both previous `data/sample.csv` and `data/sample.csv.gz` were removed from the working tree. Their history and research records remain available. The sample statistics, old audit results and locked splits below describe the previous dataset, **not Round 1 or Round 2**.
 - **Round 1 registered and locked:** [manifest](experiments/datasets/362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940.json), [rationale/access policy](experiments/ROUND1_SPLITS.cs.md). Train `[0.008661,7200)`, validation `[7200,9600)`, reserved test `[9600,11999.999026)` seconds. Initial split selection used duration/metadata only. Keep the immutable manifest and boundaries; use the runner and do not start new full-round analysis.
 - **Verified exposure correction, 7 November 2026:** historical receipts preserved by `c7aeb3f` identify this exact CSV SHA-256, successful completion and last market event `11999999025` µs. Captured code runs the baseline and hindsight policy without window bounds and reads future quote history. This establishes prior full-tape economic access, including the reserved test; `initial_exposure: uninspected` in the original registration is a historical declaration, not the current evidence status. The tail cannot establish untouched holdout performance. The audit inspected provenance/source metadata, without rerunning the tail or reading its economic metrics. See [source-linked exposure audit](research/experiment_alignment_20261107/exposure-audit.json) and [unified experiment audit](research/experiment_alignment_20261107/REPORT.cs.md). New independent validation requires new uninspected data; rerunning or relabeling this tape cannot supply it.
 
 - **Later access disclosure, found in the 7 November experiment review:** archived branch `origin/experiments/finalization-09-12-20261107` at `b4bddcb49484a7be420e79ad054beb7d9eeb32d6` reports whole-tape economic inspection of this exact Round 1 CSV hash. The [executable hindsight report, measured-result and decision sections](https://github.com/olexamatej/qminers-templated/blob/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r1-20261107-122133z-executable-hindsight/README.md) uses future quotes through 11999.999025 s; the [static bound report, mechanism/results sections](https://github.com/olexamatej/qminers-templated/blob/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r1-20261107-121554z-pnl-bound/README.md) also explicitly inspects the full tape. This supersedes metadata-only access as a description of all known workflows. The locked boundaries and original manifest stay unchanged, but team-wide unseen validation/test status cannot be certified. Information sharing between researchers remains unknown; this does not prove the train strategies used future information. See the [evaluation and source inventory](research/experiment_evaluation_20261107/REPORT.md). This review read existing reports only and did not execute the oracle or replay the suffix.
+
+- **Public artifact exposure, 7 November 2026:** the user-requested [Round 1 Live Screen](https://claude.ai/artifact/BsvMM3h2WtDUmcDYNRjUi8) publishes a full-duration sampled price path and whole-tape statistics. Its 4,411,336 events and 12,000-second duration are consistent with this input, but no CSV hash is supplied. Reading the artifact exposed its path in this review; no local suffix replay or fitting followed. Preserve the locked boundaries and existing exposure disclosures. See the [archived source and assessment](research/published_round1_20261107/README.md).
 
 ## Previous data — 7. 11. 2026, commit 13bf260
 
@@ -21,7 +32,7 @@ Standalone context for a person or research model: data, simulator, strategy API
 - Není to původní syntetický starter s 53 758 řádky. Zdroj stažení, round a reálný/generovaný původ nového souboru nejsou v commitu doložené; **neodvozovat je z názvu sample**. Starý README popis a staré audit/split manifesty platí pro původní hash.
 - [Recheck nových dat](research/data_recheck_20261107/REPORT.cs.md) a [HTML](research/data_recheck_20261107/overview.html) ověřují matching proti lokálnímu enginu. Pevná trendová sonda při 5 ms ztrácí ve všech časových blocích; výsledky původního starteru nelze přenášet. Jde o lokální výzkum, nikoli oficiální pravidla nebo private skóre.
 
-Historical sample splits and immutable experiment records: [runner workflow](experiments/WORKFLOW.cs.md). The last block of that already explored sample is `check`. Current Round 1 uses the separate reserved test above.
+Historical sample splits and immutable experiment records: [runner workflow](experiments/WORKFLOW.cs.md). The last block of that already explored sample is `check`. Current Round 2 uses the separate reserved test above.
 
 ## 1. Context at a glance
 
@@ -46,6 +57,7 @@ Historical sample splits and immutable experiment records: [runner workflow](exp
 | [models.py](simulator/models.py), [strategy.py](simulator/strategy.py), [main.py](simulator/main.py) | Data types, public API, loader, and CLI configuration | Sources reviewed |
 | [Strategies](strategies/), [explorer loader](explorer/data/loader.py), [submission CLI](submit_strategy.py) | Baselines, outputs, and submission | Sources reviewed; trend follower bug confirmed with a probe |
 | [Dashboard Info](https://arena.qminers.com/dashboard/info) | History requirements, limits, scoring, and schedule | Carried over from the previous CORE KNOWLEDGE: full text supplied by the user on November 7, 2026; the authenticated page was not independently verified here |
+| [Round 1 Live Screen](https://claude.ai/artifact/BsvMM3h2WtDUmcDYNRjUi8) | Public market summaries and dated score snapshot | Served source reviewed and [archived](research/published_round1_20261107/source.html) on November 7, 2026; branded Qminers/Matfyz, but authorship, dataset hash and calculation pipeline are not independently verified. See section 16 |
 | [my-quant wiki](https://github.com/olexamatej/my-quant/wiki) | General quantitative research and methodology | Online wiki could not be loaded; local `wiki/index.md`, `agent-interface`, `arena-technical-rules`, `data-and-simulator-selection`, and the Arena entity page were read through `kb.py` |
 
 PDF SHA-256: `e0c145376b08d27b3185b406d3d6014bd433d3c8aeb73e918b525ec7743634d8`.
@@ -56,7 +68,7 @@ PDF SHA-256: `e0c145376b08d27b3185b406d3d6014bd433d3c8aeb73e918b525ec7743634d8`.
 
 | Path | Purpose |
 | --- | --- |
-| `data/` | Market CSV files; `round1.csv.gz` is versioned, while plain/downloaded CSVs are git-ignored |
+| `data/` | Market CSV files; `round2.csv.gz` (current) and `archive/round1_ARCHIVED_DO_NOT_USE.csv.gz` (superseded) are versioned, while plain/downloaded CSVs are git-ignored |
 | `strategies/template_strategy.py` | Empty `BaseStrategy` template for a new strategy |
 | `strategies/trend_follower.py` | One-lot IOC baseline driven by signed trade flow; has a known bug, see §12 |
 | `simulator/simulator.py` | `OrderBook`, `ExchangeSimulator`, `SimulationConfig`, parser, and loggers |
@@ -75,19 +87,19 @@ uv sync
 python3 - <<'PY'
 import gzip
 import shutil
-with gzip.open('data/round1.csv.gz', 'rb') as source:
-    with open('data/round1.csv', 'xb') as target:
+with gzip.open('data/round2.csv.gz', 'rb') as source:
+    with open('data/round2.csv', 'xb') as target:
         shutil.copyfileobj(source, target)
 PY
 
 # Register a hypothesis/candidate through the experiment workflow first.
-# Use the locked train segment; do not run the full Round 1 tape.
+# Use the locked train segment; do not run the full Round 2 tape.
 uv run --no-sync python experiment.py run \
   --config experiments/configs/<candidate-id>.json --split train
 uv run --no-sync backtest-explorer --log-dir logs/experiments/<run-id>
 ```
 
-No Round 1 strategy backtest was executed during import or split locking.
+No Round 1 or Round 2 strategy backtest was executed during import or split locking.
 
 **Direct engine use requires care:** `SimulationConfig()` defaults to 5 ms/20 ticks, but has no position limits or nonzero penalty configured. The CLI in `main.py` supplies 100/1000/10 000. A custom research harness must explicitly use those values to evaluate the same environment.
 
@@ -436,3 +448,14 @@ Times are transcribed from the source; **the supplied text did not specify a tim
 | Sunday | 06–07 | Breakfast |
 | Sunday | **07–12** | **Round 4** |
 | Sunday | 12–13 / 13–14 | Lunch / closing announcement |
+
+## 16. Published Round 1 screen — November 7, 2026
+
+Source: [artifact](https://claude.ai/artifact/BsvMM3h2WtDUmcDYNRjUi8), [preserved HTML and review](research/published_round1_20261107/README.md), fetched around 14:45–14:46 UTC. These are **published claims**, not newly reproduced simulator measurements. Source anchors are the status-report slide, `DATA.stats`, `DATA.books`, `PNL.summary`, and `tick()` in the archived HTML.
+
+- Market summary: 12,000 seconds, 4,411,336 events, 375,234 trades, 13,446,993 lots, one-tick spread reported for 93% of time. It includes 2,401 five-second mid samples and three selected book snapshots. Event-count/duration consistency does not establish CSV identity or matching aggregation definitions.
+- Public-score snapshot: 34 teams, best-per-team mean 344,195, median 363,894, SD 142,817, leader 650,611. Status slide publication is 15:31; the last embedded score point is 15:27:15 Prague time. The slide says seven lead changes, 22/34 teams above half the leader and top five within about 25%; individual histories are not included to independently verify these claims.
+- The mean/SD curve has a changing team cohort. Its band represents cross-team dispersion, not an individual strategy confidence interval. Private backtests decide final ranking; published scores cannot be directly compared with our shorter local replay windows.
+- The screen contains static embedded market/score data. Its countdown computes 18:00 on the viewer's current local date/timezone, rather than an explicit Prague deadline; the decorative hero book uses random animation. Neither is a live market signal.
+
+Research implication (hypothesis only): investigate FIFO execution quality and safe inventory turnover on the existing capacity-sized maker. Detailed [implementation opportunities](research/published_round1_20261107/implementation-notes.md) distinguish existing mechanisms, failed variants, disabled-mechanism replays and proposed controlled experiments. No new strategy improvement, fitting, replay, promotion or submission resulted from this source review.
