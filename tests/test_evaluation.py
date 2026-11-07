@@ -1,0 +1,167 @@
+"""Observable default CLI, frozen evidence, chronological fitting and comparisons."""
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+import numpy as np
+
+from experiment_tools.evaluation import EvaluationSpec, make_plan, run_evaluation
+from experiment_tools.evaluation import resolve_fit
+from experiment_tools.hb25 import fit
+from experiment_tools.store import read_json
+from experiment_tools.time_splits import Fold
+from experiment_tools.workflow import compare, comparison_table
+import test_experiments as fixtures
+
+
+class Evaluation(unittest.TestCase):
+    setUp = fixtures.Experiments.setUp
+    register = fixtures.Experiments.register
+    run_train = fixtures.Experiments.run_train
+    outcome = fixtures.Experiments.outcome
+
+    def ready(self, strategy=fixtures.NO_TRADE):
+        self.strategy.write_text(strategy)
+        tape = fixtures.TAPE.replace('\n1,Insert', '\n0.4,Insert,x,B,1,95,G\n'
+                '0.5,Insert,u,B,1,92,G\n0.6,Insert,y,B,1,94,G\n0.7,Insert,v,B,1,91,G\n0.8,Insert,z,B,1,93,G\n0.9,Insert,w,B,1,90,G\n1,Insert', 1)
+        self.tape.write_text(tape)
+        self.register()
+
+    def evaluate(self, **kwargs):
+        return run_evaluation(self.store, config=self.config, attribution=fixtures.ATTRIBUTION, **kwargs)
+
+    def test_default_cli_runs_five_future_folds_and_keeps_reserves_closed(self):
+        self.ready()
+        proc = subprocess.run([sys.executable, str(fixtures.PROJECT / 'experiment.py'), '--root', str(self.root),
+                'run', '--config', str(self.config), '--member', 'tester', '--model', 'none', '--effort', 'none'],
+                capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
+        run = json.loads(proc.stdout)['run']
+        outcome = self.outcome(run)
+        self.assertEqual(outcome['completed_folds'], 5)
+        self.assertEqual(outcome['metrics']['pnl'], 0)
+        request = self.store.request(run)
+        self.assertEqual(request['evaluation']['scope'], 'train-only')
+        for fold in request['evaluation']['folds']:
+            self.assertEqual(fold['training'][0][1], fold['validation'][0])
+            self.assertLessEqual(fold['validation'][1], 1_000_000)
+        self.assertFalse((self.store.base / 'final').exists())
+        self.assertTrue((self.store.run_dir(run) / 'source/experiment_tools/evaluation.py').is_file())
+
+    def test_trades_really_execute_and_paired_comparison_works(self):
+        self.ready('from simulator.strategy import BaseStrategy\n'
+                   'from simulator.models import OrderRequest, Side, OrderType\n'
+                   'class Strategy(BaseStrategy):\n'
+                   ' def on_order_book_change(self, s, trades):\n'
+                   '  self.send_order(OrderRequest(side=Side.BUY, price=101, quantity=1, order_type=OrderType.IOC))\n')
+        one = self.evaluate()
+        self.assertEqual(self.outcome(one)['status'], 'completed', self.outcome(one))
+        self.assertGreater(self.outcome(one)['metrics']['fills'], 0)
+        two = self.evaluate()
+        comparison = compare(self.store, [two], one)
+        self.assertEqual(comparison['rows'][1]['delta_pnl'], 0)
+        self.assertEqual([f['delta_pnl'] for f in comparison['rows'][1]['folds']], [0]*5)
+        self.assertIn('Paired fold deltas', comparison_table(comparison))
+        for fold in self.outcome(one)['folds']:
+            m = fold['metrics']
+            self.assertAlmostEqual(m['pnl'], m['cash'] + m['inventory']*m['mark_price'] - m['breach_penalty'])
+
+    def test_legacy_and_changed_fold_schedule_cannot_be_compared(self):
+        self.ready()
+        wf = self.evaluate()
+        legacy = self.run_train()
+        original = (self.store.run_dir(legacy) / 'request.json').read_bytes()
+        for base, other in ((wf, legacy), (legacy, wf)):
+            with self.assertRaisesRegex(ValueError, 'incompatible'):
+                compare(self.store, [other], base)
+        different = self.evaluate(spec=EvaluationSpec(folds=2))
+        with self.assertRaisesRegex(ValueError, 'plan_sha256'):
+            compare(self.store, [different], wf)
+        self.assertEqual((self.store.run_dir(legacy) / 'request.json').read_bytes(), original)
+
+    def test_failed_later_fold_is_not_ranked_as_partial_success(self):
+        self.ready('from simulator.strategy import BaseStrategy\nclass Strategy(BaseStrategy):\n'
+                   ' def on_order_book_change(self,s,trades):\n'
+                   '  if s.timestamp_us > 500000: raise RuntimeError("failed fold fixture")\n')
+        run = self.evaluate()
+        outcome = self.outcome(run)
+        self.assertEqual(outcome['status'], 'failed')
+        self.assertLess(outcome['completed_folds'], 5)
+        self.assertIn('failed fold fixture', outcome['stderr_tail'])
+        with self.assertRaisesRegex(ValueError, 'not completed'):
+            compare(self.store, [], run)
+
+    def test_model_availability_and_invalid_schedules_fail_before_measurement(self):
+        self.ready()
+        with self.assertRaisesRegex(ValueError, 'not available'):
+            make_plan(self.dataset, EvaluationSpec(model_available_us=500000))
+        with self.assertRaisesRegex(ValueError, 'Source changed'):
+            self.strategy.write_text(fixtures.NO_TRADE+'# changed\n')
+            self.evaluate()
+
+    def test_dashboard_separates_new_protocol_and_exposes_it_without_fake_curve(self):
+        from dashboard.sources import Sources
+        from dashboard.app import Api
+        from dashboard.compare import compare as dashboard_compare
+        self.ready()
+        wf = self.evaluate()
+        legacy = self.run_train()
+        sources = Sources(self.root)
+        runs = {r.id:r for r in sources.runs()}
+        self.assertEqual(runs[wf].status, 'completed', runs[wf].error)
+        self.assertEqual(runs[wf].split, 'walk-forward')
+        self.assertEqual(dashboard_compare(runs[wf],runs[legacy]).level, 'incompatible')
+        self.assertEqual(sources.logs(runs[wf])['pnl'], [])
+        segments = Api(sources).state()['datasets'][0]['segments']
+        self.assertIn('walk-forward', [s['name'] for s in segments])
+
+    def test_known_feature_recipe_and_changed_computation(self):
+        source = (fixtures.PROJECT/'strategies/hybrid_mm_hb5.py').read_text()
+        self.assertEqual(resolve_fit(source,EvaluationSpec()),'hb25-ols-v1')
+        changed=source.replace('def _features(self', 'def _changed_features(self',1)
+        with self.assertRaisesRegex(ValueError,'feature computation changed'):
+            resolve_fit(changed,EvaluationSpec())
+        with self.assertRaisesRegex(ValueError,'provenance'):
+            resolve_fit(source,EvaluationSpec(fit='fixed'))
+        self.assertEqual(resolve_fit(source,EvaluationSpec(fit='fixed',model_available_us=1)),'fixed')
+
+    def test_walk_forward_batch_cannot_silently_become_a_final_model(self):
+        from experiment_tools.runner import run_candidate
+        self.ready()
+        run=self.evaluate()
+        with self.assertRaisesRegex(ValueError,'not a single frozen fitted candidate'):
+            run_candidate(self.store,attribution=fixtures.ATTRIBUTION,parent=run,split='validation')
+
+
+class FitCausality(unittest.TestCase):
+    def test_actual_information_containment_and_future_mutation(self):
+        rng = np.random.default_rng(74)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            x = np.column_stack((np.ones(400), rng.normal(size=(400,25))))
+            ts = np.arange(400)*1_000_000
+            y = x @ rng.normal(size=26)
+            np.save(root/'features.npy', x)
+            def labels(values):
+                np.savez(root/'labels.npz', ts=ts, y=values, information_start=ts-60_000_000,
+                         information_end=ts+1_005_000, label_available=np.ones(400,dtype=bool))
+            fold = Fold('expanding',1,((0,200_000_000),),(200_000_000,300_000_000))
+            labels(y)
+            (root/'one').mkdir()
+            one = fit(fold,root,root/'one')
+            changed = y.copy(); changed[ts+1_005_000>=200_000_000] += 10000
+            labels(changed)
+            (root/'two').mkdir()
+            two = fit(fold,root,root/'two')
+            self.assertEqual(one,two)
+            mask=(ts>=60_000_000)&(ts+1_005_000<200_000_000)
+            beta=np.linalg.lstsq(x[mask],y[mask]-y[mask].mean(),rcond=None)[0]
+            np.testing.assert_allclose([one['intercept'],*one['coef']],beta,atol=1e-10)
+            self.assertEqual(one['training_rows'],int(mask.sum()))
+
+
+if __name__ == '__main__':
+    unittest.main()

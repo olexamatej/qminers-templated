@@ -23,6 +23,10 @@ def compare(candidate, baseline):
     check('completed', candidate.status, baseline.status,
           valid=candidate.status == baseline.status == 'completed')
     a, b = candidate.request, baseline.request
+    check('evaluation protocol', a.get('evaluation', {}).get('protocol', 'legacy-single-window-v1'),
+          b.get('evaluation', {}).get('protocol', 'legacy-single-window-v1'))
+    check('fold schedule', a.get('evaluation', {}).get('plan_sha256'),
+          b.get('evaluation', {}).get('plan_sha256'))
     for name, left, right in (
         ('dataset', (candidate.dataset, a.get('dataset', {}).get('segments')), (baseline.dataset, b.get('dataset', {}).get('segments'))),
         ('segment', a.get('segment'), b.get('segment')),

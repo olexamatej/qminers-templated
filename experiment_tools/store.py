@@ -250,6 +250,7 @@ class Store:
                            dataset=candidate['dataset'], split=request['segment']['name'],
                            parent=request['parent'], attribution=request.get('attribution'),
                            status='unfinished')
+                row['protocol'] = request.get('evaluation', {}).get('protocol', 'legacy-single-window-v1')
                 outcome_path = directory / 'outcome.json'
                 if outcome_path.exists():
                     outcome = read_json(outcome_path)

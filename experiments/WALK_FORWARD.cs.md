@@ -1,0 +1,45 @@
+# Jak hodnotit nové experimenty
+
+Výchozí evaluátor je `expanding-walk-forward-v1`. Pro nového kandidáta spusť:
+
+```bash
+uv run python experiment.py run --config experiments/configs/<candidate>.json
+uv run python experiment.py compare <candidate-run> --baseline <baseline-run>
+```
+
+Příkaz zmrazí zdroje a plán před měřením. Použije pouze zamčený segment `train`: prvních 37,5 % času pro první fit, zbytek rozdělí na pět navazujících hodnocených oken. Před každým oknem se trénovací prefix rozšíří. Validation, check ani test se automaticky neotevírají. Tento výběr zachovává existující rezervy; historická HB5 studie měla jiný, výslovně autorizovaný rozsah.
+
+Každý fold má nový účet a strategii, market kniha a FIFO se rekonstruují z prefixu. Online stav vzniká znovu v daném okně. Nejde o souvislý účet s živým přepínáním koeficientů. Takový další protokol musí mít vlastní identitu a společné baseline.
+
+## Fit modelu
+
+`--fit auto` rozpozná přesnou existující HB25 implementaci v HB1, G, V a HB5. Převezme feature extraction a OLS z dokončené HB5 CV studie, fituje de-meaned target a před každým oknem nahradí jen `COEF` a `INTERCEPT`. Parametry obchodování zůstanou zmrazené. Všechny feature/label informační intervaly musejí ležet uvnitř trénovacího prefixu; zaznamenává se i delší závislost posledního cenového pohybu. Změna `_features` vyžaduje odpovídající a ověřenou změnu trénovacího adaptéru.
+
+Politiky bez deklarovaného HB modelu se hodnotí jako `fixed`, bez tvrzení o train-only fitu koeficientů. U jiných naučených modelů je potřeba implementovat fit adaptér. Pro výslovně zmrazený model lze použít `--fit fixed --model-available-us <čas>`, pokud byl celý artefakt dostupný před prvním hodnoceným oknem. Tento údaj je prohlášení výzkumníka, nikoli automatický důkaz původu modelu. Samotné rozdělení replaye neodstraní budoucnost z dříve natrénovaných vah.
+
+Počet oken a počáteční podíl lze před měřením změnit přes `--folds` a `--initial-train-fraction`. Jiný plán vyžaduje přeměření baseline. Neměň jej podle právě získaného výsledku.
+
+## Porovnání a historie
+
+`compare` kontroluje verzi protokolu, přesný plán, data, prostředí, engine settings, zdroje evaluátoru a account policy. Ukazuje součet PnL resetovaných účtů, PnL/s, nejhorší fold, pokuty a párové rozdíly v jednotlivých oknech. Součet není PnL jednoho souvislého účtu. Největší fold drawdown není drawdown fiktivní spojené křivky.
+
+Staré záznamy bez pole `evaluation` zůstávají `legacy-single-window-v1` při čtení. Jejich JSON ani původní výsledky se nepřepisují. Starý full replay, původní k-fold a nový walk-forward nepatří do jednoho pořadí. Klíčové modely mají nový společný [baseline experiment](r1-20261107-175800z-walk-forward-baselines/README.md).
+
+Explicitní původní replay je nadále dostupný:
+
+```bash
+uv run python experiment.py run --config <candidate.json> --split train
+uv run python experiment.py run --from <train-run> --split validation
+```
+
+To je cesta pro historickou reprodukci nebo samostatné potvrzení zmrazeného artefaktu. Walk-forward batch nelze předat jako jeden fitted model do `--from` nebo `final`: nejdřív zmraz a zaregistruj vybranou konkrétní strategii s finálními vahami. Původní final-opening pravidla zůstávají v platnosti.
+
+## Záznamy a diagnostika
+
+Všechno patří do `experiments/runs/<run>/`: společný `request.json`, jediný frozen `source/`, celkový `outcome.json` a `folds/<n>/` s requestem, fitem, výsledkem, metadaty a PnL křivkou. Velké trénovací arrays a stdout/stderr jsou v ignorovaných logs. Selhání libovolného foldu znamená selhání celého batch; dokončená okna se neztrácejí, ale nehodnotí se jako kompletní výsledek.
+
+Native backend se sestaví jednou ze zachycených zdrojů. Celý batch má nejvýš 900 sekund a numerické knihovny jeden thread. Pro souběžné experimenty koordinuj počet procesů podle dostupné kapacity stroje.
+
+Dashboard odděluje nové záznamy do `walk-forward`, aby se nemíchaly s původním train leaderboardem. Samostatné křivky jsou v jednotlivých foldech; nejsou vydávány za jednu souvislou obchodní historii. Plné fill logy a post-fill markouty tento rychlý evaluátor nesbírá. Pro takovou diagnostiku proveď samostatný zmrazený replay s plnými logy.
+
+Walk-forward řeší čas fitu, nikoli předchozí výběr politiky na stejných datech. Všechny varianty, včetně neúspěšných, započítej do tuning budgetu. Public Round 1 je prozkoumaná vývojová evidence.

@@ -1,7 +1,23 @@
 # Experimenty a výsledky
 
+Pro nové pokusy začni [key findings](KEY_FINDINGS.cs.md) a [výchozí walk-forward evaluací](WALK_FORWARD.cs.md). Přesné aktivní modely jsou v [active.json](../strategies/active.json).
+
+<!-- active-models:begin -->
+## Aktivní modely
+
+Generováno z `strategies/active.json`; modely jsou reference, nikoli nové tvrzení o vítězi.
+
+| Model | Role | Použití |
+| --- | --- | --- |
+| [hb5](../strategies/hybrid_mm_hb5.py) | baseline | Odeslaný incumbent, nezměněná obchodní politika. |
+| [v](r1-20261107-175800z-walk-forward-baselines/v.py) | ablation | HB5 bez ENTRY; odděluje pojistky od ENTRY. |
+| [g](r1-20261107-151500z-take-replace/strategy.py) | ablation | Základní take-replace. |
+| [hb1](../strategies/hybrid_market_maker.py) | control | Pasivní forecast kontrola. |
+| [queue-mm](r1-20261107-130600z-queue-mm/strategy.py) | fallback | Maker bez HB forecastu. |
+<!-- active-models:end -->
+
 <!-- canonical-train-eval:pointer -->
-Aktuální jednotné TRAIN → EVAL výsledky všech 78 ID: [společný přehled](../research/train_eval_20261107/README.md) a [strojová evidence](../research/train_eval_20261107/results.json). Historické katalogové tabulky níže zahrnují také starší pokusy.
+Historické TRAIN → EVAL výsledky 78 ID, odlišný protokol než nový walk-forward: [společný přehled](../research/train_eval_20261107/README.md) a [strojová evidence](../research/train_eval_20261107/results.json). Historické katalogové tabulky níže zahrnují také starší pokusy.
 <!-- canonical-train-eval:pointer:end -->
 
 Tady najdeš, co jsme zkoušeli, co vyšlo a co zatím čeká na měření. Každý pokus má vlastní report s postupem, kódem a výsledky.
@@ -29,6 +45,9 @@ Dokud je test uzavřený, nespouštěj cenovou analýzu ani strategii přes cel�
 [Dosavadní přehled trhu a kontrola rozdělení 120/40/40 minut](r1-20261107-122600z-overview-splits/README.md) doporučují rozdělení ponechat. Analýza neotevřela rezervované části dat.
 
 **Upozornění na otevřenou rezervu:** pokus [queue-mm](r1-20261107-130600z-queue-mm/README.md) vznikl mimo tento workflow. Spustil své varianty, původní i současný `InventoryMarketMaker` a no-trade na ověřovací i testovací části Round 1 a čtyřikrát přes celý soubor (12:31–13:00 UTC, mimo runner). Pro tyto strategie test už není neviděný. Podrobný seznam běhů je v reportu.
+
+<details>
+<summary>Historický katalog a všechny experimenty</summary>
 
 <!-- experiment-catalog:begin -->
 ## Přehled experimentů
@@ -129,8 +148,14 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [HB5 promotion](r1-20261107-164500z-hb5-promotion/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Pareto front take-replace G: zisk × riziko × agresivita](r1-20261107-164500z-take-replace-pareto/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Dominik Huml · claude-opus-5-5 · high | 1 |
 | [HB5 cross-validation](r1-20261107-165500z-hb5-cross-validation/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | olexamatej · gpt-6.1-sol · medium | 0 |
+| [Společné walk-forward baseline po migraci evaluátoru](r1-20261107-175800z-walk-forward-baselines/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->
+
+</details>
+
+<details>
+<summary>Historické strategie a původní popisy</summary>
 
 ## Strategie v repozitáři
 
@@ -152,6 +177,9 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [OfflineBasketStrategy](../strategies/offline_basket.py) | One-book pasívna execution kontrola, cap 12; nejde o multi-instrument basket model. | [Native train a validation](r1-20261107-160800z-native-port-basket-execution/README.md); bez promotion pôvodnej basket hypotézy. |
 
 Samotné umístění v `strategies/` neznamená prokázaný přínos. Při přidání strategie doplň odkaz na experiment a měření.
+
+
+</details>
 
 ## Jak přidat další pokus
 

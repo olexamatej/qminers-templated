@@ -1,5 +1,7 @@
 # Zamknutá data → hypotéza → kandidát → běh → interpretace
 
+Nové experimenty používají [výchozí walk-forward](WALK_FORWARD.cs.md): `python experiment.py run --config <candidate.json>` bez `--split`. Níže uvedené explicitní `--split` příkazy zůstávají pro historické replaye a potvrzení konkrétního frozen modelu. Staré výsledky se s novým protokolem nemíchají.
+
 [Katalog](README.md) a reporty vysvětlují výzkum. `experiment.py` k nim ukládá neměnné vstupy a výsledky. Je to jeden workflow: report odkazuje na záznamy runneru, nic ručně nekopíruj do druhého archivu. Existující ruční běhy zůstávají platné podle své doložené evidence.
 
 **Aktuální Round 1:** [zamknuté hranice a pravidla](ROUND1_SPLITS.cs.md). Train `[0.008661,7200)`, validation `[7200,9600)`, rezervovaný test `[9600,11999.999026)` sekund. Registrace už existuje; obnov pouze cache. Dokud je test uzavřený, žádné celosouborové grafy, příznaky ani backtest Round 1.
