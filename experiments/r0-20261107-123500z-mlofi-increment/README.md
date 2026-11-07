@@ -1,6 +1,6 @@
 # r0-20261107-123500z-mlofi-increment
 
-Status: planned / pending. Registered on isolated local integration main before measurements.
+Status: completed / archive (functional prototype; economics pending). Registered on isolated local integration main before measurements.
 Parent: r0-20261107-121533z-mlofi-increment (unimplemented handoff registration); integration parent: handoff 01–08.
 
 ## Hypothesis
@@ -13,3 +13,9 @@ All new-data runs require manifest, origin/archive+CSV hash, access disclosure, 
 
 ## Actual results
 NOT RUN. Technical tests and actual-engine synthetic smoke pending. Economic new-data comparison NOT RUN. Full production resource limits and server sandbox unverified. No submission or push authorized.
+
+## Implemented mechanism and actual technical results
+
+Implementation shares the explicitly parameterized `Features(levels=3)` and learning pipeline from the L1 parent, not an empty placeholder. See `parameters.json`. Top3 means occupied visible market-price ranks, not tick offsets: rank2/3 on each side contributes a signed price-aligned quantity delta/current L1 depth, common-visibility mask, and tick distance from current best. New/missing/out-of-cutoff prices reset delta and mask; no inferred cancellation when a price exits view. Rank shifts retain only common-price comparisons; no complete-book claim. Same purged label, fixed alpha and execution comparator as L1. Feature cutoff/reset test and synthetic scalar export parity PASS. Same chronological manifest, one fit per family; separate contribution requires matched L1 vs top3 replay on future data.
+
+Evidence: [integration technical04](../r0-20261107-123500z-integration-artifacts/evidence/technical-04/summary.json). Economic results on forthcoming user data: **NOT RUN**. No promotion.

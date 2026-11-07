@@ -153,10 +153,10 @@ Zástupné hodnoty nahraď skutočnými cestami. Nový výsledok zaznamenaj ako 
 
 | ID | Parent | State | Evidence |
 | --- | --- | --- | --- |
-| [r0-20261107-123500z-linear-l1-alpha](r0-20261107-123500z-linear-l1-alpha/README.md) | handoff registration / 01–08 | planned / pending | NOT RUN |
-| [r0-20261107-123500z-mlofi-increment](r0-20261107-123500z-mlofi-increment/README.md) | handoff registration / 01–08 | planned / pending | NOT RUN |
-| [r0-20261107-123500z-qas-inventory-price](r0-20261107-123500z-qas-inventory-price/README.md) | handoff registration / 01–08 | planned / pending | NOT RUN |
-| [r0-20261107-123500z-qas-alpha-price](r0-20261107-123500z-qas-alpha-price/README.md) | handoff registration / 01–08 | planned / pending | NOT RUN |
-| [r0-20261107-123500z-glft-correctness-audit](r0-20261107-123500z-glft-correctness-audit/README.md) | handoff registration / 01–08 | planned / pending | NOT RUN |
-| [r0-20261107-123500z-glft-passive-comparison](r0-20261107-123500z-glft-passive-comparison/README.md) | handoff registration / 01–08 | planned / pending | NOT RUN |
-| [r0-20261107-123500z-integration-artifacts](r0-20261107-123500z-integration-artifacts/README.md) | handoff registration / 01–08 | planned / pending | NOT RUN |
+| [r0-20261107-123500z-linear-l1-alpha](r0-20261107-123500z-linear-l1-alpha/README.md) | handoff registration / 01–08 | completed / archive; functional prototype | Technical PASS; economic new-data NOT RUN; see report |
+| [r0-20261107-123500z-mlofi-increment](r0-20261107-123500z-mlofi-increment/README.md) | handoff registration / 01–08 | completed / archive; functional prototype | Technical PASS; economic new-data NOT RUN; see report |
+| [r0-20261107-123500z-qas-inventory-price](r0-20261107-123500z-qas-inventory-price/README.md) | handoff registration / 01–08 | completed / archive; functional prototype | Technical PASS; economic new-data NOT RUN; see report |
+| [r0-20261107-123500z-qas-alpha-price](r0-20261107-123500z-qas-alpha-price/README.md) | handoff registration / 01–08 | completed / archive; functional prototype | Technical PASS; economic new-data NOT RUN; see report |
+| [r0-20261107-123500z-glft-correctness-audit](r0-20261107-123500z-glft-correctness-audit/README.md) | handoff registration / 01–08 | completed / archive; functional prototype | Technical PASS; economic new-data NOT RUN; see report |
+| [r0-20261107-123500z-glft-passive-comparison](r0-20261107-123500z-glft-passive-comparison/README.md) | handoff registration / 01–08 | completed / archive; functional prototype | Technical PASS; economic new-data NOT RUN; see report |
+| [r0-20261107-123500z-integration-artifacts](r0-20261107-123500z-integration-artifacts/README.md) | handoff registration / 01–08 | completed / archive; functional prototype | Technical PASS; economic new-data NOT RUN; see report |

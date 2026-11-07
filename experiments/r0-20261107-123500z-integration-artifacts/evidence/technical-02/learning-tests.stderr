@@ -1,0 +1,9 @@
+test_fit_export_scalar_and_runtime_features (finalization_tools.test_learning.LearningTests.test_fit_export_scalar_and_runtime_features) ... ok
+test_label_boundary_equal_timestamps_staleness_and_empty (finalization_tools.test_learning.LearningTests.test_label_boundary_equal_timestamps_staleness_and_empty) ... ok
+test_mlofi_cutoff_and_rank_shift_reset (finalization_tools.test_learning.LearningTests.test_mlofi_cutoff_and_rank_shift_reset) ... ok
+test_ofi_aggregation_signs_and_dt_zero (finalization_tools.test_learning.LearningTests.test_ofi_aggregation_signs_and_dt_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.015s
+
+OK
