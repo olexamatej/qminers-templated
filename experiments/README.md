@@ -14,6 +14,7 @@ Generováno z `strategies/active.json`; modely jsou reference, nikoli nové tvrz
 | [g](../strategies/hybrid_mm_g.py) | ablation | Základní take-replace. |
 | [hb1](../strategies/hybrid_market_maker.py) | control | Pasivní forecast kontrola. |
 | [queue-mm](../strategies/queue_market_maker.py) | fallback | Maker bez HB forecastu. |
+| [hb8](../strategies/hybrid_mm_hb8.py) | candidate | Track Z (R + U), zachovaný R1 kandidát; R2 dosud neověřeno. Viz research/hb8_import_20261107/README.cs.md. |
 <!-- active-models:end -->
 
 <!-- canonical-train-eval:pointer -->

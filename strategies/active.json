@@ -35,6 +35,13 @@
       "sha256": "ecc3087c6b9841e1ea6b4eefa577628ab1f152413f3ee6c7b85e3072a7ad1e84",
       "role": "fallback",
       "purpose": "Maker bez HB forecastu."
+    },
+    {
+      "id": "hb8",
+      "strategy": "strategies/hybrid_mm_hb8.py",
+      "sha256": "e1cfb6f564f6d8abc7ae9e4710987ee817d3d8d418a66c27240940924250c257",
+      "role": "candidate",
+      "purpose": "Track Z (R + U), zachovaný R1 kandidát; R2 dosud neověřeno. Viz research/hb8_import_20261107/README.cs.md."
     }
   ]
 }
