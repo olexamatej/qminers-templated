@@ -65,12 +65,17 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [T23: Obchodování ve směru cenového pohybu](r1-20261107-121500z-t23/README.md) | [Hotovo](r1-20261107-121500z-t23/handoff.adapter.json) | Čeká | Čeká | Čeká | 0 |
 | [T24: Obchodování na návrat ceny](r1-20261107-121500z-t24/README.md) | [Hotovo](r1-20261107-121500z-t24/handoff.adapter.json) | Čeká | Čeká | Čeká | 0 |
 | [Round 1: přehled train a posouzení splitů](r1-20261107-122600z-overview-splits/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [Audit týmového InventoryMarketMaker na Round 1 train](r1-20261107-123100z-inventory-mm-audit/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 5 |
+| [Audit týmového InventoryMarketMaker na Round 1 train](r1-20261107-123100z-inventory-mm-audit/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 6 |
 | [market maker using the full inventory budget](r1-20261107-123500z-mm-capacity/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 3 |
+| [Market making s predikcí ceny a kombinace](r1-20261107-125300z-alpha-mm-combos/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 15 |
+| [Kauzální ridge predikce mid z L1/L3 knihy a toku](r1-20261107-125300z-ridge-mid-signal/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
 | [R30M: skutečné fill markouty z replay logů](r1-20261107-125500z-r30m/README.md) | Čeká | Čeká | Čeká | Čeká | 0 |
 | [Certified maximum-PnL interval](r1-20261107-125829z-certified-pnl/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
 | [Legacy market maker versus current replenishment on Round 1 train](r1-20261107-125907z-legacy-mm/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
 | [Market maker využívající celé pásmo pozice a pořadí ve frontě](r1-20261107-130600z-queue-mm/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
+| [Přínos zlepšení ceny o tick u InventoryMarketMaker](r1-20261107-131000z-improve-ablation/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 1 |
+| [Ověření C001 a A2 na validation](r1-20261107-131000z-maker-validation-pair/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
+| [Stažení ohrožené strany zmenšením objednávky místo zrušení](r1-20261107-131000z-modify-shrink-pull/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 4 |
 <!-- experiment-catalog:end -->
 
 ## Strategie v repozitáři
@@ -79,7 +84,7 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | --- | --- | --- |
 | [TemplateStrategy](../strategies/template_strategy.py) | Neposílá objednávky. Slouží jako srovnání s nulovým obchodováním. | [Kontrola infrastruktury](r0-20261107-112900z-tracker-smoke/README.md): na třech tehdejších blocích byly hotovost, pozice, zisk, pokuty a počet vyplněných objednávek nulové. Jde o starší dataset. |
 | [TrendFollowerStrategy](../strategies/trend_follower.py) | Posílá okamžité jednolotové příkazy podle směru toku obchodů a střídá strany. | Má známou chybu: po `CANCELED` nebo `REJECTED` neuvolní příznak čekající objednávky. V archivu nemá uložené měření. [Podrobnosti](../CORE_KNOWLEDGE.md). |
-| [InventoryMarketMaker](../strategies/inventory_market_maker.py) | Kotuje na nejlepších cenách. Při rozpětí alespoň 3 ticků nabídne o tick lepší cenu. Hlídá pozici ±100 včetně čekajících příkazů. | [Audit na trénovacích datech Round 1](r1-20261107-123100z-inventory-mm-audit/README.md): zisk +245 851 proti nulové strategii, bez pokut. Ověřovací ani testovací část nebyla otevřena. Původní týmová verze: LufyCZ, `d8f7e02`. |
+| [InventoryMarketMaker](../strategies/inventory_market_maker.py) | Kotuje na nejlepších cenách. Při rozpětí alespoň 3 ticků nabídne o tick lepší cenu. Hlídá pozici ±100 včetně čekajících příkazů. | [Audit na trénovacích datech Round 1](r1-20261107-123100z-inventory-mm-audit/README.md): zisk +245 851 proti nulové strategii, bez pokut. [Ověření přes runner](r1-20261107-131000z-maker-validation-pair/README.md): validation **88 384**, bez pokut; varianta se stažením strany podle predikce 88 123, proto zůstává tato jednodušší verze. Test byl spuštěn jen mimo runner v pokusu queue-mm (viz upozornění výše). [Bez zlepšení ceny o tick](r1-20261107-131000z-improve-ablation/README.md) o 0,78 % méně. Původní týmová verze: LufyCZ, `d8f7e02`. |
 
 Samotné umístění v `strategies/` neznamená prokázaný přínos. Při přidání strategie doplň odkaz na experiment a měření.
 
