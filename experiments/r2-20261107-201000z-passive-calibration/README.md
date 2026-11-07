@@ -23,7 +23,7 @@ Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky t
 | Parent | [HB8 parameter retune / R2 reference](../r2-20261107-191000z-hb8-params/README.md); [volatility diagnosis](../r2-20261107-185500z-vol-regime-params/README.md); [ordinary volatility](../r2-20261107-193300z-noncrash-volatility/REPORT.md); after the 20:55 UTC pivot also [HB5 vol extension](../r2-20261107-202500z-hb5-vol-extension/README.md) |
 | Baseline | before the pivot: [hb5_r2ref.py](../../experiments/r2-20261107-191000z-hb8-params/hb5_r2ref.py) (HB5 + MAX_POS 50 + PULL_TH 0.6), local frozen-weight walk-forward 32702.87 (folds 10965 / −6103 / 3048.87 / 10992 / 13800, penalty 395), runner record [20261107T194336961708Z-30d6c3867be7](../runs/20261107T194336961708Z-30d6c3867be7/outcome.json). after the pivot: `strategies/hybrid_mm_hb5_r2vol.py` (realized-vol pull-all gate), remote walk-forward with per-fold refit **97133**, and **103573** with `EDGE2 = 1.0` |
 | Experimental code | `strategy_r2vol.py` (mechanism on the current team baseline, default off) and `strategy.py` (same mechanism on hb5_r2ref, local history) |
-| Decision | pending |
+| Decision | promote-candidate: remote walk-forward 106060 (runner run `20261107T212523601372Z-24e4ee9fe143`) vs 103573 (`EDGE2 1.0`) / 97133 (unchanged baseline) |
 
 Incremental mechanism on the R2 reference maker. One of 16 parallel pi-subagent experiments launched 2026-11-07 20:10 UTC; each develops on its own branch and worktree.
 
@@ -77,7 +77,76 @@ per side, or stop passive quoting when `CAL2_CAP < 0`, with `CAL2_HOLD_US` minim
 `params {}` reproduced the baseline record exactly, fold for fold (32702.87). Local numbers are **not** comparable with
 the remote per-fold-refit numbers below; they are kept as history of what the mechanism does to a *mis-scaled* forecast.
 
-<!--TABLE_LOCAL-->
+**stage1** (10 configurations, baseline 32702.87)
+
+| name | total | Δ | folds | penalty | params |
+| --- | ---: | ---: | --- | ---: | --- |
+| m2_hl600 | 36557.87 | +3855 | 12166 -5255 3364 11625 14658 | 445.13 | CAL2_HL=600.0, CAL2_MODE=2 |
+| m2_hl120 | 36443.87 | +3741 | 12166 -5292 3509 11403 14658 | 445.13 | CAL2_HL=120.0, CAL2_MODE=2 |
+| m2_hl30 | 35913.87 | +3211 | 11840 -4933 3193 11245 14569 | 445.13 | CAL2_HL=30.0, CAL2_MODE=2 |
+| m3_hl30 | 34158.87 | +1456 | 10891 -4742 3554 10844 13612 | 445.13 | CAL2_HL=30.0, CAL2_MODE=3 |
+| m1_hl30 | 33325.87 | +623 | 10714 -5706 4047 10919 13352 | 395.13 | CAL2_HL=30.0, CAL2_MODE=1 |
+| off | 32702.87 | +0 | 10965 -6103 3049 10992 13800 | 395.13 | default |
+| m3_hl600 | 32505.87 | -197 | 10761 -5601 3568 10657 13121 | 445.13 | CAL2_HL=600.0, CAL2_MODE=3 |
+| m1_hl120 | 32498.87 | -204 | 10978 -6041 3502 10777 13283 | 395.13 | CAL2_HL=120.0, CAL2_MODE=1 |
+| m1_hl600 | 32241.87 | -461 | 10883 -5986 3156 10859 13330 | 395.13 | CAL2_HL=600.0, CAL2_MODE=1 |
+| m3_hl120 | 32238.87 | -464 | 10472 -5486 3355 10826 13072 | 445.13 | CAL2_HL=120.0, CAL2_MODE=3 |
+
+**stage2** (24 configurations, baseline 32702.87)
+
+| name | total | Δ | folds | penalty | params |
+| --- | ---: | ---: | --- | ---: | --- |
+| m2_hl300_n0 | 36706.87 | +4004 | 12166 -4899 3283 11499 14658 | 445.13 | CAL2_HL=300.0, CAL2_MODE=2, CAL2_N0=0.0 |
+| m2_hl600_n0 | 36557.87 | +3855 | 12166 -5255 3364 11625 14658 | 445.13 | CAL2_HL=600.0, CAL2_MODE=2, CAL2_N0=0.0 |
+| m2_hl600_hi2.5 | 36557.87 | +3855 | 12166 -5255 3364 11625 14658 | 445.13 | CAL2_HI=2.5, CAL2_HL=600.0, CAL2_MODE=2 |
+| m2_hl600_lon | 36557.87 | +3855 | 12166 -5255 3364 11625 14658 | 445.13 | CAL2_HL=600.0, CAL2_LO=-0.5, CAL2_MODE=2 |
+| m2_hl600_gap1000 | 36357.87 | +3655 | 11943 -4661 2814 11580 14682 | 445.13 | CAL2_GAP_US=1000000, CAL2_HL=600.0, CAL2_MODE=2 |
+| m2_hl600_n200 | 36086.87 | +3384 | 12085 -5415 3462 11388 14567 | 445.13 | CAL2_HL=600.0, CAL2_MODE=2, CAL2_N0=200.0 |
+| m2_hl300_n200 | 35981.87 | +3279 | 12085 -5553 3371 11512 14567 | 445.13 | CAL2_HL=300.0, CAL2_MODE=2, CAL2_N0=200.0 |
+| m2_hl600_s1 | 35798.87 | +3096 | 11656 -5413 3305 11590 14661 | 445.13 | CAL2_HL=600.0, CAL2_MODE=2, CAL2_SPREAD1=True |
+| m2_hl300_n800 | 35772.87 | +3070 | 12143 -5555 3406 11290 14489 | 395.13 | CAL2_HL=300.0, CAL2_MODE=2, CAL2_N0=800.0 |
+| m2_hl1200_n0 | 35714.87 | +3012 | 12166 -5415 2681 11625 14658 | 445.13 | CAL2_HL=1200.0, CAL2_MODE=2, CAL2_N0=0.0 |
+| m2_hl2400_n0 | 35714.87 | +3012 | 12166 -5415 2681 11625 14658 | 445.13 | CAL2_HL=2400.0, CAL2_MODE=2, CAL2_N0=0.0 |
+| m2_hl2400_n200 | 35699.87 | +2997 | 12085 -5479 2806 11721 14567 | 445.13 | CAL2_HL=2400.0, CAL2_MODE=2, CAL2_N0=200.0 |
+| m2_hl1200_n200 | 35667.87 | +2965 | 12085 -5480 2806 11690 14567 | 445.13 | CAL2_HL=1200.0, CAL2_MODE=2, CAL2_N0=200.0 |
+| m2_hl600_gap250 | 35656.87 | +2954 | 12130 -5681 3076 11471 14661 | 445.13 | CAL2_GAP_US=250000, CAL2_HL=600.0, CAL2_MODE=2 |
+| m2_hl600_n800 | 35397.87 | +2695 | 12143 -5524 2944 11345 14490 | 395.13 | CAL2_HL=600.0, CAL2_MODE=2, CAL2_N0=800.0 |
+| m2_hl600_hi1.0 | 35181.87 | +2479 | 12166 -6115 2848 11625 14658 | 445.13 | CAL2_HI=1.0, CAL2_HL=600.0, CAL2_MODE=2 |
+| m2_hl1200_n800 | 34750.87 | +2048 | 12143 -5994 2751 11361 14490 | 395.13 | CAL2_HL=1200.0, CAL2_MODE=2, CAL2_N0=800.0 |
+| m2_hl2400_n800 | 34750.87 | +2048 | 12143 -5994 2751 11361 14490 | 395.13 | CAL2_HL=2400.0, CAL2_MODE=2, CAL2_N0=800.0 |
+| m2_hl600_h2000 | 34631.87 | +1929 | 12172 -6487 3265 10940 14742 | 445.13 | CAL2_HL=600.0, CAL2_H_US=2000000, CAL2_MODE=2 |
+| m2_hl600_h500 | 34367.87 | +1665 | 12049 -6089 2481 11288 14639 | 395.13 | CAL2_HL=600.0, CAL2_H_US=500000, CAL2_MODE=2 |
+| ctl_pull0.9 | 33808.87 | +1106 | 12148 -6717 1966 11783 14629 | 445.13 | PULL_TH=0.9 |
+| ctl_pull0.75 | 33798.87 | +1096 | 11515 -5307 1886 11441 14264 | 445.13 | PULL_TH=0.75 |
+| ctl_pull1.1 | 31515.87 | -1187 | 12123 -7236 207 11669 14753 | 445.13 | PULL_TH=1.1 |
+| ctl_pull1.4 | 31432.87 | -1270 | 12160 -7395 233 11681 14754 | 445.13 | PULL_TH=1.4 |
+
+**stage3** (20 configurations, baseline 32702.87)
+
+| name | total | Δ | folds | penalty | params |
+| --- | ---: | ---: | --- | ---: | --- |
+| m2_hl300_pull0.45 | 38263.87 | +5561 | 11741 -2762 3475 11106 14704 | 395.13 | CAL2_HL=300.0, CAL2_MODE=2, PULL_TH=0.45 |
+| m2_hl200 | 36670.87 | +3968 | 12166 -5009 3464 11392 14658 | 445.13 | CAL2_HL=200.0, CAL2_MODE=2 |
+| m2_hl450 | 36490.87 | +3788 | 12166 -5291 3364 11594 14658 | 445.13 | CAL2_HL=450.0, CAL2_MODE=2 |
+| m2_hl150 | 36360.87 | +3658 | 12166 -5313 3447 11403 14658 | 445.13 | CAL2_HL=150.0, CAL2_MODE=2 |
+| m2_hl300_gap1000 | 36342.87 | +3640 | 11878 -4661 2864 11580 14682 | 445.13 | CAL2_GAP_US=1000000, CAL2_HL=300.0, CAL2_MODE=2 |
+| m2_hl300_gap500 | 36140.87 | +3438 | 11985 -5627 3482 11613 14688 | 395.13 | CAL2_GAP_US=500000, CAL2_HL=300.0, CAL2_MODE=2 |
+| g3.5_v60 | 36080.87 | +3378 | 10106 5200 320 7947 12508 | 395.13 | CAL2_RES_TH=3.5, CAL2_VHL=60.0 |
+| m2_hl300_pull0.75 | 35835.87 | +3133 | 12419 -5120 2164 11669 14704 | 445.13 | CAL2_HL=300.0, CAL2_MODE=2, PULL_TH=0.75 |
+| g3.5_v180 | 34131.87 | +1429 | 9705 4589 295 6835 12708 | 395.13 | CAL2_RES_TH=3.5, CAL2_VHL=180.0 |
+| g3.0_v60 | 33444.00 | +741 | 9340 6401 1384 6100 10219 | 150.00000000000003 | CAL2_RES_TH=3.0, CAL2_VHL=60.0 |
+| ctl_pull0 | 30337.87 | -2365 | 12554 -7660 -1030 11720 14754 | 445.13 | PULL_TH=0.0 |
+| g2.5_v60 | 27779.00 | -4924 | 8187 6112 753 4619 8108 | 150.00000000000003 | CAL2_RES_TH=2.5, CAL2_VHL=60.0 |
+| g3.0_v180 | 26607.00 | -6096 | 7741 5442 -125 4790 8759 | 150.00000000000003 | CAL2_RES_TH=3.0, CAL2_VHL=180.0 |
+| g2.0_v180 | 25076.00 | -7627 | 6825 6112 4135 2362 5642 | 150.00000000000003 | CAL2_RES_TH=2.0, CAL2_VHL=180.0 |
+| m2_hl300_g3.0 | 24504.00 | -8199 | 7928 5646 -3032 4907 9055 | 200.00000000000003 | CAL2_HL=300.0, CAL2_MODE=2, CAL2_RES_TH=3.0, CAL2_VHL=180.0 |
+| m2_hl300_g2.5 | 23393.00 | -9310 | 6872 6605 50 2463 7403 | 200.00000000000003 | CAL2_HL=300.0, CAL2_MODE=2, CAL2_RES_TH=2.5, CAL2_VHL=180.0 |
+| g2.5_v180 | 22846.00 | -9857 | 6777 6401 277 2362 7029 | 150.00000000000003 | CAL2_RES_TH=2.5, CAL2_VHL=180.0 |
+| m2_hl300_g2.5b | 22473.00 | -10230 | 6928 5681 365 2096 7403 | 200.00000000000003 | CAL2_HL=300.0, CAL2_MODE=2, CAL2_RES_BOTH=True, CAL2_RES_TH=2.5, CAL2_VHL=180.0 |
+| g2.5b | 21966.00 | -10737 | 6833 5477 592 2035 7029 | 150.00000000000003 | CAL2_RES_BOTH=True, CAL2_RES_TH=2.5, CAL2_VHL=180.0 |
+| g2.0_v60 | 21265.00 | -11438 | 13 11071 575 2929 6677 | 150.00000000000003 | CAL2_RES_TH=2.0, CAL2_VHL=60.0 |
+
+
 
 Local reading: with stale (Round 1) weights the realized/predicted slope is well below 1, so `pred_eff` mainly **relaxes**
 the forecast pull. That is worth +4.0k aggregate (`m2_hl300`), beats the best *static* pull threshold (+1.1k at
@@ -90,7 +159,103 @@ Parity first: `r1_parity` = **97133** and `r1_e2` (`EDGE2 = 1.0`) = **103573**, 
 and `r2_parity2` reproduced 97133 again after the gate code was added. Every remote row below is a runner job
 (`run_id` in `sweep/remote_r*.jsonl`), attribution Padias / cerit/qwen3.8-flash-next / medium.
 
-<!--TABLE_REMOTE-->
+**R1 remote** (13 configurations, baseline 103573.0)
+
+| name | total | Δ | folds | penalty | params |
+| --- | ---: | ---: | --- | ---: | --- |
+| r1_e2 | 103573.00 | +0 | 29510 24763 13214 17586 18500 | 400.0 | EDGE2=1.0 |
+| r1_e2_m1_hl300 | 102998.00 | -575 | 28974 25491 12312 18066 18155 | 450.0 | CAL2_MODE=1, EDGE2=1.0 |
+| r1_e2_pull045 | 99423.00 | -4150 | 28627 24403 12075 16241 18077 | 400.0 | EDGE2=1.0, PULL_TH=0.45 |
+| r1_e2_m2_pt090 | 98238.17 | -5335 | 29400 24593 7839 17164 19242 | 569.83 | CAL2_MODE=2, CAL2_PULL_TH=0.9, EDGE2=1.0 |
+| r1_e2_m2_hl600 | 97934.00 | -5639 | 29314 24604 7947 17015 19054 | 450.0 | CAL2_HL=600.0, CAL2_MODE=2, EDGE2=1.0 |
+| r1_e2_m2_hl300 | 97796.00 | -5777 | 29136 24604 7947 17055 19054 | 450.0 | CAL2_MODE=2, EDGE2=1.0 |
+| r1_e2_m2_hl120 | 97686.00 | -5887 | 29088 24604 7777 17191 19026 | 450.0 | CAL2_HL=120.0, CAL2_MODE=2, EDGE2=1.0 |
+| r1_e2_m2_hl60 | 97496.00 | -6077 | 29083 24604 7654 17030 19125 | 450.0 | CAL2_HL=60.0, CAL2_MODE=2, EDGE2=1.0 |
+| r1_e2_pull090 | 97473.00 | -6100 | 29110 24707 7569 16979 19108 | 450.0 | EDGE2=1.0, PULL_TH=0.9 |
+| r1_e2_m2_n200 | 97306.00 | -6267 | 29141 24430 7900 17086 18749 | 450.0 | CAL2_MODE=2, CAL2_N0=200.0, EDGE2=1.0 |
+| r1_parity | 97133.00 | -6440 | 29014 25885 13601 13091 15542 | 250.0 | default |
+| r1_e2_m2_pt045 | 96655.00 | -6918 | 28917 24580 7134 17170 18854 | 400.0 | CAL2_MODE=2, CAL2_PULL_TH=0.45, EDGE2=1.0 |
+| r1_e2_m3_hl300 | 96345.00 | -7228 | 27164 25711 7368 17541 18561 | 500.00000000000006 | CAL2_MODE=3, EDGE2=1.0 |
+
+**R2 remote** (22 configurations, baseline 103573.0)
+
+| name | total | Δ | folds | penalty | params |
+| --- | ---: | ---: | --- | ---: | --- |
+| r2_m1_k05 | 105608.00 | +2035 | 30233 25376 13436 17386 19177 | 450.0 | CAL2_MODE=1, CAL2_SKEW_K=0.5, EDGE2=1.0 |
+| r2_pull065 | 103672.00 | +99 | 29748 24818 13163 17418 18525 | 400.0 | EDGE2=1.0, PULL_TH=0.65 |
+| r2_m2_lo1 | 103573.00 | +0 | 29510 24763 13214 17586 18500 | 400.0 | CAL2_LO=1.0, CAL2_MODE=2, EDGE2=1.0 |
+| r2_m1_hl120 | 103495.00 | -78 | 28749 25492 13123 17985 18146 | 450.0 | CAL2_HL=120.0, CAL2_MODE=1, EDGE2=1.0 |
+| r2_pull055 | 103357.00 | -216 | 29283 24286 13679 17492 18617 | 400.0 | EDGE2=1.0, PULL_TH=0.55 |
+| r2_m1_hl600 | 103099.00 | -474 | 28974 25491 12359 18120 18155 | 450.0 | CAL2_HL=600.0, CAL2_MODE=1, EDGE2=1.0 |
+| r2_m1_hi25 | 102998.00 | -575 | 28974 25491 12312 18066 18155 | 450.0 | CAL2_HI=2.5, CAL2_MODE=1, EDGE2=1.0 |
+| r2_parity2 | 97133.00 | -6440 | 29014 25885 13601 13091 15542 | 250.0 | default |
+| r2_m1_k20 | 96566.58 | -7006 | 29459 24705 11029 15529 15845 | 742.4199999999998 | CAL2_MODE=1, CAL2_SKEW_K=2.0, EDGE2=1.0 |
+| r2_t060_c50 | 90918.00 | -12655 | 27304 24719 8977 15614 14304 | 400.0 | CAL2_CAP=50, CAL2_TRUST_TH=0.6, EDGE2=1.0 |
+| r2_t045_c25 | 90666.00 | -12907 | 27908 24763 9300 12079 16616 | 400.0 | CAL2_CAP=25, CAL2_TRUST_TH=0.45, EDGE2=1.0 |
+| r2_v2.0_c50 | 89318.00 | -14255 | 27304 24125 7900 15614 14375 | 400.0 | CAL2_CAP=50, CAL2_VTH=2.0, EDGE2=1.0 |
+| r2_t060_c25_h5 | 81250.00 | -22323 | 25246 24364 9164 12250 10226 | 350.0 | CAL2_CAP=25, CAL2_HOLD_US=5000000, CAL2_TRUST_TH=0.6, EDGE2=1.0 |
+| r2_t060_c25 | 80376.00 | -23197 | 25909 24719 7068 12121 10559 | 350.0 | CAL2_CAP=25, CAL2_TRUST_TH=0.6, EDGE2=1.0 |
+| r2_v2.5_c25 | 76949.00 | -26624 | 25909 23746 4436 12121 10737 | 350.0 | CAL2_CAP=25, CAL2_VTH=2.5, EDGE2=1.0 |
+| r2_v2.0_c25 | 76748.00 | -26825 | 25909 23746 4470 12121 10502 | 350.0 | CAL2_CAP=25, CAL2_VTH=2.0, EDGE2=1.0 |
+| r2_t060v2.0_c25 | 76748.00 | -26825 | 25909 23746 4470 12121 10502 | 350.0 | CAL2_CAP=25, CAL2_TRUST_TH=0.6, CAL2_VTH=2.0, EDGE2=1.0 |
+| r2_v2.0_c25_v180 | 75293.00 | -28280 | 25909 23746 4470 12121 9047 | 350.0 | CAL2_CAP=25, CAL2_VHL=180.0, CAL2_VTH=2.0, EDGE2=1.0 |
+| r2_v1.5_c25 | 75146.00 | -28427 | 25909 23626 4470 12121 9020 | 350.0 | CAL2_CAP=25, CAL2_VTH=1.5, EDGE2=1.0 |
+| r2_t075_c25 | 74207.00 | -29366 | 24118 23497 6525 11662 8405 | 350.0 | CAL2_CAP=25, CAL2_TRUST_TH=0.75, EDGE2=1.0 |
+| r2_t060_cn1 | 71267.00 | -32306 | 23943 24719 4578 9896 8131 | 250.0 | CAL2_CAP=-1, CAL2_TRUST_TH=0.6, EDGE2=1.0 |
+| r2_v2.0_cn1 | 57745.00 | -45828 | 23943 23292 -1629 9896 2243 | 250.0 | CAL2_CAP=-1, CAL2_VTH=2.0, EDGE2=1.0 |
+
+**R3 remote** (14 configurations, baseline 103573.0)
+
+| name | total | Δ | folds | penalty | params |
+| --- | ---: | ---: | --- | ---: | --- |
+| r3_k05_hl600 | 106060.00 | +2487 | 30297 25376 13503 17552 19332 | 450.0 | CAL2_HL=600.0, CAL2_MODE=1, CAL2_SKEW_K=0.5, EDGE2=1.0 |
+| r3_k05_pull065 | 105853.00 | +2280 | 30455 25394 13303 17693 19008 | 450.0 | CAL2_MODE=1, CAL2_SKEW_K=0.5, EDGE2=1.0, PULL_TH=0.65 |
+| r3_k05_n200 | 105383.00 | +1810 | 30467 25250 12876 17346 19444 | 450.0 | CAL2_MODE=1, CAL2_N0=200.0, CAL2_SKEW_K=0.5, EDGE2=1.0 |
+| r3_fk035 | 105218.00 | +1645 | 30839 25120 13112 18506 17641 | 400.0 | EDGE2=1.0, FAIR_K=0.35 |
+| r3_fk045 | 105003.00 | +1430 | 30396 25367 13050 17854 18336 | 450.0 | EDGE2=1.0, FAIR_K=0.45 |
+| r3_k05_hl120 | 104898.00 | +1325 | 29714 25193 13436 17465 19090 | 450.0 | CAL2_HL=120.0, CAL2_MODE=1, CAL2_SKEW_K=0.5, EDGE2=1.0 |
+| r3_k06 | 104825.00 | +1252 | 29853 25616 13562 17149 18645 | 450.0 | CAL2_MODE=1, CAL2_SKEW_K=0.6, EDGE2=1.0 |
+| r3_k04 | 104807.00 | +1234 | 30098 25250 13090 17282 19087 | 450.0 | CAL2_MODE=1, CAL2_SKEW_K=0.4, EDGE2=1.0 |
+| r3_fk055 | 104737.00 | +1164 | 29968 25254 12961 17221 19333 | 450.0 | EDGE2=1.0, FAIR_K=0.55 |
+| r3_k07 | 104574.00 | +1001 | 29269 25360 13146 18143 18656 | 450.0 | CAL2_MODE=1, CAL2_SKEW_K=0.7, EDGE2=1.0 |
+| r3_k03 | 104516.00 | +943 | 29830 25327 13047 17179 19133 | 450.0 | CAL2_MODE=1, CAL2_SKEW_K=0.3, EDGE2=1.0 |
+| r3_k025 | 103805.00 | +232 | 29772 25119 13024 17023 18867 | 450.0 | CAL2_MODE=1, CAL2_SKEW_K=0.25, EDGE2=1.0 |
+| r3_k05_s1 | 103692.00 | +119 | 29355 24848 12815 17285 19389 | 450.0 | CAL2_MODE=1, CAL2_SKEW_K=0.5, CAL2_SPREAD1=True, EDGE2=1.0 |
+| r3_m3_k05 | 99559.00 | -4014 | 28803 25297 7770 17492 20197 | 450.0 | CAL2_MODE=3, CAL2_SKEW_K=0.5, EDGE2=1.0 |
+
+**R4 remote** (14 configurations, baseline 103573.0)
+
+| name | total | Δ | folds | penalty | params |
+| --- | ---: | ---: | --- | ---: | --- |
+| r4_k05_hl600_pull065 | 106357.00 | +2784 | 30455 25394 13370 17884 19254 | 450.0 | CAL2_HL=600.0, CAL2_MODE=1, CAL2_SKEW_K=0.5, EDGE2=1.0, PULL_TH=0.65 |
+| r4_k05_hl2400 | 106068.00 | +2495 | 30305 25376 13503 17552 19332 | 450.0 | CAL2_HL=2400.0, CAL2_MODE=1, CAL2_SKEW_K=0.5, EDGE2=1.0 |
+| r4_k05_hl1200 | 106068.00 | +2495 | 30305 25376 13503 17552 19332 | 450.0 | CAL2_HL=1200.0, CAL2_MODE=1, CAL2_SKEW_K=0.5, EDGE2=1.0 |
+| r4_k05_hl600_hi10 | 106060.00 | +2487 | 30297 25376 13503 17552 19332 | 450.0 | CAL2_HI=1.0, CAL2_HL=600.0, CAL2_MODE=1, CAL2_SKEW_K=0.5, EDGE2=1.0 |
+| r4_k05_hl600_n200 | 105509.00 | +1936 | 30467 25250 13032 17371 19389 | 450.0 | CAL2_HL=600.0, CAL2_MODE=1, CAL2_N0=200.0, CAL2_SKEW_K=0.5, EDGE2=1.0 |
+| r4_k04_hl600 | 104920.00 | +1347 | 30106 25250 13090 17380 19094 | 450.0 | CAL2_HL=600.0, CAL2_MODE=1, CAL2_SKEW_K=0.4, EDGE2=1.0 |
+| r4_k06_hl600 | 104606.00 | +1033 | 29853 25228 13536 17189 18800 | 450.0 | CAL2_HL=600.0, CAL2_MODE=1, CAL2_SKEW_K=0.6, EDGE2=1.0 |
+| r4_k07_hl600 | 104578.00 | +1005 | 29269 25360 13150 18143 18656 | 450.0 | CAL2_HL=600.0, CAL2_MODE=1, CAL2_SKEW_K=0.7, EDGE2=1.0 |
+| r4_k06_hl1200 | 104574.00 | +1001 | 29646 25228 13538 17189 18973 | 450.0 | CAL2_HL=1200.0, CAL2_MODE=1, CAL2_SKEW_K=0.6, EDGE2=1.0 |
+| r4_fk065 | 104142.00 | +569 | 29446 24937 13065 17524 19170 | 450.0 | EDGE2=1.0, FAIR_K=0.65 |
+| r4_k05_hl600_gap500 | 104099.00 | +526 | 29226 25256 13401 17633 18583 | 450.0 | CAL2_GAP_US=500000, CAL2_HL=600.0, CAL2_MODE=1, CAL2_SKEW_K=0.5, EDGE2=1.0 |
+| r4_fk03 | 103462.00 | -111 | 29909 24904 12752 18089 17808 | 400.0 | EDGE2=1.0, FAIR_K=0.3 |
+| r4_fk025 | 102513.00 | -1060 | 30122 24664 12365 18527 16835 | 400.0 | EDGE2=1.0, FAIR_K=0.25 |
+| r4_fk02 | 102470.00 | -1103 | 30375 24747 12471 18444 16433 | 400.0 | EDGE2=1.0, FAIR_K=0.2 |
+
+**R5 remote** (8 configurations, baseline 103573.0)
+
+| name | total | Δ | folds | penalty | params |
+| --- | ---: | ---: | --- | ---: | --- |
+| r5_k045 | 106178.00 | +2605 | 30554 25394 13303 17635 19292 | 450.0 | CAL2_HL=600.0, CAL2_MODE=1, CAL2_SKEW_K=0.45, EDGE2=1.0, PULL_TH=0.65 |
+| r5_k055 | 106109.00 | +2536 | 30423 25211 13554 17771 19150 | 450.0 | CAL2_HL=600.0, CAL2_MODE=1, CAL2_SKEW_K=0.55, EDGE2=1.0, PULL_TH=0.65 |
+| r5_k05_n100 | 103663.00 | +90 | 29085 25328 12561 18060 18629 | 450.0 | CAL2_HL=600.0, CAL2_MODE=1, CAL2_N0=100.0, EDGE2=1.0, PULL_TH=0.65 |
+| r5_k05_gap200 | 103370.00 | -203 | 28784 25425 12797 18125 18239 | 450.0 | CAL2_GAP_US=200000, CAL2_HL=600.0, CAL2_MODE=1, EDGE2=1.0, PULL_TH=0.65 |
+| r5_k05_hl1200 | 103025.00 | -548 | 28849 25483 12232 17876 18585 | 450.0 | CAL2_HL=1200.0, CAL2_MODE=1, EDGE2=1.0, PULL_TH=0.65 |
+| r5_k05_hl300 | 102918.00 | -655 | 28912 25488 12280 17653 18585 | 450.0 | CAL2_HL=300.0, CAL2_MODE=1, EDGE2=1.0, PULL_TH=0.65 |
+| r5_k05_pull070 | 97420.00 | -6153 | 28629 25614 6487 18170 18520 | 450.0 | CAL2_HL=600.0, CAL2_MODE=1, EDGE2=1.0, PULL_TH=0.7 |
+| r5_k05_hl1200_pull070 | 97324.00 | -6249 | 28634 25614 6415 18141 18520 | 450.0 | CAL2_HL=1200.0, CAL2_MODE=1, EDGE2=1.0, PULL_TH=0.7 |
+
+
 
 ### What worked, what failed
 
@@ -106,12 +271,36 @@ and `r2_parity2` reproduced 97133 again after the gate code was added. Every rem
 - **Worked:** using the slope as a *weight on the fair-value skew* with damping, `CAL2_MODE 1, CAL2_SKEW_K 0.5` →
   **105608** (+2035 over 103573), i.e. letting the online slope pull the quote skew *toward* the unadjusted mid rather
   than scaling it at full weight.
-- Pending attribution: constant `FAIR_K` controls decide whether that +2k is the online slope or just a smaller skew
-  weight (see the R3 table).
+- **Worked (attribution):** the constant `FAIR_K` ladder (0.65 104142, 0.55 104737, 0.45 105003, 0.35 105218,
+  0.30 103462, 0.25 102513, 0.20 102470) shows a smaller constant skew is itself worth +1.6k; the online weight on top
+  of it is worth ≈ +0.8k and is what the frozen candidate keeps.
 
 ### Decision
 
-<!--DECISION-->
+Official runner record of the frozen file (submitted standalone, no rewritten constants):
+run `20261107T212523601372Z-24e4ee9fe143`, status completed, total **106060.0**, folds 30297 / 25376 / 13503 / 17552 /
+19332, penalty 450, runtime 23 s — identical to the swept variant `r4`/`r3_k05_hl600`, so the frozen defaults reproduce
+the measured configuration. Full response: [remote/final.json](remote/final.json).
+
+**promote-candidate.** Frozen configuration (`strategy_r2vol.py` class defaults): `EDGE2 = 1.0`, `CAL2_MODE = 1`,
+`CAL2_SKEW_K = 0.5`, `CAL2_HL = 600.0`, everything else inherited from `strategies/hybrid_mm_hb5_r2vol.py`.
+Remote expanding walk-forward on Round 2 train with per-fold forecast refit: **106060** (folds 30297 / 25376 / 13503 /
+17552 / 19332, penalty 450), against 103573 for the baseline with `EDGE2 1.0` and 97133 unchanged: **+2487 (+2.4 %)**,
+5/5 positive folds, penalty +50 over the baseline (criterion was ≥ 4/5 positive and penalty ≤ baseline + 2000).
+
+- Honest attribution: the larger part of the gain is that the refitted forecast should be quoted with a *smaller*
+  fair-value skew than `FAIR_K = 0.75` (constant ladder peaks at `FAIR_K 0.35` = 105218, +1645). The online calibration
+  weight adds the remaining ≈ +842 and is what makes the choice self-tuning instead of another hand-set constant: the
+  calibrated weight is flat within noise from `CAL2_HL` 600-2400 s and `CAL2_SKEW_K` 0.45-0.55 (106060-106357).
+- The registered form of the hypothesis (full-weight `pred_eff`, `CAL2_MODE 2/3`) is **rejected** on the refit forecast:
+  it loses 5.3-5.8 k, because on this baseline every perturbation of the effective pull threshold is expensive
+  (`PULL_TH` 0.45/0.55/0.65/0.70/0.9 → 99423 / 103357 / 103672 / 97420 / 97473) and the slope estimate only ever
+  relaxes it. On the pre-pivot frozen-weight baseline the same variant was worth +4.0k, so the sign of the effect is a
+  property of forecast staleness, not of the estimator.
+- Deliberate robustness choice: `PULL_TH = 0.65` measured +297 more (106357, `r4_k05_hl600_pull065`) but sits next to a
+  cliff (`PULL_TH 0.70` → 97420, fold 3 collapses), so the frozen candidate keeps the baseline threshold 0.6.
+- Caveats: one path, 5 folds, no independent confirmation window; the gain is ≈ 2.4 % of the baseline and inside the
+  range where a different tape could flip it. The candidate is not submitted to the arena by this experiment.
 
 ## Progress
 
@@ -123,4 +312,7 @@ and `r2_parity2` reproduced 97133 again after the gate code was added. Every rem
 | 2026-11-07 21:05-21:35 | Padias / cerit/qwen3.8-flash-next / medium | Stage 3 sweep (20 configs: unexplained-vol gate, `PULL_TH` interaction, memory refinement, no-pull control) | `m2_hl300 + PULL_TH 0.45` 38263.87 (+5561); vol gate worse; `PULL_TH 0` −2365 |
 | 2026-11-07 20:55-21:20 UTC | Padias / cerit/qwen3.8-flash-next / medium | Pivot: port mechanism onto `strategies/hybrid_mm_hb5_r2vol.py` as `strategy_r2vol.py` (default off), remote parity, remote sweep R1 (13 configs) | parity 97133 and 103573 exact; pull scaling now −5.3k, skew-only −0.6k |
 | 2026-11-07 21:20-21:40 UTC | Padias / cerit/qwen3.8-flash-next / medium | Calibration-trust / slow unexplained-vol cap gate; remote sweep R2 (22 configs) | all caps worse (71k-91k); damped skew weight `CAL2_SKEW_K 0.5` = 105608 (+2035) |
-| 2026-11-07 21:40- UTC | Padias / cerit/qwen3.8-flash-next / medium | Remote sweep R3 (15 configs): skew weight grid + constant `FAIR_K` attribution controls | see R3 table |
+| 2026-11-07 21:40-21:55 UTC | Padias / cerit/qwen3.8-flash-next / medium | Remote sweep R3 (15 configs): skew weight grid + constant `FAIR_K` attribution controls | damped calibrated skew 105608; constant `FAIR_K 0.35` 105218 → adaptivity is the smaller part |
+| 2026-11-07 21:55-22:10 UTC | Padias / cerit/qwen3.8-flash-next / medium | Remote sweep R4 (14 configs): longer calibration memory, constant-damping tail, `PULL_TH` interaction | best 106357 (`k0.5, HL 600, PULL_TH 0.65`); damping plateaus at HL ≥ 600 s |
+| 2026-11-07 22:10-22:20 UTC | Padias / cerit/qwen3.8-flash-next / medium | Remote sweep R5 (8 configs): neighbours of the frozen point | k 0.45/0.5/0.55 plateau 106.1-106.4 k; `PULL_TH 0.70` cliff → keep 0.6; freeze 106060 |
+| 2026-11-07 22:25 UTC | Padias / cerit/qwen3.8-flash-next / medium | Frozen `strategy_r2vol.py` submitted standalone for the official runner record | run `20261107T212523601372Z-24e4ee9fe143`: 106060, folds 30297/25376/13503/17552/19332, penalty 450 — matches the swept number exactly |

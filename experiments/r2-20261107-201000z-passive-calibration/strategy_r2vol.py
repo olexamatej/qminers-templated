@@ -64,7 +64,7 @@ class HybridTakeReplace(BaseStrategy):
     ORDER_SIZE = 200
     MAX_ORDERS = 5
     EDGE = 0.15
-    EDGE2 = 0.5
+    EDGE2 = 1.0             # frozen sweep winner (r3/r4 remote: 103573 -> 106060 with CAL2 below)
     QI_SCALE = 1.0
     MAX_IMPROVE = 1
     MAX_DEPTH = 2
@@ -150,8 +150,8 @@ class HybridTakeReplace(BaseStrategy):
     CAL_RMIN = 0.3
     FAIR_KF = 0.0             # fair += FAIR_KF * fast
     # ---- CAL2: online calibration of the forecast weight used by the PASSIVE decisions (0 = off) ----
-    CAL2_MODE = 0             # 0 off | 1 fair skew only | 2 pull only | 3 both
-    CAL2_HL = 300.0           # half-life of the exponential forgetting, seconds
+    CAL2_MODE = 1             # frozen: 1 = calibrated weight on the fair-value skew only (2/3 lose on the refit forecast)
+    CAL2_HL = 600.0           # frozen: flat plateau to 2400 s (106060/106068); 120-300 s is ~0.5-3 k worse
     CAL2_N0 = 0.0             # pseudo-observations of the prior slope 1 (ridge shrinkage)
     CAL2_LO = 0.0             # lower clip on slope_hat
     CAL2_HI = 1.5             # upper clip on slope_hat
@@ -159,7 +159,7 @@ class HybridTakeReplace(BaseStrategy):
     CAL2_H_US = 1000000       # label horizon (the forecast horizon), us
     CAL2_SPREAD1 = False      # only sample calibration points at spread 1
     CAL2_PULL_TH = 0.0        # use pred_eff against this threshold instead of PULL_TH (0 = use PULL_TH)
-    CAL2_SKEW_K = 1.0         # fair += FAIR_K * (1 - K + K * slope_hat) * pred
+    CAL2_SKEW_K = 0.5         # frozen: fair += FAIR_K * (1 - K + K * slope_hat) * pred; 0.45-0.55 is a plateau, 0.25/1/2 are worse
     # Trust gate: while the same regression says the forecast stopped working, cap passive exposure.
     CAL2_CAP = 0              # per-side passive limit while gated (negative = quote neither side); 0 = off
     CAL2_TRUST_TH = 0.6       # slope_hat below this triggers the gate
