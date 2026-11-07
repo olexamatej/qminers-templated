@@ -11,7 +11,7 @@ Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou
 
 | Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
 | --- | --- | --- | --- | --- | ---: | ---: | ---: |
-| [20261107T194850830958Z-b48fab6b4af0](../runs/20261107T194850830958Z-b48fab6b4af0/request.json) | r2-20261107-200000z-hb8-queue-front0 | olexamatej · gpt-6.1-sol · medium | 88ff641e / train / walk-forward | Nedokončeno | — | — | — |
+| [20261107T194850830958Z-b48fab6b4af0](../runs/20261107T194850830958Z-b48fab6b4af0/outcome.json) | r2-20261107-200000z-hb8-queue-front0 | olexamatej · gpt-6.1-sol · medium | 88ff641e / train / walk-forward | Dokončeno | -11472 | 43971 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
