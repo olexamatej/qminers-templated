@@ -19,7 +19,7 @@ Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky t
 | ID / round | r2-20261107-214500z-ifj-expanding-refit / 2 |
 | Team member / model / reasoning effort | Padi142 / claude-opus-5-5 / high |
 | Branch | `experiments/r2-20261107-214500z-ifj-expanding-refit` |
-| Created | 2026-11-07 21:45 UTC |
+| Created | 2026-11-07 21:33 UTC (the ID timestamp is nominal) |
 | Parent | LufyCZ's [insert-fair jump MM](../r2-20261107-205200z-insert-fair-jump-mm/README.md) (`origin/experiments/r2-20261107-205200z-insert-fair-jump-mm` at `12ac1e59`); the policy is `ifj-best` from [calm take-profit](../r2-20261107-213000z-ifj-calm-take-profit/README.md) (parent + `TAKE_SLIP_TH 1.5`, runner WF 173027) |
 | Baseline | the same policy with the literal [0, 1350) s coefficients in every fold, i.e. the runner's `fixed` resolution and the Round 2 submission's coefficients |
 
@@ -39,10 +39,27 @@ No policy change: same file, with only `COEF`/`INTERCEPT` replaced per fold. A s
 
 ## 3. Results
 
-Not run.
+**Decision: archive; keep the frozen [0, 1350) s fit.** Evidence: [refit_wf.py](refit_wf.py) → [results.json](results.json), with per-fold coefficients, fit row counts, OOS correlation and the exact SHA-256 of every evaluated file. Local Python reference engine, standard CLI risk settings; total runtime 163 s.
+
+| Fold | Fixed (literal [0, 1350) s) | Expanding refit | Δ | Fit rows | OOS corr fixed → refit |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 1 | 31808 | 32814 | +1006 | 24314 | 0.133 → 0.118 |
+| 2 | 52505 | 48089 | −4416 | 32796 | 0.329 → 0.293 |
+| 3 | 40641 | 28567 | −12074 | 41288 | 0.184 → 0.220 |
+| 4 | 23242 | 17179 | −6063 | 49784 | 0.155 → 0.144 |
+| 5 | 24831 | 22446 | −2385 | 58271 | 0.169 → 0.144 |
+| **Total** | **173027** | **149095** | **−23932** | | |
+
+- The fixed baseline reproduces the remote runner's `ifj-best` folds exactly. Refit loses all 4 informative folds; the criterion fails.
+- Recipe check is **not exact**: the fold-1 refit has 24314 rows against the parent's 24318, and the max |coefficient difference| from the literals is 0.049. The likely cause is 50 ms recording-grid alignment (the parent recorded the full tape from t = 0; this replay ends at 3600 s). Fold 1 is therefore not an exact tie (+1006). The 2–5 conclusion does not depend on it.
+- Observed: more training data lowered OOS forecast correlation in 3/4 later folds. Hypothesis (not verified): the feature–label relation drifts, and [0, 1350) s happens to transfer well on this tape.
+- Implication for submissions: the parent's [0, 1350) s coefficients are the better-supported choice on this evidence. Naively refitting on all public data is **not** supported. This is one public tape; private behaviour is unknown.
+
+No validation/test replay, no promotion, no submission. Possible next questions (unregistered): a rolling refit of the last 1350 s, or shrinkage toward the early fit.
 
 ## Progress
 
 | UTC / attempt | Member / model / effort | Action | Result |
 | --- | --- | --- | --- |
-| 2026-11-07 21:45 / registration | Padi142 / claude-opus-5-5 / high | Register expanding-refit protocol and criterion | not run |
+| 2026-11-07 21:33 / registration | Padi142 / claude-opus-5-5 / high | Register expanding-refit protocol and criterion | not run |
+| 2026-11-07 21:34–21:37 / run | Padi142 / claude-opus-5-5 / high | Train-only record, five prefix fits, 10 local fold replays | fixed 173027 vs refit 149095 (−23932, 0/4 wins); archive |
