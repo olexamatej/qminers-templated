@@ -39,4 +39,14 @@ Proposed, not yet verified. Orders sit deep in the book and fill only on sweeps;
 
 ## 3. Results
 
-Pending.
+**Passes the pre-registered bar on paper, but economically negligible: not promoted.**
+
+| Candidate | Train PnL / fills | Validation PnL / fills |
+| --- | ---: | ---: |
+| D3R1 | +490 / 31 | +200 / 8 |
+| D4R2 | +100 / 2 | not run |
+| D6R3 | 0 / 0 | not run |
+| D8R4 | 0 / 0 | not run |
+
+- Sweeps that reach 3+ ticks behind the touch are rare on this tape (31 in 2 h at depth 3, ~0 at depth 6+). Fills that happen do revert (all positive), but the capacity is ~0.1 % of HB1, and 39 fills total is far too few to call it an edge.
+- Possible reuse: depth-2 fade as an add-on to HB1's quote ladder (HB1 already quotes to MAX_DEPTH 2), not as a standalone strategy.
