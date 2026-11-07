@@ -1,5 +1,5 @@
 {
-  "status": "retargeting",
+  "status": "running",
   "baseline_sha256": "e20f087109b8fc9ef5e838a53705512c8c706fa824fd5cdde3c2534dce4b704e",
   "lanes": {
     "forecast": {
@@ -16,9 +16,14 @@
     },
     "inventory": {
       "experiment": "r2-20261107-230400z-hb25-gauntlet-inventory",
-      "status": "retargeting",
+      "status": "completed",
       "task": "Adversarially test position capacity, delayed fills, penalty and forced unwind on sparse/empty books. At most two bounded risk/sizing alternatives; avoid the concurrent inventory-value mechanism.",
-      "prior_experiment": "r2-20261107-230000z-gauntlet-inventory"
+      "prior_experiment": "r2-20261107-230000z-gauntlet-inventory",
+      "branch": "t3/inventory-capacity-risk",
+      "head": "684615a514c083558b6d2303ad6f50f341e416e1",
+      "merged_commit": "081c097d",
+      "decision": "technical findings retained; corrected economic runs blocked by all-train HB25 weights; no promotion",
+      "verdict": "experiments/r2-20261107-230400z-hb25-gauntlet-inventory/verdict.json"
     },
     "regimes": {
       "experiment": "r2-20261107-230400z-hb25-gauntlet-regimes",
