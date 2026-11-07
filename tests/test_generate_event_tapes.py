@@ -5,6 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
+from simulator.models import OrderRequest, OrderType, Side
 from simulator.simulator import ExchangeSimulator, SimulationConfig
 from simulator.strategy import BaseStrategy
 from tools.generate_event_tapes import generate, HEADER, main, sha256
@@ -120,6 +121,33 @@ class EventTapeTests(unittest.TestCase):
         self.assertEqual(thin['reused_id_cancels'], 1)
         actual = self.replay(self.output / 'thin.csv', 1)
         self.assertEqual(actual[-1][1][0], ((100, 2), (99, 5)))
+
+    def test_fast_tape_exposes_five_millisecond_order_latency(self):
+        self.write([
+            [0, 'Insert', 'bid', 'B', 10, 99, 'G'],
+            [0, 'Insert', 'ask', 'A', 10, 101, 'G'],
+            [1, 'Cancel', 'unknown', '', '', '', ''],
+            [1.006, 'Insert', 'sell', 'A', 1, 100, 'F'],
+            [1.02, 'Cancel', 'unknown', '', '', '', ''],
+        ])
+        generate(self.input, self.output, 1, 1.02)
+
+        class QuoteOnce(BaseStrategy):
+            def __init__(self):
+                super().__init__()
+                self.sent = False
+
+            def on_order_book_change(self, snapshot, trades):
+                if not self.sent:
+                    self.sent = True
+                    self.send_order(OrderRequest(side=Side.BUY, price=100, quantity=1,
+                                                 order_type=OrderType.LIMIT))
+
+        config = SimulationConfig(order_accept_delay_ms=5, max_position=100,
+                                  max_potential_position=1000, position_breach_penalty_per_second=10000)
+        fills = [ExchangeSimulator(QuoteOnce(), config).run(self.output / (name + '.csv'), start_us=1).fills
+                 for name in ('baseline', 'fast')]
+        self.assertEqual(fills, [1, 0])
 
     def test_gzip_cli_and_reproducibility(self):
         self.write(self.fixture())

@@ -65,6 +65,16 @@ Generation is deterministic; no random seed is needed. Automated tests compare
 the unchanged case's books, FIFO trade sequence and callbacks against the native
 simulator on a fixture, and replay all stress cases.
 
+The initial generated set at `data/event_stress/` uses Round 1 training seconds
+`[60,660)`: 220,541 source events plus 94 bootstrap orders per tape. Native
+no-trade replay fingerprints matched every baseline callback's timestamp, visible
+orders (price, quantity and FIFO order) and trades to the original source window.
+The fast case retained the same market book/trade sequence with compressed time;
+thin and large-ioc changed that sequence. A separate native fixture confirms that
+a passive order fills before a 6 ms source sell but misses the same sell compressed
+to 3 ms with the simulator's 5 ms acceptance delay. These are integrity checks,
+not measurements of a candidate strategy's profitability or robustness.
+
 These tapes deliberately reuse historical prices and order flow. Changed sizes
 can change which orders fill, while later source events do not adapt to those
 changes or to the strategy. They are execution stress cases, not independent
