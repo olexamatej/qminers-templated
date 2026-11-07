@@ -122,6 +122,7 @@ class Api:
             'claim': hypothesis.get('claim'), 'author': self.author(run), 'split': run.split, 'status': run.status,
             'created': run.request.get('created_utc'), 'params': candidate.get('params', {}),
             'strategy': candidate.get('strategy'), 'metrics': run.metrics,
+            'whole_dataset': self.sources.whole_dataset_result(run),
             'note': {'conclusion': note['conclusion'], 'text': note['text']} if note else None,
             'warnings': run.warnings, 'error': run.error or (run.outcome.get('error') or {}).get('message', ''),
             'curve': self.logs(run)['status'] if with_curve and run.status == 'completed' else None,

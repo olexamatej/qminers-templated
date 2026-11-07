@@ -178,7 +178,7 @@ uv run --no-sync research-dashboard --logs-root /path/to/other-checkout/logs
 
 A read-only view over registered experiment runs, with four tabs:
 
-- **Trh × PnL**: the market mid, the PnL and position of up to eight selected runs, and one per-block micro metric (flow, OFI, imbalance, spread or volume), all on one zoomable time axis. Shaded blocks are moves of at least 2σ. Below 30 minutes of zoom, the first run's fills appear on the price.
+- **Trh × PnL**: the market mid, the PnL and position of up to eight selected runs, and one per-block micro metric (flow, OFI, imbalance, spread or volume), all on one zoomable time axis. Cards above the chart separate whole-dataset PnL, split PnL and the visible window's PnL. Whole-dataset totals come from explicitly saved historical audits matched to the dataset, frozen strategy, parameters and seed; missing totals stay missing, and split results are never summed as a substitute. Shaded blocks are moves of at least 2σ. Below 30 minutes of zoom, the first run's fills appear on the price.
 - **Bloky**: 1, 5 or 15 minute blocks with Δmid, momentum (the previous block's Δmid), range, volatility, spread, imbalance, flow, OFI and volume, plus each run's block PnL, fills and position. A scatter of Δmid against block PnL shows directional exposure.
 - **Srovnání**: all metrics side by side, with Δ against the first selected run, comparability checks and only the parameters that differ.
 - **Hypotézy**: experiments and their reports.

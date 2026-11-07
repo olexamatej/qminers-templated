@@ -126,7 +126,7 @@ export default function App() {
                 className="bg-background focus-visible:ring-ring/50 h-8 w-full rounded-md border pr-2 pl-8 text-sm outline-none focus-visible:ring-3" />
             </div>
             <div className="text-muted-foreground flex items-center justify-between px-4 py-2 text-xs">
-              <span>{inSplit.length} běhů · {split}</span>
+              <span>{inSplit.length} běhů · PnL {split}</span>
               <span>{selected.length}/{MAX} vybráno{selected.length > 0 && <button className="ml-2 underline" onClick={() => update({ runs: [] })}>zrušit</button>}</span>
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-4">
@@ -149,7 +149,10 @@ export default function App() {
                           {r.curve && r.curve !== 'ověřeno' && <span className="text-muted-foreground ml-1 text-[10px]">bez křivky</span>}
                           {disabled && <Badge variant="destructive" className="ml-1 h-4 px-1 text-[10px]">{r.status}</Badge>}
                         </button>
-                        <span className={`text-xs tabular-nums ${tone(r.metrics?.pnl)}`}>{fmt(r.metrics?.pnl ?? null, { compact: true })}</span>
+                        <div className="shrink-0 text-right text-xs tabular-nums">
+                          <div className={tone(r.metrics?.pnl)} title={`PnL splitu ${r.split}`}>{fmt(r.metrics?.pnl ?? null, { compact: true })}</div>
+                          {r.whole_dataset && <div className={tone(r.whole_dataset.pnl)} title={r.whole_dataset.source}>{fmt(r.whole_dataset.pnl, { compact: true })} <span className="text-muted-foreground text-[10px]">celek</span></div>}
+                        </div>
                         <button className="text-muted-foreground opacity-0 group-hover:opacity-100" title="Detail" onClick={() => setDetail(r.id)}><Info className="size-3.5" /></button>
                       </div>
                     )

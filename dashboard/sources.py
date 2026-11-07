@@ -131,6 +131,36 @@ class Sources:
         self.errors = []
         self._backfill = None
 
+    def whole_dataset_result(self, run):
+        """Read an explicitly recorded whole-tape audit, never sum reset split accounts.
+
+        These historical aggregates are separate from guarded test runs. Match the
+        dataset, frozen strategy bytes and parameters before attaching one to a run.
+        """
+        if run.status != 'completed':
+            return None
+        try:
+            experiment = checked_id(run.request['hypothesis']['id'])
+            path = self.base / experiment / 'whole-dataset-results.json'
+            try:
+                records = read_json(path)['results']
+            except FileNotFoundError:
+                return None
+            candidate = run.request['candidate']
+            record = records.get(candidate['candidate'])
+            if not record:
+                return None
+            digest = record['strategy_sha256']
+            if (not isinstance(digest, str) or not re.fullmatch('[0-9a-f]{64}', digest)
+                    or digest != candidate['source_sha256'].get(candidate['strategy'])
+                    or record['dataset'] != run.dataset or record['params'] != candidate['params']
+                    or record['seed'] != candidate['seed'] or candidate['artifacts']):
+                return None
+            return {'pnl': number(record['pnl']), 'source': f'experiments/{experiment}/README.md · §3'}
+        except (ValueError, OSError, KeyError, TypeError, AttributeError) as error:
+            self.errors.append(f'Výsledek celé pásky {run.id}: {error}')
+            return None
+
     def backfilled_attribution(self):
         """experiments/attribution.json: per experiment, who did work recorded before runs captured it.
 

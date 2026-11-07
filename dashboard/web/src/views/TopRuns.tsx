@@ -29,7 +29,7 @@ export function TopRuns({ top, distinct, onDistinct, selected, colors, onToggle,
   return (
     <section className="flex flex-col gap-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="flex items-center gap-2 text-sm font-semibold"><Trophy className="size-4 text-amber-500" />Top {TOP_N} podle PnL</h2>
+        <h2 className="flex items-center gap-2 text-sm font-semibold"><Trophy className="size-4 text-amber-500" />Top {TOP_N} podle PnL{top[0] && ` · ${top[0].split}`}</h2>
         <div className="flex items-center gap-3">
           <label className="text-muted-foreground flex items-center gap-2 text-xs" title="Každá hypotéza se na stupních objeví nejvýše jednou (svým nejlepším během).">
             <Switch size="sm" checked={distinct} onCheckedChange={onDistinct} />jedna za hypotézu
