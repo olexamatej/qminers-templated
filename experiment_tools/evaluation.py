@@ -34,7 +34,7 @@ class EvaluationSpec(Record):
     initial_train_fraction: float = Field(default=0.375, gt=0, lt=1)
     training_window_us: int | None = Field(default=None, gt=0)
     embargo_us: int = Field(default=0, ge=0)
-    fit: Literal['auto', 'fixed', 'hb25-ols-v1', 'hb8-ols-v1', 'hb8-flow-ewma-v1', 'hb8-winsor-v1', 'yx-policy-v1', 'yx-model-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2'] = 'auto'
+    fit: Literal['auto', 'fixed', 'hb25-ols-v1', 'hb8-ols-v1', 'hb8-flow-ewma-v1', 'hb8-winsor-v1', 'yx-policy-v1', 'yx-model-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2', 'ifj-ols-v1'] = 'auto'
     observe_execution: bool = False
     observe_forecast: bool = False
     # Required for explicitly frozen learned models; no coefficient-OOS claim.
@@ -55,6 +55,10 @@ def make_plan(dataset, spec):
 
 def resolve_fit(source, spec):
     """Recognize the existing HB25 contract; arbitrary learned models need a recipe."""
+    from . import ifj
+    selected_ifj = ifj.resolve(source, spec.fit, spec.protocol)
+    if selected_ifj is not None:
+        return selected_ifj
     if spec.fit == 'yx-model-v1':
         from .yx_models import validate_source
         if not spec.model_available_us:
@@ -121,6 +125,11 @@ def run_evaluation(store, *, config, attribution, spec=None, timeout=900, fold_w
         from .hb8 import ARTIFACT_FIELDS
         if any(k in candidate.params for k in (*ARTIFACT_FIELDS, 'USE_R', 'USE_U', 'COEF2')):
             raise ValueError('HB8 fitting conflicts with explicit learned-parameter overrides')
+    if fit == 'ifj-ols-v1':
+        from .ifj import validate_parameters
+        validate_parameters(candidate.params)
+        if spec.observe_forecast:
+            raise ValueError('IFJ fitting does not support the HB8-only forecast observer')
     # Check before allocating an attempt: old candidate bundles must be recaptured.
     for name, expected in candidate.source_sha256.items():
         if digest(relative_file(store.root, name)) != expected:
@@ -264,6 +273,14 @@ def _run_fold(index):
         if fitted_path != target:
             publish(target / 'fit.json', (fitted_path / 'fit.json').read_bytes())
         hb8.apply(strategy, read_json(target / 'fit.json'))
+    elif plan['fit'] == 'ifj-ols-v1':
+        from . import ifj
+        fitted_path, fit_cache = materialize('ifj-fit',
+            {'training': fingerprint(context['training_inputs']), 'fold': fold.to_dict()},
+            lambda output: ifj.fit(fold, context['cache'], output), fallback=target)
+        if fitted_path != target:
+            publish(target / 'fit.json', (fitted_path / 'fit.json').read_bytes())
+        ifj.apply(strategy, read_json(target / 'fit.json'))
     else:
         publish(target / 'fit.json', json_bytes({'mode': 'fixed',
                 'model_available_us': plan['model_available_us'], 'coefficient_oos_claim': False}))
@@ -387,6 +404,23 @@ def worker(request_path, data_path, logs):
         started = time.perf_counter()
         cache, caches['training'] = materialize('hb8-training', training_inputs,
             lambda target: hb8.prepare(Path(data_path), target, start_us, end_us, candidate, plan['fit']), fallback=cache)
+        seconds['prepare'] = time.perf_counter() - started
+    elif plan['fit'] == 'ifj-ols-v1':
+        from . import ifj
+        start_us = min(lo for f in folds for lo, hi in f.training)
+        end_us = max(hi for f in folds for lo, hi in f.training)
+        toolchain_inputs = None
+        if 'build_native.py' in candidate.source_sha256:
+            from build_native import toolchain
+            toolchain_inputs = toolchain()
+        training_inputs = {'dataset': request['dataset']['id'], 'start_us': start_us, 'end_us': end_us,
+            'recipe': plan['fit'], 'label': ifj.LABEL,
+            'backend': request['expected_backend'], 'toolchain': toolchain_inputs,
+            'environment': request['environment'], 'python': sys.version,
+            'sources': candidate.source_sha256, 'params': candidate.params, 'seed': candidate.seed}
+        started = time.perf_counter()
+        cache, caches['training'] = materialize('ifj-training', training_inputs,
+            lambda target: ifj.prepare(Path(data_path), target, start_us, end_us, candidate), fallback=cache)
         seconds['prepare'] = time.perf_counter() - started
     config = SimulationConfig(public_depth=20, order_accept_delay_ms=5, max_position=100,
                               max_potential_position=1000, position_breach_penalty_per_second=10000.)

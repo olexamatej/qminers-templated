@@ -107,3 +107,18 @@ On IFJ alone the mechanism gave 175141 (+2114). On the stack (exploratory lead r
 | 2026-11-07 22:10 | Padias / claude-opus-5-5 / high | Register; frozen re-measurement of four uploads with receipts | exact reproduction; 179431; fold-5 criterion misses by 94; candidate for review |
 | 2026-11-07 22:17 | Padi142 / claude-sonnet-5-5 / high | Full-tape replay of the frozen uploads, user-requested | jk2-fk07 481670; jk2-fk07-cf 468065 (-13605) |
 | 2026-11-07 22:20–22:25 | Padias / claude-opus-5-5 / high | Add slow-vol elevated-regime pull to the stack; neighbours; frozen receipt | 181165 (run `20261107T222126329940Z-3353d0ad99da`) |
+
+## User-requested full-tape confirmation of commit124e92be
+
+Local native replay after user switched from unavailable remote full-tape mode: [full report and receipts](full-native-124e92be/README.md). One continuous account over the entire exposed Round2, unchanged frozen coefficients; no refit/tuning. Attribution: olexamatej / gpt-6.1-sol / medium.
+
+| Source | Full net PnL | Delta IFJ | Penalty |
+| --- | ---: | ---: | ---: |
+| ifj | 470459.05 | +0.00 | 916.95 |
+| jk2 | 480099.05 | +9640.00 | 916.95 |
+| jk2-fk07 | 481670.05 | +11211.00 | 666.95 |
+| jk2-fk07-cf | 468065.05 | -2394.00 | 666.95 |
+
+## Synthetic L2 oracle diagnostic
+
+User requested `synthetic-data.csv`: [conditional snapshot oracle](synthetic-l2-oracle/README.md) gives711828 at+/-100, or850240 net at+/-1000 after450000 penalty. Original IFJ PnL is not identifiable from these aggregated L2 snapshots, so no strategy-capture ratio is claimed.

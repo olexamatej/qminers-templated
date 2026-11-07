@@ -361,3 +361,8 @@ Aktuální integrace uchovává celé information-first i jump-risk historie př
 
 
 **Novější pokyn uživatele: full replay odložen.** Dřívější výjimka a reporting zůstávají v evidenci, ale full/continuous mód se nyní neimplementuje a nové full joby se nespouštějí. Chybějící PnL zůstává unavailable. Požadavek issue #2 byl uzavřen jako odložený. IFJ prefix-fit adaptér pokračuje nezávisle pro stávajících pět train WF foldů.
+
+
+### Closure under the latest user instruction
+
+Decision: `archive` for further economics in this legacy campaign. HB5/TSL0/K1/VOL21/placebo history and reusable mechanisms are preserved, but no new economic jobs are authorized for these directions relative to the stronger current IFJ benchmark. The only continuing direction owned by this thread is the separately registered [IFJ causal prefix-fit adapter](../r2-20261107-214500z-ifj-prefix-fit/README.md). This does not reclassify any historical result or authorize promotion/submission.

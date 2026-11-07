@@ -67,6 +67,15 @@ market-experiment workflow; preserve runner records when integrating evidence.
 
 ## Deployment
 
+IFJ per-prefix OLS is an opt-in evaluator capability, separate from continuous/full
+replay support. With the matching evaluator snapshot deployed, a standalone IFJ upload
+may declare class metadata `FIT_RECIPE = 'ifj-ols-v1'`; the existing auto-fit invocation
+then fits each expanding prefix. The unchanged markerless IFJ file remains the fixed
+control. Unsupported marked sources fail rather than falling back. See the
+[bounded deployment handoff](../research/r2_ifj_prefix_fit_20261107/DEPLOYMENT.md).
+Do not infer deployed support from `/health`, or replace missing server fitting with
+uploaded future-fold coefficients. This documentation does not claim deployment.
+
 `start.sh` is the concrete startup script for the requested Barbora2 deployment.
 It expects a private directory `/scratch/project/atr-26-7/xwitpe00/qminers-runner`
 containing `repo/` (this source plus `data/round2.csv.gz`), `tools/cloudflared`, and
