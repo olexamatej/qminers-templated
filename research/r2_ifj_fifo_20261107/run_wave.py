@@ -75,7 +75,7 @@ def run_one(entry):
                     'dataset_sha256':DATASET,'remote_job':job,'remote_run':body['run'],
                     'full_tape':{'pnl':None,'status':'unavailable','interval_us':[67,5999996014],'reason':'Full-mode API deferred by user'},
                     'measured_segment':{'aggregate_pnl':outcome['metrics']['pnl'],'aggregate_is_continuous':False,
-                                        'account_mode':'independent-reset-per-fold','folds':[{'fold':f['fold'],'interval_us':f['validation'],'pnl':f['metrics']['pnl']} for f in outcome['folds']]})
+                                        'account_mode':'independent-reset-per-fold','folds':[{'fold':f['fold'],'interval_us':f['validation'],'pnl':f['metrics']['pnl']} for f in outcome['folds']]}})
             print(json.dumps({'name':name,'status':outcome['status'],'job':job,'pnl':outcome.get('metrics',{}).get('pnl')}),flush=True)
             return name,outcome
         time.sleep(3)
