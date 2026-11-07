@@ -4,7 +4,7 @@
 | --- | --- |
 | ID / kolo / autor | r1-20261107-131000z-modify-shrink-pull / Round 1 / Matyas + Claude agent |
 | Vetva | `experiments/r1-20261107-131000z-modify-shrink-pull` |
-| Stav / rozhodnutie | `planned` / `pending` |
+| Stav / rozhodnutie | `completed` / `archive` |
 | Vytvorené | 2026-11-07 13:10 UTC |
 | Parent | [alpha-mm-combos](../r1-20261107-125300z-alpha-mm-combos/README.md) A2/P05 (`strategy_r2.py`), predikce z [ridge-mid-signal](../r1-20261107-125300z-ridge-mid-signal/README.md) |
 | Baseline | Nově změřené na sloučeném enginu: B0 = C001 chování (všechny flagy vypnuté), B1 = A2 (pull θ 0.5 se zrušením). Staré běhy nejsou porovnatelné, protože se změnil zdroj simulátoru. |
@@ -20,8 +20,24 @@
 
 ## 2. Čo funguje a ako to funguje
 
-planned; not run.
+- [strategy.py](strategy.py): kopie `strategy_r2.py` z alpha-mm-combos + `pull_action="shrink"` a `shrink_frac`. Při signálu se ohrožené objednávky zmenší přes `modify` na `max(1, floor(zbytek·frac))`; rezervace kapacity drží starou velikost až do `MODIFIED`; během signálu se na ohrožené straně neposílá nic nového.
+- Životní cyklus: `REJECTED` po `ACCEPTED` = odmítnutý modify, objednávka zůstává živá se svým zbytkem; `REJECTED` bez `ACCEPTED` = odmítnutý send, objednávka se zahodí. (Původní kód by živou objednávku při odmítnutém modify ztratil ze sledování.)
+- [test_strategy.py](test_strategy.py): 4 testy – vynucený signál vede k modify místo cancel, žádný duplicitní modify ani nový send na ohrožené straně, rezervace do potvrzení; režim cancel beze změny; odmítnutý modify vs odmítnutý send; fill během čekajícího modify započten jednou. PASS.
+- Engine: sloučený `main` s nativním backendem, ale bez kompilace → Python reference. B0/B1 přesně reprodukují dřívější C001/A2 (245 851 / 248 473) → parita enginu potvrzena.
 
 ## 3. Výsledky po spustení
 
-not run
+Round 1 train, 13:14 UTC, [compare-train.md](compare-train.md), [diagnostics-train.json](diagnostics-train.json).
+
+| Kandidát | Run | Celý train | b5+b6 | Δ b5+b6 vs B1 | Fills / objem | Markout 1 s / 10 s | Penalty |
+| --- | --- | ---: | ---: | ---: | --- | --- | ---: |
+| B0 (C001) | [`…e0604f396d7f`](../runs/20261107T131437542271Z-e0604f396d7f/outcome.json) | 245 851 | 85 608 | −3 246 | 17 800 / 1 571 277 | 0.128 / 0.145 | 0 |
+| B1 (A2 cancel) | [`…8cf46b665f5c`](../runs/20261107T131437533803Z-8cf46b665f5c/outcome.json) | 248 473 | 88 854 | — | 16 108 / 1 455 840 | 0.149 / 0.160 | 0 |
+| S0 shrink na 1 lot | [`…780f6b3e63d1`](../runs/20261107T131437537553Z-780f6b3e63d1/outcome.json) | 247 435 | 88 874 | +20 | 18 029 / 1 447 410 | 0.148 / 0.160 | 0 |
+| S50 shrink na polovinu | [`…f090920f9ade`](../runs/20261107T131437542114Z-f090920f9ade/outcome.json) | 247 099 | 88 430 | −424 | 18 064 / 1 451 210 | 0.147 / 0.159 | 0 |
+
+### Záver a rozhodnutie
+
+- Formálně S0 > B1 o 20 (0,02 %), což je v šumu; na celém train je S0 pod B1 a S50 pod B1 v obou metrikách. Hypotéza, že zachování fronty přes modify přidá hodnotu, **není podpořena**: zmenšení ≈ zrušení.
+- Vysvětlení (nepotvrzené): zachovaný zbytek stojí na čele fronty právě před predikovaným nepříznivým pohybem, takže priorita, kterou drží, je ta toxická; nová kapacita po signálu jde stejně na konec fronty.
+- [Validation](../r1-20261107-131000z-maker-validation-pair/README.md) navíc ukázala, že celá rodina „pull“ (A2) nepřidává nad C001. Rozhodnutí: `archive`. Znovupoužitelné: korektní obsluha `modify`/`REJECTED` a testy.
