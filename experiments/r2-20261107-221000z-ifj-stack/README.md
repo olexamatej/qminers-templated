@@ -15,6 +15,7 @@ Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou
 | [20261107T220727913453Z-736a614e2f98](../runs/20261107T220727913453Z-736a614e2f98/outcome.json) | r2-20261107-221000z-ifj-stack-jk2 | Padias · claude-opus-5-5 · high | 88ff641e / train / walk-forward | Dokončeno | 175644 | 3311 | 200 |
 | [20261107T220727916844Z-7d4540870684](../runs/20261107T220727916844Z-7d4540870684/outcome.json) | r2-20261107-221000z-ifj-stack-jk2-fk07-cf | Padias · claude-opus-5-5 · high | 88ff641e / train / walk-forward | Dokončeno | 179431 | 3099 | 250 |
 | [20261107T220727918797Z-e72af52b3bf5](../runs/20261107T220727918797Z-e72af52b3bf5/outcome.json) | r2-20261107-221000z-ifj-stack-ifj | Padias · claude-opus-5-5 · high | 88ff641e / train / walk-forward | Dokončeno | 173027 | 3311 | 250 |
+| [20261107T222126329940Z-3353d0ad99da](../runs/20261107T222126329940Z-3353d0ad99da/outcome.json) | r2-20261107-221000z-ifj-stack-jk2-fk07-cf-rv | Padias · claude-opus-5-5 · high | 88ff641e / train / walk-forward | Dokončeno | 181165 | 3099 | 250 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -55,6 +56,7 @@ Remote walk-forward, frozen uploads, recorded by [remote_batch.py](remote_batch.
 | jk2 | [20261107T220727913453Z-736a614e2f98](../runs/20261107T220727913453Z-736a614e2f98/outcome.json) | 175644 | 33510 / 52170 / 41886 / 23237 / 24841 | 200 | 3 | 4853 |
 | jk2-fk07 | [20261107T220727874394Z-ca79d090e285](../runs/20261107T220727874394Z-ca79d090e285/outcome.json) | 177456 | 34091 / 53013 / 41812 / 23765 / 24775 | 250 | 4 | 4493 |
 | **jk2-fk07-cf** | [20261107T220727916844Z-7d4540870684](../runs/20261107T220727916844Z-7d4540870684/outcome.json) | **179431** | 33970 / 54490 / 42430 / 23804 / 24737 | 250 | 4 | 4472 |
+| **jk2-fk07-cf-rv** | [20261107T222126329940Z-3353d0ad99da](../runs/20261107T222126329940Z-3353d0ad99da/outcome.json) | **181165** | 34885 / 54265 / 41971 / 24258 / 25786 | 250 | 5 | 4241 |
 
 All four reproduce the earlier exploratory runs exactly.
 
@@ -80,6 +82,23 @@ Continuous replay of the whole 100-minute Round 2 tape on the native simulator, 
 - `jk2-fk07` reuses the replay from [r2-20261107-220800z-ifj-jumpk2-fk07-remeasure](../r2-20261107-220800z-ifj-jumpk2-fk07-remeasure/README.md): its upload is byte-identical to that strategy (SHA-256 `03a46317…`).
 - This answers the "Unknown" above for the full tape only; the check window was not separated. Folds reset accounts and the full tape does not, so the two numbers are not directly comparable; their ordering is the point. The decision above is unchanged: candidate for review, and this result argues for caution before preferring the confidence stack.
 
+### Addendum 2026-11-07 22:25 UTC: slow-volatility elevated-regime pull
+
+`uploads/jk2-fk07-cf-rv.py` adds the mechanism of [ifj-regime-params](../r2-20261107-215000z-ifj-regime-params/README.md) (branch `experiments/r2-20261107-215000z-ifj-regime-params`): when 30 s realized volatility exceeds `RV_TH` 1.05 while the 2 s gate is off, the forecast pull threshold becomes `PULL_TH_E` 0.35 instead of 0.6. Its diff against `strategies/insert_fair_mm.py` was applied to `jk2-fk07-cf.py`; the take-margin and fair-value hunks were merged by hand because the confidence change touches the same lines (the elevated overrides compose with the confidence factor `ks`); the `stats()` debug hunk was omitted. With `RV_TH 0` the file reproduces 179431 exactly (exploratory run `20261107T222045585288Z-aff19c4858d7`).
+
+On IFJ alone the mechanism gave 175141 (+2114). On the stack (exploratory lead runs, then the frozen receipt above):
+
+| Variant on jk2-fk07-cf | Total | Folds | Folds > 179431 run |
+| --- | ---: | --- | ---: |
+| RV_TH 0 (off) | 179431 | 33970 / 54490 / 42430 / 23804 / 24737 | — |
+| **RV_TH 1.05, PULL_TH_E 0.35** | **181165** | 34885 / 54265 / 41971 / 24258 / 25786 | 3 |
+| RV_TH 1.0 | 181009 | 35050 / 54282 / 41802 / 24258 / 25617 | 3 |
+| RV_TH 1.1 | 180964 | 34885 / 53902 / 42027 / 24258 / 25892 | 3 |
+| PULL_TH_E 0.3 | 180952 | 35116 / 54005 / 42046 / 24121 / 25664 | 3 |
+| PULL_TH_E 0.4 | 179936 | 34073 / 54342 / 42280 / 23922 / 25319 | 3 |
+
++1734 over the stack, every neighbour above 179431; folds 2–3 dip slightly (−225 / −459), consistent with the fold-3 regression the source experiment reported. 181165 is 5/5 folds above IFJ. Same caveats as above: settings selected on these folds; candidate for team review, not promoted. Note for the source experiment: its `FAIR_K_E` and `EDGE1_E` overrides produced byte-identical results at different values on IFJ, so only `PULL_TH_E` is shown to matter.
+
 ## Progress
 
 | UTC | Member / model / effort | Attempt | Result |
@@ -87,6 +106,7 @@ Continuous replay of the whole 100-minute Round 2 tape on the native simulator, 
 | 2026-11-07 21:57–22:04 | Padias / claude-opus-5-5 / high | Exploratory stacking probes on the runner (jk2 × FAIR_K, + fill-toxicity, + confidence) | 177456 / 178023 / 179431 |
 | 2026-11-07 22:10 | Padias / claude-opus-5-5 / high | Register; frozen re-measurement of four uploads with receipts | exact reproduction; 179431; fold-5 criterion misses by 94; candidate for review |
 | 2026-11-07 22:17 | Padi142 / claude-sonnet-5-5 / high | Full-tape replay of the frozen uploads, user-requested | jk2-fk07 481670; jk2-fk07-cf 468065 (-13605) |
+| 2026-11-07 22:20–22:25 | Padias / claude-opus-5-5 / high | Add slow-vol elevated-regime pull to the stack; neighbours; frozen receipt | 181165 (run `20261107T222126329940Z-3353d0ad99da`) |
 
 ## User-requested full-tape confirmation of commit124e92be
 
