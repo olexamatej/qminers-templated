@@ -98,6 +98,10 @@ The user explicitly requested a full-tape PnL. This is outside the runner and ou
 
 Baselines reproduce their earlier full-file numbers exactly (422 391, 455 359). Segment parts are differences of the continuous PnL curve at 7 200 s and 9 600 s. HB1 on test is +21.4 % over queue_mm and +23.4 % over C001. Nothing was changed after this run.
 
+### Arena submission (user-requested, 2026-11-07 14:35 UTC)
+
+On the user's explicit request, `strategies/hybrid_market_maker.py` (SHA-256 `02e34839cabde43c5d5984b17df5c84852a47a79201d1c01a8bf8018313d951e`, byte-identical to validated HB1) was uploaded with `submit_strategy.py`. The token came from the main checkout's gitignored `.env` and was never printed. The arena returned `evaluationId` `e20c75c8-66c5-4c9b-b3e5-70f3feeeddea`. The local static sandbox scan passed. The evaluation outcome and the final selection must be checked on the dashboard.
+
 ### Conclusion and decision
 
 - **Supported.** Window `c` gave 117 003 ≥ 1.05 × 97 453, penalty 0. Full train is +22.5 %. Validation is +26.2 % with penalty 50 (0.04 %) and DD 567 ≤ 2 000, and HB1 wins every 10-min block. The pre-registered selection rule is met.
