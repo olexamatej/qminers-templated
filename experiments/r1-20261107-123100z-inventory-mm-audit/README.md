@@ -4,11 +4,11 @@
 | --- | --- |
 | ID / kolo / autor | r1-20261107-123100z-inventory-mm-audit / Round 1 / Matyas + Claude agent |
 | Vetva | `experiments/r1-20261107-123100z-inventory-mm-audit` |
-| Stav / rozhodnutie | `planned` / `pending` |
-| Vytvorené / aktualizované | 2026-11-07 12:31 UTC |
+| Stav / rozhodnutie | `completed` / `promote` (pouze Round 1 train, vývojová evidence) |
+| Vytvorené / aktualizované | 2026-11-07 12:31 UTC / 2026-11-07 12:45 UTC |
 | Parent a zdroje | [`strategies/inventory_market_maker.py`](../../strategies/inventory_market_maker.py), SHA-256 `ff12c8d5…dc3507f`, commit `d8f7e02` (LufyCZ), merge `f57626b`. Bez reportu a bez měření; komentář „selected on the original training windows“ odkazuje na starou pásku `dd4e00…`, jejíž výsledky se nepřenášejí. Odpovídá kampaňovým uzlům T17/T18/T20/R27, ale nepřebírá jejich vlastnictví. |
 | Baseline | T17 no-trade: kopie `strategies/template_strategy.py` (SHA-256 `f6513d77…d9d2f3`) jako kandidát C000 na identickém splitu/enginu/prostředí |
-| Experimentálny / povýšený kód | `experiments/r1-20261107-123100z-inventory-mm-audit/strategy.py` na větvi / none |
+| Experimentálny / povýšený kód | [strategy.py](strategy.py) / [`strategies/inventory_market_maker.py`](../../strategies/inventory_market_maker.py) (beze změny, logika totožná s C001) |
 
 ## 1. Hypotéza
 
@@ -34,10 +34,36 @@ Navržený, zatím neověřený mechanismus:
 - Inventory z privátních fillů (`filled_quantity` je inkrementální), remaining z `remaining_quantity`.
 - Omezení předem: bez alfa signálu, bez ochrany proti toxickému toku; velké ordery se mohou plnit převážně při adverse pohybech.
 
+Ověřeno po běhu:
+
+- Logika `strategy.py` je řádek po řádku totožná s týmovým souborem (diff po přejmenování konstant na atributy instance je prázdný); C001 tedy měří přesně `strategies/inventory_market_maker.py`.
+- Risk ohraničení drží: abs q95 inventory při fillu = `max_position` (100 resp. 20), penalty 0 ve všech bězích; ledger fillů runneru sedí s cash/inventory enginu.
+- Pozorování (ne vysvětlení): na tomto replayi je tok vůči nám netoxický – 1s i 10s markout vůči poslední market–market trade ceně je kladný. Pásce nereaguje na naše kotace (vlastnost simulátoru), takže zlepšení touch o 1 tick při spreadu ≥3 bere prioritu před celou frontou.
+- Velikost: C002 (cap 20) má lepší edge na lot (+0.21 vs +0.13 ticku), ale PnL je sublineární v capu: 20 % capu → 36 % PnL. Inventory skew (C003) PnL snížil o 47 % a zhoršil markout; posouvá kotace pryč ze zlepšujícího touch.
+- Diagnostika: [diagnostics.py](diagnostics.py) → [diagnostics-train.json](diagnostics-train.json); srovnání [compare-train.md](compare-train.md).
+
 ## 3. Výsledky po spustení
 
-**not run**
+Všechny běhy: dataset `362e8208…`, split train `[8661, 7200000000)` µs, 2 646 627 eventů, `actual_end_us` 7199997241, engine 5 ms / FIFO / depth 20 / ±100 / 1000 / 10 000, Python 3.13.9 (`.venv` hlavního checkoutu), worktree HEAD `f8fd13e`, čistý tracked stav. Záznamy runneru v `../runs/<run-id>/` (`request.json`, `source/`, `result.json`, `metadata.json`, `outcome.json`, `notes/`).
+
+| Run | Kandidát | PnL | Δ vs C000 | DD sampled | Penalty | Fills (ID) / objem | Konc. inv / abs q95 | 20min bloky (6) | Markout 1 s / 10 s | Runtime |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | ---: |
+| [`…481792756873`](../runs/20261107T123523886770Z-481792756873/outcome.json) | C000 no-trade | 0 | — | 0 | 0 | 0 / 0 | 0 / 0 | — | — | 16.0 s |
+| [`…e23134dc6c55`](../runs/20261107T123523886847Z-e23134dc6c55/outcome.json) | C001 defaulty | **245 851** | +245 851 | 899 | 0 | 17 800 / 1 571 277 | 49 / 100 | 39 934 · 36 907 · 42 619 · 40 783 · 40 757 · 44 851 | +0.128 / +0.145 | 23.4 s |
+| [`…610148d71a1f`](../runs/20261107T123523886700Z-610148d71a1f/outcome.json) | C002 cap 20 | 87 906 | +87 906 | 107 | 0 | 23 200 / 400 634 | 20 / 20 | 14 683 · 14 073 · 14 673 · 14 961 · 14 117 · 15 399 | +0.213 / +0.213 | 23.0 s |
+| [`…956a4b2f4826`](../runs/20261107T123523886734Z-956a4b2f4826/outcome.json) | C003 skew 0.02 | 130 019 | +130 019 | 1 071 | 0 | 11 475 / 1 393 512 | 2 / 100 | 19 144 · 18 240 · 20 826 · 23 268 · 24 049 · 24 492 | +0.067 / +0.086 | 23.0 s |
+
+Markout = proxy: znaménkový rozdíl poslední market–market trade ceny po h a ceny fillu, vážený loty. Terminální ocenění C001 zahrnuje sweep 49 lotů; `closed_position_cycles` 8 133 (nejsou nezávislé obchody). `pnl_se` ani blokové přírůstky nejsou test významnosti.
 
 ### Záver a rozhodnutie
 
-pending
+- Podpořeno: C001 splnil všechna předem stanovená kritéria – PnL +245 851 proti no-trade, penalty 0, runtime 23 s ≪ 900 s, kladný přírůstek v 6/6 blocích (požadováno ≥4).
+- Nevíme: chování na validation/test; zda by podobný edge existoval na private datech (struktura replaye bez reakce trhu je ale stejná). Defaulty byly kdysi zvoleny na staré pásce, ne na Round 1, takže tento train běh není kontaminovaný výběrem – ale je to jediná páska.
+- Rozhodnutí: `promote` v rozsahu „Round 1 train, vývojová evidence“; soubor `strategies/inventory_market_maker.py` už existuje a zůstává beze změny, nyní s doloženým měřením. Doporučuji C001 jako hlavního kandidáta do validation kohorty; C002 jako konzervativní fallback. Otevření validation je rozhodnutí koordinátora kampaně (limit 12 konfigurací).
+- Další pokus: C002 ukazuje vyšší edge na lot u menších orderů → otestovat rozdělení kapacity do více menších orderů / více cenových úrovní (ladder) při capu 100, a zvlášť T21 imbalance pull proti C001 jako baseline.
+
+### Priebežné pokusy
+
+| UTC / run / commit | Čo sme skúsili | Výsledok / chyba / poučenie |
+| --- | --- | --- |
+| 12:35 / 4 běhy výše / `f8fd13e` | C000–C003 na train, paralelně | Vše completed, exit 0; viz tabulka |
