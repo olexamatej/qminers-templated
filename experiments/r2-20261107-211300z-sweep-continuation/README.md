@@ -66,3 +66,4 @@ Not run.
 | UTC / attempt | Member / model / effort | Action | Result |
 | --- | --- | --- | --- |
 | 2026-11-07 21:13 / registration | Padi142 / claude-opus-5-5 / high | Prefix-only flow calibration; register hypothesis, grid, criterion | not run |
+| 2026-11-07 21:25 / implementation + smoke | Padi142 / claude-opus-5-5 / high | [strategy.py](strategy.py) overlay; local Python-engine parity/smoke on prefix [600, 900) s with fixed R2-fit weights ([parity_smoke.py](calibration/parity_smoke.py)); 56 candidates published by [prepare.py](prepare.py) | Disabled copy equals baseline result exactly. Smoke (not the benchmark): baseline 15070; q600 pull h1s 12808, q600 shift 1 9996, q600 w200ms pull 11847, an early negative sign |
