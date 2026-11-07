@@ -133,8 +133,8 @@ class HybridTakeReplace(BaseStrategy):
     SIZE_K = 0.0              # confidence size: qty *= clip(SIZE0 + SIZE_K*side*pred, SIZE_MIN, 1)
     SIZE0 = 1.0
     SIZE_MIN = 0.0
-    TAKE_CAP = 0              # worst-case inventory ceiling for IOC takes (0 = MAX_POS); can exceed passive cap up to 100
-    UNWIND_LEVEL = 0          # unwind fires above this |inventory| and trims back to it (0 = MAX_POS)
+    TAKE_CAP = 100            # worst-case inventory ceiling for IOC takes (0 = MAX_POS); frozen best 100 (full penalty-free band)
+    UNWIND_LEVEL = 100        # unwind fires above this |inventory| and trims back to it (0 = MAX_POS); frozen best 100
     TAKE_OVERSUB = True      # take: cancel same-side passive quotes and size the IOC ignoring them (replace)
     TAKE_TH_INC = 0.0         # extra threshold when the take does not reduce |inventory| (sign*inv >= 0)
     TAKE_S1 = True           # take only when spread == 1
@@ -142,9 +142,9 @@ class HybridTakeReplace(BaseStrategy):
     ENTRY_U = -0.2            # track J/W: fair shift on the reducing side while our best order there is not at the touch
     ENTRY_ZLO = -0.6
     ENTRY_ZHI = -0.1
-    TSL_MIN_US = 100_000      # track V: no take within this long after a mid change
-    OPPQ_LO = 30              # track V: no take when the taken touch has fewer market lots
-    CAL_MODE = 1              # track V: online tail calibration of the take threshold (0 = off)
+    TSL_MIN_US = 0            # track V gate: no take within this long after a mid change (baseline 100_000; hurts on R2 -> off)
+    OPPQ_LO = 0               # track V gate: no take when the taken touch has fewer market lots (baseline 30; neutral on R2 -> off)
+    CAL_MODE = 0              # track V: online tail calibration of the take threshold (baseline 1; hurts on R2 -> off)
     CAL_LO = 0.6
     CAL_GAP_US = 100_000
     CAL_H_US = 1_000_000
