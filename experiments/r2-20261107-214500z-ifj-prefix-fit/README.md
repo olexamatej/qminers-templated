@@ -61,3 +61,8 @@ The gpt-6.1-sol/high acceptance audit found a marker bug: annotated `FIT_RECIPE:
 `--plan-only` confirms the unchanged five train windows. Registered control and refit candidates exist, but there are no economic run records for them. Actual deployed support must be checked independently; a normal expanding `/health` or a fixed-result summary does not prove IFJ refitting. Read original per-fold `fit.json` mode/interval/source receipts before any PnL interpretation.
 
 Decision: infrastructure ready; economics pending verified server deployment and an exact IFJ control pair. The original t-origin label is preserved; t+5ms is a future separate ablation. Full API work, old HB5/TSL0/K1/VOL21/placebo directions, RLS, IOC and passive-queue changes are excluded from this scope.
+
+
+### Integration checkpoint
+
+The completed implementation is `c36df4c9`; its source and all prior research history are preserved. Merging concurrent main updates retained HB8 winsor and YX fit recipes alongside IFJ. The merged evaluator suite passed **24/24**, IFJ **8/8**, and cache **6/6**. Latest local configs are `...-control-v2.json` and `...-refit-v2.json`; v1 snapshots remain discoverable but predate those framework updates. Both v2 bundles were checked against actual captured source hashes. Server deployment is still unverified and no R2 economic jobs were launched.
