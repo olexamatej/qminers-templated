@@ -1,0 +1,47 @@
+{
+  "experiment_id": "r1-20261107-121500z-r29",
+  "nodes": ["R29.prepare"],
+  "branch": "t3/r29-fee-stress",
+  "source_commit": "2e39c179496baae46edb526e7f7262baee9cb99a",
+  "changed_paths": [
+    "experiments/r1-20261107-121500z-r29/analysis.py",
+    "experiments/r1-20261107-121500z-r29/test_analysis.py",
+    "experiments/r1-20261107-121500z-r29/SCHEMA.md",
+    "experiments/r1-20261107-121500z-r29/handoff.json"
+  ],
+  "verification": [
+    {
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python -m unittest -v test_analysis.py",
+      "working_directory": "experiments/r1-20261107-121500z-r29",
+      "result": "PASS: 5 synthetic-ledger tests; both sides and fee rates 0/0.1/0.5, zero-volume behavior, zero-engine-fee requirement, and invalid inputs covered."
+    },
+    {
+      "command": "git diff --cached --check",
+      "result": "PASS before implementation commit."
+    },
+    {
+      "command": "python3 /home/dev/.agents/skills/feature-verification/scripts/workspace_preflight.py inspect --repo \"$PWD\" --expect-root /home/dev/.t3/worktrees/qminers-templated/t3-2eb32a3d --expect-branch t3/r29-fee-stress",
+      "result": "observed; expected root and branch matched, initial checkout was clean."
+    }
+  ],
+  "artifact_schema": {
+    "document": "experiments/r1-20261107-121500z-r29/SCHEMA.md",
+    "version": 1,
+    "input": "One row per match with side=buy|sell and positive integer filled_lots; baseline_pnl from the same explicit-zero-fee run; engine_explicit_fee_per_lot must be explicitly supplied as zero.",
+    "output": "JSON-compatible summary with baseline, match count, per-side and total lots, and scenarios for hypothetical fees 0, 0.1, and 0.5 per filled lot."
+  },
+  "configuration": {
+    "engine_explicit_fees": 0,
+    "engine_settings": "unchanged 5 ms latency, FIFO, public depth 20, flat-cold-start-market-history-eof-drain-v1"
+  },
+  "missing_prerequisites": [
+    "The immutable T18 fill ledger and matching zero-fee run PnL/metadata are not present; the eventual source column names and side labels need an adapter to the documented canonical input.",
+    "The immutable D02 causal-grid artifact is not present, but it is not an input to R29's fee-only calculation."
+  ],
+  "conclusion": "R29.prepare is implemented and synthetically checked. No tape was read, no replay or economic measurement was performed, and no real PnL or stress result is claimed.",
+  "limitations": [
+    "The implementation assumes its caller supplies the true run PnL before hypothetical fees and verifies that explicit engine fees were zero.",
+    "It does not infer PnL from fills or adjust spread; it only subtracts the hypothetical fee from the supplied baseline."
+  ],
+  "one_next_test": "When the immutable T18 artifact arrives, adapt its ledger and run-result metadata to the documented input, then verify that the zero-fee scenario exactly equals the source PnL before reporting the 0.1 and 0.5 per-lot stress values."
+}
