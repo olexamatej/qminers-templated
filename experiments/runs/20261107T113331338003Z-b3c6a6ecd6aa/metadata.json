@@ -1,0 +1,26 @@
+{
+  "account_mode": "flat-cold-start-market-history-eof-drain-v1",
+  "environment": {
+    "implementation": "CPython",
+    "packages": {
+      "annotated-types": "0.8.0",
+      "numpy": null,
+      "pandas": null,
+      "pydantic": "2.14.1",
+      "pydantic-core": "2.50.1",
+      "pydantic_core": "2.50.1",
+      "scikit-learn": null,
+      "scipy": null,
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.4"
+    },
+    "python": "3.13.15"
+  },
+  "request": "/home/dev/projects/personal/qminers-templated/experiments/runs/20261107T113331338003Z-b3c6a6ecd6aa/request.json",
+  "segment": {
+    "end_us": 4312429164,
+    "initial_exposure": "explored",
+    "name": "validation",
+    "start_us": 2874961923
+  }
+}
