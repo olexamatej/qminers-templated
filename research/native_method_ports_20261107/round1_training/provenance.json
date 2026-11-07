@@ -1,0 +1,16 @@
+{
+  "attribution": {
+    "member": "olexamatej",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "medium"
+  },
+  "implementation_commit": "33a2e14fa68f17062003f46406c14e6c97f98d35",
+  "command": "/home/metju/.cache/uv/environments-v2/2797fca834c0b590/f2a7a7957ff2e29d/bin/python research/native_method_ports_20261107/train_round1_deeplob.py > research/native_method_ports_20261107/round1_training.log 2>&1",
+  "source_sha256": {
+    "research/native_method_ports_20261107/train_round1_deeplob.py": "0a1bd2d7e7605fa5acd2ba9bea144d671bb720949d43284d4f5e52ab5dbdc32d",
+    "research/native_method_ports_20261107/original_sources/research/train_deeplob.py": "9dc113196d8dc6e2ee617874ec64a929d9df251e95ded42e073f6ebe965c6afb",
+    "strategies/deeplob_lite.py": "c14ebf6bf0a9060d3f107b3df0ef2eec761f9cdada5e276977047ec7a8974fd3"
+  },
+  "exit_code": 0,
+  "validation_test_consumed": false
+}

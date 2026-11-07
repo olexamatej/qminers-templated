@@ -1,3 +1,4 @@
+import type { Author } from './api'
 const number = new Intl.NumberFormat('cs-CZ', { maximumFractionDigits: 2 })
 const compact = new Intl.NumberFormat('cs-CZ', { maximumFractionDigits: 1, notation: 'compact' })
 
@@ -18,5 +19,9 @@ export function clock(seconds: number) {
 
 export const tone = (v: number | null | undefined) =>
   v === null || v === undefined || v === 0 ? 'text-muted-foreground' : v > 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'
+
+/** Distinct member names of an experiment's runs, in first-seen order; estimated attributions get a trailing "?". */
+export const memberNames = (runs: { author: Author | null }[]) =>
+  [...new Set(runs.flatMap(({ author }) => (author ? [author.estimated ? `${author.member}?` : author.member] : [])))].join(', ')
 
 export const shortName = (candidate: string) => candidate.replace(/^r\d-\d{8}-\d{6}z-/, '').replace(/^r1-\d{8}-\d{6}z-/, '')

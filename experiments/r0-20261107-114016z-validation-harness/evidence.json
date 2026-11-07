@@ -1,0 +1,115 @@
+{
+  "synthetic": {
+    "baseline": {
+      "fills": 0,
+      "traded_volume": 0,
+      "inventory": 0,
+      "cash": 0.0,
+      "mark_price": 0.0,
+      "breach_penalty": 0.0,
+      "pnl": 0.0,
+      "pnl_se": null,
+      "abs_inventory_q50": 0,
+      "abs_inventory_q68": 0,
+      "abs_inventory_q95": 0,
+      "abs_inventory_q997": 0,
+      "runtime_s": 0.22767927700078872,
+      "sampled_max_drawdown": 0.0,
+      "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+      "sample_intervals_s": []
+    },
+    "candidate": {
+      "fills": 1,
+      "traded_volume": 30,
+      "inventory": 30,
+      "cash": -300030.0,
+      "mark_price": 9999.133333333333,
+      "breach_penalty": 0.0,
+      "pnl": -56.0,
+      "pnl_se": null,
+      "abs_inventory_q50": 0,
+      "abs_inventory_q68": 0,
+      "abs_inventory_q95": 0,
+      "abs_inventory_q997": 0,
+      "runtime_s": 0.22830351000084192,
+      "sampled_max_drawdown": 56.0,
+      "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+      "sample_intervals_s": []
+    },
+    "delta_pnl": -56.0
+  },
+  "development": {
+    "baseline": {
+      "fills": 0,
+      "traded_volume": 0,
+      "inventory": 0,
+      "cash": 0.0,
+      "mark_price": 9979.0,
+      "breach_penalty": 0.0,
+      "pnl": 0.0,
+      "pnl_se": 0.0,
+      "abs_inventory_q50": 0,
+      "abs_inventory_q68": 0,
+      "abs_inventory_q95": 0,
+      "abs_inventory_q997": 0,
+      "runtime_s": 17.606518405000315,
+      "sampled_max_drawdown": 0.0,
+      "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+      "sample_intervals_s": [
+        0.91753,
+        1.0
+      ]
+    },
+    "candidate": {
+      "fills": 0,
+      "traded_volume": 0,
+      "inventory": 0,
+      "cash": 0.0,
+      "mark_price": 9979.0,
+      "breach_penalty": 0.0,
+      "pnl": 0.0,
+      "pnl_se": 0.0,
+      "abs_inventory_q50": 0,
+      "abs_inventory_q68": 0,
+      "abs_inventory_q95": 0,
+      "abs_inventory_q997": 0,
+      "runtime_s": 18.53526894999959,
+      "sampled_max_drawdown": 0.0,
+      "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+      "sample_intervals_s": [
+        0.91753,
+        1.0
+      ]
+    },
+    "delta_pnl": 0.0
+  },
+  "later": {
+    "fills": 0,
+    "traded_volume": 0,
+    "inventory": 0,
+    "cash": 0.0,
+    "mark_price": 9998.0,
+    "breach_penalty": 0.0,
+    "pnl": 0.0,
+    "pnl_se": 0.0,
+    "abs_inventory_q50": 0,
+    "abs_inventory_q68": 0,
+    "abs_inventory_q95": 0,
+    "abs_inventory_q997": 0,
+    "runtime_s": 23.691822127000705,
+    "sampled_max_drawdown": 0.0,
+    "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+    "sample_intervals_s": [
+      0.895083,
+      1.0
+    ]
+  },
+  "runs": {
+    "synthetic_baseline": "runs/20261107T114728-29a63639a9",
+    "synthetic_candidate": "runs/20261107T114729-90a6b18370",
+    "intentional_failure": "runs/20261107T114729-c8864a8d28",
+    "development_baseline": "runs/20261107T114729-a50fd23e50",
+    "development_candidate": "runs/20261107T114747-18a269bb4d",
+    "development_later": "runs/20261107T114806-5144c6c685"
+  }
+}

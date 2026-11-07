@@ -1,0 +1,50 @@
+{
+  "utc": "2026-11-07T12:10:44.369990+00:00",
+  "source_sha256": "751a188fcf55c9c27b48159e0f2dbc8920c215a75dcf4ba6ec684ce373142653",
+  "snapshot_sha256": "81eca9bd095b10f8724603a728229fa3f49d6d814b9a3c27ec40b7aa67aedb64",
+  "data": {
+    "path": "/home/metju/qminers-templated/data/sample.csv",
+    "origin": "bundled sample, source/round unknown",
+    "round": "playground",
+    "archive_sha256": null,
+    "csv_sha256": "dd4e00e281abe50c9a19e16c147ccbc0b5b69835fee567f00136402ef1e01d08",
+    "row_count": 2000000,
+    "first_us": 27441,
+    "last_us": 5749896405,
+    "units": "microseconds",
+    "access": "development, prior aggregates disclosed; final 80-100% reserved"
+  },
+  "prefix": {
+    "rows": 799799,
+    "last_market_us": 2299972208,
+    "sha256": "233e76af7fed455912fd6471316d797d2a0e6f5f97871357f6ee676294c3610b"
+  },
+  "window": {
+    "start_us": 5027441,
+    "end_us": 2299975025,
+    "reserved": false
+  },
+  "endpoint": "isolated prefix inclusive E; standard engine EOF pending drain",
+  "baseline": "/tmp/qminers-r0-20261107-114338z-market-trade-flow/experiments/r0-20261107-114338z-market-trade-flow/runs/20261107T120825-c8366b1cec",
+  "settings": {
+    "public_depth": 20,
+    "order_accept_delay_ms": 5,
+    "max_position": 100,
+    "max_potential_position": 1000,
+    "position_breach_penalty_per_second": 10000
+  },
+  "simulator_commit": "72de321d4690881088f65a25f3110a9d00266a0c",
+  "simulator_sha256": {
+    "__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+    "main.py": "8bf3f82e9d5f72c47a2d1dcf86f88a68391fccbc2e3db3ceddad005a6c5d8a14",
+    "models.py": "d66d6155376fae92285dae5d749a5c0d58b94a8f1e5dc01a37da6d0ac6974f63",
+    "simulator.py": "c37b2262186f977df85df783b5422edf67d79d3741936c442084ca2e64e0d4c4",
+    "strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5"
+  },
+  "lock_sha256": "6f7803004c4c4fe5fbe354b88c4958593bb0673ebe73419aed9e2620d37d1ccc",
+  "python": "3.13.18 (main, Oct 26 2026, 14:08:20) [Clang 23.1.3 ]",
+  "logs": "/tmp/qminers-r0-20261107-114338z-market-trade-flow/logs/20261107T121037-213fe24763",
+  "role": "candidate",
+  "warmup": "explicit on_warmup; order API guarded; no ledger reset",
+  "parameters": "source.py and activation start_us"
+}

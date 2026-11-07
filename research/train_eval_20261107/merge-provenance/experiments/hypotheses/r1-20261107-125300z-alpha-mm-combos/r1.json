@@ -1,0 +1,11 @@
+{
+  "based_on_runs": [],
+  "change_reason": null,
+  "claim": "C001 maker using a causal 1 s ridge mid prediction to skew quotes, pull the threatened side, ladder capacity or IOC-exit inventory earns more than C001 on the last 40 min of Round 1 train at the same +-100 cap.",
+  "created_utc": "2026-11-07T13:53:25.068185+00:00",
+  "id": "r1-20261107-125300z-alpha-mm-combos",
+  "parent": null,
+  "rationale": "Ridge signal r1-20261107-125300z-ridge-mid-signal: 1 s OOS R2 0.096, corr 0.311 on train 80-120 min; coefficients frozen from fit block 0-80 min. Avoid fills right before adverse moves. Parent C001 run 20261107T123523886847Z-e23134dc6c55.",
+  "revision": 1,
+  "success_criterion": "Sum of 20-min block PnL for blocks 5-6 (train 80-120 min) > 85608 (C001), breach_penalty 0, cap +-100 kept, runtime <= 900 s. A0 must reproduce C001. Whole-train PnL reported as in-sample context only."
+}

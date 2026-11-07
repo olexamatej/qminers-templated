@@ -5,40 +5,42 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
+Kdo / model / reasoning effort: neuvedeno.
+
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-| Běh | Kandidát | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
-| --- | --- | --- | --- | ---: | ---: | ---: |
-| [20261107T135902131021Z-f0102083928a](../runs/20261107T135902131021Z-f0102083928a/outcome.json) | r1-20261107-135300z-imported-replays-I008 | 362e8208 / train | Dokončeno | 2724 | 789 | 0 |
-| [20261107T135934570224Z-4bf6d8700ccf](../runs/20261107T135934570224Z-4bf6d8700ccf/outcome.json) | r1-20261107-135300z-imported-replays-I009 | 362e8208 / train | Dokončeno | 2070 | 706 | 0 |
-| [20261107T135936351723Z-c96763805492](../runs/20261107T135936351723Z-c96763805492/outcome.json) | r1-20261107-135300z-imported-replays-I010 | 362e8208 / train | Dokončeno | 1505 | 814 | 0 |
-| [20261107T135937315900Z-3049dad6e70f](../runs/20261107T135937315900Z-3049dad6e70f/outcome.json) | r1-20261107-135300z-imported-replays-I011 | 362e8208 / train | Dokončeno | 4514 | 698 | 0 |
-| [20261107T135938729873Z-c68880391206](../runs/20261107T135938729873Z-c68880391206/outcome.json) | r1-20261107-135300z-imported-replays-I012 | 362e8208 / train | Dokončeno | 4514 | 698 | 0 |
-| [20261107T135940985674Z-d32644740294](../runs/20261107T135940985674Z-d32644740294/outcome.json) | r1-20261107-135300z-imported-replays-I013 | 362e8208 / train | Dokončeno | 4514 | 698 | 0 |
-| [20261107T135942821122Z-ff72d9bb892b](../runs/20261107T135942821122Z-ff72d9bb892b/outcome.json) | r1-20261107-135300z-imported-replays-I014 | 362e8208 / train | Dokončeno | 6829 | 3608 | 0 |
-| [20261107T135944456740Z-2c4cadd747ef](../runs/20261107T135944456740Z-2c4cadd747ef/outcome.json) | r1-20261107-135300z-imported-replays-I008 | 362e8208 / validation | Dokončeno | 853 | 387 | 0 |
-| [20261107T140005975808Z-71997a9b420f](../runs/20261107T140005975808Z-71997a9b420f/outcome.json) | r1-20261107-135300z-imported-replays-I015 | 362e8208 / train | Dokončeno | 4524 | 698 | 0 |
-| [20261107T140013333235Z-7bc54c886f56](../runs/20261107T140013333235Z-7bc54c886f56/outcome.json) | r1-20261107-135300z-imported-replays-I009 | 362e8208 / validation | Dokončeno | 503 | 362 | 0 |
-| [20261107T140014005437Z-7424b930a699](../runs/20261107T140014005437Z-7424b930a699/outcome.json) | r1-20261107-135300z-imported-replays-I014 | 362e8208 / validation | Dokončeno | 2454 | 549 | 0 |
-| [20261107T140015526319Z-692d66d40e54](../runs/20261107T140015526319Z-692d66d40e54/outcome.json) | r1-20261107-135300z-imported-replays-I011 | 362e8208 / validation | Dokončeno | 1218 | 702 | 0 |
-| [20261107T140015621858Z-4f00ac67fbf1](../runs/20261107T140015621858Z-4f00ac67fbf1/outcome.json) | r1-20261107-135300z-imported-replays-I012 | 362e8208 / validation | Dokončeno | 1218 | 702 | 0 |
-| [20261107T140018755810Z-ddb317df5f87](../runs/20261107T140018755810Z-ddb317df5f87/outcome.json) | r1-20261107-135300z-imported-replays-I010 | 362e8208 / validation | Dokončeno | -197 | 631 | 0 |
-| [20261107T140020238087Z-161e1d11614d](../runs/20261107T140020238087Z-161e1d11614d/outcome.json) | r1-20261107-135300z-imported-replays-I013 | 362e8208 / validation | Dokončeno | 1218 | 702 | 0 |
-| [20261107T140023295336Z-e06f0cce60ae](../runs/20261107T140023295336Z-e06f0cce60ae/outcome.json) | r1-20261107-135300z-imported-replays-I016 | 362e8208 / train | Dokončeno | 1464 | 814 | 0 |
-| [20261107T140032588523Z-02f531d612ac](../runs/20261107T140032588523Z-02f531d612ac/outcome.json) | r1-20261107-135300z-imported-replays-I017 | 362e8208 / train | Dokončeno | 2046 | 706 | 0 |
-| [20261107T140032953566Z-7b4db8ee3279](../runs/20261107T140032953566Z-7b4db8ee3279/outcome.json) | r1-20261107-135300z-imported-replays-I018 | 362e8208 / train | Dokončeno | 2674 | 789 | 0 |
-| [20261107T140039644149Z-0d7814ea573e](../runs/20261107T140039644149Z-0d7814ea573e/outcome.json) | r1-20261107-135300z-imported-replays-I019 | 362e8208 / train | Dokončeno | 2611 | 698 | 0 |
-| [20261107T140040838442Z-f61e1d0ac0c5](../runs/20261107T140040838442Z-f61e1d0ac0c5/outcome.json) | r1-20261107-135300z-imported-replays-I020 | 362e8208 / train | Dokončeno | 1404 | 698 | 0 |
-| [20261107T140042981232Z-99a1bb5e4ab3](../runs/20261107T140042981232Z-99a1bb5e4ab3/outcome.json) | r1-20261107-135300z-imported-replays-I021 | 362e8208 / train | Dokončeno | 1362 | 789 | 0 |
-| [20261107T140043173744Z-bb37b99353d7](../runs/20261107T140043173744Z-bb37b99353d7/outcome.json) | r1-20261107-135300z-imported-replays-I022 | 362e8208 / train | Dokončeno | 1608 | 494 | 0 |
-| [20261107T140047405964Z-fe71516faec6](../runs/20261107T140047405964Z-fe71516faec6/outcome.json) | r1-20261107-135300z-imported-replays-I015 | 362e8208 / validation | Dokončeno | 1218 | 702 | 0 |
-| [20261107T140101920429Z-edf7a24fe401](../runs/20261107T140101920429Z-edf7a24fe401/outcome.json) | r1-20261107-135300z-imported-replays-I016 | 362e8208 / validation | Dokončeno | -197 | 631 | 0 |
-| [20261107T140108889907Z-07378283a4ef](../runs/20261107T140108889907Z-07378283a4ef/outcome.json) | r1-20261107-135300z-imported-replays-I017 | 362e8208 / validation | Dokončeno | 503 | 362 | 0 |
-| [20261107T140109745193Z-f3999509f272](../runs/20261107T140109745193Z-f3999509f272/outcome.json) | r1-20261107-135300z-imported-replays-I020 | 362e8208 / validation | Dokončeno | 1218 | 702 | 0 |
-| [20261107T140110930261Z-b77d42b54f35](../runs/20261107T140110930261Z-b77d42b54f35/outcome.json) | r1-20261107-135300z-imported-replays-I018 | 362e8208 / validation | Dokončeno | 853 | 387 | 0 |
-| [20261107T140114619997Z-8d7fcb5e2cb1](../runs/20261107T140114619997Z-8d7fcb5e2cb1/outcome.json) | r1-20261107-135300z-imported-replays-I019 | 362e8208 / validation | Dokončeno | 1218 | 702 | 0 |
-| [20261107T140123347163Z-cf245d5172a8](../runs/20261107T140123347163Z-cf245d5172a8/outcome.json) | r1-20261107-135300z-imported-replays-I021 | 362e8208 / validation | Dokončeno | 853 | 387 | 0 |
-| [20261107T140124570137Z-e4a04dd9bb80](../runs/20261107T140124570137Z-e4a04dd9bb80/outcome.json) | r1-20261107-135300z-imported-replays-I022 | 362e8208 / validation | Dokončeno | 853 | 387 | 0 |
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T135902131021Z-f0102083928a](../runs/20261107T135902131021Z-f0102083928a/outcome.json) | r1-20261107-135300z-imported-replays-I008 | — | 362e8208 / train | Dokončeno | 2724 | 789 | 0 |
+| [20261107T135934570224Z-4bf6d8700ccf](../runs/20261107T135934570224Z-4bf6d8700ccf/outcome.json) | r1-20261107-135300z-imported-replays-I009 | — | 362e8208 / train | Dokončeno | 2070 | 706 | 0 |
+| [20261107T135936351723Z-c96763805492](../runs/20261107T135936351723Z-c96763805492/outcome.json) | r1-20261107-135300z-imported-replays-I010 | — | 362e8208 / train | Dokončeno | 1505 | 814 | 0 |
+| [20261107T135937315900Z-3049dad6e70f](../runs/20261107T135937315900Z-3049dad6e70f/outcome.json) | r1-20261107-135300z-imported-replays-I011 | — | 362e8208 / train | Dokončeno | 4514 | 698 | 0 |
+| [20261107T135938729873Z-c68880391206](../runs/20261107T135938729873Z-c68880391206/outcome.json) | r1-20261107-135300z-imported-replays-I012 | — | 362e8208 / train | Dokončeno | 4514 | 698 | 0 |
+| [20261107T135940985674Z-d32644740294](../runs/20261107T135940985674Z-d32644740294/outcome.json) | r1-20261107-135300z-imported-replays-I013 | — | 362e8208 / train | Dokončeno | 4514 | 698 | 0 |
+| [20261107T135942821122Z-ff72d9bb892b](../runs/20261107T135942821122Z-ff72d9bb892b/outcome.json) | r1-20261107-135300z-imported-replays-I014 | — | 362e8208 / train | Dokončeno | 6829 | 3608 | 0 |
+| [20261107T135944456740Z-2c4cadd747ef](../runs/20261107T135944456740Z-2c4cadd747ef/outcome.json) | r1-20261107-135300z-imported-replays-I008 | — | 362e8208 / validation | Dokončeno | 853 | 387 | 0 |
+| [20261107T140005975808Z-71997a9b420f](../runs/20261107T140005975808Z-71997a9b420f/outcome.json) | r1-20261107-135300z-imported-replays-I015 | — | 362e8208 / train | Dokončeno | 4524 | 698 | 0 |
+| [20261107T140013333235Z-7bc54c886f56](../runs/20261107T140013333235Z-7bc54c886f56/outcome.json) | r1-20261107-135300z-imported-replays-I009 | — | 362e8208 / validation | Dokončeno | 503 | 362 | 0 |
+| [20261107T140014005437Z-7424b930a699](../runs/20261107T140014005437Z-7424b930a699/outcome.json) | r1-20261107-135300z-imported-replays-I014 | — | 362e8208 / validation | Dokončeno | 2454 | 549 | 0 |
+| [20261107T140015526319Z-692d66d40e54](../runs/20261107T140015526319Z-692d66d40e54/outcome.json) | r1-20261107-135300z-imported-replays-I011 | — | 362e8208 / validation | Dokončeno | 1218 | 702 | 0 |
+| [20261107T140015621858Z-4f00ac67fbf1](../runs/20261107T140015621858Z-4f00ac67fbf1/outcome.json) | r1-20261107-135300z-imported-replays-I012 | — | 362e8208 / validation | Dokončeno | 1218 | 702 | 0 |
+| [20261107T140018755810Z-ddb317df5f87](../runs/20261107T140018755810Z-ddb317df5f87/outcome.json) | r1-20261107-135300z-imported-replays-I010 | — | 362e8208 / validation | Dokončeno | -197 | 631 | 0 |
+| [20261107T140020238087Z-161e1d11614d](../runs/20261107T140020238087Z-161e1d11614d/outcome.json) | r1-20261107-135300z-imported-replays-I013 | — | 362e8208 / validation | Dokončeno | 1218 | 702 | 0 |
+| [20261107T140023295336Z-e06f0cce60ae](../runs/20261107T140023295336Z-e06f0cce60ae/outcome.json) | r1-20261107-135300z-imported-replays-I016 | — | 362e8208 / train | Dokončeno | 1464 | 814 | 0 |
+| [20261107T140032588523Z-02f531d612ac](../runs/20261107T140032588523Z-02f531d612ac/outcome.json) | r1-20261107-135300z-imported-replays-I017 | — | 362e8208 / train | Dokončeno | 2046 | 706 | 0 |
+| [20261107T140032953566Z-7b4db8ee3279](../runs/20261107T140032953566Z-7b4db8ee3279/outcome.json) | r1-20261107-135300z-imported-replays-I018 | — | 362e8208 / train | Dokončeno | 2674 | 789 | 0 |
+| [20261107T140039644149Z-0d7814ea573e](../runs/20261107T140039644149Z-0d7814ea573e/outcome.json) | r1-20261107-135300z-imported-replays-I019 | — | 362e8208 / train | Dokončeno | 2611 | 698 | 0 |
+| [20261107T140040838442Z-f61e1d0ac0c5](../runs/20261107T140040838442Z-f61e1d0ac0c5/outcome.json) | r1-20261107-135300z-imported-replays-I020 | — | 362e8208 / train | Dokončeno | 1404 | 698 | 0 |
+| [20261107T140042981232Z-99a1bb5e4ab3](../runs/20261107T140042981232Z-99a1bb5e4ab3/outcome.json) | r1-20261107-135300z-imported-replays-I021 | — | 362e8208 / train | Dokončeno | 1362 | 789 | 0 |
+| [20261107T140043173744Z-bb37b99353d7](../runs/20261107T140043173744Z-bb37b99353d7/outcome.json) | r1-20261107-135300z-imported-replays-I022 | — | 362e8208 / train | Dokončeno | 1608 | 494 | 0 |
+| [20261107T140047405964Z-fe71516faec6](../runs/20261107T140047405964Z-fe71516faec6/outcome.json) | r1-20261107-135300z-imported-replays-I015 | — | 362e8208 / validation | Dokončeno | 1218 | 702 | 0 |
+| [20261107T140101920429Z-edf7a24fe401](../runs/20261107T140101920429Z-edf7a24fe401/outcome.json) | r1-20261107-135300z-imported-replays-I016 | — | 362e8208 / validation | Dokončeno | -197 | 631 | 0 |
+| [20261107T140108889907Z-07378283a4ef](../runs/20261107T140108889907Z-07378283a4ef/outcome.json) | r1-20261107-135300z-imported-replays-I017 | — | 362e8208 / validation | Dokončeno | 503 | 362 | 0 |
+| [20261107T140109745193Z-f3999509f272](../runs/20261107T140109745193Z-f3999509f272/outcome.json) | r1-20261107-135300z-imported-replays-I020 | — | 362e8208 / validation | Dokončeno | 1218 | 702 | 0 |
+| [20261107T140110930261Z-b77d42b54f35](../runs/20261107T140110930261Z-b77d42b54f35/outcome.json) | r1-20261107-135300z-imported-replays-I018 | — | 362e8208 / validation | Dokončeno | 853 | 387 | 0 |
+| [20261107T140114619997Z-8d7fcb5e2cb1](../runs/20261107T140114619997Z-8d7fcb5e2cb1/outcome.json) | r1-20261107-135300z-imported-replays-I019 | — | 362e8208 / validation | Dokončeno | 1218 | 702 | 0 |
+| [20261107T140123347163Z-cf245d5172a8](../runs/20261107T140123347163Z-cf245d5172a8/outcome.json) | r1-20261107-135300z-imported-replays-I021 | — | 362e8208 / validation | Dokončeno | 853 | 387 | 0 |
+| [20261107T140124570137Z-e4a04dd9bb80](../runs/20261107T140124570137Z-e4a04dd9bb80/outcome.json) | r1-20261107-135300z-imported-replays-I022 | — | 362e8208 / validation | Dokončeno | 853 | 387 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -81,6 +83,8 @@ Naměřený PnL TRAIN **2724**, EVAL **853**. Jde o různě dlouhá pevná okna;
 <!-- train-eval-canonical:end -->
 
 ## Historie a důkazy
+
+- [Souběžný report z remote main před sloučením](archive/20261107-remote-before-train-eval-merge.md); zachován v původním znění.
 
 - [Původní report](archive/20261107-before-train-eval.md); SHA-256 `e6e0c511e742f3a8e681bc687f85d2d30c0573d5b4c1422ef20a59c5e38af609`.
 - Všechny další zachované verze jsou v `archive/version-<git-blob>.md`.

@@ -5,6 +5,8 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
+Kdo / model / reasoning effort: Padias · claude-opus-5-5 · high. Zpětně doplněno v [attribution.json](../attribution.json): Claude Code session a02e3843 on Padias machine: run worktrees in its scratchpad, transcript logs model and effort per reply.
+
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
 V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
@@ -48,6 +50,8 @@ Naměřený PnL TRAIN **248473**, EVAL **88123**. Jde o různě dlouhá pevná o
 <!-- train-eval-canonical:end -->
 
 ## Historie a důkazy
+
+- [Souběžný report z remote main před sloučením](archive/20261107-remote-before-train-eval-merge.md); zachován v původním znění.
 
 - [Původní report](archive/20261107-before-train-eval.md); SHA-256 `036307585d17b3f3f114dcc3fa53681f85860c99961b1db75d0970406a20f8e8`.
 - Všechny další zachované verze jsou v `archive/version-<git-blob>.md`.

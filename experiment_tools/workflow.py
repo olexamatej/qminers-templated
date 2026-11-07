@@ -44,7 +44,7 @@ def doctor(store, dataset_id=None):
     return {'ready': all(c['ok'] for c in checks), 'checks': checks, 'git': git_state(store.root)}
 
 
-def scaffold(store, identifier, dataset_id, baseline=None):
+def scaffold(store, identifier, dataset_id, attribution, baseline=None):
     identifier = checked_id(identifier)
     dataset = store.dataset(dataset_id)
     candidate = CandidateSpec(candidate=f'{identifier}-C001', hypothesis_revision=f'{identifier}-r1',
@@ -60,6 +60,9 @@ def scaffold(store, identifier, dataset_id, baseline=None):
         baseline_text = f'[baseline {baseline}](../runs/{baseline}/outcome.json)'
     report = (store.base / 'TEMPLATE.md').read_text().replace('<id>', identifier)
     report = report.replace('(WORKFLOW.cs.md)', '(../WORKFLOW.cs.md)')
+    # Fill the header row only; the progress-table placeholders stay for each later attempt.
+    report = report.replace('| <člen> / <model> / <effort> |',
+                            f'| {attribution.member} / `{attribution.model}` / `{attribution.reasoning_effort}` |', 1)
     report = report.replace('<súbor, commit/hash a parametre; žiadny tichý výber podľa výsledku>', baseline_text)
     report = report.replace('<pôvod, kolo, sample/public/private, časový rozsah, čo sme už videli>',
                             f'[locked dataset](../datasets/{dataset.id}.json); {dataset.provenance}')
@@ -75,15 +78,29 @@ def scaffold(store, identifier, dataset_id, baseline=None):
             'next': ['Fill hypothesis.json and the report; no runs or registry records were created.',
                      'Run python experiment.py catalog --write; commit report/index on main.',
                      'Develop strategy on experiments/<id>; then publish hypothesis and candidate with --file.',
-                     'Start on train. Changing code/params needs a new candidate; keep all attempts.']}
+                     'Default evaluation: python experiment.py run --config <published candidate JSON>.',
+                     'Five expanding folds stay inside train; --split explicitly requests a legacy replay.',
+                     'Changing code/params needs a new candidate; keep all attempts.']}
 
 
 def comparison_context(request, outcome):
+    if request.get('evaluation'):
+        from .evaluation import PROTOCOL
+        plan = request['evaluation']
+        execution_modules = {'experiment.py', 'build_native.py', 'experiment_tools/evaluation.py',
+                             'experiment_tools/hb25.py', 'experiment_tools/time_splits.py',
+                             'experiment_tools/runner.py'}
+        execution_source = {k: v for k, v in request['candidate']['source_sha256'].items()
+                            if k.startswith('simulator/') or k in execution_modules}
+        return {'protocol': PROTOCOL, 'dataset': request['dataset']['id'],
+                'plan_sha256': plan['plan_sha256'], 'account_mode': request['account_mode'],
+                'environment': request['environment'], 'backend': outcome['backend'],
+                'execution_config': outcome['execution_config'], 'execution_source': execution_source}
     config = {k: v for k, v in outcome['execution_config'].items()
               if not k.endswith('_log_path') and k not in ('show_progress', 'progress_fd', 'min_log_level')}
     source = {k: v for k, v in request['candidate']['source_sha256'].items()
               if k.startswith('simulator/') or k == 'experiment_tools/runner.py'}
-    return {'dataset': request['dataset']['id'], 'segment': request['segment'],
+    return {'protocol': 'legacy-single-window-v1', 'dataset': request['dataset']['id'], 'segment': request['segment'],
             'account_mode': request['account_mode'], 'environment': request['environment'],
             'backend': outcome.get('backend', 'unrecorded'),
             'execution_config': config, 'execution_source': source,
@@ -106,18 +123,43 @@ def compare(store, runs, baseline):
         if context is None:
             context = current
             baseline_pnl = outcome['metrics']['pnl']
-        different = [key for key in context if context[key] != current[key]]
+        different = [key for key in context.keys() | current.keys() if context.get(key) != current.get(key)]
         if different:
             raise ValueError(f'{identifier}: incompatible with baseline: {", ".join(different)}')
-        rows.append({'run': identifier, 'candidate': request['candidate']['candidate'],
+        row = {'run': identifier, 'candidate': request['candidate']['candidate'],
                      'params': request['candidate']['params'], 'metrics': outcome['metrics'],
                      'delta_pnl': outcome['metrics']['pnl'] - baseline_pnl,
-                     'runtime_seconds': outcome['runtime_seconds'], 'actual_end_us': outcome['actual_end_us']})
+                     'runtime_seconds': outcome['runtime_seconds'], 'actual_end_us': outcome.get('actual_end_us')}
+        if request.get('evaluation'):
+            if outcome['completed_folds'] != outcome['planned_folds'] or len(outcome['folds']) != outcome['planned_folds']:
+                raise ValueError('Walk-forward evaluation is incomplete')
+            if identifier == baseline:
+                baseline_folds = outcome['folds']
+            row['fit'] = request['evaluation']['fit']
+            row['folds'] = [{'fold': f['fold'], 'pnl': f['metrics']['pnl'],
+                             'delta_pnl': f['metrics']['pnl'] - b['metrics']['pnl']}
+                            for f, b in zip(outcome['folds'], baseline_folds, strict=True)]
+        rows.append(row)
     return {'baseline': baseline, 'context': context, 'rows': rows}
 
 
 def comparison_table(result):
     context = result['context']
+    if context['protocol'] == 'expanding-walk-forward-v1':
+        lines = [f'Dataset {context["dataset"]}; {context["protocol"]}; train-only, reset account per fold.',
+                 f'Baseline: {result["baseline"]}. Historical single-window PnL is not comparable.', '',
+                 '| Candidate | Fit | Total PnL | Δ baseline | PnL/s | Worst fold | Penalty |',
+                 '| --- | --- | ---: | ---: | ---: | ---: | ---: |']
+        for row in result['rows']:
+            m = row['metrics']
+            lines.append(f'| {row["candidate"]} | {row["fit"]} | {m["pnl"]:g} | '
+                         f'{row["delta_pnl"]:+g} | {m["pnl_per_second"]:.3f} | '
+                         f'{m["worst_fold_pnl"]:g} | {m["breach_penalty"]:g} |')
+        lines.append('')
+        for row in result['rows']:
+            lines.append(row['candidate'] + ' · Paired fold deltas: ' +
+                         ', '.join(f'{f["fold"]}: {f["delta_pnl"]:+g}' for f in row['folds']))
+        return '\n'.join(lines)
     segment = context['segment']
     lines = [f'Dataset {context["dataset"]}; {segment["name"]} '
              f'[{segment["start_us"]}, {segment["end_us"]}) us; account: {context["account_mode"]}',

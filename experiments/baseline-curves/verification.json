@@ -1,0 +1,18 @@
+{
+  "committed_only_log_status": {
+    "ov\u011b\u0159eno": 173
+  },
+  "pnl_points": 856486,
+  "canonical_completed_runs": 76,
+  "api": [
+    {
+      "split": "train",
+      "points": 7201
+    },
+    {
+      "split": "validation",
+      "points": 2401
+    }
+  ],
+  "no_local_logs_used_for_coverage_check": true
+}

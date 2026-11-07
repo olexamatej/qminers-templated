@@ -116,6 +116,8 @@ class Run:
 
     @property
     def split(self):
+        if self.request.get('evaluation'):
+            return 'walk-forward'
         return self.request.get('segment', {}).get('name')
 
     @property
@@ -129,6 +131,55 @@ class Sources:
         self.base = self.root / 'experiments'
         self.logs_roots = tuple(Path(p).absolute() for p in logs_roots)
         self.errors = []
+        self._backfill = None
+
+    def whole_dataset_result(self, run):
+        """Read an explicitly recorded whole-tape audit, never sum reset split accounts.
+
+        These historical aggregates are separate from guarded test runs. Match the
+        dataset, frozen strategy bytes and parameters before attaching one to a run.
+        """
+        if run.status != 'completed':
+            return None
+        try:
+            experiment = checked_id(run.request['hypothesis']['id'])
+            path = self.base / experiment / 'whole-dataset-results.json'
+            try:
+                records = read_json(path)['results']
+            except FileNotFoundError:
+                return None
+            candidate = run.request['candidate']
+            record = records.get(candidate['candidate'])
+            if not record:
+                return None
+            digest = record['strategy_sha256']
+            if (not isinstance(digest, str) or not re.fullmatch('[0-9a-f]{64}', digest)
+                    or digest != candidate['source_sha256'].get(candidate['strategy'])
+                    or record['dataset'] != run.dataset or record['params'] != candidate['params']
+                    or record['seed'] != candidate['seed'] or candidate['artifacts']):
+                return None
+            return {'pnl': number(record['pnl']), 'source': f'experiments/{experiment}/README.md · §3'}
+        except (ValueError, OSError, KeyError, TypeError, AttributeError) as error:
+            self.errors.append(f'Výsledek celé pásky {run.id}: {error}')
+            return None
+
+    def backfilled_attribution(self):
+        """experiments/attribution.json: per experiment, who did work recorded before runs captured it.
+
+        Cached on file identity, so a deploy that rewrites the file is picked up without a restart."""
+        path = self.base / 'attribution.json'
+        try:
+            info = path.stat()
+        except OSError:
+            return {}
+        identity = (info.st_mtime_ns, info.st_size)
+        if self._backfill is None or self._backfill[0] != identity:
+            try:
+                self._backfill = (identity, read_json(path))
+            except (ValueError, OSError) as error:
+                self.errors.append(f'attribution.json: {error}')
+                self._backfill = (identity, {})
+        return self._backfill[1]
 
     def datasets(self):
         result = {}
@@ -244,7 +295,10 @@ class Sources:
                     if outcome['status'] not in ('completed', 'failed'):
                         raise ValueError('Neznámý stav')
                     if outcome['status'] == 'completed':
-                        for name in METRICS:
+                        evaluation = request.get('evaluation')
+                        required_metrics = ('pnl', 'breach_penalty', 'drawdown_sampled', 'fills', 'traded_volume',
+                                            'pnl_per_second', 'worst_fold_pnl') if evaluation else METRICS
+                        for name in required_metrics:
                             if name == 'pnl_se' and outcome['metrics'][name] is None:
                                 continue
                             number(outcome['metrics'][name])
@@ -252,14 +306,21 @@ class Sources:
                             raise ValueError('Neplatné hashe výstupů')
                         for name in RISK:
                             number(outcome['execution_config'][name])
-                        result_json = read_json(directory / 'result.json')
-                        read_json(directory / 'metadata.json')
-                        if result_json['pnl'] != outcome['metrics']['pnl']:
-                            raise ValueError('result.pnl ≠ metrics.pnl')
-                        start, end = request['segment']['start_us'], request['segment']['end_us']
-                        last, actual = outcome['last_market_event_us'], outcome['actual_end_us']
-                        if not start <= number(last) < end or number(actual) < last:
-                            raise ValueError('Neplatný konec běhu')
+                        if evaluation:
+                            if (evaluation['protocol'] != 'expanding-walk-forward-v1'
+                                    or outcome['completed_folds'] != outcome['planned_folds']
+                                    or len(outcome['folds']) != outcome['planned_folds']):
+                                raise ValueError('Neplatná nebo neúplná walk-forward evaluace')
+                            run.warnings.append('Walk-forward: samostatné účty po foldech; křivky jsou v folds/<n>/pnl.csv.')
+                        else:
+                            result_json = read_json(directory / 'result.json')
+                            read_json(directory / 'metadata.json')
+                            if result_json['pnl'] != outcome['metrics']['pnl']:
+                                raise ValueError('result.pnl ≠ metrics.pnl')
+                            start, end = request['segment']['start_us'], request['segment']['end_us']
+                            last, actual = outcome['last_market_event_us'], outcome['actual_end_us']
+                            if not start <= number(last) < end or number(actual) < last:
+                                raise ValueError('Neplatný konec běhu')
                     else:
                         if not isinstance(outcome['error']['message'], str):
                             raise ValueError('Chybí chyba')
@@ -287,7 +348,8 @@ class Sources:
         return result
 
     def log_paths(self, run):
-        paths = [self.root / 'logs' / 'experiments' / run.id]
+        # Committed curves (pnl.csv + fills.csv) of pinned baselines come first, so every checkout has them.
+        paths = [self.base / 'baseline-curves' / run.id, self.root / 'logs' / 'experiments' / run.id]
         command = run.request.get('worker_command', [])
         if isinstance(command, list) and command and isinstance(command[-1], str) and Path(command[-1]).is_absolute():
             path = Path(command[-1])
@@ -300,6 +362,9 @@ class Sources:
 
     def logs(self, run):
         result = {'status': 'chybí', 'pnl': [], 'fills': [], 'paths': [str(p) for p in self.log_paths(run)]}
+        if run.request.get('evaluation'):
+            result['status'] = 'walk-forward: oddělené křivky jednotlivých foldů'
+            return result
         if run.status != 'completed':
             return result
         dataset = self.datasets().get(run.dataset)
@@ -322,7 +387,8 @@ class Sources:
                     raise ValueError('Fill účetnictví nesouhlasí')
                 result.update(status='ověřeno', pnl=pnl, fills=fills)
                 return result
-            except FileNotFoundError:
+            except (FileNotFoundError, NotADirectoryError):
+                # A worker path from another machine (e.g. /home/... on macOS) is simply absent here.
                 continue
             except (ValueError, OSError, KeyError, TypeError, UnicodeError) as error:
                 result['status'] = str(error)
@@ -357,6 +423,21 @@ class Sources:
             previous = timestamp
             result.append(value)
         return result
+
+    def pinned_baselines(self):
+        """Team-declared reference run per dataset and split: {dataset: {split: run_id}}.
+
+        The dashboard shows it as the default baseline; a missing file means no default.
+        """
+        try:
+            value = read_json(self.base / 'baselines.json')
+            return {dataset: {split: checked_id(run) for split, run in splits.items()}
+                    for dataset, splits in value.items() if isinstance(splits, dict)}
+        except FileNotFoundError:
+            return {}
+        except (ValueError, OSError, AttributeError) as error:
+            self.errors.append(f'baselines.json nelze načíst: {error}')
+            return {}
 
     def hypotheses(self):
         result = []

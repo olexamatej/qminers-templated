@@ -13,7 +13,7 @@ import subprocess
 import sys
 import time
 
-from .models import Candidate, Dataset
+from .models import Attribution, Candidate, Dataset
 from .store import (Store, digest, fingerprint, json_bytes, new_id, publish, read_json,
                     relative_file, utc_now)
 
@@ -21,7 +21,7 @@ ACCOUNT_MODE = 'flat-cold-start-market-history-eof-drain-v1'
 
 
 def captured_backend(candidate):
-    return ('simulator._engine_native' if any(
+    return ('simulator._engine_native' if 'build_native.py' in candidate.source_sha256 or any(
         name.startswith('simulator/_engine_native.') and name.endswith(('.so', '.pyd'))
         for name in candidate.source_sha256) else 'simulator.simulator')
 
@@ -65,7 +65,7 @@ def open_final(store, request, retry):
     publish(directory / 'retries' / f'{retry}.json', json_bytes(record))
 
 
-def run_candidate(store, *, config=None, parent=None, split='train', final=False, retry=None, timeout=900):
+def run_candidate(store, *, attribution: Attribution, config=None, parent=None, split='train', final=False, retry=None, timeout=900):
     if not math.isfinite(timeout) or not 0 < timeout <= 900:
         raise ValueError('Timeout must be between 0 and 900 seconds')
     if (config is None) == (parent is None):
@@ -82,6 +82,9 @@ def run_candidate(store, *, config=None, parent=None, split='train', final=False
         source_root = store.root
     else:
         previous = store.completed(parent)
+        if previous.get('evaluation'):
+            raise ValueError('A walk-forward batch is not a single frozen fitted candidate; '
+                             'freeze and register the selected fitted artifact before legacy validation/final')
         candidate = Candidate.model_validate(previous['candidate'])
         dataset = Dataset.model_validate(previous['dataset'])
         hypothesis = previous['hypothesis']
@@ -108,7 +111,9 @@ def run_candidate(store, *, config=None, parent=None, split='train', final=False
     request = {'id': run_id, 'created_utc': utc_now(), **bundle, 'bundle': fingerprint(bundle),
                'parent': parent, 'segment': segment.model_dump(), 'final': final, 'retry': retry,
                'timeout_seconds': timeout, 'git': git_state(store.root),
-               'expected_backend': captured_backend(candidate)}
+               'expected_backend': captured_backend(candidate),
+               # Outside the bundle: who replays a frozen candidate does not change what is measured.
+               'attribution': attribution.model_dump()}
     data_path = store.root / 'data' / 'snapshots' / f'{dataset.id}.csv'
     logs = store.root / 'logs' / 'experiments' / run_id
     command = [sys.executable, str(directory / 'source' / 'experiment.py'), '_worker',
@@ -193,8 +198,19 @@ def fill_ledger(logs):
             'closed_position_cycles': cycles}
 
 
+def prepare_backend(candidate):
+    """Build captured native sources before importing simulator modules."""
+    builder = Path(__file__).resolve().parents[1] / 'build_native.py'
+    if builder.is_file() and not any(name.endswith(('.so', '.pyd')) for name in candidate.source_sha256):
+        # Rebuild captured source inputs; preserve legacy frozen-binary bundles.
+        subprocess.run([sys.executable, str(builder)], cwd=builder.parent, check=True)
+
+
 def worker(request_path, data_path, logs):
     """Invoked only from the captured source tree, with a fresh strategy and account."""
+    request = read_json(request_path)
+    candidate = Candidate.model_validate(request['candidate'])
+    prepare_backend(candidate)
     from simulator.main import (MAX_POSITION, MAX_POTENTIAL_POSITION, ORDER_ACCEPT_DELAY_MS,
                                 POSITION_BREACH_PENALTY_PER_SECOND, load_strategy_from_file)
     from simulator.simulator import ExchangeSimulator, SimulationConfig

@@ -5,6 +5,8 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
+Kdo / model / reasoning effort: neuvedeno.
+
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
 V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
@@ -58,6 +60,8 @@ Naměřený PnL TRAIN **179816**, EVAL **53739**. Jde o různě dlouhá pevná o
 <!-- train-eval-canonical:end -->
 
 ## Historie a důkazy
+
+- [Souběžný report z remote main před sloučením](archive/20261107-remote-before-train-eval-merge.md); zachován v původním znění.
 
 - [Původní report](archive/20261107-before-train-eval.md); SHA-256 `db629c0593205b6fa30a729317c55e586db283fd80a9dfe6a12ea5953dd5c8c8`.
 - Všechny další zachované verze jsou v `archive/version-<git-blob>.md`.

@@ -1,5 +1,7 @@
 # Qminers trading hackathon starter
 
+Nový výzkum: [key findings](experiments/KEY_FINDINGS.cs.md), [aktivní modely](experiments/README.md#aktivní-modely) a [výchozí walk-forward evaluátor](experiments/WALK_FORWARD.cs.md). Historické experimenty zůstávají v archivu katalogu.
+
 **Start with [CORE_KNOWLEDGE.md](CORE_KNOWLEDGE.md)** for essential competition rules, exchange mechanics, submission limits and known discrepancies.
 
 **For strategy research, start with the [experiment and strategy index](experiments/README.md).** Every experiment has its own branch and a report with its hypothesis, mechanism and measured results. All attempts remain available on `main` under `experiments/`; demonstrated contributions also enter `strategies/`. Agents follow [AGENTS.md](AGENTS.md) and the local [market-experiment skill](skills/market-experiment/SKILL.md).
@@ -29,6 +31,14 @@ gzip -dk data/round1.csv.gz                     # retain the archive; simulator 
 ```
 
 The current input is `data/round1.csv.gz`, supplied by Matyas as `~/Downloads/round1.csv` on November 7, 2026. It replaces the previous sample files. **[Round 1 splits are locked](experiments/ROUND1_SPLITS.cs.md): train before 7200 s, validation 7200–9600 s, test from 9600 s. Use the experiment runner; do not inspect/backtest the full tape while the test is reserved.** See [CORE_KNOWLEDGE.md](CORE_KNOWLEDGE.md) for file hashes and historical dataset details. `strategies/trend_follower.py` is a simple trend-following example with a known order-lifecycle issue documented in the core knowledge; it is not a validated baseline. Official rounds use recorded market data.
+
+## Generating training snapshots
+
+Use `uv run python data/generate_snapshots.py --input data/round1.csv.gz --out-dir data/lob_synthetic`
+to reconstruct train-only L2 snapshots and generate augmented copies. See
+[data/README.md](data/README.md) for parameters and output format. These ML samples
+are not Insert/Cancel tapes for simulator backtests; the default exclusive cutoff
+is 7200 seconds for the locked Round 1 training split.
 
 ## Using the my-quant knowledge base
 
@@ -178,7 +188,7 @@ uv run --no-sync research-dashboard --logs-root /path/to/other-checkout/logs
 
 A read-only view over registered experiment runs, with four tabs:
 
-- **Trh × PnL**: the market mid, the PnL and position of up to eight selected runs, and one per-block micro metric (flow, OFI, imbalance, spread or volume), all on one zoomable time axis. Shaded blocks are moves of at least 2σ. Below 30 minutes of zoom, the first run's fills appear on the price.
+- **Trh × PnL**: the market mid, the PnL and position of up to eight selected runs, and one per-block micro metric (flow, OFI, imbalance, spread or volume), all on one zoomable time axis. A summary table above the chart separates whole-dataset PnL, split PnL and, while zoomed, the visible window's PnL. Whole-dataset totals come from explicitly saved historical audits matched to the dataset, frozen strategy, parameters and seed; missing totals stay missing, and split results are never summed as a substitute. Shaded blocks are moves of at least 2σ. Below 30 minutes of zoom, the first run's fills appear on the price.
 - **Bloky**: 1, 5 or 15 minute blocks with Δmid, momentum (the previous block's Δmid), range, volatility, spread, imbalance, flow, OFI and volume, plus each run's block PnL, fills and position. A scatter of Δmid against block PnL shows directional exposure.
 - **Srovnání**: all metrics side by side, with Δ against the first selected run, comparability checks and only the parameters that differ.
 - **Hypotézy**: experiments and their reports.

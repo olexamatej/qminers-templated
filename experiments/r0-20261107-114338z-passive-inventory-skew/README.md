@@ -5,14 +5,16 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
+Kdo / model / reasoning effort: neuvedeno.
+
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-| Běh | Kandidát | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
-| --- | --- | --- | --- | ---: | ---: | ---: |
-| [20261107T140411327019Z-394368c29242](../runs/20261107T140411327019Z-394368c29242/outcome.json) | r1-20261107-135300z-imported-replays-I051 | 362e8208 / train | Dokončeno | 1404 | 698 | 0 |
-| [20261107T140431989719Z-9964dda4a331](../runs/20261107T140431989719Z-9964dda4a331/outcome.json) | r1-20261107-135300z-imported-replays-I051 | 362e8208 / validation | Dokončeno | 1218 | 702 | 0 |
-| [20261107T140721597008Z-024d0ed84cf6](../runs/20261107T140721597008Z-024d0ed84cf6/outcome.json) | r1-20261107-135300z-imported-replays-I044 | 362e8208 / train | Dokončeno | 4514 | 698 | 0 |
-| [20261107T140747603781Z-79261105fc80](../runs/20261107T140747603781Z-79261105fc80/outcome.json) | r1-20261107-135300z-imported-replays-I044 | 362e8208 / validation | Dokončeno | 1218 | 702 | 0 |
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T140411327019Z-394368c29242](../runs/20261107T140411327019Z-394368c29242/outcome.json) | r1-20261107-135300z-imported-replays-I051 | — | 362e8208 / train | Dokončeno | 1404 | 698 | 0 |
+| [20261107T140431989719Z-9964dda4a331](../runs/20261107T140431989719Z-9964dda4a331/outcome.json) | r1-20261107-135300z-imported-replays-I051 | — | 362e8208 / validation | Dokončeno | 1218 | 702 | 0 |
+| [20261107T140721597008Z-024d0ed84cf6](../runs/20261107T140721597008Z-024d0ed84cf6/outcome.json) | r1-20261107-135300z-imported-replays-I044 | — | 362e8208 / train | Dokončeno | 4514 | 698 | 0 |
+| [20261107T140747603781Z-79261105fc80](../runs/20261107T140747603781Z-79261105fc80/outcome.json) | r1-20261107-135300z-imported-replays-I044 | — | 362e8208 / validation | Dokončeno | 1218 | 702 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -53,6 +55,8 @@ Naměřený PnL TRAIN **4514**, EVAL **1218**. Jde o různě dlouhá pevná okna
 <!-- train-eval-canonical:end -->
 
 ## Historie a důkazy
+
+- [Souběžný report z remote main před sloučením](archive/20261107-remote-before-train-eval-merge.md); zachován v původním znění.
 
 - [Původní report](archive/20261107-before-train-eval.md); SHA-256 `9ce9e498f2a2cc504e4a52f4209c9f3d36408e58b70850c62077f0c21ba3044f`.
 - Všechny další zachované verze jsou v `archive/version-<git-blob>.md`.

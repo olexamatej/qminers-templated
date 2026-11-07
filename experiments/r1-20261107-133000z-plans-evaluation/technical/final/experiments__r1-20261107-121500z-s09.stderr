@@ -1,0 +1,25 @@
+test_cli_json_and_refuse_overwrite (test_analysis.ReaderCliTests.test_cli_json_and_refuse_overwrite) ... ok
+test_csv_npz_and_explicit_column_mapping_agree (test_analysis.ReaderCliTests.test_csv_npz_and_explicit_column_mapping_agree) ... ok
+test_reject_invalid_artifacts (test_analysis.ReaderCliTests.test_reject_invalid_artifacts) ... ok
+test_all_nine_rows_known_sign_correlation_counts_and_zero_baseline (test_analysis.SummaryTests.test_all_nine_rows_known_sign_correlation_counts_and_zero_baseline) ... ok
+test_bootstrap_reproduces_independent_expanded_cluster_reference (test_analysis.SummaryTests.test_bootstrap_reproduces_independent_expanded_cluster_reference) ... ok
+test_degenerate_and_empty_intervals_are_null (test_analysis.SummaryTests.test_degenerate_and_empty_intervals_are_null) ... ok
+test_fixed_block_assignment_and_missingness (test_analysis.SummaryTests.test_fixed_block_assignment_and_missingness) ... ok
+test_asof_not_nearest_and_missing_not_backfilled (test_analysis.TargetTests.test_asof_not_nearest_and_missing_not_backfilled) ... ok
+test_missing_future_endpoint_is_rejected (test_analysis.TargetTests.test_missing_future_endpoint_is_rejected) ... ok
+test_no_extrapolation_past_artifact_coverage (test_analysis.TargetTests.test_no_extrapolation_past_artifact_coverage) ... ok
+test_purge_exact_train_and_internal_block_boundaries (test_analysis.TargetTests.test_purge_exact_train_and_internal_block_boundaries) ... ok
+test_suffix_cannot_change_earlier_feature_or_completed_label (test_analysis.TargetTests.test_suffix_cannot_change_earlier_feature_or_completed_label) ... ok
+test_scale_side_swap_bounds_properties (test_analysis.TouchTests.test_scale_side_swap_bounds_properties) ... ok
+test_summed_best_quantities_and_empty_sides (test_analysis.TouchTests.test_summed_best_quantities_and_empty_sides) ... ok
+test_maps_d02_names_and_combines_either_missing_side (test_d02_adapter.D02AdapterTests.test_maps_d02_names_and_combines_either_missing_side) ... ok
+test_missing_source_is_only_allowed_on_missing_side_rows (test_d02_adapter.D02AdapterTests.test_missing_source_is_only_allowed_on_missing_side_rows) ... ok
+test_rejects_gap_or_suffix_coverage (test_d02_adapter.D02AdapterTests.test_rejects_gap_or_suffix_coverage) ... ok
+test_rejects_hash_mismatch_before_writing (test_d02_adapter.D02AdapterTests.test_rejects_hash_mismatch_before_writing) ... ok
+test_rejects_source_after_grid_time (test_d02_adapter.D02AdapterTests.test_rejects_source_after_grid_time) ... ok
+test_rejects_train_end_before_reading_economic_fields (test_d02_adapter.D02AdapterTests.test_rejects_train_end_before_reading_economic_fields) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.418s
+
+OK

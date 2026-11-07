@@ -5,6 +5,8 @@ import { Switch } from '@/components/ui/switch'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { get, type Comparison } from '@/lib/api'
 import { fmt, shortName, tone } from '@/lib/format'
+import { WholePnl } from '@/components/Pnl'
+import { SCOPE, WHOLE_MISSING } from '@/lib/scope'
 
 const BETTER: Record<string, 'high' | 'low'> = {
   pnl: 'high', breach_penalty: 'low', drawdown_sampled: 'low', abs_inventory_q95: 'low', abs_inventory_q997: 'low',
@@ -34,7 +36,7 @@ export function CompareView({ dataset, ids, colors, metrics, definitions, onOpen
       <Card>
         <CardHeader>
           <CardTitle>Srovnání běhů</CardTitle>
-          <CardDescription>Reference: <b>{shortName(ref.candidate)}</b>. Δ se ukazuje jen u srovnatelných běhů (stejný dataset, segment, risk limity, simulátor). Splity se nemíchají.</CardDescription>
+          <CardDescription>Reference {shortName(ref.candidate)}. Δ jen u srovnatelných běhů.</CardDescription>
         </CardHeader>
         <CardContent className="px-0">
           <div className="overflow-x-auto">
@@ -66,6 +68,23 @@ export function CompareView({ dataset, ids, colors, metrics, definitions, onOpen
                     </TableCell>
                   ))}
                 </TableRow>
+                <TableRow className="bg-muted/40">
+                  <TableCell className="pl-4" title={WHOLE_MISSING}>
+                    <span className="font-semibold">{SCOPE.whole}</span>
+                    <div className="text-muted-foreground text-[11px]">uložený audit, ne součet splitů</div>
+                  </TableCell>
+                  {data.runs.map((r, i) => {
+                    const v = r.whole_dataset?.pnl ?? null
+                    const base = data.runs[0].whole_dataset?.pnl ?? null
+                    const d = i > 0 && r.comparison && r.comparison.level !== 'incompatible' && v !== null && base !== null ? v - base : null
+                    return (
+                      <TableCell key={r.id} className="text-right">
+                        <WholePnl run={r} className="font-semibold" />
+                        {d !== null && d !== 0 && <div className={`text-[11px] ${tone(d)}`}>{fmt(d, { signed: true })}</div>}
+                      </TableCell>
+                    )
+                  })}
+                </TableRow>
                 {metrics.map((m) => {
                   const values = data.runs.map((r) => r.metrics?.[m] ?? null)
                   const finite = values.filter((v): v is number => v !== null)
@@ -73,7 +92,7 @@ export function CompareView({ dataset, ids, colors, metrics, definitions, onOpen
                   return (
                     <TableRow key={m}>
                       <TableCell className="pl-4" title={definitions[m]}>
-                        <span className={m === 'pnl' ? 'font-semibold' : ''}>{m}</span>
+                        <span className={m === 'pnl' ? 'font-semibold' : ''}>{m === 'pnl' ? `pnl, ${SCOPE.split(ref.split).toLowerCase()}` : m}</span>
                         <div className="text-muted-foreground max-w-72 truncate text-[11px]">{definitions[m]}</div>
                       </TableCell>
                       {data.runs.map((r, i) => {

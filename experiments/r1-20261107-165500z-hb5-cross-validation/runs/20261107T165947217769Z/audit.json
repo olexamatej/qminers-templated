@@ -1,0 +1,152 @@
+[
+  {
+    "run": "purged_kfold-1",
+    "training_rows": 2800484,
+    "training_mask_verified": true,
+    "no_information_overlap": true,
+    "correct_validation_endpoint": true,
+    "native_engine": true,
+    "unchanged_policy_source": true,
+    "competition_settings": true
+  },
+  {
+    "run": "purged_kfold-2",
+    "training_rows": 2775827,
+    "training_mask_verified": true,
+    "no_information_overlap": true,
+    "correct_validation_endpoint": true,
+    "native_engine": true,
+    "unchanged_policy_source": true,
+    "competition_settings": true
+  },
+  {
+    "run": "purged_kfold-3",
+    "training_rows": 2778260,
+    "training_mask_verified": true,
+    "no_information_overlap": true,
+    "correct_validation_endpoint": true,
+    "native_engine": true,
+    "unchanged_policy_source": true,
+    "competition_settings": true
+  },
+  {
+    "run": "purged_kfold-4",
+    "training_rows": 2777800,
+    "training_mask_verified": true,
+    "no_information_overlap": true,
+    "correct_validation_endpoint": true,
+    "native_engine": true,
+    "unchanged_policy_source": true,
+    "competition_settings": true
+  },
+  {
+    "run": "purged_kfold-5",
+    "training_rows": 2800000,
+    "training_mask_verified": true,
+    "no_information_overlap": true,
+    "correct_validation_endpoint": true,
+    "native_engine": true,
+    "unchanged_policy_source": true,
+    "competition_settings": true
+  },
+  {
+    "run": "expanding-1",
+    "training_rows": 1301396,
+    "training_mask_verified": true,
+    "no_information_overlap": true,
+    "correct_validation_endpoint": true,
+    "native_engine": true,
+    "unchanged_policy_source": true,
+    "competition_settings": true
+  },
+  {
+    "run": "expanding-2",
+    "training_rows": 1742410,
+    "training_mask_verified": true,
+    "no_information_overlap": true,
+    "correct_validation_endpoint": true,
+    "native_engine": true,
+    "unchanged_policy_source": true,
+    "competition_settings": true
+  },
+  {
+    "run": "expanding-3",
+    "training_rows": 2183032,
+    "training_mask_verified": true,
+    "no_information_overlap": true,
+    "correct_validation_endpoint": true,
+    "native_engine": true,
+    "unchanged_policy_source": true,
+    "competition_settings": true
+  },
+  {
+    "run": "expanding-4",
+    "training_rows": 2623886,
+    "training_mask_verified": true,
+    "no_information_overlap": true,
+    "correct_validation_endpoint": true,
+    "native_engine": true,
+    "unchanged_policy_source": true,
+    "competition_settings": true
+  },
+  {
+    "run": "expanding-5",
+    "training_rows": 3065000,
+    "training_mask_verified": true,
+    "no_information_overlap": true,
+    "correct_validation_endpoint": true,
+    "native_engine": true,
+    "unchanged_policy_source": true,
+    "competition_settings": true
+  },
+  {
+    "run": "rolling-1",
+    "training_rows": 1301396,
+    "training_mask_verified": true,
+    "no_information_overlap": true,
+    "correct_validation_endpoint": true,
+    "native_engine": true,
+    "unchanged_policy_source": true,
+    "competition_settings": true
+  },
+  {
+    "run": "rolling-2",
+    "training_rows": 1301411,
+    "training_mask_verified": true,
+    "no_information_overlap": true,
+    "correct_validation_endpoint": true,
+    "native_engine": true,
+    "unchanged_policy_source": true,
+    "competition_settings": true
+  },
+  {
+    "run": "rolling-3",
+    "training_rows": 1299986,
+    "training_mask_verified": true,
+    "no_information_overlap": true,
+    "correct_validation_endpoint": true,
+    "native_engine": true,
+    "unchanged_policy_source": true,
+    "competition_settings": true
+  },
+  {
+    "run": "rolling-4",
+    "training_rows": 1299775,
+    "training_mask_verified": true,
+    "no_information_overlap": true,
+    "correct_validation_endpoint": true,
+    "native_engine": true,
+    "unchanged_policy_source": true,
+    "competition_settings": true
+  },
+  {
+    "run": "rolling-5",
+    "training_rows": 1299038,
+    "training_mask_verified": true,
+    "no_information_overlap": true,
+    "correct_validation_endpoint": true,
+    "native_engine": true,
+    "unchanged_policy_source": true,
+    "competition_settings": true
+  }
+]

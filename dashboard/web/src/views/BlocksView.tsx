@@ -32,7 +32,7 @@ export function BlocksView({ series, runs, colors, dark, onJump }: Props) {
       axisLabel: { color: c.muted }, splitLine: { lineStyle: { color: c.grid } }, axisLine: { lineStyle: { color: c.axis } } },
     yAxis: { type: 'value', name: 'ΔPnL v bloku', nameTextStyle: { color: c.muted, align: 'left' },
       axisLabel: { color: c.muted, formatter: (v: number) => fmt(v, { compact: true }) }, splitLine: { lineStyle: { color: c.grid } } },
-    tooltip: { trigger: 'item', backgroundColor: dark ? '#262624' : '#fff', borderColor: c.axis, textStyle: { color: dark ? '#f0efec' : '#0b0b0b' },
+    tooltip: { trigger: 'item', backgroundColor: dark ? '#232730' : '#fff', borderColor: c.axis, textStyle: { color: dark ? '#e6e9ee' : '#232833' },
       formatter: (p: { seriesName: string; value: number[] }) => `${p.seriesName}<br/>${clock(p.value[2])} · Δmid ${fmt(p.value[0], { signed: true })} · ΔPnL <b>${fmt(p.value[1], { signed: true })}</b>` },
     series: shown.map((r) => ({
       name: shortName(r.candidate), type: 'scatter', symbolSize: 9,
@@ -46,8 +46,8 @@ export function BlocksView({ series, runs, colors, dark, onJump }: Props) {
       {shown.length > 0 && blocks[0]?.ret !== undefined && (
         <Card>
           <CardHeader>
-            <CardTitle>Vydělává strategie na směru trhu?</CardTitle>
-            <CardDescription>Každá tečka je jeden blok: vodorovně pohyb midu, svisle PnL běhu. Šikmý mrak = směrová expozice, plochý = PnL nezávislé na směru.</CardDescription>
+            <CardTitle>ΔPnL × Δmid po blocích</CardTitle>
+            <CardDescription>Šikmý mrak znamená směrovou expozici.</CardDescription>
           </CardHeader>
           <CardContent><EChart option={scatter} height={300} /></CardContent>
         </Card>
@@ -55,8 +55,8 @@ export function BlocksView({ series, runs, colors, dark, onJump }: Props) {
       <Card>
         <CardHeader>
           <CardTitle>Bloky po {series.block / 60} min</CardTitle>
-          <CardDescription>
-            Klik na řádek přiblíží graf Trh × PnL. Barva: modrá kladná, červená záporná (škála dle 90. percentilu sloupce). Momentum = Δmid předchozího bloku.
+          <CardDescription title="Barva: modrá kladná, červená záporná, škála dle 90. percentilu sloupce. Momentum = Δmid předchozího bloku.">
+            Klik na řádek přiblíží graf.
           </CardDescription>
         </CardHeader>
         <CardContent className="px-0">

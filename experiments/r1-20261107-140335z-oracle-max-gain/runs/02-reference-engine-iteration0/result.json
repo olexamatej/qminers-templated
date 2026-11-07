@@ -1,0 +1,54 @@
+{
+ "max_gain": 1960276.9,
+ "best": {
+  "iteration": 0,
+  "result": {
+   "fills": 41571,
+   "traded_volume": 2602438,
+   "inventory": -14,
+   "cash": 2116352.0,
+   "mark_price": 10030.0,
+   "breach_penalty": 15655.100000000002,
+   "pnl": 1960276.9,
+   "pnl_se": 13382.200862870051,
+   "abs_inventory_q50": 77,
+   "abs_inventory_q68": 98,
+   "abs_inventory_q95": 100,
+   "abs_inventory_q997": 100
+  },
+  "planning_value": 2445555,
+  "pnl_at": {
+   "7200": 1174982.59,
+   "9600": 1570394.41
+  },
+  "capped_opportunities": 14485
+ },
+ "iterations": [
+  {
+   "iteration": 0,
+   "planning_value": 2445555,
+   "simulator_pnl": 1960276.9,
+   "breach_penalty": 15655.100000000002,
+   "maker_shortfall_lots": 335014,
+   "capped_opportunities": 14485,
+   "seconds": 56.4,
+   "fills": {
+    "make_lots": 2500283,
+    "take_lots": 92325,
+    "guard_lots": 19660
+   }
+  }
+ ],
+ "settings": {
+  "order_accept_delay_ms": 5,
+  "public_depth": 20,
+  "max_position": 100,
+  "max_potential_position": 1000,
+  "position_breach_penalty_per_second": 10000
+ },
+ "band": 100,
+ "csv_sha256": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+ "script_sha256": "33da0349f9f44edebe563365a245d30234592058feb90a4011788d032a7f449b",
+ "engine": "simulator.simulator",
+ "elapsed_seconds": 84.3
+}

@@ -5,14 +5,16 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
+Kdo / model / reasoning effort: neuvedeno.
+
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-| Běh | Kandidát | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
-| --- | --- | --- | --- | ---: | ---: | ---: |
-| [20261107T140411309746Z-568cf8bbad7e](../runs/20261107T140411309746Z-568cf8bbad7e/outcome.json) | r1-20261107-135300z-imported-replays-I089 | 362e8208 / train | Dokončeno | 0 | 0 | 0 |
-| [20261107T140436726883Z-37a4ad5281d3](../runs/20261107T140436726883Z-37a4ad5281d3/outcome.json) | r1-20261107-135300z-imported-replays-I089 | 362e8208 / validation | Dokončeno | 0 | 0 | 0 |
-| [20261107T140850501653Z-89840df99083](../runs/20261107T140850501653Z-89840df99083/outcome.json) | r1-20261107-135300z-imported-replays-I083 | 362e8208 / train | Dokončeno | 0 | 0 | 0 |
-| [20261107T140908845966Z-a011b9c775e2](../runs/20261107T140908845966Z-a011b9c775e2/outcome.json) | r1-20261107-135300z-imported-replays-I083 | 362e8208 / validation | Dokončeno | 0 | 0 | 0 |
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T140411309746Z-568cf8bbad7e](../runs/20261107T140411309746Z-568cf8bbad7e/outcome.json) | r1-20261107-135300z-imported-replays-I089 | — | 362e8208 / train | Dokončeno | 0 | 0 | 0 |
+| [20261107T140436726883Z-37a4ad5281d3](../runs/20261107T140436726883Z-37a4ad5281d3/outcome.json) | r1-20261107-135300z-imported-replays-I089 | — | 362e8208 / validation | Dokončeno | 0 | 0 | 0 |
+| [20261107T140850501653Z-89840df99083](../runs/20261107T140850501653Z-89840df99083/outcome.json) | r1-20261107-135300z-imported-replays-I083 | — | 362e8208 / train | Dokončeno | 0 | 0 | 0 |
+| [20261107T140908845966Z-a011b9c775e2](../runs/20261107T140908845966Z-a011b9c775e2/outcome.json) | r1-20261107-135300z-imported-replays-I083 | — | 362e8208 / validation | Dokončeno | 0 | 0 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -55,6 +57,8 @@ Naměřený PnL TRAIN **0**, EVAL **0**. Jde o různě dlouhá pevná okna; abso
 <!-- train-eval-canonical:end -->
 
 ## Historie a důkazy
+
+- [Souběžný report z remote main před sloučením](archive/20261107-remote-before-train-eval-merge.md); zachován v původním znění.
 
 - [Původní report](archive/20261107-before-train-eval.md); SHA-256 `dd3844da9e56be2f360ce8e3210dd4dbb505291e0b2def11c6992939e1916a49`.
 - Všechny další zachované verze jsou v `archive/version-<git-blob>.md`.

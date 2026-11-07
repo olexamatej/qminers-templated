@@ -70,7 +70,15 @@ class Api:
 
     def open_segments(self, dataset):
         locked = not self.sources.opening(dataset)
-        return {s['name']: s for s in dataset['segments'] if not (s['name'] == 'test' and locked)}
+        return {s['name']: s for s in self.view_segments(dataset) if not (s['name'] == 'test' and locked)}
+
+    def view_segments(self, dataset):
+        segments = list(dataset['segments'])
+        if any(r.request.get('evaluation') for r in self.sources.runs({dataset['id']: dataset})
+               if r.dataset == dataset['id']):
+            train = dataset['segments'][0]
+            segments.append({**train, 'name': 'walk-forward'})
+        return segments
 
     def runs(self, datasets, dataset):
         return [r for r in self.sources.runs(datasets) if r.dataset == dataset['id']]
@@ -98,6 +106,20 @@ class Api:
         return self._logs[key]
 
     # -- views -----------------------------------------------------------------------
+    def author(self, run):
+        """Who did the run: its own recorded attribution, else the experiment's backfilled entry (may be a guess)."""
+        recorded = run.request.get('attribution')
+        if isinstance(recorded, dict):
+            entry, estimated = recorded, False
+        else:
+            entries = self.sources.backfilled_attribution().get(run.request.get('hypothesis', {}).get('id'))
+            if not entries:
+                return None
+            entry = entries[0]
+            estimated = entry.get('confidence') == 'guess'
+        return {'member': entry.get('member'), 'model': entry.get('model'),
+                'reasoning_effort': entry.get('reasoning_effort'), 'estimated': estimated}
+
     def summary(self, run, with_curve=True):
         candidate = run.request.get('candidate', {})
         hypothesis = run.request.get('hypothesis', {})
@@ -105,9 +127,10 @@ class Api:
         return {
             'id': run.id, 'name': run_name(run), 'candidate': candidate.get('candidate'),
             'experiment': hypothesis.get('id'), 'revision': candidate.get('hypothesis_revision'),
-            'claim': hypothesis.get('claim'), 'split': run.split, 'status': run.status,
+            'claim': hypothesis.get('claim'), 'author': self.author(run), 'split': run.split, 'status': run.status,
             'created': run.request.get('created_utc'), 'params': candidate.get('params', {}),
             'strategy': candidate.get('strategy'), 'metrics': run.metrics,
+            'whole_dataset': self.sources.whole_dataset_result(run),
             'note': {'conclusion': note['conclusion'], 'text': note['text']} if note else None,
             'warnings': run.warnings, 'error': run.error or (run.outcome.get('error') or {}).get('message', ''),
             'curve': self.logs(run)['status'] if with_curve and run.status == 'completed' else None,
@@ -124,7 +147,7 @@ class Api:
                 'provenance': dataset['provenance'], 'first_us': dataset['first_us'],
                 'segments': [{'name': s['name'], 'start_us': s['start_us'], 'end_us': s['end_us'],
                               'locked': s['name'] == 'test' and locked, 'exposure': s.get('initial_exposure')}
-                             for s in dataset['segments']],
+                             for s in self.view_segments(dataset)],
                 'market': {'status': artifact.status, 'end_us': artifact.end_us or None,
                            'points': len(artifact.points), 'digest': artifact.digest},
             })

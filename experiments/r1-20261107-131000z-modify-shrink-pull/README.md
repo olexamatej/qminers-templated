@@ -5,12 +5,18 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
+Kdo / model / reasoning effort: Padias · claude-opus-5-5 · high. Zpětně doplněno v [attribution.json](../attribution.json): Claude Code session a02e3843 on Padias machine: run worktrees in its scratchpad, transcript logs model and effort per reply.
+
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-| Běh | Kandidát | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
-| --- | --- | --- | --- | ---: | ---: | ---: |
-| [20261107T140630070585Z-a24361f42cff](../runs/20261107T140630070585Z-a24361f42cff/outcome.json) | r1-20261107-135300z-imported-replays-I136 | 362e8208 / train | Dokončeno | 245851 | 899 | 0 |
-| [20261107T140714967294Z-ede31d37c877](../runs/20261107T140714967294Z-ede31d37c877/outcome.json) | r1-20261107-135300z-imported-replays-I136 | 362e8208 / validation | Dokončeno | 88384 | 697 | 0 |
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T131437533803Z-8cf46b665f5c](../runs/20261107T131437533803Z-8cf46b665f5c/outcome.json) | r1-20261107-131000z-modify-shrink-pull-B1 | — | 362e8208 / train | Dokončeno | 248473 | 1017 | 0 |
+| [20261107T131437537553Z-780f6b3e63d1](../runs/20261107T131437537553Z-780f6b3e63d1/outcome.json) | r1-20261107-131000z-modify-shrink-pull-S0 | — | 362e8208 / train | Dokončeno | 247435 | 1069 | 0 |
+| [20261107T131437542114Z-f090920f9ade](../runs/20261107T131437542114Z-f090920f9ade/outcome.json) | r1-20261107-131000z-modify-shrink-pull-S50 | — | 362e8208 / train | Dokončeno | 247099 | 993 | 0 |
+| [20261107T131437542271Z-e0604f396d7f](../runs/20261107T131437542271Z-e0604f396d7f/outcome.json) | r1-20261107-131000z-modify-shrink-pull-B0 | — | 362e8208 / train | Dokončeno | 245851 | 899 | 0 |
+| [20261107T140630070585Z-a24361f42cff](../runs/20261107T140630070585Z-a24361f42cff/outcome.json) | r1-20261107-135300z-imported-replays-I136 | — | 362e8208 / train | Dokončeno | 245851 | 899 | 0 |
+| [20261107T140714967294Z-ede31d37c877](../runs/20261107T140714967294Z-ede31d37c877/outcome.json) | r1-20261107-135300z-imported-replays-I136 | — | 362e8208 / validation | Dokončeno | 88384 | 697 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -51,6 +57,8 @@ Naměřený PnL TRAIN **245851**, EVAL **88384**. Jde o různě dlouhá pevná o
 <!-- train-eval-canonical:end -->
 
 ## Historie a důkazy
+
+- [Souběžný report z remote main před sloučením](archive/20261107-remote-before-train-eval-merge.md); zachován v původním znění.
 
 - [Původní report](archive/20261107-before-train-eval.md); SHA-256 `54066c848cdc132bc8e7b4934e5b879eefe385ea7e5931c53557a6da21736d09`.
 - Všechny další zachované verze jsou v `archive/version-<git-blob>.md`.

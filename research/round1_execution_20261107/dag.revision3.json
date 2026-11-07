@@ -1,0 +1,35 @@
+{
+  "revision": 3,
+  "parent": "dag.revision2.json",
+  "reason": "Explicit user request after completed selection: standalone delivery and one lot10 sizing check, local-only TRAIN. Original results/protocol untouched.",
+  "added_experiment": "F35",
+  "experiment_id": "r1-20261107-135748z-c004-standalone",
+  "nodes": [
+    {
+      "id": "F35.prepare",
+      "depends_on": [
+        "G00.contract",
+        "G01.dataset"
+      ]
+    },
+    {
+      "id": "F35.measure",
+      "depends_on": [
+        "F35.prepare"
+      ]
+    },
+    {
+      "id": "F35.evaluate",
+      "depends_on": [
+        "F35.measure"
+      ]
+    },
+    {
+      "id": "F35.integrate",
+      "depends_on": [
+        "F35.evaluate"
+      ],
+      "scope": "local commit only per latest user instruction"
+    }
+  ]
+}

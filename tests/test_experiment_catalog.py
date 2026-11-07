@@ -32,12 +32,14 @@ class Catalog(unittest.TestCase):
         self.runtime.parent.mkdir(parents=True, exist_ok=True)
         self.runtime.write_text(json.dumps(self.state))
 
-    def run_record(self, run='run-001', status='completed', final=False, pnl=12):
+    def run_record(self, run='run-001', status='completed', final=False, pnl=12, attribution=None):
         directory = self.root / 'experiments/runs' / run
         directory.mkdir(parents=True)
         request = {'hypothesis': {'id': self.identifier}, 'final': final,
                    'segment': {'name': 'test' if final else 'train'},
                    'candidate': {'candidate': 'C001', 'dataset': 'a' * 64}}
+        if attribution:
+            request['attribution'] = attribution
         (directory / 'request.json').write_text(json.dumps(request))
         if final:
             (directory / 'outcome.json').write_text('DO NOT OPEN THIS RESERVED RESULT')
@@ -47,6 +49,22 @@ class Catalog(unittest.TestCase):
                 outcome['metrics'] = {'pnl': pnl, 'drawdown_sampled': 3, 'breach_penalty': 0}
             (directory / 'outcome.json').write_text(json.dumps(outcome))
         return directory
+
+    def test_active_registry_drives_navigation_and_rejects_source_drift(self):
+        import hashlib
+        source = self.root / 'strategies/model.py'
+        source.parent.mkdir()
+        source.write_text('source version one\n')
+        registry = {'schema_version':1,'models':[{'id':'incumbent','strategy':'strategies/model.py',
+                    'sha256':hashlib.sha256(source.read_bytes()).hexdigest(),
+                    'role':'baseline','purpose':'Compare new work against this frozen model.'}]}
+        (source.parent/'active.json').write_text(json.dumps(registry))
+        catalog(self.root,write=True)
+        self.assertIn('[incumbent](../strategies/model.py)', self.index.read_text())
+        self.assertEqual(catalog(self.root),[])
+        source.write_text('source version two\n')
+        with self.assertRaisesRegex(ValueError,'identity changed'):
+            catalog(self.root)
 
     def test_check_is_read_only_and_write_is_repeatable_preserving_prose(self):
         before = self.index.read_text(), self.report.read_text()
@@ -135,6 +153,18 @@ class Catalog(unittest.TestCase):
         catalog(self.root, write=True)
         self.assertIn('Nový pokus', self.index.read_text())
         self.assertIn(BEGIN, new.read_text())
+
+    def test_backfilled_and_recorded_attribution_reach_both_views(self):
+        (self.root / 'experiments/attribution.json').write_text(json.dumps({self.identifier: [
+            {'member': 'Ann', 'model': 'gpt-x', 'reasoning_effort': 'high', 'confidence': 'guess', 'source': 'commits'}]}))
+        self.run_record(attribution={'member': 'Bob', 'model': 'claude-opus-5-5', 'reasoning_effort': 'max'})
+        self.run_record('run-002')
+        catalog(self.root, write=True)
+        index, report = self.index.read_text(), self.report.read_text()
+        self.assertIn('Ann · gpt-x · high (odhad); Bob · claude-opus-5-5 · max', index)
+        self.assertIn('[attribution.json](../attribution.json): commits', report)
+        self.assertIn('| C001 | Bob · claude-opus-5-5 · max |', report)
+        self.assertIn('| C001 | — |', report)
 
     def test_manual_index_fragments_are_rejected(self):
         (self.report.parent / 'index-row.md').write_text('| planned | not run |\n')

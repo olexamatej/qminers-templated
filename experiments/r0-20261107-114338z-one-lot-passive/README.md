@@ -5,12 +5,14 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
+Kdo / model / reasoning effort: neuvedeno.
+
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-| Běh | Kandidát | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
-| --- | --- | --- | --- | ---: | ---: | ---: |
-| [20261107T140411262027Z-ee1c4fca6bda](../runs/20261107T140411262027Z-ee1c4fca6bda/outcome.json) | r1-20261107-135300z-imported-replays-I043 | 362e8208 / train | Dokončeno | 1021 | 2323 | 0 |
-| [20261107T140439895482Z-2404fa68a870](../runs/20261107T140439895482Z-2404fa68a870/outcome.json) | r1-20261107-135300z-imported-replays-I043 | 362e8208 / validation | Dokončeno | 2454 | 549 | 0 |
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T140411262027Z-ee1c4fca6bda](../runs/20261107T140411262027Z-ee1c4fca6bda/outcome.json) | r1-20261107-135300z-imported-replays-I043 | — | 362e8208 / train | Dokončeno | 1021 | 2323 | 0 |
+| [20261107T140439895482Z-2404fa68a870](../runs/20261107T140439895482Z-2404fa68a870/outcome.json) | r1-20261107-135300z-imported-replays-I043 | — | 362e8208 / validation | Dokončeno | 2454 | 549 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -51,6 +53,8 @@ Naměřený PnL TRAIN **6829**, EVAL **2454**. Jde o různě dlouhá pevná okna
 <!-- train-eval-canonical:end -->
 
 ## Historie a důkazy
+
+- [Souběžný report z remote main před sloučením](archive/20261107-remote-before-train-eval-merge.md); zachován v původním znění.
 
 - [Původní report](archive/20261107-before-train-eval.md); SHA-256 `3be79d1a93003b4c0b9e2d3b792285c6a0b21cad9b1b4c451eb3c8ab6db12a67`.
 - Všechny další zachované verze jsou v `archive/version-<git-blob>.md`.

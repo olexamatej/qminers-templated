@@ -42,6 +42,8 @@ Naměřený PnL TRAIN **1077**, EVAL **155**. Jde o různě dlouhá pevná okna;
 
 ## Historie a důkazy
 
+- [Souběžný report z remote main před sloučením](archive/20261107-remote-before-train-eval-merge.md); zachován v původním znění.
+
 - [Původní report včetně původních tvrzení](archive/20261107-before-alignment.md).
 - SHA-256 archivovaných bajtů: `552968150536cff145aee09ce2316d1bd2815eba23e05a21fe8896e5efc2da73`.
 - Relativní odkazy uvnitř nezměněného archivu jsou původní a vyhodnocují se vůči původnímu adresáři experimentu, nikoli `archive/`.
@@ -51,6 +53,8 @@ Naměřený PnL TRAIN **1077**, EVAL **155**. Jde o různě dlouhá pevná okna;
 ## Aktuální stav a uložené běhy
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Kdo / model / reasoning effort: Dominik Huml · gpt-6.1-sol · high. Zpětně doplněno v [attribution.json](../attribution.json): Codex delegates recorded in research/round1_execution_20261107/delegations.*.json.
 
 Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_20261107/runtime.json).
 
@@ -63,11 +67,11 @@ Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_2
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
-| Běh | Kandidát | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
-| --- | --- | --- | --- | ---: | ---: | ---: |
-| [20261107T125520781258Z-7582baa6c91c](../runs/20261107T125520781258Z-7582baa6c91c/outcome.json) | r1-20261107-121500z-t21-C001 | 362e8208 / train | Dokončeno | 1077 | 644 | 0 |
-| [20261107T132921276844Z-dd5cc10d31bd](../runs/20261107T132921276844Z-dd5cc10d31bd/outcome.json) | r1-20261107-132300z-alignment-A011 | 362e8208 / train | Dokončeno | 1077 | 644 | 0 |
-| [20261107T134820827801Z-cb929f332f09](../runs/20261107T134820827801Z-cb929f332f09/outcome.json) | r1-20261107-132300z-alignment-A011 | 362e8208 / validation | Dokončeno | 155 | 300 | 0 |
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T125520781258Z-7582baa6c91c](../runs/20261107T125520781258Z-7582baa6c91c/outcome.json) | r1-20261107-121500z-t21-C001 | — | 362e8208 / train | Dokončeno | 1077 | 644 | 0 |
+| [20261107T132921276844Z-dd5cc10d31bd](../runs/20261107T132921276844Z-dd5cc10d31bd/outcome.json) | r1-20261107-132300z-alignment-A011 | — | 362e8208 / train | Dokončeno | 1077 | 644 | 0 |
+| [20261107T134820827801Z-cb929f332f09](../runs/20261107T134820827801Z-cb929f332f09/outcome.json) | r1-20261107-132300z-alignment-A011 | — | 362e8208 / validation | Dokončeno | 155 | 300 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->

@@ -1,0 +1,50 @@
+{
+  "window": "train",
+  "baseline": "/tmp/qminers-r0-20261107-115622z-cost-gated-ioc/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121149-2ecf5cf9df",
+  "candidate": "/tmp/qminers-r0-20261107-115622z-cost-gated-ioc/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e",
+  "comparison": {
+    "baseline": {
+      "fills": 0,
+      "traded_volume": 0,
+      "inventory": 0,
+      "cash": 0.0,
+      "mark_price": 9985.0,
+      "breach_penalty": 0.0,
+      "pnl": 0.0,
+      "pnl_se": 0.0,
+      "abs_inventory_q50": 0,
+      "abs_inventory_q68": 0,
+      "abs_inventory_q95": 0,
+      "abs_inventory_q997": 0,
+      "runtime_s": 28.499088003001816,
+      "sampled_max_drawdown": 0.0,
+      "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+      "sample_intervals_s": [
+        0.944767,
+        1.0
+      ]
+    },
+    "candidate": {
+      "fills": 0,
+      "traded_volume": 0,
+      "inventory": 0,
+      "cash": 0.0,
+      "mark_price": 9985.0,
+      "breach_penalty": 0.0,
+      "pnl": 0.0,
+      "pnl_se": 0.0,
+      "abs_inventory_q50": 0,
+      "abs_inventory_q68": 0,
+      "abs_inventory_q95": 0,
+      "abs_inventory_q997": 0,
+      "runtime_s": 49.62002799700349,
+      "sampled_max_drawdown": 0.0,
+      "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+      "sample_intervals_s": [
+        0.944767,
+        1.0
+      ]
+    },
+    "delta_pnl": 0.0
+  }
+}

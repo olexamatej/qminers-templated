@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "models": [
+    {
+      "id": "hb5",
+      "strategy": "strategies/hybrid_mm_hb5.py",
+      "sha256": "f2747b98c75305e9d73efcecb9fdb62bce862259ee73be3e5bfa43cc7609bd58",
+      "role": "baseline",
+      "purpose": "Odeslaný incumbent, nezměněná obchodní politika."
+    },
+    {
+      "id": "v",
+      "strategy": "experiments/r1-20261107-175800z-walk-forward-baselines/v.py",
+      "sha256": "b13304c7cc0637cb35f8f2b87a3aa138025b04658826483c5bbf106c1f3cc078",
+      "role": "ablation",
+      "purpose": "HB5 bez ENTRY; odděluje pojistky od ENTRY."
+    },
+    {
+      "id": "g",
+      "strategy": "experiments/r1-20261107-151500z-take-replace/strategy.py",
+      "sha256": "789af5578a7263c87ea8512d464797de083825e2d17347ae8a1eb5aeee5cd85d",
+      "role": "ablation",
+      "purpose": "Základní take-replace."
+    },
+    {
+      "id": "hb1",
+      "strategy": "strategies/hybrid_market_maker.py",
+      "sha256": "02e34839cabde43c5d5984b17df5c84852a47a79201d1c01a8bf8018313d951e",
+      "role": "control",
+      "purpose": "Pasivní forecast kontrola."
+    },
+    {
+      "id": "queue-mm",
+      "strategy": "experiments/r1-20261107-130600z-queue-mm/strategy.py",
+      "sha256": "ecc3087c6b9841e1ea6b4eefa577628ab1f152413f3ee6c7b85e3072a7ad1e84",
+      "role": "fallback",
+      "purpose": "Maker bez HB forecastu."
+    }
+  ]
+}

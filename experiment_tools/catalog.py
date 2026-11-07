@@ -5,6 +5,8 @@ import os.path
 from pathlib import Path
 import re
 
+from .models import Attribution, BackfilledAttribution
+
 BEGIN = '<!-- experiment-catalog:begin -->'
 END = '<!-- experiment-catalog:end -->'
 PHASES = (('prepare', 'Příprava'), ('measure', 'Měření'),
@@ -29,14 +31,38 @@ def link(path, label, parent):
     return f'[{cell(label)}]({os.path.relpath(path, parent)})'
 
 
-def block(text, generated):
-    if BEGIN in text or END in text:
-        if text.count(BEGIN) != 1 or text.count(END) != 1 or text.index(BEGIN) > text.index(END):
+def block(text, generated, begin=BEGIN, end=END):
+    if begin in text or end in text:
+        if text.count(begin) != 1 or text.count(end) != 1 or text.index(begin) > text.index(end):
             raise ValueError('Invalid catalog markers')
-        start, end = text.index(BEGIN), text.index(END) + len(END)
-        return text[:start] + generated + text[end:]
+        start, stop = text.index(begin), text.index(end) + len(end)
+        return text[:start] + generated + text[stop:]
     heading, newline, rest = text.partition('\n')
     return heading + newline + '\n' + generated + '\n' + rest
+
+
+def active_models(root, parent):
+    """One manifest owns the shortlist; generated navigation checks its source identity."""
+    from .store import digest, relative_file
+    path = root / 'strategies/active.json'
+    if not path.exists():
+        return None
+    manifest = read(path)
+    if manifest['schema_version'] != 1:
+        raise ValueError('Unsupported active model registry version')
+    lines = ['<!-- active-models:begin -->', '## Aktivní modely', '',
+             'Generováno z `strategies/active.json`; modely jsou reference, nikoli nové tvrzení o vítězi.', '',
+             '| Model | Role | Použití |', '| --- | --- | --- |']
+    seen = set()
+    for model in manifest['models']:
+        source = relative_file(root, model['strategy'])
+        if model['id'] in seen or digest(source) != model['sha256']:
+            raise ValueError(f'Active model identity changed: {model["id"]}; review its registry entry')
+        seen.add(model['id'])
+        lines.append('| ' + ' | '.join((link(source, model['id'], parent), cell(model['role']),
+                                        cell(model['purpose']))) + ' |')
+    lines.append('<!-- active-models:end -->')
+    return '\n'.join(lines)
 
 
 def runs_by_experiment(root):
@@ -53,6 +79,28 @@ def runs_by_experiment(root):
         outcome = read(path) if path.exists() else {'status': 'unfinished'}
         result.setdefault(identifier, []).append((directory, request, outcome))
     return result
+
+
+def attributions(root, runs):
+    """Per experiment: backfilled entries, then every distinct attribution its runs recorded."""
+    path = root / 'experiments/attribution.json'
+    backfill = read(path) if path.exists() else {}
+    result = {identifier: [BackfilledAttribution.model_validate(e) for e in entries]
+              for identifier, entries in backfill.items()}
+    for identifier, experiment_runs in runs.items():
+        for _, request, _ in experiment_runs:
+            if request.get('attribution'):
+                result.setdefault(identifier, []).append(Attribution.model_validate(request['attribution']))
+    return result
+
+
+def who(attribution):
+    label = f'{attribution.member} · {attribution.model} · {attribution.reasoning_effort}'
+    return label + (' (odhad)' if getattr(attribution, 'confidence', None) == 'guess' else '')
+
+
+def who_cell(entries):
+    return cell('; '.join(dict.fromkeys(who(e) for e in entries)) or 'neuvedeno')
 
 
 def campaigns(root):
@@ -92,9 +140,16 @@ def phase_cell(root, node, parent):
     return label
 
 
-def render_report(root, report, campaign, runs):
+def render_report(root, report, campaign, runs, attributed):
     lines = [BEGIN, '## Aktuální stav a uložené běhy', '',
-             'Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.', '']
+             'Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.', '',
+             f'Kdo / model / reasoning effort: {who_cell(attributed)}.']
+    backfilled = [e for e in attributed if isinstance(e, BackfilledAttribution)]
+    if backfilled:
+        sources = '; '.join(dict.fromkeys(e.source for e in backfilled))
+        lines[-1] += (f' Zpětně doplněno v {link(root / "experiments/attribution.json", "attribution.json", report.parent)}'
+                      f': {cell(sources)}.')
+    lines.append('')
     if campaign:
         path, code, nodes = campaign
         lines += [f'Stav práce přebíráme z {link(path, "evidence kampaně", report.parent)}.', '',
@@ -105,15 +160,18 @@ def render_report(root, report, campaign, runs):
     else:
         lines += ['Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.', '']
     if runs:
-        lines += ['| Běh | Kandidát | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |',
-                  '| --- | --- | --- | --- | ---: | ---: | ---: |']
+        lines += ['| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |',
+                  '| --- | --- | --- | --- | --- | ---: | ---: | ---: |']
         for directory, request, outcome in runs:
             metrics = (outcome.get('metrics') or {}) if outcome['status'] == 'completed' else {}
             status = {'completed': 'Dokončeno', 'failed': 'Selhalo', 'unfinished': 'Nedokončeno'}.get(
                 outcome['status'], outcome['status'])
             target = directory / ('outcome.json' if (directory / 'outcome.json').exists() else 'request.json')
+            recorded = [Attribution.model_validate(request['attribution'])] if request.get('attribution') else []
             values = [link(target, directory.name, report.parent), cell(request['candidate']['candidate']),
-                      cell(request['candidate']['dataset'][:8] + ' / ' + request['segment']['name']), status]
+                      who_cell(recorded) if recorded else '—',
+                      cell(request['candidate']['dataset'][:8] + ' / ' + request['segment']['name'] +
+                           (' / walk-forward' if request.get('evaluation') else '')), status]
             values += [f'{metrics[key]:g}' if key in metrics else '—'
                        for key in ('pnl', 'drawdown_sampled', 'breach_penalty')]
             lines.append('| ' + ' | '.join(values) + ' |')
@@ -128,20 +186,21 @@ def render_report(root, report, campaign, runs):
 def catalog(root, write=False):
     root = Path(root)
     ownership, runs = campaigns(root), runs_by_experiment(root)
+    attributed = attributions(root, runs)
     reports = sorted((root / 'experiments').glob('*/README.md'))
     fragments = list((root / 'experiments').glob('*/index-row.md'))
     if fragments:
         raise ValueError('Remove obsolete index-row.md files; run python experiment.py catalog --write')
     known = {p.parent.name for p in reports}
-    missing = (set(ownership) | set(runs)) - known
+    missing = (set(ownership) | set(runs) | set(attributed)) - known
     if missing:
         raise ValueError(f'Missing experiment reports: {", ".join(sorted(missing))}')
     index = root / 'experiments/README.md'
     lines = [BEGIN, '## Přehled experimentů', '',
              'Generováno z evidence kampaní a uložených běhů. '
              'Odkaz na report obsahuje všechny dostupné vývojové běhy a jejich výsledky.', '',
-             '| Report | Příprava | Měření | Vyhodnocení | Začlenění | Běhy runneru |',
-             '| --- | --- | --- | --- | --- | ---: |']
+             '| Report | Příprava | Měření | Vyhodnocení | Začlenění | Kdo / model / effort | Běhy runneru |',
+             '| --- | --- | --- | --- | --- | --- | ---: |']
     updates = {}
     for report in reports:
         identifier = report.parent.name
@@ -155,13 +214,18 @@ def catalog(root, write=False):
             phases = [phase_cell(root, nodes.get(f'{code}.{phase}', {}), index.parent) for phase, _ in PHASES]
         else:
             phases = ['Mimo kampaň', 'Viz report', 'Viz report', 'Viz report']
-        lines.append('| ' + ' | '.join([link(report, title, index.parent), *phases, str(len(experiment_runs))]) + ' |')
-        generated = render_report(root, report, campaign, experiment_runs)
+        entries = attributed.get(identifier, [])
+        lines.append('| ' + ' | '.join([link(report, title, index.parent), *phases, who_cell(entries),
+                                        str(len(experiment_runs))]) + ' |')
+        generated = render_report(root, report, campaign, experiment_runs, entries)
         # Remove the obsolete live status fields, not historical results or claims.
         cleaned = OLD_STATUS.sub('', original)
         updates[report] = block(cleaned, generated).rstrip() + '\n'
     lines += [END]
     updates[index] = block(index.read_text(), '\n'.join(lines))
+    active = active_models(root, index.parent)
+    if active:
+        updates[index] = block(updates[index], active, '<!-- active-models:begin -->', '<!-- active-models:end -->')
     stale = [str(path.relative_to(root)) for path, text in updates.items() if path.read_text() != text]
     if write:
         for path, text in updates.items():

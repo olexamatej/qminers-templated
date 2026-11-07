@@ -5,12 +5,15 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
+Kdo / model / reasoning effort: Padias · claude-opus-5-5 · high. Zpětně doplněno v [attribution.json](../attribution.json): Claude Code session a02e3843 on Padias machine: run worktrees in its scratchpad, transcript logs model and effort per reply.
+
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-| Běh | Kandidát | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
-| --- | --- | --- | --- | ---: | ---: | ---: |
-| [20261107T140610177789Z-a1d8fb63dc6f](../runs/20261107T140610177789Z-a1d8fb63dc6f/outcome.json) | r1-20261107-135300z-imported-replays-I135 | 362e8208 / train | Dokončeno | 243941 | 899 | 0 |
-| [20261107T140702101279Z-cb8e23d04914](../runs/20261107T140702101279Z-cb8e23d04914/outcome.json) | r1-20261107-135300z-imported-replays-I135 | 362e8208 / validation | Dokončeno | 88099 | 705 | 0 |
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T131437534663Z-c8ec63bff493](../runs/20261107T131437534663Z-c8ec63bff493/outcome.json) | r1-20261107-131000z-improve-ablation-I0 | — | 362e8208 / train | Dokončeno | 243941 | 899 | 0 |
+| [20261107T140610177789Z-a1d8fb63dc6f](../runs/20261107T140610177789Z-a1d8fb63dc6f/outcome.json) | r1-20261107-135300z-imported-replays-I135 | — | 362e8208 / train | Dokončeno | 243941 | 899 | 0 |
+| [20261107T140702101279Z-cb8e23d04914](../runs/20261107T140702101279Z-cb8e23d04914/outcome.json) | r1-20261107-135300z-imported-replays-I135 | — | 362e8208 / validation | Dokončeno | 88099 | 705 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -51,6 +54,8 @@ Naměřený PnL TRAIN **243941**, EVAL **88099**. Jde o různě dlouhá pevná o
 <!-- train-eval-canonical:end -->
 
 ## Historie a důkazy
+
+- [Souběžný report z remote main před sloučením](archive/20261107-remote-before-train-eval-merge.md); zachován v původním znění.
 
 - [Původní report](archive/20261107-before-train-eval.md); SHA-256 `85b26e35619ad378c2538ee30a6068d0814781d5fbd93cedb056cd28f31f9f12`.
 - Všechny další zachované verze jsou v `archive/version-<git-blob>.md`.

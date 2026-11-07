@@ -1,0 +1,11 @@
+{
+  "based_on_runs": [],
+  "change_reason": null,
+  "claim": "Under the runner protocol on the locked Round 1 split, HB2 (HB1 plus a cubic forecast shift, FAIR_K3=0.4) and HB3 (HB2 plus next-level order-count features, 28-feature forecast) each earn more than HB1 on train and on validation, ordered HB1 < HB2 < HB3, with penalty below 0.5% of PnL and sampled drawdown at most 2 000.",
+  "created_utc": "2026-11-07T15:49:07.201137+00:00",
+  "id": "r1-20261107-154801z-hybrid-mm-hb23",
+  "parent": null,
+  "rationale": "LufyCZ's 5-fold chronological CV over the whole public tape (hybrid-mm report, phase 2) found HB1 559 707 < HB2 568 480 < HB3 578 080 with 5/5 folds won at each step. That CV and the full-tape runs sit outside the runner and use the reserved test segment, so they cannot be registered. This experiment re-measures the same two frozen strategy files as registered runs on train then validation, so they have run records and curves. Parent: r1-20261107-135000z-hybrid-mm. NOT pre-registered: written after the CV result was known. HB2 and HB3 forecast coefficients are fitted on ALL public Round 1 events (validation and test included), so these runs are in-sample for the forecast and are a replication check, not out-of-sample evidence.",
+  "revision": 1,
+  "success_criterion": "On train, PnL(HB3) > PnL(HB2) > PnL(HB1 = 336 372, run 20261107T142403953122Z-d32531a7d8ae); on validation, PnL(HB3) > PnL(HB2) > PnL(HB1 = 114 846, run 20261107T142514032633Z-9c5402b9a684); penalty < 0.5% of PnL and sampled drawdown <= 2 000 on every run. A pass shows the CV ordering survives the runner protocol; it does not show out-of-sample skill because the forecast was fitted on these segments. Any other ordering refutes the CV ordering for the runner path."
+}

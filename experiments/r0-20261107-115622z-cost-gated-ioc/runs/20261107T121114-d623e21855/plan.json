@@ -1,0 +1,23 @@
+{
+  "data": {
+    "schema_version": 1,
+    "path": "/tmp/qminers-r0-20261107-115622z-cost-gated-ioc/experiments/r0-20261107-115622z-cost-gated-ioc/fixtures/round-trip.csv",
+    "origin": "authored synthetic round trip",
+    "round": "playground",
+    "archive_sha256": null,
+    "csv_sha256": "0c581ea085e1271ba678f0a8169b4088c49a2c4f039f7226bff71b11e6f77dd1",
+    "row_count": 5,
+    "first_us": 0,
+    "last_us": 300000,
+    "units": "microseconds",
+    "access": "development; aggregate inspection already disclosed; not private holdout"
+  },
+  "windows": {
+    "smoke": {
+      "start_us": 0,
+      "end_us": 300000,
+      "reserved": false
+    }
+  },
+  "endpoint": "isolated prefix inclusive E; standard engine EOF pending drain"
+}

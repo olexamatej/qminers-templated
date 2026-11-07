@@ -5,11 +5,13 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
+Kdo / model / reasoning effort: neuvedeno.
+
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-| Běh | Kandidát | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
-| --- | --- | --- | --- | ---: | ---: | ---: |
-| [20261107T140411326649Z-a93b6df199ed](../runs/20261107T140411326649Z-a93b6df199ed/outcome.json) | r1-20261107-135300z-imported-replays-I140 | 362e8208 / train | Selhalo | — | — | — |
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T140411326649Z-a93b6df199ed](../runs/20261107T140411326649Z-a93b6df199ed/outcome.json) | r1-20261107-135300z-imported-replays-I140 | — | 362e8208 / train | Selhalo | — | — | — |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -54,6 +56,8 @@ EVAL: EVAL not run because canonical TRAIN was cancelled for task runtime budget
 <!-- train-eval-canonical:end -->
 
 ## Historie a důkazy
+
+- [Souběžný report z remote main před sloučením](archive/20261107-remote-before-train-eval-merge.md); zachován v původním znění.
 
 - [Původní report](archive/20261107-before-train-eval.md); SHA-256 `80e0f179c145c697a1788cd54c449a69c078b877100185a505ebb698bf7313f0`.
 - Všechny další zachované verze jsou v `archive/version-<git-blob>.md`.

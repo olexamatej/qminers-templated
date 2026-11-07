@@ -1,0 +1,13 @@
+test_observed_markout_and_trade_log_classification (__main__.DiagnosticContracts.test_observed_markout_and_trade_log_classification) ... ok
+test_cancel_latency_reservation_fill_race_and_no_double_count (__main__.QueueContracts.test_cancel_latency_reservation_fill_race_and_no_double_count) ... ok
+test_keep_vs_requote_and_risk_precedence (__main__.QueueContracts.test_keep_vs_requote_and_risk_precedence) ... ok
+test_multiple_own_orders_and_price_reset (__main__.QueueContracts.test_multiple_own_orders_and_price_reset) ... ok
+test_real_fifo_cancel_partial_modify_cutoff (__main__.QueueContracts.test_real_fifo_cancel_partial_modify_cutoff) ... ok
+test_rejection_modify_and_zero_size (__main__.QueueContracts.test_rejection_modify_and_zero_size) ... ok
+test_unfilled_quotes_are_right_censored (__main__.QueueContracts.test_unfilled_quotes_are_right_censored) ... ok
+test_warmup_observes_without_orders (__main__.QueueContracts.test_warmup_observes_without_orders) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.004s
+
+OK

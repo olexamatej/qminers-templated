@@ -1,7 +1,23 @@
 # Experimenty a výsledky
 
+Pro nové pokusy začni [key findings](KEY_FINDINGS.cs.md) a [výchozí walk-forward evaluací](WALK_FORWARD.cs.md). Přesné aktivní modely jsou v [active.json](../strategies/active.json).
+
+<!-- active-models:begin -->
+## Aktivní modely
+
+Generováno z `strategies/active.json`; modely jsou reference, nikoli nové tvrzení o vítězi.
+
+| Model | Role | Použití |
+| --- | --- | --- |
+| [hb5](../strategies/hybrid_mm_hb5.py) | baseline | Odeslaný incumbent, nezměněná obchodní politika. |
+| [v](r1-20261107-175800z-walk-forward-baselines/v.py) | ablation | HB5 bez ENTRY; odděluje pojistky od ENTRY. |
+| [g](r1-20261107-151500z-take-replace/strategy.py) | ablation | Základní take-replace. |
+| [hb1](../strategies/hybrid_market_maker.py) | control | Pasivní forecast kontrola. |
+| [queue-mm](r1-20261107-130600z-queue-mm/strategy.py) | fallback | Maker bez HB forecastu. |
+<!-- active-models:end -->
+
 <!-- canonical-train-eval:pointer -->
-Aktuální jednotné TRAIN → EVAL výsledky všech 78 ID: [společný přehled](../research/train_eval_20261107/README.md) a [strojová evidence](../research/train_eval_20261107/results.json). Historické katalogové tabulky níže zahrnují také starší pokusy.
+Historické TRAIN → EVAL výsledky 78 ID, odlišný protokol než nový walk-forward: [společný přehled](../research/train_eval_20261107/README.md) a [strojová evidence](../research/train_eval_20261107/results.json). Historické katalogové tabulky níže zahrnují také starší pokusy.
 <!-- canonical-train-eval:pointer:end -->
 
 Tady najdeš, co jsme zkoušeli, co vyšlo a co zatím čeká na měření. Každý pokus má vlastní report s postupem, kódem a výsledky.
@@ -9,6 +25,8 @@ Tady najdeš, co jsme zkoušeli, co vyšlo a co zatím čeká na měření. Kaž
 ## Jak číst výsledky
 
 Aktuální stav práce a všechny uložené běhy jsou v generovaném přehledu níže a na začátku jednotlivých reportů. Čísla pocházejí přímo z runneru, stav práce z existující evidence kampaně. Přehled nevybírá vítěze a nečte výsledky testovací rezervy.
+
+Každý pokus uvádí **člena týmu, model a reasoning effort**. Nové běhy je mají v `request.json`, runner je sám zjistí ze session Claude Code/Codex ([detekce a přepsání](WORKFLOW.cs.md#kdo-a-jakým-modelem)). Starší pokusy mají hodnoty zpětně odvozené z commitů a evidence v [attribution.json](attribution.json); co odvodit nešlo, je `unknown`.
 
 Před srovnáváním použij `experiment.py compare`: různé limity pozice, velikosti objednávek nebo podmínky běhu mohou vysvětlit rozdíl v zisku. Úspěšné testy kódu nejsou důkazem ziskovosti. Výsledek na trénovacích datech není ověření na nových datech.
 
@@ -26,92 +44,118 @@ Dokud je test uzavřený, nespouštěj cenovou analýzu ani strategii přes cel�
 
 [Dosavadní přehled trhu a kontrola rozdělení 120/40/40 minut](r1-20261107-122600z-overview-splits/README.md) doporučují rozdělení ponechat. Analýza neotevřela rezervované části dat.
 
+**Upozornění na otevřenou rezervu:** pokus [queue-mm](r1-20261107-130600z-queue-mm/README.md) vznikl mimo tento workflow. Spustil své varianty, původní i současný `InventoryMarketMaker` a no-trade na ověřovací i testovací části Round 1 a čtyřikrát přes celý soubor (12:31–13:00 UTC, mimo runner). Pro tyto strategie test už není neviděný. Podrobný seznam běhů je v reportu.
+
+<details>
+<summary>Historický katalog a všechny experimenty</summary>
+
 <!-- experiment-catalog:begin -->
 ## Přehled experimentů
 
 Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje všechny dostupné vývojové běhy a jejich výsledky.
 
-| Report | Příprava | Měření | Vyhodnocení | Začlenění | Běhy runneru |
-| --- | --- | --- | --- | --- | ---: |
-| [průchod evidencí bez obchodování](r0-20261107-112900z-tracker-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 5 |
-| [Lifecycle a konzervativní rezervace](r0-20261107-114016z-order-lifecycle/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 2 |
-| [r0-20261107-114016z-validation-harness](r0-20261107-114016z-validation-harness/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 12 |
-| [Standard L1 OFI](r0-20261107-114338z-l1-ofi/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 30 |
-| [Market-market signed flow](r0-20261107-114338z-market-trade-flow/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 21 |
-| [One-lot passive maker](r0-20261107-114338z-one-lot-passive/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 2 |
-| [Passive inventory participation skew](r0-20261107-114338z-passive-inventory-skew/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 4 |
-| [QI filter](r0-20261107-114338z-qi-withdrawal/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 2 |
-| [r0-20261107-114421z-queue-conditioned-cancel](r0-20261107-114421z-queue-conditioned-cancel/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 4 |
-| [r0-20261107-114421z-queue-persistence](r0-20261107-114421z-queue-persistence/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 4 |
-| [r0-20261107-115523z-inventory-participation](r0-20261107-115523z-inventory-participation/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 4 |
-| [r0-20261107-115523z-inventory-price-skew](r0-20261107-115523z-inventory-price-skew/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 2 |
-| [r0-20261107-115523z-risk-ioc-valve](r0-20261107-115523z-risk-ioc-valve/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 2 |
-| [r0-20261107-115523z-size-robustness](r0-20261107-115523z-size-robustness/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [Cost-gated IOC](r0-20261107-115622z-cost-gated-ioc/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 4 |
-| [Small spatial/temporal LOB predictor](r0-20261107-120000z-deeplob-lite/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [Exposure-calibrated GLFT + L1 OFI](r0-20261107-120000z-glft-event-ofi/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 1 |
-| [Native multi-leg offline basket adapter](r0-20261107-120000z-offline-basket/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [11: GLFT correctness implementation](r0-20261107-121533z-glft-correctness-audit/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [11: executable comparison tooling](r0-20261107-121533z-glft-passive-comparison/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [09: L1 ridge implementation](r0-20261107-121533z-linear-l1-alpha/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [09: explicit multi-level feature implementation](r0-20261107-121533z-mlofi-increment/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [10: QAS alpha price skew implementation](r0-20261107-121533z-qas-alpha-price/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [10: QAS inventory price skew implementation](r0-20261107-121533z-qas-inventory-price/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [r0-20261107-123500z-glft-correctness-audit](r0-20261107-123500z-glft-correctness-audit/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 2 |
-| [r0-20261107-123500z-glft-passive-comparison](r0-20261107-123500z-glft-passive-comparison/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [r0-20261107-123500z-integration-artifacts](r0-20261107-123500z-integration-artifacts/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 4 |
-| [r0-20261107-123500z-linear-l1-alpha](r0-20261107-123500z-linear-l1-alpha/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 2 |
-| [r0-20261107-123500z-mlofi-increment](r0-20261107-123500z-mlofi-increment/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [r0-20261107-123500z-qas-alpha-price](r0-20261107-123500z-qas-alpha-price/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [r0-20261107-123500z-qas-inventory-price](r0-20261107-123500z-qas-inventory-price/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [D01: Původ a identita dat](r1-20261107-121500z-d01/README.md) | [Hotovo](ROUND1_SPLITS.cs.md) | [Hotovo](ROUND1_SPLITS.cs.md) | [Hotovo](ROUND1_SPLITS.cs.md) | [Začleněno](ROUND1_SPLITS.cs.md) | 0 |
-| [D02: Rekonstrukce knihy a bilance objemu](r1-20261107-121500z-d02/README.md) | [Hotovo](r1-20261107-121500z-d02/handoff.json) | [Hotovo](r1-20261107-121500z-d02/summary.json) | [Hotovo](r1-20261107-121500z-d02/summary.json) | [Začleněno](r1-20261107-121500z-d02/summary.json) | 0 |
-| [D03: Časování událostí](r1-20261107-121500z-d03/README.md) | [Hotovo](r1-20261107-121500z-d03/handoff.json) | [Hotovo](r1-20261107-121500z-d03/results.measure.json) | [Hotovo](r1-20261107-121500z-d03/results.measure.json) | [Začleněno](r1-20261107-121500z-d03/results.measure.json) | 0 |
-| [D04: Vkládání, rušení a okamžité příkazy](r1-20261107-121500z-d04/README.md) | [Hotovo](r1-20261107-121500z-d04/handoff.json) | [Hotovo](../research/experiment_alignment_20261107/diagnostics-d04-native/d04-summary.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | 0 |
-| [D05: Rozpětí cen, hloubka knihy a pořadí objednávek](r1-20261107-121500z-d05/README.md) | [Hotovo](r1-20261107-121500z-d05/handoff.json) | [Hotovo](r1-20261107-121500z-d05/results.measure.json) | [Hotovo](r1-20261107-121500z-d05/results.measure.json) | [Začleněno](r1-20261107-121500z-d05/results.measure.json) | 0 |
-| [D06: Volatilita a chování trhu](r1-20261107-121500z-d06/README.md) | [Hotovo](r1-20261107-121500z-d06/handoff.json) | [Hotovo](r1-20261107-121500z-d06/train-analysis.json) | [Hotovo](r1-20261107-121500z-d06/train-analysis.json) | [Začleněno](r1-20261107-121500z-d06/train-analysis.json) | 0 |
-| [D07: Změna ceny po události](r1-20261107-121500z-d07/README.md) | [Hotovo](r1-20261107-121500z-d07/handoff.json) | [Hotovo](../research/experiment_alignment_20261107/diagnostics-results-v3/d07.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | 0 |
-| [D08: Správa objednávek](r1-20261107-121500z-d08/README.md) | [Hotovo](r1-20261107-121500z-d08/handoff.json) | [Hotovo](r1-20261107-121500z-d08/verification.json) | [Hotovo](r1-20261107-121500z-d08/verification.json) | [Začleněno](r1-20261107-121500z-d08/verification.json) | 0 |
-| [R25: Vliv zpoždění příkazů](r1-20261107-121500z-r25/README.md) | [Hotovo](../research/experiment_alignment_20261107/risk-checks/20261107T133411022787Z-a47cb2b24790/plan.json) | [Hotovo](../research/experiment_alignment_20261107/risk-checks/20261107T133411022787Z-a47cb2b24790/r25.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | 0 |
-| [R26: Obnovování objednávek a pořadí ve frontě](r1-20261107-121500z-r26/README.md) | [Hotovo](configs/r1-20261107-121500z-r26-C001.json) | [Hotovo](../research/experiment_alignment_20261107/results.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | 3 |
-| [R27: Velikost objednávek](r1-20261107-121500z-r27/README.md) | [Hotovo](configs/r1-20261107-121500z-r27-C001.json) | [Hotovo](../research/experiment_alignment_20261107/results.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | 3 |
-| [R28: Limit otevřené pozice](r1-20261107-121500z-r28/README.md) | [Hotovo](configs/r1-20261107-121500z-r28-C001.json) | [Hotovo](../research/experiment_alignment_20261107/results.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | 3 |
-| [R29: Odolnost výsledku vůči nákladům](r1-20261107-121500z-r29/README.md) | [Hotovo](r1-20261107-121500z-r29/handoff.json) | [Hotovo](../research/experiment_alignment_20261107/trading-diagnostics/index.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | 0 |
-| [R30: Stabilita výsledku v čase](r1-20261107-121500z-r30/README.md) | [Hotovo](r1-20261107-121500z-r30/handoff.json) | [Hotovo](../research/experiment_alignment_20261107/trading-diagnostics/index.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | 0 |
-| [R31: Srovnání s náhodným filtrem](r1-20261107-121500z-r31/README.md) | [Hotovo](r1-20261107-121500z-r31/handoff.prepare.json) | [Hotovo](../research/experiment_alignment_20261107/results.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | 8 |
-| [R32: Přínos jednotlivých částí strategie](r1-20261107-121500z-r32/README.md) | [Hotovo](../research/experiment_alignment_20261107/risk-checks/20261107T133411022787Z-a47cb2b24790/plan.json) | [Hotovo](../research/experiment_alignment_20261107/risk-checks/20261107T133411022787Z-a47cb2b24790/r32-v2.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | 0 |
-| [S09: Poměr objemů na nejlepších cenách](r1-20261107-121500z-s09/README.md) | [Hotovo](r1-20261107-121500z-s09/handoff.json) | [Hotovo](r1-20261107-121500z-s09/analysis-result.json) | [Hotovo](r1-20261107-121500z-s09/analysis-result.json) | [Začleněno](r1-20261107-121500z-s09/analysis-result.json) | 0 |
-| [S10: Poměr objemů na více cenách](r1-20261107-121500z-s10/README.md) | [Hotovo](r1-20261107-121500z-s10/handoff.json) | [Hotovo](../research/experiment_alignment_20261107/diagnostics-results-v3/s10.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | 0 |
-| [S11: Změny nabídky a poptávky v knize (OFI)](r1-20261107-121500z-s11/README.md) | [Hotovo](r1-20261107-121500z-s11/handoff.json) | [Hotovo](r1-20261107-121500z-s11/analysis-d02-train-v1.json) | [Hotovo](r1-20261107-121500z-s11/analysis-d02-train-v1.json) | [Začleněno](r1-20261107-121500z-s11/analysis-d02-train-v1.json) | 0 |
-| [S12: Objem nákupů a prodejů beroucích likviditu](r1-20261107-121500z-s12/README.md) | [Hotovo](r1-20261107-121500z-s12/handoff.json) | [Hotovo](../research/experiment_alignment_20261107/diagnostics-results-v3/s12.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | 0 |
-| [S13: Pokračování cenového pohybu](r1-20261107-121500z-s13/README.md) | [Hotovo](r1-20261107-121500z-s13/handoff.json) | [Hotovo](r1-20261107-121500z-s13/train-analysis.json) | [Hotovo](r1-20261107-121500z-s13/train-analysis.json) | [Začleněno](r1-20261107-121500z-s13/train-analysis.json) | 0 |
-| [S14: Návrat ceny k průměru](r1-20261107-121500z-s14/README.md) | [Hotovo](r1-20261107-121500z-s14/handoff.json) | [Hotovo](../research/experiment_alignment_20261107/diagnostics-results-v3/s14.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | 0 |
-| [S15: Úbytek likvidity](r1-20261107-121500z-s15/README.md) | [Hotovo](r1-20261107-121500z-s15/handoff.json) | [Hotovo](../research/experiment_alignment_20261107/diagnostics-results-v3/s15.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | 0 |
-| [S16: Závislost signálu na chování trhu](r1-20261107-121500z-s16/README.md) | [Hotovo](r1-20261107-121500z-s16/handoff.json) | [Hotovo](../research/experiment_alignment_20261107/diagnostics-results-v3/s16.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | 0 |
-| [T17: Strategie bez obchodů](r1-20261107-121500z-t17/README.md) | [Hotovo](r1-20261107-121500z-t17/handoff.json) | [Hotovo](../research/experiment_alignment_20261107/results.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | 2 |
-| [T18: Základní pasivní kotování](r1-20261107-121500z-t18/README.md) | [Hotovo](r1-20261107-121500z-t18/handoff.adapter.json) | [Hotovo](../research/experiment_alignment_20261107/results.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | 3 |
-| [T19: Kotování dál od nejlepší ceny](r1-20261107-121500z-t19/README.md) | [Hotovo](configs/r1-20261107-121500z-t19-C001.json) | [Hotovo](../research/experiment_alignment_20261107/results.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | 3 |
-| [T20: Posun kotací podle otevřené pozice](r1-20261107-121500z-t20/README.md) | [Hotovo](r1-20261107-121500z-t20/handoff.prepare.json) | [Hotovo](../research/experiment_alignment_20261107/results.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | 4 |
-| [T21: Filtrování kotací podle poměru objemů](r1-20261107-121500z-t21/README.md) | [Hotovo](r1-20261107-121500z-t21/handoff.prepare.json) | [Hotovo](../research/experiment_alignment_20261107/results.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | 3 |
-| [T22: Filtrování kotací podle OFI](r1-20261107-121500z-t22/README.md) | [Hotovo](r1-20261107-121500z-t22/handoff.prepare.json) | [Hotovo](../research/experiment_alignment_20261107/results.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | 3 |
-| [T23: Obchodování ve směru cenového pohybu](r1-20261107-121500z-t23/README.md) | [Hotovo](r1-20261107-121500z-t23/handoff.adapter.json) | [Hotovo](../research/experiment_alignment_20261107/results.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | 2 |
-| [T24: Obchodování na návrat ceny](r1-20261107-121500z-t24/README.md) | [Hotovo](r1-20261107-121500z-t24/handoff.adapter.json) | [Hotovo](../research/experiment_alignment_20261107/results.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | 2 |
-| [Round 1 hindsight PnL bound](r1-20261107-121554z-pnl-bound/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [Executable hindsight benchmark](r1-20261107-122133z-executable-hindsight/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [Round 1: přehled train a posouzení splitů](r1-20261107-122600z-overview-splits/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [Audit týmového InventoryMarketMaker na Round 1 train](r1-20261107-123100z-inventory-mm-audit/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 13 |
-| [market maker using the full inventory budget](r1-20261107-123500z-mm-capacity/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 9 |
-| [Market making s predikcí ceny a kombinace](r1-20261107-125300z-alpha-mm-combos/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 4 |
-| [Kauzální ridge predikce mid z L1/L3 knihy a toku](r1-20261107-125300z-ridge-mid-signal/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [R30M: skutečné fill markouty z replay logů](r1-20261107-125500z-r30m/README.md) | [Hotovo](r1-20261107-125500z-r30m/markout_measure.json) | [Hotovo](../research/experiment_alignment_20261107/trading-diagnostics/index.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | 0 |
-| [Certified maximum-PnL interval](r1-20261107-125829z-certified-pnl/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [Legacy market maker versus current replenishment on Round 1 train](r1-20261107-125907z-legacy-mm/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [Market maker využívající celé pásmo pozice a pořadí ve frontě](r1-20261107-130600z-queue-mm/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 2 |
-| [Přínos zlepšení ceny o tick u InventoryMarketMaker](r1-20261107-131000z-improve-ablation/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 2 |
-| [Ověření C001 a A2 na validation](r1-20261107-131000z-maker-validation-pair/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 0 |
-| [Stažení ohrožené strany zmenšením objednávky místo zrušení](r1-20261107-131000z-modify-shrink-pull/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 2 |
-| [Jednotná reprodukce a audit experimentů](r1-20261107-132300z-alignment/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | 10 |
+| Report | Příprava | Měření | Vyhodnocení | Začlenění | Kdo / model / effort | Běhy runneru |
+| --- | --- | --- | --- | --- | --- | ---: |
+| [průchod evidencí bez obchodování](r0-20261107-112900z-tracker-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Dominik Huml · gpt-6.1-sol · high (odhad) | 5 |
+| [Lifecycle a konzervativní rezervace](r0-20261107-114016z-order-lifecycle/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 2 |
+| [r0-20261107-114016z-validation-harness](r0-20261107-114016z-validation-harness/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 12 |
+| [Standard L1 OFI](r0-20261107-114338z-l1-ofi/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 30 |
+| [Market-market signed flow](r0-20261107-114338z-market-trade-flow/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 21 |
+| [One-lot passive maker](r0-20261107-114338z-one-lot-passive/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 2 |
+| [Passive inventory participation skew](r0-20261107-114338z-passive-inventory-skew/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 4 |
+| [QI filter](r0-20261107-114338z-qi-withdrawal/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 2 |
+| [r0-20261107-114421z-queue-conditioned-cancel](r0-20261107-114421z-queue-conditioned-cancel/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 4 |
+| [r0-20261107-114421z-queue-persistence](r0-20261107-114421z-queue-persistence/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 4 |
+| [r0-20261107-115523z-inventory-participation](r0-20261107-115523z-inventory-participation/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 4 |
+| [r0-20261107-115523z-inventory-price-skew](r0-20261107-115523z-inventory-price-skew/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 2 |
+| [r0-20261107-115523z-risk-ioc-valve](r0-20261107-115523z-risk-ioc-valve/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 2 |
+| [r0-20261107-115523z-size-robustness](r0-20261107-115523z-size-robustness/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Cost-gated IOC](r0-20261107-115622z-cost-gated-ioc/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 4 |
+| [Small spatial/temporal LOB predictor](r0-20261107-120000z-deeplob-lite/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Exposure-calibrated GLFT + L1 OFI](r0-20261107-120000z-glft-event-ofi/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 1 |
+| [Native multi-leg offline basket adapter](r0-20261107-120000z-offline-basket/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [11: GLFT correctness implementation](r0-20261107-121533z-glft-correctness-audit/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [11: executable comparison tooling](r0-20261107-121533z-glft-passive-comparison/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [09: L1 ridge implementation](r0-20261107-121533z-linear-l1-alpha/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [09: explicit multi-level feature implementation](r0-20261107-121533z-mlofi-increment/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [10: QAS alpha price skew implementation](r0-20261107-121533z-qas-alpha-price/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [10: QAS inventory price skew implementation](r0-20261107-121533z-qas-inventory-price/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [r0-20261107-123500z-glft-correctness-audit](r0-20261107-123500z-glft-correctness-audit/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 2 |
+| [r0-20261107-123500z-glft-passive-comparison](r0-20261107-123500z-glft-passive-comparison/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [r0-20261107-123500z-integration-artifacts](r0-20261107-123500z-integration-artifacts/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 4 |
+| [r0-20261107-123500z-linear-l1-alpha](r0-20261107-123500z-linear-l1-alpha/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 2 |
+| [r0-20261107-123500z-mlofi-increment](r0-20261107-123500z-mlofi-increment/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [r0-20261107-123500z-qas-alpha-price](r0-20261107-123500z-qas-alpha-price/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [r0-20261107-123500z-qas-inventory-price](r0-20261107-123500z-qas-inventory-price/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [D01: Původ a identita dat](r1-20261107-121500z-d01/README.md) | [Hotovo](ROUND1_SPLITS.cs.md) | [Hotovo](ROUND1_SPLITS.cs.md) | [Hotovo](ROUND1_SPLITS.cs.md) | [Začleněno](ROUND1_SPLITS.cs.md) | Dominik Huml · gpt-6.1-sol · high (odhad) | 0 |
+| [D02: Rekonstrukce knihy a bilance objemu](r1-20261107-121500z-d02/README.md) | [Hotovo](r1-20261107-121500z-d02/handoff.json) | [Hotovo](r1-20261107-121500z-d02/summary.json) | [Hotovo](r1-20261107-121500z-d02/summary.json) | [Začleněno](r1-20261107-121500z-d02/summary.json) | Dominik Huml · gpt-6.1-sol · high | 0 |
+| [D03: Časování událostí](r1-20261107-121500z-d03/README.md) | [Hotovo](r1-20261107-121500z-d03/handoff.json) | [Hotovo](r1-20261107-121500z-d03/results.measure.json) | [Hotovo](r1-20261107-121500z-d03/results.measure.json) | [Začleněno](r1-20261107-121500z-d03/results.measure.json) | Dominik Huml · gpt-6-luna · xhigh | 0 |
+| [D04: Vkládání, rušení a okamžité příkazy](r1-20261107-121500z-d04/README.md) | [Hotovo](r1-20261107-121500z-d04/handoff.json) | [Hotovo](../research/experiment_alignment_20261107/diagnostics-d04-native/d04-summary.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | Dominik Huml · gpt-6-luna · xhigh | 0 |
+| [D05: Rozpětí cen, hloubka knihy a pořadí objednávek](r1-20261107-121500z-d05/README.md) | [Hotovo](r1-20261107-121500z-d05/handoff.json) | [Hotovo](r1-20261107-121500z-d05/results.measure.json) | [Hotovo](r1-20261107-121500z-d05/results.measure.json) | [Začleněno](r1-20261107-121500z-d05/results.measure.json) | Dominik Huml · gpt-6-luna · xhigh | 0 |
+| [D06: Volatilita a chování trhu](r1-20261107-121500z-d06/README.md) | [Hotovo](r1-20261107-121500z-d06/handoff.json) | [Hotovo](r1-20261107-121500z-d06/train-analysis.json) | [Hotovo](r1-20261107-121500z-d06/train-analysis.json) | [Začleněno](r1-20261107-121500z-d06/train-analysis.json) | Dominik Huml · gpt-6-luna · xhigh | 0 |
+| [D07: Změna ceny po události](r1-20261107-121500z-d07/README.md) | [Hotovo](r1-20261107-121500z-d07/handoff.json) | [Hotovo](../research/experiment_alignment_20261107/diagnostics-results-v3/d07.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | Dominik Huml · gpt-6-luna · xhigh | 0 |
+| [D08: Správa objednávek](r1-20261107-121500z-d08/README.md) | [Hotovo](r1-20261107-121500z-d08/handoff.json) | [Hotovo](r1-20261107-121500z-d08/verification.json) | [Hotovo](r1-20261107-121500z-d08/verification.json) | [Začleněno](r1-20261107-121500z-d08/verification.json) | Dominik Huml · gpt-6.1-sol · high | 0 |
+| [R25: Vliv zpoždění příkazů](r1-20261107-121500z-r25/README.md) | [Hotovo](../research/experiment_alignment_20261107/risk-checks/20261107T133411022787Z-a47cb2b24790/plan.json) | [Hotovo](../research/experiment_alignment_20261107/risk-checks/20261107T133411022787Z-a47cb2b24790/r25.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | Dominik Huml · gpt-6.1-sol · high (odhad) | 0 |
+| [R26: Obnovování objednávek a pořadí ve frontě](r1-20261107-121500z-r26/README.md) | [Hotovo](configs/r1-20261107-121500z-r26-C001.json) | [Hotovo](../research/experiment_alignment_20261107/results.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | Dominik Huml · gpt-6.1-sol · high | 3 |
+| [R27: Velikost objednávek](r1-20261107-121500z-r27/README.md) | [Hotovo](configs/r1-20261107-121500z-r27-C001.json) | [Hotovo](../research/experiment_alignment_20261107/results.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | Dominik Huml · gpt-6.1-sol · high | 3 |
+| [R28: Limit otevřené pozice](r1-20261107-121500z-r28/README.md) | [Hotovo](configs/r1-20261107-121500z-r28-C001.json) | [Hotovo](../research/experiment_alignment_20261107/results.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | Dominik Huml · gpt-6.1-sol · high | 3 |
+| [R29: Odolnost výsledku vůči nákladům](r1-20261107-121500z-r29/README.md) | [Hotovo](r1-20261107-121500z-r29/handoff.json) | [Hotovo](../research/experiment_alignment_20261107/trading-diagnostics/index.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | Dominik Huml · gpt-6-luna · xhigh | 0 |
+| [R30: Stabilita výsledku v čase](r1-20261107-121500z-r30/README.md) | [Hotovo](r1-20261107-121500z-r30/handoff.json) | [Hotovo](../research/experiment_alignment_20261107/trading-diagnostics/index.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | Dominik Huml · gpt-6-luna · xhigh | 0 |
+| [R31: Srovnání s náhodným filtrem](r1-20261107-121500z-r31/README.md) | [Hotovo](r1-20261107-121500z-r31/handoff.prepare.json) | [Hotovo](../research/experiment_alignment_20261107/results.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | Dominik Huml · gpt-6.1-sol · high | 8 |
+| [R32: Přínos jednotlivých částí strategie](r1-20261107-121500z-r32/README.md) | [Hotovo](../research/experiment_alignment_20261107/risk-checks/20261107T133411022787Z-a47cb2b24790/plan.json) | [Hotovo](../research/experiment_alignment_20261107/risk-checks/20261107T133411022787Z-a47cb2b24790/r32-v2.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | Dominik Huml · gpt-6.1-sol · high (odhad) | 0 |
+| [S09: Poměr objemů na nejlepších cenách](r1-20261107-121500z-s09/README.md) | [Hotovo](r1-20261107-121500z-s09/handoff.json) | [Hotovo](r1-20261107-121500z-s09/analysis-result.json) | [Hotovo](r1-20261107-121500z-s09/analysis-result.json) | [Začleněno](r1-20261107-121500z-s09/analysis-result.json) | Dominik Huml · gpt-6-luna · xhigh; Dominik Huml · gpt-6.1-sol · high | 0 |
+| [S10: Poměr objemů na více cenách](r1-20261107-121500z-s10/README.md) | [Hotovo](r1-20261107-121500z-s10/handoff.json) | [Hotovo](../research/experiment_alignment_20261107/diagnostics-results-v3/s10.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | Dominik Huml · gpt-6-luna · xhigh | 0 |
+| [S11: Změny nabídky a poptávky v knize (OFI)](r1-20261107-121500z-s11/README.md) | [Hotovo](r1-20261107-121500z-s11/handoff.json) | [Hotovo](r1-20261107-121500z-s11/analysis-d02-train-v1.json) | [Hotovo](r1-20261107-121500z-s11/analysis-d02-train-v1.json) | [Začleněno](r1-20261107-121500z-s11/analysis-d02-train-v1.json) | Dominik Huml · gpt-6-luna · xhigh; Dominik Huml · gpt-6.1-sol · high | 0 |
+| [S12: Objem nákupů a prodejů beroucích likviditu](r1-20261107-121500z-s12/README.md) | [Hotovo](r1-20261107-121500z-s12/handoff.json) | [Hotovo](../research/experiment_alignment_20261107/diagnostics-results-v3/s12.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | Dominik Huml · gpt-6-luna · xhigh | 0 |
+| [S13: Pokračování cenového pohybu](r1-20261107-121500z-s13/README.md) | [Hotovo](r1-20261107-121500z-s13/handoff.json) | [Hotovo](r1-20261107-121500z-s13/train-analysis.json) | [Hotovo](r1-20261107-121500z-s13/train-analysis.json) | [Začleněno](r1-20261107-121500z-s13/train-analysis.json) | Dominik Huml · gpt-6-luna · xhigh | 0 |
+| [S14: Návrat ceny k průměru](r1-20261107-121500z-s14/README.md) | [Hotovo](r1-20261107-121500z-s14/handoff.json) | [Hotovo](../research/experiment_alignment_20261107/diagnostics-results-v3/s14.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | Dominik Huml · gpt-6-luna · xhigh | 0 |
+| [S15: Úbytek likvidity](r1-20261107-121500z-s15/README.md) | [Hotovo](r1-20261107-121500z-s15/handoff.json) | [Hotovo](../research/experiment_alignment_20261107/diagnostics-results-v3/s15.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | Dominik Huml · gpt-6-luna · xhigh | 0 |
+| [S16: Závislost signálu na chování trhu](r1-20261107-121500z-s16/README.md) | [Hotovo](r1-20261107-121500z-s16/handoff.json) | [Hotovo](../research/experiment_alignment_20261107/diagnostics-results-v3/s16.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | Dominik Huml · gpt-6-luna · xhigh | 0 |
+| [T17: Strategie bez obchodů](r1-20261107-121500z-t17/README.md) | [Hotovo](r1-20261107-121500z-t17/handoff.json) | [Hotovo](../research/experiment_alignment_20261107/results.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | Dominik Huml · gpt-6-luna · xhigh | 2 |
+| [T18: Základní pasivní kotování](r1-20261107-121500z-t18/README.md) | [Hotovo](r1-20261107-121500z-t18/handoff.adapter.json) | [Hotovo](../research/experiment_alignment_20261107/results.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | Dominik Huml · gpt-6.1-sol · high | 3 |
+| [T19: Kotování dál od nejlepší ceny](r1-20261107-121500z-t19/README.md) | [Hotovo](configs/r1-20261107-121500z-t19-C001.json) | [Hotovo](../research/experiment_alignment_20261107/results.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | Dominik Huml · gpt-6.1-sol · high | 3 |
+| [T20: Posun kotací podle otevřené pozice](r1-20261107-121500z-t20/README.md) | [Hotovo](r1-20261107-121500z-t20/handoff.prepare.json) | [Hotovo](../research/experiment_alignment_20261107/results.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | Dominik Huml · gpt-6.1-sol · high | 4 |
+| [T21: Filtrování kotací podle poměru objemů](r1-20261107-121500z-t21/README.md) | [Hotovo](r1-20261107-121500z-t21/handoff.prepare.json) | [Hotovo](../research/experiment_alignment_20261107/results.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | Dominik Huml · gpt-6.1-sol · high | 3 |
+| [T22: Filtrování kotací podle OFI](r1-20261107-121500z-t22/README.md) | [Hotovo](r1-20261107-121500z-t22/handoff.prepare.json) | [Hotovo](../research/experiment_alignment_20261107/results.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | Dominik Huml · gpt-6.1-sol · high | 3 |
+| [T23: Obchodování ve směru cenového pohybu](r1-20261107-121500z-t23/README.md) | [Hotovo](r1-20261107-121500z-t23/handoff.adapter.json) | [Hotovo](../research/experiment_alignment_20261107/results.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | Dominik Huml · gpt-6.1-sol · high | 2 |
+| [T24: Obchodování na návrat ceny](r1-20261107-121500z-t24/README.md) | [Hotovo](r1-20261107-121500z-t24/handoff.adapter.json) | [Hotovo](../research/experiment_alignment_20261107/results.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | Dominik Huml · gpt-6.1-sol · high | 2 |
+| [Round 1 hindsight PnL bound](r1-20261107-121554z-pnl-bound/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Executable hindsight benchmark](r1-20261107-122133z-executable-hindsight/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Round 1: přehled train a posouzení splitů](r1-20261107-122600z-overview-splits/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Dominik Huml · gpt-6.1-sol · high (odhad) | 0 |
+| [Audit týmového InventoryMarketMaker na Round 1 train](r1-20261107-123100z-inventory-mm-audit/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padias · claude-opus-5-5 · high | 14 |
+| [market maker using the full inventory budget](r1-20261107-123500z-mm-capacity/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padias · claude-opus-5-5 · high (odhad) | 9 |
+| [Market making s predikcí ceny a kombinace](r1-20261107-125300z-alpha-mm-combos/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padias · claude-opus-5-5 · high | 19 |
+| [Kauzální ridge predikce mid z L1/L3 knihy a toku](r1-20261107-125300z-ridge-mid-signal/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padias · claude-opus-5-5 · high | 0 |
+| [R30M: skutečné fill markouty z replay logů](r1-20261107-125500z-r30m/README.md) | [Hotovo](r1-20261107-125500z-r30m/markout_measure.json) | [Hotovo](../research/experiment_alignment_20261107/trading-diagnostics/index.json) | [Hotovo](../research/experiment_alignment_20261107/REPORT.cs.md) | [Začleněno](../research/experiment_alignment_20261107/REPORT.cs.md) | Dominik Huml · gpt-6.1-sol · high (odhad) | 0 |
+| [Certified maximum-PnL interval](r1-20261107-125829z-certified-pnl/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · high (odhad) | 0 |
+| [Legacy market maker versus current replenishment on Round 1 train](r1-20261107-125907z-legacy-mm/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · high (odhad) | 0 |
+| [Market maker využívající celé pásmo pozice a pořadí ve frontě](r1-20261107-130600z-queue-mm/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · high (odhad) | 2 |
+| [Přínos zlepšení ceny o tick u InventoryMarketMaker](r1-20261107-131000z-improve-ablation/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padias · claude-opus-5-5 · high | 3 |
+| [Ověření C001 a A2 na validation](r1-20261107-131000z-maker-validation-pair/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padias · claude-opus-5-5 · high | 0 |
+| [Stažení ohrožené strany zmenšením objednávky místo zrušení](r1-20261107-131000z-modify-shrink-pull/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padias · claude-opus-5-5 · high | 6 |
+| [Standard-protocol replay of the 422k market maker](r1-20261107-132026z-maker-replay/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 2 |
+| [Jednotná reprodukce a audit experimentů](r1-20261107-132300z-alignment/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 10 |
+| [Round 1: prevzatie a meranie plánov 01–12](r1-20261107-133000z-plans-evaluation/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · high | 2 |
+| [Hybrid maker: queue-aware quoting plus a 1 s flow/imbalance forecast](r1-20261107-135000z-hybrid-mm/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · xhigh | 4 |
+| [F35: standalone C004 a sizing kontrola](r1-20261107-135748z-c004-standalone/README.md) | [Hotovo](r1-20261107-135748z-c004-standalone/summary.json) | [Hotovo](r1-20261107-135748z-c004-standalone/summary.json) | [Hotovo](r1-20261107-135748z-c004-standalone/summary.json) | [Začleněno](r1-20261107-135748z-c004-standalone/summary.json) | neuvedeno | 4 |
+| [Maximum Round 1 gain: perfect-foresight oracle executed by the real simulator](r1-20261107-140335z-oracle-max-gain/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · xhigh | 0 |
+| [stopa G: spread-1 take-replace IOC nad HB2-fairk](r1-20261107-151500z-take-replace/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Dominik Huml · claude-opus-5-5 · high | 15 |
+| [Probes for a structural jump above HB3 (replay ghosts, sweep depth, queue bank, volatility edge, nonlinear forecast)](r1-20261107-153500z-ceiling-probes/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [HB2 and HB3 hybrid makers as registered runner runs](r1-20261107-154801z-hybrid-mm-hb23/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · xhigh | 6 |
+| [Basket one-book execution control](r1-20261107-160800z-native-port-basket-execution/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | olexamatej · gpt-6.1-sol · medium | 2 |
+| [DeepLOB-lite frozen import](r1-20261107-160800z-native-port-deeplob-lite/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | olexamatej · gpt-6.1-sol · medium | 2 |
+| [GLFT/AS + OFI](r1-20261107-160800z-native-port-glft-ofi/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | olexamatej · gpt-6.1-sol · medium | 5 |
+| [HB5 promotion](r1-20261107-164500z-hb5-promotion/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Pareto front take-replace G: zisk × riziko × agresivita](r1-20261107-164500z-take-replace-pareto/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Dominik Huml · claude-opus-5-5 · high | 1 |
+| [HB5 cross-validation](r1-20261107-165500z-hb5-cross-validation/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | olexamatej · gpt-6.1-sol · medium | 0 |
+| [Společné walk-forward baseline po migraci evaluátoru](r1-20261107-175800z-walk-forward-baselines/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Dominik Huml · gpt-6.1-sol · low | 5 |
+| [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->
+
+</details>
+
+<details>
+<summary>Historické strategie a původní popisy</summary>
 
 ## Strategie v repozitáři
 
@@ -119,9 +163,23 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | --- | --- | --- |
 | [TemplateStrategy](../strategies/template_strategy.py) | Neposílá objednávky. Slouží jako srovnání s nulovým obchodováním. | [Kontrola infrastruktury](r0-20261107-112900z-tracker-smoke/README.md): na třech tehdejších blocích byly hotovost, pozice, zisk, pokuty a počet vyplněných objednávek nulové. Jde o starší dataset. |
 | [TrendFollowerStrategy](../strategies/trend_follower.py) | Posílá okamžité jednolotové příkazy podle směru toku obchodů a střídá strany. | Má známou chybu: po `CANCELED` nebo `REJECTED` neuvolní příznak čekající objednávky. V archivu nemá uložené měření. [Podrobnosti](../CORE_KNOWLEDGE.md). |
-| [InventoryMarketMaker](../strategies/inventory_market_maker.py) | Kotuje na nejlepších cenách. Při rozpětí alespoň 3 ticků nabídne o tick lepší cenu. Hlídá pozici ±100 včetně čekajících příkazů. | [Audit na trénovacích datech Round 1](r1-20261107-123100z-inventory-mm-audit/README.md): zisk +245 851 proti nulové strategii, bez pokut. Ověřovací ani testovací část nebyla otevřena. Původní týmová verze: LufyCZ, `d8f7e02`. |
+| [InventoryMarketMaker](../strategies/inventory_market_maker.py) | Kotuje na nejlepších cenách. Při rozpětí alespoň 3 ticků nabídne o tick lepší cenu. Hlídá pozici ±100 včetně čekajících příkazů. | [Audit na trénovacích datech Round 1](r1-20261107-123100z-inventory-mm-audit/README.md): zisk +245 851 proti nulové strategii, bez pokut. [Ověření přes runner](r1-20261107-131000z-maker-validation-pair/README.md): validation **88 384**, bez pokut; varianta se stažením strany podle predikce 88 123, proto zůstává tato jednodušší verze. [Formálny frozen native final aj celý produkčný replay](r1-20261107-133000z-plans-evaluation/README.md) boli následne overené: test 88 060, celý replay 422 391, penalty 0; rezerva už bola tímovo preskúmaná. [Bez zlepšení ceny o tick](r1-20261107-131000z-improve-ablation/README.md) o 0,78 % méně. Původní týmová verze: LufyCZ, `d8f7e02`. |
+
+| [GLFTOFIStrategy](../strategies/glft_ofi.py) | Importovaný GLFT/AS+OFI port s L2 agregáciou a ohraničeným online fitom intenzity; cap 20. | [Native port a merania](r1-20261107-160800z-native-port-glft-ofi/README.md). Výskumná alternatíva bez promotion; pôvodná verzia je zachovaná v [archíve](../research/native_method_ports_20261107/original_sources/glft_ofi_before_port.py). |
+| [NoTradeStrategy](../strategies/no_trade.py) | Samostatná nulová kontrola. | Infraštruktúrna baseline; neposiela objednávky, ekonomický edge sa nepredpokladá. |
+| [MarketMaker](../strategies/market_maker.py) | Existujúci parameterizovaný pasívny maker z main. | [Merania kapacity a prístupy k dátam](r1-20261107-123500z-mm-capacity/README.md); v prevzatí 01–12 sa znovu neladil. |
+| [AS market maker](../strategies/as_market_maker.py) | Existujúca Avellaneda–Stoikov alternatíva z main. | Mimo plány01–12; v tomto prevzatí nemá nové meranie ani promotion. |
+| [Signal taker](../strategies/signal_taker.py) | Existujúci taker s cost gate z main. | Mimo plány01–12; nezamieňať s osobitným cost-gated-ioc experimentom08. Nové meranie ani promotion tu neprebehli. |
+
+| [HybridMarketMaker](../strategies/hybrid_market_maker.py) | queue_mm maker (celé pásmo ±100, stojící kotace, `OVERSUB`) + kauzální lineární predikce midu za 1 s (nerovnováha počtu i objemu objednávek na touch, agresivní tok, poslední pohyby). Predikce posouvá férovou cenu, takže ohrožená kotace ustoupí o tick a zařadí se do fronty další úrovně dřív. | [hybrid-mm](r1-20261107-135000z-hybrid-mm/README.md): train **336 372** (queue_mm 274 691, C001 245 851), validation přes runner **114 846** (queue_mm 91 022, C001 88 384), pokuta 50, všechny 10min bloky validation lepší. Test neotevřen (již použit pro C001). Bajtově shodný s validovaným snapshotem. |
+
+| [DeepLOBLiteStrategy](../strategies/deeplob_lite.py) | Model 4×16×3, 2211 parametrov; pretrénovaný na Round 1 train prefixe, pasívne príkazy, cap 8. | [Tréning a frozen replay](r1-20261107-160800z-native-port-deeplob-lite/README.md); bez promotion. Pôvodné váhy aj zdroje zachované. |
+| [OfflineBasketStrategy](../strategies/offline_basket.py) | One-book pasívna execution kontrola, cap 12; nejde o multi-instrument basket model. | [Native train a validation](r1-20261107-160800z-native-port-basket-execution/README.md); bez promotion pôvodnej basket hypotézy. |
 
 Samotné umístění v `strategies/` neznamená prokázaný přínos. Při přidání strategie doplň odkaz na experiment a měření.
+
+
+</details>
 
 ## Jak přidat další pokus
 

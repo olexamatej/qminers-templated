@@ -42,6 +42,8 @@ Naměřený PnL TRAIN **1590**, EVAL **865**. Jde o různě dlouhá pevná okna;
 
 ## Historie a důkazy
 
+- [Souběžný report z remote main před sloučením](archive/20261107-remote-before-train-eval-merge.md); zachován v původním znění.
+
 - [Původní report včetně původních tvrzení](archive/20261107-before-alignment.md).
 - SHA-256 archivovaných bajtů: `32989e7a9a9bdcc7075ae90ff8add5d3f141de68c84170f5218773cda492a3ed`.
 - Relativní odkazy uvnitř nezměněného archivu jsou původní a vyhodnocují se vůči původnímu adresáři experimentu, nikoli `archive/`.
@@ -51,6 +53,8 @@ Naměřený PnL TRAIN **1590**, EVAL **865**. Jde o různě dlouhá pevná okna;
 ## Aktuální stav a uložené běhy
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Kdo / model / reasoning effort: Dominik Huml · gpt-6.1-sol · high. Zpětně doplněno v [attribution.json](../attribution.json): Codex delegates recorded in research/round1_execution_20261107/delegations.*.json.
 
 Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_20261107/runtime.json).
 
@@ -63,12 +67,12 @@ Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_2
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
-| Běh | Kandidát | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
-| --- | --- | --- | --- | ---: | ---: | ---: |
-| [20261107T125519628183Z-ea8aed8cea8e](../runs/20261107T125519628183Z-ea8aed8cea8e/outcome.json) | r1-20261107-121500z-t20-C001 | 362e8208 / train | Dokončeno | 1590 | 68 | 0 |
-| [20261107T132546744718Z-3c04f438e125](../runs/20261107T132546744718Z-3c04f438e125/outcome.json) | r1-20261107-121500z-t20-C001 | 362e8208 / validation | Dokončeno | 865 | 48 | 0 |
-| [20261107T132919411406Z-0d3d2b8ce6e3](../runs/20261107T132919411406Z-0d3d2b8ce6e3/outcome.json) | r1-20261107-132300z-alignment-A010 | 362e8208 / train | Dokončeno | 1590 | 68 | 0 |
-| [20261107T134820053486Z-684c634da7c6](../runs/20261107T134820053486Z-684c634da7c6/outcome.json) | r1-20261107-132300z-alignment-A010 | 362e8208 / validation | Dokončeno | 865 | 48 | 0 |
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T125519628183Z-ea8aed8cea8e](../runs/20261107T125519628183Z-ea8aed8cea8e/outcome.json) | r1-20261107-121500z-t20-C001 | — | 362e8208 / train | Dokončeno | 1590 | 68 | 0 |
+| [20261107T132546744718Z-3c04f438e125](../runs/20261107T132546744718Z-3c04f438e125/outcome.json) | r1-20261107-121500z-t20-C001 | — | 362e8208 / validation | Dokončeno | 865 | 48 | 0 |
+| [20261107T132919411406Z-0d3d2b8ce6e3](../runs/20261107T132919411406Z-0d3d2b8ce6e3/outcome.json) | r1-20261107-132300z-alignment-A010 | — | 362e8208 / train | Dokončeno | 1590 | 68 | 0 |
+| [20261107T134820053486Z-684c634da7c6](../runs/20261107T134820053486Z-684c634da7c6/outcome.json) | r1-20261107-132300z-alignment-A010 | — | 362e8208 / validation | Dokončeno | 865 | 48 | 0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->

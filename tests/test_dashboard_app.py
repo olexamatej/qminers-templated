@@ -35,6 +35,57 @@ class AppTests(Fixture):
         self.assertEqual({r['id']: r['split'] for r in runs}, {'a': 'train', 'b': 'validation'})
         self.get('/api/runs', 404, dataset='missing')
 
+    def test_run_author_prefers_its_own_attribution_over_the_backfill(self):
+        experiment = self.make_run('a')[1]['hypothesis']['id']
+        directory, request, _ = self.make_run('c')
+        request['attribution'] = {'member': 'Eva', 'model': 'claude-opus-5-5', 'reasoning_effort': 'high'}
+        write(directory / 'request.json', request)
+        write(self.root / 'experiments/attribution.json', {experiment: [
+            {'member': 'Karel', 'model': 'gpt-x', 'reasoning_effort': 'low', 'confidence': 'guess', 'source': 'test'}]})
+        authors = {r['id']: r['author'] for r in self.get('/api/runs', dataset=self.dataset_id)['runs']}
+        self.assertEqual(authors['c'], {'member': 'Eva', 'model': 'claude-opus-5-5', 'reasoning_effort': 'high', 'estimated': False})
+        self.assertEqual(authors['a'], {'member': 'Karel', 'model': 'gpt-x', 'reasoning_effort': 'low', 'estimated': True})
+
+    def test_run_author_is_null_without_any_attribution(self):
+        runs = self.get('/api/runs', dataset=self.dataset_id)['runs']
+        self.assertTrue(all(r['author'] is None for r in runs))
+
+    def test_whole_dataset_result_is_separate_from_split_pnl_and_matches_frozen_source(self):
+        directory, request, _ = self.make_run('a')
+        candidate = request['candidate']
+        experiment = request['hypothesis']['id']
+        path = self.root / 'experiments' / experiment / 'whole-dataset-results.json'
+        record = {'results': {
+            candidate['candidate']: {
+                'dataset': self.dataset_id, 'params': candidate['params'], 'seed': candidate['seed'],
+                'strategy_sha256': candidate['source_sha256'][candidate['strategy']],
+                'pnl': 660744.45,
+            },
+        }}
+        write(path, record)
+        runs = {r['id']: r for r in self.get('/api/runs', dataset=self.dataset_id)['runs']}
+        self.assertEqual(runs['a']['whole_dataset']['pnl'], 660744.45)
+        self.assertEqual(runs['a']['metrics']['pnl'], 0)
+        self.assertIn(experiment + '/README.md', runs['a']['whole_dataset']['source'])
+        result = record['results'][candidate['candidate']]
+        for key, value in [('dataset', 'another-dataset'), ('params', {'edge': 99}), ('seed', 99), ('pnl', float('nan'))]:
+            with self.subTest(key=key):
+                original = result[key]
+                result[key] = value
+                write(path, record)
+                runs = {r['id']: r for r in self.get('/api/runs', dataset=self.dataset_id)['runs']}
+                self.assertIsNone(runs['a']['whole_dataset'])
+                result[key] = original
+        write(path, record)
+        candidate['source_sha256'][candidate['strategy']] = '0' * 64
+        write(directory / 'request.json', request)
+        runs = {r['id']: r for r in self.get('/api/runs', dataset=self.dataset_id)['runs']}
+        self.assertIsNone(runs['a']['whole_dataset'])
+
+    def test_missing_whole_dataset_result_is_not_replaced_by_split_pnl(self):
+        runs = self.get('/api/runs', dataset=self.dataset_id)['runs']
+        self.assertTrue(all(r['whole_dataset'] is None for r in runs))
+
     def test_series_requires_runs_from_the_requested_split(self):
         series = self.get('/api/series', dataset=self.dataset_id, split='train', runs='a', block=60)
         self.assertEqual(series['runs']['a']['status'], 'chybí')
@@ -117,7 +168,8 @@ class AppTests(Fixture):
         validation = client.get('/api/series', query_string={'dataset': market.ROUND1, 'split': 'validation'}).get_json()
         self.assertEqual(validation['market']['t'], [])
         self.assertIn('jen na train', validation['market']['status'])
-        self.assertEqual(client.get('/api/series', query_string={'dataset': market.ROUND1, 'split': 'test'}).status_code, 403)
+        with patch('dashboard.sources.Sources.opening', return_value=None):
+            self.assertEqual(client.get('/api/series', query_string={'dataset': market.ROUND1, 'split': 'test'}).status_code, 403)
 
     def test_security_headers_and_report_sanitizing(self):
         response = self.client.get('/api/state')

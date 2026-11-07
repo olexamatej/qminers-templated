@@ -1,0 +1,28 @@
+{
+  "method": "qi-withdrawal",
+  "run": "experiments/r1-20261107-133000z-plans-evaluation/runs/20261107T133401-a9618b37aa",
+  "source": "experiments/r0-20261107-114338z-qi-withdrawal/strategy.py",
+  "source_sha256": "e330e562e0fa85930c71874376280354f646b88dfdb3ac934b7483c304a9cf5a",
+  "exit_code": 0,
+  "metrics": {
+    "fills": 6780,
+    "traded_volume": 6780,
+    "inventory": 6,
+    "cash": -57018.0,
+    "mark_price": 10052.0,
+    "breach_penalty": 0.0,
+    "pnl": 3294.0,
+    "pnl_se": 1185.576667237638,
+    "abs_inventory_q50": 13,
+    "abs_inventory_q68": 17,
+    "abs_inventory_q95": 24,
+    "abs_inventory_q997": 25,
+    "runtime_s": 28.913966367021203,
+    "sampled_max_drawdown": 512.0,
+    "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+    "sample_intervals_s": [
+      0.98858,
+      1.0
+    ]
+  }
+}

@@ -5,12 +5,14 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
+Kdo / model / reasoning effort: LufyCZ · claude-opus-5-5 · high (odhad). Zpětně doplněno v [attribution.json](../attribution.json): Report names a Claude agent for LufyCZ; model and effort assumed.
+
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-| Běh | Kandidát | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
-| --- | --- | --- | --- | ---: | ---: | ---: |
-| [20261107T140600777443Z-0c76b61d977c](../runs/20261107T140600777443Z-0c76b61d977c/outcome.json) | r1-20261107-135300z-imported-replays-I134 | 362e8208 / train | Dokončeno | 274691 | 832 | 50 |
-| [20261107T140635718190Z-363719d3e1ac](../runs/20261107T140635718190Z-363719d3e1ac/outcome.json) | r1-20261107-135300z-imported-replays-I134 | 362e8208 / validation | Dokončeno | 91022.2 | 597 | 208.77 |
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T140600777443Z-0c76b61d977c](../runs/20261107T140600777443Z-0c76b61d977c/outcome.json) | r1-20261107-135300z-imported-replays-I134 | — | 362e8208 / train | Dokončeno | 274691 | 832 | 50 |
+| [20261107T140635718190Z-363719d3e1ac](../runs/20261107T140635718190Z-363719d3e1ac/outcome.json) | r1-20261107-135300z-imported-replays-I134 | — | 362e8208 / validation | Dokončeno | 91022.2 | 597 | 208.77 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -54,6 +56,8 @@ Naměřený PnL TRAIN **274691**, EVAL **91022.2**. Jde o různě dlouhá pevná
 <!-- train-eval-canonical:end -->
 
 ## Historie a důkazy
+
+- [Souběžný report z remote main před sloučením](archive/20261107-remote-before-train-eval-merge.md); zachován v původním znění.
 
 - [Původní report](archive/20261107-before-train-eval.md); SHA-256 `2c63060988ac9f2701b0a1f331d589f66100e9313ead16343577f458f0585bfa`.
 - Všechny další zachované verze jsou v `archive/version-<git-blob>.md`.

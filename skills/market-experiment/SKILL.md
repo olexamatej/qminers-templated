@@ -5,6 +5,10 @@ description: Design, run, compare, document and archive Qminers Arena market pre
 
 # Market experiment
 
+## Default evaluation for new work
+
+Use `python experiment.py run --config <published candidate>` without `--split`: five expanding walk-forward folds inside locked train only. Follow [the evaluation contract](../../experiments/WALK_FORWARD.cs.md) and [key findings](../../experiments/KEY_FINDINGS.cs.md); active source identities are in `strategies/active.json`. Compare only runs with identical protocol/plan using `compare`. Explicit `--split` is legacy single-window reproduction or confirmation, not the default development evaluator. Preserve historical reports and immutable runs; do not delete failed mechanisms or relabel them as walk-forward.
+
 Read `CORE-KNOWLEDGE-AGENTIC.md`, `AGENTS.md` and `experiments/README.md` from the repository root first. Load only task-relevant sections of `CORE_KNOWLEDGE.md` for deeper context or source references; do not load it all by default. Follow the competition constraints there. This skill lives in the repository and is explicitly routed from `AGENTS.md`; no global skill installation is needed.
 
 ## Find the previous evidence
@@ -12,6 +16,10 @@ Read `CORE-KNOWLEDGE-AGENTIC.md`, `AGENTS.md` and `experiments/README.md` from t
 Use the main index to find related reports, archived source, failed attempts and reusable mechanics. Read the relevant reports before implementing. Name the parent and explain what this experiment changes. For general research, the `my-quant` interface in the root README is optional background; its results do not establish an Arena edge.
 
 If a strategy already exists without a report, register its provenance and evidence as unknown, then measure it. Do not silently classify it as successful. Leave other agents' uncommitted work alone.
+
+## Record who did it
+
+Every experiment records the **team member**, the exact **AI model ID** and the **reasoning effort**. The runner fills these automatically for `new`, `run`, `final` and `note` from a Claude Code or Codex session (live model/effort first, then the agent's configured defaults; member from Git `user.name`) and prints them as `attribution: …` on stderr. Check that line; if it is wrong or the command reports a missing value, pass `--member/--model/--effort` or set `QMINERS_MEMBER/QMINERS_MODEL/QMINERS_REASONING_EFFORT`. Never guess the effort; ask the user. A human without an AI assistant records `none`. `catalog --write` shows them per run and per experiment; pre-runner experiments are backfilled in `experiments/attribution.json` (`confidence: guess` marks estimates, correct them there). Copy the same values into the report's progress-table row for each attempt; when another member, model or effort continues, add a row and never rewrite earlier attribution.
 
 ## Register, then isolate
 
@@ -51,7 +59,7 @@ Commit the implementation before measuring, or preserve an exact diff as well as
 The steps below remain the manual alternative for legacy workflows. Do not maintain a second archive for a runner-managed attempt.
 
 1. Create `experiments/<id>/runs/<run-id>/`. Copy the exact measured strategy there as `strategy.py` and run **that snapshot**.
-2. Write `command.txt` with literal reproducible paths/arguments. In `provenance.md`, record UTC time, source SHA-256, code commit, data SHA-256 and origin/round/window, role/baseline run ID, parameter values, simulator settings, Python/dependencies or lockfile hash. Hash before running; record actual elapsed time and exit code afterwards. The settings include public depth, latency, position limits and penalty configuration; defaults must be explicit too.
+2. Write `command.txt` with literal reproducible paths/arguments. In `provenance.md`, record team member, AI model and reasoning effort, UTC time, source SHA-256, code commit, data SHA-256 and origin/round/window, role/baseline run ID, parameter values, simulator settings, Python/dependencies or lockfile hash. Hash before running; record actual elapsed time and exit code afterwards. The settings include public depth, latency, position limits and penalty configuration; defaults must be explicit too.
 3. Run the existing CLI, adapting the paths below. Capture stdout/stderr and exit status under the run directory. The flags shown are supported by `simulator/main.py`; check source if settings change.
 
    ```bash

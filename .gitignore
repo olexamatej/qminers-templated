@@ -8,6 +8,8 @@ __pycache__/
 data/*
 !data/.gitkeep
 !data/round1.csv.gz
+!data/generate_snapshots.py
+!data/README.md
 # Simulator output
 logs/*
 !logs/.gitkeep
@@ -16,6 +18,9 @@ experiments/**/.publish-*
 *.so
 build/
 simulator/_native_manifest.py
+
+# Local implementation briefs for delegated research
+/olexa-plan/
 
 # Dashboard frontend dependencies (built bundle in dashboard/static is committed)
 dashboard/web/node_modules/

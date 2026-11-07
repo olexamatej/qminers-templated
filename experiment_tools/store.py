@@ -86,11 +86,14 @@ def relative_file(root, name):
 
 def source_files(root, spec):
     paths = [root / 'experiment.py', *sorted((root / 'experiment_tools').glob('*.py')),
-             *sorted((root / 'simulator').glob('*.py'))]
+             *sorted(p for p in (root / 'simulator').glob('*.py') if p.name != '_native_manifest.py')]
+    if (root / 'build_native.py').is_file() and os.environ.get('QMINERS_PYTHON') != '1':
+        paths += [root / 'build_native.py']
+        paths += sorted(p for p in (root / 'simulator').iterdir() if p.suffix in ('.pxd', '.pxi', '.pyx'))
     paths += [root / name for name in ('pyproject.toml', 'uv.lock') if (root / name).is_file()]
     paths += [relative_file(root, spec.strategy), *(relative_file(root, p) for p in spec.artifacts)]
     manifest = root / 'simulator/_native_manifest.py'
-    if manifest.is_file() and os.environ.get('QMINERS_PYTHON') != '1':
+    if manifest.is_file() and not (root / 'build_native.py').is_file() and os.environ.get('QMINERS_PYTHON') != '1':
         tree = ast.parse(manifest.read_text())
         sources = next(ast.literal_eval(node.value) for node in tree.body
                        if isinstance(node, ast.Assign)
@@ -105,7 +108,7 @@ def source_files(root, spec):
                     raise ValueError(f'Native manifest lacks compiled module {module}; rebuild native')
                 binaries.append(binary)
             paths += [relative_file(root, name) for name in sources]
-            paths += binaries
+            paths += [manifest, *binaries]
     return {str(p.relative_to(root)): digest(p) for p in paths}
 
 
@@ -225,11 +228,12 @@ class Store:
         publish(self.base / 'configs' / f'{candidate.candidate}.json', json_bytes(candidate.model_dump()))
         return candidate
 
-    def add_note(self, run_id, *, text, conclusion):
+    def add_note(self, run_id, *, text, conclusion, attribution):
         self.request(run_id)
         if not text.strip() or conclusion not in ('supported', 'refuted', 'inconclusive', 'comment'):
             raise ValueError('A note needs text and a valid conclusion')
-        note = {'run': run_id, 'created_utc': utc_now(), 'text': text, 'conclusion': conclusion}
+        note = {'run': run_id, 'created_utc': utc_now(), 'text': text, 'conclusion': conclusion,
+                'attribution': attribution.model_dump()}
         publish(self.run_dir(run_id) / 'notes' / f'{new_id()}.json', json_bytes(note))
         return note
 
@@ -244,7 +248,9 @@ class Store:
                 candidate = request['candidate']
                 row.update(candidate=candidate['candidate'], hypothesis=candidate['hypothesis_revision'],
                            dataset=candidate['dataset'], split=request['segment']['name'],
-                           parent=request['parent'], status='unfinished')
+                           parent=request['parent'], attribution=request.get('attribution'),
+                           status='unfinished')
+                row['protocol'] = request.get('evaluation', {}).get('protocol', 'legacy-single-window-v1')
                 outcome_path = directory / 'outcome.json'
                 if outcome_path.exists():
                     outcome = read_json(outcome_path)
