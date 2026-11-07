@@ -173,6 +173,24 @@ class Evaluation(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'execution_source'):
             compare(self.store,['execution-changed'],run)
 
+    def test_parallel_folds_publish_the_same_records_as_sequential_folds(self):
+        self.ready('from simulator.strategy import BaseStrategy\n'
+                   'from simulator.models import OrderRequest, Side, OrderType\n'
+                   'class Strategy(BaseStrategy):\n'
+                   ' def on_order_book_change(self, s, trades):\n'
+                   '  self.send_order(OrderRequest(side=Side.BUY, price=101, quantity=1, order_type=OrderType.IOC))\n')
+        records = {}
+        for jobs in ('1', '5'):
+            with patch.dict('os.environ', {'QMINERS_FOLD_JOBS': jobs}):
+                run = self.evaluate()
+            directory = self.store.run_dir(run)
+            self.assertEqual(self.outcome(run)['status'], 'completed', self.outcome(run))
+            records[jobs] = {str(p.relative_to(directory)): p.read_bytes()
+                             for p in sorted((directory / 'folds').rglob('*'))
+                             if p.is_file() and p.name != 'request.json'}
+            records[jobs]['evaluation_result.json'] = (directory / 'evaluation_result.json').read_bytes()
+        self.assertEqual(records['1'], records['5'])
+
     def test_failed_later_fold_is_not_ranked_as_partial_success(self):
         self.ready('from simulator.strategy import BaseStrategy\nclass Strategy(BaseStrategy):\n'
                    ' def on_order_book_change(self,s,trades):\n'

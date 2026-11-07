@@ -141,6 +141,12 @@ uv run --no-sync python experiment.py run --config experiments/configs/<candidat
 
 First register your hypothesis/candidate using the [workflow](experiments/WORKFLOW.cs.md). The runner returns a new run ID, stores immutable inputs/results in `experiments/runs/<run-id>/`, and writes full local logs plus `pnl.csv` to `logs/experiments/<run-id>/`. PnL includes cash, terminal inventory markout and penalties. The underlying `exchange-simulator` CLI can replay a whole tape, so use the runner's five expanding walk-forward folds inside the current round's locked train segment (Round 2). Single-window train/check reproduction requires `--legacy-replay`; validation and final are separate frozen-candidate confirmations.
 
+Walk-forward folds are independent. Each starts a fresh strategy, engine and
+account and is reseeded, so on Linux the worker runs them in parallel (one
+forked process per fold, up to the CPU count). The published records are
+byte-identical to sequential execution. Set `QMINERS_FOLD_JOBS=1` to run folds
+sequentially, for example inside a sweep that already uses every core.
+
 ## Optional native backtests
 
 Build the local Cython/C++ accelerator once (requires a C and C++ compiler):

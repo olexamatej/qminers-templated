@@ -155,13 +155,79 @@ def run_evaluation(store, *, config, attribution, spec=None, timeout=900):
     return run_id
 
 
+def fold_jobs(count):
+    """Folds are independent replays; run them concurrently unless QMINERS_FOLD_JOBS limits it."""
+    configured = os.environ.get('QMINERS_FOLD_JOBS', '').strip()
+    jobs = int(configured) if configured else (os.cpu_count() or 1)
+    # Forked workers inherit the already-selected native backend; other platforms stay sequential.
+    return max(1, min(count, jobs)) if sys.platform == 'linux' else 1
+
+
+def _die_with_parent():
+    """A runner timeout kills only the worker; do not leave fold processes writing records."""
+    import ctypes
+    import signal
+    try:
+        ctypes.CDLL(None, use_errno=True).prctl(1, signal.SIGKILL)  # PR_SET_PDEATHSIG
+    except (AttributeError, OSError):
+        pass
+
+
+_FOLD = {}
+
+
+def _run_fold(index):
+    from simulator.main import load_strategy_from_file
+    from simulator.simulator import ExchangeSimulator
+    from . import hb25
+    context = _FOLD
+    candidate, plan, config, fold = context['candidate'], context['plan'], context['config'], context['folds'][index]
+    target = context['directory'] / 'folds' / str(fold.fold)
+    target.mkdir(parents=True)
+    publish(target / 'request.json', json_bytes({'fold': fold.to_dict(), 'fit': plan['fit'],
+                                                 'parent': context['request_id']}))
+    random.seed(candidate.seed)
+    import numpy as np
+    np.random.seed(candidate.seed % 2**32)
+    strategy = load_strategy_from_file(candidate.strategy, parameters=candidate.params)
+    if plan['fit'] == 'hb25-ols-v1':
+        if tuple(strategy.FEATS) != hb25.FEATURES or getattr(strategy, 'COEF2', None) is not None:
+            raise ValueError('HB25 fitting requires unchanged feature order and no second forecast')
+        fitted = hb25.fit(fold, context['cache'], target)
+        strategy.COEF, strategy.INTERCEPT = tuple(fitted['coef']), fitted['intercept']
+    else:
+        publish(target / 'fit.json', json_bytes({'mode': 'fixed',
+                'model_available_us': plan['model_available_us'], 'coefficient_oos_claim': False}))
+    engine = ExchangeSimulator(strategy, config)
+    result = engine.run(context['data_path'], start_us=fold.validation[0], end_us=fold.validation[1])
+    points = engine.pnl_curve(result.pnl)
+    peak = dd = 0.
+    for _, pnl in points:
+        peak = max(peak, pnl)
+        dd = max(dd, peak - pnl)
+    metrics = {**result.model_dump(mode='json'), 'drawdown_sampled': dd}
+    duration = (fold.validation[1] - fold.validation[0]) / 1e6
+    row = {'fold': fold.fold, 'validation': fold.validation, 'metrics': metrics,
+           'pnl_per_second': result.pnl / duration, 'validation_seconds': duration}
+    publish(target / 'result.json', json_bytes(result.model_dump(mode='json')))
+    publish(target / 'outcome.json', json_bytes({'status': 'completed', **row}))
+    publish(target / 'metadata.json', json_bytes({'backend': ExchangeSimulator.__module__,
+            'execution_config': config.model_dump(mode='json'), 'measured_events': engine.measured_events,
+            'last_market_event_us': engine.last_event_us, 'actual_end_us': engine.current_ts_us}))
+    with (target / 'pnl.csv').open('x', newline='') as stream:
+        writer = csv.writer(stream)
+        writer.writerow(('timestamp_us', 'pnl'))
+        writer.writerows(points)
+    print(f'Fold {fold.fold}: {result.pnl:.2f}', flush=True)
+    return row
+
+
 def worker(request_path, data_path, logs):
     from .runner import prepare_backend
     request = read_json(request_path)
     candidate = Candidate.model_validate(request['candidate'])
     prepare_backend(candidate)
     # Import only after the captured backend has been built and selected.
-    from simulator.main import load_strategy_from_file
     from simulator.simulator import ExchangeSimulator, SimulationConfig
     from . import hb25
     if ExchangeSimulator.__module__ != request['expected_backend']:
@@ -173,48 +239,21 @@ def worker(request_path, data_path, logs):
     cache = Path(logs) / 'training'
     if plan['fit'] == 'hb25-ols-v1':
         hb25.prepare(Path(data_path), cache, max(hi for f in folds for lo, hi in f.training))
-    results = []
     config = SimulationConfig(public_depth=20, order_accept_delay_ms=5, max_position=100,
                               max_potential_position=1000, position_breach_penalty_per_second=10000.)
-    for fold in folds:
-        target = directory / 'folds' / str(fold.fold)
-        target.mkdir(parents=True)
-        publish(target / 'request.json', json_bytes({'fold': fold.to_dict(), 'fit': plan['fit'],
-                                                     'parent': request['id']}))
-        random.seed(candidate.seed)
-        import numpy as np
-        np.random.seed(candidate.seed % 2**32)
-        strategy = load_strategy_from_file(candidate.strategy, parameters=candidate.params)
-        if plan['fit'] == 'hb25-ols-v1':
-            if tuple(strategy.FEATS) != hb25.FEATURES or getattr(strategy, 'COEF2', None) is not None:
-                raise ValueError('HB25 fitting requires unchanged feature order and no second forecast')
-            fitted = hb25.fit(fold, cache, target)
-            strategy.COEF, strategy.INTERCEPT = tuple(fitted['coef']), fitted['intercept']
-        else:
-            publish(target / 'fit.json', json_bytes({'mode': 'fixed',
-                    'model_available_us': plan['model_available_us'], 'coefficient_oos_claim': False}))
-        engine = ExchangeSimulator(strategy, config)
-        result = engine.run(Path(data_path), start_us=fold.validation[0], end_us=fold.validation[1])
-        points = engine.pnl_curve(result.pnl)
-        peak = dd = 0.
-        for _, pnl in points:
-            peak = max(peak, pnl)
-            dd = max(dd, peak - pnl)
-        metrics = {**result.model_dump(mode='json'), 'drawdown_sampled': dd}
-        duration = (fold.validation[1] - fold.validation[0]) / 1e6
-        row = {'fold': fold.fold, 'validation': fold.validation, 'metrics': metrics,
-               'pnl_per_second': result.pnl / duration, 'validation_seconds': duration}
-        results.append(row)
-        publish(target / 'result.json', json_bytes(result.model_dump(mode='json')))
-        publish(target / 'outcome.json', json_bytes({'status': 'completed', **row}))
-        publish(target / 'metadata.json', json_bytes({'backend': ExchangeSimulator.__module__,
-                'execution_config': config.model_dump(mode='json'), 'measured_events': engine.measured_events,
-                'last_market_event_us': engine.last_event_us, 'actual_end_us': engine.current_ts_us}))
-        with (target / 'pnl.csv').open('x', newline='') as stream:
-            writer = csv.writer(stream)
-            writer.writerow(('timestamp_us', 'pnl'))
-            writer.writerows(points)
-        print(f'Fold {fold.fold}: {result.pnl:.2f}', flush=True)
+    _FOLD.update(candidate=candidate, plan=plan, config=config, folds=folds, directory=directory,
+                 cache=cache, data_path=Path(data_path), request_id=request['id'])
+    jobs = fold_jobs(len(folds))
+    if jobs == 1:
+        results = [_run_fold(index) for index in range(len(folds))]
+    else:
+        # Each fold reseeds and builds a fresh strategy, engine and account, so results do not
+        # depend on scheduling; they are still collected in fold order.
+        import multiprocessing
+        from concurrent.futures import ProcessPoolExecutor
+        with ProcessPoolExecutor(jobs, mp_context=multiprocessing.get_context('fork'),
+                                 initializer=_die_with_parent) as pool:
+            results = list(pool.map(_run_fold, range(len(folds))))
     duration = sum(r['validation_seconds'] for r in results)
     metrics = {key: sum(r['metrics'][key] for r in results)
                for key in ('pnl', 'breach_penalty', 'fills', 'traded_volume')}
