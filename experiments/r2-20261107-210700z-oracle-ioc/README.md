@@ -81,3 +81,7 @@ Decision: retain/publish locally as an explicitly labeled oracle reference, pres
 | 21:08–21:10 | LufyCZ / gpt-6.1-sol / high | Initial ±100/500/1000 IOC DP and standalone replay | 755204 / 917113.97 / 1062736.53 |
 | 21:10–21:12 | LufyCZ / gpt-6.1-sol / high | 202 risk intervals; denser 500/1000 opportunities; 2x/4x planning penalties | best 1137360.42 |
 | 21:12–21:14 | LufyCZ / gpt-6.1-sol / high | Planning multipliers 1.5/2.5/3, all independently replayed | 1135890.26 / 1129280.58 / 1129562.12; 2x remains selected |
+
+## Superseded active file — 2026-11-07T21:56:47.062320+00:00
+
+The [1.5m follow-up](../r2-20261107-212100z-oracle-impact/README.md) replaces the active `strategies/round2_hindsight_ioc.py` with a verified 1502597.57 schedule. This report's original 1137360.42 source and hash remain immutable in [band-1000-dense-p2/strategy.py](band-1000-dense-p2/strategy.py). All historical results above retain their original meaning.
