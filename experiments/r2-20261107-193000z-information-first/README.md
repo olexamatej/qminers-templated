@@ -328,3 +328,22 @@ Dominik Huml / gpt-6.1-sol / high převzal původní checkout `research/r2-infor
 Integrovaná QA Luny6 (`162289d5`, původní audit gpt-6-luna / xhigh) potvrdila čísla, našla ale zastaralé závěry TSL0/TSL0+CAL0 v tabulce a grafu. Ty jsou opravené na nesplněné refit kritérium. Chybějící dokončený run revize 14 je doplněn do existujícího ledgeru a párově proti PK A; plán, fit, dataset a execution nastavení byly ověřeny jako shodné. Raw runner records se nemění.
 
 Ověření této opravy je L0: výsledný HTML payload a CSV proti raw outcomes, opakované sestavení generátoru a projektová kontrola katalogu. Žádná změna obchodní politiky, promotion, validation/test ani soutěžní submission.
+
+
+### Falsifikace K1 dokončena: matching neplatný (worker `4cdd99f1`)
+
+Původní Opus E (claude-opus-5-5 / xhigh), dokončení Dominik Huml / gpt-6.1-sol / high. [Úplný report](../../research/r2_opus_e_k1_20261107/README.md), původní předregistrace `63e61bbe`, dodatek `00b1ce7d`; celá historie integrována přes merge.
+
+| Mechanismus | Δ proti TSL0 | Medián placeba Δ | Výsledek |
+| --- | ---: | ---: | --- |
+| MAX_IMPROVE 0 | +25026.89 | +4264.00 | PASS; aggregate objem +1.43 % proti cíli |
+| K1 | +37662.83 | +32795.78 | MATCHING_INVALID; redukční objem +13.07 % |
+| NOFLIP_HI | +17535.43 | +30514.46 | MATCHING_INVALID; objem +10.43 % |
+
+K1 nadále splňuje původní kritérium revize 13, ale **rozhodující placebo jej nepotvrdilo ani nevyvrátilo**, protože nesplnilo shodu objemu. Ani nominálně jeho rezerva nad mediánem (+4867.05) nedosahuje předepsaných +5000. Samostatné MAX_IMPROVE 0 prošlo proti deseti náhodným maskám; matching je však pouze součtem přes pět foldů, nikoli uvnitř každého stavu. Jde o podporu vůči konkrétnímu placebu na exponovaném train, nikoli obecný důkaz.
+
+Audit při integraci znovu prošel: 24/24 referenčních PnL shodných na haléř, AST původního K1 odpovídá vypnutému placebu, každé ze tří placeb má 10 různých PnL průběhů i seedových masek. Markouty u konce foldu mají zkrácený horizont; nelze je číst jako příspěvky do PnL.
+
+A1 zůstalo na 100/150 kalibračních foldech; testovací seedy 21–30 se nespustily. Dispečer 196648 zastaven, osm aktivních workerů doběhlo (`results/dispatch_stop.json`). Potvrzení této skutečnosti dorazilo v dokončeném reportu; původní otevřená koordinační mezera je uzavřena. Nové lokální ekonomické běhy nepřidány. Remote API neposkytuje potřebné M2/MV buckety ani PK; dokončení A1 vyžaduje podporovaný způsob získání bucketů a ověření evaluatoru s matched server baseline. A1 tímto nedostává verdikt a žádný nový remote job není vydáván za dokončený.
+
+**Aktuální rozhodnutí:** K1 není prokázaný nástupce. Nejsilnější podpora konkrétního execution mechanismu je nyní pro nezlepšování kotací dovnitř širokého spreadu (`MAX_IMPROVE 0`). Připravené rozšíření K1 o spread≥3 EDGE2 a post-take guard zůstává nespuštěné. Žádná promotion, submission ani nové otevření validation/test. Paralelní jump-risk diagnostika má registraci v lokálním main `12807501`, report shodný s `81ae4908`; cizí dirty práce zachována.

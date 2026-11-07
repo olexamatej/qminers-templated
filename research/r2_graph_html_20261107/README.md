@@ -48,3 +48,10 @@ Aktuální generátor ověřil 13 R2 refit expanding runů, 30 uzlů a 6 histori
 Sestavení bylo deterministické. Výsledný HTML payload byl zkontrolován na opravené stavy R1/K1/V14 a absenci capability URL. Kontrola katalogu prošla bez zastaralých výstupů; 12 testů `test_experiment_catalog.py` prošlo.
 
 Publikace po opravách: [graf](https://r2-research-audited.infra.dev.lab), [správa a životnost](https://dev.lab/p/6d99b169d92690c0dad515ac913755aa). Devshare ověřil HTTP 200 a `edge_ok: true`; výchozí expirace **2026-11-14 21:13:41 UTC**. Předchozí statická publikace zachovává předchozí verzi; toto je samostatná aktualizovaná verze.
+
+
+## Konečná aktualizace s placebem E
+
+Graf má 31 uzlů. K1 je nyní `inconclusive`: rozhodující placebo je `MATCHING_INVALID`, protože redukční objem byl +13.07 % nad cílem. MAX_IMPROVE má PASS vůči deseti seedům při matching pouze přes součet pěti foldů; NOFLIP má neplatný matching. A1 není dokončeno (100/150 kalibračních foldů, testovací seedy neběžely). Nové buckety remote API neposkytuje a jejich obcházení nebylo zavedeno.
+
+Aktuální publikace: [graf s finálním placebem](https://r2-k1-placebo-evidence.infra.dev.lab), [správa a životnost](https://dev.lab/p/7a156e55a490b906e9d632aad4bb0bb6). Ověřeno HTTP 200, `edge_ok: true`; výchozí expirace **2026-11-14 21:20:13 UTC**. Předchozí odkazy jsou historické statické verze.

@@ -67,9 +67,9 @@ DECISION_NOTES = {
     "VOL36.5": "Sousední práh také překonává TSL0; stále jde o exponovaný train.",
     "A = TSL0+EDGE2 1.5": "Statické EDGE2 dá ~52 % zisku VOL21; Opus D: převážně škrcení účasti při spread≥2.",
     "C = A+VOL21": "Nejvyšší součet, ale C−A neprošlo out-of-discovery kritériem (revize 9); PK blok 2 záporný.",
-    "TSL0+MAX_IMPROVE 0": "Post-hoc test mechanismu; 4/5 foldů, PK 5/5 bloků kladných.",
-    "TSL0+NOFLIP_HI": "Test Opus B nerozhodný (+17.5k); PK prefixové bloky kladné.",
-    "K1 = TSL0+MAX_IMPROVE 0+NOFLIP_HI": "Prošel kritériem revize 13; 97 % náskoku tvoří pět 60s bloků. PK prefix byl použit při výběru. Placebo test zůstává otevřený.",
+    "TSL0+MAX_IMPROVE 0": "Placebo E PASS: Δ +25 026.89 vs medián +4 264; shoda objemu jen v součtu pěti foldů. Post-hoc vývojová evidence.",
+    "TSL0+NOFLIP_HI": "Test Opus B nerozhodný; placebo E MATCHING_INVALID (objem +10.43 % nad cílem). Mechanismus nepotvrzen.",
+    "K1 = TSL0+MAX_IMPROVE 0+NOFLIP_HI": "Revize 13 prošla; placebo E MATCHING_INVALID (redukční objem +13.07 %). K1 nepotvrzené. A1 100/150 kalibračních foldů; testovací seedy neběžely.",
 }
 
 # Keep displayed graph notes focused on the current R2-refit read. Fixed-R1
@@ -636,7 +636,7 @@ h2 {{ margin:4px 0 0; font-size:clamp(22px,2.5vw,31px); letter-spacing:-.03em; l
     <div class="section-head"><div><div class="section-kicker">Jak číst výsledky</div><h2 id="limits-title">Omezení a slepá místa</h2></div><div class="section-caption">Výsledky slouží k prioritizaci dalších testů.</div></div>
     <div class="limit-grid">
       <article class="panel limit-card"><div class="limit-index">01 / VÝBĚR</div><h3>Discovery bias F1–F3</h3><p>Hypotéza VOL vznikla po prohlédnutí F1–F3. Dva sousední 60s bloky ve F2 tvoří 63 % jejího náskoku; ve F4/F5 je VOL21 proti TSL0 přibližně −865.</p></article>
-      <article class="panel limit-card"><div class="limit-index">02 / MNOHO POKUSŮ</div><h3>Asi 77 vyhodnocení · 46 politik</h3><p>Audit F zahrnul přibližně 77 ekonomických vyhodnocení a 46 politik. Prefixové PK bloky byly použity při výběru K1; jeho kladný prefix proto není nezávislé potvrzení.</p></article>
+      <article class="panel limit-card"><div class="limit-index">02 / MNOHO POKUSŮ</div><h3>Exponovaná vývojová páska</h3><p>Audit F ještě před finálními placeby zahrnul asi 77 vyhodnocení a 46 politik. PK prefix ovlivnil výběr K1. Placebo K1 pak nesplnilo matching; A1 zůstává neúplné.</p></article>
       <article class="panel limit-card"><div class="limit-index">03 / EXPOZICE</div><h3>R2 train je odkrytý</h3><p>Train byl opakovaně prohlížen a použit pro výběr. Nejde o uzavřený holdout; F4 prošel část kontroly, F5 ne.</p></article>
       <article class="panel limit-card"><div class="limit-index">04 / METRIKA</div><h3>Markout ≠ PnL</h3><p>Markout popisuje krátký pohyb po fillu. Nezachycuje sám o sobě celý výsledek politiky, inventory ani penalizaci.</p></article>
     </div>

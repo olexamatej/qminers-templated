@@ -1,6 +1,6 @@
 {
  "schema": "r2-information-first-graph-v1",
- "updated_utc": "2026-11-07T21:11:12.457843+00:00",
+ "updated_utc": "2026-11-07T21:19:34.680049+00:00",
  "legend": {
   "kind": "hypothesis | measurement | idea | debug",
   "status": "open | running | supported | refuted | inconclusive | done",
@@ -319,12 +319,13 @@
    "kind": "hypothesis",
    "title": "NOFLIP_HI: ve vysoké vol. redukční kotace max |inv| (bez flipu)",
    "status": "expanding inconclusive; PK prefix positive",
-   "observation": "expanding 49032.95 (+17535; mezi FAIL/PASS); PK +24546, bloky 1/2 +7438/+1135",
+   "observation": "expanding 49032.95 (+17535; mezi FAIL/PASS); PK +24546, bloky 1/2 +7438/+1135; E flip placebo MATCHING_INVALID: objem +10.43 % nad cílem; přínos výběru nepotvrzen",
    "evidence": [
     "../runs/20261107T203702510241Z-f76ae8ee306f",
     "../runs/20261107T203702488759Z-2606e9e4d4b5",
     "../../research/r2_noflip_hi_20261107/README.md",
-    "../../research/r2_opus_b_carry_20261107/README.md"
+    "../../research/r2_opus_b_carry_20261107/README.md",
+    "../../research/r2_opus_e_k1_20261107/README.md"
    ]
   },
   {
@@ -332,23 +333,26 @@
    "kind": "hypothesis",
    "title": "MAX_IMPROVE 0: nezlepšovat dovnitř širokého spreadu",
    "status": "supported (post-hoc): 4/5 expanding, 5/5 PK",
-   "observation": "expanding 56524.41 (+25027; F4/F5 +8197/+3674); PK +23826, 5/5 bloků",
+   "observation": "expanding 56524.41 (+25027; F4/F5 +8197/+3674); PK +23826, 5/5 bloků; E improve placebo PASS: Δ +25026.89 vs medián +4264 a max +16944.47, aggregate objem +1.43 %",
    "evidence": [
     "../runs/20261107T203420243873Z-54d732f88709",
-    "../runs/20261107T203702487195Z-07a8e40ec06a"
+    "../runs/20261107T203702487195Z-07a8e40ec06a",
+    "../../research/r2_opus_e_k1_20261107/README.md"
    ]
   },
   {
    "id": "K1",
    "kind": "hypothesis",
    "title": "Kombinace MAX_IMPROVE 0 + NOFLIP",
-   "status": "passed pre-registered criterion (post-hoc mechanisms)",
-   "observation": "expanding 69160.35, všech 5 foldů kladných; PK 124420.84, 5/5 bloků > PK TSL0; audit F: 97 % náskoku vs TSL0 v pěti 60s blocích; prefix PK použit při selekci, není nezávislé potvrzení",
+   "status": "inconclusive: placebo MATCHING_INVALID",
+   "observation": "Expanding 69160.35; revize 13 prošla svým vývojovým kritériem. Rozhodující placebo E: MATCHING_INVALID (redukční objem +13.07 % nad cílem); K1 není potvrzené ani vyvrácené. 97 % náskoku v pěti 60s blocích; prefix PK ovlivnil výběr.",
    "evidence": [
     "../runs/20261107T203857195521Z-9384d1d9921f",
     "../runs/20261107T203857191109Z-b9b484338227",
-    "../../research/r2_opus_f_protocol_20261107/PROTOCOL.md"
-   ]
+    "../../research/r2_opus_f_protocol_20261107/PROTOCOL.md",
+    "../../research/r2_opus_e_k1_20261107/README.md"
+   ],
+   "next": "Nepovyšovat K1; A1 testovací seedy neběžely. Dokončení vyžaduje povolené remote získání bucketů a matched baseline."
   },
   {
    "id": "PK",
@@ -375,6 +379,20 @@
     "../../research/r2_report_qa_20261107/README.md"
    ],
    "next": "Nerozšiřovat tuning; dokončit již rozpracovanou falsifikaci K1."
+  },
+  {
+   "id": "K1-P",
+   "kind": "measurement",
+   "title": "K1 placebo: kontrola objemu neprošla",
+   "status": "inconclusive",
+   "observation": "10 skutečně různých seedů; 24/24 referenčních PnL shodných. MAX_IMPROVE PASS vůči aggregate placebu; K1 a NOFLIP MATCHING_INVALID. A1 100/150 kalibračních foldů, testovací seedy 0.",
+   "cost": "Dokončeno bez dalších ekonomických běhů; chybí remote buckety pro A1.",
+   "evidence": [
+    "../../research/r2_opus_e_k1_20261107/results/verification.json",
+    "../../research/r2_opus_e_k1_20261107/results/dispatch_stop.json",
+    "../../research/r2_opus_e_k1_20261107/README.md"
+   ],
+   "next": "Samostatný MAX_IMPROVE je lépe podložený mechanismus; žádná promotion ani holdout confirmation."
   }
  ],
  "edges": [
@@ -529,6 +547,18 @@
   [
    "V1",
    "V14"
+  ],
+  [
+   "K1",
+   "K1-P"
+  ],
+  [
+   "M1",
+   "K1-P"
+  ],
+  [
+   "N1",
+   "K1-P"
   ]
  ],
  "benchmark": {
