@@ -172,11 +172,13 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [Round 2: top three carried-over strategies](r2-20261107-183000z-top-three/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · xhigh | 3 |
 | [Round 2 loss diagnosis and HB5 parameter-only retune](r2-20261107-185500z-vol-regime-params/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [HB8 on Round 2 and parameter-only retune](r2-20261107-191000z-hb8-params/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · xhigh | 8 |
+| [proč HB5 na Round 2 ztrácí: graf hypotéz a rychlé rozlišující testy](r2-20261107-193000z-information-first/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Dominik Huml · claude-opus-5-5 · high | 41 |
 | [Round 2 ordinary volatility and execution capture](r2-20261107-193300z-noncrash-volatility/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Ordinary-volatility execution ablations on Round 2](r2-20261107-201000z-ordinary-ablations/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · xhigh | 11 |
 | [reprodukovateľné fixed HB8/HB5 kontroly](r2-20261107-202011z-zx1-baseline-audit/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 2 |
 | [Volatility-aware HB5 for Round 2](r2-20261107-202500z-hb5-vol-extension/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [kompaktný execution observer](r2-20261107-202539z-zx2-observer/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 3 |
+| [TOX: kauzální model toxicity pasivních fillů, IOC redukce a robustnost VOL21](r2-20261107-203000z-toxicity-model/README.md) | [Hotovo](r2-20261107-203000z-toxicity-model/README.md) | [Hotovo](runs/20261107T210603263159Z-40ccb508c35c/outcome.json) | [Hotovo](../research/r2_toxicity_model_20261107/cycle3_results.json) | [Hotovo](r2-20261107-203000z-toxicity-model/README.md) | Dominik Huml · claude-opus-5-5 · xhigh | 7 |
 | [safe reservation bez zmeny HB8 alpha](r2-20261107-203925z-zx3-safe-reservation/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 4 |
 | [Directional-efficiency inventory controller on the remote runner](r2-20261107-204000z-directional-efficiency/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padi142 · gpt-6.1-sol · high | 89 |
 | [Volatility gate on HB8 vs HB5](r2-20261107-204500z-hb8-vol-gate/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |

@@ -1,0 +1,16 @@
+{
+  "based_on_runs": [
+    "20261107T204228425481Z-b72670738fca",
+    "20261107T204228432051Z-2806feeafdab",
+    "20261107T204845536728Z-2360bd4ce1a8",
+    "20261107T204845539244Z-103d50fb8b09"
+  ],
+  "change_reason": "Opus-A (6b1e345): touch-proxy label matches our fill markout row-wise (Pearson 0.995) but the D1 model does not rank our actual passive fills in F4-F5 better than pv10 (Spearman +0.002..+0.040, CIs include 0); label folds the half-spread in, inverting ranking for inside-spread fills; TOX-A was ~93% one-sided (directional skew, not like-for-like). Opus-B (d1805b8): VOL21-TSL0 = 52% static EDGE2 (A-TSL0) + 33% spread-1 vol flag (B-A, 81% from F2, slightly negative F4/F5) + 15% calm spread>=2. QI0/NIMP archived.",
+  "claim": "A toxicity model (v2 features, touch-proxy or adverse-move label) ranks the toxicity of our actual spread==1 at-touch passive fills better than pv10 out of the discovery folds; only then can a toxicity-driven widening add over the static spread>=2 widening.",
+  "created_utc": "2026-11-07T20:51:04.816602+00:00",
+  "id": "r2-20261107-203000z-toxicity-model",
+  "parent": "r2-20261107-203000z-toxicity-model-r3",
+  "rationale": "Offline gate before any further TOX WF run (reduces comparisons on the same 5 folds). Arms: label L1 = touch proxy (v1 definition), L2 = adverse move s*(mid(t+1s)-mid_{k-1}) fitted on spread==1 events only; features v1 (8) and v2 (14). Fit on proxy events ending before each scored fold start; score TSL0 and VOL21 refit spread==1 at-touch passive fills (refit logs) in F4 and F5 separately; statistic Spearman(model score, realized 1 s fill markout) minus Spearman(pv10, same); 90% block-bootstrap CI (60 s blocks).",
+  "revision": 4,
+  "success_criterion": "Gate passes for an arm only if model-minus-pv10 90% CI > 0 in F4 AND in F5 for BOTH TSL0 and VOL21 fills. If no v2 arm passes: no TOX WF run; D1 closes as 'toxicity ranking not demonstrated'. If a v2 arm passes: one WF candidate, TOX widening (TOX-B form, per-side tau matched on per-side time share of VOL21 in the prefix) on base A (TSL0+EDGE2 1.5), registered before running; primary criterion vs B (A+VOL21 spread-1) and C (83142.00): higher total than C, >=3/5 paired wins vs B, worst fold not worse than B's, penalty <= 1009."
+}
