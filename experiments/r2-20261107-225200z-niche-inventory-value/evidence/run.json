@@ -46,5 +46,7 @@
       "stdout": "Stale experiment views: experiments/README.md\nRun: python experiment.py catalog --write",
       "limitation": "Shared generated index outside worker write scope; parent regenerates on integration."
     }
-  ]
+  ],
+  "final_branch": "t3/inventory-value-markout",
+  "implementation_commit": "e02639dd46586df1f0b1a4a5e862489ffeafe929"
 }
