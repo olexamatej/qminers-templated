@@ -553,7 +553,7 @@
     },
     "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A3ef95597-e15f-415a-9bc4-cda00236a34f": {
       "experiment": "S13",
-      "status": "running",
+      "status": "completed",
       "model": "gpt-6-luna",
       "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A3ef95597-e15f-415a-9bc4-cda00236a34f",
       "options": [
@@ -565,11 +565,12 @@
           "id": "serviceTier",
           "value": "priority"
         }
-      ]
+      ],
+      "reserved_slot": false
     },
     "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A080cbcf5-2ed0-4b57-a43a-b23e3acc3c59": {
       "experiment": "R29R30",
-      "status": "running",
+      "status": "completed",
       "model": "gpt-6-luna",
       "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A080cbcf5-2ed0-4b57-a43a-b23e3acc3c59",
       "options": [
@@ -581,7 +582,8 @@
           "id": "serviceTier",
           "value": "priority"
         }
-      ]
+      ],
+      "reserved_slot": false
     },
     "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Aa9755daa-cbe9-41ac-9d37-e1dc16c88be0": {
       "experiment": "T19R26",
@@ -649,7 +651,7 @@
     },
     "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Aab9f9a41-422b-4459-9911-d6876ddb7177": {
       "experiment": "R30M",
-      "status": "running",
+      "status": "completed",
       "model": "gpt-6-luna",
       "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Aab9f9a41-422b-4459-9911-d6876ddb7177",
       "options": [
@@ -661,7 +663,8 @@
           "id": "serviceTier",
           "value": "priority"
         }
-      ]
+      ],
+      "reserved_slot": false
     },
     "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Af95f6683-d2b1-4a4d-a23e-89f85888223c": {
       "experiment": "decision-gate",
@@ -950,17 +953,25 @@
       "verification": "Coordinator reran 6 synthetic tests PASS; physical D02 adapter pending"
     },
     "S13.measure": {
-      "state": "running",
-      "reserved_slot": true,
-      "model": "gpt-6-luna",
-      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A3ef95597-e15f-415a-9bc4-cda00236a34f",
-      "resource_reserved": "grid_consumer:1"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-s13/train-analysis.json",
+      "verification": "Actual handoff and output hash checked; evidence/source reviewed; no repeated replay or test suite",
+      "integration_scope": "coordinator branch; full main merge awaits foreign dirty work"
     },
     "S13.evaluate": {
-      "state": "planned"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-s13/train-analysis.json",
+      "verification": "Actual handoff and output hash checked; evidence/source reviewed; no repeated replay or test suite",
+      "integration_scope": "coordinator branch; full main merge awaits foreign dirty work"
     },
     "S13.integrate": {
-      "state": "planned"
+      "state": "integrated",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-s13/train-analysis.json",
+      "verification": "Actual handoff and output hash checked; evidence/source reviewed; no repeated replay or test suite",
+      "integration_scope": "coordinator branch; full main merge awaits foreign dirty work"
     },
     "S14.prepare": {
       "state": "done",
@@ -1262,18 +1273,25 @@
       "verification": "Coordinator reran 5 focused synthetic tests: PASS; no economic measurement"
     },
     "R29.measure": {
-      "state": "running",
-      "reserved_slot": true,
-      "model": "gpt-6-luna",
-      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A080cbcf5-2ed0-4b57-a43a-b23e3acc3c59",
-      "resource_reserved": "small_analysis:2",
-      "shared_resource_task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A080cbcf5-2ed0-4b57-a43a-b23e3acc3c59"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-r29/results.measure.json",
+      "verification": "Actual handoff and output hash checked; evidence/source reviewed; no repeated replay or test suite",
+      "integration_scope": "coordinator branch; full main merge awaits foreign dirty work"
     },
     "R29.evaluate": {
-      "state": "planned"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-r29/results.measure.json",
+      "verification": "Actual handoff and output hash checked; evidence/source reviewed; no repeated replay or test suite",
+      "integration_scope": "coordinator branch; full main merge awaits foreign dirty work"
     },
     "R29.integrate": {
-      "state": "planned"
+      "state": "integrated",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-r29/results.measure.json",
+      "verification": "Actual handoff and output hash checked; evidence/source reviewed; no repeated replay or test suite",
+      "integration_scope": "coordinator branch; full main merge awaits foreign dirty work"
     },
     "R30.prepare": {
       "state": "done",
@@ -1282,18 +1300,25 @@
       "verification": "Coordinator reran 7 synthetic tests PASS; physical D02 adapter pending"
     },
     "R30.measure": {
-      "state": "running",
-      "reserved_slot": true,
-      "model": "gpt-6-luna",
-      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A080cbcf5-2ed0-4b57-a43a-b23e3acc3c59",
-      "resource_reserved": "small_analysis:2",
-      "shared_resource_task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A080cbcf5-2ed0-4b57-a43a-b23e3acc3c59"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-r30/results.measure.json",
+      "verification": "Actual handoff and output hash checked; evidence/source reviewed; no repeated replay or test suite",
+      "integration_scope": "coordinator branch; full main merge awaits foreign dirty work"
     },
     "R30.evaluate": {
-      "state": "planned"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-r30/results.measure.json",
+      "verification": "Actual handoff and output hash checked; evidence/source reviewed; no repeated replay or test suite",
+      "integration_scope": "coordinator branch; full main merge awaits foreign dirty work"
     },
     "R30.integrate": {
-      "state": "planned"
+      "state": "integrated",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-121500z-r30/results.measure.json",
+      "verification": "Actual handoff and output hash checked; evidence/source reviewed; no repeated replay or test suite",
+      "integration_scope": "coordinator branch; full main merge awaits foreign dirty work"
     },
     "R31.prepare": {
       "state": "done",
@@ -1336,18 +1361,32 @@
       "evidence": "6f1d726:experiments/ROUND1_SPLITS.cs.md; inherited split handoff, not new measurement"
     },
     "R30M.prepare": {
-      "state": "running",
-      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Aab9f9a41-422b-4459-9911-d6876ddb7177",
-      "resource_reserved": "event_stream2"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-125500z-r30m/markout_measure.json",
+      "verification": "Actual handoff and output hash checked; evidence/source reviewed; no repeated replay or test suite",
+      "integration_scope": "coordinator branch; full main merge awaits foreign dirty work"
     },
     "R30M.measure": {
-      "state": "planned"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-125500z-r30m/markout_measure.json",
+      "verification": "Actual handoff and output hash checked; evidence/source reviewed; no repeated replay or test suite",
+      "integration_scope": "coordinator branch; full main merge awaits foreign dirty work"
     },
     "R30M.evaluate": {
-      "state": "planned"
+      "state": "done",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-125500z-r30m/markout_measure.json",
+      "verification": "Actual handoff and output hash checked; evidence/source reviewed; no repeated replay or test suite",
+      "integration_scope": "coordinator branch; full main merge awaits foreign dirty work"
     },
     "R30M.integrate": {
-      "state": "planned"
+      "state": "integrated",
+      "valid": true,
+      "evidence": "experiments/r1-20261107-125500z-r30m/markout_measure.json",
+      "verification": "Actual handoff and output hash checked; evidence/source reviewed; no repeated replay or test suite",
+      "integration_scope": "coordinator branch; full main merge awaits foreign dirty work"
     }
   },
   "environment": {
@@ -1406,5 +1445,10 @@
   "user_priority": "converge on C004/T20 shortlist; no more train candidates or broad DAG completion",
   "dag_revision": "research/round1_execution_20261107/dag.revision2.json",
   "convergence_gate": "actual C004 pending-risk and3-block diagnostic, task7 gate",
-  "test": "closed by latest user instruction; no final"
+  "test": "closed by latest user instruction; no final",
+  "main_integration": {
+    "full_campaign": "deferred: other thread dirty docs/catalog files on main; git safely refused merge",
+    "frozen_protocol": "selectively committed to main with threeconfigs and C004 run; no foreign file changed",
+    "campaign_commit": "38dee63"
+  }
 }
