@@ -51,3 +51,7 @@ Not run at registration. Decision: `pending`. Runner-owned request/result/metada
 | --- | --- | --- |
 | 2026-11-07 / handoff | olexamatej / kimi-k3 / off | Imported source and drafts; 16 tests OK, optional Torch skipped; no new Arena runs or research commit. |
 | 2026-11-07 / continuation | olexamatej / gpt-6.1-sol / medium | Audit, complete registration, native risk probe and fixed candidate replay; results pending. Original attribution preserved. |
+
+### User-requested protocol amendment before measurement
+
+The user requested retraining after the import audit. Supersedes the planned old-weight replay: fit the same 2211-parameter architecture on Round 1 `[8661,4800000000)` us, internal diagnostic `[4800000000,7200000000)` us. Labels must resolve strictly inside each interval; history may include causal prefix observations. Fit normalization, deadband and class weights only on the fit prefix. Seed 1729, 60 fixed epochs, AdamW lr .003, batch 128, weight decay .0001, no checkpoint/parameter selection from the diagnostic. No refit after the diagnostic. Train PnL therefore mixes fit and internal diagnostic periods and is descriptive; runner validation `[7200,9600)` seconds scores the frozen model. Old weights/export and diagnostics stay preserved. Candidate C001 will contain the newly trained weights; none has been registered or measured yet.
