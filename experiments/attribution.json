@@ -462,5 +462,41 @@
       "confidence": "evidence",
       "source": "Zx5 report progress rows and actual session attribution; technical synthetic checks only, no economic run."
     }
+  ],
+  "r2-20261107-213200z-ifj-reachable-edge": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "research/ifj_astra_20261107/runner-records/ (explicit HTTP attribution headers and exact client receipts); see campaign README.md"
+    }
+  ],
+  "r2-20261107-213200z-ifj-online-margin": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "research/ifj_astra_20261107/runner-records/ (explicit HTTP attribution headers and exact client receipts); see campaign README.md"
+    }
+  ],
+  "r2-20261107-213200z-ifj-signal-timing": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "research/ifj_astra_20261107/runner-records/ (explicit HTTP attribution headers and exact client receipts); see campaign README.md"
+    }
+  ],
+  "r2-20261107-214000z-ifj-fifo": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "xhigh",
+      "confidence": "evidence",
+      "source": "experiments/r2-20261107-214000z-ifj-fifo/README.md and explicitly attributed HTTP client receipts"
+    }
   ]
 }
