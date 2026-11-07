@@ -6,7 +6,7 @@ import research as r
 P=Path(__file__).resolve().parent
 
 def prepare(soft):
-    source=(P/'strategy.py').read_text().replace('self.soft_cap = 0','self.soft_cap = '+str(soft))
+    source=(P/'strategy-template.py').read_text().replace('self.soft_cap = 0','self.soft_cap = '+str(soft))
     thresholds=json.loads((P/'thresholds.json').read_text())
     variants=P/'variants';variants.mkdir(exist_ok=True)
     (variants/'off.py').write_text(source.replace('QI_ENABLED = True','QI_ENABLED = False'))

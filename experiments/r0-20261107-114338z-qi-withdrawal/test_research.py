@@ -17,7 +17,8 @@ class DiagnosticsTests(unittest.TestCase):
         g=x[0]['groups'][0]
         self.assertEqual(g['n'],3)
         # target t+5ms at/before, plus50ms; first return 103-102=1
-        self.assertGreaterEqual(g['zero_naive_mse'],0)
+        self.assertAlmostEqual(g['mean_return'],2/3)
+        self.assertAlmostEqual(g['zero_naive_mse'],2/3)
         self.assertEqual(x[2]['groups'],[])
     def test_synthetic_observer_no_trade(self):
         with TemporaryDirectory() as d:

@@ -5,14 +5,14 @@ from simulator.strategy import BaseStrategy
 
 ACTIVE_START_US = 0
 QI_ENABLED = True
-TAU_OFF = -0.2
-TAU_ADD = 0.0
+TAU_OFF = -0.45779334500875657
+TAU_ADD = -0.12849162011173185
 
 class QIMaker(BaseStrategy):
     def __init__(self):
         super().__init__()
         self.hard_cap = 90
-        self.soft_cap = 0  # zero disables participation skew
+        self.soft_cap = 25  # zero disables participation skew
         self.quantity = 1
         self.inventory = 0
         self.cash = 0

@@ -50,7 +50,7 @@ def market(snapshot):
 def prefix(plan,window):
     assert window != 'final', 'Reserved final forbidden'
     w=plan['windows'][window]
-    target=ROOT/'logs'/'qi-prefixes'/f'{window}.csv'
+    target=ROOT/'logs'/'qi-prefixes'/f"{plan['data']['csv_sha256'][:16]}-{window}-{w['end_us']}.csv"
     target.parent.mkdir(parents=True,exist_ok=True)
     if not target.exists():
         with Path(plan['data']['path']).open() as f,target.open('x') as out:
@@ -184,8 +184,8 @@ def observer(snapshot_path,tape,start,end,expected=None,fit=False):
         out['thresholds']=[dict(off=float(np.quantile(pooled,a)),add=float(np.quantile(pooled,b)),quantiles=[a,b]) for a,b in ((.2,.4),(.3,.5),(.4,.6))]
     return out
 
-def run(window,source,runid,baseline=None,diagnose=True):
-    plan=json.loads((HERE/'split-plan.json').read_text());w=plan['windows'][window]
+def run(window,source,runid,baseline=None,diagnose=True,plan_path=None,fit=False):
+    plan=json.loads(Path(plan_path or HERE/'split-plan.json').read_text());w=plan['windows'][window]
     if w['reserved']:raise ValueError('Final reserved')
     assert sha(plan['data']['path'])==plan['data']['csv_sha256']
     run_dir=HERE/'runs'/runid;run_dir.mkdir(parents=True,exist_ok=False)
@@ -213,10 +213,10 @@ def run(window,source,runid,baseline=None,diagnose=True):
     if status['exit_code']==0:
         for name in ('result.json','metadata.json','pnl.csv'):shutil.copyfile(logs/name,run_dir/name)
         if diagnose:
-            diagnostic=observer(run_dir/'strategy.py',tape,w['start_us'],w['end_us'],json.loads((run_dir/'result.json').read_text()),fit=runid=='train-fit')
+            diagnostic=observer(run_dir/'strategy.py',tape,w['start_us'],w['end_us'],json.loads((run_dir/'result.json').read_text()),fit=fit or runid=='train-fit')
             dump(run_dir/'diagnostics.json',diagnostic)
     return run_dir
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('window',choices=['train','validation1','validation2']);p.add_argument('source');p.add_argument('runid');p.add_argument('--baseline');args=p.parse_args()
-    print(run(args.window,args.source,args.runid,args.baseline))
+    p=argparse.ArgumentParser();p.add_argument('window',choices=['train','validation1','validation2']);p.add_argument('source');p.add_argument('runid');p.add_argument('--baseline');p.add_argument('--plan',type=Path);p.add_argument('--fit',action='store_true');args=p.parse_args()
+    print(run(args.window,args.source,args.runid,args.baseline,plan_path=args.plan,fit=args.fit))
