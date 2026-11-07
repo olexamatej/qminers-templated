@@ -1,0 +1,84 @@
+[
+ {
+  "name": "fk07",
+  "params": {
+   "FAIR_K": 0.7
+  }
+ },
+ {
+  "name": "fk065",
+  "params": {
+   "FAIR_K": 0.65
+  }
+ },
+ {
+  "name": "fk075",
+  "params": {
+   "FAIR_K": 0.75
+  }
+ },
+ {
+  "name": "fk07_sg",
+  "params": {
+   "FAIR_K": 0.7,
+   "SG_TICKS": 4.0,
+   "SG_COOL_US": 2000000,
+   "SG_BOTH": 1
+  }
+ },
+ {
+  "name": "fk07_sg_t7b0",
+  "params": {
+   "FAIR_K": 0.7,
+   "SG_TICKS": 7.0,
+   "SG_COOL_US": 2000000,
+   "SG_BOTH": 0
+  }
+ },
+ {
+  "name": "fk07_sg_t6b0",
+  "params": {
+   "FAIR_K": 0.7,
+   "SG_TICKS": 6.0,
+   "SG_COOL_US": 2000000,
+   "SG_BOTH": 0
+  }
+ },
+ {
+  "name": "fk07_sg_t5b0",
+  "params": {
+   "FAIR_K": 0.7,
+   "SG_TICKS": 5.0,
+   "SG_COOL_US": 2000000,
+   "SG_BOTH": 0
+  }
+ },
+ {
+  "name": "fk07_sg_c05s",
+  "params": {
+   "FAIR_K": 0.7,
+   "SG_TICKS": 4.0,
+   "SG_COOL_US": 500000,
+   "SG_BOTH": 1
+  }
+ },
+ {
+  "name": "fk07_mbo_small",
+  "params": {
+   "FAIR_K": 0.7,
+   "MBO_AGE_W": 0.02,
+   "MBO_SH_W": 0.05
+  }
+ },
+ {
+  "name": "fk07_sg_t7b0_mbo_small",
+  "params": {
+   "FAIR_K": 0.7,
+   "SG_TICKS": 7.0,
+   "SG_COOL_US": 2000000,
+   "SG_BOTH": 0,
+   "MBO_AGE_W": 0.02,
+   "MBO_SH_W": 0.05
+  }
+ }
+]
