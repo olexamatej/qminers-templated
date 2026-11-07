@@ -12,6 +12,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 from max_gain import CONFIG, TAKER, forward_plan, sha256
 from simulator.main import load_strategy_from_file
+from simulator.models import OrderRequest, OrderStatus, OrderType, Side
 from simulator.simulator import ExchangeSimulator, SimulationConfig
 
 PARENT=runpy.run_path(str(Path(__file__).parent.parent/'r2-20261107-210700z-oracle-ioc/optimize.py'))
@@ -85,6 +86,7 @@ def main():
     parser.add_argument('--reference',type=Path,required=True)
     parser.add_argument('--data',type=Path,required=True)
     parser.add_argument('--round',required=True)
+    parser.add_argument('--rescue-slip',type=int,default=0)
     parser.add_argument('--serial',action='store_true')
     parser.add_argument('--grid-us',type=int,default=0)
     parser.add_argument('--weights',type=float,nargs='+',default=[1.,1.5,2.,3.])
@@ -100,7 +102,7 @@ def main():
     print('Collecting conditional books',str(args.reference),flush=True)
     ops,final,baseline=conditional_books(args.reference,tape,args.data)
     metadata=dict(reference=str(args.reference),reference_sha256=sha256(args.reference),baseline=baseline,
-                  slots=len(ops),grid_us=args.grid_us,serial=args.serial,command=sys.argv,config=CONFIG,data_sha256=sha256(args.data),
+                  slots=len(ops),grid_us=args.grid_us,serial=args.serial,rescue_slip=args.rescue_slip,command=sys.argv,config=CONFIG,data_sha256=sha256(args.data),
                   script_sha256=sha256(Path(__file__)),member='LufyCZ',model='gpt-6.1-sol',effort='high')
     (out/'reference.json').write_text(json.dumps(metadata,indent=2)+'\n')
     print('Reference',baseline['pnl'],len(ops),'slots',flush=True)
@@ -120,6 +122,44 @@ def main():
                         return
                     super().on_order_book_change(snapshot,trades)
             policy_class=SerialOracle
+        if args.rescue_slip:
+            slip=args.rescue_slip
+            class RescueOracle(policy_class):
+                def __init__(self,*values):
+                    super().__init__(*values)
+                    self.close_ids=set()
+                    self.rescuing=False
+                    self.need_rescue=False
+                def send_order(self,request):
+                    sign=1 if request.side==Side.BUY else -1
+                    expected=self.inv+sum(o['sign']*o['rem'] for o in self.orders.values())
+                    closing=abs(expected)>100 and abs(expected+sign*request.quantity)<=100
+                    oid=super().send_order(request)
+                    if closing and not self.rescuing:self.close_ids.add(oid)
+                    return oid
+                def on_private_order_update(self,event):
+                    closing=event.order_id in self.close_ids
+                    super().on_private_order_update(event)
+                    if event.status in (OrderStatus.FILLED,OrderStatus.CANCELED,OrderStatus.REJECTED):
+                        self.close_ids.discard(event.order_id)
+                        if closing and event.status==OrderStatus.CANCELED and abs(self.inv)>100:
+                            self.need_rescue=True
+                def on_order_book_change(self,snapshot,trades):
+                    super().on_order_book_change(snapshot,trades)
+                    if abs(self.inv)<=100:self.need_rescue=False
+                    if self.need_rescue and not self.orders:
+                        self.need_rescue=False
+                        sign=-1 if self.inv>0 else 1
+                        quantity=abs(self.inv)-100
+                        price=max(1,self.last_bid-slip) if sign<0 else self.last_ask+slip
+                        self.rescuing=True
+                        try:
+                            oid=self.send_order(OrderRequest(side=Side.BUY if sign>0 else Side.SELL,
+                                price=price,quantity=quantity,order_type=OrderType.IOC))
+                        finally:
+                            self.rescuing=False
+                        self._track(oid,kind='take',key=-1,sign=sign,rem=quantity)
+            policy_class=RescueOracle
         policy=policy_class(ops,store,tape['T'],1000,plan,alts)
         result=ExchangeSimulator(policy,SimulationConfig(**CONFIG)).run(args.data)
         assert result.inventory==policy.inv
