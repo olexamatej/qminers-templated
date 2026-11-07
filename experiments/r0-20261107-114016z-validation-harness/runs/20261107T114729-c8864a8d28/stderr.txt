@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/qminers-r0-20261107-114016z-validation-harness/simulator/main.py", line 165, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/qminers-r0-20261107-114016z-validation-harness/simulator/main.py", line 122, in main
+    strategy = load_strategy_from_file(args.strategy)
+  File "/tmp/qminers-r0-20261107-114016z-validation-harness/simulator/main.py", line 43, in load_strategy_from_file
+    return candidate()
+  File "/tmp/qminers-r0-20261107-114016z-validation-harness/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-c8864a8d28/strategy.py", line 9, in __init__
+    raise RuntimeError('intentional failure')
+RuntimeError: intentional failure
