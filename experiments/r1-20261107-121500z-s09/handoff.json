@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "experiment_id": "r1-20261107-121500z-s09",
+  "nodes": [
+    "S09.prepare"
+  ],
+  "status": "prepared; no economic measurement",
+  "branch": "t3/touch-imbalance-analysis",
+  "source_commit": "61f1ecde51564383711418710eb54d480a038bf4",
+  "source_commit_note": "Actual implementation commit; handoff is recorded in a following metadata-only commit.",
+  "required_registration_commit": "c13159c08a860e6be4c667e06ace19b14d3747c8",
+  "changed_paths": [
+    "experiments/r1-20261107-121500z-s09/analysis.py",
+    "experiments/r1-20261107-121500z-s09/test_analysis.py",
+    "experiments/r1-20261107-121500z-s09/SCHEMA.md",
+    "experiments/r1-20261107-121500z-s09/README.md",
+    "experiments/r1-20261107-121500z-s09/handoff.json"
+  ],
+  "source_sha256": {
+    "experiments/r1-20261107-121500z-s09/analysis.py": "2bc7f1e4f9dcd750cff429e7b62daeded6bd010611251d744d2b092cd79d4eab",
+    "experiments/r1-20261107-121500z-s09/test_analysis.py": "55d12b073c71862774e0839befbf4d3c8dfca14ad18db6f958add900e24688a7",
+    "experiments/r1-20261107-121500z-s09/SCHEMA.md": "3f176cd357607d5d74bdd95b8c77437f15179e21f412f7758dca6a507f08ba57",
+    "experiments/r1-20261107-121500z-s09/README.md": "3df0669603a895fd02b7de7744d2f92a9b87512991d34011edf380039e5cd5dc"
+  },
+  "verification": [
+    {
+      "command": "python3 /home/dev/.agents/skills/feature-verification/scripts/workspace_preflight.py inspect --repo \"$PWD\"",
+      "exit_code": 0,
+      "result": "Observed expected checkout, branch t3/touch-imbalance-analysis, HEAD c13159c08a860e6be4c667e06ace19b14d3747c8, clean initial state."
+    },
+    {
+      "command": "git merge-base --is-ancestor c13159c HEAD",
+      "exit_code": 0,
+      "result": "Required registration base is an ancestor."
+    },
+    {
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python -m unittest discover -s experiments/r1-20261107-121500z-s09 -p 'test_*.py' -v",
+      "exit_code": 0,
+      "result": "14 tests passed on final implementation; synthetic fixtures only.",
+      "methods": [
+        "L0 controlled examples and actual CSV/NPZ/CLI consumers",
+        "L1 scale and side-swap properties: 1000 quantity pairs, seed 91",
+        "Independent expanded-cluster bootstrap reference, 2000 draws seed 20261107",
+        "Causal suffix change, missing endpoint, coverage, exact train/internal block purge"
+      ],
+      "environment": {
+        "python": "3.13.15",
+        "numpy": "2.5.4",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1"
+      }
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "result": "Passed before implementation commit."
+    },
+    {
+      "command": "git diff --cached --check",
+      "exit_code": 0,
+      "result": "Passed for staged implementation."
+    }
+  ],
+  "artifact_schema": {
+    "contract_document": "experiments/r1-20261107-121500z-s09/SCHEMA.md",
+    "input_format": [
+      "causal CSV with headers",
+      "NPZ aligned 1D arrays, allow_pickle=False"
+    ],
+    "required_fields": {
+      "time_us": "int64 contiguous increasing 100000us grid; train only",
+      "source_time_us": "int64 <= time_us; -1 only when missing",
+      "mid": "float ticks; nan when unavailable",
+      "bid_qty": "float summed best-bid lots across all touch orders",
+      "ask_qty": "float summed best-ask lots across all touch orders",
+      "missing": "boolean or 0/1; unavailable two-sided causal book"
+    },
+    "adapter": "--columns-json maps canonical field names to D02 CSV headers or NPZ keys; pending D02 names.",
+    "output": "exclusive-create JSON schema_version=1: input path/hash/map, expected dataset identity, definitions, nine block/horizon rows with counts, signed-target mean, Pearson correlation, zero predictor signed mean/MSE and null correlation, paired 60s bootstrap intervals and valid-resample counts.",
+    "horizons_us": [
+      100000,
+      1000000,
+      5000000
+    ],
+    "blocks_us": [
+      [
+        8661,
+        2400000000
+      ],
+      [
+        2400000000,
+        4800000000
+      ],
+      [
+        4800000000,
+        7200000000
+      ]
+    ],
+    "label_purge": "t+h >= own block end; missing endpoint and uncovered endpoint excluded; no future backfill",
+    "bootstrap": {
+      "wall_clock_block_us": 60000000,
+      "seed": 20261107,
+      "resamples": 2000,
+      "interval": "percentile 95%; paired fixed bins including empty bins"
+    },
+    "upstream_artifact_path": null,
+    "upstream_artifact_sha256": null
+  },
+  "missing_prerequisites": [
+    "D02.measure train-only 100ms causal artifact and its path/SHA-256.",
+    "D02 approved schema/column map, grid origin/coverage and missingness semantics.",
+    "D02 dataset/source commit provenance plus verified prefix reconstruction/FIFO and suffix-invariance evidence.",
+    "Explicit coordinator authorization for S09.measure; coordinator owns registrations/integration."
+  ],
+  "economic_access": {
+    "raw_tape_read": false,
+    "cache_restored": false,
+    "real_data_scan_or_measurement": false,
+    "validation_or_test_opened": false,
+    "tracker_runs_created": false
+  },
+  "conclusion": "S09.prepare is implemented and controlled-fixture checks pass. Economic results not run; hypothesis unchanged and no edge/PnL claim.",
+  "limitations": [
+    "D02 schema and actual artifact unavailable in this phase; compatibility not established.",
+    "Consumer verifies timestamps and local artifact hash, not upstream dataset identity or prefix book reconstruction.",
+    "Intervals are descriptive and unadjusted across horizons/blocks/campaign; constant predictors have undefined Pearson correlation.",
+    "Labels also purged at internal 40-minute boundaries; counts may differ from a train-end-only purge.",
+    "Focused owned tests run; broad engine/runner suite not rerun because neither changed."
+  ],
+  "one_next_test": "Run the reader and field map against a controlled D02-generated fixture using its final published schema, before any authorized round-data measurement."
+}

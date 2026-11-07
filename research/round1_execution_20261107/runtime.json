@@ -78,7 +78,7 @@
     },
     "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A3f3c5f85-bf51-416d-ab5c-1d1838a947ef": {
       "experiment": "S09",
-      "status": "running",
+      "status": "completed",
       "model": "gpt-6.1-sol",
       "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A3f3c5f85-bf51-416d-ab5c-1d1838a947ef",
       "options": [
@@ -94,7 +94,7 @@
     },
     "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A921221cb-fcfb-42e0-9723-8c3cc5ec35ed": {
       "experiment": "S11",
-      "status": "running",
+      "status": "completed",
       "model": "gpt-6.1-sol",
       "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A921221cb-fcfb-42e0-9723-8c3cc5ec35ed",
       "options": [
@@ -286,7 +286,7 @@
     },
     "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Af3b333c3-3e11-44c2-944e-6c117a09354c": {
       "experiment": "R29",
-      "status": "running",
+      "status": "completed",
       "model": "gpt-6-luna",
       "thread": "thread:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Af3b333c3-3e11-44c2-944e-6c117a09354c",
       "options": [
@@ -469,10 +469,11 @@
       "state": "planned"
     },
     "S09.prepare": {
-      "state": "running",
-      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A3f3c5f85-bf51-416d-ab5c-1d1838a947ef",
-      "model": "gpt-6.1-sol",
-      "reserved_slot": true
+      "state": "done",
+      "valid": true,
+      "commit": "57de5a4d90abbf5306581c4e10e8d5fd82d7f0ba",
+      "evidence": "experiments/r1-20261107-121500z-s09/handoff.json",
+      "verification": "Coordinator reran 14 focused synthetic tests: PASS; no economic measurement"
     },
     "S09.measure": {
       "state": "planned"
@@ -499,10 +500,11 @@
       "state": "planned"
     },
     "S11.prepare": {
-      "state": "running",
-      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3A921221cb-fcfb-42e0-9723-8c3cc5ec35ed",
-      "model": "gpt-6.1-sol",
-      "reserved_slot": true
+      "state": "done",
+      "valid": true,
+      "commit": "7bfb5c33358500003c4d5488dad0d052ecc3c0f8",
+      "evidence": "experiments/r1-20261107-121500z-s11/handoff.json",
+      "verification": "Coordinator reran 10 focused synthetic tests: PASS; no economic measurement"
     },
     "S11.measure": {
       "state": "planned"
@@ -737,10 +739,11 @@
       "state": "planned"
     },
     "R29.prepare": {
-      "state": "running",
-      "task": "node:delegated-task:command%3Amcp%3A1e3907f0-7c93-46ad-8311-e00158274f9e%3Adelegate-task%3Af3b333c3-3e11-44c2-944e-6c117a09354c",
-      "model": "gpt-6-luna",
-      "reserved_slot": true
+      "state": "done",
+      "valid": true,
+      "commit": "8a31676fe7fc242e75ffd08b91cb965283fa84a3",
+      "evidence": "experiments/r1-20261107-121500z-r29/handoff.json",
+      "verification": "Coordinator reran 5 focused synthetic tests: PASS; no economic measurement"
     },
     "R29.measure": {
       "state": "planned"
