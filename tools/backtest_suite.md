@@ -102,3 +102,15 @@ To include both crypto tapes when comparing a strategy with the original ten:
 ```
 
 Inspect each result independently; aggregated PnL mixes different tick and lot units.
+
+### Crypto at observed price increments
+
+The separately generated `data/crypto_exchange_scale/` tapes use the observed price grid in the source window: BTC **$1 per tick** and ETH **$0.10 per tick**. Lots are 0.0001 BTC and 0.001 ETH, so a 100-lot inventory is 0.01 BTC or 0.1 ETH. At the sampled starting prices this is roughly $1,000 and $250 respectively. These are chosen testing units, not standardized contract sizes. Because the engine's penalty is expressed in simulator units, changing this scale also changes the monetary value of a penalty.
+
+```bash
+.venv/bin/python -m tools.build_crypto_backtest \
+  --source data/crypto_source_bitstamp_20250601 --output data/crypto_exchange_scale --exchange-scale
+.venv/bin/python -m tools.validate_crypto_backtest --suite data/crypto_exchange_scale
+```
+
+Output must not already exist. Prices must lie exactly on the selected tick grid or conversion fails. Size rounds down to whole lots; two of 119 BTC trades round to zero and seven BTC trades have no represented maker. ETH represents 42/42 trades. Best-price checks matched 55/59 BTC and 59/59 ETH checkpoints; prices and sizes matched 42/59 and 56/59. Conversion and queue limitations above still apply. Changing ticks changes what a strategy sees as one tick, its 20-tick visible depth, and its forecast and execution thresholds; this is a different strategy environment, not merely a change in PnL units. Use the `crypto_exchange_scale` tapes in place of the fine-scale crypto tapes when comparing results.
