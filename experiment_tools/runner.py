@@ -13,7 +13,7 @@ import subprocess
 import sys
 import time
 
-from .models import Candidate, Dataset
+from .models import Attribution, Candidate, Dataset
 from .store import (Store, digest, fingerprint, json_bytes, new_id, publish, read_json,
                     relative_file, utc_now)
 
@@ -65,7 +65,7 @@ def open_final(store, request, retry):
     publish(directory / 'retries' / f'{retry}.json', json_bytes(record))
 
 
-def run_candidate(store, *, config=None, parent=None, split='train', final=False, retry=None, timeout=900):
+def run_candidate(store, *, attribution: Attribution, config=None, parent=None, split='train', final=False, retry=None, timeout=900):
     if not math.isfinite(timeout) or not 0 < timeout <= 900:
         raise ValueError('Timeout must be between 0 and 900 seconds')
     if (config is None) == (parent is None):
@@ -108,7 +108,9 @@ def run_candidate(store, *, config=None, parent=None, split='train', final=False
     request = {'id': run_id, 'created_utc': utc_now(), **bundle, 'bundle': fingerprint(bundle),
                'parent': parent, 'segment': segment.model_dump(), 'final': final, 'retry': retry,
                'timeout_seconds': timeout, 'git': git_state(store.root),
-               'expected_backend': captured_backend(candidate)}
+               'expected_backend': captured_backend(candidate),
+               # Outside the bundle: who replays a frozen candidate does not change what is measured.
+               'attribution': attribution.model_dump()}
     data_path = store.root / 'data' / 'snapshots' / f'{dataset.id}.csv'
     logs = store.root / 'logs' / 'experiments' / run_id
     command = [sys.executable, str(directory / 'source' / 'experiment.py'), '_worker',

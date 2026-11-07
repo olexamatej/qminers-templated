@@ -41,14 +41,16 @@ Nový výsledek lze tvrdit až podle dokončeného běhu ve společné evidenci.
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
+Kdo / model / reasoning effort: Dominik Huml · gpt-6.1-sol · high. Zpětně doplněno v [attribution.json](../attribution.json): Codex delegates recorded in research/round1_execution_20261107/delegations.*.json.
+
 Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_20261107/runtime.json).
 
 | Fáze | Stav |
 | --- | --- |
 | Příprava | [Hotovo](handoff.adapter.json) |
-| Měření | Čeká |
-| Vyhodnocení | Čeká |
-| Začlenění | Čeká |
+| Měření | Vynecháno |
+| Vyhodnocení | Vynecháno |
+| Začlenění | Vynecháno |
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 

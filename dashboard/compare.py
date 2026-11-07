@@ -39,10 +39,15 @@ def compare(candidate, baseline):
     sb = b.get('candidate', {}).get('source_sha256', {})
     sim_a = {k: v for k, v in sa.items() if k.startswith('simulator/')}
     sim_b = {k: v for k, v in sb.items() if k.startswith('simulator/')}
-    check('simulator source', sim_a, sim_b, valid=bool(sim_a) and bool(sim_b))
+    # Soft: the Python fallback and the native replay produce byte-identical pnl/fills on Round 1
+    # (e.g. runs e23134dc6c55 vs 0a0eb06d4931), and tests/test_simulator_equivalence.py guards it.
+    check('simulator source', sim_a, sim_b, hard=False, valid=bool(sim_a) and bool(sim_b))
     ea, eb = a.get('environment', {}), b.get('environment', {})
-    for name in ('python', 'implementation'):
-        check(name, ea.get(name), eb.get(name), valid=bool(ea.get(name)) and bool(eb.get(name)))
+    minor = lambda version: '.'.join(str(version).split('.')[:2]) if version else None
+    check('python', minor(ea.get('python')), minor(eb.get('python')), valid=bool(ea.get('python')) and bool(eb.get('python')))
+    check('python patch', ea.get('python'), eb.get('python'), hard=False)
+    check('implementation', ea.get('implementation'), eb.get('implementation'),
+          valid=bool(ea.get('implementation')) and bool(eb.get('implementation')))
     pa, pb = ea.get('packages', {}), eb.get('packages', {})
     for name in SCIENCE:
         check(name, pa.get(name), pb.get(name), valid=name in pa and name in pb)

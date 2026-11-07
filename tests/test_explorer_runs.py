@@ -29,7 +29,7 @@ class ExplorerRuns(unittest.TestCase):
             '   self.send_order(OrderRequest(side=Side.BUY,price=101,quantity=2,order_type=OrderType.IOC))\n')
         self.register()
         train = self.run_train()
-        run = run_candidate(self.store, parent=train, split='validation')
+        run = run_candidate(self.store, attribution=fixtures.ATTRIBUTION, parent=train, split='validation')
         self.assertEqual(self.outcome(run)['status'], 'completed')
         logs = self.root / 'logs/experiments' / run
         original = digest(logs / 'metadata.json')

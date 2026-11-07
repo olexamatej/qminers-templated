@@ -44,7 +44,7 @@ def doctor(store, dataset_id=None):
     return {'ready': all(c['ok'] for c in checks), 'checks': checks, 'git': git_state(store.root)}
 
 
-def scaffold(store, identifier, dataset_id, baseline=None):
+def scaffold(store, identifier, dataset_id, attribution, baseline=None):
     identifier = checked_id(identifier)
     dataset = store.dataset(dataset_id)
     candidate = CandidateSpec(candidate=f'{identifier}-C001', hypothesis_revision=f'{identifier}-r1',
@@ -60,6 +60,9 @@ def scaffold(store, identifier, dataset_id, baseline=None):
         baseline_text = f'[baseline {baseline}](../runs/{baseline}/outcome.json)'
     report = (store.base / 'TEMPLATE.md').read_text().replace('<id>', identifier)
     report = report.replace('(WORKFLOW.cs.md)', '(../WORKFLOW.cs.md)')
+    # Fill the header row only; the progress-table placeholders stay for each later attempt.
+    report = report.replace('| <člen> / <model> / <effort> |',
+                            f'| {attribution.member} / `{attribution.model}` / `{attribution.reasoning_effort}` |', 1)
     report = report.replace('<súbor, commit/hash a parametre; žiadny tichý výber podľa výsledku>', baseline_text)
     report = report.replace('<pôvod, kolo, sample/public/private, časový rozsah, čo sme už videli>',
                             f'[locked dataset](../datasets/{dataset.id}.json); {dataset.provenance}')
