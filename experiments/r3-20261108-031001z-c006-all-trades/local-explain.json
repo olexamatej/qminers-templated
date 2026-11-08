@@ -1,0 +1,1111 @@
+{
+ "report": {
+  "run": "20261108T032230344895Z-99406cc293d3",
+  "candidate": "r3-20261108-031001z-c006-all-trades-C001",
+  "horizons": [
+   0.1,
+   1.0,
+   5.0,
+   30.0
+  ],
+  "regimes": {
+   "threshold": 1.6733333333333333,
+   "source": "/home/metju/qminers-templated/data/quant/round3-train",
+   "block_seconds": 30,
+   "definition": "30 s block mean |\u0394mid| per second \u2265 q0.6 of scored blocks (retrospective, diagnostic only)"
+  },
+  "folds": [
+   {
+    "fold": 1,
+    "interval_us": [
+     1350000684,
+     1800000547
+    ],
+    "pnl": 26979.53,
+    "recorded_pnl": 26979.53,
+    "replay_matches": true,
+    "decomposition": {
+     "spread_capture": 6974.5,
+     "inventory_carry": 20307.5,
+     "carry_calm": 5066.0,
+     "carry_volatile": 15241.5,
+     "final_mark_adjustment": -142.00000000000728,
+     "penalty": -160.47,
+     "unexplained": 7.275957614183426e-12
+    },
+    "inventory": {
+     "abs_ge_100": 334.413662,
+     "abs_ge_50": 384.135013,
+     "flat": 0.615577,
+     "mean_abs_inventory": 86.36298884791174,
+     "end": -100,
+     "penalty_seconds": 0.016047
+    },
+    "tags": {
+     "_side": {
+      "orders": 2639,
+      "limit_orders": 2639,
+      "ioc_orders": 0,
+      "requested_lots": 389737,
+      "fills": 489,
+      "filled_lots": 35624,
+      "maker_lots": 35529,
+      "taker_lots": 95,
+      "spread_capture": 18997.0,
+      "spread_ticks_per_lot": 0.5332640916236245,
+      "markout_0.1s": 13224.5,
+      "markout_0.1s_ticks_per_lot": 0.3712244554233101,
+      "markout_1s": 14747.5,
+      "markout_1s_ticks_per_lot": 0.4139765326746014,
+      "markout_5s": 41537.5,
+      "markout_5s_ticks_per_lot": 1.1714233339913702,
+      "markout_30s": 59194.5,
+      "markout_30s_ticks_per_lot": 1.774043216351485
+     },
+     "_take": {
+      "orders": 169,
+      "limit_orders": 0,
+      "ioc_orders": 169,
+      "requested_lots": 27440,
+      "fills": 407,
+      "filled_lots": 23053,
+      "maker_lots": 0,
+      "taker_lots": 23053,
+      "spread_capture": -11747.5,
+      "spread_ticks_per_lot": -0.5095866047802889,
+      "markout_0.1s": -5302.0,
+      "markout_0.1s_ticks_per_lot": -0.22999175812258707,
+      "markout_1s": 12986.0,
+      "markout_1s_ticks_per_lot": 0.5633106320218627,
+      "markout_5s": -7686.0,
+      "markout_5s_ticks_per_lot": -0.3387693935119887,
+      "markout_30s": -36743.5,
+      "markout_30s_ticks_per_lot": -1.7822807528133489
+     },
+     "_unwind": {
+      "orders": 3,
+      "limit_orders": 0,
+      "ioc_orders": 3,
+      "requested_lots": 183,
+      "fills": 13,
+      "filled_lots": 147,
+      "maker_lots": 0,
+      "taker_lots": 147,
+      "spread_capture": -275.0,
+      "spread_ticks_per_lot": -1.870748299319728,
+      "markout_0.1s": -255.5,
+      "markout_0.1s_ticks_per_lot": -1.7380952380952381,
+      "markout_1s": -182.0,
+      "markout_1s_ticks_per_lot": -1.2380952380952381,
+      "markout_5s": 185.5,
+      "markout_5s_ticks_per_lot": 1.2619047619047619,
+      "markout_30s": 1508.5,
+      "markout_30s_ticks_per_lot": 10.261904761904763
+     }
+    }
+   },
+   {
+    "fold": 2,
+    "interval_us": [
+     1800000547,
+     2250000410
+    ],
+    "pnl": 30089.0,
+    "recorded_pnl": 30089.0,
+    "replay_matches": true,
+    "decomposition": {
+     "spread_capture": -13314.5,
+     "inventory_carry": 43618.0,
+     "carry_calm": 15956.5,
+     "carry_volatile": 27661.5,
+     "final_mark_adjustment": -14.5,
+     "penalty": -199.99999999999997,
+     "unexplained": 0.0
+    },
+    "inventory": {
+     "abs_ge_100": 385.055295,
+     "abs_ge_50": 412.161129,
+     "flat": 1.975418,
+     "mean_abs_inventory": 92.04659794474695,
+     "end": -29,
+     "penalty_seconds": 0.019999999999999997
+    },
+    "tags": {
+     "_side": {
+      "orders": 2023,
+      "limit_orders": 2023,
+      "ioc_orders": 0,
+      "requested_lots": 331710,
+      "fills": 237,
+      "filled_lots": 18439,
+      "maker_lots": 18439,
+      "taker_lots": 0,
+      "spread_capture": 9795.0,
+      "spread_ticks_per_lot": 0.531211020120397,
+      "markout_0.1s": 6240.0,
+      "markout_0.1s_ticks_per_lot": 0.33841314604913497,
+      "markout_1s": 1294.0,
+      "markout_1s_ticks_per_lot": 0.07046011434794446,
+      "markout_5s": -7572.0,
+      "markout_5s_ticks_per_lot": -0.41684558216350126,
+      "markout_30s": -11547.5,
+      "markout_30s_ticks_per_lot": -0.6712101836782144
+     },
+     "_take": {
+      "orders": 338,
+      "limit_orders": 0,
+      "ioc_orders": 338,
+      "requested_lots": 54738,
+      "fills": 966,
+      "filled_lots": 45282,
+      "maker_lots": 0,
+      "taker_lots": 45282,
+      "spread_capture": -23029.5,
+      "spread_ticks_per_lot": -0.5085795680402809,
+      "markout_0.1s": -12741.0,
+      "markout_0.1s_ticks_per_lot": -0.2813700808268186,
+      "markout_1s": 18912.0,
+      "markout_1s_ticks_per_lot": 0.41815729542087693,
+      "markout_5s": 34957.5,
+      "markout_5s_ticks_per_lot": 0.7798313516407522,
+      "markout_30s": 39001.0,
+      "markout_30s_ticks_per_lot": 0.9075487504072229
+     },
+     "_unwind": {
+      "orders": 4,
+      "limit_orders": 0,
+      "ioc_orders": 4,
+      "requested_lots": 160,
+      "fills": 9,
+      "filled_lots": 160,
+      "maker_lots": 0,
+      "taker_lots": 160,
+      "spread_capture": -80.0,
+      "spread_ticks_per_lot": -0.5,
+      "markout_0.1s": -80.0,
+      "markout_0.1s_ticks_per_lot": -0.5,
+      "markout_1s": -64.5,
+      "markout_1s_ticks_per_lot": -0.403125,
+      "markout_5s": -314.0,
+      "markout_5s_ticks_per_lot": -1.9625,
+      "markout_30s": -3366.0,
+      "markout_30s_ticks_per_lot": -21.0375
+     }
+    }
+   },
+   {
+    "fold": 3,
+    "interval_us": [
+     2250000410,
+     2700000273
+    ],
+    "pnl": 67392.0,
+    "recorded_pnl": 67392.0,
+    "replay_matches": true,
+    "decomposition": {
+     "spread_capture": -18477.5,
+     "inventory_carry": 85919.5,
+     "carry_calm": 2616.0,
+     "carry_volatile": 83303.5,
+     "final_mark_adjustment": -50.0,
+     "penalty": -0.0,
+     "unexplained": 0.0
+    },
+    "inventory": {
+     "abs_ge_100": 381.031095,
+     "abs_ge_50": 420.244683,
+     "flat": 0.103537,
+     "mean_abs_inventory": 92.86990409234255,
+     "end": 100,
+     "penalty_seconds": 0.0
+    },
+    "tags": {
+     "_side": {
+      "orders": 1235,
+      "limit_orders": 1235,
+      "ioc_orders": 0,
+      "requested_lots": 181817,
+      "fills": 162,
+      "filled_lots": 12718,
+      "maker_lots": 12718,
+      "taker_lots": 0,
+      "spread_capture": 6687.5,
+      "spread_ticks_per_lot": 0.5258295329454317,
+      "markout_0.1s": 4412.5,
+      "markout_0.1s_ticks_per_lot": 0.3469492058499764,
+      "markout_1s": -1851.5,
+      "markout_1s_ticks_per_lot": -0.1455810662053782,
+      "markout_5s": -16539.0,
+      "markout_5s_ticks_per_lot": -1.3419066937119675,
+      "markout_30s": -31369.0,
+      "markout_30s_ticks_per_lot": -3.1526633165829145
+     },
+     "_take": {
+      "orders": 371,
+      "limit_orders": 0,
+      "ioc_orders": 371,
+      "requested_lots": 60251,
+      "fills": 978,
+      "filled_lots": 48930,
+      "maker_lots": 0,
+      "taker_lots": 48930,
+      "spread_capture": -25165.0,
+      "spread_ticks_per_lot": -0.5143061516452074,
+      "markout_0.1s": -4883.5,
+      "markout_0.1s_ticks_per_lot": -0.09980584508481505,
+      "markout_1s": 51444.0,
+      "markout_1s_ticks_per_lot": 1.0513795217657878,
+      "markout_5s": 73350.0,
+      "markout_5s_ticks_per_lot": 1.4990803188228081,
+      "markout_30s": 83694.5,
+      "markout_30s_ticks_per_lot": 1.7104945840997343
+     }
+    }
+   },
+   {
+    "fold": 4,
+    "interval_us": [
+     2700000273,
+     3150000136
+    ],
+    "pnl": 26601.0,
+    "recorded_pnl": 26601.0,
+    "replay_matches": true,
+    "decomposition": {
+     "spread_capture": -2297.5,
+     "inventory_carry": 29048.5,
+     "carry_calm": 6759.5,
+     "carry_volatile": 22289.0,
+     "final_mark_adjustment": -50.0,
+     "penalty": -99.99999999999999,
+     "unexplained": 0.0
+    },
+    "inventory": {
+     "abs_ge_100": 364.776346,
+     "abs_ge_50": 407.792868,
+     "flat": 0.224189,
+     "mean_abs_inventory": 90.75422662421708,
+     "end": 100,
+     "penalty_seconds": 0.009999999999999998
+    },
+    "tags": {
+     "_side": {
+      "orders": 2379,
+      "limit_orders": 2379,
+      "ioc_orders": 0,
+      "requested_lots": 363200,
+      "fills": 378,
+      "filled_lots": 30338,
+      "maker_lots": 30338,
+      "taker_lots": 0,
+      "spread_capture": 16291.5,
+      "spread_ticks_per_lot": 0.5369998022282286,
+      "markout_0.1s": 11755.5,
+      "markout_0.1s_ticks_per_lot": 0.3874843430680994,
+      "markout_1s": 3556.0,
+      "markout_1s_ticks_per_lot": 0.11795535210800412,
+      "markout_5s": 4660.0,
+      "markout_5s_ticks_per_lot": 0.15776288171169342,
+      "markout_30s": -3953.0,
+      "markout_30s_ticks_per_lot": -0.14371932375931648
+     },
+     "_take": {
+      "orders": 236,
+      "limit_orders": 0,
+      "ioc_orders": 236,
+      "requested_lots": 40863,
+      "fills": 693,
+      "filled_lots": 36486,
+      "maker_lots": 0,
+      "taker_lots": 36486,
+      "spread_capture": -18475.0,
+      "spread_ticks_per_lot": -0.5063586032998959,
+      "markout_0.1s": -12378.5,
+      "markout_0.1s_ticks_per_lot": -0.3392671161541413,
+      "markout_1s": 16623.0,
+      "markout_1s_ticks_per_lot": 0.4555994079921066,
+      "markout_5s": 19018.0,
+      "markout_5s_ticks_per_lot": 0.5212410239543934,
+      "markout_30s": 34017.0,
+      "markout_30s_ticks_per_lot": 0.9361532322426177
+     },
+     "_unwind": {
+      "orders": 2,
+      "limit_orders": 0,
+      "ioc_orders": 2,
+      "requested_lots": 228,
+      "fills": 10,
+      "filled_lots": 228,
+      "maker_lots": 0,
+      "taker_lots": 228,
+      "spread_capture": -114.0,
+      "spread_ticks_per_lot": -0.5,
+      "markout_0.1s": -114.0,
+      "markout_0.1s_ticks_per_lot": -0.5,
+      "markout_1s": 258.0,
+      "markout_1s_ticks_per_lot": 1.131578947368421,
+      "markout_5s": 574.0,
+      "markout_5s_ticks_per_lot": 2.517543859649123,
+      "markout_30s": 492.0,
+      "markout_30s_ticks_per_lot": 2.1578947368421053
+     }
+    }
+   },
+   {
+    "fold": 5,
+    "interval_us": [
+     3150000136,
+     3600000000
+    ],
+    "pnl": 43736.0,
+    "recorded_pnl": 43736.0,
+    "replay_matches": true,
+    "decomposition": {
+     "spread_capture": -16888.5,
+     "inventory_carry": 60724.5,
+     "carry_calm": 4918.5,
+     "carry_volatile": 55806.0,
+     "final_mark_adjustment": -100.0,
+     "penalty": -0.0,
+     "unexplained": 0.0
+    },
+    "inventory": {
+     "abs_ge_100": 380.262507,
+     "abs_ge_50": 418.42164,
+     "flat": 0.225368,
+     "mean_abs_inventory": 92.5596200410571,
+     "end": 100,
+     "penalty_seconds": 0.0
+    },
+    "tags": {
+     "_side": {
+      "orders": 1736,
+      "limit_orders": 1736,
+      "ioc_orders": 0,
+      "requested_lots": 271259,
+      "fills": 267,
+      "filled_lots": 17936,
+      "maker_lots": 17936,
+      "taker_lots": 0,
+      "spread_capture": 10351.0,
+      "spread_ticks_per_lot": 0.577107493309545,
+      "markout_0.1s": 171.0,
+      "markout_0.1s_ticks_per_lot": 0.009533898305084746,
+      "markout_1s": 7631.0,
+      "markout_1s_ticks_per_lot": 0.430254848894903,
+      "markout_5s": 11985.5,
+      "markout_5s_ticks_per_lot": 0.6883866521164781,
+      "markout_30s": 7920.5,
+      "markout_30s_ticks_per_lot": 0.5032403583455112
+     },
+     "_take": {
+      "orders": 377,
+      "limit_orders": 0,
+      "ioc_orders": 377,
+      "requested_lots": 63025,
+      "fills": 1012,
+      "filled_lots": 53238,
+      "maker_lots": 0,
+      "taker_lots": 53238,
+      "spread_capture": -27239.5,
+      "spread_ticks_per_lot": -0.5116552086855254,
+      "markout_0.1s": -13807.5,
+      "markout_0.1s_ticks_per_lot": -0.25935422066944663,
+      "markout_1s": 31931.5,
+      "markout_1s_ticks_per_lot": 0.602049473962065,
+      "markout_5s": 22969.5,
+      "markout_5s_ticks_per_lot": 0.43740597566316913,
+      "markout_30s": 38916.5,
+      "markout_30s_ticks_per_lot": 0.7955943984462843
+     }
+    }
+   }
+  ],
+  "totals": {
+   "pnl": 194797.53,
+   "recorded_pnl": 194797.53,
+   "replay_matches": true,
+   "decomposition": {
+    "spread_capture": -44003.5,
+    "inventory_carry": 239618.0,
+    "carry_calm": 35316.5,
+    "carry_volatile": 204301.5,
+    "final_mark_adjustment": -356.5000000000073,
+    "penalty": -460.46999999999997,
+    "unexplained": 7.275957614183426e-12
+   },
+   "inventory": {
+    "abs_ge_100": 1845.5389049999999,
+    "abs_ge_50": 2042.755333,
+    "flat": 3.144089,
+    "penalty_seconds": 0.04604699999999999
+   },
+   "tags": {
+    "_side": {
+     "orders": 10012.0,
+     "limit_orders": 10012.0,
+     "ioc_orders": 0.0,
+     "requested_lots": 1537723.0,
+     "fills": 1533.0,
+     "filled_lots": 115055.0,
+     "maker_lots": 114960.0,
+     "taker_lots": 95.0,
+     "spread_capture": 62122.0,
+     "markout_0.1s": 35803.5,
+     "markout_1s": 25377.0,
+     "markout_5s": 34072.0,
+     "markout_30s": 20245.5,
+     "spread_ticks_per_lot": 0.5399330754856373,
+     "markout_0.1s_ticks_per_lot": 0.3111859545434792,
+     "markout_1s_ticks_per_lot": 0.22056407804962844,
+     "markout_5s_ticks_per_lot": 0.29613663030724435,
+     "markout_30s_ticks_per_lot": 0.17596366954934597
+    },
+    "_take": {
+     "orders": 1491.0,
+     "limit_orders": 0.0,
+     "ioc_orders": 1491.0,
+     "requested_lots": 246317.0,
+     "fills": 4056.0,
+     "filled_lots": 206989.0,
+     "maker_lots": 0.0,
+     "taker_lots": 206989.0,
+     "spread_capture": -105656.5,
+     "markout_0.1s": -49112.5,
+     "markout_1s": 131896.5,
+     "markout_5s": 142609.0,
+     "markout_30s": 158885.5,
+     "spread_ticks_per_lot": -0.5104449994927267,
+     "markout_0.1s_ticks_per_lot": -0.23727106271347753,
+     "markout_1s_ticks_per_lot": 0.6372150210880771,
+     "markout_5s_ticks_per_lot": 0.688968979027871,
+     "markout_30s_ticks_per_lot": 0.7676035924614352
+    },
+    "_unwind": {
+     "orders": 9.0,
+     "limit_orders": 0.0,
+     "ioc_orders": 9.0,
+     "requested_lots": 571.0,
+     "fills": 32.0,
+     "filled_lots": 535.0,
+     "maker_lots": 0.0,
+     "taker_lots": 535.0,
+     "spread_capture": -469.0,
+     "markout_0.1s": -449.5,
+     "markout_1s": 11.5,
+     "markout_5s": 445.5,
+     "markout_30s": -1365.5,
+     "spread_ticks_per_lot": -0.8766355140186916,
+     "markout_0.1s_ticks_per_lot": -0.8401869158878504,
+     "markout_1s_ticks_per_lot": 0.02149532710280374,
+     "markout_5s_ticks_per_lot": 0.8327102803738318,
+     "markout_30s_ticks_per_lot": -2.552336448598131
+    }
+   }
+  }
+ },
+ "baseline": {
+  "run": "20261108T031944781182Z-23a087ceb9b8",
+  "candidate": "r3-20261108-031001z-c006-all-trades-baseline",
+  "horizons": [
+   0.1,
+   1.0,
+   5.0,
+   30.0
+  ],
+  "regimes": {
+   "threshold": 1.6733333333333333,
+   "source": "/home/metju/qminers-templated/data/quant/round3-train",
+   "block_seconds": 30,
+   "definition": "30 s block mean |\u0394mid| per second \u2265 q0.6 of scored blocks (retrospective, diagnostic only)"
+  },
+  "folds": [
+   {
+    "fold": 1,
+    "interval_us": [
+     1350000684,
+     1800000547
+    ],
+    "pnl": 27164.53,
+    "recorded_pnl": 27164.53,
+    "replay_matches": true,
+    "decomposition": {
+     "spread_capture": 6912.5,
+     "inventory_carry": 20554.5,
+     "carry_calm": 5313.0,
+     "carry_volatile": 15241.5,
+     "final_mark_adjustment": -142.00000000000728,
+     "penalty": -160.47,
+     "unexplained": 7.275957614183426e-12
+    },
+    "inventory": {
+     "abs_ge_100": 334.703506,
+     "abs_ge_50": 384.07219,
+     "flat": 0.615577,
+     "mean_abs_inventory": 86.33924433132113,
+     "end": -100,
+     "penalty_seconds": 0.016047
+    },
+    "tags": {
+     "_side": {
+      "orders": 2662,
+      "limit_orders": 2662,
+      "ioc_orders": 0,
+      "requested_lots": 392712,
+      "fills": 484,
+      "filled_lots": 35225,
+      "maker_lots": 35130,
+      "taker_lots": 95,
+      "spread_capture": 18797.5,
+      "spread_ticks_per_lot": 0.5336408800567779,
+      "markout_0.1s": 13192.0,
+      "markout_0.1s_ticks_per_lot": 0.3745067423704755,
+      "markout_1s": 14700.5,
+      "markout_1s_ticks_per_lot": 0.4173314407381121,
+      "markout_5s": 38683.0,
+      "markout_5s_ticks_per_lot": 1.1033371363377067,
+      "markout_30s": 57252.5,
+      "markout_30s_ticks_per_lot": 1.730362377973222
+     },
+     "_take": {
+      "orders": 169,
+      "limit_orders": 0,
+      "ioc_orders": 169,
+      "requested_lots": 27240,
+      "fills": 403,
+      "filled_lots": 22778,
+      "maker_lots": 0,
+      "taker_lots": 22778,
+      "spread_capture": -11610.0,
+      "spread_ticks_per_lot": -0.509702344367372,
+      "markout_0.1s": -5126.0,
+      "markout_0.1s_ticks_per_lot": -0.2250417069101765,
+      "markout_1s": 12981.0,
+      "markout_1s_ticks_per_lot": 0.5698920010536482,
+      "markout_5s": -4495.5,
+      "markout_5s_ticks_per_lot": -0.2005755588274662,
+      "markout_30s": -35290.5,
+      "markout_30s_ticks_per_lot": -1.7113034623217922
+     },
+     "_unwind": {
+      "orders": 3,
+      "limit_orders": 0,
+      "ioc_orders": 3,
+      "requested_lots": 183,
+      "fills": 13,
+      "filled_lots": 147,
+      "maker_lots": 0,
+      "taker_lots": 147,
+      "spread_capture": -275.0,
+      "spread_ticks_per_lot": -1.870748299319728,
+      "markout_0.1s": -255.5,
+      "markout_0.1s_ticks_per_lot": -1.7380952380952381,
+      "markout_1s": -182.0,
+      "markout_1s_ticks_per_lot": -1.2380952380952381,
+      "markout_5s": 185.5,
+      "markout_5s_ticks_per_lot": 1.2619047619047619,
+      "markout_30s": 1508.5,
+      "markout_30s_ticks_per_lot": 10.261904761904763
+     }
+    }
+   },
+   {
+    "fold": 2,
+    "interval_us": [
+     1800000547,
+     2250000410
+    ],
+    "pnl": 30233.0,
+    "recorded_pnl": 30233.0,
+    "replay_matches": true,
+    "decomposition": {
+     "spread_capture": -13571.0,
+     "inventory_carry": 43967.0,
+     "carry_calm": 16289.5,
+     "carry_volatile": 27677.5,
+     "final_mark_adjustment": -13.0,
+     "penalty": -150.00000000000003,
+     "unexplained": 0.0
+    },
+    "inventory": {
+     "abs_ge_100": 383.52727,
+     "abs_ge_50": 411.56573,
+     "flat": 1.975418,
+     "mean_abs_inventory": 91.81741605334477,
+     "end": 26,
+     "penalty_seconds": 0.015000000000000003
+    },
+    "tags": {
+     "_side": {
+      "orders": 1992,
+      "limit_orders": 1992,
+      "ioc_orders": 0,
+      "requested_lots": 326467,
+      "fills": 241,
+      "filled_lots": 18604,
+      "maker_lots": 18604,
+      "taker_lots": 0,
+      "spread_capture": 9870.5,
+      "spread_ticks_per_lot": 0.5305579445280585,
+      "markout_0.1s": 6270.0,
+      "markout_0.1s_ticks_per_lot": 0.33702429585035476,
+      "markout_1s": 1397.5,
+      "markout_1s_ticks_per_lot": 0.07541824069077172,
+      "markout_5s": -7400.0,
+      "markout_5s_ticks_per_lot": -0.4037097654118931,
+      "markout_30s": -9987.0,
+      "markout_30s_ticks_per_lot": -0.5749899245782716
+     },
+     "_take": {
+      "orders": 339,
+      "limit_orders": 0,
+      "ioc_orders": 339,
+      "requested_lots": 55268,
+      "fills": 980,
+      "filled_lots": 45997,
+      "maker_lots": 0,
+      "taker_lots": 45997,
+      "spread_capture": -23371.0,
+      "spread_ticks_per_lot": -0.508098354240494,
+      "markout_0.1s": -12741.5,
+      "markout_0.1s_ticks_per_lot": -0.27700719612148617,
+      "markout_1s": 19073.0,
+      "markout_1s_ticks_per_lot": 0.4146574776615866,
+      "markout_5s": 34650.0,
+      "markout_5s_ticks_per_lot": 0.7599184156852424,
+      "markout_30s": 37883.0,
+      "markout_30s_ticks_per_lot": 0.8684379441566182
+     },
+     "_unwind": {
+      "orders": 3,
+      "limit_orders": 0,
+      "ioc_orders": 3,
+      "requested_lots": 141,
+      "fills": 8,
+      "filled_lots": 141,
+      "maker_lots": 0,
+      "taker_lots": 141,
+      "spread_capture": -70.5,
+      "spread_ticks_per_lot": -0.5,
+      "markout_0.1s": -70.5,
+      "markout_0.1s_ticks_per_lot": -0.5,
+      "markout_1s": -36.0,
+      "markout_1s_ticks_per_lot": -0.2553191489361702,
+      "markout_5s": -285.5,
+      "markout_5s_ticks_per_lot": -2.024822695035461,
+      "markout_30s": -3337.5,
+      "markout_30s_ticks_per_lot": -23.670212765957448
+     }
+    }
+   },
+   {
+    "fold": 3,
+    "interval_us": [
+     2250000410,
+     2700000273
+    ],
+    "pnl": 67625.0,
+    "recorded_pnl": 67625.0,
+    "replay_matches": true,
+    "decomposition": {
+     "spread_capture": -18347.5,
+     "inventory_carry": 86022.5,
+     "carry_calm": 2782.0,
+     "carry_volatile": 83240.5,
+     "final_mark_adjustment": -50.0,
+     "penalty": -0.0,
+     "unexplained": 0.0
+    },
+    "inventory": {
+     "abs_ge_100": 379.9086,
+     "abs_ge_50": 420.87144,
+     "flat": 0.103537,
+     "mean_abs_inventory": 92.76699619245714,
+     "end": 100,
+     "penalty_seconds": 0.0
+    },
+    "tags": {
+     "_side": {
+      "orders": 1224,
+      "limit_orders": 1224,
+      "ioc_orders": 0,
+      "requested_lots": 179555,
+      "fills": 166,
+      "filled_lots": 12877,
+      "maker_lots": 12877,
+      "taker_lots": 0,
+      "spread_capture": 6767.0,
+      "spread_ticks_per_lot": 0.5255106002950998,
+      "markout_0.1s": 4548.0,
+      "markout_0.1s_ticks_per_lot": 0.353187854313893,
+      "markout_1s": -1807.0,
+      "markout_1s_ticks_per_lot": -0.14032771608293856,
+      "markout_5s": -16376.0,
+      "markout_5s_ticks_per_lot": -1.3068390391828266,
+      "markout_30s": -30041.0,
+      "markout_30s_ticks_per_lot": -2.957955888144939
+     },
+     "_take": {
+      "orders": 371,
+      "limit_orders": 0,
+      "ioc_orders": 371,
+      "requested_lots": 60188,
+      "fills": 980,
+      "filled_lots": 48829,
+      "maker_lots": 0,
+      "taker_lots": 48829,
+      "spread_capture": -25114.5,
+      "spread_ticks_per_lot": -0.5143357431034836,
+      "markout_0.1s": -4799.5,
+      "markout_0.1s_ticks_per_lot": -0.09829199860738495,
+      "markout_1s": 52196.5,
+      "markout_1s_ticks_per_lot": 1.0689651641442586,
+      "markout_5s": 72507.0,
+      "markout_5s_ticks_per_lot": 1.48634742322988,
+      "markout_30s": 82642.5,
+      "markout_30s_ticks_per_lot": 1.694118732319298
+     }
+    }
+   },
+   {
+    "fold": 4,
+    "interval_us": [
+     2700000273,
+     3150000136
+    ],
+    "pnl": 26364.0,
+    "recorded_pnl": 26364.0,
+    "replay_matches": true,
+    "decomposition": {
+     "spread_capture": -2043.5,
+     "inventory_carry": 28557.5,
+     "carry_calm": 6326.5,
+     "carry_volatile": 22231.0,
+     "final_mark_adjustment": -50.0,
+     "penalty": -99.99999999999999,
+     "unexplained": 0.0
+    },
+    "inventory": {
+     "abs_ge_100": 364.079463,
+     "abs_ge_50": 408.074795,
+     "flat": 0.224189,
+     "mean_abs_inventory": 90.74371377591707,
+     "end": 100,
+     "penalty_seconds": 0.009999999999999998
+    },
+    "tags": {
+     "_side": {
+      "orders": 2367,
+      "limit_orders": 2367,
+      "ioc_orders": 0,
+      "requested_lots": 360546,
+      "fills": 383,
+      "filled_lots": 30865,
+      "maker_lots": 30865,
+      "taker_lots": 0,
+      "spread_capture": 16555.0,
+      "spread_ticks_per_lot": 0.5363680544305848,
+      "markout_0.1s": 11674.5,
+      "markout_0.1s_ticks_per_lot": 0.37824396565689294,
+      "markout_1s": 3136.5,
+      "markout_1s_ticks_per_lot": 0.10225272217513204,
+      "markout_5s": 2091.5,
+      "markout_5s_ticks_per_lot": 0.06956594046233161,
+      "markout_30s": -6712.5,
+      "markout_30s_ticks_per_lot": -0.23945847602739725
+     },
+     "_take": {
+      "orders": 239,
+      "limit_orders": 0,
+      "ioc_orders": 239,
+      "requested_lots": 41041,
+      "fills": 723,
+      "filled_lots": 36505,
+      "maker_lots": 0,
+      "taker_lots": 36505,
+      "spread_capture": -18484.5,
+      "spread_ticks_per_lot": -0.5063552937953705,
+      "markout_0.1s": -12928.0,
+      "markout_0.1s_ticks_per_lot": -0.35414326804547325,
+      "markout_1s": 16378.0,
+      "markout_1s_ticks_per_lot": 0.4486508697438707,
+      "markout_5s": 21699.5,
+      "markout_5s_ticks_per_lot": 0.5944254211751815,
+      "markout_30s": 36532.0,
+      "markout_30s_ticks_per_lot": 1.004841016613489
+     },
+     "_unwind": {
+      "orders": 2,
+      "limit_orders": 0,
+      "ioc_orders": 2,
+      "requested_lots": 228,
+      "fills": 10,
+      "filled_lots": 228,
+      "maker_lots": 0,
+      "taker_lots": 228,
+      "spread_capture": -114.0,
+      "spread_ticks_per_lot": -0.5,
+      "markout_0.1s": -114.0,
+      "markout_0.1s_ticks_per_lot": -0.5,
+      "markout_1s": 258.0,
+      "markout_1s_ticks_per_lot": 1.131578947368421,
+      "markout_5s": 574.0,
+      "markout_5s_ticks_per_lot": 2.517543859649123,
+      "markout_30s": 492.0,
+      "markout_30s_ticks_per_lot": 2.1578947368421053
+     }
+    }
+   },
+   {
+    "fold": 5,
+    "interval_us": [
+     3150000136,
+     3600000000
+    ],
+    "pnl": 43232.0,
+    "recorded_pnl": 43232.0,
+    "replay_matches": true,
+    "decomposition": {
+     "spread_capture": -16923.0,
+     "inventory_carry": 60206.0,
+     "carry_calm": 4680.0,
+     "carry_volatile": 55526.0,
+     "final_mark_adjustment": -51.0,
+     "penalty": -0.0,
+     "unexplained": 0.0
+    },
+    "inventory": {
+     "abs_ge_100": 379.108569,
+     "abs_ge_50": 417.1864,
+     "flat": 0.225368,
+     "mean_abs_inventory": 92.3913479199213,
+     "end": -51,
+     "penalty_seconds": 0.0
+    },
+    "tags": {
+     "_side": {
+      "orders": 1750,
+      "limit_orders": 1750,
+      "ioc_orders": 0,
+      "requested_lots": 272085,
+      "fills": 257,
+      "filled_lots": 17768,
+      "maker_lots": 17768,
+      "taker_lots": 0,
+      "spread_capture": 10267.0,
+      "spread_ticks_per_lot": 0.5778365601080594,
+      "markout_0.1s": -159.5,
+      "markout_0.1s_ticks_per_lot": -0.008976812246735705,
+      "markout_1s": 6782.0,
+      "markout_1s_ticks_per_lot": 0.38712255265711515,
+      "markout_5s": 9976.0,
+      "markout_5s_ticks_per_lot": 0.5802023961847156,
+      "markout_30s": -331.0,
+      "markout_30s_ticks_per_lot": -0.021534057641012298
+     },
+     "_take": {
+      "orders": 379,
+      "limit_orders": 0,
+      "ioc_orders": 379,
+      "requested_lots": 62908,
+      "fills": 1035,
+      "filled_lots": 53139,
+      "maker_lots": 0,
+      "taker_lots": 53139,
+      "spread_capture": -27190.0,
+      "spread_ticks_per_lot": -0.5116769227874066,
+      "markout_0.1s": -14027.0,
+      "markout_0.1s_ticks_per_lot": -0.2639680837050001,
+      "markout_1s": 31486.0,
+      "markout_1s_ticks_per_lot": 0.5925215002164136,
+      "markout_5s": 24875.0,
+      "markout_5s_ticks_per_lot": 0.47278290949177026,
+      "markout_30s": 46323.0,
+      "markout_30s_ticks_per_lot": 0.9421563243639026
+     }
+    }
+   }
+  ],
+  "totals": {
+   "pnl": 194618.53,
+   "recorded_pnl": 194618.53,
+   "replay_matches": true,
+   "decomposition": {
+    "spread_capture": -43972.5,
+    "inventory_carry": 239307.5,
+    "carry_calm": 35391.0,
+    "carry_volatile": 203916.5,
+    "final_mark_adjustment": -306.0000000000073,
+    "penalty": -410.47,
+    "unexplained": 7.275957614183426e-12
+   },
+   "inventory": {
+    "abs_ge_100": 1841.327408,
+    "abs_ge_50": 2041.770555,
+    "flat": 3.144089,
+    "penalty_seconds": 0.041047
+   },
+   "tags": {
+    "_side": {
+     "orders": 9995.0,
+     "limit_orders": 9995.0,
+     "ioc_orders": 0.0,
+     "requested_lots": 1531365.0,
+     "fills": 1531.0,
+     "filled_lots": 115339.0,
+     "maker_lots": 115244.0,
+     "taker_lots": 95.0,
+     "spread_capture": 62257.0,
+     "markout_0.1s": 35525.0,
+     "markout_1s": 24209.5,
+     "markout_5s": 26974.5,
+     "markout_30s": 10181.0,
+     "spread_ticks_per_lot": 0.5397740573440033,
+     "markout_0.1s_ticks_per_lot": 0.3080050980154154,
+     "markout_1s_ticks_per_lot": 0.20989864659828852,
+     "markout_5s_ticks_per_lot": 0.23387145718273958,
+     "markout_30s_ticks_per_lot": 0.08827022949739463
+    },
+    "_take": {
+     "orders": 1497.0,
+     "limit_orders": 0.0,
+     "ioc_orders": 1497.0,
+     "requested_lots": 246645.0,
+     "fills": 4121.0,
+     "filled_lots": 207248.0,
+     "maker_lots": 0.0,
+     "taker_lots": 207248.0,
+     "spread_capture": -105770.0,
+     "markout_0.1s": -49622.0,
+     "markout_1s": 132114.5,
+     "markout_5s": 149236.0,
+     "markout_30s": 168090.0,
+     "spread_ticks_per_lot": -0.5103547440747317,
+     "markout_0.1s_ticks_per_lot": -0.23943294989577704,
+     "markout_1s_ticks_per_lot": 0.6374705666640933,
+     "markout_5s_ticks_per_lot": 0.7200841503898711,
+     "markout_30s_ticks_per_lot": 0.8110572840268664
+    },
+    "_unwind": {
+     "orders": 8.0,
+     "limit_orders": 0.0,
+     "ioc_orders": 8.0,
+     "requested_lots": 552.0,
+     "fills": 31.0,
+     "filled_lots": 516.0,
+     "maker_lots": 0.0,
+     "taker_lots": 516.0,
+     "spread_capture": -459.5,
+     "markout_0.1s": -440.0,
+     "markout_1s": 40.0,
+     "markout_5s": 474.0,
+     "markout_30s": -1337.0,
+     "spread_ticks_per_lot": -0.8905038759689923,
+     "markout_0.1s_ticks_per_lot": -0.8527131782945736,
+     "markout_1s_ticks_per_lot": 0.07751937984496124,
+     "markout_5s_ticks_per_lot": 0.9186046511627907,
+     "markout_30s_ticks_per_lot": -2.5910852713178296
+    }
+   }
+  }
+ },
+ "diff": {
+  "run": "20261108T032230344895Z-99406cc293d3",
+  "baseline": "20261108T031944781182Z-23a087ceb9b8",
+  "pnl_delta": 179.0,
+  "decomposition": {
+   "spread_capture": -31.0,
+   "inventory_carry": 310.5,
+   "carry_calm": -74.5,
+   "carry_volatile": 385.0,
+   "final_mark_adjustment": -50.5,
+   "penalty": -49.99999999999994,
+   "unexplained": 0.0
+  },
+  "tags": {
+   "_side": {
+    "orders": 17.0,
+    "fills": 2.0,
+    "filled_lots": -284.0,
+    "maker_lots": -284.0,
+    "taker_lots": 0.0,
+    "spread_capture": -135.0,
+    "markout_0.1s": 278.5,
+    "markout_1s": 1167.5,
+    "markout_5s": 7097.5,
+    "markout_30s": 10064.5
+   },
+   "_take": {
+    "orders": -6.0,
+    "fills": -65.0,
+    "filled_lots": -259.0,
+    "maker_lots": 0.0,
+    "taker_lots": -259.0,
+    "spread_capture": 113.5,
+    "markout_0.1s": 509.5,
+    "markout_1s": -218.0,
+    "markout_5s": -6627.0,
+    "markout_30s": -9204.5
+   },
+   "_unwind": {
+    "orders": 1.0,
+    "fills": 1.0,
+    "filled_lots": 19.0,
+    "maker_lots": 0.0,
+    "taker_lots": 19.0,
+    "spread_capture": -9.5,
+    "markout_0.1s": -9.5,
+    "markout_1s": -28.5,
+    "markout_5s": -28.5,
+    "markout_30s": -28.5
+   }
+  },
+  "markout_paired": {
+   "0.1s": {
+    "delta": 778.5,
+    "se": 833.4915692110784,
+    "t": 0.9340226449283352,
+    "blocks": 75
+   },
+   "1s": {
+    "delta": 921.0,
+    "se": 1877.7609726134663,
+    "t": 0.4904777623097326,
+    "blocks": 75
+   },
+   "5s": {
+    "delta": 442.0,
+    "se": 1732.6394136801339,
+    "t": 0.25510212714207514,
+    "blocks": 75
+   },
+   "30s": {
+    "delta": 831.5,
+    "se": 1746.7617297561053,
+    "t": 0.47602371052410203,
+    "blocks": 75
+   }
+  },
+  "first_divergence": {
+   "fold": 1,
+   "time_s": 1350.026736,
+   "action_index": 1,
+   "run": [
+    1350026736,
+    "s",
+    -1,
+    10037,
+    100,
+    "limit"
+   ],
+   "baseline": [
+    1350048200,
+    "s",
+    -1,
+    10036,
+    100,
+    "limit"
+   ]
+  }
+ }
+}

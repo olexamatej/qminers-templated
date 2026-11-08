@@ -108,8 +108,12 @@ class Observer:
 def _apply_fit(strategy, fit_name, fitted):
     if fit_name in (None, 'fixed', 'auto') or fitted.get('mode') == 'fixed':
         return
-    if fit_name == 'hb25-ols-v1':
+    if fit_name in ('hb25-ols-v1', 'hb25-all-trades-ols-v1', 'hb25-r2r3-ols-v1'):
         strategy.COEF, strategy.INTERCEPT = tuple(fitted['coef']), fitted['intercept']
+        return
+    if fit_name == 'maker-value-v1':
+        from experiment_tools.maker_value import apply
+        apply(strategy, fitted)
         return
     if fit_name in FITTED:
         import importlib

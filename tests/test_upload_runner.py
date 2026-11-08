@@ -20,7 +20,8 @@ spec.loader.exec_module(service)
 class UploadTests(unittest.TestCase):
     def test_disabled_full_tape_returns_after_five_folds(self):
         fake_store = SimpleNamespace(Store=lambda root: SimpleNamespace(
-            add_hypothesis=lambda value: None, add_candidate=lambda value: None))
+            add_hypothesis=lambda value: None, add_candidate=lambda value: None,
+            run_dir=lambda run: root / 'experiments/runs' / run))
         for status in ('completed', 'failed'):
             with self.subTest(status=status), tempfile.TemporaryDirectory() as temporary:
                 root = Path(temporary)
@@ -39,6 +40,37 @@ class UploadTests(unittest.TestCase):
                 self.assertEqual(response['status'], status)
                 self.assertEqual(code, 0 if status == 'completed' else 1)
                 self.assertEqual(response['outcome']['metrics']['pnl'], 7)
+
+    def test_fixed_fit_requires_provenance_and_is_stored_for_worker(self):
+        path = 'a' * 64 + '/jobs'
+        for extra in ({'X-Fit': 'anything'}, {'X-Fit': 'fixed'},
+                      {'X-Fit': 'fixed', 'X-Model-Available-Us': '0'},
+                      {'X-Fit': 'fixed', 'X-Model-Available-Us': '-1'}):
+            self.assertEqual(self.request(path, b'pass', {**self.headers, **extra})[0], 400)
+        headers = {**self.headers, 'X-Fit': 'fixed', 'X-Model-Available-Us': '1350000000'}
+        with patch.object(self.server, 'execute'):
+            code, result = self.request(path, b'pass', headers)
+            self.assertEqual(code, 202)
+            meta = json.loads((self.server.state / result['job'] / 'upload.json').read_text())
+            self.assertEqual(meta['fit'], 'fixed')
+            self.assertEqual(meta['model_available_us'], 1350000000)
+            self.server.busy.release()
+
+    def test_fixed_fit_is_forwarded_to_evaluator(self):
+        root = self.server.state / 'fixed-worker'
+        root.mkdir()
+        (root / 'upload.json').write_text(json.dumps({'member': 'test', 'model': 'none', 'effort': 'none',
+            'hypothesis': 'Fixed-fit smoke', 'fit': 'fixed', 'model_available_us': 1350000000}))
+        fake_store = SimpleNamespace(Store=lambda root: SimpleNamespace(add_hypothesis=lambda v: None,
+            add_candidate=lambda v: None, run_dir=lambda run: root / 'experiments/runs' / run))
+        result = {'run': 'fixture', 'outcome': {'status': 'completed'}}
+        with patch.dict(sys.modules, {'experiment_tools.store': fake_store}), \
+                patch.object(sys, 'path', sys.path.copy()), \
+                patch.object(service.subprocess, 'run', return_value=SimpleNamespace(stdout=json.dumps(result), stderr='')) as run:
+            self.assertEqual(service.evaluate(root), 0)
+        command = run.call_args.args[0]
+        self.assertEqual(command[command.index('--fit')+1], 'fixed')
+        self.assertEqual(command[command.index('--model-available-us')+1], '1350000000')
 
     def test_full_replay_retains_result_and_reports_timeout(self):
         with tempfile.TemporaryDirectory() as temporary:

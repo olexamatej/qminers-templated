@@ -4,9 +4,9 @@
     {
       "id": "r3-regime-fv-dmr",
       "strategy": "strategies/hybrid_mm_r3_regime_fv_dmr.py",
-      "sha256": "daf1eb821594fc10f7b3f60cc5ff218de4be8df4359ae8acfec5ca8995e4ec55",
+      "sha256": "7a5cbe41a9cfa21d933f312668f5eadd98aeb87803bbaa7b91f790db44e363f2",
       "role": "research-reference",
-      "purpose": "C006: non-promoted residual-feature attempt, retained for research. WF +1.85% vs C003 misses the 2% screen; paired train gain is borderline after ~80 variants. Recommended R3 submit candidate is C003, r3-regime-fv. See sprint/R3_CANDIDATE_CORRECTION.cs.md."
+      "purpose": "C006: non-promoted residual-feature attempt, retained for research. WF +1.85% vs C003 misses the 2% screen; paired train gain is borderline after ~80 variants. Recommended R3 submit candidate is C003, r3-regime-fv. See sprint/R3_CANDIDATE_CORRECTION.cs.md. Flow-ingestion correction: all market trades consumed before invalid-book return, using original trade timestamps. User-requested correctness fix retained; local native refitted train WF 194797.53 vs 194618.53 (+179, +0.09%, paired t=0.14); penalty +50 and no significant PnL gain, so no performance promotion. Earlier historical scores refer to pre-fix source. See experiments/r3-20261108-031000z-c003-all-trades/ and experiments/r3-20261108-031001z-c006-all-trades/."
     },
     {
       "id": "r3-guard-lab",
@@ -18,9 +18,9 @@
     {
       "id": "r3-regime-fv",
       "strategy": "strategies/hybrid_mm_r3_regime_fv.py",
-      "sha256": "f8857abc3ec6c251e5265c7e742e66bcc6aa2555fc770550c526f5ff9f0f1b8d",
+      "sha256": "8ae044a248c234fe0a7e2387b808294792155e4666adfe61f3d1cfd0b5584d8a",
       "role": "candidate",
-      "purpose": "Recommended R3 submit candidate C003 (decision belongs to Dominik Huml): insert-price FV, weight 0.5, ladder/wall filter. Train 330084.76; WF 217012 vs r2-regime 206293 (4/5); historical validation 101482 vs 87735. C006 did not clear promotion. See sprint/R3_CANDIDATE_CORRECTION.cs.md. No Arena action authorized. Source now retains optional CLOSE_ONLY_IMPROVE=False (disabled by default); original replay hash and current-source caveat are in the correction report. See experiments/r3-20261108-014000z-reducing-improvement/."
+      "purpose": "Recommended R3 submit candidate C003 (decision belongs to Dominik Huml): insert-price FV, weight 0.5, ladder/wall filter. Train 330084.76; WF 217012 vs r2-regime 206293 (4/5); historical validation 101482 vs 87735. C006 did not clear promotion. See sprint/R3_CANDIDATE_CORRECTION.cs.md. No Arena action authorized. Source now retains optional CLOSE_ONLY_IMPROVE=False (disabled by default); original replay hash and current-source caveat are in the correction report. See experiments/r3-20261108-014000z-reducing-improvement/. Flow-ingestion correction: all market trades consumed before invalid-book return, using original trade timestamps. User-requested correctness fix retained; local native refitted train WF 195388.53 vs 194339.53 (+1049, +0.54%, paired t=0.82); penalty +50 and no significant PnL gain, so no performance promotion. Earlier historical scores refer to pre-fix source. See experiments/r3-20261108-031000z-c003-all-trades/ and experiments/r3-20261108-031001z-c006-all-trades/."
     },
     {
       "id": "hb5",

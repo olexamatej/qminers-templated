@@ -1,0 +1,105 @@
+{
+  "run": "20261108T032230344895Z-99406cc293d3",
+  "baseline": "20261108T031944781182Z-23a087ceb9b8",
+  "delta_pnl": 179.0,
+  "folds": [
+    {
+      "fold": 1,
+      "delta_pnl": -185.0
+    },
+    {
+      "fold": 2,
+      "delta_pnl": -144.0
+    },
+    {
+      "fold": 3,
+      "delta_pnl": -233.0
+    },
+    {
+      "fold": 4,
+      "delta_pnl": 237.0
+    },
+    {
+      "fold": 5,
+      "delta_pnl": 504.0
+    }
+  ],
+  "block_seconds": [
+    30,
+    60,
+    150
+  ],
+  "se_by_block_seconds": {
+    "30": 1289.8639882205055,
+    "60": 1136.5602646996408,
+    "150": 995.7339001962322
+  },
+  "se": 1289.8639882205055,
+  "t": 0.13877432166080406,
+  "ci95": [
+    -2349.1334169121906,
+    2707.1334169121906
+  ],
+  "detectable_delta": 2579.727976441011,
+  "blocks": 75,
+  "positive_block_share": 0.22666666666666666,
+  "top3_positive_share": 7.826815642458101,
+  "delta_without_3_largest_blocks": -319.0,
+  "worst_blocks": [
+    {
+      "fold": 5,
+      "start_s": 3270.0,
+      "end_s": 3299.0,
+      "delta_pnl": -643.0
+    },
+    {
+      "fold": 4,
+      "start_s": 2910.0,
+      "end_s": 2939.0,
+      "delta_pnl": -236.0
+    },
+    {
+      "fold": 5,
+      "start_s": 3570.0,
+      "end_s": 3599.994,
+      "delta_pnl": -236.0
+    }
+  ],
+  "best_blocks": [
+    {
+      "fold": 5,
+      "start_s": 3510.0,
+      "end_s": 3539.0,
+      "delta_pnl": 854.0
+    },
+    {
+      "fold": 5,
+      "start_s": 3360.0,
+      "end_s": 3389.0,
+      "delta_pnl": 287.0
+    },
+    {
+      "fold": 4,
+      "start_s": 3030.0,
+      "end_s": 3059.0,
+      "delta_pnl": 260.0
+    }
+  ],
+  "regimes": {
+    "definition": "30 s block mean |\u0394mid| per second \u2265 q0.6 of scored blocks (retrospective, diagnostic only)",
+    "threshold_ticks_per_s": 1.6733333333333333,
+    "source": "/home/metju/qminers-templated/data/quant/round3-train",
+    "calm": {
+      "blocks": 45,
+      "delta_pnl": 60.0,
+      "se": 644.3067098545819,
+      "t": 0.09312335116538181
+    },
+    "volatile": {
+      "blocks": 30,
+      "delta_pnl": 119.0,
+      "se": 1130.5483716717542,
+      "t": 0.10525865410255149
+    }
+  }
+}

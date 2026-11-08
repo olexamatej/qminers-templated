@@ -18,6 +18,23 @@ organizer submission. When enabled, each upload also runs a continuous replay ac
 Round 3 tape, using the uploaded weights without refitting. This diagnostic
 includes exposed validation/test periods and is not an out-of-sample score.
 
+Auto-fitting also recognises two verified HB25 variants: Astra's risk-only cluster
+hook retains the original `hb25-ols-v1` predictive features; execution-time trade
+ingestion uses `hb25-all-trades-ols-v1`. The latter includes market trades from
+one-sided-book callbacks and applies flow windows at trade execution timestamps.
+Its preparation and fit cache keys are separate from the original recipe. Both
+retain five expanding train folds and the same label purge. Exact feature/helper
+signatures are checked; unknown feature changes still require a verified adapter.
+
+The 2026-11-08 compatibility repair was checked with 13 targeted Python 3.13
+regressions, including feature-vector parity and future-label containment. All
+43 rejected compatible uploads were then retried unchanged: all 215 native train
+folds completed, with full tape disabled. Original failures remain in the active
+history; replacement jobs include `compatibility retry of <original job>` in
+their hypothesis. See the [source-hash and retry mapping](evidence/20261108-fit-compat-retries.json).
+The mapping preserves original authorship separately from retry attribution;
+the canonical outcomes and captured source remain in the remote runner records.
+
 Set `RUNNER_URL` to the private HTTPS base URL supplied at deployment (including
 its secret path, without a trailing slash). Upload the raw `.py` file:
 
@@ -30,6 +47,42 @@ curl --fail-with-body "$RUNNER_URL/jobs" \
   -H 'X-Hypothesis: Mechanism being evaluated' \
   --data-binary @strategy.py
 ```
+
+## Fit mode: refitted benchmark versus uploaded weights
+
+`X-Fit: auto` is the default shared benchmark. Recognised HB25 uploads have
+`COEF` and `INTERCEPT` refitted independently on each fold's training prefix.
+That measures the refitted model, which can differ materially from the uploaded
+file and from local runs using its own coefficients.
+
+To evaluate the uploaded weights unchanged, add both headers:
+
+```sh
+-H 'X-Fit: fixed' -H 'X-Model-Available-Us: 1350000000'
+```
+
+The availability timestamp is required, positive, and expressed in tape
+microseconds. The evaluator rejects availability after the first evaluation
+window starts. `1350000000` is the documented C003/C006 artifact availability
+from the [fit-mode investigation](../research/runner_fit_check_20261108/README.md),
+not a universal value. Declare when **all** learned weights were available;
+the header records the submitter's provenance claim, not proof of training scope.
+
+Responses expose `requested_fit`, resolved `fit`, and `model_available_us`.
+The dashboard's fit selector controls the leaderboard: refitted and fixed scores
+are separated, and selecting all modes disables ranking. Historical fixed runs
+without recorded availability are shown as unverified and are not ranked.
+Annotated `FEATS: tuple = (...)` follows the same source and provenance checks
+as an ordinary assignment; it cannot disable refitting implicitly.
+
+The [repeated-lanes review](../research/r3_session_review_20261108/repeated-lanes-and-runner-refit.md)
+also explains why small execution gains under refitting did not transfer to the
+fixed submitted policy. Existing run records remain unchanged; compare like fit
+modes and use the repository's paired screening rather than reopening closed grids.
+Live parity checks reproduced C003's published 194339.53 auto / 217012 fixed
+totals exactly and rejected availability after the first window. See the
+[verification records](evidence/20261108-fit-mode-parity.json). The fix was
+validated by 12 runner tests and four Python 3.13 feature-contract/parity tests.
 
 Open `RUNNER_URL` in a browser for the live dashboard. It refreshes every two
 seconds with node CPU usage, per-thread activity, memory, load and saved jobs.
@@ -112,6 +165,9 @@ The API binds loopback only; the tunnel URL appears in `tunnel.log`, and the gen
 32-byte hex secret is in the owner-only `secret` file. The tunnel and service
 terminate with the Slurm allocation (ingress checks every 30 seconds).
 Stop early with `scancel JOB_ID`. A tunnel restart creates a new public hostname.
+Scheduler polling has a ten-second timeout. Transient scheduler errors retain
+ingress and retry; only a successful status query confirming the allocation is
+no longer running or completing shuts it down.
 
 Bubblewrap is required and must support user namespaces. Upload subprocesses get
 an isolated process/filesystem/network namespace: read-only system tools, Python

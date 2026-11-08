@@ -1,0 +1,13 @@
+{
+  "based_on_runs": [
+    "20261108T011356276907Z-7a706947599c"
+  ],
+  "change_reason": null,
+  "claim": "Removing non-directional level drift biases (INTERCEPT, v1s, tsl, sp2, asymmetric lbq/laq, slow lags f10s/dm10/dm60) from C003's Round-1 HB25 forecast and shrinking it toward a variance-matched Round-3 prefix ([60, 1350) s) directional ridge fit improves 1s OOS correlation (0.2683 -> 0.3055) and increases 5-fold walk-forward net PnL by >= 2% with paired t >= 2.",
+  "created_utc": "2026-11-08T03:58:55.905673+00:00",
+  "id": "r3-20261108-035800z-c003-dir-hb25-shrinkage",
+  "parent": null,
+  "rationale": "Add constructor keywords DIR_MODE (0=off, 1=clean directional R1 COEF with INTERCEPT=0, 2=35% prefix directional shrinkage, 3=50% prefix directional shrinkage) and FV_FAST_NONLADDER (False=off, True=immediate _fv_insert for non-ladder dist<2 or dist>7 orders). Prefix weights are fitted strictly on [60, 1349) s (before Fold 1 at 1350 s) and variance-matched to C003's prefix HB25 std (0.5383).",
+  "revision": 1,
+  "success_criterion": "Development screen fixed before measurement: {'min_gain_pct': 2.0, 'min_gain': 0.0, 'min_wins': None, 'max_penalty': None, 'max_drawdown': None, 'min_t': 2.0}; unset risk budgets use baseline values; paired block t >= min_t; unset min_wins adds no fold gate. No automatic promotion; disabled/control parity required."
+}

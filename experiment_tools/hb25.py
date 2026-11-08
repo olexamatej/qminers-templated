@@ -24,11 +24,18 @@ def config():
 
 class Observer(BaseStrategy):
     """Parent observe.py's market-only L1/L2/flow recorder; packed rows bound RAM."""
-    def __init__(self):
+    def __init__(self, all_trades=False):
         super().__init__()
         self.rows = array('q')
+        self.all_trades = all_trades
+        self.trades = array('q')
 
     def on_order_book_change(self, s, trades):
+        if self.all_trades:
+            for t in trades:
+                if t.taker_owner == 'market':
+                    self.trades.extend((t.timestamp_us,
+                        t.quantity if t.book_side == 'ask' else -t.quantity, t.quantity))
         b = s.bids[0].price if s.bids else 0
         a = s.asks[0].price if s.asks else 0
         bq = aq = bq2 = aq2 = nb = na = 0
@@ -57,18 +64,20 @@ class Observer(BaseStrategy):
         pass
 
 
-def prepare(data, cache, end_us):
+def prepare(data, cache, end_us, *, all_trades=False):
     """Parent cv_fit.py / fit_v2.py features and demeaned 1.005 s target.
 
     Only the prefix before end_us is replayed. Every row's actual feature dependency start is
     tracked, including a stale last-mid-change anchor older than 60 seconds.
     """
     cache.mkdir(parents=True, exist_ok=True)
-    obs = Observer()
+    obs = Observer(all_trades=all_trades)
     sim = ExchangeSimulator(obs, config())
     sim.run(data, start_us=0, end_us=end_us)
     d = np.frombuffer(obs.rows, dtype=np.int64).reshape(-1, 11)
     np.save(cache / 'market.npy', d)
+    if all_trades:
+        np.save(cache / 'flow.npy', np.frombuffer(obs.trades, dtype=np.int64).reshape(-1, 3))
     del sim, obs, d
     d = np.load(cache / 'market.npy', mmap_mode='r')
     ts = d[:, 0]
@@ -80,7 +89,17 @@ def prepare(data, cache, end_us):
     cv = np.cumsum(d[:, 9] + d[:, 10])
     def back(w):
         return np.maximum(np.searchsorted(ts, ts - w, side='right') - 1, 0)
+    if all_trades:
+        flow = np.load(cache / 'flow.npy', mmap_mode='r')
+        flow_times = flow[:, 0]
+        if np.any(np.diff(flow_times) < 0):
+            raise ValueError('Trade timestamps must be chronological')
+        cf = np.r_[0, np.cumsum(flow[:, 1])]
+        cv = np.r_[0, np.cumsum(flow[:, 2])]
     def win(cs, w):
+        if all_trades:
+            return cs[np.searchsorted(flow_times, ts, side='right')] - cs[
+                np.searchsorted(flow_times, ts - w, side='right')]
         return cs - cs[back(w)]
     change = np.r_[True, np.diff(mid) != 0]
     last = np.maximum.accumulate(np.where(change, np.arange(len(ts)), 0))
@@ -122,6 +141,8 @@ def prepare(data, cache, end_us):
              information_end=label_end, label_available=label_end <= ts[-1])
     save(cache / 'extraction.json', {'rows': len(ts), 'first_us': int(ts[0]), 'last_us': int(ts[-1]),
          'end_exclusive_us': end_us, 'feature_order': list(FEATURES),
+         'flow_recipe': 'all-market-trades-execution-time' if all_trades else 'valid-book-callback-time',
+         'flow_contract': 'all-trades-original-timestamps-v1' if all_trades else 'legacy-valid-callback-v1',
          'source': 'market-only parent observe.py + cv_fit.py, no holdout replay'})
 
 

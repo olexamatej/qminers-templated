@@ -34,7 +34,7 @@ class EvaluationSpec(Record):
     initial_train_fraction: float = Field(default=0.375, gt=0, lt=1)
     training_window_us: int | None = Field(default=None, gt=0)
     embargo_us: int = Field(default=0, ge=0)
-    fit: Literal['auto', 'fixed', 'hb25-ols-v1', 'hb8-ols-v1', 'hb8-flow-ewma-v1', 'hb8-winsor-v1', 'yx-policy-v1', 'yx-model-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2', 'ifj-ols-v1', 'trade-history-v1'] = 'auto'
+    fit: Literal['auto', 'maker-value-v1', 'fixed', 'hb25-ols-v1', 'hb25-all-trades-ols-v1', 'hb25-r2r3-ols-v1', 'hb8-ols-v1', 'hb8-flow-ewma-v1', 'hb8-winsor-v1', 'yx-policy-v1', 'yx-model-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2', 'ifj-ols-v1', 'trade-history-v1'] = 'auto'
     observe_execution: bool = False
     observe_forecast: bool = False
     # Required for explicitly frozen learned models; no coefficient-OOS claim.
@@ -55,6 +55,12 @@ def make_plan(dataset, spec):
 
 def resolve_fit(source, spec):
     """Recognize the existing HB25 contract; arbitrary learned models need a recipe."""
+    if spec.fit == 'maker-value-v1':
+        from .maker_value import validate_source
+        validate_source(source)
+        if not spec.model_available_us:
+            raise ValueError('Maker-value base model needs fixed coefficient availability provenance')
+        return spec.fit
     if spec.fit == 'trade-history-v1':
         from .trade_prediction import validate_source
         if spec.protocol != PROTOCOL:
@@ -87,15 +93,23 @@ def resolve_fit(source, spec):
     tree = ast.parse(source)
     features_method = next((n for n in ast.walk(tree)
                             if isinstance(n, ast.FunctionDef) and n.name == '_features'), None)
-    declared = None
+    declarations = []
     for node in ast.walk(tree):
         if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == 'FEATS'
                                                for t in node.targets):
-            declared = ast.literal_eval(node.value)
+            declarations.append(node)
+        elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name) and node.target.id == 'FEATS':
+            declarations.append(node)
+    stores = sum(isinstance(n, ast.Name) and n.id == 'FEATS' and isinstance(n.ctx, ast.Store) for n in ast.walk(tree))
+    if len(declarations) > 1 or stores != len(declarations):
+        raise ValueError('FEATS must have one literal declaration; dynamic or duplicate declarations are unsupported')
+    declared = ast.literal_eval(declarations[0].value) if declarations else None
+    if declarations and not isinstance(declared, (tuple, list)):
+        raise ValueError('FEATS must be a literal feature sequence')
     if spec.fit != 'auto':
         if spec.fit == 'fixed' and declared is not None and not spec.model_available_us:
             raise ValueError('A fixed learned model needs --model-available-us provenance')
-        if spec.fit in ('hb25-ols-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2') and tuple(declared or ()) != FEATURES:
+        if spec.fit in ('hb25-ols-v1', 'hb25-all-trades-ols-v1', 'hb25-r2r3-ols-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2') and tuple(declared or ()) != FEATURES:
             raise ValueError('HB25 fitter requires the exact supported 25-feature contract')
         if spec.fit == 'fixed':
             return spec.fit
@@ -103,8 +117,40 @@ def resolve_fit(source, spec):
         return 'fixed'
     if tuple(declared) != FEATURES:
         raise ValueError('Unknown learned feature contract; implement a fitter or declare a fixed model')
+    methods = {n.name: n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)}
+    flow_contract = tuple(hashlib.sha256(ast.dump(methods[name], include_attributes=False).encode()).hexdigest()
+                          if name in methods else None
+                          for name in ('_features', '_ingest_flow', 'on_order_book_change'))
+    # Python 3.13 ASTs; ingestion, feature vector and callback are audited together.
+    audited_flow_contracts = {
+        (
+            '818dba07dbe6e171ca79ac40665b5182e0bc01618e84364ed3b188a04c24b635',
+            '2db63dd31fb8128281afcf2ab1d8ea93d9e71b7545f46678070282c3081d3846',
+            '1bae38b1a490149c2fba41d7246127214f76ffc72b5d7643eccfa5899f867ac7',
+        ),
+        (
+            '818dba07dbe6e171ca79ac40665b5182e0bc01618e84364ed3b188a04c24b635',
+            '2db63dd31fb8128281afcf2ab1d8ea93d9e71b7545f46678070282c3081d3846',
+            '35290a27c3df5f3380dee5aff932dad28dcc10914527247685367794fa7d9b20',
+        ),
+    }
+    if '_ingest_flow' in methods and 'on_order_book_change' in methods:
+        if len(methods['on_order_book_change'].body) == 2:
+            prefix = ast.parse('now = snapshot.timestamp_us\nself._ingest_flow(now, trades)').body
+            if ([ast.dump(n, include_attributes=False) for n in methods['on_order_book_change'].body]
+                    == [ast.dump(n, include_attributes=False) for n in prefix]):
+                audited_flow_contracts.add((
+                    '818dba07dbe6e171ca79ac40665b5182e0bc01618e84364ed3b188a04c24b635',
+                    '2db63dd31fb8128281afcf2ab1d8ea93d9e71b7545f46678070282c3081d3846',
+                    flow_contract[2]))
+    if flow_contract in audited_flow_contracts:
+        if spec.fit not in ('auto', 'hb25-all-trades-ols-v1', 'hb25-r2r3-ols-v1'):
+            raise ValueError('All-trades flow requires hb25-all-trades-ols-v1 fitting')
+        return spec.fit if spec.fit == 'hb25-r2r3-ols-v1' else 'hb25-all-trades-ols-v1'
+    if spec.fit in ('hb25-all-trades-ols-v1', 'hb25-r2r3-ols-v1'):
+        raise ValueError('All-trades feature computation changed; verify its training adapter')
     expected = '620bbb2752228f7b03c64c9d2fda6878b9c01de52d7749df03badff790e5e06f'
-    if features_method is None or hashlib.sha256(ast.dump(features_method, include_attributes=False).encode()).hexdigest() != expected:
+    if features_method is None or hashlib.sha256(ast.dump(features_method, include_attributes=False).encode()).hexdigest() not in (expected, 'e920034a9024aa55f95925586d9c915a5e760429ad35b38e54e15e0adce59525'):
         raise ValueError('HB25 feature computation changed; update and verify its training adapter')
     return spec.fit if spec.fit in ('hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2') else 'hb25-ols-v1'
 
@@ -117,9 +163,14 @@ def run_evaluation(store, *, config, attribution, spec=None, timeout=900, fold_w
     if candidate != store.candidate(candidate.candidate):
         raise ValueError('Config must match its immutable registered candidate')
     dataset = store.dataset(candidate.dataset)
+    if spec.fit == 'hb25-r2r3-ols-v1':
+        if dataset.id != '1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15':
+            raise ValueError('Historical transfer recipe is restricted to registered R3 data')
+        from .hb25_history import history
+        history(candidate)  # validate frozen provenance before allocating a run
     folds = make_plan(dataset, spec)
     fit = resolve_fit(relative_file(store.root, candidate.strategy).read_text(), spec)
-    if fit in ('hb25-ols-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2') and any(k in candidate.params for k in ('COEF', 'INTERCEPT', 'COEF2')):
+    if fit in ('hb25-ols-v1', 'hb25-all-trades-ols-v1', 'hb25-r2r3-ols-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2') and any(k in candidate.params for k in ('COEF', 'INTERCEPT', 'COEF2')):
         raise ValueError('HB25 fitting conflicts with explicit coefficient overrides')
     if fit == 'yx-model-v1' and any(k in candidate.params for k in ('MODEL_ARTIFACT','COEF','INTERCEPT','COEF2')):
         raise ValueError('Take model fitting conflicts with learned or historical overrides')
@@ -245,7 +296,17 @@ def _run_fold(index):
     strategy = load_strategy_from_file(candidate.strategy, parameters=candidate.params)
     started = time.perf_counter()
     fit_cache = {'status': 'not-required'}
-    if plan['fit'] in ('hb25-ols-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2'):
+    if plan['fit'] == 'maker-value-v1':
+        from .maker_value import fit, apply
+        fitted = fit(fold, candidate, target)
+        apply(strategy, fitted)
+    elif plan['fit'] == 'hb25-r2r3-ols-v1':
+        from .hb25_history import fit, history
+        if tuple(strategy.FEATS) != hb25.FEATURES or getattr(strategy, 'COEF2', None) is not None:
+            raise ValueError('Historical HB25 requires unchanged features and no second forecast')
+        fitted = fit(fold, context['cache'], target, history(candidate))
+        strategy.COEF, strategy.INTERCEPT = tuple(fitted['coef']), fitted['intercept']
+    elif plan['fit'] in ('hb25-ols-v1', 'hb25-all-trades-ols-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2'):
         if tuple(strategy.FEATS) != hb25.FEATURES or getattr(strategy, 'COEF2', None) is not None:
             raise ValueError('HB25 fitting requires unchanged feature order and no second forecast')
         fitted_path, fit_cache = materialize('hb25-fit',
@@ -395,7 +456,7 @@ def worker(request_path, data_path, logs):
     cache = Path(logs) / 'training'
     caches = {'native': {'status': 'managed-by-build-native'}}
     training_inputs = None
-    if plan['fit'] in ('hb25-ols-v1', 'yx-policy-v1', 'yx-model-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2'):
+    if plan['fit'] in ('hb25-ols-v1', 'hb25-all-trades-ols-v1', 'hb25-r2r3-ols-v1', 'yx-policy-v1', 'yx-model-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2'):
         end_us = max(hi for f in folds for lo, hi in f.training)
         toolchain_inputs = None
         if 'build_native.py' in candidate.source_sha256:
@@ -406,11 +467,12 @@ def worker(request_path, data_path, logs):
             'environment': request['environment'], 'python': sys.version,
             'sources': {name: value for name, value in candidate.source_sha256.items()
                         if name.startswith('simulator/') or name in (
-                            'build_native.py', 'experiment_tools/hb25.py', 'experiment_tools/yx_policy.py', 'experiment_tools/yx_models.py',
+                            'build_native.py', 'experiment_tools/hb25.py', 'experiment_tools/hb25_history.py', 'experiment_tools/yx_policy.py', 'experiment_tools/yx_models.py',
                             'experiment_tools/time_splits.py', 'experiment_tools/evaluation.py')}}
         started = time.perf_counter()
         cache, caches['training'] = materialize('hb25-training', training_inputs,
-            lambda target: hb25.prepare(Path(data_path), target, end_us), fallback=cache)
+            lambda target: hb25.prepare(Path(data_path), target, end_us,
+                all_trades=plan['fit'] in ('hb25-all-trades-ols-v1', 'hb25-r2r3-ols-v1')), fallback=cache)
         seconds['prepare'] = time.perf_counter() - started
     elif plan['fit'] in ('hb8-ols-v1', 'hb8-flow-ewma-v1', 'hb8-winsor-v1'):
         from . import hb8

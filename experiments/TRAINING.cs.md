@@ -60,3 +60,13 @@ Všechny metody používají `experiments/runs/<run>/request.json`, společný f
 Selhání foldu není ziskový částečný batch. Součet PnL resetovaných foldů není zisk jednoho souvislého účtu. Při deskriptivním porovnání různých metod ukaž jednotlivé foldy, PnL/s, různé délky a pokrytí trhu; nevyvozuj statistickou nezávislost z překrývajících se tréninkových množin. Výběr metody/modelu podle této evidence je součást tuning budgetu, ne další nezávislý test.
 
 Historické příklady bez nutnosti nového měření: [HB5 – všech 15 foldů, agregáty a limity](r1-20261107-165500z-hb5-cross-validation/COMPARISON.md), [vybraná konfigurace](r1-20261107-165500z-hb5-cross-validation/selected_configuration.json), [souvislý full replay](r1-20261107-165500z-hb5-cross-validation/FULL_REPLAY.md), [novější default walk-forward baseline](r1-20261107-175800z-walk-forward-baselines/README.md). HB5 historicky preferoval expanding před rolling; to není obecný pokyn pro jiné modely nebo data.
+
+## Explicit historical R2 + R3 fit
+
+`--fit hb25-r2r3-ols-v1` is an opt-in all-trades HB25 recipe for the user's
+2026-11-08 historical transfer request. Candidate artifacts must contain one
+`r2-hb25-history.json`: frozen QR sufficient statistics of separately extracted
+R2 observations, with data hash, extraction hash, feature order and information
+interval containment. It combines equal-weight historical observations with each
+R3 fold's legal prefix and jointly demeans the target. Other C006 learned overlays
+remain fixed. This does not authorize future archive access or open R3 holdouts.

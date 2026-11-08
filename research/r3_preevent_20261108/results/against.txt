@@ -1,0 +1,30 @@
+== c003: inventory changes against the jump in [ts, t0]
+kind     forecast   phase            n   lots   markout per lot
+passive  f_against  first_half       9    749    -19989   -26.7
+passive  f_against  second_half      2    400    -18900   -47.2
+passive  f_with     first_half       5    421     -6119   -14.5
+passive  f_with     second_half      9    342    -10984   -32.1
+take     f_against  first_half       9   1440    -14936   -10.4
+take     f_against  second_half     28   4791    -22649    -4.7
+take     f_with     first_half       3     53      -779   -14.7
+   forecast vs next-jump direction (volatile, n=5254): AUC 0.436  H1 0.433  H2 0.438  sign right 0.443
+   forecast vs next-jump direction (all, n=6000): AUC 0.439  H1 0.434  H2 0.442  sign right 0.449
+      starts in (   0, 200] ms: n=  532 AUC 0.400
+      starts in ( 200, 500] ms: n=  796 AUC 0.372
+      starts in ( 500,1000] ms: n= 1316 AUC 0.477
+      starts in (1000,2000] ms: n= 2610 AUC 0.440
+== c006: inventory changes against the jump in [ts, t0]
+kind     forecast   phase            n   lots   markout per lot
+passive  f_against  first_half       9    804    -20356   -25.3
+passive  f_against  second_half      2    400    -18900   -47.2
+passive  f_with     first_half       3    142     -2236   -15.7
+passive  f_with     second_half      6    304    -10084   -33.2
+take     f_against  first_half      10   1546    -16900   -10.9
+take     f_against  second_half     26   4095    -16944    -4.1
+take     f_with     first_half       2     17      -221   -13.0
+   forecast vs next-jump direction (volatile, n=5256): AUC 0.444  H1 0.468  H2 0.433  sign right 0.458
+   forecast vs next-jump direction (all, n=6000): AUC 0.451  H1 0.472  H2 0.443  sign right 0.465
+      starts in (   0, 200] ms: n=  532 AUC 0.418
+      starts in ( 200, 500] ms: n=  798 AUC 0.395
+      starts in ( 500,1000] ms: n= 1318 AUC 0.485
+      starts in (1000,2000] ms: n= 2608 AUC 0.440
