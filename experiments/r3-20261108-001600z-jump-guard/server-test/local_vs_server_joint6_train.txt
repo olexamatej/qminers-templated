@@ -1,0 +1,7 @@
+Local joint6 on R3 train prefix [0,3600) s of the downloadable public file (CSV 1021586b...), continuous run, vs server joint6 curve.
+public_depth 20: exact 1 s matches 1/3599; t=1..5 local [-760.0, -761.0, -854.0, -754.0, -561.0]; pnl@3598 244884.64
+public_depth 5: exact 1 s matches 1/3599; t=1..5 local [-799.0, -800.0, -893.0, -793.0, -600.0]; pnl@3598 312780.0
+public_depth 10: exact 1 s matches 1/3599; t=1..5 local [-760.0, -761.0, -854.0, -754.0, -561.0]; pnl@3598 244850.64
+public_depth 40: exact 1 s matches 1/3599; t=1..5 local [-760.0, -761.0, -854.0, -754.0, -561.0]; pnl@3598 244884.64
+public_depth 1000: exact 1 s matches 1/3599; t=1..5 local [-760.0, -761.0, -854.0, -754.0, -561.0]; pnl@3598 248146.64
+server: t=1..5 [-100.0, -197.0, 1.0, 82.0, -74.0] pnl@3598 272575.28

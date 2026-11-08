@@ -1,0 +1,57 @@
+{
+ "retrieved_utc": "2026-11-08T00:52:32.514659Z",
+ "evaluations": [
+  {
+   "id": "001f2109-ca8f-43f1-9699-8e9cc1be5bbd",
+   "createdAt": "2026-11-08T00:32:32.260Z",
+   "roundId": "458cc469-053e-44de-92cc-a78d15c5f6cb",
+   "status": "COMPLETED",
+   "score": 862805.55,
+   "metrics": {
+    "fills": 21498,
+    "tradedVolume": 2393357,
+    "inventory": 79,
+    "cash": 72620,
+    "markPrice": 10034,
+    "breachPenalty": 2500.4500000000016,
+    "pnlSe": 54314.76632616314,
+    "absInventoryQ50": 100,
+    "absInventoryQ68": 100,
+    "absInventoryQ95": 100,
+    "absInventoryQ997": 100
+   },
+   "type": "PUBLIC",
+   "isFinal": false,
+   "simulationDurationMs": 184083,
+   "createdBy": {
+    "name": "Luk\u00e1\u0161 Witpeerd"
+   }
+  },
+  {
+   "id": "82fc8913-a564-4505-867e-000b0c5f0612",
+   "createdAt": "2026-11-08T00:48:22.076Z",
+   "roundId": "458cc469-053e-44de-92cc-a78d15c5f6cb",
+   "status": "COMPLETED",
+   "score": 876110.12,
+   "metrics": {
+    "fills": 21267,
+    "tradedVolume": 2369667,
+    "inventory": 79,
+    "cash": 85572,
+    "markPrice": 10034,
+    "breachPenalty": 2147.8800000000015,
+    "pnlSe": 54558.33429946502,
+    "absInventoryQ50": 100,
+    "absInventoryQ68": 100,
+    "absInventoryQ95": 100,
+    "absInventoryQ997": 100
+   },
+   "type": "PUBLIC",
+   "isFinal": true,
+   "simulationDurationMs": 189459,
+   "createdBy": {
+    "name": "Luk\u00e1\u0161 Witpeerd"
+   }
+  }
+ ]
+}

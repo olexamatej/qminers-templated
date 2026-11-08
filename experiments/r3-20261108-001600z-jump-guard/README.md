@@ -161,6 +161,48 @@ Observed:
 
 Interpretation [unverified]: through the strategy's channels (visible orders, trade IDs, ID gaps), a hidden deep insert looks the same as a non-crossing IOC. Only timing and context separate them, and with about 22 positive events in train neither is stable.
 
+### Phase C — one user-authorized server submission, 2026-11-08 00:48 UTC
+
+**Authorization.** After Phase A, the user wrote: *"perhaps this is only available on a submitted run. we don't want to burn through all our submissions, but perhaps you could try one submitted one? if you're confident it can be tested"*. One submission was used. This was R3 public submission 2 of 15. No other evaluation was in progress.
+
+**What was checked before submitting** (evidence under [server-test/](server-test/)):
+
+- **The downloadable file is not the scoring tape.**
+  - The round's `publicBacktestFileUrl` is byte-identical to local `1021586b…` (6000 s).
+  - The existing R3 public evaluation `001f2109…` was joint6, byte-identical to `1d9c33c2…`, with score 862805.55.
+  - Its 1 s curve runs to 11999.99 s.
+  - A local continuous replay of the same source on the file's train prefix disagrees from t = 1 s at depths 5/10/20/40/1000 ([local_vs_server_joint6_train.txt](server-test/local_vs_server_joint6_train.txt)).
+  - So the server scores on an unpublished 12000 s tape. This makes a paired server test informative.
+- **What joint6 loses to jumps there.** joint6's server curve has 12 one-second drops ≤ −2000, totalling −93966, versus −25398 on local train (3600 s).
+- **The submitted file:**
+  - It is the concurrent experiment's d2 variant ([r3-20261108-001500z-id-gap-jump](../r3-20261108-001500z-id-gap-jump/README.md), runner snapshot of run `20261108T001856039618Z-d4f7113c7bdf`).
+  - Its settings are baked in: `GAP_ON=1, GP_MIN=1, GP_WIN_US=30000, GP_HOLD_US=100000` (pull passive quotes for 100 ms after any unexplained ID). The research-only `setattr` loop is removed.
+  - [joint6_gap_guard_d2.py](server-test/joint6_gap_guard_d2.py), SHA-256 `61d4ec531d46d32a33117bd77e47b81d51fdcee916deacecec61a8749668b8b8`.
+  - Its 123 lines added to joint6 contain no banned constructs.
+- **Local parity.** The baked file and the runner snapshot with params give identical results on R3 train: pnl 254570.64, 6147 fills, penalty 909.36 ([baked](server-test/local_parity_d2_baked.txt), [snapshot](server-test/local_parity_d2_snapshot.txt)). The joint6 continuous result is 244985.64.
+
+**Server result.** Evaluation `82fc8913-a564-4505-867e-000b0c5f0612` ([evaluations.json](server-test/evaluations.json), curves in `joint6_server/` and `d2_server/`, [comparison](server-test/compare_server_curves.txt)):
+
+| | joint6 (`001f2109…`) | d2 guard (`82fc8913…`) | Δ |
+| --- | ---: | ---: | ---: |
+| Score | 862805.55 | 876110.12 | **+13304.57 (+1.54%)** |
+| Penalty | 2500.45 | 2147.88 | −352.57 |
+| Fills / lots | 21498 / 2393357 | 21267 / 2369667 | −231 / −23690 |
+| Mark price | 10034 | 10034 | same tape |
+
+- **Where the gain comes from:**
+  - Within ±5 s of joint6's 12 big drops the gain is +27496; elsewhere it is −14191 over 11878 s.
+  - Almost all of it comes from **2 of the 12 jump losses**: t≈1648 s (−6204 → +6140) and t≈3764 s (−8042 → +8462).
+  - The other 10 drops are identical to the cent, including the three largest (−26601 at 11526 s, −14758 at 11003 s, −11258 at 11161 s). There, the guard either did not fire or fired too late.
+  - The largest single new loss is −11110 at 4950 s, after the paths diverged.
+- **Interpretation:**
+  - The sign agrees with local evidence: WF +1.4%, continuous train +3.9%. The guard is mildly positive on unseen data.
+  - The gain rests on two events, so it is fragile.
+  - About 66k of joint6's jump losses on this tape remain untouched.
+  - **[unverified]** The untouched drops may come from jumps without hidden-insert precursors (about 25–45% of jumps on the public files), or from alarms arriving after the stale fills.
+
+**Side effect.** The arena's default final is the latest successful submission, so **d2 (`82fc8913…`) is now `isFinal: true` for Round 3**, replacing joint6 (`001f2109…`). It scores higher on the public server tape. Whether to keep it, or re-select joint6 in the dashboard, is a team decision. The `createdBy` field shows the account that owns the `.env` token (Lukáš Witpeerd). The upload was made from this session (LufyCZ / claude-opus-5-5 / xhigh).
+
 ### Decision
 
 **`archive`.** The ID-gap alarm cannot be made both early and precise with the pre-declared observables on R3 train.
@@ -180,3 +222,4 @@ The economic question (does a noisy alarm still pay as a quote guard?) stays wit
 | 2026-11-08 00:16 / registration | LufyCZ / claude-opus-5-5 / xhigh | Draft via `experiment.py idea` from the baseline run; fixed Phase A/B protocol and budget | not run |
 | 2026-11-08 00:25 / revision 1 | LufyCZ / claude-opus-5-5 / xhigh | Withdrew Phase B (duplicate of id-gap-jump d1/d2); re-scoped Phase A to alarm discrimination with fixed features and pass rule | not run |
 | 2026-11-08 00:31 / Phase A | LufyCZ / claude-opus-5-5 / xhigh | Discrimination diagnostic on R3 train, market-only replay | No rule passes on [1350,3600); F1≥3 53%→7% precision; F3 too late; archive |
+| 2026-11-08 00:48 / Phase C | LufyCZ / claude-opus-5-5 / xhigh | User-authorized single server submission of baked d2, paired with existing joint6 evaluation | +13304.57 (+1.54%) on the hidden 12000 s tape; 2 of 12 jump losses avoided; d2 is now default final |

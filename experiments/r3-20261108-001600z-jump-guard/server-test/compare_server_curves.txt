@@ -1,0 +1,16 @@
+final: joint6 862805.55  d2 876110.12  delta 13304.57
+joint6 1 s drops <= -2000: 12, sum -93966; d2 in same seconds -65949; delta 28017
++-5 s around drops: delta 27496 over 122 s; elsewhere: delta -14191 over 11878 s
+  t=   1648  joint6    -6204  d2     6140  delta(+-5 s)    12512
+  t=   2036  joint6    -3500  d2    -3500  delta(+-5 s)        0
+  t=   2481  joint6    -3540  d2    -3951  delta(+-5 s)     -411
+  t=   3147  joint6    -5994  d2    -5994  delta(+-5 s)       -0
+  t=   3764  joint6    -8042  d2     8462  delta(+-5 s)    16051
+  t=   5925  joint6    -3169  d2    -3169  delta(+-5 s)        0
+  t=  10356  joint6    -2796  d2    -2796  delta(+-5 s)     -100
+  t=  11003  joint6   -14758  d2   -15178  delta(+-5 s)     -562
+  t=  11161  joint6   -11258  d2   -11258  delta(+-5 s)        6
+  t=  11526  joint6   -26601  d2   -26601  delta(+-5 s)        0
+  t=  11527  joint6    -2282  d2    -2282  delta(+-5 s)        0
+  t=  11677  joint6    -5822  d2    -5822  delta(+-5 s)        0
+largest 1 s deltas: [(4950, -11110), (1806, -770), (11867, -745), (3762, -520), (6127, 1365), (9725, 1811), (1648, 12344), (3764, 16504)]

@@ -17,6 +17,17 @@ Their edge was concentrated in a handful of 25-second intervals:
 
 We have only their 25 s PnL curve, not their code, fills or inventory. The leaderboard tape is not our local R2 file (correlation ≈ 0), so their specific jumps cannot be inspected.
 
+## How submissions are scored (verified 2026-11-08)
+
+The Arena's public evaluation does **not** run on the file we can download.
+
+- R3 joint6 on the server: 12000 s tape, curve different from the local file from the first second.
+- Local scores are development evidence only.
+- A submission paired against an already-evaluated identical baseline gives an exact effect on the hidden tape. There is one tape per round, and engine settings match the CLI.
+- Each submission becomes the default final. Re-check the final selection after any test submission.
+
+Evidence: [jump-guard Phase C](r3-20261108-001600z-jump-guard/README.md).
+
 ## Rules every strategy should follow
 
 ### 1. Watch for hidden inserts — **the tell is real, but the observable alarm is noisy**
@@ -37,7 +48,10 @@ We have only their 25 s PnL curve, not their code, fills or inventory. The leade
   - ≥3 IDs in 30 ms was 53% precise on the first 22.5 minutes but 7% on the next 37.5.
   - Visible confirmation comes after most of the move.
   - The one clean filter: gaps detected within 5 ms after a market trade never contained a hidden insert (0/50), so ignore those.
-- **What to do:** do not pull quotes on every gap, and never size up on a gap. Only adopt a gap-based guard if it shows a measured PnL gain in walk-forward.
+- **Measured on the hidden R3 scoring tape:** joint6 plus a 100 ms quote pull on any gap scored **+1.54%** (876110 vs 862806). Almost all of the gain came from 2 of joint6's 12 jump losses; the 3 largest losses were untouched.
+- **What to do:**
+  - A short quote pull on gaps is mildly positive but no fix.
+  - Never size up on a gap. Taking 800 extra lots on the alarm lost about 285k on R3 train (id-gap-jump x1).
 - **Measurements:**
   - The trading value of pulling quotes is under test in [r3-20261108-001500z-id-gap-jump](r3-20261108-001500z-id-gap-jump/README.md) (d1/d2).
   - Separating real hidden inserts from IOC noise was tried in [r3-20261108-001600z-jump-guard](r3-20261108-001600z-jump-guard/README.md) and archived: no pre-declared observable rule passed.
