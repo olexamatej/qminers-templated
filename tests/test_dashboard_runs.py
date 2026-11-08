@@ -72,8 +72,28 @@ class DashboardRunsTests(unittest.TestCase):
             api.refresh()
             self.assertEqual(api.find('baseline-round4')['row']['curve'], 'ověřeno')
 
+    def test_book_snapshot_matches_the_market_grid(self):
+        points, book = market.load(), market.load_book()
+        api = Api(points, book=book)
+        self.assertEqual(len(book), len(points))
+        # The as-of snapshot is the one at or before t, and its best quote and size agree with the grid.
+        for second in (1, 3, 2999, 5999):
+            snapshot = api.book_at(second * 1_000_000 + 400_000, 1)['snapshots'][0]
+            point = points[second - 1]
+            self.assertEqual(snapshot['t'], second)
+            self.assertEqual(snapshot['bids'][0], (point['bid'], point['bid_q']))
+            self.assertEqual(snapshot['asks'][0], (point['ask'], point['ask_q']))
+            self.assertEqual(sum(q for _, q in snapshot['bids']), point['bid_visible'])
+            self.assertEqual(sum(q for _, q in snapshot['asks']), point['ask_visible'])
+        self.assertEqual([s['t'] for s in api.book_at(5_998_000_000, 5)['snapshots']], [5998, 5999])
+        for count in (0, 121):
+            with self.assertRaises(ValueError):
+                api.book_at(0, count)
+        with self.assertRaises(ValueError):
+            Api(points).book_at(0, 1)
+
     def test_http_list_series_detail_and_static_app(self):
-        api = Api(market.load())
+        api = Api(market.load(), book=market.load_book())
         server = ThreadingHTTPServer(('127.0.0.1', 0), partial(make_handler(api), directory=str(STATIC_DIR)))
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
@@ -87,6 +107,7 @@ class DashboardRunsTests(unittest.TestCase):
             detail = get('/api/run?id=baseline-round4')
             self.assertEqual(detail['log_status'], 'ověřeno')
             self.assertEqual(detail['outcome']['strategy']['sha256'], '9a02addf106f326a2a93847ad778714fa33e34aece0450bbef4ce80b76a0233f')
+            self.assertEqual(get('/api/book?t=3000000&count=2')['snapshots'][1]['t'], 4)
             self.assertEqual(get('/api/fills?run=baseline-round4')['fills'], [])
             with self.assertRaises(HTTPError) as error:
                 get('/api/series?split=test&runs=baseline-round4')

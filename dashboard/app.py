@@ -1,7 +1,7 @@
 """Read-only Round 4 dashboard server: the committed React build plus a JSON API over the 1 s market grid.
 
 Completed full-TRAIN results and curves are loaded from results/.
-Rebuild the grid with `uv run python -m dashboard.build_market` after the recording changes.
+Rebuild the grid with `uv run python -m dashboard.build_market` (and the book with `dashboard.build_book`) after the recording changes.
 """
 
 import argparse
@@ -17,13 +17,16 @@ from . import analysis, market, runs
 
 STATIC_DIR = Path(__file__).with_name("static")
 SPLIT = "train"
+MAX_BOOK_COUNT = 120
 SERIES_FIELDS = ("mid", "bid", "ask", "spread", "imbalance", "signed_volume", "volume", "ofi")
 
 
 class Api:
-    def __init__(self, points: list[dict], results: Path = runs.RESULTS) -> None:
+    def __init__(self, points: list[dict], results: Path = runs.RESULTS, book: Sequence[dict] = ()) -> None:
         self.points = points
         self.times = [p["timestamp_us"] for p in points]
+        self.book = book
+        self.book_times = [row["timestamp_us"] for row in book]
         self.results = results
         self.refresh()
 
@@ -71,6 +74,16 @@ class Api:
             "runs": curves, "blocks": analysis.market_blocks(points, low, high, block), "summary": {},
         }
 
+    def book_at(self, t_us: int, count: int) -> dict:
+        """`count` consecutive 1 s book snapshots starting with the one in force at `t_us` (state after the last event <= t)."""
+        if not self.book:
+            raise ValueError("Book recording is missing")
+        if not 1 <= count <= MAX_BOOK_COUNT:
+            raise ValueError("Bad count")
+        start = max(0, bisect_right(self.book_times, t_us) - 1)
+        return {"snapshots": [{"t": row["timestamp_us"] / 1e6, "bids": row["bids"], "asks": row["asks"]}
+                              for row in self.book[start:start + count]]}
+
     def find(self, run_id: str) -> dict:
         if run_id not in self.runs:
             raise ValueError('Unknown run')
@@ -112,6 +125,8 @@ def make_handler(api: Api):
                     case "series":
                         self.reply(200, api.series(query.get("split", SPLIT), integer("block") or 300,
                                                    integer("t0"), integer("t1"), query.get('runs', '').split(',') if query.get('runs') else []))
+                    case "book":
+                        self.reply(200, api.book_at(integer("t") or 0, integer("count") or 1))
                     case "run":
                         self.reply(200, api.detail(query.get('id', '')))
                     case "fills":
@@ -136,7 +151,7 @@ def main() -> None:
     parser.add_argument("--port", type=int, default=8051)
     args = parser.parse_args()
 
-    handler = partial(make_handler(Api(market.load())), directory=str(STATIC_DIR))
+    handler = partial(make_handler(Api(market.load(), book=market.load_book())), directory=str(STATIC_DIR))
     server = ThreadingHTTPServer((args.host, args.port), handler)
     print(f"Round 4 dashboard: http://{args.host}:{args.port}")
     try:

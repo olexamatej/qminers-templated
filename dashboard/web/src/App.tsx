@@ -12,6 +12,7 @@ import { clock, fmt } from '@/lib/format'
 import { seriesColor } from '@/lib/palette'
 import { readUrl, resolveSplit, writeUrl, type UrlState, type View } from '@/lib/url'
 import { MarketView } from '@/views/MarketView'
+import { BookView } from '@/views/BookView'
 import { BlocksView } from '@/views/BlocksView'
 import { CompareView } from '@/views/CompareView'
 import { ResearchView } from '@/views/ResearchView'
@@ -150,6 +151,7 @@ export default function App() {
                 <Tabs className="max-w-full overflow-x-auto" value={url.view} onValueChange={(v) => update({ view: v as View })}>
                   <TabsList>
                     <TabsTrigger value="market">Trh × PnL</TabsTrigger>
+                    <TabsTrigger value="book">Kniha</TabsTrigger>
                     <TabsTrigger value="blocks">Bloky</TabsTrigger>
                     <TabsTrigger value="compare">Srovnání{selected.length > 1 ? ` ${selected.length}` : ''}</TabsTrigger>
                     <TabsTrigger value="research">Hypotézy</TabsTrigger>
@@ -168,6 +170,7 @@ export default function App() {
                 <>
                   {url.view === 'market' && <MarketView dataset={dataset.id} series={series} runs={selected} colors={colors} dark={dark} zoom={zoom}
                     micro={url.micro} onMicro={(micro) => update({ micro })} onZoom={(r) => update({ t0: r?.[0], t1: r?.[1] })} onOpen={setDetail} />}
+                  {url.view === 'book' && <BookView series={series} dark={dark} at={url.at} onAt={(at) => update({ at })} />}
                   {url.view === 'blocks' && <BlocksView series={series} runs={selected} colors={colors} dark={dark}
                     onJump={(r) => update({ view: 'market', t0: r[0], t1: r[1] })} />}
                   {url.view === 'compare' && state && <CompareView dataset={dataset.id} ids={selectedIds} colors={colors}

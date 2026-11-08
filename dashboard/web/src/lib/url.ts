@@ -1,8 +1,8 @@
-export type View = 'market' | 'blocks' | 'compare' | 'research'
-export type UrlState = { dataset?: string; split?: string; runs: string[]; block: number; view: View; t0?: number; t1?: number; micro: Micro }
+export type View = 'market' | 'book' | 'blocks' | 'compare' | 'research'
+export type UrlState = { dataset?: string; split?: string; runs: string[]; block: number; view: View; t0?: number; t1?: number; micro: Micro; at?: number }
 export type Micro = 'flow' | 'ofi' | 'imbalance' | 'spread' | 'volume'
 
-const VIEWS: View[] = ['market', 'blocks', 'compare', 'research']
+const VIEWS: View[] = ['market', 'book', 'blocks', 'compare', 'research']
 const MICRO: Micro[] = ['flow', 'ofi', 'imbalance', 'spread', 'volume']
 
 export function resolveSplit(_requested: string | undefined, segments: readonly { name: string }[]) {
@@ -19,7 +19,7 @@ export function readUrl(): UrlState {
     block: block && [60, 300, 900].includes(block) ? block : 300,
     view: VIEWS.includes(q.get('view') as View) ? (q.get('view') as View) : 'market',
     micro: MICRO.includes(q.get('micro') as Micro) ? (q.get('micro') as Micro) : 'flow',
-    t0: num('t0'), t1: num('t1'),
+    t0: num('t0'), t1: num('t1'), at: num('at'),
   }
 }
 
@@ -32,5 +32,6 @@ export function writeUrl(s: UrlState) {
   q.set('view', s.view)
   if (s.micro !== 'flow') q.set('micro', s.micro)
   if (s.t0 !== undefined && s.t1 !== undefined) { q.set('t0', String(s.t0)); q.set('t1', String(s.t1)) }
+  if (s.view === 'book' && s.at !== undefined) q.set('at', String(s.at))
   history.replaceState(null, '', `?${q.toString().replace(/%2C/g, ',')}`)
 }
