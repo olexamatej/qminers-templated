@@ -123,6 +123,24 @@ class HybridTakeReplace(BaseStrategy):
     LAYER_SIZE = 0            # lane L: max passive lots at the target price; the rest of the cap rests LAYER_GAP ticks deeper (0 = off)
     LAYER_GAP = 1
     FLIP_LAYER = None         # lane L: touch size = max(0, -sign*inv) + FLIP_LAYER (reduce + small flip); rest LAYER_GAP deeper
+    CL_TH = 0                 # Astra 4: decayed large-IOC volume hitting one side above this -> that side quotes
+    CL_MIN = 200              #   only reduce + CL_CAP lots (per-callback taker volume >= CL_MIN counts)
+    CL_TAU_US = 1_000_000
+    CL_CAP = 0
+    FC_ON = False             # Astra 3: online ridge of own passive-fill markout (ticks, FC_H_US ahead) on
+    FC_H_US = 1_000_000       #   x = [1, side*pred, side*inv/100, vol]; a side whose expected fill value < FC_TH
+    FC_TH = 0.0               #   quotes reduce-only once FC_MIN fills have been resolved
+    FC_MIN = 200
+    FC_RIDGE = 10.0
+    QCLIP = 0                 # Astra B1: trim excess passive exposure (FLIPCAP budget, fill guard): 1 cancel newest, 2 shrink newest via modify_order (keeps FIFO)
+    TB_MAX = 0                # Astra B2: per-side opening-lot token bucket (0 = off); opening fills consume, refill TB_MAX per TB_US
+    TB_US = 100_000
+    SENT_D = 0                # Astra B3: 1-lot sentinel quote SENT_D ticks behind each touch (0 = off); its fill lowers the
+    SENT_DTH = 0.3            #   take threshold toward the sweep direction by SENT_DTH for SENT_HOLD_US
+    SENT_HOLD_US = 500_000
+    cl_b = 0.0
+    cl_s = 0.0
+    cl_t = 0
     FLIPCAP = None            # lane B: passive exposure per side <= max(0, -sign*inv) + FLIPCAP (limits one-fill flips)
     # ---- track G policy overlays (0 = off -> identical to HB1) ----
     SLOW_EMA_US = 0           # causal slow signal = EMA of fast pred with this time constant (0 = pred itself)
@@ -257,6 +275,19 @@ class HybridTakeReplace(BaseStrategy):
         self.cal_sxx = self.CAL_PRIOR_N * 0.5625
         self.cal_r = 1.0
         self.vol = 0.0
+        import collections as _c
+        self.fc_q = _c.deque()
+        self.fc_A = [[0.0] * 4 for _ in range(4)]
+        self.fc_b = [0.0] * 4
+        self.fc_beta = [0.0] * 4
+        self.fc_n = 0
+        self.fc_dirty = False
+        self.tb = {1: 0.0, -1: 0.0}
+        self.tb_t = 0
+        self.sent = {1: None, -1: None}
+        self.sent_dir = 0
+        self.sent_until = 0
+        self.n_sent_fill = 0
         self.vg_q = []
         self.vg_i = 0
         self.vg_sum = 0.0
@@ -452,8 +483,24 @@ class HybridTakeReplace(BaseStrategy):
         return p, qi
 
     # ----------------------------------------------------------------- public
+    def _cl_update(self, now, trades):
+        """Astra 4: decayed per-side volume of large market IOCs (kept outside _features: its AST is hash-locked)."""
+        bv = sv = 0
+        for t in trades:
+            if t.taker_owner == 'market':
+                if t.book_side == 'ask':
+                    bv += t.quantity
+                else:
+                    sv += t.quantity
+        d = 2.718281828 ** (-(now - self.cl_t) / self.CL_TAU_US)
+        self.cl_t = now
+        self.cl_b = self.cl_b * d + (bv if bv >= self.CL_MIN else 0)
+        self.cl_s = self.cl_s * d + (sv if sv >= self.CL_MIN else 0)
+
     def on_order_book_change(self, snapshot, trades):
         now = snapshot.timestamp_us
+        if self.CL_TH:
+            self._cl_update(now, trades)
         if self.FV_MODE:
             self._fv_update(snapshot)
         b1 = 0
@@ -671,6 +718,10 @@ class HybridTakeReplace(BaseStrategy):
         self.lim = (lb, ls)
         self.b1 = b1
         self.a1 = a1
+        if self.TB_MAX:
+            self._tb_refill(now)
+        if self.FC_ON and b1 and a1:
+            self._fc_resolve(now, (b1 + a1) / 2)
         if self.inv > self.MAX_POS or -self.inv > self.MAX_POS:
             self._unwind()
         if gated and self.VG_FLAT:
@@ -714,11 +765,11 @@ class HybridTakeReplace(BaseStrategy):
                 and (not self.TAKE_S1 or spread == 1) and now - self.last_chg_us >= t_tsl \
                 and t_cal >= self.CAL_RMIN:
             th = t_th / t_cal
-            if t_pred > th + (self.TAKE_TH_INC if self.inv >= 0 else 0.0) and aq >= t_oppq \
+            if t_pred > th - self._sent_adj(1, now) + (self.TAKE_TH_INC if self.inv >= 0 else 0.0) and aq >= t_oppq \
                     and (not self.TAKE_REDUCE_ONLY or -self.inv >= self.TAKE_MIN_INV > 0
                          or (self.TAKE_MIN_INV == 0 and self.inv < 0)):
                 self._take(1, a1, now)
-            elif t_pred < -th - (self.TAKE_TH_INC if self.inv <= 0 else 0.0) and bq >= t_oppq \
+            elif t_pred < -th + self._sent_adj(-1, now) - (self.TAKE_TH_INC if self.inv <= 0 else 0.0) and bq >= t_oppq \
                     and (not self.TAKE_REDUCE_ONLY or self.inv >= self.TAKE_MIN_INV > 0
                          or (self.TAKE_MIN_INV == 0 and self.inv > 0)):
                 self._take(-1, b1, now)
@@ -738,6 +789,8 @@ class HybridTakeReplace(BaseStrategy):
             self._side(-1, sell, a1, lo, sell + kd)
         else:
             self._side(-1, 0, a1, 1, 0)
+        if self.SENT_D and b1 and a1:
+            self._sentinels(b1, a1)
 
     def _vol(self, now, mid):
         """Causal realized variance of market-mid changes over the trailing window; sets gate trigger."""
@@ -1013,6 +1066,16 @@ class HybridTakeReplace(BaseStrategy):
         if not target or active >= self.MAX_ORDERS:
             return
         cap = lim + self.CAP_EXTRA - sign * self.inv - expo
+        if self.FC_ON and self.fc_n >= self.FC_MIN and self._fc_value(sign) < self.FC_TH:
+            red = -sign * self.inv
+            fc = (red if red > 0 else 0) - expo
+            if fc < cap:
+                cap = fc
+        if self.CL_TH and (self.cl_s if sign > 0 else self.cl_b) > self.CL_TH:
+            red = -sign * self.inv
+            fc = (red if red > 0 else 0) + self.CL_CAP - expo
+            if fc < cap:
+                cap = fc
         if self.SIZE_K:
             f = self.SIZE0 + self.SIZE_K * sign * self.pred
             f = 1.0 if f > 1.0 else (self.SIZE_MIN if f < self.SIZE_MIN else f)
@@ -1020,6 +1083,16 @@ class HybridTakeReplace(BaseStrategy):
         if self.FLIPCAP is not None:
             red = -sign * self.inv
             fc = (red if red > 0 else 0) + self.FLIPCAP - expo
+            if fc < cap:
+                cap = fc
+            if self.QCLIP and fc < 0:
+                live = [(oid, o) for oid, o in self.orders.items()
+                        if o[0] == sign and o[3] != 2 and o[4] < 8]
+                self._trim(live, -fc)
+                return
+        if self.TB_MAX:
+            red = -sign * self.inv
+            fc = (red if red > 0 else 0) + int(self.tb[sign]) - expo
             if fc < cap:
                 cap = fc
         if self.LAYER_SIZE or self.FLIP_LAYER is not None:
@@ -1059,6 +1132,85 @@ class HybridTakeReplace(BaseStrategy):
             cap -= q
             active += 1
 
+    def _fc_x(self, sign):
+        return (1.0, sign * self.pred, sign * self.inv / 100.0, self.vol)
+
+    def _fc_resolve(self, now, mid):
+        q = self.fc_q
+        while q and q[0][0] <= now - self.FC_H_US:
+            t, sign, price, w, x = q.popleft()
+            y = sign * (mid - price)
+            A = self.fc_A
+            b = self.fc_b
+            for i in range(4):
+                b[i] += w * x[i] * y
+                for j in range(4):
+                    A[i][j] += w * x[i] * x[j]
+            self.fc_n += 1
+            self.fc_dirty = True
+
+    def _fc_value(self, sign):
+        if self.fc_dirty:
+            n = 4
+            M = [[self.fc_A[i][j] + (self.FC_RIDGE if i == j else 0.0) for j in range(n)] + [self.fc_b[i]]
+                 for i in range(n)]
+            for c in range(n):
+                piv = max(range(c, n), key=lambda r: abs(M[r][c]))
+                M[c], M[piv] = M[piv], M[c]
+                if abs(M[c][c]) < 1e-12:
+                    continue
+                for r in range(n):
+                    if r != c:
+                        k = M[r][c] / M[c][c]
+                        for j in range(c, n + 1):
+                            M[r][j] -= k * M[c][j]
+            self.fc_beta = [M[i][n] / M[i][i] if abs(M[i][i]) > 1e-12 else 0.0 for i in range(n)]
+            self.fc_dirty = False
+        x = self._fc_x(sign)
+        return sum(bi * xi for bi, xi in zip(self.fc_beta, x))
+
+    def _trim(self, live, excess):
+        """Remove `excess` lots from the newest orders in `live` (list of (oid, o), oldest first)."""
+        while excess > 0 and live:
+            oid, o = live.pop()
+            if self.QCLIP == 2 and o[2] > excess and o[3] == 1:
+                self.modify_order(oid, o[2] - excess)
+                o[2] -= excess
+                return
+            self.cancel_order(oid)
+            o[3] = 2
+            self.n_cancel += 1
+            excess -= o[2]
+
+    def _tb_refill(self, now):
+        if now > self.tb_t:
+            add = self.TB_MAX * (now - self.tb_t) / self.TB_US
+            self.tb_t = now
+            for k in (1, -1):
+                v = self.tb[k] + add
+                self.tb[k] = v if v < self.TB_MAX else float(self.TB_MAX)
+
+    def _sentinels(self, b1, a1):
+        for sign, p in ((1, b1 - self.SENT_D), (-1, a1 + self.SENT_D)):
+            oid = self.sent[sign]
+            o = self.orders.get(oid) if oid is not None else None
+            if o is not None and o[3] != 2 and o[1] == p:
+                continue
+            if o is not None and o[3] != 2:
+                self.cancel_order(oid)
+                o[3] = 2
+                self.n_cancel += 1
+            if sign * self.inv + 1 > self.MAX_POS:
+                self.sent[sign] = None
+                continue
+            nid = self.send_order(OrderRequest(side=_BUY if sign > 0 else _SELL, price=p, quantity=1,
+                                               order_type=_LIMIT))
+            self.orders[nid] = [sign, p, 1, 0, 12]
+            self.sent[sign] = nid
+
+    def _sent_adj(self, sign, now):
+        return self.SENT_DTH if self.sent_dir == sign and now < self.sent_until else 0.0
+
     def _guard(self, sign):
         """After a fill, cancel the newest same-side quotes until the worst case fits the band."""
         room = self.MAX_POS - sign * self.inv
@@ -1070,6 +1222,10 @@ class HybridTakeReplace(BaseStrategy):
             expo += o[2]
             if o[4] < 8:
                 live.append((oid, o))
+        if self.QCLIP:
+            if expo > room:
+                self._trim(live, expo - room)
+            return
         while expo > room and live:
             oid, o = live.pop()
             self.cancel_order(oid)
@@ -1113,6 +1269,18 @@ class HybridTakeReplace(BaseStrategy):
             if self.diag is not None:
                 self.diag.append((event.timestamp_us, o[0], event.fill_price, event.filled_quantity,
                                   self.ahead.get(oid, -1), self.pred, self.inv, o[4], self.b1, self.a1))
+            if self.FC_ON and o[4] < 8:
+                self.fc_q.append((event.timestamp_us, o[0], event.fill_price, min(event.filled_quantity, 100) / 100.0,
+                                  self._fc_x(o[0])))
+            if self.TB_MAX and o[4] < 8:
+                red = -o[0] * self.inv
+                opening = event.filled_quantity - (red if red > 0 else 0)
+                if opening > 0:
+                    self.tb[o[0]] = max(0.0, self.tb[o[0]] - opening)
+            if o[4] == 12:
+                self.sent_dir = -o[0]
+                self.sent_until = event.timestamp_us + self.SENT_HOLD_US
+                self.n_sent_fill += 1
             self.inv += o[0] * event.filled_quantity
             if o[4] == _TAKE:
                 self.take_vol += event.filled_quantity

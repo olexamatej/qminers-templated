@@ -210,3 +210,16 @@ control with the new flags off is identical.
 Layering pays in the 2617 s jump and costs spread capture everywhere else. A deeper layer means fewer small-IOC
 fills, which are the profitable ones. Flattening into the gate destroys C003's volatile-state edge. The only consistent
 improvement is the lane B cap: +1.2 % on C003 and +0.8 % on C006, both 5/5. It stays below the +2 % screen.
+
+### Lane B/L cross-round check (archived R1/R2 full tapes, historical only, unchanged R3 weights)
+
+Continuous native replays (`sprint/xround/summary.txt`). C003 on R2 is 419 908, which reproduces the 02:33 replay.
+
+| Variant | R2 Δ vs base | R1 Δ vs base |
+| --- | ---: | ---: |
+| C003 fc75 + os100 | −6 497 (−1.5 %) | −28 158 (−5.7 %) |
+| C006 fc75 + os100 | −1 280 | −31 317 |
+| C003 layering 100/1 | −49 929 | −151 175 |
+| C5 + fc75 + os100 (C006) | −1 676 | −33 020 |
+
+The exposure cap that was 5/5 on R3 WF loses on both older rounds. It fits R3 and does not generalize; drop it for R4.
