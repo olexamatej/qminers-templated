@@ -69,3 +69,19 @@ Joby jsou v `jobs2.txt`–`jobs4.txt` a záznamy v `runner_results2.jsonl`–`ru
 - **H02 (209 549) je nejvyšší WF na runneru**, +7.7 % nad C006. 4.7 % z toho je ale jediný skok 2617 s z alarmu (H00), samotný TAKE_TH přidává +2.0 %.
 
 Verdikt: nic nepromuji. TAKE_TH 1.05 je nejsilnější nový kandidát (plató, 4/5), ale WF zisk +1.5–2 % je na hraně prahu a fold 1 je konzistentně záporný. Další krok: lokální kontrola obou polovin train (běží) a teprve potom případná registrace.
+
+## Kontrola obou polovin train (souvislý replay, ~04:30 UTC)
+
+Runner souvislý replay nedělá, a místní Mac byl přetížený (load ~180). Proto `padak` (`pelisek`, Debian aarch64, 4 jádra), checkout `d5818bc7` s native enginem, prefix train SHA-256 `792f2dbf…`, 3 replaye souběžně. Parita: P00 = **341 238.56** = C006, H00 = **342 176.56** = C006 +938 jako v lane B. Výsledky (pnl, penalizace, fills) jsou v [`continuous_padak.txt`](continuous_padak.txt). Polovina = kumulativní PnL v 1800 s z `pnl.csv`.
+
+| var | PnL | Δ vs báze | H1 Δ | H2 Δ | penalizace |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| P00 (C006) | 341 238.56 | — | — | — | 715 |
+| P13 TAKE_TH 1.05 | 336 035.53 | −5 203 | −6 320 | +1 117 | 610 |
+| P_t11 TAKE_TH 1.1 | 333 219.27 | −8 019 | −7 440 | −579 | 639 |
+| Q06 TAKE_TH 1.15 | 330 147.53 | −11 091 | −10 139 | −952 | 410 |
+| P09 fade 0.25 | 327 736.17 | −13 502 | −8 669 | −4 833 | 658 |
+| B02 (B + TAKE_TH 1.05) | 337 680.03 | −5 005 vs B00 | −6 660 | +1 655 | 605 |
+| H02 (H + TAKE_TH 1.05) | 337 172.03 | −5 005 vs H00 | −6 660 | +1 655 | 605 |
+
+**Verdikt lane P: NE, lane zavřen.** Žádný kandidát nesplní předem dané pravidlo obou polovin. TAKE_TH 1.05 ztrácí v H1 6–7k a v H2 získává jen +1.1…1.7k. Fade 0.25 ztrácí v obou polovinách, i když ve WF vyhrál 5/5 foldů. Zisk ve WF (+0.8…2 %) je tedy citlivý na cestu a resety účtu, ne robustní. Pozor: H1 obsahuje fit okno FV/R3 `[0, 1350)`, takže je vůči změnám prahů zaujaté ve prospěch báze. Pravidlo ale platí tak, jak bylo stanoveno. TAKE_TH 1.05 zůstává nejvýš jako volba do R4 poolu k přeměření na nových datech.
