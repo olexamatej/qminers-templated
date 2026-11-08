@@ -261,41 +261,23 @@ Samotné umístění v `strategies/` neznamená prokázaný přínos. Při přid
 
 ## Jak přidat další pokus
 
-Nejdřív si přečti související reporty, [pravidla práce s experimenty](../skills/market-experiment/SKILL.md) a [návod ke spouštění](WORKFLOW.cs.md). Pravidla soutěže jsou v [CORE_KNOWLEDGE.md](../CORE_KNOWLEDGE.md).
-
-1. Zapiš, co očekáváš, proč by to mělo fungovat a s čím výsledek porovnáš. Zaregistruj report na `main` před měřením.
-2. Pro kód založ vlastní větev `experiments/<id>`. Pokud navazuješ na starší pokus, uveď ho v reportu a převezmi potřebný kód z aktuálního `main`.
-3. Spusť kandidáta i srovnávací strategii na stejných datech a se stejným nastavením. Nové běhy vytvářej přes `experiment.py` podle návodu.
-4. Do reportu napiš skutečné výsledky, jejich omezení a rozhodnutí. Zaznamenej i neúspěch nebo chybu při spuštění.
-5. Dokončenou větev sluč přes `--no-ff`. Zachovej původní commity. Kód pokusu zůstává v `experiments/`; prokázaný přínos lze převést také do `strategies/`.
-
-Stav práce se upravuje pouze v existující evidenci kampaně, výsledky ukládá runner. Po změně spusť `python experiment.py catalog --write`. Příkaz obnoví přehled i stavové části reportů. `python experiment.py catalog --check` v CI odmítne neaktuální výstup. Závěr výzkumu a rozhodnutí `pending`, `promote` nebo `archive` vysvětli v reportu. U `promote` vždy uveď data, časové okno a srovnávací strategii. Výsledek na jednom úseku není obecný důkaz ziskovosti.
+Postup je v [market-experiment](../skills/market-experiment/SKILL.md) a [rychlé smyčce](ITERATION.cs.md):
+`idea` založí pokus z přesně změřeného rodiče, `try` zveřejní hypotézu, zaregistruje a spustí varianty
+na walk-forward plánu, porovná je párovými bloky, ověří kontrolu `off`, zapíše `screens/<id>.md` a obnoví
+tento katalog. Pokus žije v `experiments/<id>/` na `main`; vlastní větev je potřeba jen při změně sdíleného
+kódu. Výsledek, omezení a rozhodnutí (`archive`, `promote`, `pending`) napiš do reportu, i při neúspěchu.
+Commituj přes `tools/commit_paths.py` (sdílený checkout). Stav kampaní patří do jejich `runtime.json`,
+výsledky do runneru; generované bloky se ručně neupravují.
 
 ## Kde najít kód a výsledky
 
-- `experiments/<id>/README.md` obsahuje popis pokusu, závěry a odkazy na běhy.
-- `datasets/`, `hypotheses/`, `configs/` a `runs/<run-id>/` uvnitř `experiments/` obsahují neměnné záznamy runneru. Report na ně odkazuje, nekopíruje je do dalšího seznamu.
-- `request.json` uchovává zadání běhu a odkazy na uložené zdroje v `source/`. `outcome.json` obsahuje výsledek nebo chybu, dobu běhu a návratový kód. Runner kopíruje také původní `result.json` a `metadata.json`.
-- Starší ruční běhy mají pod reportem `runs/<run-id>/` se strategií, příkazem, údaji o původu a výstupy. Tento formát zůstává podporovaný, ale nevytvářej ho navíc k automatickému záznamu.
-- Velké logy patří do lokálního `logs/<id>/<run-id>/`, vstupní data do `data/`. Git je ignoruje.
-
-Pro zopakování běhu musí být dohledatelné přesné znění příkazu, spuštěný kód a jeho SHA-256, původ a SHA-256 dat, časové okno, commit, parametry simulátoru, verze prostředí, čas spuštění, délka běhu a návratový kód. Samotné `metadata.json` tyto údaje všechny neobsahuje. U ručního běhu je doplň do `provenance.md`.
-
-Ulož všechny zkoušené varianty, nejen nejlepší výsledek. Přilož průběh zisku nebo diagnostiku, pokud o ně opíráš závěr. Pokud vstup není dostupný, uveď, kde ho získat a co bez něj nejde zopakovat. Nové běhy a komentáře přidávej jako nové záznamy; původní výsledky nepřepisuj.
-
-Spuštěný pokus má report na `main`, ale kód může být zatím jen na jeho větvi. Odkaz na GitHubu začne fungovat po jejím odeslání. Lokálně lze kód přečíst takto:
-
-```bash
-git show experiments/<id>:experiments/<id>/strategy.py
-```
-
-Uloženou verzi staršího ručního běhu lze znovu spustit například takto. Nahraď zástupné cesty skutečnými:
-
-```bash
-uv run exchange-simulator --strategy experiments/<id>/runs/<run-id>/strategy.py --backtest /absolute/path/to/round.csv --log-dir logs/<id>/retest-01 --public-depth 20 --no-logs
-```
-
-Nový výsledek patří do nového běhu nebo navazujícího experimentu. Strategie určená k odevzdání musí být samostatný soubor a nesmí při běhu importovat archiv experimentů.
+- `experiments/<id>/README.md`: hypotéza, mechanismus, výsledky a rozhodnutí; `screens/` obsahuje výstupy `try`.
+- `experiments/{datasets,hypotheses,configs,runs}/`: neměnné záznamy runneru. `runs/<run-id>/` má `request.json`
+  (zadání, hashe, prostředí, autor), `source/` (spuštěný kód), `outcome.json` a `folds/<n>/` (`result.json`,
+  `pnl.csv`, `fit.json`). Nové běhy a poznámky se přidávají, původní se nepřepisují.
+- Starší ruční běhy mají `experiments/<id>/runs/<run-id>/` s `provenance.md`; tento formát zůstává čitelný.
+- Velké logy jsou v `logs/` a data v `data/`; Git je ignoruje. Kód starších pokusů na vlastních větvích:
+  `git show experiments/<id>:experiments/<id>/strategy.py`.
 
 ## Starší podklady
 

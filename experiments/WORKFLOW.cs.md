@@ -1,5 +1,7 @@
 # Zamknutá data → hypotéza → kandidát → běh → interpretace
 
+**Běžná práce agenta používá jeden krok `python experiment.py try <id> --variant …`** ([market-experiment](../skills/market-experiment/SKILL.md), [rychlá smyčka](ITERATION.cs.md)), který níže popsané kroky provede sám. Tento dokument je referencí nižší úrovně runneru: externí artefakty, fit recepty, rolling/purged diagnostiky, legacy replaye a final.
+
 Volitelné [trénovací protokoly](TRAINING.cs.md) jsou nadstavbou stejného evaluátoru; `--plan-only` pouze ukáže plán a nic nespouští.
 
 Nové experimenty používají [výchozí walk-forward](WALK_FORWARD.cs.md): `python experiment.py run --config <candidate.json>` bez `--split`. Níže uvedené explicitní `--split` příkazy zůstávají pro historické replaye a potvrzení konkrétního frozen modelu. Staré výsledky se s novým protokolem nemíchají.
