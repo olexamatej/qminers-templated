@@ -5,11 +5,17 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: LufyCZ · gpt-6.1-sol · high.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL celkem (Σ u foldů) | Vzorkovaný propad | Pokuta | Protokol / fit / plán | Skórovaný čas / účty | PnL průměr na fold | PnL / min | Full-tape PnL | PnL jednotlivých foldů |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | ---: | ---: | --- | --- |
+| [20261108T021805714809Z-ad8f325ce98f](../runs/20261108T021805714809Z-ad8f325ce98f/outcome.json) | r3-c006-stale-disabled | LufyCZ · gpt-6.1-sol · high | 1021586b / train | Dokončeno | 221018 | 9212 | 665.44 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 44203.5 | 5893.8 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 27643.53; F2: 44552.0; F3: 74093.0; F4: 28172.03; F5: 46557.0 |
+| [20261108T021806217661Z-09e769a00a81](../runs/20261108T021806217661Z-09e769a00a81/outcome.json) | r3-c006-stale-timed | LufyCZ · gpt-6.1-sol · high | 1021586b / train | Dokončeno | 221128 | 9212 | 665.44 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 44225.5 | 5896.74 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 27770.53; F2: 45653.0; F3: 73223.0; F4: 27872.03; F5: 46609.0 |
+| [20261108T021806427675Z-ff08b2c6d33e](../runs/20261108T021806427675Z-ff08b2c6d33e/outcome.json) | r3-c006-stale-mirror | LufyCZ · gpt-6.1-sol · high | 1021586b / train | Dokončeno | 181138 | 9212 | 665.44 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 36227.5 | 4830.34 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 25555.53; F2: 37992.0; F3: 58828.0; F4: 23734.03; F5: 35028.0 |
+| [20261108T021806499548Z-29b75ad57e71](../runs/20261108T021806499548Z-29b75ad57e71/outcome.json) | r3-c006-stale-baseline | LufyCZ · gpt-6.1-sol · high | 1021586b / train | Dokončeno | 221018 | 9212 | 665.44 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 44203.5 | 5893.8 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 27643.53; F2: 44552.0; F3: 74093.0; F4: 28172.03; F5: 46557.0 |
+| [20261108T021806502967Z-4d0b34974963](../runs/20261108T021806502967Z-4d0b34974963/outcome.json) | r3-c006-stale-parent-exits | LufyCZ · gpt-6.1-sol · high | 1021586b / train | Dokončeno | 221381 | 9212 | 665.44 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 44276.1 | 5903.48 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 27770.53; F2: 45653.0; F3: 73472.0; F4: 27872.03; F5: 46613.0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. PnL celkem je součet foldů, nikoli jejich průměr. PnL/min je popisná normalizace, nikoli extrapolace na celou pásku. Stejný plán sám nestačí: srovnatelnost zdrojů, prostředí a nastavení ověřuje `experiment.py compare`. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -44,8 +50,34 @@ The parent-exits-only ablation uses identical entries and shared accounting but 
 
 ## 3. Results
 
-Not run. Decision pending. Fixed budget: five economic settings; a failed technical run may be rerun with its original failed record retained. No post-result grid widening.
+**Archive the combined trading overlay; keep it disabled by default.** All five preregistered native runs completed; no reruns, grid widening, validation or test access. The primary timed overlay adds only **110 (+0.0498%)**, below the fixed 2% gate (4420.35). It wins 3/5 paired folds and beats the mirror, while penalty and sampled maximum fold drawdown are unchanged.
+
+| Policy | Net PnL | Delta vs C006 | Paired wins | Penalty | Max sampled fold DD | Volume |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Exact C006 | 221017.56 | 0 | — | 665.44 | 9212 | 365262 |
+| Overlay disabled | 221017.56 | 0 | 0/5 | 665.44 | 9212 | 365262 |
+| Aged + timed exit (primary) | 221127.56 | +110 | 3/5 | 665.44 | 9212 | 365932 |
+| Aged + C006 exits only (ablation) | 221380.56 | +363 | 3/5 | 665.44 | 9212 | 365768 |
+| Mirrored + timed exit | 181137.56 | -39880 | 0/5 | 665.44 | 9212 | 393741 |
+
+Primary fold deltas: **+127, +1101, -870, -300, +52**. Parent-exit ablation deltas: +127, +1101, -621, -300, +56. The ablation is diagnostic, not a replacement selected after the primary failed. Its +0.1642% also falls below the declared gain threshold.
+
+The primary sends 59 stale IOCs for 1111 requested and 1079 filled lots. Of those fills, **806 close existing opposite inventory** and only **273 open packet inventory**. C006 closes 191 of those opening lots; five timeout IOCs close the remaining 82. Eighteen opening packets retire, with zero stale packet lots left at every fold EOF. Actual account EOF inventory remains -100, +26, +100, +100, +100, identical to baseline; these are separate reset accounts, not one net position.
+
+There are 47826 signal-bearing callbacks and 45245 capacity-wait callbacks (94.6%); callbacks are repeated observations, not distinct trade opportunities. This is observed capacity scarcity, not proof that reserving capacity would help. The earlier reserve test hurt profit. Stale-entry filled-lot 1s midpoint markout is +0.6057 ticks/lot (1079 lots), versus -3.5810 for mirrored entries (17261 marked lots). Positive markout does not imply the standalone 11898 is additive: changed inventory, parent fills and queues determine the combined counterfactual.
+
+The fresh exact source reproduces the known C006 221017.56 PnL. All five folds of disabled overlay reproduce complete economic metrics, curve hashes, ordered actions and private-event digests exactly. [audit.py](audit.py) verifies captured source/output hashes, native backend, train bounds, execution attribution residual below 1e-6 and the fixed screen. [summary.json](summary.json) preserves run IDs, all fold metrics/stats, purpose groups and per-fold deltas. Each *-comparison.json contains the runner's accepted compatibility checks.
+
+No refit occurred. C006 FV and DMR literals were inherited from their R3 prefix fits ending before 1350s; HB forecast coefficients are inherited from the parent. The runner's fixed-literal availability marker is 1us for these five runs, while the actual historical R3 fit interval remains [0,1350)s, before the first score at 1350000684us. This marker does not claim that prefix-fitted coefficients existed at 1us or authorize earlier scoring. No labels or fitted transforms were created here.
+
+The implementation remains one independent file, [strategy.py](strategy.py), with SP_ENABLED=0 by default. SP_ENABLED=1 enables the measured timed integration; SP_EXIT=0 selects the measured parent-exit ablation; SP_REVERSE=1 is only its negative control. Active C006 source and registry are unchanged. These are public, repeatedly explored train results with shared-inventory attribution and inherited parent latency/oversubscription risks; sampled drawdown is not a full event-level bound. No private robustness or identified-counterparty claim.
+
+Focused checks cover both signs, partial opening fills and clock start, reducing/opening split, pending sends/cancels, base fill netting, timeout reservation, residual IOC retry, single inventory bookkeeping, frozen detector AST identity, parent-first priority, native 5ms round trip and full disabled trace parity. Catalog views are regenerated after the runs.
 
 | UTC | Member / model / effort | Attempt | Outcome |
 | --- | --- | --- | --- |
 | 2026-11-08 02:15 | LufyCZ / gpt-6.1-sol / high | Register spare-capacity integration and fixed five-setting comparison | Not run |
+
+| UTC | Member / model / effort | Attempt | Outcome |
+| --- | --- | --- | --- |
+| 2026-11-08 02:23 | LufyCZ / gpt-6.1-sol / high | Five preregistered combined-account runs and paired comparisons | Primary +110 (+0.0498%), 3/5 wins; ablation +363; mirror -39880; failed gain gate, archive trading overlay |
