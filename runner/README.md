@@ -1,12 +1,20 @@
 # Temporary Round 3 upload runner
 
+**Current mode: full tape is temporarily disabled.** New uploads run only the
+regular five expanding train folds. Responses carry `full_tape.status = disabled`;
+completion depends only on the five-fold outcome. Full-tape columns and its top
+card are hidden, while historical full-tape results remain in saved job details.
+Set `FULL_TAPE_ENABLED = True` in `runner/service.py` and restore the dashboard
+full-tape fields to re-enable this diagnostic. Existing in-flight jobs may finish
+with their originally captured mode.
+
 A standard-library HTTP API wrapping `experiment.py run --config ...`, with the
 unchanged default five expanding folds, initial training fraction 0.375, inside
 Round 3 train `[1095, 3600000000)` microseconds (Round 2 until the 8 November import; earlier upload records are on `88ff641e…`). Accounts reset between folds and
 market history reconstructs the book. HB25 strategies use the existing automatic
 fit adapter; other policies run fixed. Unsupported learned feature contracts fail
 rather than silently selecting a different fit. This is local evaluation, not an
-organizer submission. Each upload also runs a continuous replay across the full
+organizer submission. When enabled, each upload also runs a continuous replay across the full
 Round 3 tape, using the uploaded weights without refitting. This diagnostic
 includes exposed validation/test periods and is not an out-of-sample score.
 

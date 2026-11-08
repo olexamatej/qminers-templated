@@ -14,6 +14,7 @@ Generováno z `strategies/active.json`; modely jsou reference, nikoli nové tvrz
 | Model | Role | Použití |
 | --- | --- | --- |
 | [r3-regime-fv-dmr](../strategies/hybrid_mm_r3_regime_fv_dmr.py) | research-reference | C006: non-promoted residual-feature attempt, retained for research. WF +1.85% vs C003 misses the 2% screen; paired train gain is borderline after ~80 variants. Recommended R3 submit candidate is C003, r3-regime-fv. See sprint/R3_CANDIDATE_CORRECTION.cs.md. |
+| [r3-guard-lab](../strategies/hybrid_mm_r3_guard_lab.py) | research-reference | C003-derived optional inventory reservation and circuit-breaker experiments; both disabled by default. Remote inventory WF -1.55%, circuit WF -94.62%; neither promoted. OFF reproduces C003 refitted fold curves and full-tape metrics. See experiments/r3-20261108-025000z-c003-inventory-reservation/ and experiments/r3-20261108-025100z-c003-circuit-breaker/. |
 | [r3-regime-fv](../strategies/hybrid_mm_r3_regime_fv.py) | candidate | Recommended R3 submit candidate C003 (decision belongs to Dominik Huml): insert-price FV, weight 0.5, ladder/wall filter. Train 330084.76; WF 217012 vs r2-regime 206293 (4/5); historical validation 101482 vs 87735. C006 did not clear promotion. See sprint/R3_CANDIDATE_CORRECTION.cs.md. No Arena action authorized. Source now retains optional CLOSE_ONLY_IMPROVE=False (disabled by default); original replay hash and current-source caveat are in the correction report. See experiments/r3-20261108-014000z-reducing-improvement/. |
 | [hb5](../strategies/hybrid_mm_hb5.py) | baseline | Odeslaný incumbent, nezměněná obchodní politika. |
 | [v](../strategies/hybrid_mm_v.py) | ablation | HB5 bez ENTRY; odděluje pojistky od ENTRY. |
@@ -227,6 +228,8 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [Add stale-liquidity trades to C006](r3-20261108-021500z-c006-stale-overlay/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · high | 5 |
 | [Round 3 full-tape hindsight PnL optimization](r3-20261108-024100z-full-hindsight/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · high | 0 |
 | [r3-20261108-024100z-tooling-parity](r3-20261108-024100z-tooling-parity/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · xhigh | 1 |
+| [r3-20261108-025000z-c003-inventory-reservation](r3-20261108-025000z-c003-inventory-reservation/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [r3-20261108-025100z-c003-circuit-breaker](r3-20261108-025100z-c003-circuit-breaker/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [provenance bridge](upload/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 1 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->
