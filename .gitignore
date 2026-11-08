@@ -7,6 +7,7 @@ __pycache__/
 data/*
 !data/.gitkeep
 !data/sample.csv.gz
+!data/round4_public.csv.gz
 # Simulator output
 logs/*
 !logs/.gitkeep

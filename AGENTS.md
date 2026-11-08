@@ -2,7 +2,7 @@
 
 - Keep this repository minimal. Do not add experiment archives, generated results, research notes, or helper tooling unless they are needed for the current task.
 - Read `README.md` for simulator usage and competition rules.
-- Round 4 data is `data/round4_public.csv` (git-ignored, plain CSV, read directly by the simulator). Do not invent data or create train/validation/test copies.
+- Round 4 data is committed as `data/round4_public.csv.gz`; decompress it to `data/round4_public.csv` (git-ignored) before running the simulator. Do not invent data or create train/validation/test copies.
 - The dashboard is a bare Round 4 page. Do not add metrics, runs, or leaderboard entries to it.
 
 ## Development

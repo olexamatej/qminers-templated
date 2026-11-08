@@ -2,7 +2,7 @@
 
 ```
 strategies/   template_strategy.py, an empty strategy to copy and fill in; trend_follower.py, a simple working one
-data/         sample.csv.gz, a synthetic hour of trending prices to start on; the rounds downloaded from the website go here too (git-ignored)
+data/         sample.csv.gz, a synthetic hour of trending prices to start on; round4_public.csv.gz, the public Round 4 recording; the rounds downloaded from the website go here too (git-ignored)
 logs/         simulator output (git-ignored)
 simulator/    the exchange simulator package
 explorer/     the backtest explorer package
