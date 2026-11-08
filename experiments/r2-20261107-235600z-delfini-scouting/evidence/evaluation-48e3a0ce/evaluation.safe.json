@@ -1,0 +1,23 @@
+{
+  "id": "48e3a0ce-3e9e-4fae-9919-71066459e741",
+  "createdAt": "2026-11-07T23:09:14.820Z",
+  "roundId": "a717d948-0703-4a36-b0ce-c6c6b1660da6",
+  "status": "COMPLETED",
+  "score": 1219503.88,
+  "metrics": {
+    "fills": 22541,
+    "tradedVolume": 2340430,
+    "inventory": 100,
+    "cash": 172379,
+    "markPrice": 10480.2,
+    "breachPenalty": 895.12,
+    "pnlSe": 47108.21063979235,
+    "absInventoryQ50": 100,
+    "absInventoryQ68": 100,
+    "absInventoryQ95": 100,
+    "absInventoryQ997": 100
+  },
+  "type": "PUBLIC",
+  "isFinal": true,
+  "simulationDurationMs": 152217
+}

@@ -62,21 +62,43 @@ The Arena submission deadline had passed when this experiment was registered. Th
 
 ## 3. Results after running
 
-**Not run beyond the disclosed leaderboard read and repository/native-environment checks.** No new tape analysis, feature fit, candidate backtest or submission has occurred under this experiment.
+### Verified inputs and accounting
 
-### Environment and known baselines
+- The organizer `publicBacktestFileUrl` returned exactly the canonical 100-minute public tape: **78,512,311 bytes, SHA-256 `88ff641e…`, 2,193,064 events**. It is not a new 200-minute extension. Header/range/order/identity checks passed; there are no decreasing timestamps, invalid rows or duplicate insert order IDs. [Verification](evidence/download-verification-v3.json).
+- The leaderboard uses **PRIVATE** evaluation `691bf87c-7735-4a5e-9404-b1f319517c08`, linked by `sourceEvaluationId` to joint6's public evaluation. It has exactly joint6's SHA-256 and its PnL reproduces the public Olexa namichej series at **all 481 points with maximum absolute error 0.0**. [Raw private-evaluation receipt](evidence/evaluation-691bf87c/evaluation.safe.json), [archive receipt](evidence/evaluation-691bf87c/archive-verification.json).
+- [Corrected private verification](evidence/evaluation-691bf87c/private-chain-verification-v3.json) uses `absolute_time_us = 5369 + elapsed_s * 1e6`, exact first/last timestamps and first-grid inclusion. It validates 4,478,069 book deltas, 4,161,451 ordered events and 409,687 trades. Independent trade accounting exactly recovers final inventory **−100**, cash **2163917**, traded volume **2341238** and **22672** distinct filled order IDs. Execution settings are 5 ms, ±100 free inventory, potential 1000, breach 10000/s.
+- Market-owner depth includes liquidity consumed by this run. It is the realized own-policy private book, not an unperturbed competitor book. Delfini's fills, inventory, order IDs and code remain unavailable.
+- A separate frozen public joint6 observation reproduced **495302.83** exactly: 11736 fills, 1196210 lots and 21051 private fill matches, each with parent/observer inventory reconciliation. [Replay receipt](evidence/replay-verification.json).
+- Five boundary tests pass in `test_pipeline.py`: integer microseconds, valid Cancel blanks/invalid payload rejection, first-event origin, next-grid trade attribution and no cross-window trade leakage.
 
-- Current canonical data manifest: [88ff641e…](../datasets/88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4.json).
-- Native backend check in the starting checkout: `simulator._engine_native`.
-- `experiment.py doctor` found the active Python/native/data requirements available, but reported one unrelated historical `dd4e00…` snapshot cache missing; current `88ff641e…` is present.
-- Existing joint6 values are inherited evidence, not a fresh paired baseline.
-- Current full public tape verification: not run.
-- Current curve attribution: not run.
-- Candidate WF / full / private results: not run.
+### High-confidence observations about the curve
+
+These are facts about Delfini's public curve on the same PRIVATE evaluation chain, tied to the same-policy joint6 record, not assumptions about its hidden implementation.
+
+- Net leader-minus-joint6 gap: **339125.09 at 6000 s** and **698717.88 at 12000 s**. Of the 480 intervals, **394 have positive gap increments**. Positive and negative gap increments sum to **781350.28 / −82632.40**. The five largest positive intervals contribute 37.2% of positive increments, so the result is broad rather than a single lucky print.
+- Full-sample Delfini PnL increment against realized private midpoint change has slope **−87.76**, \(R^2=0.0874\); joint6 has slope **+1.27**, \(R^2=0.00015\). The gap slope is **−89.02**, \(R^2=0.1098\).
+- The relation is regime-dependent. In the first half the gap slope is **−200.08**, \(R^2=0.3322\); in the second half it is **+0.59**, \(R^2≈0.00001\). Delfini's own slopes are −178.87 / −13.87. A fixed persistent hidden short across all regimes is therefore not supported.
+- Two large fast down-moves have similar amplification. At 2925 s, midpoint changes −187 ticks, Delfini gains 148463.41 and joint6 gains 17698.00: gap 130765.41, a descriptive ratio of **699 lots per tick**. At 8600 s, midpoint changes −92 ticks, Delfini gains 77136.40 and joint6 gains 10432.00: gap 66704.40, ratio **725**. These are at least two independent signed-move observations, not environmental price-level clusters. They make short/fade and short-lived over-band exposure plausible, not proven.
+- Not every large positive-gap interval is down: 11725 s has +189.5-tick midpoint change and +24898 gap, and 9550 s has +103-tick change and +24686 gap. A deterministic always-short rule cannot explain all outcomes.
+- Joint6 traded in 479/479 valid intervals; there are only zero no-own-fill intervals usable for a clean passive price-response control. Its known inventory exposure alone has \(R^2=0.0045\), warning against converting price/PnL slopes into competitor inventory. The elementary multi-factor public associations and all complete blocks are retained in [private-curve-analysis-v2](evidence/private-curve-analysis-v2.json), [block attribution](evidence/private-block-gap-v2.csv), and [signed episodes](evidence/private-top-gap-episodes-v2.csv).
+
+### Supported hypotheses and candidate gate
+
+1. **Persistent directional capacity:** the early fade slope admits an enlarged directional band as a candidate explanation. Before any economic run, the isolated test is exactly joint6 except `MAX_POS = 200`; everything else—including model literals, forecast, IOC gates, execution and risk settings—is unchanged. This is a band-capacity test, not a claim that Delfini uses `MAX_POS=200`.
+2. **Short-lived fast-move extension:** the two 699×/725× observations motivate a separately preregistered jump-confirmed extension later. The penalty outside ±100 can be rational for a brief large move, but only after sizing, fills and unwind cost are measured. No such variant is implemented yet.
+3. Existing evidence explicitly warns against naive escalation: prior fixed over-band jump orders and general `CAP_EXTRA` variants underperformed, with large penalties ([stage 9](../r2-20261107-205200z-insert-fair-jump-mm/results/stage9.jsonl)). This experiment does not rerun that K/gap/quantity grid.
+
+Economic promotion remains gated on a fresh identical-protocol joint6 baseline: **≥2% aggregate net PnL, ≥4/5 paired fold wins, penalty ≤ baseline +250, maximum sampled drawdown ≤1.10× baseline**, official execution/risk rules and bounded runtime. Default five expanding folds and initial fraction 0.375 on canonical Round 2 train only. **Baseline and candidate economic WF runs: not run.** Full/private tapes are scouting evidence, not an unseen holdout or tuning authorization.
+
+### Rejected alignments and failed diagnostics
+
+The initial public-tape leader-curve association was wrong and is quarantined: the downloaded public tape differs from the private evaluator chain. Public `A@10001` at 67µs is not private `B@9999` at 5369µs. Do not use `curve-analysis.json`, `block-gap.csv`, `top-gap-episodes.csv`, `market-25s.csv`, `private-grid-25s-v2.csv`, `private-chain-verification-v2.json`, `private-curve-analysis.json`, or the 50ms files before their latest version for mechanism conclusions. The explicit rejection record is [alignment-rejection.json](evidence/alignment-rejection.json).
+
+Additional failed implementation attempts are retained honestly: an early verifier wrongly populated integer fields on Cancel rows; the first exclusive-end check was off by 1µs; the initial private grid omitted the 5369µs elapsed origin; the initial trade binning credited the preceding grid and caused lookahead; and two 50ms viewers had disjoint-window or one-interval indexing errors. The next-grid correction regenerates flow/inventory derivatives rather than silently editing old conclusions.
 
 ### Decision
 
-`pending`. No model promotion, active-registry change, submission or private-performance claim.
+`pending economic gate`. No promoted model, active-registry change, new submission or claim of private performance. Prior public/private evidence remains fully exposed; no holdout label is used.
 
 ### Progress
 
@@ -84,3 +106,7 @@ The Arena submission deadline had passed when this experiment was registered. Th
 | --- | --- | --- | --- |
 | 2026-11-07T23:47Z / public scouting before registration | LufyCZ / `kimi` / `xhigh` | Read the authenticated public Round 2 leaderboard and summarized all 59 teams | Delfini identified: 811307.09 at 6000 s and 1875116.37 at 12000 s; competitor implementation not identified |
 | 2026-11-07T23:56Z / registration | LufyCZ / `kimi` / `xhigh` | Freeze hypothesis, source baseline, verification and promotion gates | Registered before new tape or strategy measurement |
+| 2026-11-08T00:13Z / public input | LufyCZ / `kimi` / `xhigh` | Download and independently verify organizer input | Exact canonical hash/row/order identity; no 200-minute extension |
+| 2026-11-08T00:43Z / evaluation identity | LufyCZ / `kimi` / `xhigh` | Fetch own public/private evaluations; reject wrong chain alignment | PRIVATE joint6 archive found and CRC verified; public-tape associations quarantined |
+| 2026-11-08T01:10Z / replay and private accounting | LufyCZ / `kimi` / `xhigh` | Native public joint6 observation; private book/trade/event reconstruction | Exact frozen PnL and final accounts; all 481 public points match; private origin/trade-bin fixes required |
+| 2026-11-08T01:16Z / mechanism checkpoint | LufyCZ / `kimi` / `xhigh` | Corrected private curve/episode analysis and five boundary tests | Regime-dependent fade plus two fast-move amplifications; isolated MAX_POS 200 candidate selected before economic measurement |

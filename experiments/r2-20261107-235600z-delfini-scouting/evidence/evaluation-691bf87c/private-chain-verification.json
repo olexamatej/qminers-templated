@@ -1,0 +1,95 @@
+{
+  "accepted_for_identical_private_curve_analysis": true,
+  "evaluation_id": "691bf87c-7735-4a5e-9404-b1f319517c08",
+  "source_evaluation_id": "48e3a0ce-3e9e-4fae-9919-71066459e741",
+  "evaluation_type": "PRIVATE",
+  "source_sha256": "1d9c33c2a5b30aadfb3c16cf7286706fa8ad68f1566db360999a097df3dbb780",
+  "archive_sha256": "419f0b0da3e3594ba4cf4997302648856b2a539e18b615b0dacb08e8fa9066cb",
+  "archive_crc_verified": true,
+  "archive_metadata": {
+    "trader": "sim",
+    "trader_class": "InsertFairMM",
+    "data_file": "/work/backtest.csv",
+    "latency": 0.005,
+    "position_limit": 100,
+    "max_potential_position": 1000,
+    "position_breach_penalty_per_second": 10000.0,
+    "run_timestamp": "2026-11-07T23:33:00.792910"
+  },
+  "archive_result": {
+    "fills": 22672,
+    "traded_volume": 2341238,
+    "inventory": -100,
+    "cash": 2163917.0,
+    "mark_price": 9867.74,
+    "breach_penalty": 744.5099999999999,
+    "pnl": 1176398.49,
+    "pnl_se": 47191.62894342863,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 100
+  },
+  "curve_points": 481,
+  "curve_first_elapsed_s": 0.0,
+  "curve_last_elapsed_s": 11999.99128,
+  "curve_max_absolute_difference": 0.0,
+  "curve_6000s": 472182.0,
+  "public_6000s": 472182.0,
+  "book_counts": {
+    "A_absolute_delta_lots": 154181521,
+    "A_delta_rows": 2187324,
+    "B_absolute_delta_lots": 154097500,
+    "B_delta_rows": 2180839,
+    "rows": 4478069
+  },
+  "book_time_us": [
+    5369,
+    11999996649
+  ],
+  "trade_counts": {
+    "own_matches": 42194,
+    "rows": 409687
+  },
+  "trade_time_us": [
+    166290,
+    11999938195
+  ],
+  "event_verification": {
+    "counts": {
+      "duplicate_timestamp_rows": 87563,
+      "operation_add": 2186696,
+      "operation_add_sent": 55717,
+      "operation_cancel": 1881686,
+      "operation_cancel_failed": 148,
+      "operation_cancel_sent": 37204,
+      "rows": 4161451,
+      "source_market": 3982873,
+      "source_user": 178578
+    },
+    "errors": [],
+    "min_time_us": 5369,
+    "max_time_us": 11999996649,
+    "first_event": {
+      "timestamp_us": "5369",
+      "source": "market",
+      "operation": "add",
+      "order_id": "1000001",
+      "side": "B",
+      "price": "9999",
+      "quantity": "16"
+    },
+    "last_event": {
+      "timestamp_us": "11999996649",
+      "source": "market",
+      "operation": "add",
+      "order_id": "3251856",
+      "side": "B",
+      "price": "9866",
+      "quantity": "111"
+    }
+  },
+  "own_footprint_caveat": "Market-owner depth includes consumption by this run; it is the realized own-policy private book, not an unperturbed competitor book. No competitor fills/order IDs are available.",
+  "errors": [],
+  "private_grid_sha256": "cabc1b4a6f298d60360a3940aba25a4c2b7784b447cd2e6791dac8e364c4b2d8"
+}
