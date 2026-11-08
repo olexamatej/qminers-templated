@@ -1,0 +1,98 @@
+{
+  "off": {
+    "pnl": 1228398.69,
+    "delta": 0.0,
+    "paired_t": 0.0,
+    "block_se": 0.0,
+    "delta_segments": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "delta_halves": [
+      0.0,
+      0.0
+    ],
+    "penalty": 13648.310000000007,
+    "penalty_delta": 0.0,
+    "fills": 7288,
+    "volume": 855682,
+    "sampled_drawdown": 15031.55999999994,
+    "gap_to_target": 271601.31000000006,
+    "source_sha256": "b52c54eafdd34fde5926ffc5ac66aa48faacced943d3ace95a108017dd5d71b3",
+    "largest_block_deltas": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "delta_excluding_top2": 0.0
+  },
+  "on": {
+    "pnl": 1239941.69,
+    "delta": 11543.0,
+    "paired_t": 0.49764552724420097,
+    "block_se": 23195.225050893914,
+    "delta_segments": [
+      4787.0,
+      10737.0,
+      7560.0,
+      2170.0,
+      -13711.0
+    ],
+    "delta_halves": [
+      21334.0,
+      -9791.0
+    ],
+    "penalty": 13648.310000000007,
+    "penalty_delta": 0.0,
+    "fills": 7381,
+    "volume": 858874,
+    "sampled_drawdown": 14807.0,
+    "gap_to_target": 260058.31000000006,
+    "source_sha256": "c364deab94c4e30aa2accf40326eac2d34ce2ee4a404f607842c1018a37d8822",
+    "largest_block_deltas": [
+      2367.0,
+      2411.0,
+      3188.0,
+      5421.0,
+      6474.0
+    ],
+    "delta_excluding_top2": -352.0
+  },
+  "placebo": {
+    "pnl": -719115.56,
+    "delta": -1947514.25,
+    "paired_t": -8.688334562005638,
+    "block_se": 224152.76899171696,
+    "delta_segments": [
+      -350471.0,
+      -594214.5399999999,
+      -249493.44000000006,
+      -384616.26999999996,
+      -368719.0
+    ],
+    "delta_halves": [
+      -987255.98,
+      -960258.27
+    ],
+    "penalty": 12999.560000000007,
+    "penalty_delta": -648.75,
+    "fills": 8032,
+    "volume": 868800,
+    "sampled_drawdown": 721079.56,
+    "gap_to_target": 2219115.56,
+    "source_sha256": "66d24944aed68f0b2245bb1a056aaa32c9164552c6203229e11e1579f105b8b5",
+    "largest_block_deltas": [
+      0.0,
+      9.094947017729282e-13,
+      34.0,
+      48.0,
+      100.0
+    ],
+    "delta_excluding_top2": -1947662.25
+  }
+}

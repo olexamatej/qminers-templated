@@ -267,6 +267,9 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [r3-20261108-052100z-liquidity-elasticity](r3-20261108-052100z-liquidity-elasticity/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [r3-20261108-052500z-forecast-transport](r3-20261108-052500z-forecast-transport/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [r3-20261108-053300z-book-state-trees](r3-20261108-053300z-book-state-trees/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [R4 observable ID-gap bursts and executable jump liquidity](r4-20261108-074000z-visible-gap-edge/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Joint volatile-take prediction with matched signal activity](r4-20261108-075000z-joint-volatile-take/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Combine the new order-placement forecast with established execution fixes](r4-20261108-080000z-opf-information-routing/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [provenance bridge](upload/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 1 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->
