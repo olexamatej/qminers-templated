@@ -4,9 +4,9 @@
     {
       "id": "r3-regime-fv-dmr",
       "strategy": "strategies/hybrid_mm_r3_regime_fv_dmr.py",
-      "sha256": "daf1eb821594fc10f7b3f60cc5ff218de4be8df4359ae8acfec5ca8995e4ec55",
+      "sha256": "7a5cbe41a9cfa21d933f312668f5eadd98aeb87803bbaa7b91f790db44e363f2",
       "role": "research-reference",
-      "purpose": "C006: non-promoted residual-feature attempt, retained for research. WF +1.85% vs C003 misses the 2% screen; paired train gain is borderline after ~80 variants. Recommended R3 submit candidate is C003, r3-regime-fv. See sprint/R3_CANDIDATE_CORRECTION.cs.md."
+      "purpose": "C006: non-promoted residual-feature attempt, retained for research. WF +1.85% vs C003 misses the 2% screen; paired train gain is borderline after ~80 variants. Recommended R3 submit candidate is C003, r3-regime-fv. See sprint/R3_CANDIDATE_CORRECTION.cs.md. Flow-ingestion correction: all market trades consumed before invalid-book return, using original trade timestamps. Economic comparison pending remote hb25-all-trades-ols-v1 adapter deployment; historical scores refer to pre-fix source. See experiments/r3-20261108-031000z-c003-all-trades/ and experiments/r3-20261108-031001z-c006-all-trades/."
     },
     {
       "id": "r3-guard-lab",
@@ -18,37 +18,37 @@
     {
       "id": "r3-regime-fv",
       "strategy": "strategies/hybrid_mm_r3_regime_fv.py",
-      "sha256": "f8857abc3ec6c251e5265c7e742e66bcc6aa2555fc770550c526f5ff9f0f1b8d",
+      "sha256": "8ae044a248c234fe0a7e2387b808294792155e4666adfe61f3d1cfd0b5584d8a",
       "role": "candidate",
-      "purpose": "Recommended R3 submit candidate C003 (decision belongs to Dominik Huml): insert-price FV, weight 0.5, ladder/wall filter. Train 330084.76; WF 217012 vs r2-regime 206293 (4/5); historical validation 101482 vs 87735. C006 did not clear promotion. See sprint/R3_CANDIDATE_CORRECTION.cs.md. No Arena action authorized. Source now retains optional CLOSE_ONLY_IMPROVE=False (disabled by default); original replay hash and current-source caveat are in the correction report. See experiments/r3-20261108-014000z-reducing-improvement/."
+      "purpose": "Recommended R3 submit candidate C003 (decision belongs to Dominik Huml): insert-price FV, weight 0.5, ladder/wall filter. Train 330084.76; WF 217012 vs r2-regime 206293 (4/5); historical validation 101482 vs 87735. C006 did not clear promotion. See sprint/R3_CANDIDATE_CORRECTION.cs.md. No Arena action authorized. Source now retains optional CLOSE_ONLY_IMPROVE=False (disabled by default); original replay hash and current-source caveat are in the correction report. See experiments/r3-20261108-014000z-reducing-improvement/. Flow-ingestion correction: all market trades consumed before invalid-book return, using original trade timestamps. Economic comparison pending remote hb25-all-trades-ols-v1 adapter deployment; historical scores refer to pre-fix source. See experiments/r3-20261108-031000z-c003-all-trades/ and experiments/r3-20261108-031001z-c006-all-trades/."
     },
     {
       "id": "hb5",
       "strategy": "strategies/hybrid_mm_hb5.py",
       "sha256": "f2747b98c75305e9d73efcecb9fdb62bce862259ee73be3e5bfa43cc7609bd58",
       "role": "baseline",
-      "purpose": "Odeslaný incumbent, nezměněná obchodní politika."
+      "purpose": "Odeslan\u00fd incumbent, nezm\u011bn\u011bn\u00e1 obchodn\u00ed politika."
     },
     {
       "id": "v",
       "strategy": "strategies/hybrid_mm_v.py",
       "sha256": "b13304c7cc0637cb35f8f2b87a3aa138025b04658826483c5bbf106c1f3cc078",
       "role": "ablation",
-      "purpose": "HB5 bez ENTRY; odděluje pojistky od ENTRY."
+      "purpose": "HB5 bez ENTRY; odd\u011bluje pojistky od ENTRY."
     },
     {
       "id": "g",
       "strategy": "strategies/hybrid_mm_g.py",
       "sha256": "789af5578a7263c87ea8512d464797de083825e2d17347ae8a1eb5aeee5cd85d",
       "role": "ablation",
-      "purpose": "Základní take-replace."
+      "purpose": "Z\u00e1kladn\u00ed take-replace."
     },
     {
       "id": "hb1",
       "strategy": "strategies/hybrid_market_maker.py",
       "sha256": "02e34839cabde43c5d5984b17df5c84852a47a79201d1c01a8bf8018313d951e",
       "role": "control",
-      "purpose": "Pasivní forecast kontrola."
+      "purpose": "Pasivn\u00ed forecast kontrola."
     },
     {
       "id": "queue-mm",
@@ -62,7 +62,7 @@
       "strategy": "strategies/hybrid_mm_hb8.py",
       "sha256": "e1cfb6f564f6d8abc7ae9e4710987ee817d3d8d418a66c27240940924250c257",
       "role": "candidate",
-      "purpose": "Track Z (R + U), zachovaný R1 kandidát; R2 dosud neověřeno. Viz research/hb8_import_20261107/README.cs.md."
+      "purpose": "Track Z (R + U), zachovan\u00fd R1 kandid\u00e1t; R2 dosud neov\u011b\u0159eno. Viz research/hb8_import_20261107/README.cs.md."
     },
     {
       "id": "hb5-r2vol",
