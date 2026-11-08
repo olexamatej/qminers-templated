@@ -53,3 +53,12 @@ Běh `20261108T004901115046Z-62e7e4d6021b` (Padias / `claude-sonnet-5-5` / `high
 | **Σ** | **165590** | **500** |
 
 Fills 3873, objem 431012, sampled drawdown 6598. Kritérium splněno: Σ > 0, 5/5 kladných foldů, penalty 0.3 % PnL. Je to jeden měřený soubor na jednom kole; nejde o srovnání s baseline ani o důkaz robustnosti. Round 2 konstanty se zde neladěly. Celá páska (validation/test) **neotevřena**; vyžaduje výslovné povolení uživatele.
+
+### Celá páska Round 3 (výslovně povolená uživatelem, 2026-11-08)
+
+Na otázku, zda otevřít celou pásku, uživatel odpověděl „yes“ (původní zadání: „with all tape data“). Tím jsou **validation a test Round 3 prozkoumané** pro tuto strategii a nejsou už nedotčeným holdoutem. Souvislý replay zmrazeného `strategy.py` (`1d9c33c2…`) na `data/round3.csv` (SHA-256 `1021586b…`, shodný s datasetem), `exchange-simulator --public-depth 20`, native backend, 65 s, bez `--after`: **PnL 429023.64**, penalty 1409.36, fills 10391, objem 1168148, pnl_se 29548.8. Důkazy: [full-tape/result.json](full-tape/result.json), [metadata.json](full-tape/metadata.json), záznam pro dashboard [whole-dataset-results.json](whole-dataset-results.json). Součet foldů (165590) a souvislý replay jsou různé účty a nesčítají se.
+
+| UTC / pokus | Člen / model / effort | Akce | Výsledek |
+| --- | --- | --- | --- |
+| 2026-11-08 / WF train | Padias / claude-sonnet-5-5 / high | 5 expanding foldů | 165590, 5/5 kladných |
+| 2026-11-08 / celá páska | Padias / claude-sonnet-5-5 / high | souvislý replay, povoleno uživatelem | 429023.64 |
