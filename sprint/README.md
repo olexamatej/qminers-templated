@@ -250,3 +250,13 @@ Only the fast Hawkes kernel, a signed count of market takers over 20–100 ms, p
 0.16/0.17 in the volatile regime. In trading (`sprint/laneK`, continuous train, C003 330 084.76) it loses when added to the forecast
 (−2.6k … −93k). Fair-only and take veto are noise (+285, +240). The signal pays where C003 already holds ±100 in its direction.
 Where C003 is opposed and could act, the take edge is −0.27 tick/lot. **Closed.**
+
+## Cross-round fit recipes for R4 (Padias / claude-opus-5-5 / effort unconfirmed)
+
+C003's 25 forecast weights were refit as OLS on R1, R2 and R3 train (`experiment_tools/hb25` features and label), each round alone, in pairs and
+all three together. Only `COEF`/`INTERCEPT` change. Continuous replays: R1 and R2 full tape (archived), R3 train. Details are in
+`research/xround_fit_20261108/README.md`.
+
+Out of sample, a pooled pair beats the average single round (+27k R3, +10k R2, 0 R1) but not the best single round (R1: −46k vs R2 weights).
+R3-fitted weights transfer worst and lose on R3 itself (309.5k vs 330.1k). C003's original weights are best or near-best everywhere.
+**For R4: keep C003's weights; do not refit on the R4 prefix.** If a refit is wanted, pool all rounds.
