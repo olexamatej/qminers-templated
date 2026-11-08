@@ -14,10 +14,11 @@
    orders, sometimes 100+ ticks behind the touch; ride exits and unwinds never sell below
    ask-1-slip or buy above bid+1+slip, so they cannot trade into them.
 
-Round 4 full TRAIN replay: 1,264,598.70 vs the baseline's 1,096,243.72 (rides + guard alone:
+Round 4 full TRAIN replay: 1,271,398.70 vs the baseline's 1,096,243.72 (rides + guard alone:
 1,215,977.84). Everything else (passive quoting, the R3/FV residual signals, takes, the volatility
 gate) is the baseline's logic and coefficients with its disabled research flags removed; the
-spread-1 quote edges (EDGE_INC, EDGE_RED) and TAKE_TH were retuned with the new forecast.
+spread-1 quote edges (EDGE_INC, EDGE_RED) and TAKE_TH were retuned with the new forecast, and
+calm-state takes add CT_FV of the FV signal (after Dominik's calm-take FV candidate).
 
 Engine facts relied on: penalty only for |inventory| > 100 (resting orders do not count); hard reject
 only if |inv + resting + new| > 1000; 5 ms for send/cancel/modify; our IOC never matches our own orders.
@@ -88,6 +89,7 @@ class FairValueRider(BaseStrategy):
 
     # takes: IOC at the touch toward the forecast (spread 1 only)
     TAKE_TH = 0.75
+    CT_FV = 0.25              # calm-state takes also count a quarter of the FV signal (gated takes count all of it)
     TAKE_MAX = 200
     TAKE_COOLDOWN_US = 200_000
     TSL_MIN_US = 100_000      # no take within this long after a mid change
@@ -731,6 +733,7 @@ class FairValueRider(BaseStrategy):
             t_pred += self.fv_signal
         else:
             t_th, t_cool, t_tsl, t_cal = self.TAKE_TH, self.TAKE_COOLDOWN_US, self.TSL_MIN_US, self.cal_r
+            t_pred += self.CT_FV * self.fv_signal
         if self.unwind_id is None and now - self.last_take_us >= t_cool and spread == 1 \
                 and now - self.last_chg_us >= t_tsl and t_cal >= self.CAL_RMIN:
             th = t_th / t_cal

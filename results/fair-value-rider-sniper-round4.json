@@ -1,0 +1,152 @@
+{
+  "protocol": "saved-full-train-observation-v1",
+  "name": "Fair-value rider + jump sniper",
+  "experiment": "Round 4 · jump sniper",
+  "claim": "Celý R4 TRAIN: closing-side jump trigger, 90 ms timeout, cíl 1 000 lotů; PnL po penalizaci 1 274 690,57.",
+  "completed_at": null,
+  "imported_at": "2026-11-08T08:59:03.008967+00:00",
+  "source_commit": null,
+  "strategy": {
+    "path": "strategies/fair_value_rider_sniper.py",
+    "sha256": "6984f23623b181678ad1af7dab4ff6800f3ec0ba812f617363df55cfd8f112ab",
+    "parent": {
+      "path": "strategies/fair_value_rider.py",
+      "sha256": "610b4a3dc4e1b5d3745ded1468fac2b915f589aa130c47a531ef4d582de44b5a"
+    },
+    "overrides": {
+      "RIDE_TIMEOUT_US": 90000,
+      "RIDE_TARGET": 1000
+    },
+    "change": "Require spread closure by the triggering side alone; shorten timeout from 150 ms to 90 ms. Preserve existing guarded exits and all other trading logic."
+  },
+  "dataset": {
+    "path": "data/round4_public.csv.gz",
+    "compressed_sha256": "a5417c3cffb0d102c5f04b916dce4197ef395901424ab76f7f7a9599f52e2a11",
+    "csv_sha256": "61c0b6d149e5e50806f1b09ba17fa69ac3e5d8d2cf884d6f11ce17b833af8a56",
+    "events": 2398520,
+    "first_time_s": "0.005934",
+    "last_time_s": "5999.999361",
+    "scope": "entire-public-dataset-is-train"
+  },
+  "replay": {
+    "accounts": 1,
+    "runs": 1,
+    "refit": false,
+    "splits": false,
+    "logs": false,
+    "backend": "simulator.simulator.ExchangeSimulator",
+    "command": [
+      "uv",
+      "run",
+      "python",
+      "experiments/r4-impulse-flow/run_candidate.py",
+      "experiments/r4-jump-sniper/fair-value-t1000.py",
+      "data/round4_public.csv",
+      "--output",
+      "experiments/r4-jump-sniper/fair-value-t1000-run"
+    ],
+    "wall_seconds": 550.871611333001,
+    "latency_seconds": 0.005,
+    "max_position": 100,
+    "max_potential_position": 1000,
+    "position_breach_penalty_per_second": 10000.0
+  },
+  "attribution": {
+    "member": "metju",
+    "model": "Codex",
+    "reasoning_effort": "unspecified"
+  },
+  "metrics": {
+    "fills": 8027,
+    "traded_volume": 921576,
+    "inventory": 100,
+    "cash": 331270.0,
+    "mark_price": 9554.0,
+    "breach_penalty": 11979.430000000006,
+    "pnl": 1274690.57,
+    "pnl_se": 93393.61390296536,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 100
+  },
+  "checks": {
+    "reached_last_market_event": true,
+    "final_curve_matches_result": true,
+    "inventory_reconciles": true,
+    "equity_reconciles": true,
+    "source_matches_measured_run": true
+  },
+  "evidence": {
+    "receipt": {
+      "valid": true,
+      "wall_seconds": 550.871611333001,
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "experiments/r4-impulse-flow/run_candidate.py",
+        "experiments/r4-jump-sniper/fair-value-t1000.py",
+        "data/round4_public.csv",
+        "--output",
+        "experiments/r4-jump-sniper/fair-value-t1000-run"
+      ],
+      "strategy_sha256": "6984f23623b181678ad1af7dab4ff6800f3ec0ba812f617363df55cfd8f112ab",
+      "csv_sha256": "61c0b6d149e5e50806f1b09ba17fa69ac3e5d8d2cf884d6f11ce17b833af8a56",
+      "observer_sha256": "fac56b147559c6bbcd507693e3d6243f68e72f9ed72add33265dee7ebfc08b4e",
+      "evaluator_sha256": "4c3d44ae230e8ab7558a387415cb7138c2d7d2d1c3208b14c01799d9aab06963",
+      "simulator_sha256": "c37b2262186f977df85df783b5422edf67d79d3741936c442084ca2e64e0d4c4",
+      "metrics": {
+        "fills": 8027,
+        "traded_volume": 921576,
+        "inventory": 100,
+        "cash": 331270.0,
+        "mark_price": 9554.0,
+        "breach_penalty": 11979.430000000006,
+        "pnl": 1274690.57,
+        "pnl_se": 93393.61390296536,
+        "abs_inventory_q50": 100,
+        "abs_inventory_q68": 100,
+        "abs_inventory_q95": 100,
+        "abs_inventory_q997": 100
+      },
+      "score": 1274690.57,
+      "score_definition": "local competition-rule PnL: cash + liquidation value - breach penalty; no separate organizer score available"
+    },
+    "diagnostics": {
+      "events": 2398520,
+      "submitted_limit": 28099,
+      "status_accepted": 31078,
+      "cancel_requests": 24506,
+      "status_canceled": 25431,
+      "maker_volume": 522860,
+      "maker_fill_matches": 7882,
+      "sell_volume": 460738,
+      "status_partially_filled": 9838,
+      "buy_volume": 460838,
+      "status_filled": 5647,
+      "submitted_ioc": 2979,
+      "ioc_volume": 398594,
+      "ioc_fill_matches": 7598,
+      "status_rejected": 42,
+      "reject_cancel rejected: no resting order with this id": 42,
+      "marketable_limit_volume": 122,
+      "marketable_limit_fill_matches": 5,
+      "last_event_us": 5999999361,
+      "first_event_us": 5934,
+      "inventory_reconciles": true,
+      "strategy_inventory_reconciles": true,
+      "equity_reconciles": true,
+      "average_abs_inventory": 86.93772066743966,
+      "average_volume_per_filled_order": 114.80951787716457,
+      "strategy_stats": {
+        "sniper_triggers": 15,
+        "sniper_confirms": 14,
+        "sniper_timeouts": 1,
+        "inventory": 100
+      }
+    },
+    "curve_sha256": "5865eea8cea08136dec2f0ef8ed9c0dbfdc1356fc9f8648d796a8f3539a26e8e",
+    "completion_time": "Exact replay completion timestamp was not recorded; imported_at is the import time. Source was uncommitted during replay; source_commit is unknown. Strategy is a byte-identical promotion of the measured source."
+  }
+}

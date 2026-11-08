@@ -1,0 +1,64 @@
+{
+  "protocol": "saved-full-train-observation-v1",
+  "name": "R4 Vacuum Rider",
+  "experiment": "Round 4 · vacuum rider",
+  "claim": "Původní uložená strategie, změřená na celém veřejném R4 TRAIN bez refitu.",
+  "completed_at": "2026-11-08T08:49:31.226993+00:00",
+  "source_commit": "edaa671446a1177294721cd2ce149ac0506e0250",
+  "strategy": {
+    "path": "strategies/r4_vacuum_rider.py",
+    "sha256": "8e1f3f56f60a988f187bf69dcb8ce32bc158aad320de781f9d7e6f615b322364"
+  },
+  "dataset": {
+    "path": "data/round4_public.csv.gz",
+    "compressed_sha256": "a5417c3cffb0d102c5f04b916dce4197ef395901424ab76f7f7a9599f52e2a11",
+    "csv_sha256": "61c0b6d149e5e50806f1b09ba17fa69ac3e5d8d2cf884d6f11ce17b833af8a56",
+    "events": 2398520,
+    "first_time_s": "0.005934",
+    "last_time_s": "5999.999361",
+    "scope": "entire-public-dataset-is-train"
+  },
+  "replay": {
+    "trader": "dev",
+    "trader_class": "HybridTakeReplace",
+    "data_file": "/tmp/qminers-clean-round4/data/round4_public.csv",
+    "latency": 0.005,
+    "position_limit": 100,
+    "max_potential_position": 1000,
+    "position_breach_penalty_per_second": 10000.0,
+    "run_timestamp": "2026-11-08T08:49:16.143332",
+    "accounts": 1,
+    "refit": false,
+    "splits": false
+  },
+  "attribution": {
+    "member": "Dominik Huml",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "low"
+  },
+  "metrics": {
+    "fills": 6737,
+    "traded_volume": 836886,
+    "inventory": 100,
+    "cash": 267392.0,
+    "mark_price": 9554.0,
+    "breach_penalty": 11212.15,
+    "pnl": 1211579.85,
+    "pnl_se": 87877.0008932748,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 100
+  },
+  "checks": {
+    "reached_last_market_event": true,
+    "final_curve_matches_result": true,
+    "unchanged_inputs": true
+  },
+  "evidence": {
+    "source": "logs/r4-vacuum-rider-round4",
+    "curve_sha256": "3da765176f44328ef99850181df085eb8b21a37cc60b294db220193024bad362",
+    "note": "Replay for dashboard publication; strategy authored in fd657986844c430c2cb09f1942a8f24d043148fb.",
+    "completion_time": "Receipt creation after successful replay; not an instrumented replay completion timestamp."
+  }
+}

@@ -15,6 +15,20 @@ def load(directory: Path = RESULTS) -> tuple[dict, list[str]]:
         try:
             receipt = json.loads(path.read_text())
             protocol = receipt.get('protocol')
+            if protocol == 'hc-import-status-v1':
+                for message in receipt['errors']:
+                    name = message.split(':', 1)[0]
+                    run_id = 'hc-' + name + '-round4'
+                    row = dict(id=run_id, name='HC · ' + name, candidate=name,
+                               experiment='Round 4 · hill climb', revision='not recorded',
+                               claim='Nedokončený nebo neúplně uložený pokus.', split='train',
+                               status='unfinished', created=None, params={}, strategy='not recorded',
+                               author=None, metrics={}, whole_dataset=None, note=None,
+                               warnings=[message], error=message, curve='Křivka není ověřená')
+                    runs[run_id] = {'row': row, 'receipt': {'dataset': {'last_time_s': 0},
+                                    'replay': {}, 'source_commit': 'not recorded'},
+                                    'curve': None, 'paths': [str(path)]}
+                continue
             if protocol not in ('continuous-full-tape-fixed-weights-v1', 'saved-full-train-observation-v1'):
                 continue
             if receipt['dataset']['scope'] != 'entire-public-dataset-is-train':

@@ -1,11 +1,11 @@
 {
   "protocol": "continuous-full-tape-fixed-weights-v1",
-  "started_at": "2026-11-08T07:36:34.776437+00:00",
-  "completed_at": "2026-11-08T07:40:49.331098+00:00",
-  "source_commit": "73c05e097abbb3f90e0e6ea2e5efe43644e82d11",
+  "started_at": "2026-11-08T08:01:17.748385+00:00",
+  "completed_at": "2026-11-08T08:04:30.366920+00:00",
+  "source_commit": "7025170cbe9fe937fabbb7c39577f2bdc1716937",
   "strategy": {
     "path": "strategies/fair_value_rider.py",
-    "sha256": "5ce0b05ba19e7d779d85fab6f8581696b05b0abb0037defeb885ec027272ba90"
+    "sha256": "610b4a3dc4e1b5d3745ded1468fac2b915f589aa130c47a531ef4d582de44b5a"
   },
   "dataset": {
     "path": "data/round4_public.csv.gz",
@@ -34,8 +34,8 @@
       "--output",
       "logs/fair-value-rider-round4"
     ],
-    "wall_seconds": 254.55310741602443,
-    "cpu_seconds": 196.72309900000002,
+    "wall_seconds": 192.6155547919916,
+    "cpu_seconds": 180.43764099999999,
     "latency_seconds": 0.005,
     "max_position": 100,
     "max_potential_position": 1000,
@@ -47,14 +47,14 @@
     "reasoning_effort": "xhigh"
   },
   "metrics": {
-    "fills": 8034,
-    "traded_volume": 907942,
+    "fills": 8029,
+    "traded_volume": 921602,
     "inventory": 100,
-    "cash": 323122.0,
+    "cash": 330022.0,
     "mark_price": 9554.0,
-    "breach_penalty": 13923.300000000008,
-    "pnl": 1264598.7,
-    "pnl_se": 93732.54672313572,
+    "breach_penalty": 14023.300000000008,
+    "pnl": 1271398.7,
+    "pnl_se": 93731.54898852369,
     "abs_inventory_q50": 100,
     "abs_inventory_q68": 100,
     "abs_inventory_q95": 100,

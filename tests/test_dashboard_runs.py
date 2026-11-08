@@ -36,6 +36,43 @@ class DashboardRunsTests(unittest.TestCase):
         self.assertEqual(curve['pnl'][-1], 1096243.72)
         self.assertNotIn('inventory', curve)
 
+    def test_all_saved_hill_climb_attempts_are_visible(self):
+        api = Api(market.load())
+        existing = {'baseline_ctfv': 'baseline_ctfv-round4',
+                    'ctfv_jump_rider_t1000': 'ctfv-jump-rider-t1000-round4',
+                    'ctfv_jump_rider_t300': 'ctfv-jump-rider-t300-round4',
+                    'fair_value_rider': 'hc-fair_value_rider-round4'}
+        for directory in (REPO / 'hc/runs/r4').iterdir():
+            if not directory.is_dir():
+                continue
+            run_id = existing.get(directory.name, 'hc-' + directory.name + '-round4')
+            run = api.find(run_id)
+            if not (directory / 'result.json').exists():
+                self.assertEqual(run['row']['status'], 'unfinished')
+                self.assertEqual(run['row']['metrics'], {})
+                continue
+            metrics = json.loads((directory / 'result.json').read_text())
+            self.assertEqual(run['row']['metrics'], metrics)
+            self.assertEqual(run['curve']['pnl'][-1], metrics['pnl'])
+            self.assertEqual(run['curve']['t'][-1], 5999.999361)
+        imported = api.find('hc-B_vtc20-round4')
+        self.assertEqual(imported['row']['params'], {'VT_COOL_US': '20_000'})
+        self.assertEqual(imported['row']['author']['member'], 'neuvedeno')
+
+    def test_vacuum_rider_reaches_dashboard_with_measured_curve(self):
+        import hashlib
+        api = Api(market.load())
+        run = api.find('r4-vacuum-rider-round4')
+        self.assertEqual(run['row']['strategy'], 'strategies/r4_vacuum_rider.py')
+        self.assertEqual(run['receipt']['strategy']['sha256'], hashlib.sha256(
+            (REPO / 'strategies/r4_vacuum_rider.py').read_bytes()).hexdigest())
+        self.assertEqual(run['receipt']['dataset']['events'], 2398520)
+        curve = api.series('train', 300, None, None, ['r4-vacuum-rider-round4'])['runs']['r4-vacuum-rider-round4']
+        self.assertEqual(curve['status'], 'ověřeno')
+        self.assertEqual(curve['t'][-1], 5999.999361)
+        self.assertEqual(curve['pnl'][-1], run['row']['metrics']['pnl'])
+        self.assertEqual(len(curve['t']), 6001)
+
     def test_chart_window_keeps_the_previous_real_sample(self):
         api = Api(market.load())
         series = api.series('train', 60, 300000000, 600000000, ['baseline-round4'])

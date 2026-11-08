@@ -1,0 +1,69 @@
+{
+  "protocol": "saved-full-train-observation-v1",
+  "name": "HC · r_mv1",
+  "experiment": "Round 4 · hill climb",
+  "claim": "Uložený souvislý běh celého R4 TRAIN; kontrolní a neúspěšné varianty zahrnuty.",
+  "completed_at": null,
+  "source_commit": "not recorded",
+  "strategy": {
+    "path": "hc/v/r_mv1.py",
+    "sha256": "6f18e5da7d1f865cebafc346283b60980d1c83e053908319afb16b84ed9d5817",
+    "overrides": {
+      "RIDE_MIN_MOVE": "1"
+    }
+  },
+  "dataset": {
+    "path": "data/round4_public.csv.gz",
+    "compressed_sha256": "a5417c3cffb0d102c5f04b916dce4197ef395901424ab76f7f7a9599f52e2a11",
+    "csv_sha256": "61c0b6d149e5e50806f1b09ba17fa69ac3e5d8d2cf884d6f11ce17b833af8a56",
+    "events": 2398520,
+    "first_time_s": "0.005934",
+    "last_time_s": "5999.999361",
+    "scope": "entire-public-dataset-is-train"
+  },
+  "replay": {
+    "trader": "dev",
+    "trader_class": "HybridTakeReplace",
+    "data_file": "/tmp/qminers-clean-round4/data/round4_public.csv",
+    "latency": 0.005,
+    "position_limit": 100,
+    "max_potential_position": 1000,
+    "position_breach_penalty_per_second": 10000.0,
+    "run_timestamp": "2026-11-08T07:01:33.794503",
+    "accounts": 1,
+    "splits": false,
+    "refit": false,
+    "wall_s": 251.703759431839,
+    "slot": 3,
+    "exit": 0
+  },
+  "attribution": {
+    "member": "neuvedeno",
+    "model": "neuvedeno",
+    "reasoning_effort": "neuvedeno"
+  },
+  "metrics": {
+    "fills": 7194,
+    "traded_volume": 873280,
+    "inventory": 100,
+    "cash": 141839.0,
+    "mark_price": 9554.0,
+    "breach_penalty": 695.2800000000001,
+    "pnl": 1096543.72,
+    "pnl_se": 45006.64065737649,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 100
+  },
+  "checks": {
+    "reached_last_market_event": true,
+    "final_curve_matches_result": true
+  },
+  "evidence": {
+    "source": "hc/runs/r4/r_mv1",
+    "curve_sha256": "c393ce9e7a68225b3a9984e2f8156770bd8b16b9b943b0bafbf2a3e7bb27b3b9",
+    "time_conversion": "elapsed_s + dataset.first_time_s; rounded to microseconds",
+    "provenance": "Historical observation; source commit and runner attribution not recorded."
+  }
+}
