@@ -1,0 +1,33 @@
+{
+  "baseline": {
+    "metrics": {
+      "breach_penalty": 500.0,
+      "drawdown_sampled": 6598.0,
+      "fills": 3873,
+      "pnl": 165590.0,
+      "pnl_per_second": 73.59557792861125,
+      "traded_volume": 431012,
+      "worst_fold_pnl": 14569.0
+    },
+    "run": "20261108T011459270318Z-8de44aac0fd6"
+  },
+  "disabled": {
+    "metrics": {
+      "breach_penalty": 500.0,
+      "drawdown_sampled": 6598.0,
+      "fills": 3873,
+      "pnl": 165590.0,
+      "pnl_per_second": 73.59557792861125,
+      "traded_volume": 431012,
+      "worst_fold_pnl": 14569.0
+    },
+    "run": "20261108T011500255139Z-9bb868f81a77"
+  },
+  "parity": {
+    "curves": true,
+    "folds": 5,
+    "full_economic_metrics": true,
+    "ordered_actions": true,
+    "ordered_private_events": true
+  }
+}
