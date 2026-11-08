@@ -180,7 +180,22 @@ Jde tedy o rozhodnutí o riziku, ne o prokázané zlepšení.
 
 ## 7. #7 gap-pull guard na C006
 
-Doplní se po doběhnutí linie: [delegát](t3-thread://v1/thread:delegated-task:command%3Amcp%3A682c0582-be90-41bc-af73-ba327a5e34ba%3Adelegate-task%3Aeee34e28-d7bd-4b46-ab95-1785e06be8a1).
+Gap-pull je hidden-insert guard od LufyCZ portovaný na C006 (worker gpt-6.1-sol medium, [výsledky](../r3x_gappull/RESULTS.cs.md)). Parita `gp_off` sedí přesně.
+
+| Konfigurace | Δtrain | ΔH1 | ΔH2 | Δval | ΔWF | foldy | t60 | verdikt |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| `gp_h50` (hold 50 ms) | −5 259 | −3 664 | −1 595 | +15 530 | −2 387 | 0/5 | +0.85 | FAIL |
+| `gp_h200` (hold 200 ms) | −9 645 | −3 443 | −6 202 | +15 386 | −20 914 | 1/5 | +0.23 | FAIL |
+| `gp_h200m2` (GP_MIN 2) | −1 397 | −1 612 | +215 | +4 666 | −172 | 3/5 | +0.68 | FAIL |
+| `gp_h200shift` (placebo, posun o 2 s) | −5 364 | −9 120 | +3 756 | **+16 540** | −471 | 1/5 | +0.77 | FAIL |
+
+**Placebo vydělá na validation stejně jako skutečný guard.** Zisk tedy nedělá přesné načasování před skokem, ale menší pasivní expozice během aktivních epizod. Na R3 kaskádách se skok obvykle rozvíjí ~3,5 s, takže pull posunutý o 2 s pořád spadne do téže epizody.
+
+Pasivní ochrany zkoušené dnes mají všechny stejný profil: validation +4,7k až +16,5k, train −1,4k až −9,6k, WF ≤ 0. Patří sem:
+- guard A;
+- stale-cancel;
+- gap-pull;
+- placebo gap-pullu.
 
 ## 8. Závěry
 
@@ -192,7 +207,7 @@ Doplní se po doběhnutí linie: [delegát](t3-thread://v1/thread:delegated-task
    - úzké stale spouštěče.
 3. **Markout ukazuje, kde hledat, ne kolik se vydělá.** Tři „poolové“ hypotézy (#1 +45 až 66k, #2 −42k, #3 −44k) replay nepotvrdil.
 4. **Jediný PASS je kratší cooldown ve volatilitě:** +0,4 %, t ≈ 1,8, stejné znaménko ve všech oknech. Je malý a stojí na hraně šumu.
-5. **Ochrany pasivních kotací** (guard A, stale-cancel, guard A+B) jsou pojistka proti velkým skokům: dražší v klidném trhu, výnosné v trhu se skoky. O jejich zařazení rozhoduje uživatel podle toho, jaký čeká private trh.
+5. **Ochrany pasivních kotací jsou jeden a týž mechanismus:** méně pasivní expozice v aktivních epizodách. Patří sem guard A, stale-cancel, guard A+B, gap-pull i jeho placebo. Na validation vydělávají +5k až +16k, na train ztrácejí −1k až −10k. Načasování spouštěče nehraje roli, jak ukazuje placebo. Je to sázka na typ trhu, ne zlepšení, a o zařazení rozhoduje uživatel. Nejlevnější je `gp_h200m2`: train −1,4k, WF −0,2k, validation +4,7k.
 6. **Doporučený kandidát v repu je C003.** C006 vede ve všech segmentech: H1, H2, validation +2,0k i test ≈ +6,4k. Na [3600, 6000) je to +8,4k a párové t ≈ 2 přes 120 minut. Test je pro C006 skutečně mimo vzorek, protože C006 byl vybrán dřív. Finální výběr patří Dominikovi.
 
 ## Reprodukce
