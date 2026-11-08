@@ -16,6 +16,8 @@ from urllib.parse import parse_qs, urlparse
 from . import analysis, market, runs
 
 STATIC_DIR = Path(__file__).with_name("static")
+REPORT_DIR = Path(__file__).resolve().parents[1] / 'analysis' / 'r4-baseline'
+REPORT_PREFIX = '/analysis/r4-baseline/'
 SPLIT = "train"
 MAX_BOOK_COUNT = 120
 SERIES_FIELDS = ("mid", "bid", "ask", "spread", "imbalance", "signed_volume", "volume", "ofi")
@@ -67,6 +69,8 @@ class Api:
             a = max(0, bisect_right(curve['t'], low / 1e6) - 1)
             b = bisect_right(curve['t'], high / 1e6)
             curves[run_id] = {'status': 'ověřeno', 't': curve['t'][a:b], 'pnl': curve['pnl'][a:b]}
+            if 'inventory' in curve:
+                curves[run_id]['inventory'] = curve['inventory'][a:b]
         return {
             "interval": [low, high], "block": block,
             "market": {"status": "ověřeno", "t": [p["timestamp_us"] / 1e6 for p in points],
@@ -111,6 +115,14 @@ def make_handler(api: Api):
 
         def do_GET(self) -> None:
             url = urlparse(self.path)
+            if url.path.startswith(REPORT_PREFIX):
+                original_directory = self.directory
+                self.directory = str(REPORT_DIR)
+                self.path = '/' + url.path.removeprefix(REPORT_PREFIX)
+                try:
+                    return super().do_GET()
+                finally:
+                    self.directory = original_directory
             if not url.path.startswith("/api/"):
                 return super().do_GET()
             query = {k: v[0] for k, v in parse_qs(url.query).items()}

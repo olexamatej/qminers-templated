@@ -11,7 +11,7 @@ export type Author = Credit & { credited: Credit | null }
 export type Run = {
   author: Author | null
   id: string; name: string; candidate: string; experiment: string; revision: string; claim: string
-  split: string; status: string; created: string; params: Record<string, unknown>; strategy: string
+  split: string; status: string; created: string | null; params: Record<string, unknown>; strategy: string
   metrics: Metrics; whole_dataset: { pnl: number; source: string } | null
   note: { conclusion: string; text: string } | null; warnings: string[]; error: string
   curve: string | null

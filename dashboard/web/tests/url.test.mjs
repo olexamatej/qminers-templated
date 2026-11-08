@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { resolveSplit } from '../src/lib/url.ts'
+import { readUrl, resolveSplit, writeUrl } from '../src/lib/url.ts'
 
 const segments = [{ name: 'train' }]
 
@@ -23,4 +23,23 @@ test('unexpected historical segments cannot open a reserved-data view', () => {
 test('missing market data does not invent a TRAIN dataset', () => {
   assert.equal(resolveSplit(undefined, [{ name: 'train' }]), 'train')
   assert.equal(resolveSplit(undefined, []), undefined)
+})
+
+test('the analysis tab is directly linkable and survives a URL round trip', () => {
+  const oldLocation = globalThis.location
+  const oldHistory = globalThis.history
+  try {
+    globalThis.location = { search: '?view=autopsy&runs=baseline-round4,core-round4' }
+    let written
+    globalThis.history = { replaceState: (_state, _unused, url) => { written = url } }
+    const state = readUrl()
+    assert.equal(state.view, 'autopsy')
+    assert.deepEqual(state.runs, ['baseline-round4', 'core-round4'])
+    writeUrl(state)
+    globalThis.location.search = written
+    assert.deepEqual(readUrl(), state)
+  } finally {
+    globalThis.location = oldLocation
+    globalThis.history = oldHistory
+  }
 })

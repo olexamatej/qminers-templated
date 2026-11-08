@@ -62,6 +62,12 @@ selected automatically. New saved results appear on refresh. Historical position
 and individual fills are shown only when recorded; this baseline's minimal run
 contains the PnL curve and final position.
 
+The saved core, no-FV and no-residual runs are also available in the run list and
+comparison charts. Their imported observation receipts preserve the actual
+parameter overrides; an unknown completion timestamp stays unknown. The **Rozbor**
+tab opens the full offline core analysis, including all 64 jump clusters, from
+`analysis/r4-baseline/` on the same dashboard server. No replay is needed to view it.
+
 A strategy is one `.py` file defining one subclass of `BaseStrategy` (with several, the alphabetically first is used), constructible with no arguments:
 
 ```python

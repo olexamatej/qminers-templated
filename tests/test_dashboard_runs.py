@@ -49,6 +49,43 @@ class DashboardRunsTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 api.series(old_split, 60, None, None)
 
+    def test_saved_core_and_completed_ablations_reach_charts_without_replay(self):
+        api = Api(market.load())
+        expected = {'core-round4': 1061985.72, 'no-fv-round4': 939625.88,
+                    'no-residual-round4': 1021104.66}
+        series = api.series('train', 300, None, None, list(expected))
+        for run_id, pnl in expected.items():
+            run = api.find(run_id)
+            self.assertEqual(run['row']['metrics']['pnl'], pnl)
+            self.assertFalse(run['row']['params']['RIDE'])
+            self.assertIsNone(run['row']['created'])
+            self.assertEqual(len(series['runs'][run_id]['t']), 6001)
+            self.assertEqual(series['runs'][run_id]['pnl'][-1], pnl)
+            self.assertEqual(series['runs'][run_id]['t'][-1], 5999.999361)
+        core = series['runs']['core-round4']
+        self.assertEqual(len(core['inventory']), len(core['t']))
+        self.assertEqual(core['inventory'][0], 0)
+        self.assertEqual(core['inventory'][-1], 100)
+        self.assertNotIn('inventory', series['runs']['no-fv-round4'])
+
+    def test_incomplete_saved_observation_and_invalid_inventory_are_rejected(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            receipt = json.loads((REPO / 'results/core-round4.json').read_text())
+            receipt['checks']['reached_last_market_event'] = False
+            (root / 'core-round4.json').write_text(json.dumps(receipt))
+            records, errors = runs.load(root)
+            self.assertEqual(records, {})
+            self.assertIn('Replay did not complete', errors[0])
+            receipt['checks']['reached_last_market_event'] = True
+            (root / 'core-round4.json').write_text(json.dumps(receipt))
+            curve = json.loads((REPO / 'results/core-round4.curve.json').read_text())
+            curve['inventory'] = [0, 100]
+            (root / 'core-round4.curve.json').write_text(json.dumps(curve))
+            records, errors = runs.load(root)
+            self.assertEqual(records, {})
+            self.assertIn('Invalid inventory curve', errors[0])
+
     def test_missing_or_invalid_curve_is_reported_without_invented_data(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -109,6 +146,12 @@ class DashboardRunsTests(unittest.TestCase):
             self.assertEqual(detail['outcome']['strategy']['sha256'], '9a02addf106f326a2a93847ad778714fa33e34aece0450bbef4ce80b76a0233f')
             self.assertEqual(get('/api/book?t=3000000&count=2')['snapshots'][1]['t'], 4)
             self.assertEqual(get('/api/fills?run=baseline-round4')['fills'], [])
+            ids = {run['id'] for run in get('/api/runs')['runs']}
+            self.assertTrue({'baseline-round4', 'core-round4', 'no-fv-round4', 'no-residual-round4'} <= ids)
+            with urlopen(base + '/analysis/r4-baseline/') as response:
+                self.assertIn('Rozborka jádra strategie', response.read().decode())
+            with urlopen(base + '/analysis/r4-baseline/jumps.csv') as response:
+                self.assertEqual(len(response.read().decode().splitlines()), 65)
             with self.assertRaises(HTTPError) as error:
                 get('/api/series?split=test&runs=baseline-round4')
             self.assertEqual(error.exception.code, 400)

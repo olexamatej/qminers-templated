@@ -14,11 +14,14 @@ def load(directory: Path = RESULTS) -> tuple[dict, list[str]]:
             continue
         try:
             receipt = json.loads(path.read_text())
-            if receipt.get('protocol') != 'continuous-full-tape-fixed-weights-v1':
+            protocol = receipt.get('protocol')
+            if protocol not in ('continuous-full-tape-fixed-weights-v1', 'saved-full-train-observation-v1'):
                 continue
             if receipt['dataset']['scope'] != 'entire-public-dataset-is-train':
                 raise ValueError('Expected the entire TRAIN dataset')
-            if receipt['checks']['exit_code'] != 0:
+            complete = (receipt['checks'].get('exit_code') == 0 if protocol == 'continuous-full-tape-fixed-weights-v1'
+                        else receipt['checks'].get('reached_last_market_event') is True)
+            if not complete:
                 raise ValueError('Replay did not complete')
             curve = None
             curve_status = 'Křivka není uložená'
@@ -36,12 +39,17 @@ def load(directory: Path = RESULTS) -> tuple[dict, list[str]]:
                     raise ValueError('Final curve PnL differs from replay')
                 if not math.isclose(times[-1], float(receipt['dataset']['last_time_s']), abs_tol=1e-6):
                     raise ValueError('Curve does not reach the last market event')
+                if 'inventory' in curve:
+                    inventory = curve['inventory']
+                    if len(inventory) != len(times) or not all(math.isfinite(v) for v in inventory):
+                        raise ValueError('Invalid inventory curve')
                 curve_status = 'ověřeno'
             author = {**receipt['attribution'], 'estimated': False, 'credited': None}
-            row = dict(id=path.stem, name=path.stem, candidate=path.stem, experiment='Round 4 baseline',
-                       revision=receipt['source_commit'], claim='Celý R4 TRAIN dataset, původní váhy bez refitu.',
+            row = dict(id=path.stem, name=receipt.get('name', path.stem), candidate=receipt.get('name', path.stem),
+                       experiment=receipt.get('experiment', 'Round 4 baseline'),
+                       revision=receipt['source_commit'], claim=receipt.get('claim', 'Celý R4 TRAIN dataset, původní váhy bez refitu.'),
                        split='train', status='completed', created=receipt['completed_at'],
-                       params={}, strategy=receipt['strategy']['path'], author=author,
+                       params=receipt['strategy'].get('overrides', {}), strategy=receipt['strategy']['path'], author=author,
                        metrics=receipt['metrics'], whole_dataset={'pnl': receipt['metrics']['pnl'], 'source': str(path.name)},
                        note=None, warnings=[] if curve else [curve_status], error='', curve=curve_status)
             runs[path.stem] = {'row': row, 'receipt': receipt, 'curve': curve,

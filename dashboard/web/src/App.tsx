@@ -27,7 +27,6 @@ const MAX = 8
 const stored = (key: string) => { try { return localStorage.getItem(key) } catch { return null } }
 const store = (key: string, value: string) => { try { localStorage.setItem(key, value) } catch { /* ignore */ } }
 
-// Round 4 has no recordings or runs yet: the page opens on this instead of charts.
 function Empty() {
   return (
     <div className="flex min-h-[60dvh] items-center justify-center">
@@ -66,9 +65,8 @@ export default function App() {
     if (!dataset) return
     get<{ runs: Run[] }>('runs', { dataset: dataset.id }).then((r) => {
       setRuns(r.runs)
-      if (r.runs.length === 1 && r.runs[0].status === 'completed') {
-        setUrl((current) => current.runs.length ? current : { ...current, runs: [r.runs[0].id] })
-      }
+      const baseline = r.runs.find((run) => run.id === 'baseline-round4' && run.status === 'completed')
+      if (baseline) setUrl((current) => current.runs.length ? current : { ...current, runs: [baseline.id] })
     }).catch((e) => setError(e.message))
   }, [dataset?.id, reload])
 
@@ -152,6 +150,7 @@ export default function App() {
                   <TabsList>
                     <TabsTrigger value="market">Trh × PnL</TabsTrigger>
                     <TabsTrigger value="book">Kniha</TabsTrigger>
+                    <TabsTrigger value="autopsy">Rozbor</TabsTrigger>
                     <TabsTrigger value="blocks">Bloky</TabsTrigger>
                     <TabsTrigger value="compare">Srovnání{selected.length > 1 ? ` ${selected.length}` : ''}</TabsTrigger>
                     <TabsTrigger value="research">Hypotézy</TabsTrigger>
@@ -171,6 +170,14 @@ export default function App() {
                   {url.view === 'market' && <MarketView dataset={dataset.id} series={series} runs={selected} colors={colors} dark={dark} zoom={zoom}
                     micro={url.micro} onMicro={(micro) => update({ micro })} onZoom={(r) => update({ t0: r?.[0], t1: r?.[1] })} onOpen={setDetail} />}
                   {url.view === 'book' && <BookView series={series} dark={dark} at={url.at} onAt={(at) => update({ at })} />}
+                  {url.view === 'autopsy' && <section className="flex flex-col gap-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div><h2 className="font-medium">Rozbor jádra · celý R4 TRAIN</h2>
+                        <p className="text-muted-foreground text-sm">PnL, 64 jump shluků, filly, pozice a riziko z uložených výsledků.</p></div>
+                      <a href="/analysis/r4-baseline/" target="_blank" rel="noreferrer" className="text-sm underline">Otevřít celý report ↗</a>
+                    </div>
+                    <iframe src="/analysis/r4-baseline/" title="Rozbor jádra strategie Round 4" className="h-[80dvh] min-h-[600px] w-full rounded-lg border bg-white" />
+                  </section>}
                   {url.view === 'blocks' && <BlocksView series={series} runs={selected} colors={colors} dark={dark}
                     onJump={(r) => update({ view: 'market', t0: r[0], t1: r[1] })} />}
                   {url.view === 'compare' && state && <CompareView dataset={dataset.id} ids={selectedIds} colors={colors}
