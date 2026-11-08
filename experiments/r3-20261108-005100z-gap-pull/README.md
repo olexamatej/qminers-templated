@@ -116,3 +116,15 @@ and is a small positive on R3 train WF (+1.4 %) and the exposed R2 full tape (+1
 gain rests on one jump, fails fold consistency (2/5) and is half reproduced by a placebo, so it is not shown to come
 from the alarm. Reusable as an optional component if a future round has more hidden-insert jumps; a frozen-candidate
 validation check needs explicit user authorization.
+
+
+### Celá páska Round 3 (výslovně povolená uživatelem, 2026-11-08)
+
+Na pokyn uživatele („run cela paska for all of these“) byly kandidáty tohoto experimentu (gp, hold50, hold200, shift2s) souvisle přehrány přes celou pásku Round 3 (jeden účet, 2 412 805 eventů, nativní simulátor, `exchange-simulator` execution config) pomocí [tools/replay_full_tape.py](../../tools/replay_full_tape.py) nad zachyceným zdrojem každého běhu (hash ověřen). Validation i test jsou tím prozkoumané, nejsou už nedotčeným holdoutem a výsledek nelze použít jako výběr na nedotčených datech. Padias / claude-sonnet-5-5 / high. Důkazy: [full-tape/](full-tape/), [whole-dataset-results.json](whole-dataset-results.json). Součet foldů a souvislý replay jsou různé účty.
+
+| Kandidát | Celá páska PnL |
+| --- | ---: |
+| gap-pull-hold50 | 440330.64 |
+| gap-pull-shift2s | 433277.64 |
+| gap-pull-hold200 | 453614.64 |
+| gap-pull-gp | 446384.64 |
