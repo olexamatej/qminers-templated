@@ -1,0 +1,10 @@
+[
+ {"name": "a1_par_base_a1", "base": "experiments/r3-20261108-025000z-over-band/a1/base_a1.py", "params": {}},
+ {"name": "a1_soft105_h0", "params": {"MAX_POS": 105, "OVR_HOLD_US": 0}},
+ {"name": "a1_soft110_h0_s2", "params": {"MAX_POS": 110, "OVR_HOLD_US": 0, "UNWIND_SLIP": 2}},
+ {"name": "a1_soft105_h5k_p2", "params": {"MAX_POS": 105, "OVR_HOLD_US": 5000, "OVR_HOLD_PRED": 2.0}},
+ {"name": "a1_q100_t105_h0", "base": "experiments/r3-20261108-025000z-over-band/a1/base_a1.py", "params": {"QUOTE_POS": 100, "MAX_POS": 105, "OVR_HOLD_US": 0}},
+ {"name": "a1_q100_t110_h0", "base": "experiments/r3-20261108-025000z-over-band/a1/base_a1.py", "params": {"QUOTE_POS": 100, "MAX_POS": 110, "OVR_HOLD_US": 0}},
+ {"name": "a1_q100_t110_h5k_p1", "base": "experiments/r3-20261108-025000z-over-band/a1/base_a1.py", "params": {"QUOTE_POS": 100, "MAX_POS": 110, "OVR_HOLD_US": 5000, "OVR_HOLD_PRED": 1.0}},
+ {"name": "a1_q100_t120_h0", "base": "experiments/r3-20261108-025000z-over-band/a1/base_a1.py", "params": {"QUOTE_POS": 100, "MAX_POS": 120, "OVR_HOLD_US": 0}}
+]

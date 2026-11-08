@@ -66,6 +66,25 @@ C003 na train zaznamená 167 138 callbacků, kdy forecast chce take. U 165 026 z
 
 Po deduplikaci na epizody (první blokace za 200 ms, n = 3 171) je čistý výsledek `X·edge − 10·(h+5)` kladný u **0–2 % epizod** pro X ∈ {100, 200, 500} a h od 5 ms do 1 s. Průměr je vždy záporný, od −200 do −9 980. Forecast, který C003 má, dává za 200 ms edge kolem +0,5 ticku na lot. Aby se 200 ms nad pásmem vyplatilo, potřebuje 200 lotů edge ~10 ticků na lot. **Over-band řízený forecastem je aritmeticky mrtvý.** Zaplatit se může jen událost s edge řádu desítek ticků na lot, například skrytý insert před skokem (+46/lot), pokud ji jde vidět s vysokou přesností.
 
+### Sweep agentů (8× `metacentrum/nvidia/Qwen3.8-Flash-Next-NVFP4`, Pi, thinking medium)
+
+Runner WF, baseline 194 339,53 (penalizace 410). „Nejlepší přes pásmo“ je nejlepší konfigurace, která opravdu drží |inv| > 100. Podrobnosti jsou v `aN/SUMMARY.md` a všechny běhy v `aN/results.jsonl`.
+
+| Agent | Scénář | Nejlepší přes pásmo (WF) | Proč to nejde |
+| --- | --- | --- | --- |
+| a1 | měkké pásmo `MAX_POS` > 100 | −196 892 (0/5) | C003 je na stropu, breach z běžného fillu ~3×/s, penalizace ~2× rychlejší než výdělek |
+| a2 | silné forecast takes přes pásmo | 186 300, −4,1 % (0/5) | extra loty mají hrubý zisk ≈ 0, zbývá jen penalizace |
+| a3 | pasivní kapacita `CAP_EXTRA` | 170 583, −12,2 % (1/5) | sweep pokračuje, adverse selection −0,5 až −0,9 ticku na lot, nad pásmem téměř pořád |
+| a4 | skok midu, follow/fade | 190 476, −2 % | pohyb je v touch do 5 ms, follow −5 ticků/lot, fade minus round trip ≈ 0 |
+| a5 | objemový burst | 190 326, −2,1 % | +0,25 ticku za 5 ms, +1,45 za 200 ms, potřeba 0,5 / 20 |
+| a6 | volatilní momentum `VM_POS` > 100 | 193 925, −0,2 % | momentum ve volatilním režimu ztrácí už uvnitř pásma (−46,7k) |
+| a7 | viditelný hluboký insert 8–19 ticků | −13 až −47 % | edge +0,7 ticku/lot za 50 ms, +7,3 až za 1 s |
+| a8 | sweep přes ≥ L úrovní, TP | 192 843, −0,8 % | pokračování +2,4 ticku za 30 ms, ale spread při triggeru 5,75 ticku |
+
+Vedlejší výsledky **uvnitř pásma** (bez penalizace), všechny pod laťkou +2 %: a7 IOC směrem k hlubokému insertu (`DI_MIN 8`, `DI_MINQ 100`, `JS_EXTRA 0`) **+0,88 %** (2/5); a5 IOC po burstu ≥ 2000 lotů **+0,35 %** (3/5). Za samostatnou kombinovanou zkoušku by stály jen jako in-band overlay.
+
+**Rozhodnutí: `archive`.** Žádný scénář nesplnil kritérium. Ve všech osmi lanes platí, že čím víc lotů a čím delší čas nad pásmem, tím horší výsledek. Měření hranice rentability předpovědělo výsledek ještě před sweepem: dostupné signály mají edge 0,5–3 ticky na lot na horizontu stovek ms, zatímco držení nad pásmem potřebuje ≥ 10 ticků na lot do ~100 ms. Jediný známý zdroj takového edge je skrytý insert před skokem (+46/lot), a ten ve veřejném snapshotu vidět není.
+
 ### Konzultace s `gpt-6-astra` (codex, effort medium)
 
 - **Kolo 1:** Astra navrhla 7 scénářů: pokračování po viditelném hlubokém insertu (a7), sweep přes stale touch s velkou velikostí a držením ≤ 50 ms (a8), pasivní výstup nebo odklad unwindu (#3, #6) a terminální likvidaci (#7). Pasivní výstup nemá co ušetřit, protože C003 dělá jen ~4 unwindy za 15 min a za hodinu platí penalizaci 889. Terminál jsme vynechali: konec foldu strategie nezná a markout na konci sweepuje hloubku.
@@ -76,3 +95,4 @@ Po deduplikaci na epizody (první blokace za 200 ms, n = 3 171) je čistý výsl
 | UTC / run / commit | Člen / model / effort | Co jsme zkusili | Výsledek |
 | --- | --- | --- | --- |
 | 02:50 | Padias / `claude-opus-5-5` / high | báze, parita, smoke 15 min všech mechanismů | parita 330 084,76 = C003; smoke: dlouhé držení stojí 0,1–1,5 M penalizace / 15 min |
+| 03:00–04:50 | Padias / `metacentrum/nvidia/Qwen3.8-Flash-Next-NVFP4` / medium (8 agentů a1–a8) | 86 runner konfigurací + lokální screeny, viz tabulka výše | žádná nepřekonala baseline přes pásmo; archive |

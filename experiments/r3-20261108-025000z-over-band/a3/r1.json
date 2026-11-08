@@ -1,0 +1,9 @@
+[
+ {"name":"a3_r1_edgectrl","params":{"EDGE_INC":2.0,"EDGE2_INC":2.5}},
+ {"name":"a3_r1_cap10","params":{"CAP_EXTRA":10,"GUARD_EXTRA":10}},
+ {"name":"a3_r1_cap60","params":{"CAP_EXTRA":60,"GUARD_EXTRA":60}},
+ {"name":"a3_r1_cap60_u50_e2i4","params":{"CAP_EXTRA":60,"GUARD_EXTRA":60,"EDGE_INC":2.0,"EDGE2_INC":4.0,"UNW_UNDER":50}},
+ {"name":"a3_r1_cap60_u0","params":{"CAP_EXTRA":60,"GUARD_EXTRA":60,"EDGE_INC":2.0,"EDGE2_INC":2.5,"UNW_UNDER":0}},
+ {"name":"a3_r1_cap20_u10","params":{"CAP_EXTRA":20,"GUARD_EXTRA":20,"EDGE_INC":2.0,"EDGE2_INC":2.5,"UNW_UNDER":10}},
+ {"name":"a3_r1_cap20_u0_hold5","params":{"CAP_EXTRA":20,"GUARD_EXTRA":20,"EDGE_INC":2.0,"EDGE2_INC":2.5,"UNW_UNDER":0,"OVR_HOLD_US":5000,"OVR_HOLD_PRED":0.6}}
+]
