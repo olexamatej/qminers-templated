@@ -1,5 +1,8 @@
 # R3 lessons → R4 playbook (Dominik Huml / claude-opus-5-5 / high, 2026-11-08)
 
+Current R3 recommendation: **C003** (`strategies/hybrid_mm_r3_regime_fv.py`), not C006. C006 missed the WF screen; its marginal train gain does not establish a promotion. See [correction, uncertainty source and Arena record](R3_CANDIDATE_CORRECTION.cs.md). Submission is exclusively Dominik Huml’s decision.
+
+
 ## What moved PnL in R3 (WF Σ on train, 5 expanding folds, fraction 0.375)
 1. **Pick the right base model first**: r2-regime beat joint6 by +25% WF and +6% on validation. Replay every past incumbent on the new tape before any research (`sprint/r4/bootstrap.sh`).
 2. **New information beats tuning**: insert-price fair value (C003) added +5% WF and +16% validation vs r2-regime. Every tuning or recalibration lane we tried gave 0% or less.

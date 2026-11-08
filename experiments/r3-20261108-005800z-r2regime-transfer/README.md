@@ -1,5 +1,10 @@
 # r3-20261108-005800z-r2regime-transfer
 
+## Oprava doporučení 2026-11-08
+
+Doporučení vráceno na **C003**; C006 je nepromovaný pokus (WF +1,85 % pod 2% prahem). Starší tvrzení a výsledky zůstávají historií. Interpretace připojena přes `experiment.py note` k běhům C003 a C006; [zdůvodnění a ověřovací replay](../../sprint/R3_CANDIDATE_CORRECTION.cs.md). Arena final se touto opravou nemění.
+
+
 <!-- experiment-catalog:begin -->
 ## Aktuální stav a uložené běhy
 
