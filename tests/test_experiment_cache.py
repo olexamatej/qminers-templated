@@ -138,7 +138,8 @@ class TrainingCacheContract(unittest.TestCase):
             FEATS = FEATURES
             COEF2 = None
         prepares, fits = [], []
-        def prepare(data, target, end_us):
+        def prepare(data, target, end_us, *, all_trades=False):
+            self.assertFalse(all_trades)
             prepares.append(end_us)
             (target / 'features.npy').write_text('extraction fixture')
         def fit(fold, cache, target):

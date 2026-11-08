@@ -34,7 +34,7 @@ class EvaluationSpec(Record):
     initial_train_fraction: float = Field(default=0.375, gt=0, lt=1)
     training_window_us: int | None = Field(default=None, gt=0)
     embargo_us: int = Field(default=0, ge=0)
-    fit: Literal['auto', 'fixed', 'hb25-ols-v1', 'hb8-ols-v1', 'hb8-flow-ewma-v1', 'hb8-winsor-v1', 'yx-policy-v1', 'yx-model-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2', 'ifj-ols-v1', 'trade-history-v1'] = 'auto'
+    fit: Literal['auto', 'fixed', 'hb25-ols-v1', 'hb25-all-trades-ols-v1', 'hb8-ols-v1', 'hb8-flow-ewma-v1', 'hb8-winsor-v1', 'yx-policy-v1', 'yx-model-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2', 'ifj-ols-v1', 'trade-history-v1'] = 'auto'
     observe_execution: bool = False
     observe_forecast: bool = False
     # Required for explicitly frozen learned models; no coefficient-OOS claim.
@@ -95,7 +95,7 @@ def resolve_fit(source, spec):
     if spec.fit != 'auto':
         if spec.fit == 'fixed' and declared is not None and not spec.model_available_us:
             raise ValueError('A fixed learned model needs --model-available-us provenance')
-        if spec.fit in ('hb25-ols-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2') and tuple(declared or ()) != FEATURES:
+        if spec.fit in ('hb25-ols-v1', 'hb25-all-trades-ols-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2') and tuple(declared or ()) != FEATURES:
             raise ValueError('HB25 fitter requires the exact supported 25-feature contract')
         if spec.fit == 'fixed':
             return spec.fit
@@ -103,8 +103,24 @@ def resolve_fit(source, spec):
         return 'fixed'
     if tuple(declared) != FEATURES:
         raise ValueError('Unknown learned feature contract; implement a fitter or declare a fixed model')
-    expected = '620bbb2752228f7b03c64c9d2fda6878b9c01de52d7749df03badff790e5e06f'
-    if features_method is None or hashlib.sha256(ast.dump(features_method, include_attributes=False).encode()).hexdigest() != expected:
+    feature_hash = hashlib.sha256(ast.dump(features_method, include_attributes=False).encode()).hexdigest() if features_method else None
+    if feature_hash == '818dba07dbe6e171ca79ac40665b5182e0bc01618e84364ed3b188a04c24b635':
+        ingest = next((n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name == '_ingest_flow'), None)
+        callback = next((n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name == 'on_order_book_change'), None)
+        prefix = ast.parse('now = snapshot.timestamp_us\nself._ingest_flow(now, trades)').body
+        if (ingest is None or hashlib.sha256(ast.dump(ingest, include_attributes=False).encode()).hexdigest()
+                != '2db63dd31fb8128281afcf2ab1d8ea93d9e71b7545f46678070282c3081d3846'
+                or callback is None or [ast.dump(n, include_attributes=False) for n in callback.body[:2]]
+                != [ast.dump(n, include_attributes=False) for n in prefix]):
+            raise ValueError('All-trades HB25 requires the verified execution-time ingestion before book checks')
+        if spec.fit not in ('auto', 'hb25-all-trades-ols-v1'):
+            raise ValueError('All-trades features require the matching all-trades fit recipe')
+        return 'hb25-all-trades-ols-v1'
+    if spec.fit == 'hb25-all-trades-ols-v1':
+        raise ValueError('All-trades fit recipe requires the verified all-trades feature implementation')
+    # Astra's extra block updates risk-only cluster state; predictive features are unchanged.
+    if feature_hash not in ('620bbb2752228f7b03c64c9d2fda6878b9c01de52d7749df03badff790e5e06f',
+                            'e920034a9024aa55f95925586d9c915a5e760429ad35b38e54e15e0adce59525'):
         raise ValueError('HB25 feature computation changed; update and verify its training adapter')
     return spec.fit if spec.fit in ('hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2') else 'hb25-ols-v1'
 
@@ -119,7 +135,7 @@ def run_evaluation(store, *, config, attribution, spec=None, timeout=900, fold_w
     dataset = store.dataset(candidate.dataset)
     folds = make_plan(dataset, spec)
     fit = resolve_fit(relative_file(store.root, candidate.strategy).read_text(), spec)
-    if fit in ('hb25-ols-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2') and any(k in candidate.params for k in ('COEF', 'INTERCEPT', 'COEF2')):
+    if fit in ('hb25-ols-v1', 'hb25-all-trades-ols-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2') and any(k in candidate.params for k in ('COEF', 'INTERCEPT', 'COEF2')):
         raise ValueError('HB25 fitting conflicts with explicit coefficient overrides')
     if fit == 'yx-model-v1' and any(k in candidate.params for k in ('MODEL_ARTIFACT','COEF','INTERCEPT','COEF2')):
         raise ValueError('Take model fitting conflicts with learned or historical overrides')
@@ -245,7 +261,7 @@ def _run_fold(index):
     strategy = load_strategy_from_file(candidate.strategy, parameters=candidate.params)
     started = time.perf_counter()
     fit_cache = {'status': 'not-required'}
-    if plan['fit'] in ('hb25-ols-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2'):
+    if plan['fit'] in ('hb25-ols-v1', 'hb25-all-trades-ols-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2'):
         if tuple(strategy.FEATS) != hb25.FEATURES or getattr(strategy, 'COEF2', None) is not None:
             raise ValueError('HB25 fitting requires unchanged feature order and no second forecast')
         fitted_path, fit_cache = materialize('hb25-fit',
@@ -395,7 +411,7 @@ def worker(request_path, data_path, logs):
     cache = Path(logs) / 'training'
     caches = {'native': {'status': 'managed-by-build-native'}}
     training_inputs = None
-    if plan['fit'] in ('hb25-ols-v1', 'yx-policy-v1', 'yx-model-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2'):
+    if plan['fit'] in ('hb25-ols-v1', 'hb25-all-trades-ols-v1', 'yx-policy-v1', 'yx-model-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2'):
         end_us = max(hi for f in folds for lo, hi in f.training)
         toolchain_inputs = None
         if 'build_native.py' in candidate.source_sha256:
@@ -410,7 +426,8 @@ def worker(request_path, data_path, logs):
                             'experiment_tools/time_splits.py', 'experiment_tools/evaluation.py')}}
         started = time.perf_counter()
         cache, caches['training'] = materialize('hb25-training', training_inputs,
-            lambda target: hb25.prepare(Path(data_path), target, end_us), fallback=cache)
+            lambda target: hb25.prepare(Path(data_path), target, end_us,
+                all_trades=plan['fit'] == 'hb25-all-trades-ols-v1'), fallback=cache)
         seconds['prepare'] = time.perf_counter() - started
     elif plan['fit'] in ('hb8-ols-v1', 'hb8-flow-ewma-v1', 'hb8-winsor-v1'):
         from . import hb8

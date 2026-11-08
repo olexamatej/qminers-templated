@@ -1,0 +1,18 @@
+{
+  "source": "experiments/r3-20261108-024100z-full-hindsight/conditional-1/band-1000-p1.25/strategy.py",
+  "sha256": "000036144b8d1a03fb54546ec82ced4987b30b45b00fcbc980f4f624338e6239",
+  "result": {
+    "fills": 4150,
+    "traded_volume": 432656,
+    "inventory": 0,
+    "cash": 2253279.0,
+    "mark_price": 9872.0,
+    "breach_penalty": 588915.9800000032,
+    "pnl": 1664363.0199999968,
+    "pnl_se": 199702.64191467752,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 1000
+  }
+}

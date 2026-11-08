@@ -1,0 +1,862 @@
+[
+  {
+    "old_job": "3170d57765264984be361f1c2012bf61",
+    "recipe": "hb25-ols-v1",
+    "new_job": "d767c2bed6154279a471a67efef8e15b",
+    "source_sha256": "ed0bfc8d484637c765f261651015dac1e25e18aa7c23773167fbf323210c099b",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Parity control: C003 with lane L/B/cluster flags off"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033325043149Z-d5e5d63e831b",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "3c1221993b39450983aea7db6214cebb",
+    "recipe": "hb25-all-trades-ols-v1",
+    "new_job": "908d3e9efebb4d5485966dd830fc8dbd",
+    "source_sha256": "8ae044a248c234fe0a7e2387b808294792155e4666adfe61f3d1cfd0b5584d8a",
+    "original_attribution": {
+      "member": "olexamatej",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "hypothesis": "r3-20261108-031000z-c003-all-trades: on; ingest all trades with execution timestamps before checking book"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033325042496Z-157a862b5a26",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "3620025aed8d45bc971ad361b1e97bd8",
+    "recipe": "hb25-ols-v1",
+    "new_job": "c346e038d55c4a47b764412b68c6c73f",
+    "source_sha256": "68e543175e4b898ea522ff2f07901987bbc317645e879549558ca34dbba4afe1",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Astra 3 on C003: online ridge of own passive-fill markout on [1, side*pred, side*inv, vol]; side with expected fill value below TH quotes reduce-only (fc_T05)"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033403106595Z-1bfd45aa0a79",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "38c990a59f2b463ab92614292fc1ac6b",
+    "recipe": "hb25-ols-v1",
+    "new_job": "2d0c9d6fcab2421098eb5275b713089e",
+    "source_sha256": "7bc42a3d387847ae0b5966fdcbbd6b2ab4d8117aeaf0e358d793392224efcbcb",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Astra 4 on C003: decayed >=200-lot IOC cluster volume on a side above TH -> that side quotes only reduce+CAP lots (cl_T1000C0)"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033403112506Z-44c31774bb73",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "3b71d1760afa409e9d9442b7ffc8050c",
+    "recipe": "hb25-ols-v1",
+    "new_job": "acc3ed7d317e4726a7adf05670fd85dc",
+    "source_sha256": "937565f3c83faa75dbadbe3bc7681897146e7f96d7041e4022780ad232cfb1b4",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Lane B grid on C003: FLIPCAP x ORDER_SIZE around the 5/5 fc75/os100 (g_fc75os125)"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033403113325Z-c9ae3d797641",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "4028e91706224340b7a206031116979e",
+    "recipe": "hb25-ols-v1",
+    "new_job": "8bae1f0c1abe4e489e00fc3140bffba3",
+    "source_sha256": "c6f39045ebe1a567858ae42d3537e50e72fc37ad910bac5065d349ac8293b1a9",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Lane B grid on C003: FLIPCAP x ORDER_SIZE around the 5/5 fc75/os100 (g_fc90os75)"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033403094999Z-46c36b8abed4",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "4cc0881e0b814a218084296afe3347b2",
+    "recipe": "hb25-ols-v1",
+    "new_job": "b86c1959cd664da183b2e4eb96b3e7ba",
+    "source_sha256": "afbf7b9213f834f94a56a29240c9ebcced25428919d6752e41baf9d795c3b901",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Astra 3 on C003: online ridge of own passive-fill markout on [1, side*pred, side*inv, vol]; side with expected fill value below TH quotes reduce-only (fc_T0)"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033403110790Z-7a741822141b",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "51807acecd244d75ae58fecc752d8998",
+    "recipe": "hb25-ols-v1",
+    "new_job": "6e070ef10c524e628e1204bd56714122",
+    "source_sha256": "7b11a57561c4fdd8ba214fba8ce7088bba998fd4f4a33b6af884969c7dba3fe6",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Astra 3 on C003: online ridge of own passive-fill markout on [1, side*pred, side*inv, vol]; side with expected fill value below TH quotes reduce-only (fc_Tm05)"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033403112254Z-c0f83f506fae",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "56ddbaa36b084686ad66c8ba13dba1d1",
+    "recipe": "hb25-ols-v1",
+    "new_job": "6642b45f61274a02ad49009701e95871",
+    "source_sha256": "4abe141cb09afc6d46c7a127886ca4c9a4d7ba10476f838982b64089cbde67fb",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Astra B3 on C003: 1-lot sentinel quote D ticks behind touch; its fill lowers the take threshold toward the sweep (se4h2)"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033403108445Z-c5376dbf7db5",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "5a405e7a6e514ee7aac75a282b897235",
+    "recipe": "hb25-ols-v1",
+    "new_job": "cffb42ba41444e5ea9d42c79149336c1",
+    "source_sha256": "00944c58eafbf124e5336851fc10d3ba65579cc933aad0d7163529acf78aae5d",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Astra B3 on C003: 1-lot sentinel quote D ticks behind touch; its fill lowers the take threshold toward the sweep (se4)"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033403113941Z-110d3485410d",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "5f41ab2fdc7c4d75a1526633a592f3ac",
+    "recipe": "hb25-all-trades-ols-v1",
+    "new_job": "c592c018589944f686dc9f8e08a21946",
+    "source_sha256": "7a5cbe41a9cfa21d933f312668f5eadd98aeb87803bbaa7b91f790db44e363f2",
+    "original_attribution": {
+      "member": "olexamatej",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "hypothesis": "r3-20261108-031001z-c006-all-trades: on; ingest all trades with execution timestamps before checking book"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033403303611Z-88b718abd8fc",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "607eed93792e494ca418f0b6e7d1e58a",
+    "recipe": "hb25-ols-v1",
+    "new_job": "32076a6554324e488354c3bed2727420",
+    "source_sha256": "667b660abe81c6f7ea46d08d8f9104d24646e7173344db07f66d74cbdac746e4",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Astra 4 on C003: decayed >=200-lot IOC cluster volume on a side above TH -> that side quotes only reduce+CAP lots (cl_T2000C50)"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033403238717Z-cdba7140cd50",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "620b3fc4bada4bc68ff8c39620472696",
+    "recipe": "hb25-ols-v1",
+    "new_job": "6716209e725841dcbeae957c39e32dc3",
+    "source_sha256": "338f0afc292b8a9088bd5b3521fca62ac9cf0913b552b83682afcc4d6461f211",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Lane B grid on C003: FLIPCAP x ORDER_SIZE around the 5/5 fc75/os100 (g_fc60os100)"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033403386095Z-b970a44fd725",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "6f0133d1e1b0427bae0cdc4e3ec414ca",
+    "recipe": "hb25-ols-v1",
+    "new_job": "2939cfab7b454563beea76f31197fe50",
+    "source_sha256": "386740d37b4cbd04049ad8fe8a8a66b2f1b94d3ba0031eb6770f5c01a5077da3",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Astra B1 on C003: trim excess passive exposure, 1=cancel newest (control) 2=shrink via modify_order keeping FIFO priority (qc2_fc75)"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033403259832Z-29dd78e93d77",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "7c1f9faa0faf481ab0455059d9e29e3d",
+    "recipe": "hb25-ols-v1",
+    "new_job": "543908e956f847f981caea057bc92a58",
+    "source_sha256": "37b58cbab37a7b69f8f9543762568be51605802a15957eea2610952e2b24ec68",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Parity control: C003 with all lane flags off (Astra round 2)"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033403348428Z-37fd9e6adcf3",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "7d30ab6db211402eb7617064641d2fe5",
+    "recipe": "hb25-ols-v1",
+    "new_job": "1cac842f10d347f8b3bfb091784ebf7f",
+    "source_sha256": "487c113e471dbc0c8b440b6cd9afef0795e45be064c106a40ea7e19873075fe1",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Astra B3 on C003: 1-lot sentinel quote D ticks behind touch; its fill lowers the take threshold toward the sweep (se4t5)"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033403422715Z-c21b6746318d",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "7fa1b878b9a346239b001125a4beaa9c",
+    "recipe": "hb25-ols-v1",
+    "new_job": "b276e24125c54cd2bdd73b3f8186f92d",
+    "source_sha256": "217e7283ea6a3663bea279c9a62c577f96bf94847ee5b2de08a1f89abd4d24bc",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Astra 3 on C003: online ridge of own passive-fill markout on [1, side*pred, side*inv, vol]; side with expected fill value below TH quotes reduce-only (fc_H5Tm05)"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033403315912Z-2c0758c8a771",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "87b6c02cbff142a4a986bcdb7ebc3bd0",
+    "recipe": "hb25-ols-v1",
+    "new_job": "ce6f8a6ff4884e188b45ce2be76dd13d",
+    "source_sha256": "d27e34d4124bfe4923da912fc8519c45b94392c3b45d609da63c1fdfe7242418",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Astra B2 on C003: per-side opening-lot token bucket refilled over TB_US limits cumulative exposure to clustered takers (tb75os100)"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033403469075Z-6325920dc6e9",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "904cf864138a42aea65304e6e19df1d7",
+    "recipe": "hb25-ols-v1",
+    "new_job": "ae134a61264d44aea703a580b3a36d66",
+    "source_sha256": "0640eb14ac86202c8c6b37f57fe8e376515f7525156f8729bc951c5feb792225",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Astra B3 on C003: 1-lot sentinel quote D ticks behind touch; its fill lowers the take threshold toward the sweep (se3)"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033403466299Z-3b0c4fb70b15",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "9703af0de6aa4fd9a071e2f3f506e52e",
+    "recipe": "hb25-ols-v1",
+    "new_job": "41f465a569d84c9b9aa6835bb53545a7",
+    "source_sha256": "636fc892702013506d93771a026b837ce4d4e4d4fa86cf302d276d4ab74a6d42",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Astra 3 on C003: online ridge of own passive-fill markout on [1, side*pred, side*inv, vol]; side with expected fill value below TH quotes reduce-only (fc_Tm05_fc75os100)"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033403585243Z-3e7654656830",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "9f46d1b110cb4f29826a8c0512b473cb",
+    "recipe": "hb25-ols-v1",
+    "new_job": "952aef5cf070437eb54e1b5e065ee3bc",
+    "source_sha256": "3c882104e22789c2dc5e844ee4feb311001888893c5695b3f4b1864e353a2ab6",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Astra B3 on C003: 1-lot sentinel quote D ticks behind touch; its fill lowers the take threshold toward the sweep (se6)"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033403553734Z-cf07837ab49b",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "a6b81b9538914c29bcd7d1b709b6360d",
+    "recipe": "hb25-ols-v1",
+    "new_job": "cda5cec123214323b2a9e338d9b17f0b",
+    "source_sha256": "822ba9cc541cb31c8e1d637834c5b94bdb8f3a237e76ee49935a3e736a4c5609",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Astra B2 on C003: per-side opening-lot token bucket refilled over TB_US limits cumulative exposure to clustered takers (tb150)"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033403706053Z-05b784854d8a",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "aa9dfcb54645496eabc9c43c16c7c190",
+    "recipe": "hb25-ols-v1",
+    "new_job": "854c67e2f3b84685b3e9f091ce0bf8e2",
+    "source_sha256": "68c2a0a0f14c92ff4c0fe2664d1eef8f580740f72b9bdfc27f87fc47df5c5695",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Lane B grid on C003: FLIPCAP x ORDER_SIZE around the 5/5 fc75/os100 (g_fc50os125)"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033403689209Z-498ff0e32270",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "ad955bb9910c46c091d7666f2933b7ee",
+    "recipe": "hb25-ols-v1",
+    "new_job": "196567c9d4e743d294c309cd7719e7f6",
+    "source_sha256": "a056d03526fdeb3bd47cf4ba4c7fb698b7a08a87b04340798b04b31191ebbbad",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Lane B grid on C003: FLIPCAP x ORDER_SIZE around the 5/5 fc75/os100 (g_fc50os100)"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033403614950Z-5e42883e6bf3",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "b069a1cc346a4b4baf29c97c361e8c59",
+    "recipe": "hb25-ols-v1",
+    "new_job": "2d34ecc2aace4633bc229fcfdba08dbb",
+    "source_sha256": "fdf5e64092d78843cd9dae3328f6338133ffb03401e8a1ebfa910bd656f7b745",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Astra B1 on C003: trim excess passive exposure, 1=cancel newest (control) 2=shrink via modify_order keeping FIFO priority (qc2)"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033403670774Z-500a180627ef",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "b329d372d5f245b5a4c9e596192371d7",
+    "recipe": "hb25-ols-v1",
+    "new_job": "bd1abfe0559a4a97a3a877fc68f3d200",
+    "source_sha256": "e0384c10a61c180618c94e49633549b66c2fccce118ad5d6b3fc6091341ab4f4",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Astra 4 on C003: decayed >=200-lot IOC cluster volume on a side above TH -> that side quotes only reduce+CAP lots (cl_T1000C0_fc75os100)"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033403594122Z-2d997b51cfea",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "b43c93d6a5944485a04e9c3235f60d55",
+    "recipe": "hb25-ols-v1",
+    "new_job": "923b8bba9e144f3db02e77c235f2436b",
+    "source_sha256": "d14be74d85009476a99b7e871316242fb4a53da216e9fc01ffcf6ec2a38715cb",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Astra B1 on C003: trim excess passive exposure, 1=cancel newest (control) 2=shrink via modify_order keeping FIFO priority (qc1_fc75os100)"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033403720321Z-bcc137582190",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "b5a1a53479bf46e3a471427519e1a251",
+    "recipe": "hb25-ols-v1",
+    "new_job": "fc130bc83cc547438ac331442c2d91c7",
+    "source_sha256": "852cabc18d4be1bc27d2ee1b5da7b06841d95f22971dcc6d08d86564a1f4dd40",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Parity control: C003 with all lane L/B/CL/FC flags off"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033403897995Z-88415ffe8431",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "b9bbbc2d5e944574b2b87ed20ea110db",
+    "recipe": "hb25-ols-v1",
+    "new_job": "7077b1581acc475ba666c4ae66825ca8",
+    "source_sha256": "c55d21fc395ba0656b4a97e1d4581d0f30d4fb51ea295d40c1fd317c3b2283fa",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Astra B1 on C003: trim excess passive exposure, 1=cancel newest (control) 2=shrink via modify_order keeping FIFO priority (qc2_fc75os100)"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033403767506Z-0538d4e69f37",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "c1d4c05065c84f0b9b2b316a75673128",
+    "recipe": "hb25-ols-v1",
+    "new_job": "de5245edbbf2476d8907021bc12e3606",
+    "source_sha256": "fdd1d9faea6ec1ddd2be4eadbf4e757ba2d7bf4f43b6a261ac0134027d8aacd9",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Astra 3 on C003: online ridge of own passive-fill markout on [1, side*pred, side*inv, vol]; side with expected fill value below TH quotes reduce-only (fc_Tm1)"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033403916436Z-f4b076910382",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "c52890fc203c4af5b362e3b79f1249b5",
+    "recipe": "hb25-ols-v1",
+    "new_job": "d005696dd1e047a1b6126548ac13aab1",
+    "source_sha256": "d367d4444d4e23bf6c9ed6631cd617005c8a48f30ffbd492950d33a26ca18db2",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Astra B2 on C003: per-side opening-lot token bucket refilled over TB_US limits cumulative exposure to clustered takers (tb75s)"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033429233732Z-581533400a33",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "c5af90716a0d41a6a72440cdec84ee91",
+    "recipe": "hb25-ols-v1",
+    "new_job": "c6b3ac17f4e64e29815f79bb6fc2156c",
+    "source_sha256": "c8da71c3a451a875cb9764760d3b3df87be841fbf46a6eb3b1017a66bbc3fbfb",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Lane B grid on C003: FLIPCAP x ORDER_SIZE around the 5/5 fc75/os100 (g_fc60os125)"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033429199182Z-b0c0eb2c3311",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "cef9a130b53d465098fb91375d550576",
+    "recipe": "hb25-ols-v1",
+    "new_job": "6192f100c6474b9da7886905f39ef124",
+    "source_sha256": "a9874b579e95afd7e48fb46f8fd382514938a4ab81f884cfb1f6519429990893",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Lane B grid on C003: FLIPCAP x ORDER_SIZE around the 5/5 fc75/os100 (g_fc75os75)"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033429222485Z-282a2ff1f04f",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "de0a829a2bbf433089b74f0349b14cfc",
+    "recipe": "hb25-ols-v1",
+    "new_job": "a84e21c353534278a092113626035900",
+    "source_sha256": "05fdc1538997171c028165651919b90efd587644109df5bdb9b3dab3d0201f6f",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Astra 4 on C003: decayed >=200-lot IOC cluster volume on a side above TH -> that side quotes only reduce+CAP lots (cl_T500C0)"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033429199303Z-b6d17282aa1d",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "e0470f6e0ee748e6aa97e60183cca4c0",
+    "recipe": "hb25-ols-v1",
+    "new_job": "b98d4691250143feb527fe7bccd9f325",
+    "source_sha256": "4c2d9289777f8af4cca1b4387ec6797606dbf291470773085d31a3d163737bc2",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Lane B grid on C003: FLIPCAP x ORDER_SIZE around the 5/5 fc75/os100 (g_fc50os75)"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033442216219Z-02c9d119b004",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "e209827649c44ae585ca226be347ed74",
+    "recipe": "hb25-ols-v1",
+    "new_job": "0400123466994ede8bfa7f83ae98f8f6",
+    "source_sha256": "415212e3c2fdc9a89a7b3d6275f57cc65d552048671b32d52d7e240152f9dccb",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Astra B1 on C003: trim excess passive exposure, 1=cancel newest (control) 2=shrink via modify_order keeping FIFO priority (qc1_fc75)"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033442216779Z-553a819f9b86",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "e48cf0abdbdc48ee91460e6066c90d51",
+    "recipe": "hb25-ols-v1",
+    "new_job": "aeeceb5cf34c4bdf8332356f476eee31",
+    "source_sha256": "4dba9407ecba4f380af5b9e4573e6c9493034a5e425584049fd26eeca6133b5a",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Astra B2 on C003: per-side opening-lot token bucket refilled over TB_US limits cumulative exposure to clustered takers (tb75)"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033442289704Z-f6af66177e9e",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "e97405549fff4af6955546e268d01816",
+    "recipe": "hb25-ols-v1",
+    "new_job": "5806138ee9b64d9f9c1a52f93ad826f3",
+    "source_sha256": "b147d92b148de3c175e6a670949507e790adf8bd3d5fa6ec910f44100d23e1d7",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Lane B grid on C003: FLIPCAP x ORDER_SIZE around the 5/5 fc75/os100 (g_fc60os75)"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033442214599Z-1c14db96da78",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "e9b371918f6d42a784a611fc96a1bf4e",
+    "recipe": "hb25-ols-v1",
+    "new_job": "cd5b8b0504ca4f0fb62a4beb62b39309",
+    "source_sha256": "f92301adf74e4d64ca5099d80190c2e30123a2c9276a6fcf99dc7aebc4547878",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Lane B grid on C003: FLIPCAP x ORDER_SIZE around the 5/5 fc75/os100 (g_fc90os125)"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033442228350Z-daa9f3104f41",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "eef27e16508848bdb161e0850f483543",
+    "recipe": "hb25-ols-v1",
+    "new_job": "df3c90d9bb68488a8a2b4c43a367617a",
+    "source_sha256": "45d8d004ad819091757e6f7a0c48517b5138b49d14fd40a7749756ee5e0f1993",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Astra 4 on C003: decayed >=200-lot IOC cluster volume on a side above TH -> that side quotes only reduce+CAP lots (cl_T500C50)"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033442211390Z-cc7aac034901",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "fc11f3af7b55464a91c1800838a6b335",
+    "recipe": "hb25-ols-v1",
+    "new_job": "7407e401bc0a41c295ed6ae231cc6805",
+    "source_sha256": "27423f178e053cbc788fd4c4b86d3aed41c9f5a836fab0bbbf437208faf8a603",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Astra 4 on C003: decayed >=200-lot IOC cluster volume on a side above TH -> that side quotes only reduce+CAP lots (cl_T2000C0)"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033442214287Z-a86df02df6aa",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "fd0f9d7d8aea4c62a0c39c0ee0e94207",
+    "recipe": "hb25-ols-v1",
+    "new_job": "27e7be00170b4595919bb7e3d4169c45",
+    "source_sha256": "0e44724861b272ed849d01d1043c26b7a2ff6aa25c31457393e82a1093bd4b2a",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Astra 4 on C003: decayed >=200-lot IOC cluster volume on a side above TH -> that side quotes only reduce+CAP lots (cl_T1000C50)"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033442221394Z-80c4ac57cc61",
+    "verified_native_folds": 5
+  },
+  {
+    "old_job": "fd101e1cfdd943d6bc0e72388fe699b9",
+    "recipe": "hb25-ols-v1",
+    "new_job": "96cc1b4cda0f4d06aea4117bb8d43942",
+    "source_sha256": "f528529567ec994f03aedd1cdbdf987d8db6ea20ef9ca4127e624f4a15e31004",
+    "original_attribution": {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "hypothesis": "Lane B grid on C003: FLIPCAP x ORDER_SIZE around the 5/5 fc75/os100 (g_fc90os100)"
+    },
+    "rerun_attribution": {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "status": "completed",
+    "new_run": "20261108T033442219729Z-403754dc7648",
+    "verified_native_folds": 5
+  }
+]

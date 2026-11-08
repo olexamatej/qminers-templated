@@ -1,14 +1,39 @@
 # Temporary Round 3 upload runner
 
+**Current mode: full tape is temporarily disabled.** New uploads run only the
+regular five expanding train folds. Responses carry `full_tape.status = disabled`;
+completion depends only on the five-fold outcome. Full-tape columns and its top
+card are hidden, while historical full-tape results remain in saved job details.
+Set `FULL_TAPE_ENABLED = True` in `runner/service.py` and restore the dashboard
+full-tape fields to re-enable this diagnostic. Existing in-flight jobs may finish
+with their originally captured mode.
+
 A standard-library HTTP API wrapping `experiment.py run --config ...`, with the
 unchanged default five expanding folds, initial training fraction 0.375, inside
 Round 3 train `[1095, 3600000000)` microseconds (Round 2 until the 8 November import; earlier upload records are on `88ff641e…`). Accounts reset between folds and
 market history reconstructs the book. HB25 strategies use the existing automatic
 fit adapter; other policies run fixed. Unsupported learned feature contracts fail
 rather than silently selecting a different fit. This is local evaluation, not an
-organizer submission. Each upload also runs a continuous replay across the full
+organizer submission. When enabled, each upload also runs a continuous replay across the full
 Round 3 tape, using the uploaded weights without refitting. This diagnostic
 includes exposed validation/test periods and is not an out-of-sample score.
+
+Auto-fitting also recognises two verified HB25 variants: Astra's risk-only cluster
+hook retains the original `hb25-ols-v1` predictive features; execution-time trade
+ingestion uses `hb25-all-trades-ols-v1`. The latter includes market trades from
+one-sided-book callbacks and applies flow windows at trade execution timestamps.
+Its preparation and fit cache keys are separate from the original recipe. Both
+retain five expanding train folds and the same label purge. Exact feature/helper
+signatures are checked; unknown feature changes still require a verified adapter.
+
+The 2026-11-08 compatibility repair was checked with 13 targeted Python 3.13
+regressions, including feature-vector parity and future-label containment. All
+43 rejected compatible uploads were then retried unchanged: all 215 native train
+folds completed, with full tape disabled. Original failures remain in the active
+history; replacement jobs include `compatibility retry of <original job>` in
+their hypothesis. See the [source-hash and retry mapping](evidence/20261108-fit-compat-retries.json).
+The mapping preserves original authorship separately from retry attribution;
+the canonical outcomes and captured source remain in the remote runner records.
 
 Set `RUNNER_URL` to the private HTTPS base URL supplied at deployment (including
 its secret path, without a trailing slash). Upload the raw `.py` file:
@@ -104,6 +129,9 @@ The API binds loopback only; the tunnel URL appears in `tunnel.log`, and the gen
 32-byte hex secret is in the owner-only `secret` file. The tunnel and service
 terminate with the Slurm allocation (ingress checks every 30 seconds).
 Stop early with `scancel JOB_ID`. A tunnel restart creates a new public hostname.
+Scheduler polling has a ten-second timeout. Transient scheduler errors retain
+ingress and retry; only a successful status query confirming the allocation is
+no longer running or completing shuts it down.
 
 Bubblewrap is required and must support user namespaces. Upload subprocesses get
 an isolated process/filesystem/network namespace: read-only system tools, Python

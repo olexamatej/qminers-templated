@@ -14,7 +14,11 @@ tools/cloudflared tunnel --no-autoupdate --url http://127.0.0.1:18765 --protocol
 tunnel_pid=$!
 trap 'kill "$forward_pid" "$tunnel_pid" 2>/dev/null || true' EXIT
 while kill -0 "$forward_pid" 2>/dev/null && kill -0 "$tunnel_pid" 2>/dev/null; do
-  [[ $(squeue -h -j "$job" -o '%T') == RUNNING ]] || exit 0
+  if state=$(timeout 10 squeue -h -j "$job" -o '%T'); then
+    [[ "$state" == RUNNING || "$state" == COMPLETING ]] || exit 0
+  else
+    echo 'Scheduler unavailable; retaining ingress and retrying.' >&2
+  fi
   sleep 30
 done
 exit 1
