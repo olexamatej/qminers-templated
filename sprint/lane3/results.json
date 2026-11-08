@@ -25,6 +25,20 @@
       "dh2": 0.0
     },
     {
+      "cfg": "cool100",
+      "pnl": 310076.17,
+      "h1": 133276.46,
+      "h2": 176799.71,
+      "penalty": 1325.83,
+      "neg25": 6,
+      "windows": 144,
+      "last_s": 3599,
+      "terminal_curve_gap": 0.0,
+      "delta": -5981.0,
+      "dh1": -4107.0,
+      "dh2": -1874.0
+    },
+    {
       "cfg": "cool20",
       "pnl": 315785.17,
       "h1": 136820.46,
@@ -37,6 +51,20 @@
       "delta": -272.0,
       "dh1": -563.0,
       "dh2": 291.0
+    },
+    {
+      "cfg": "cool75",
+      "pnl": 311822.17,
+      "h1": 134117.46,
+      "h2": 177704.71,
+      "penalty": 1325.83,
+      "neg25": 6,
+      "windows": 144,
+      "last_s": 3599,
+      "terminal_curve_gap": 0.0,
+      "delta": -4235.0,
+      "dh1": -3266.0,
+      "dh2": -969.0
     },
     {
       "cfg": "gate1p0",
@@ -136,5 +164,20 @@
       "dh1": -3635.0,
       "dh2": -4852.0
     }
-  ]
+  ],
+  "verification": {
+    "baseline_result_and_curve_exact_match": true,
+    "all_11_complete": true,
+    "same_cli_settings": true,
+    "halves_delta_conservation": true,
+    "windows_checked_with": "sprint/windows.py",
+    "decision": "Keep baseline: no tested change wins both halves, so no qualifying plateau and no combination run.",
+    "best_raw_pnl_source": "sprint/lane3/gate1p0.py",
+    "recommended_source": "sprint/lane3/r2regime_cal.py",
+    "attribution": {
+      "member": "Dominik Huml",
+      "model": "gpt-6.1-sol",
+      "effort": "high"
+    }
+  }
 }

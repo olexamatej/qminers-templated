@@ -30,3 +30,16 @@ Official 5-fold expanding WF, same plan (fit fixed):
 | 4 | 17 996 | 27 595 |
 | 5 | 37 012 | 44 971 |
 | Σ | 165 590 | **206 293** (+24.6 %, 5/5 folds) |
+
+## Lane 2 — insert-price fair value in r2-regime (Sol, gpt-6.1-sol high)
+
+Continuous train grid (8 configs, all reported in `sprint/lane2/results.json`): best `both-w0.5-f0` +17 718 (both halves up, penalty 839 vs 1 326); `both-w0.5-f1` +14 028; weight 1.0 weaker. FV fit only on R3 train [0,1350) s.
+
+WF (same plan, fit fixed, model available 1350 s) vs r2-regime 206 293:
+
+| cand | file | WF Σ | Δ | folds | won |
+|---|---|---:|---:|---|---|
+| C002 | both-w0.5-f0 | 215 759 | +9 466 (+4.6 %) | 29367 / 41698 / 69947 / 30001 / 44746 | 4/5 |
+| C003 | both-w0.5-f1 | 217 012 | +10 719 (+5.2 %) | 27010 / 41347 / 71905 / 29355 / 47395 | 4/5 |
+
+Verdict: accepted (plateau at weight 0.5, both filter settings pass 2 % / ≥3 folds).
