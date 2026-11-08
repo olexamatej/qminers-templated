@@ -28,6 +28,7 @@ Generováno z `strategies/active.json`; modely jsou reference, nikoli nové tvrz
 | [ifj](../strategies/insert_fair_mm.py) | candidate | New R2 maker-taker: insert-price fair-value forecast (0.5 s, fit R2 [0,1350) s) for quote skew/pull and IOC takes, 2 s volatility gate with lower gated take margin. R2 WF 173027 vs HB5-R2-VOL 97133; full tape 470459. See experiments/r2-20261107-205200z-insert-fair-jump-mm/README.md. |
 | [r2-regime](../strategies/hybrid_mm_r2_regime.py) | candidate | r2-pnlmax regular state + separate volatile state (5 s RV gate 1.5; volatile takes without post-change wait, 50 ms cooldown, threshold 0.5, no calibration). Runner WF 125877 vs 107900, full tape 416002 vs 235586. Dominated by ifj. See experiments/r2-20261107-211600z-regime-switch/README.md. |
 | [round3-hindsight-ioc](../strategies/round3_hindsight_ioc.py) | oracle-reference | Full Round 3 hindsight IOC schedule; 1747782.89 net PnL, flat ending; best of 24 full-tape fits/combinations. Future information intentionally embedded. See experiments/r3-20261108-024100z-full-hindsight/README.md. |
+| [round3-hindsight-mixed](../strategies/round3_hindsight_mixed.py) | oracle-reference | Full Round 3 hindsight maker/taker schedule; 2454768.70 net PnL, flat ending, above IOC-only 1747782.89. Exact-tape future information embedded; no generalization/submission claim. See experiments/r3-20261108-033500z-hindsight-maker/README.md. |
 <!-- active-models:end -->
 
 <!-- canonical-train-eval:pointer -->
@@ -230,6 +231,7 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [r3-20261108-024100z-tooling-parity](r3-20261108-024100z-tooling-parity/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · xhigh | 1 |
 | [r3-20261108-025000z-c003-inventory-reservation](r3-20261108-025000z-c003-inventory-reservation/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [r3-20261108-025100z-c003-circuit-breaker](r3-20261108-025100z-c003-circuit-breaker/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [target 2 million](r3-20261108-033500z-hindsight-maker/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · high | 0 |
 | [provenance bridge](upload/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 1 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->

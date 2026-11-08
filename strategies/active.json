@@ -105,6 +105,13 @@
       "sha256": "2e42b7a261e01e91217603a0a947b4cbbe0466feeb4cc76a541da3fe72d65a90",
       "role": "oracle-reference",
       "purpose": "Full Round 3 hindsight IOC schedule; 1747782.89 net PnL, flat ending; best of 24 full-tape fits/combinations. Future information intentionally embedded. See experiments/r3-20261108-024100z-full-hindsight/README.md."
+    },
+    {
+      "id": "round3-hindsight-mixed",
+      "strategy": "strategies/round3_hindsight_mixed.py",
+      "sha256": "f9fff135bef24040a8b6652ce2a614731fb076a141bc37f399c044a3b1ef1322",
+      "role": "oracle-reference",
+      "purpose": "Full Round 3 hindsight maker/taker schedule; 2454768.70 net PnL, flat ending, above IOC-only 1747782.89. Exact-tape future information embedded; no generalization/submission claim. See experiments/r3-20261108-033500z-hindsight-maker/README.md."
     }
   ]
 }
