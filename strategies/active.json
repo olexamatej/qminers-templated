@@ -2,6 +2,20 @@
   "schema_version": 1,
   "models": [
     {
+      "id": "r3-dir-r1",
+      "strategy": "strategies/hybrid_mm_r3_dir_r1.py",
+      "sha256": "01336a4b86796601b3a6767fb980a42e69f4b82bf14dd3014876d9af4c5c066c",
+      "role": "research-reference",
+      "purpose": "Zero-parameter clean directional R1 HB25 (DIR_MODE=1, R3_MODE=0: zeroing INTERCEPT, v1s, tsl, sp2, qi_f1s, f10s, dm10, dm60 and symmetrizing lbq/laq). R3 expanding WF 221850 vs C003 217012 (+4838, +2.23%, paired t=+1.45, penalty 300, sampled DD 9300). See experiments/r3-20261108-035800z-c003-dir-hb25-shrinkage/README.md."
+    },
+    {
+      "id": "r3-dir-plus-d",
+      "strategy": "strategies/hybrid_mm_r3_dir_plus_d.py",
+      "sha256": "14b225c84448c9c3bcd376742e9335a27adbac2f75432ce267f199045550eed9",
+      "role": "research-reference",
+      "purpose": "Clean directional R1 HB25 (DIR_MODE=1) + prefix-fitted deep-insert residual (R3_MODE=1, D-w0.5: deep100, deep500 without mom10). R3 expanding WF 223436 vs C003 217012 (+6424, +2.96%, 4/5 folds, volatile regime +5598 t=+1.89, overall paired t=+1.39, penalty 350, sampled DD 9170). See experiments/r3-20261108-041700z-c003-dir-f10s-plus-deep/README.md."
+    },
+    {
       "id": "r3-regime-fv-dmr",
       "strategy": "strategies/hybrid_mm_r3_regime_fv_dmr.py",
       "sha256": "7a5cbe41a9cfa21d933f312668f5eadd98aeb87803bbaa7b91f790db44e363f2",
