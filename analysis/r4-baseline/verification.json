@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "tests": {
+    "unittest": {
+      "tests": 6,
+      "failures": 0,
+      "generated_ledger_operations": 5000
+    },
+    "saved_account_identity": "passed",
+    "minute_pnl_telescope": "passed",
+    "full_curve_points": 6001,
+    "jump_clusters": 64,
+    "embedded_svg_figures": 8,
+    "artifact_hashes": "passed",
+    "local_download_links": "passed",
+    "strategy_source_unchanged": "passed",
+    "no_simulator_or_subprocess_imports": "passed"
+  },
+  "limitations": [
+    "No browser interaction test performed; exported PNG figures were inspected directly.",
+    "No replay was run by the offline analysis or renderer. Raw observations remain local and ignored."
+  ]
+}

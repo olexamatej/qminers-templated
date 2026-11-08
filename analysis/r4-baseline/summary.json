@@ -1,0 +1,1224 @@
+{
+  "protocol": "Offline saved observations; entire R4 is TRAIN; fixed strategy weights; one continuous account; no replay launched by this tool.",
+  "attribution": {
+    "member": "Dominik Huml",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "high"
+  },
+  "metrics": {
+    "fills": 7191,
+    "traded_volume": 872506,
+    "inventory": 100,
+    "cash": 107281.0,
+    "mark_price": 9554.0,
+    "breach_penalty": 695.2800000000001,
+    "pnl": 1061985.72,
+    "pnl_se": 44256.80609359328,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 100
+  },
+  "baseline_metrics": {
+    "fills": 7193,
+    "traded_volume": 873136,
+    "inventory": 100,
+    "cash": 141539.0,
+    "mark_price": 9554.0,
+    "breach_penalty": 695.2800000000001,
+    "pnl": 1096243.72,
+    "pnl_se": 45003.3185872266,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 100
+  },
+  "decomposition": {
+    "spread_capture": 3264.5,
+    "inventory_carry": 1059516.5,
+    "final_mark_adjustment": -100.0,
+    "penalty": -695.2800000000001,
+    "total": 1061985.72
+  },
+  "carry_by_position": {
+    "long": 507914.5,
+    "short": 551602.0,
+    "flat": 0.0
+  },
+  "inventory": {
+    "long_s": 2970.8203700000004,
+    "short_s": 3024.856696,
+    "flat_s": 4.316361000000001,
+    "at_limit_s": 4662.986846,
+    "breach_s": 0.069528,
+    "maximum_abs": 300,
+    "mean": -0.898060134824878,
+    "mean_abs": 88.69816980084504
+  },
+  "fill_segments": 14523,
+  "filled_orders": 7191,
+  "sent_orders": 30097,
+  "execution": [
+    {
+      "site": "_side",
+      "sent_orders": 26848,
+      "requested_volume": 3688134,
+      "filled_orders": 3979,
+      "fill_order_fraction": 0.14820470798569726,
+      "executed_volume": 422820,
+      "execution_fraction": 0.1146433399654134
+    },
+    {
+      "site": "_take",
+      "sent_orders": 3236,
+      "requested_volume": 532542,
+      "filled_orders": 3199,
+      "fill_order_fraction": 0.988566131025958,
+      "executed_volume": 449163,
+      "execution_fraction": 0.8434320673299007
+    },
+    {
+      "site": "_unwind",
+      "sent_orders": 13,
+      "requested_volume": 523,
+      "filled_orders": 13,
+      "fill_order_fraction": 1.0,
+      "executed_volume": 523,
+      "execution_fraction": 1.0
+    }
+  ],
+  "groups": {
+    "site": [
+      {
+        "group": "_side",
+        "segments": 6051,
+        "filled_orders": 3979,
+        "volume": 422820,
+        "capture": 230602.5,
+        "capture_per_lot": 0.5453916560238399,
+        "pending_cancel_volume": 5951,
+        "markout_5ms": 0.4283714110023178,
+        "eligible_volume_5ms": 422820,
+        "markout_100ms": 0.31353885814294497,
+        "eligible_volume_100ms": 422820,
+        "markout_1s": 0.04279717137316116,
+        "eligible_volume_1s": 422820,
+        "markout_5s": 0.424860460716144,
+        "eligible_volume_5s": 422820,
+        "markout_30s": 1.02108935244312,
+        "eligible_volume_30s": 422820
+      },
+      {
+        "group": "_take",
+        "segments": 8447,
+        "filled_orders": 3199,
+        "volume": 449163,
+        "capture": -226813.5,
+        "capture_per_lot": -0.5049692427915924,
+        "pending_cancel_volume": 0,
+        "markout_5ms": -0.4145844604297326,
+        "eligible_volume_5ms": 449163,
+        "markout_100ms": -0.1119782796000561,
+        "eligible_volume_100ms": 449163,
+        "markout_1s": 1.1648254642523983,
+        "eligible_volume_1s": 449163,
+        "markout_5s": 1.9403426641895403,
+        "eligible_volume_5s": 448369,
+        "markout_30s": 1.5807797066108,
+        "eligible_volume_30s": 445347
+      },
+      {
+        "group": "_unwind",
+        "segments": 25,
+        "filled_orders": 13,
+        "volume": 523,
+        "capture": -524.5,
+        "capture_per_lot": -1.002868068833652,
+        "pending_cancel_volume": 0,
+        "markout_5ms": -0.7533460803059273,
+        "eligible_volume_5ms": 523,
+        "markout_100ms": -0.9340344168260039,
+        "eligible_volume_100ms": 523,
+        "markout_1s": -1.1711281070745698,
+        "eligible_volume_1s": 523,
+        "markout_5s": 0.8317399617590823,
+        "eligible_volume_5s": 523,
+        "markout_30s": -10.811663479923519,
+        "eligible_volume_30s": 523
+      }
+    ],
+    "execution": [
+      {
+        "group": "maker",
+        "segments": 6048,
+        "filled_orders": 3976,
+        "volume": 422671,
+        "capture": 230677.0,
+        "capture_per_lot": 0.545760177537612,
+        "pending_cancel_volume": 5802,
+        "markout_5ms": 0.42869631462768915,
+        "eligible_volume_5ms": 422671,
+        "markout_100ms": 0.3138256468979419,
+        "eligible_volume_100ms": 422671,
+        "markout_1s": 0.04323930432889884,
+        "eligible_volume_1s": 422671,
+        "markout_5s": 0.42545147407794714,
+        "eligible_volume_5s": 422671,
+        "markout_30s": 1.0282406410659828,
+        "eligible_volume_30s": 422671
+      },
+      {
+        "group": "taker",
+        "segments": 8475,
+        "filled_orders": 3215,
+        "volume": 449835,
+        "capture": -227412.5,
+        "capture_per_lot": -0.5055464781531006,
+        "pending_cancel_volume": 149,
+        "markout_5ms": -0.41500439049873844,
+        "eligible_volume_5ms": 449835,
+        "markout_100ms": -0.11306256738581924,
+        "eligible_volume_100ms": 449835,
+        "markout_1s": 1.161322484911134,
+        "eligible_volume_1s": 449835,
+        "markout_5s": 1.937992299144176,
+        "eligible_volume_5s": 449041,
+        "markout_30s": 1.5592844699441055,
+        "eligible_volume_30s": 446019
+      }
+    ],
+    "regime": [
+      {
+        "group": "0",
+        "segments": 9991,
+        "filled_orders": 5453,
+        "volume": 640270,
+        "capture": 121614.5,
+        "capture_per_lot": 0.18994252424758304,
+        "pending_cancel_volume": 5951,
+        "markout_5ms": 0.1331383635028972,
+        "eligible_volume_5ms": 640270,
+        "markout_100ms": 0.10854248988707889,
+        "eligible_volume_100ms": 640270,
+        "markout_1s": 0.21396285941868273,
+        "eligible_volume_1s": 640270,
+        "markout_5s": 0.5424313180377028,
+        "eligible_volume_5s": 640270,
+        "markout_30s": 0.5211949646242992,
+        "eligible_volume_30s": 640270
+      },
+      {
+        "group": "1",
+        "segments": 4532,
+        "filled_orders": 1738,
+        "volume": 232236,
+        "capture": -118350.0,
+        "capture_per_lot": -0.5096109130367384,
+        "pending_cancel_volume": 0,
+        "markout_5ms": -0.39068232315403295,
+        "eligible_volume_5ms": 232236,
+        "markout_100ms": 0.05291599924215023,
+        "eligible_volume_100ms": 232236,
+        "markout_1s": 1.738255481492964,
+        "eligible_volume_1s": 232236,
+        "markout_5s": 3.036447576498648,
+        "eligible_volume_5s": 231442,
+        "markout_30s": 3.486439453638035,
+        "eligible_volume_30s": 228420
+      }
+    ],
+    "side": [
+      {
+        "group": "buy",
+        "segments": 7305,
+        "filled_orders": 3645,
+        "volume": 436303,
+        "capture": 1148.5,
+        "capture_per_lot": 0.002632344952934085,
+        "pending_cancel_volume": 3500,
+        "markout_5ms": -0.013212148438126715,
+        "eligible_volume_5ms": 436303,
+        "markout_100ms": 0.09077980211000154,
+        "eligible_volume_100ms": 436303,
+        "markout_1s": 0.6282480294657612,
+        "eligible_volume_1s": 436303,
+        "markout_5s": 0.990855826714934,
+        "eligible_volume_5s": 435906,
+        "markout_30s": -1.117982016831877,
+        "eligible_volume_30s": 434295
+      },
+      {
+        "group": "sell",
+        "segments": 7218,
+        "filled_orders": 3546,
+        "volume": 436203,
+        "capture": 2116.0,
+        "capture_per_lot": 0.004850952423527578,
+        "pending_cancel_volume": 2451,
+        "markout_5ms": 0.0006384642013007705,
+        "eligible_volume_5ms": 436203,
+        "markout_100ms": 0.09669351196575907,
+        "eligible_volume_100ms": 436203,
+        "markout_1s": 0.6111214274087982,
+        "eligible_volume_1s": 436203,
+        "markout_5s": 1.4183925875274779,
+        "eligible_volume_5s": 435806,
+        "markout_30s": 3.7192232875608604,
+        "eligible_volume_30s": 434395
+      }
+    ],
+    "inventory_action": [
+      {
+        "group": "increasing",
+        "segments": 6424,
+        "filled_orders": 4135,
+        "volume": 334232,
+        "capture": -3260.5,
+        "capture_per_lot": -0.009755199980851625,
+        "pending_cancel_volume": 1932,
+        "markout_5ms": -0.04199627803441921,
+        "eligible_volume_5ms": 334232,
+        "markout_100ms": 0.07181388975322531,
+        "eligible_volume_100ms": 334232,
+        "markout_1s": 0.658494698293401,
+        "eligible_volume_1s": 334232,
+        "markout_5s": 1.3729801276906675,
+        "eligible_volume_5s": 333932,
+        "markout_30s": 0.5723374125821675,
+        "eligible_volume_30s": 333313
+      },
+      {
+        "group": "reducing",
+        "segments": 6903,
+        "filled_orders": 3877,
+        "volume": 303726,
+        "capture": 17235.0,
+        "capture_per_lot": 0.056745224314019876,
+        "pending_cancel_volume": 3019,
+        "markout_5ms": 0.13825125277388173,
+        "eligible_volume_5ms": 303726,
+        "markout_100ms": 0.21091707657559775,
+        "eligible_volume_100ms": 303726,
+        "markout_1s": 0.5055592869889308,
+        "eligible_volume_1s": 303726,
+        "markout_5s": 0.9832735331363445,
+        "eligible_volume_5s": 303232,
+        "markout_30s": 1.0389992361843605,
+        "eligible_volume_30s": 302429
+      },
+      {
+        "group": "same absolute",
+        "segments": 1196,
+        "filled_orders": 1196,
+        "volume": 234548,
+        "capture": -10710.0,
+        "capture_per_lot": -0.045662295137882225,
+        "pending_cancel_volume": 1000,
+        "markout_5ms": -0.14257209611678634,
+        "eligible_volume_5ms": 234548,
+        "markout_100ms": -0.026766376178863176,
+        "eligible_volume_100ms": 234548,
+        "markout_1s": 0.7121697904053754,
+        "eligible_volume_1s": 234548,
+        "markout_5s": 1.25101045415011,
+        "eligible_volume_5s": 234548,
+        "markout_30s": 2.683375688994969,
+        "eligible_volume_30s": 232948
+      }
+    ],
+    "age_bin": [
+      {
+        "group": "[0.0, 10.0)",
+        "segments": 8568,
+        "filled_orders": 3307,
+        "volume": 457471,
+        "capture": -223106.0,
+        "capture_per_lot": -0.48769430193389307,
+        "pending_cancel_volume": 1099,
+        "markout_5ms": -0.40736899169564844,
+        "eligible_volume_5ms": 457471,
+        "markout_100ms": -0.1117404163324014,
+        "eligible_volume_100ms": 457471,
+        "markout_1s": 1.1431500575992795,
+        "eligible_volume_1s": 457471,
+        "markout_5s": 1.970036809386065,
+        "eligible_volume_5s": 456677,
+        "markout_30s": 1.682555025294552,
+        "eligible_volume_30s": 453655
+      },
+      {
+        "group": "[10.0, 50.0)",
+        "segments": 421,
+        "filled_orders": 410,
+        "volume": 33294,
+        "capture": 20860.5,
+        "capture_per_lot": 0.6265543341142549,
+        "pending_cancel_volume": 1286,
+        "markout_5ms": 0.27622094071003783,
+        "eligible_volume_5ms": 33294,
+        "markout_100ms": -0.05711239262329549,
+        "eligible_volume_100ms": 33294,
+        "markout_1s": 0.0465248993812699,
+        "eligible_volume_1s": 33294,
+        "markout_5s": 0.6425932600468552,
+        "eligible_volume_5s": 33294,
+        "markout_30s": 0.11435994473478704,
+        "eligible_volume_30s": 33294
+      },
+      {
+        "group": "[50.0, 100.0)",
+        "segments": 424,
+        "filled_orders": 401,
+        "volume": 35757,
+        "capture": 20877.0,
+        "capture_per_lot": 0.5838577061834046,
+        "pending_cancel_volume": 942,
+        "markout_5ms": 0.31749028162317866,
+        "eligible_volume_5ms": 35757,
+        "markout_100ms": 0.08982856503621668,
+        "eligible_volume_100ms": 35757,
+        "markout_1s": 0.11790698324803535,
+        "eligible_volume_1s": 35757,
+        "markout_5s": 0.24079201275274772,
+        "eligible_volume_5s": 35757,
+        "markout_30s": 4.592331571440557,
+        "eligible_volume_30s": 35757
+      },
+      {
+        "group": "[100.0, 500.0)",
+        "segments": 2544,
+        "filled_orders": 1977,
+        "volume": 190200,
+        "capture": 102443.0,
+        "capture_per_lot": 0.5386067297581493,
+        "pending_cancel_volume": 2118,
+        "markout_5ms": 0.43763932702418507,
+        "eligible_volume_5ms": 190200,
+        "markout_100ms": 0.3225867507886435,
+        "eligible_volume_100ms": 190200,
+        "markout_1s": -0.1035410094637224,
+        "eligible_volume_1s": 190200,
+        "markout_5s": -0.0002444794952681388,
+        "eligible_volume_5s": 190200,
+        "markout_30s": 0.14988958990536277,
+        "eligible_volume_30s": 190200
+      },
+      {
+        "group": "[500.0, 1000.0)",
+        "segments": 1760,
+        "filled_orders": 1269,
+        "volume": 111728,
+        "capture": 58922.0,
+        "capture_per_lot": 0.5273700415294286,
+        "pending_cancel_volume": 311,
+        "markout_5ms": 0.488181118430474,
+        "eligible_volume_5ms": 111728,
+        "markout_100ms": 0.43861431333237866,
+        "eligible_volume_100ms": 111728,
+        "markout_1s": 0.1970992052126593,
+        "eligible_volume_1s": 111728,
+        "markout_5s": 0.41360715308606616,
+        "eligible_volume_5s": 111728,
+        "markout_30s": 0.43126611055420305,
+        "eligible_volume_30s": 111728
+      },
+      {
+        "group": "[1000.0, inf)",
+        "segments": 806,
+        "filled_orders": 490,
+        "volume": 44056,
+        "capture": 23268.0,
+        "capture_per_lot": 0.5281459960050844,
+        "pending_cancel_volume": 195,
+        "markout_5ms": 0.511666969311785,
+        "eligible_volume_5ms": 44056,
+        "markout_100ms": 0.48192073724350826,
+        "eligible_volume_100ms": 44056,
+        "markout_1s": 0.21855138914109315,
+        "eligible_volume_1s": 44056,
+        "markout_5s": 1.6847648447430543,
+        "eligible_volume_5s": 44056,
+        "markout_30s": 2.770780370437625,
+        "eligible_volume_30s": 44056
+      }
+    ],
+    "signal_bin": [
+      {
+        "group": "[-inf, -0.5)",
+        "segments": 474,
+        "filled_orders": 316,
+        "volume": 35851,
+        "capture": 20254.0,
+        "capture_per_lot": 0.5649493737971046,
+        "pending_cancel_volume": 616,
+        "markout_5ms": 0.37385289113274384,
+        "eligible_volume_5ms": 35851,
+        "markout_100ms": 0.12185155225795655,
+        "eligible_volume_100ms": 35851,
+        "markout_1s": -1.228598923321525,
+        "eligible_volume_1s": 35851,
+        "markout_5s": -1.4800981841510696,
+        "eligible_volume_5s": 35851,
+        "markout_30s": -1.5997880114920087,
+        "eligible_volume_30s": 35851
+      },
+      {
+        "group": "[-0.5, 0.0)",
+        "segments": 2085,
+        "filled_orders": 1456,
+        "volume": 156444,
+        "capture": 85844.0,
+        "capture_per_lot": 0.5487203088645138,
+        "pending_cancel_volume": 2650,
+        "markout_5ms": 0.419798777837437,
+        "eligible_volume_5ms": 156444,
+        "markout_100ms": 0.3147963488532638,
+        "eligible_volume_100ms": 156444,
+        "markout_1s": 0.10916366239676817,
+        "eligible_volume_1s": 156444,
+        "markout_5s": 0.14120707729283322,
+        "eligible_volume_5s": 156444,
+        "markout_30s": 1.1140440029659175,
+        "eligible_volume_30s": 156444
+      },
+      {
+        "group": "[0.0, 0.5)",
+        "segments": 1455,
+        "filled_orders": 974,
+        "volume": 91083,
+        "capture": 48996.5,
+        "capture_per_lot": 0.5379324352513641,
+        "pending_cancel_volume": 1051,
+        "markout_5ms": 0.4417015249827081,
+        "eligible_volume_5ms": 91083,
+        "markout_100ms": 0.3143067312231701,
+        "eligible_volume_100ms": 91083,
+        "markout_1s": 0.12639021551771462,
+        "eligible_volume_1s": 91083,
+        "markout_5s": 1.0720826059747703,
+        "eligible_volume_5s": 91083,
+        "markout_30s": 1.0716763830791696,
+        "eligible_volume_30s": 91083
+      },
+      {
+        "group": "[0.5, 1.0)",
+        "segments": 6930,
+        "filled_orders": 2791,
+        "volume": 383581,
+        "capture": -108571.0,
+        "capture_per_lot": -0.28304582343755297,
+        "pending_cancel_volume": 671,
+        "markout_5ms": -0.24326804508043934,
+        "eligible_volume_5ms": 383581,
+        "markout_100ms": -0.07605434054345757,
+        "eligible_volume_100ms": 383581,
+        "markout_1s": 0.7844549130431382,
+        "eligible_volume_1s": 383581,
+        "markout_5s": 1.1703437513048562,
+        "eligible_volume_5s": 383184,
+        "markout_30s": 0.6408169525117843,
+        "eligible_volume_30s": 381442
+      },
+      {
+        "group": "[1.0, 2.0)",
+        "segments": 3403,
+        "filled_orders": 1555,
+        "volume": 195868,
+        "capture": -39114.5,
+        "capture_per_lot": -0.1996982661792636,
+        "pending_cancel_volume": 770,
+        "markout_5ms": -0.1463179284007597,
+        "eligible_volume_5ms": 195868,
+        "markout_100ms": 0.06516888925194518,
+        "eligible_volume_100ms": 195868,
+        "markout_1s": 1.1186896277084568,
+        "eligible_volume_1s": 195868,
+        "markout_5s": 2.2220329358319137,
+        "eligible_volume_5s": 195471,
+        "markout_30s": 3.167880323344862,
+        "eligible_volume_30s": 194591
+      },
+      {
+        "group": "[2.0, inf)",
+        "segments": 176,
+        "filled_orders": 99,
+        "volume": 9679,
+        "capture": -4144.5,
+        "capture_per_lot": -0.42819506147329267,
+        "pending_cancel_volume": 193,
+        "markout_5ms": -0.2917140200433929,
+        "eligible_volume_5ms": 9679,
+        "markout_100ms": 1.6478458518441987,
+        "eligible_volume_100ms": 9679,
+        "markout_1s": 3.731635499535076,
+        "eligible_volume_1s": 9679,
+        "markout_5s": 10.392344250439095,
+        "eligible_volume_5s": 9679,
+        "markout_30s": 5.8906670977476026,
+        "eligible_volume_30s": 9279
+      }
+    ],
+    "cancel_pending": [
+      {
+        "group": "False",
+        "segments": 14424,
+        "filled_orders": 7132,
+        "volume": 866555,
+        "capture": -293.5,
+        "capture_per_lot": -0.0003386974860222375,
+        "pending_cancel_volume": 0,
+        "markout_5ms": -0.006525840829491492,
+        "eligible_volume_5ms": 866555,
+        "markout_100ms": 0.0960573766235265,
+        "eligible_volume_100ms": 866555,
+        "markout_1s": 0.6638736144849432,
+        "eligible_volume_1s": 866555,
+        "markout_5s": 1.2677973482288991,
+        "eligible_volume_5s": 865761,
+        "markout_30s": 1.3208983249858879,
+        "eligible_volume_30s": 862739
+      },
+      {
+        "group": "True",
+        "segments": 99,
+        "filled_orders": 95,
+        "volume": 5951,
+        "capture": 3558.0,
+        "capture_per_lot": 0.597882708788439,
+        "pending_cancel_volume": 5951,
+        "markout_5ms": 0.028398588472525625,
+        "eligible_volume_5ms": 5951,
+        "markout_100ms": -0.24424466476222484,
+        "eligible_volume_100ms": 5951,
+        "markout_1s": -5.814737018988406,
+        "eligible_volume_1s": 5951,
+        "markout_5s": -7.989497563434717,
+        "eligible_volume_5s": 5951,
+        "markout_30s": -1.5984708452360947,
+        "eligible_volume_30s": 5951
+      }
+    ],
+    "site_regime": [
+      {
+        "group": "_side / 0",
+        "segments": 6051,
+        "filled_orders": 3979,
+        "volume": 422820,
+        "capture": 230602.5,
+        "capture_per_lot": 0.5453916560238399,
+        "pending_cancel_volume": 5951,
+        "markout_5ms": 0.4283714110023178,
+        "eligible_volume_5ms": 422820,
+        "markout_100ms": 0.31353885814294497,
+        "eligible_volume_100ms": 422820,
+        "markout_1s": 0.04279717137316116,
+        "eligible_volume_1s": 422820,
+        "markout_5s": 0.424860460716144,
+        "eligible_volume_5s": 422820,
+        "markout_30s": 1.02108935244312,
+        "eligible_volume_30s": 422820
+      },
+      {
+        "group": "_take / 0",
+        "segments": 3915,
+        "filled_orders": 1461,
+        "volume": 216927,
+        "capture": -108463.5,
+        "capture_per_lot": -0.5,
+        "pending_cancel_volume": 0,
+        "markout_5ms": -0.4401734223955524,
+        "eligible_volume_5ms": 216927,
+        "markout_100ms": -0.2885094985870823,
+        "eligible_volume_100ms": 216927,
+        "markout_1s": 0.5509272704642576,
+        "eligible_volume_1s": 216927,
+        "markout_5s": 0.7708952781350408,
+        "eligible_volume_5s": 216927,
+        "markout_30s": -0.42584371701079166,
+        "eligible_volume_30s": 216927
+      },
+      {
+        "group": "_take / 1",
+        "segments": 4532,
+        "filled_orders": 1738,
+        "volume": 232236,
+        "capture": -118350.0,
+        "capture_per_lot": -0.5096109130367384,
+        "pending_cancel_volume": 0,
+        "markout_5ms": -0.39068232315403295,
+        "eligible_volume_5ms": 232236,
+        "markout_100ms": 0.05291599924215023,
+        "eligible_volume_100ms": 232236,
+        "markout_1s": 1.738255481492964,
+        "eligible_volume_1s": 232236,
+        "markout_5s": 3.036447576498648,
+        "eligible_volume_5s": 231442,
+        "markout_30s": 3.486439453638035,
+        "eligible_volume_30s": 228420
+      },
+      {
+        "group": "_unwind / 0",
+        "segments": 25,
+        "filled_orders": 13,
+        "volume": 523,
+        "capture": -524.5,
+        "capture_per_lot": -1.002868068833652,
+        "pending_cancel_volume": 0,
+        "markout_5ms": -0.7533460803059273,
+        "eligible_volume_5ms": 523,
+        "markout_100ms": -0.9340344168260039,
+        "eligible_volume_100ms": 523,
+        "markout_1s": -1.1711281070745698,
+        "eligible_volume_1s": 523,
+        "markout_5s": 0.8317399617590823,
+        "eligible_volume_5s": 523,
+        "markout_30s": -10.811663479923519,
+        "eligible_volume_30s": 523
+      }
+    ]
+  },
+  "order_age_ms": {
+    "min": 5.0,
+    "median": 5.0,
+    "p90": 775.5724000000006,
+    "p99": 1631.8480200000029,
+    "max": 3079.25
+  },
+  "cancel_races": {
+    "segments": 99,
+    "volume": 5951,
+    "fraction_volume": 0.006820583468766977
+  },
+  "markout_quote_staleness": {
+    "5ms": {
+      "median_us": 4826.0,
+      "p99_us": 81032.0,
+      "max_us": 105686.0
+    },
+    "100ms": {
+      "median_us": 95715.0,
+      "p99_us": 100000.0,
+      "max_us": 100000.0
+    },
+    "1s": {
+      "median_us": 44985.0,
+      "p99_us": 102192.02,
+      "max_us": 134771.0
+    },
+    "5s": {
+      "median_us": 44125.0,
+      "p99_us": 102851.97,
+      "max_us": 127000.0
+    },
+    "30s": {
+      "median_us": 41983.0,
+      "p99_us": 102034.84,
+      "max_us": 131150.0
+    }
+  },
+  "concentration": {
+    "winning_minutes": 97,
+    "losing_minutes": 3,
+    "median_minute": 6835.0,
+    "gross_positive_minutes": 1073366.72,
+    "gross_negative_minutes": -11381.0,
+    "top1_minutes_share": 0.04623790986568068,
+    "top5_minutes_share": 0.16280821553796412,
+    "top10_minutes_share": 0.29313576834159316
+  },
+  "tape_activity": {
+    "grid_first_s": 1.0,
+    "grid_last_s": 5999.0,
+    "grid_market_volume": 7705309,
+    "pnl_per_own_lot": 1.2171672401106697,
+    "minute_pearson": {
+      "market_volume": 0.7012564168297227,
+      "market_trades": 0.7414379442367849,
+      "market_abs_move": 0.9059028566918033,
+      "own_volume": -0.6469402409727243
+    }
+  },
+  "drawdown_1s": {
+    "depth": 11988.0,
+    "peak_s": 2935.005934,
+    "trough_s": 2944.005934,
+    "recovered_s": 2978.005934
+  },
+  "drawdown_trace_mid": {
+    "depth": 12517.0,
+    "peak_s": 2940.631324,
+    "trough_s": 2943.967042,
+    "recovered_s": 2978.9733
+  },
+  "baseline_drawdown_1s": {
+    "depth": 12279.0,
+    "peak_s": 2935.005934,
+    "trough_s": 2944.005934,
+    "recovered_s": 2979.005934
+  },
+  "windows": {
+    "1": {
+      "best": [
+        {
+          "start_s": 170.005934,
+          "end_s": 171.005934,
+          "pnl": 14024.0
+        },
+        {
+          "start_s": 1740.005934,
+          "end_s": 1741.005934,
+          "pnl": 13700.0
+        },
+        {
+          "start_s": 5246.005934,
+          "end_s": 5247.005934,
+          "pnl": 11227.0
+        },
+        {
+          "start_s": 664.005934,
+          "end_s": 665.005934,
+          "pnl": 10490.0
+        },
+        {
+          "start_s": 5632.005934,
+          "end_s": 5633.005934,
+          "pnl": 6004.0
+        }
+      ],
+      "worst": [
+        {
+          "start_s": 1394.005934,
+          "end_s": 1395.005934,
+          "pnl": -10630.0
+        },
+        {
+          "start_s": 2942.005934,
+          "end_s": 2943.005934,
+          "pnl": -9508.0
+        },
+        {
+          "start_s": 3387.005934,
+          "end_s": 3388.005934,
+          "pnl": -6410.0
+        },
+        {
+          "start_s": 1010.005934,
+          "end_s": 1011.005934,
+          "pnl": -4153.0
+        },
+        {
+          "start_s": 4714.005934,
+          "end_s": 4715.005934,
+          "pnl": -3056.0
+        }
+      ]
+    },
+    "5": {
+      "best": [
+        {
+          "start_s": 167.005934,
+          "end_s": 172.005934,
+          "pnl": 14476.0
+        },
+        {
+          "start_s": 1736.005934,
+          "end_s": 1741.005934,
+          "pnl": 13891.0
+        },
+        {
+          "start_s": 5243.005934,
+          "end_s": 5248.005934,
+          "pnl": 13869.0
+        },
+        {
+          "start_s": 664.005934,
+          "end_s": 669.005934,
+          "pnl": 11971.0
+        },
+        {
+          "start_s": 3576.005934,
+          "end_s": 3581.005934,
+          "pnl": 8700.0
+        }
+      ],
+      "worst": [
+        {
+          "start_s": 2939.005934,
+          "end_s": 2944.005934,
+          "pnl": -11717.0
+        },
+        {
+          "start_s": 1394.005934,
+          "end_s": 1399.005934,
+          "pnl": -10330.0
+        },
+        {
+          "start_s": 3384.005934,
+          "end_s": 3389.005934,
+          "pnl": -6842.0
+        },
+        {
+          "start_s": 1009.005934,
+          "end_s": 1014.005934,
+          "pnl": -4142.0
+        },
+        {
+          "start_s": 4711.005934,
+          "end_s": 4716.005934,
+          "pnl": -3255.0
+        }
+      ]
+    },
+    "30": {
+      "best": [
+        {
+          "start_s": 5218.005934,
+          "end_s": 5248.005934,
+          "pnl": 32168.0
+        },
+        {
+          "start_s": 1039.005934,
+          "end_s": 1069.005934,
+          "pnl": 26856.0
+        },
+        {
+          "start_s": 1819.005934,
+          "end_s": 1849.005934,
+          "pnl": 26359.0
+        },
+        {
+          "start_s": 3551.005934,
+          "end_s": 3581.005934,
+          "pnl": 25484.0
+        },
+        {
+          "start_s": 639.005934,
+          "end_s": 669.005934,
+          "pnl": 24821.0
+        }
+      ],
+      "worst": [
+        {
+          "start_s": 2914.005934,
+          "end_s": 2944.005934,
+          "pnl": -10696.0
+        },
+        {
+          "start_s": 1394.005934,
+          "end_s": 1424.005934,
+          "pnl": -10416.0
+        },
+        {
+          "start_s": 3367.005934,
+          "end_s": 3397.005934,
+          "pnl": -5627.0
+        },
+        {
+          "start_s": 995.005934,
+          "end_s": 1025.005934,
+          "pnl": -3585.0
+        },
+        {
+          "start_s": 4686.005934,
+          "end_s": 4716.005934,
+          "pnl": -2460.0
+        }
+      ]
+    },
+    "60": {
+      "best": [
+        {
+          "start_s": 5200.005934,
+          "end_s": 5260.005934,
+          "pnl": 51623.0
+        },
+        {
+          "start_s": 1811.005934,
+          "end_s": 1871.005934,
+          "pnl": 40715.0
+        },
+        {
+          "start_s": 3639.005934,
+          "end_s": 3699.005934,
+          "pnl": 37872.0
+        },
+        {
+          "start_s": 1993.005934,
+          "end_s": 2053.005934,
+          "pnl": 36243.0
+        },
+        {
+          "start_s": 1276.005934,
+          "end_s": 1336.005934,
+          "pnl": 34763.0
+        }
+      ],
+      "worst": [
+        {
+          "start_s": 2884.005934,
+          "end_s": 2944.005934,
+          "pnl": -9947.0
+        },
+        {
+          "start_s": 1380.005934,
+          "end_s": 1440.005934,
+          "pnl": -9058.0
+        },
+        {
+          "start_s": 3329.005934,
+          "end_s": 3389.005934,
+          "pnl": -4045.0
+        },
+        {
+          "start_s": 977.005934,
+          "end_s": 1037.005934,
+          "pnl": -2819.0
+        },
+        {
+          "start_s": 4668.005934,
+          "end_s": 4728.005934,
+          "pnl": -1485.0
+        }
+      ]
+    },
+    "300": {
+      "best": [
+        {
+          "start_s": 1769.005934,
+          "end_s": 2069.005934,
+          "pnl": 123634.06
+        },
+        {
+          "start_s": 3431.005934,
+          "end_s": 3731.005934,
+          "pnl": 112287.0
+        },
+        {
+          "start_s": 5186.005934,
+          "end_s": 5486.005934,
+          "pnl": 101359.0
+        },
+        {
+          "start_s": 1038.005934,
+          "end_s": 1338.005934,
+          "pnl": 95320.0
+        },
+        {
+          "start_s": 3826.005934,
+          "end_s": 4126.005934,
+          "pnl": 86444.0
+        }
+      ],
+      "worst": [
+        {
+          "start_s": 2644.005934,
+          "end_s": 2944.005934,
+          "pnl": 4650.0
+        },
+        {
+          "start_s": 4712.005934,
+          "end_s": 5012.005934,
+          "pnl": 10375.0
+        },
+        {
+          "start_s": 5647.005934,
+          "end_s": 5947.005934,
+          "pnl": 14530.0
+        },
+        {
+          "start_s": 738.005934,
+          "end_s": 1038.005934,
+          "pnl": 14778.0
+        },
+        {
+          "start_s": 350.005934,
+          "end_s": 650.005934,
+          "pnl": 21617.0
+        }
+      ]
+    }
+  },
+  "jump_threshold_counts": {
+    "5": 110,
+    "10": 49,
+    "20": 30
+  },
+  "jump_clusters": 64,
+  "aligned_jump_clusters": 52,
+  "callback_step_bands": [
+    {
+      "band": "[0.0, 0.5)",
+      "count": 49927,
+      "abs_move": 0.0,
+      "approximate_carry": 0.0
+    },
+    {
+      "band": "[0.5, 2.0)",
+      "count": 39022,
+      "abs_move": 23077.0,
+      "approximate_carry": 896527.0
+    },
+    {
+      "band": "[2.0, 5.0)",
+      "count": 897,
+      "abs_move": 2195.0,
+      "approximate_carry": 145211.5
+    },
+    {
+      "band": "[5.0, 10.0)",
+      "count": 61,
+      "abs_move": 415.5,
+      "approximate_carry": 24787.5
+    },
+    {
+      "band": "[10.0, 20.0)",
+      "count": 19,
+      "abs_move": 246.0,
+      "approximate_carry": 6190.0
+    },
+    {
+      "band": "[20.0, inf)",
+      "count": 30,
+      "abs_move": 1318.0,
+      "approximate_carry": 28724.0
+    }
+  ],
+  "callback_carry_sum": 1101440.0,
+  "rider": {
+    "delta": 34258.0,
+    "windows": {
+      "best": [
+        {
+          "start_s": 1365.005934,
+          "end_s": 1395.005934,
+          "pnl": 21636.0
+        },
+        {
+          "start_s": 2142.005934,
+          "end_s": 2172.005934,
+          "pnl": 7104.0
+        },
+        {
+          "start_s": 4982.005934,
+          "end_s": 5012.005934,
+          "pnl": 5446.0
+        },
+        {
+          "start_s": 1149.005934,
+          "end_s": 1179.005934,
+          "pnl": 400.0
+        },
+        {
+          "start_s": 2329.005934,
+          "end_s": 2359.005934,
+          "pnl": 176.0
+        }
+      ],
+      "worst": [
+        {
+          "start_s": 2913.005934,
+          "end_s": 2943.005934,
+          "pnl": -294.0
+        },
+        {
+          "start_s": 2359.005934,
+          "end_s": 2389.005934,
+          "pnl": -264.0
+        },
+        {
+          "start_s": 0.005934,
+          "end_s": 30.005934,
+          "pnl": 0.0
+        },
+        {
+          "start_s": 30.005934,
+          "end_s": 60.005934,
+          "pnl": 0.0
+        },
+        {
+          "start_s": 60.005934,
+          "end_s": 90.005934,
+          "pnl": 0.0
+        }
+      ]
+    },
+    "nonzero_curve_points": 4822,
+    "best_minute": 21636.0,
+    "worst_minute": -291.0
+  },
+  "ablations": [
+    {
+      "policy": "no-fv",
+      "overrides": {
+        "RIDE": false,
+        "FV_MODE": 0
+      },
+      "metrics": {
+        "fills": 8511,
+        "traded_volume": 998496,
+        "inventory": 100,
+        "cash": -15125.0,
+        "mark_price": 9554.0,
+        "breach_penalty": 649.1200000000002,
+        "pnl": 939625.88,
+        "pnl_se": 42857.00522686396,
+        "abs_inventory_q50": 100,
+        "abs_inventory_q68": 100,
+        "abs_inventory_q95": 100,
+        "abs_inventory_q997": 100
+      },
+      "lost_vs_core": 122359.83999999997
+    },
+    {
+      "policy": "no-residual",
+      "overrides": {
+        "RIDE": false,
+        "R3_ENABLED": false
+      },
+      "metrics": {
+        "fills": 7146,
+        "traded_volume": 858086,
+        "inventory": 100,
+        "cash": 66255.0,
+        "mark_price": 9554.0,
+        "breach_penalty": 550.34,
+        "pnl": 1021104.66,
+        "pnl_se": 43811.48175592542,
+        "abs_inventory_q50": 100,
+        "abs_inventory_q68": 100,
+        "abs_inventory_q95": 100,
+        "abs_inventory_q997": 100
+      },
+      "lost_vs_core": 40881.05999999994
+    }
+  ],
+  "provenance": {
+    "strategy_sha256": "9a02addf106f326a2a93847ad778714fa33e34aece0450bbef4ce80b76a0233f",
+    "first_event_us": 5934,
+    "last_event_us": 5999999361,
+    "trace_points": 89957,
+    "trace_last_us": 5999948742,
+    "unobserved_trace_tail_us": 50619,
+    "files": {
+      "logs/autopsy/core/fills.csv.gz": "c9941d2fb7f85cfa88a2c347df61991c38e3699cba697ddd4f85757c5b26f5b8",
+      "logs/autopsy/core/orders.csv.gz": "d966c59e2edb338e24fcfc044e358c986fb3fe29e1b6c81c09d007b678383400",
+      "logs/autopsy/core/trace-recovered.npz": "818c277fa3871b3e4067c60634c4e8790d269100efef480badc43ee4c5fd204d",
+      "logs/autopsy/core/curve.npz": "393e960f6e88d7c64cbcbc7b981847b2f170a02eab014e89ddf6d2066818285a",
+      "logs/autopsy/observer_source.py": "8a4cb41547a875a70227cfae9a3f8ec61b002b696e81f6c1442e0b7e535bb2d8",
+      "qminers-r4-control-ride-off.json": "71e57c27d95cd7da89aeb9ca23d82159c1126c3aef73e235cf3b5b1eb38f162b",
+      "qminers-r4-control-baseline.json": "c6be8551bc55240686573a50380c62755f6f12608a6441381e5bbf2c3974eabe",
+      "qminers-r4-control-summary.json": "f886c6ed05c0ba7c0f6d8b739e46f55b3216da84eb3385770efba008d8a68518",
+      "dashboard/market/round4_1s.csv": "785378e8000bbb2bcd7daec9eedd52c0e154c54321084d300bf2d4173a991f2c"
+    }
+  },
+  "limitations": [
+    "The observer completed the core replay, but export was interrupted. Only complete ZIP entries were recovered: t,mid,bid,ask,inv,cash,penalty. Full core curve exactly matches the pre-existing reference.",
+    "Callback trace ends 50.619ms before the final event. Final PnL uses the saved exact simulator result, not trace extrapolation.",
+    "Markouts use last observed callback midpoint at each horizon, weighted by executed lots; exclude horizons past trace end. Overlapping markouts are diagnostics, never additive realized PnL.",
+    "Jump carry uses position strictly before timestamp times callback midpoint move. Same-timestamp fills and intra-sweep quote moves prevent exact jump PnL allocation. Exact total carry comes from the fill-reference accounting identity.",
+    "Jumps mean callback mid changes >=5 ticks, clustered within250ms; not hidden fair-value announcements. Event +/- windows overlap and must not be summed.",
+    "Regime and signal evidence exists at orders/fills only, not for the full time trajectory. Fill-conditioned results do not measure unconditional predictive performance.",
+    "Rider analysis compares saved PnL curves; no rider fill trace survived. The two completed ablations are path-dependent marginal effects, not additive or independent component profits.",
+    "All data is TRAIN. No out-of-sample generalization, capacity curve, fee stress or statistical significance claim follows from this one tape."
+  ]
+}
