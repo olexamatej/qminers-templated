@@ -189,3 +189,7 @@ The continuous train replay checks halves and penalty against C006 (341 239):
 
 **Verdict:** nothing is promoted. The best WF combination wins its fold count, but it fails the train-halves screen. Its gain is one jump, picked
 post hoc on the same folds. fc75 + os100 is a small exposure cleanup (+0.8 %, 5/5); keep it as an option for an R4 pool.
+
+## Full Round 2 replay — 02:33 UTC (user-authorized historical comparison)
+
+Unchanged active C003 and C006, existing R3-fitted weights, native simulator, separate continuous accounts over all 2,193,064 events. C003 net PnL **419,907.52**, penalty **1,093.48**; C006 net PnL **425,751.72**, penalty **763.28**. C006 gains **5,844.20 (+1.39%)**. This is exposed historical evidence, not the R3 expanding benchmark. LufyCZ / gpt-6.1-sol / high. [Protocol, exact snapshots and run evidence](round2-full-20261108T023110Z/README.md).

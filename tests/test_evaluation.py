@@ -193,6 +193,7 @@ class Evaluation(unittest.TestCase):
         self.ready()
         run=self.evaluate()
         for field,identifier in (('experiment_tools/workflow.py','display-only'),
+                                 ('experiment.py','cli-only'),
                                  ('experiment_tools/evaluation.py','execution-changed'),
                                  ('experiment_tools/execution_observer.py','observer-changed'),
                                  ('experiment_tools/forecast_observer.py','forecast-changed')):
@@ -202,6 +203,8 @@ class Evaluation(unittest.TestCase):
             publish(self.store.run_dir(identifier)/'request.json',json_bytes(request))
             publish(self.store.run_dir(identifier)/'outcome.json',json_bytes(self.outcome(run)))
         self.assertEqual(compare(self.store,['display-only'],run)['rows'][1]['delta_pnl'],0)
+        # experiment.py only dispatches to evaluation.worker; CLI changes keep earlier runs comparable.
+        self.assertEqual(compare(self.store,['cli-only'],run)['rows'][1]['delta_pnl'],0)
         for identifier in ('execution-changed', 'observer-changed', 'forecast-changed'):
             with self.assertRaisesRegex(ValueError,'execution_source'):
                 compare(self.store,[identifier],run)
