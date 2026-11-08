@@ -162,3 +162,30 @@ Descriptive pass (killed before replay, residual = 1 s move minus a fit on C006'
 WF X01 (`f4.py`, run `20261108T023241069590Z-5ee592ae5edc`, same plan as C006, model available 1350 s): folds 27 602 / 44 383 / 74 177 / 28 856 / 45 978 vs C006 27 644 / 44 552 / 74 093 / 28 172 / 46 557.
 
 Verdict: **NO, lane closed — no improvement found.** C006's forecast already absorbs every visible pattern tested (requotes, insert envelope, deep book, nonlinear interactions), and the execution/inventory levers all lose in both halves: chasing thin volatile touches, reducing passive flips, protecting takes and pulling thin-queue quotes. The thin-queue fills look very bad by markout (−4 ticks at 30 s), but pulling them still costs more than it saves, in line with bet D's queue results. The only screen-passing change (f4, +0.5 %) is noise in WF (−22, 2/5 folds). Holding ±100 and flipping on the forecast remains the local optimum.
+
+## Lane B: quote exposure to large IOC takers (Padias / claude-opus-5-5 / high)
+
+Observation from the moments viewer (`research/r3_peaks_20261108/viewer/moments.html`): the worst C003/C006 jump losses
+(474, 958, 2617, 3407 s) are passive fills where one large IOC takes our whole 200-lot flip quote just before the jump.
+On C006 train, passive fills against IOC takers of 200–500 lots lose 21k at 5 s and 90k at 30 s. Book precursors of
+large IOCs (cancels, inserts, touch size and its change, spread, ID-gap callbacks) have lift 0.8–1.2. The only
+signal is IOC clustering: 1 s same-direction IOC volume in its top 1% gives lift 1.5. Large IOCs can't be dodged, only
+sized against (`FLIPCAP`: per-side passive exposure ≤ max(0, reducing inventory) + FLIPCAP).
+
+32 variants on the remote runner (5-fold expanding WF, train only). Full-tape results were not read. The table is
+`sprint/laneB/runner_summary.txt` and the job IDs are in `sprint/laneB/jobs.txt`. The C006 control scored 194 619 there.
+
+| Variant | Δ WF | Folds won | Note |
+| --- | ---: | --- | --- |
+| fc75 | +1 235 (+0.6 %) | 4/5 | small, consistent |
+| fc75 + ORDER_SIZE 100 | +1 619 (+0.8 %) | 5/5 | |
+| C5 (hidden-insert alarm, calm 500 ms, no agreement) | +9 148 (+4.7 %) | 1/5 | all from the 2617 s jump |
+| C5 + fc75 + ORDER_SIZE 100 | +10 847 (+5.6 %) | 5/5 | 86 % of the gain is fold 3 (one jump) |
+| fc0 / fc25 / fc50, SIZE_K, EDGE_RED 0.3, soft alarm | −10.4k … −0.0k | | |
+
+The continuous train replay checks halves and penalty against C006 (341 239):
+- C5_fc75_os100 gives +938 overall, +2 327 in the first half and −1 389 in the second, with the same penalty.
+- C5 alone gives only +297. At 2617 s its position differs from the fold-3 replay, so the jump gain is path-dependent.
+
+**Verdict:** nothing is promoted. The best WF combination wins its fold count, but it fails the train-halves screen. Its gain is one jump, picked
+post hoc on the same folds. fc75 + os100 is a small exposure cleanup (+0.8 %, 5/5); keep it as an option for an R4 pool.
