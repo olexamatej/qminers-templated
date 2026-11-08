@@ -87,3 +87,7 @@ Not run. Decision pending. Register before measuring and preserve all failed res
 | UTC | Member / model / effort | Attempt | Result |
 | --- | --- | --- | --- |
 | 2026-11-08 01:23 UTC | LufyCZ / gpt-6.1-sol / high | Register one release mechanism, five-run budget and risk/economic criteria | Not run |
+
+### Technical retry before policy measurement
+
+The first disabled attempt (`20261108T012743463833Z-fe862faedfdb`) failed at constructor loading, before any fold replay: candidate params are constructor kwargs, not automatic class-attribute overrides. Added explicit optional constructor parameters and a loader integration test; recaptured four overlay candidates as v2. This is one technical retry of the same five-policy budget, not an additional policy or threshold choice.

@@ -30,6 +30,11 @@ class ReleaseTests(unittest.TestCase):
         self.assertFalse(s._release(1_000_000, pred, spread))
         return s._release(2_000_000, pred, spread)
 
+    def test_runner_constructor_parameters(self):
+        from simulator.main import load_strategy_from_file
+        s = load_strategy_from_file(PATH, parameters={"RELEASE_AFTER_US": 5000000, "MAX_POS": 60, "TRACE_WINDOW": [1, 2]})
+        self.assertEqual((s.RELEASE_AFTER_US, s.MAX_POS, s.TRACE_WINDOW), (5000000, 60, [1, 2]))
+
     def test_long_and_short_reduce_only_excess(self):
         for sign, side, price in ((1, Side.SELL, 9999), (-1, Side.BUY, 10000)):
             s = self.strategy(sign)

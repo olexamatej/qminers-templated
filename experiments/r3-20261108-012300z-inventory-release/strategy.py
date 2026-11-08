@@ -194,8 +194,11 @@ class HybridTakeReplace(BaseStrategy):
     VT_SLIP = None            # volatile-state take limit this many ticks through the touch (None = TAKE_SLIP)
     VT_PRED2 = False          # volatile state: take on the second forecast (COEF2/INTERCEPT2) instead of pred
 
-    def __init__(self):
+    def __init__(self, RELEASE_AFTER_US=0, MAX_POS=100, TRACE_WINDOW=()):
         super().__init__()
+        self.RELEASE_AFTER_US = RELEASE_AFTER_US
+        self.MAX_POS = MAX_POS
+        self.TRACE_WINDOW = TRACE_WINDOW
         self.fv_maxid = -1
         self.fv_mid = 0.0
         self.fv_b = self.fv_a = 0
