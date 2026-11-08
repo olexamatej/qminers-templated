@@ -1,4 +1,6 @@
 """Focused regression checks for the scouting data boundaries."""
+import importlib.util
+from pathlib import Path
 import unittest
 from unittest.mock import patch
 
@@ -6,6 +8,8 @@ import numpy as np
 
 from collect_public import normalized_event, time_to_us
 from private_chain import reconstruct_book, reconstruct_trades
+from simulator.models import OrderType
+from simulator.strategy import StrategyContext
 
 
 class TapeParsingTests(unittest.TestCase):
@@ -64,6 +68,48 @@ class PrivateGridTests(unittest.TestCase):
         self.assertEqual(result['aggressive_sell_lots'].tolist(), [0, 0, 7, 0])
         self.assertEqual(result['own_inventory_delta'].tolist(), [0, 0, -7, -7])
         self.assertEqual(result['errors'], [])
+
+
+class JumpSizingTests(unittest.TestCase):
+    @staticmethod
+    def load(name):
+        path = Path(__file__).parent / name
+        spec = importlib.util.spec_from_file_location(name.replace('.', '_'), path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module.InsertFairMM
+
+    @staticmethod
+    def attach(strategy):
+        strategy._attach_context(StrategyContext(
+            submit_order=lambda request: 'u-test', cancel_order=lambda order_id: None,
+            modify_order=lambda order_id, quantity: None, now_us=lambda: 100))
+
+    def test_bidirectional_control_uses_100_extra_lots_while_short_filter_rejects_long_extra(self):
+        context = self.load('jump_bidirectional.py')
+        short = self.load('jump_short.py')
+        assert context.IMPJ_SHORT_ONLY == 0 and short.IMPJ_SHORT_ONLY == 1
+        for strategy, sign, expected_qty in ((context(), 1, 200), (short(), 1, 100), (short(), -1, 200)):
+            self.attach(strategy)
+            strategy._jtake(sign, 100, 100)
+            self.assertEqual(strategy.orders['u-test'][2], expected_qty)
+            self.assertEqual(len(strategy.orders), 1)
+            self.assertEqual(strategy.hold_until, 50_100 if expected_qty == 200 else -1)
+            self.assertIn('u-test', strategy.orders)
+        self.assertEqual(context.TAKE_MAX, short.TAKE_MAX)
+        self.assertTrue(hasattr(short, 'IMPJ_QTY'))
+
+    def test_send_uses_ioc_and_allowed_endpoint(self):
+        strategy = self.load('jump_short.py')()
+        requests = []
+        strategy._attach_context(StrategyContext(
+            submit_order=lambda request: requests.append(request) or 'u-test',
+            cancel_order=lambda order_id: None,
+            modify_order=lambda order_id, quantity: None, now_us=lambda: 100))
+        strategy._jtake(-1, 100, 100)
+        self.assertEqual(requests[0].price, 97)
+        self.assertEqual(requests[0].quantity, 200)
+        self.assertEqual(requests[0].order_type, OrderType.IOC)
 
 
 if __name__ == '__main__':

@@ -5,11 +5,14 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: LufyCZ · kimi · xhigh.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL celkem (Σ u foldů) | Vzorkovaný propad | Pokuta | Protokol / fit / plán | Skórovaný čas / účty | PnL průměr na fold | PnL / min | Full-tape PnL | PnL jednotlivých foldů |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | ---: | ---: | --- | --- |
+| [20261108T023601454964Z-c2d6b2df1034](../runs/20261108T023601454964Z-c2d6b2df1034/outcome.json) | r2-20261107-235600z-delfini-scouting-joint6-B001 | LufyCZ · kimi · xhigh | 88ff641e / train | Dokončeno | 182304 | 3512 | 331.36 | expanding-walk-forward-v1 / fit=fixed / plan=4f4e3444d667 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 36460.7 | 4861.43 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 36220.29; F2: 54513.0; F3: 45514.0; F4: 22792.35; F5: 23264.0 |
+| [20261108T023623431510Z-f1ef18d641e5](../runs/20261108T023623431510Z-f1ef18d641e5/outcome.json) | r2-20261107-235600z-delfini-scouting-band200-C001 | LufyCZ · kimi · xhigh | 88ff641e / train | Dokončeno | -1.30581e+07 | 2.83387e+06 | 1.33418e+07 | expanding-walk-forward-v1 / fit=fixed / plan=4f4e3444d667 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | -2.61161e+06 | -348215 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: -2550439.489999992; F2: -2833870.4900000575; F3: -2604275.019999993; F4: -2553547.490000008; F5: -2515934.159999979 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. PnL celkem je součet foldů, nikoli jejich průměr. PnL/min je popisná normalizace, nikoli extrapolace na celou pásku. Stejný plán sám nestačí: srovnatelnost zdrojů, prostředí a nastavení ověřuje `experiment.py compare`. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -88,7 +91,25 @@ These are facts about Delfini's public curve on the same PRIVATE evaluation chai
 2. **Short-lived fast-move extension:** the two 699×/725× observations motivate a separately preregistered jump-confirmed extension later. The penalty outside ±100 can be rational for a brief large move, but only after sizing, fills and unwind cost are measured. No such variant is implemented yet.
 3. Existing evidence explicitly warns against naive escalation: prior fixed over-band jump orders and general `CAP_EXTRA` variants underperformed, with large penalties ([stage 9](../r2-20261107-205200z-insert-fair-jump-mm/results/stage9.jsonl)). This experiment does not rerun that K/gap/quantity grid.
 
-Economic promotion remains gated on a fresh identical-protocol joint6 baseline: **≥2% aggregate net PnL, ≥4/5 paired fold wins, penalty ≤ baseline +250, maximum sampled drawdown ≤1.10× baseline**, official execution/risk rules and bounded runtime. Default five expanding folds and initial fraction 0.375 on canonical Round 2 train only. **Baseline and candidate economic WF runs: not run.** Full/private tapes are scouting evidence, not an unseen holdout or tuning authorization.
+Economic promotion remains gated on a fresh identical-protocol joint6 baseline: **≥2% aggregate net PnL, ≥4/5 paired fold wins, penalty ≤ baseline +250, maximum sampled drawdown ≤1.10× baseline**, official execution/risk rules and bounded runtime. Default five expanding folds and initial fraction 0.375 on canonical Round 2 train only. Full/private tapes are scouting evidence, not an unseen holdout or tuning authorization.
+
+### Economic attempt 1 — persistent capacity, completed
+
+| Run | Policy change | PnL | Penalty | Max sampled drawdown | Decision |
+| --- | --- | ---: | ---: | ---: | --- |
+| Baseline [`c2d6b2df1034`](../runs/20261108T023601454964Z-c2d6b2df1034/outcome.json) | exact joint6 | 182303.64 | 331.36 | 3512.00 | control reproduced inherited value exactly |
+| Candidate [`f1ef18d641e5`](../runs/20261108T023623431510Z-f1ef18d641e5/outcome.json) | only `MAX_POS=200` | **−13058066.65** | **13341807.65** | 2833870.49 | **reject persistent over-band capacity** |
+
+The delta is −13240370.29 and all five folds lose. Penalty exceeds net loss by 283740.99. This is raw cost-model proof that larger directional amplitude is not automatically an improvement. No private or newer-round submission is authorized.
+
+### Economic attempt 2 — preregistered 50 ms side-selectivity AB before measurement
+
+The remaining test is constrained to one rare-event family rather than another parameter grid. Both variants use joint6 unchanged except `IMPJ_K=4`, `IMPJ_MAXD=300`, `IMPJ_QTY=100`, `IMPJ_HOLD_US=50_000`, `IMPJ_SLIP=3`, plus one new boolean:
+
+- C002 `jump_bidirectional.py`: `IMPJ_SHORT_ONLY=0`, allowing +100 extra lots on either confirmed jump side.
+- C003 `jump_short.py`: identical except `IMPJ_SHORT_ONLY=1`; long confirmed jumps revert to baseline size while sell/short jumps keep the +100 extension.
+
+C002 is the execution-control needed to separate the side filter from size. The existing unwind, same-side reservation and 950-lot room calculation remain unchanged, below the official hard potential limit 1000. Seven focused tests verify Cancel handling, grids, no cross-window leakage, 100-lot extension, sell-only behavior, IOC type/price and the 50 ms expiry. **Exactly these two variants plus the already measured shared control will run; no additional K/gap/quantity search is allowed regardless of result.** Promotion gates are unchanged. C002/C003 outcomes: not run.
 
 ### Rejected alignments and failed diagnostics
 
