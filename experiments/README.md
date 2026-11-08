@@ -237,6 +237,8 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [r3-20261108-034444z-ohc-opening-half](r3-20261108-034444z-ohc-opening-half/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · high | 6 |
 | [r3-20261108-034500z-oracle-momentum-hold](r3-20261108-034500z-oracle-momentum-hold/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · high | 7 |
 | [r3-20261108-040500z-c003-take-gates](r3-20261108-040500z-c003-take-gates/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · high | 7 |
+| [r3-20261108-040536z-gated-forecast-fit](r3-20261108-040536z-gated-forecast-fit/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · high | 4 |
+| [r3-20261108-043000z-c003-residual-forecast](r3-20261108-043000z-c003-residual-forecast/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · high | 5 |
 | [provenance bridge](upload/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 1 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->
