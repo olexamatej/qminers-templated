@@ -70,3 +70,16 @@ R3 train, 5 expanding foldů, fit fixed. Kompletní tabulky všech pokusů včet
 | HB25 refit per fold | — | 194 266 / 194 340 | NE |
 
 Uzavřeno bez zisku: follow trigger (−10k…−40k), rekalibrace režimu, rozšíření FV. C003 je v `strategies/hybrid_mm_r3_regime_fv.py` a `strategies/active.json`.
+
+
+### Celá páska Round 3 (výslovně povolená uživatelem, 2026-11-08)
+
+Na pokyn uživatele („run cela paska for all of these“) byly kandidáty tohoto experimentu (C001–C005) souvisle přehrány přes celou pásku Round 3 (jeden účet, 2 412 805 eventů, nativní simulátor, `exchange-simulator` execution config) pomocí [tools/replay_full_tape.py](../../tools/replay_full_tape.py) nad zachyceným zdrojem každého běhu (hash ověřen). Validation i test jsou tím prozkoumané, nejsou už nedotčeným holdoutem a výsledek nelze použít jako výběr na nedotčených datech. Padias / claude-sonnet-5-5 / high. Důkazy: [full-tape/](full-tape/), [whole-dataset-results.json](whole-dataset-results.json). Součet foldů a souvislý replay jsou různé účty.
+
+| Kandidát | Celá páska PnL |
+| --- | ---: |
+| r3-20261108-005800z-r2regime-transfer-C005 | 555821.76 |
+| r3-20261108-005800z-r2regime-transfer-C004 | 529674.76 |
+| r3-20261108-005800z-r2regime-transfer-C003 | 546432.76 |
+| r3-20261108-005800z-r2regime-transfer-C001 | 508398.17 |
+| r3-20261108-005800z-r2regime-transfer-C002 | 548361.76 |

@@ -113,3 +113,15 @@ The native build was restored through `uv run --extra native python build_native
 | 2026-11-08 00:48 | LufyCZ / gpt-6.1-sol / high | Register target, folds, fixed four-model budget and attribution limit | Not run |
 
 | 2026-11-08 00:58 | LufyCZ / gpt-6.1-sol / high | Four native WF runs, frozen full-train fit and export parity | Logistic best; 0.697% vs constant, 0.620% vs Markov, 5/5 positive; 1% criterion failed |
+
+
+### Celá páska Round 3 (výslovně povolená uživatelem, 2026-11-08)
+
+Na pokyn uživatele („run cela paska for all of these“) byly kandidáty tohoto experimentu (tree, logistic, markov, constant) souvisle přehrány přes celou pásku Round 3 (jeden účet, 2 412 805 eventů, nativní simulátor, `exchange-simulator` execution config) pomocí [tools/replay_full_tape.py](../../tools/replay_full_tape.py) nad zachyceným zdrojem každého běhu (hash ověřen). Validation i test jsou tím prozkoumané, nejsou už nedotčeným holdoutem a výsledek nelze použít jako výběr na nedotčených datech. Padias / claude-sonnet-5-5 / high. Důkazy: [full-tape/](full-tape/), [whole-dataset-results.json](whole-dataset-results.json). Součet foldů a souvislý replay jsou různé účty.
+
+| Kandidát | Celá páska PnL |
+| --- | ---: |
+| r3-trade-history-tree | 0.0 |
+| r3-trade-history-logistic | 0.0 |
+| r3-trade-history-markov | 0.0 |
+| r3-trade-history-constant | 0.0 |
