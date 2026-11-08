@@ -56,10 +56,18 @@ Aréna se tedy chová jako zhruba 200 minut téhož trhu. Je to odvozené; slož
 | C003 | 330 085 | 217 012 | 216 348 | +17,6 % |
 | C002 | ≈333 775 | 215 759 | ≈214 587 | +16,6 % |
 | C005 (C003 + guard A+B) | 329 631 | 215 315 | 226 191 | +22,9 % |
+| C006 (C003 + DMR) | 341 239 | 221 018 | 224 756 | +22,1 % |
+| C007 (C003 + D) | 332 178 | 219 582 | 215 031 | +16,8 % |
 
 Co z toho plyne:
 - Výhoda r2-regime proti joint6 je mimo train převážně pryč: +29 % na train, ale jen +4,5 % mimo něj.
 - Fair value z cen nových orderů mimo vzorek drží: C003 je proti C001 o +24k lepší.
+- **C006 proti C003 mimo train:**
+  - [3600, 6000): +8 408. Validation (čerstvý účet) +2 010, takže na test zbývá zhruba +6,4k. Je to přibližné, protože se liší inventář na hranici okna.
+  - C006 byl promován dřív, než byl jeho test známý (replay Padi142, commit `64d41450b`). Je to tedy skutečná mimo-vzorková kontrola, ne výběr.
+  - Znaménko je kladné ve všech čtyřech segmentech: H1, H2, validation i test.
+  - Hrubé párové t přes 120 minut je ≈ 2,0. Odhad vychází z párového SD na 60s blok ≈ 900 z train a validation.
+  - Rozhodnutí C003, nebo C006 patří Dominikovi. Tato evidence oslabuje důvod opravy („mimo train jen validation +2,0k“).
 
 ## 3. Faktoriál 2³ na C003: DMR × guard A × guard B
 
@@ -185,7 +193,7 @@ Doplní se po doběhnutí linie: [delegát](t3-thread://v1/thread:delegated-task
 3. **Markout ukazuje, kde hledat, ne kolik se vydělá.** Tři „poolové“ hypotézy (#1 +45 až 66k, #2 −42k, #3 −44k) replay nepotvrdil.
 4. **Jediný PASS je kratší cooldown ve volatilitě:** +0,4 %, t ≈ 1,8, stejné znaménko ve všech oknech. Je malý a stojí na hraně šumu.
 5. **Ochrany pasivních kotací** (guard A, stale-cancel, guard A+B) jsou pojistka proti velkým skokům: dražší v klidném trhu, výnosné v trhu se skoky. O jejich zařazení rozhoduje uživatel podle toho, jaký čeká private trh.
-6. **Doporučený kandidát zůstává C003** a tento report to nemění. C006 je konzistentně lepší o 1–3 %, ale statisticky to nedokazuje.
+6. **Doporučený kandidát v repu je C003.** C006 vede ve všech segmentech: H1, H2, validation +2,0k i test ≈ +6,4k. Na [3600, 6000) je to +8,4k a párové t ≈ 2 přes 120 minut. Test je pro C006 skutečně mimo vzorek, protože C006 byl vybrán dřív. Finální výběr patří Dominikovi.
 
 ## Reprodukce
 
