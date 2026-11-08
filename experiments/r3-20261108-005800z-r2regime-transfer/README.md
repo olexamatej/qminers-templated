@@ -5,7 +5,7 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: Dominik Huml · claude-opus-5-5 · high.
+Kdo / model / reasoning effort: Dominik Huml · claude-opus-5-5 · high; LufyCZ · gpt-6.1-sol · high.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
@@ -19,6 +19,8 @@ Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou
 | [20261108T010055546177Z-700a760cbf5e](../runs/20261108T010055546177Z-700a760cbf5e/outcome.json) | r3-20261108-005800z-r2regime-transfer-C003 | Dominik Huml · claude-opus-5-5 · high | 1021586b / train | Dokončeno | 194340 | 9421 | 410.47 | expanding-walk-forward-v1 / fit=hb25-ols-v1 / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 38867.9 | 5182.39 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 27601.53; F2: 34859.0; F3: 65071.0; F4: 26417.0; F5: 40391.0 |
 | [20261108T010247998253Z-36d494c4b062](../runs/20261108T010247998253Z-36d494c4b062/outcome.json) | r3-20261108-005800z-r2regime-transfer-C004 | Dominik Huml · claude-opus-5-5 · high | 1021586b / train | Dokončeno | 208133 | 9800 | 400 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 41626.6 | 5550.22 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 25967.0; F2: 41020.0; F3: 66873.0; F4: 29227.0; F5: 45046.0 |
 | [20261108T010409476628Z-7e63ab1671eb](../runs/20261108T010409476628Z-7e63ab1671eb/outcome.json) | r3-20261108-005800z-r2regime-transfer-C005 | Dominik Huml · claude-opus-5-5 · high | 1021586b / train | Dokončeno | 215315 | 9624 | 300 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 43063 | 5741.74 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 26400.0; F2: 41075.0; F3: 71505.0; F4: 29836.0; F5: 46499.0 |
+| [20261108T011356276907Z-7a706947599c](../runs/20261108T011356276907Z-7a706947599c/outcome.json) | r3-20261108-005800z-r2regime-transfer-C003-viewer-audit | LufyCZ · gpt-6.1-sol · high | 1021586b / train | Dokončeno | 217012 | 9624 | 350 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 43402.4 | 5786.99 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 27010.0; F2: 41347.0; F3: 71905.0; F4: 29355.0; F5: 47395.0 |
+| [20261108T011526221891Z-25726a202727](../runs/20261108T011526221891Z-25726a202727/outcome.json) | r3-20261108-005800z-r2regime-transfer-C001-viewer-audit | LufyCZ · gpt-6.1-sol · high | 1021586b / train | Dokončeno | 206293 | 9800 | 400 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 41258.6 | 5501.15 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 27186.0; F2: 41313.0; F3: 65228.0; F4: 27595.0; F5: 44971.0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. PnL celkem je součet foldů, nikoli jejich průměr. PnL/min je popisná normalizace, nikoli extrapolace na celou pásku. Stejný plán sám nestačí: srovnatelnost zdrojů, prostředí a nastavení ověřuje `experiment.py compare`. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -70,3 +72,12 @@ R3 train, 5 expanding foldů, fit fixed. Kompletní tabulky všech pokusů včet
 | HB25 refit per fold | — | 194 266 / 194 340 | NE |
 
 Uzavřeno bez zisku: follow trigger (−10k…−40k), rekalibrace režimu, rozšíření FV. C003 je v `strategies/hybrid_mm_r3_regime_fv.py` a `strategies/active.json`.
+
+## Viewer checklist audit (2026-11-08)
+
+[Diagnostic report](../../research/r3_viewer_checklist_20261108/README.md): two native
+observer replays reproduce all ten original C001/C003 fold PnL curve hashes. C003 improves
+aggregate maker/taker one-second markouts, but spends 74.4% of observed time at |inventory|
+≥100, shares both losing minute blocks with C001, and gets 62.3% of its incremental PnL
+from F3. Cancellation-race causality remains unknown. No policy change, tuning,
+validation/test access or promotion. LufyCZ / gpt-6.1-sol / high.
