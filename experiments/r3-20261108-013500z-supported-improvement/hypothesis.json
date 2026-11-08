@@ -1,0 +1,13 @@
+{
+  "based_on_runs": [
+    "20261108T012728272972Z-854800f2c86f"
+  ],
+  "change_reason": null,
+  "claim": "Require the existing forecast to justify improving inside a wide spread, reducing weak opening fills while preserving supported passive opportunities.",
+  "created_utc": "2026-11-08T01:35:10.554752+00:00",
+  "id": "r3-20261108-013500z-supported-improvement",
+  "parent": null,
+  "rationale": "When spread exceeds one tick, cap each passive target at its market-side touch unless the directional combined forecast reaches the existing 0.6-tick PULL_TH. Preserve all IOC and other risk behavior.",
+  "revision": 1,
+  "success_criterion": "Three new policies, reuse verified C003 baseline. Economic: +2% PnL, >=3/5 wins, DD/penalty <= baseline. Risk: >=98% PnL, DD <=80%, penalty <= baseline, no fold <-10%. Both maker/taker 1s markouts >= baseline-.03. Disabled exact curves/actions/private parity. Conditional guard must justify complexity against MAX_IMPROVE=0. No widening or holdout/submission."
+}

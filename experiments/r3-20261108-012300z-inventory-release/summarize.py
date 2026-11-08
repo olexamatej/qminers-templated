@@ -14,11 +14,11 @@ def read(path):
     return json.loads(path.read_text())
 
 
-def main(run_ids):
-    assert len(run_ids) == len(LABELS)
+def main(run_ids, labels=LABELS):
+    assert len(run_ids) == len(labels)
     result = {'policies': {}, 'parity': True}
     requests = []
-    for label, run_id in zip(LABELS, run_ids):
+    for label, run_id in zip(labels, run_ids):
         directory = ROOT / 'experiments/runs' / run_id
         request, outcome = read(directory/'request.json'), read(directory/'outcome.json')
         assert outcome['status'] == 'completed' and outcome['completed_folds'] == 5
@@ -70,7 +70,7 @@ def main(run_ids):
     original = read(ROOT/'experiments/runs/20261108T011356276907Z-7a706947599c/outcome.json')
     assert baseline['metrics'] == original['metrics']
     assert baseline['curves'] == [f['output_sha256']['pnl.csv'] for f in original['folds']]
-    for label in LABELS[2:]:
+    for label in labels[2:]:
         d = result['policies'][label]
         delta = [x-y for x,y in zip(d['folds'],baseline['folds'])]
         pnl_ratio = d['metrics']['pnl']/baseline['metrics']['pnl']
