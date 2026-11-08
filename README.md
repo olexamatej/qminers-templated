@@ -4,9 +4,9 @@ Nový výzkum: [key findings](experiments/KEY_FINDINGS.cs.md), [aktivní modely]
 
 **Start with [CORE_KNOWLEDGE.md](CORE_KNOWLEDGE.md)** for essential competition rules, exchange mechanics, submission limits and known discrepancies.
 
-**For strategy research, start with the [experiment and strategy index](experiments/README.md).** Every experiment has its own branch and a report with its hypothesis, mechanism and measured results. All attempts remain available on `main` under `experiments/`; demonstrated contributions also enter `strategies/`. Agents follow [AGENTS.md](AGENTS.md) and the local [market-experiment skill](skills/market-experiment/SKILL.md).
+**For strategy research, start with the [experiment and strategy index](experiments/README.md).** Every experiment has a report with its hypothesis, mechanism and measured results under `experiments/` on `main`; demonstrated contributions also enter `strategies/`. Agents follow [AGENTS.md](AGENTS.md), the [toolbox](CORE-KNOWLEDGE-AGENTIC.md#toolbox) and the local [market-experiment skill](skills/market-experiment/SKILL.md).
 
-For the local results-to-next-idea loop, run `uv run python experiment.py focus`. Select a compatible baseline, screen its variants, and draft one mechanism from the exact measured parent with `idea`. Follow the [short iteration guide](experiments/ITERATION.cs.md).
+For the local results-to-next-idea loop: `experiment.py focus` (baselines and paired screening), `experiment.py explain <run>` (PnL by source), `tools/signal_lab.py` (feature screening), `experiment.py idea` (draft from a measured parent) and `experiment.py try` (register, run, compare, record in one step). See the [short iteration guide](experiments/ITERATION.cs.md).
 
 ```
 strategies/   standalone strategies and starter examples; see the index for evidence and known issues

@@ -9,6 +9,8 @@ compact agent reports and bounded window queries. Start with
 See the guide for pressure/spread/repricing examples, feature definitions and
 separate retrospective outcomes. Candidate responses remain hypotheses.
 
+Screen a feature from this pack against latency-shifted labels on the shared walk-forward folds with `uv run python tools/signal_lab.py --feature <column>` or `--features-file <file.py>` (IC, take edge after the spread, incremental value, causality check; see its docstring).
+
 ## Quant parser a prehľad pre agenta
 
 ```bash

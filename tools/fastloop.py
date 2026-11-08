@@ -308,13 +308,17 @@ def render(store, identifier, hypothesis, reference, original_baseline, rows, sc
         detectable = f"{stats['detectable_delta']:.0f}" if stats.get('detectable_delta') is not None else 'n/a'
         pct = f"{a['gain_pct']:+.2f}" if a['gain_pct'] is not None else 'n/a'
         notes = list(a['reasons'])
+        verdict = a['screen']
         if 'control_parity' in row:
-            notes.insert(0, 'control reproduces baseline' if row['control_parity'] else 'CONTROL DIFFERS FROM BASELINE')
+            # A control is judged only on exact reproduction, not on the gain screen.
+            verdict = 'control ok' if row['control_parity'] else 'CONTROL FAILED'
+            notes = ['reproduces the baseline fold for fold' if row['control_parity']
+                     else 'differs from the baseline: the default path changed behavior; fix before reading variants']
         if row['measured'] == 'reused':
             notes.append('reused earlier run')
         lines.append(f"| {row['variant']} | {row['run']} | {overrides} | {a['metrics']['pnl']:g} | {a['delta_pnl']:+g} | {pct} | "
                      f"{t} | {ci} | {detectable} | {a['metrics']['breach_penalty']:g} | {a['metrics']['drawdown_sampled']:g} | "
-                     f"{a['screen']} | {'; '.join(notes) or 'meets development screen'} |")
+                     f"{verdict} | {'; '.join(notes) or 'meets development screen'} |")
         if stats and 'error' not in stats and row['variant'] not in CONTROL_NAMES:
             details += ['', f"### {row['variant']}", '', '```', paired_table(_with_regimes(store, stats)), '```']
     lines += details

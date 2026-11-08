@@ -1,0 +1,2 @@
+| name | train | Δtrain | ΔH1 | ΔH2 | val | Δval | WF Σ | ΔWF | folds won | t60 (80 min) | verdict |
+| s2h300 | 336895 | -4344 | -2370 | -1974 | 108179 | +4687 | 218218 | -2800 | 0/5 | +0.07 | **FAIL** |
