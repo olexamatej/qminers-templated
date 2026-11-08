@@ -26,6 +26,15 @@ Its preparation and fit cache keys are separate from the original recipe. Both
 retain five expanding train folds and the same label purge. Exact feature/helper
 signatures are checked; unknown feature changes still require a verified adapter.
 
+The 2026-11-08 compatibility repair was checked with 13 targeted Python 3.13
+regressions, including feature-vector parity and future-label containment. All
+43 rejected compatible uploads were then retried unchanged: all 215 native train
+folds completed, with full tape disabled. Original failures remain in the active
+history; replacement jobs include `compatibility retry of <original job>` in
+their hypothesis. See the [source-hash and retry mapping](evidence/20261108-fit-compat-retries.json).
+The mapping preserves original authorship separately from retry attribution;
+the canonical outcomes and captured source remain in the remote runner records.
+
 Set `RUNNER_URL` to the private HTTPS base URL supplied at deployment (including
 its secret path, without a trailing slash). Upload the raw `.py` file:
 
