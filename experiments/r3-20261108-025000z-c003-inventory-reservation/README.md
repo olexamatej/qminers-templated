@@ -53,3 +53,7 @@ Raw HTTP responses and secret-free receipts are retained here (inventory directo
 Disabled source bf653669e86bd9359bc421a765ab2d7d4964a53b641f22fb80ac009c26b31c8a is copied byte-for-byte to strategies/hybrid_mm_r3_regime_fv.py; STRICT_INVENTORY=False and CIRCUIT_BREAKER=False preserve the default policy. Enabled uploads remain standalone reproducible files.
 
 Attribution: olexamatej / gpt-6.1-sol / medium. Four predeclared jobs only; no parameter widening.
+
+## Naming and isolation
+
+The measured OFF artifact now lives byte-for-byte at `strategies/hybrid_mm_r3_guard_lab.py`, registry ID `r3-guard-lab`, with both flags disabled. The earlier integration into the canonical C003 path described above is historical: `strategies/hybrid_mm_r3_regime_fv.py` has been restored byte-for-byte to this experiment’s original baseline. All measured uploads, hashes and remote job IDs remain unchanged. This rename does not launch another evaluation.

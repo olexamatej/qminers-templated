@@ -61,11 +61,6 @@ _MOMI = 11                # volatile-state momentum IOC
 
 
 class HybridTakeReplace(BaseStrategy):
-    STRICT_INVENTORY = False
-    CIRCUIT_BREAKER = False
-    CIRCUIT_HOLD_US = 3_000_000
-    CIRCUIT_JUMP_TICKS = 10
-    CIRCUIT_SPREAD = 3
     FV_MODE = 3  # 0 off, 1 volatile takes, 3 volatile takes plus passive skew/pull
     FV_WEIGHT = 0.5
     FV_FILTER = True
@@ -200,12 +195,6 @@ class HybridTakeReplace(BaseStrategy):
     def __init__(self, CLOSE_ONLY_IMPROVE=False):
         super().__init__()
         self.CLOSE_ONLY_IMPROVE = CLOSE_ONLY_IMPROVE
-        self.circuit_until = 0
-        self.circuit_mid = None
-        if self.STRICT_INVENTORY:
-            self.OVERSUB = False
-            self.TAKE_OVERSUB = False
-            self.TAKE_CANCEL = True
         self.fv_maxid = -1
         self.fv_mid = 0.0
         self.fv_b = self.fv_a = 0
@@ -507,14 +496,6 @@ class HybridTakeReplace(BaseStrategy):
                         run += o.quantity
                     else:
                         ahead[o.order_id] = run
-        if self.CIRCUIT_BREAKER:
-            valid = b1 > 0 and a1 > b1
-            mid = (b1 + a1) * .5 if valid else None
-            jump = mid is not None and self.circuit_mid is not None and abs(mid - self.circuit_mid) >= self.CIRCUIT_JUMP_TICKS
-            if not valid or a1 - b1 >= self.CIRCUIT_SPREAD or jump:
-                self.circuit_until = now + self.CIRCUIT_HOLD_US
-                self._cancel_all()
-            self.circuit_mid = mid
         if b1 == 0 or a1 == 0 or a1 <= b1:
             self._cancel_all()
             return
@@ -948,7 +929,7 @@ class HybridTakeReplace(BaseStrategy):
                     best = a
         return best
 
-    def _parent_take(self, sign, price, now):
+    def _take(self, sign, price, now):
         """IOC toward the forecast, sized so worst-case inventory stays within the band."""
         expo = 0
         pending_take = False
@@ -992,7 +973,7 @@ class HybridTakeReplace(BaseStrategy):
         self.last_take_us = now
         self.n_take += 1
 
-    def _parent_side(self, sign, target, touch, lo, hi):
+    def _side(self, sign, target, touch, lo, hi):
         active = 0
         expo = 0
         lim = self.lim[0] if sign > 0 else self.lim[1]
@@ -1125,21 +1106,3 @@ class HybridTakeReplace(BaseStrategy):
                 'open_orders': len(self.orders), 'inventory': self.inv, 'cal_r': round(self.cal_r, 3),
                 'gate_activations': self.n_vg, 'flattens': self.n_flat, 'regimes': self.n_regime,
                 'mom_orders': self.n_mom, 'mom_vol': self.mom_vol}
-
-    def _take(self, sign, price, now):
-        if self.CIRCUIT_BREAKER and now < self.circuit_until:
-            reserved = sum(o[2] for o in self.orders.values() if o[0] == sign)
-            closing = -sign * self.inv - reserved
-            if closing <= 0:
-                return
-            original = self.t_max
-            self.t_max = min(original, closing)
-            self._parent_take(sign, price, now)
-            self.t_max = original
-            return
-        self._parent_take(sign, price, now)
-
-    def _side(self, sign, target, touch, lo, hi):
-        if self.CIRCUIT_BREAKER and self.now_us() < self.circuit_until:
-            target = 0
-        self._parent_side(sign, target, touch, lo, hi)
