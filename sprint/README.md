@@ -193,3 +193,20 @@ post hoc on the same folds. fc75 + os100 is a small exposure cleanup (+0.8 %, 5/
 ## Full Round 2 replay — 02:33 UTC (user-authorized historical comparison)
 
 Unchanged active C003 and C006, existing R3-fitted weights, native simulator, separate continuous accounts over all 2,193,064 events. C003 net PnL **419,907.52**, penalty **1,093.48**; C006 net PnL **425,751.72**, penalty **763.28**. C006 gains **5,844.20 (+1.39%)**. This is exposed historical evidence, not the R3 expanding benchmark. LufyCZ / gpt-6.1-sol / high. [Protocol, exact snapshots and run evidence](round2-full-20261108T023110Z/README.md).
+
+## Lane L: quote layering and Astra's ideas on C003/C006 (Padias / claude-opus-5-5 / high; advice from gpt-6-astra)
+
+Runner, 5-fold expanding WF on train only. Full tape was disabled on the runner. Results are in
+`sprint/laneL/runner_summary.txt` and the job IDs in `sprint/laneL/jobs.txt`. C003 control: 194 340; the parity
+control with the new flags off is identical.
+
+| Mechanism (flag) | Best variant | Δ WF vs C003 | Folds |
+| --- | --- | ---: | --- |
+| Layering: ≤ N lots at the touch, the rest G ticks deeper (`LAYER_SIZE`, `LAYER_GAP`) | N 100, G 1 | +4 387 (+2.3 %) | 2/5, all fold 3 |
+| Astra 2: reducing part + F flip lots at the touch, rest of the flip deeper (`FLIP_LAYER`) | F 50, G 1 | −142 | 2/5 |
+| Astra 1: hazard-conditioned flattening (`VG_FLAT`, `VG_CAP`, `VG_TH`) | VG_TH 1.2 | −1 584 | 2/5; VG_FLAT −150 % |
+| Lane B exposure cap (`FLIPCAP` 75 + `ORDER_SIZE` 100) | — | **+2 306 (+1.2 %)** | **5/5**, penalty 400 vs 410 |
+
+Layering pays in the 2617 s jump and costs spread capture everywhere else. A deeper layer means fewer small-IOC
+fills, which are the profitable ones. Flattening into the gate destroys C003's volatile-state edge. The only consistent
+improvement is the lane B cap: +1.2 % on C003 and +0.8 % on C006, both 5/5. It stays below the +2 % screen.
