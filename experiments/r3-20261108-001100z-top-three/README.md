@@ -81,3 +81,23 @@ Use the existing quant profiler on train prefixes only for R3 and historical R2 
 | UTC / attempt | Member / model / effort | Action | Outcome |
 | --- | --- | --- | --- |
 | 2026-11-08 / cross-round diagnosis | LufyCZ / gpt-6.1-sol / high | Ten parity-checked joint6 fold reproductions, two train-only descriptive profiles, exact accounting and fill markouts | R3 joint6 −9.17%; changed execution mix and weaker fill outcomes; preserve reference, no promotion |
+
+
+## Arena submission — user authorized 2026-11-08
+
+On the explicit request “run a submission with joint6”, the exact frozen [regime-ifj-joint6.py](regime-ifj-joint6.py), SHA-256 `1d9c33c2a5b30aadfb3c16cf7286706fa8ad68f1566db360999a097df3dbb780`, 37832 bytes, was uploaded through the existing `submit_strategy.submit_strategy` workflow. Static checks confirmed the expected single no-argument strategy class, allowed imports and file-size limit. No refit or policy change.
+
+Authenticated preflight at 2026-11-08 00:31 UTC confirmed Round 3 `458cc469-053e-44de-92cc-a78d15c5f6cb`, submissions open, 0/15 slots used, and no evaluation in progress. The live 15-slot limit differs from the supplied 10-slot briefing; the discrepancy and original statement are retained in CORE_KNOWLEDGE.md. The bearer token stayed local and is absent from saved evidence.
+
+The Arena accepted evaluation **[001f2109-ca8f-43f1-9699-8e9cc1be5bbd](https://arena.qminers.com/dashboard/submissions/001f2109-ca8f-43f1-9699-8e9cc1be5bbd)** at 00:32:32 UTC. [Authorization and source identity](submissions/20261108-joint6/request.json), [preflight](submissions/20261108-joint6/before.json), [receipt](submissions/20261108-joint6/receipt.json), [latest status](submissions/20261108-joint6/latest-status.json). No duplicate submission or local holdout opening. Attribution: LufyCZ / gpt-6.1-sol / high.
+
+
+### Submission outcome — verified 2026-11-08 00:36:33 UTC
+
+Evaluation **001f2109-ca8f-43f1-9699-8e9cc1be5bbd** completed successfully. **Arena PUBLIC score: 862805.55**, 21498 filled order IDs, 2393357 traded lots, final inventory +79, breach penalty 2500.45; simulation duration 184083 ms. This is the organizer public evaluation, separate from the five reset-account local train folds; no private-performance claim.
+
+The authenticated status reports **isFinal=true**, **1/15 Round 3 submissions used**, and **hasSubmissionInProgress=false**. The server selected joint6 automatically; no manual final-selection mutation was needed. [Completed response](submissions/20261108-joint6/completed.json), [summary](submissions/20261108-joint6/summary.json). The exact uploaded source hash remains unchanged.
+
+| UTC / attempt | Member / model / effort | Action | Outcome |
+| --- | --- | --- | --- |
+| 2026-11-08 00:32–00:36 / authorized Arena submission | LufyCZ / gpt-6.1-sol / high | Upload frozen joint6 once; monitor existing evaluation and verify default final selection | COMPLETED; PUBLIC 862805.55; selected final; 1/15 slots; no evaluation running |
