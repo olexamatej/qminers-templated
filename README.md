@@ -34,6 +34,16 @@ uv run python -m gzip -d data/sample.csv.gz    # the simulator reads plain CSV o
 
 ## Writing a strategy
 
+`strategies/baseline.py` is the frozen Round 4 baseline: the exact strategy from
+the user-supplied Arena submission `78cf565f-352f-466a-9715-01c66cca3fde`
+(evaluated submission `8bd0e136-a8b3-4030-abc6-a9d9ddf3a98b`). It includes the
+jump rider and keeps all supplied coefficients and settings unchanged.
+
+```bash
+gzip -dk data/round4_public.csv.gz
+uv run python evaluate.py strategies/baseline.py data/round4_public.csv
+```
+
 A strategy is one `.py` file defining one subclass of `BaseStrategy` (with several, the alphabetically first is used), constructible with no arguments:
 
 ```python
