@@ -13,7 +13,8 @@ Generováno z `strategies/active.json`; modely jsou reference, nikoli nové tvrz
 
 | Model | Role | Použití |
 | --- | --- | --- |
-| [r3-regime-fv](../strategies/hybrid_mm_r3_regime_fv.py) | candidate | R3 incumbent C003: r2-regime + insert-price fair value (fit R3 train [0,1350) s, weight 0.5, ladder/wall filter) in volatile takes and passive skew/pull. R3 train WF 217012 vs r2-regime 206293 vs joint6 165590; continuous train 330085. See sprint/README.md and experiments/r3-20261108-005800z-r2regime-transfer/. |
+| [r3-regime-fv-dmr](../strategies/hybrid_mm_r3_regime_fv_dmr.py) | candidate | R3 submit candidate C006: C003 + deep-insert precursor (DMR, weight 0.5). Wins every R3 check by ~2%: WF 221018 vs 217012 (3/5 folds), continuous train 341239 vs 330085 with both halves better, penalty 715 vs 889, validation [3600,4800) 103492 vs 101482. Margins are inside pnl_se ~16k; C003 kept as fallback. See sprint/README.md. |
+| [r3-regime-fv](../strategies/hybrid_mm_r3_regime_fv.py) | fallback | R3 previous incumbent C003 (superseded by r3-regime-fv-dmr): r2-regime + insert-price fair value (fit R3 train [0,1350) s, weight 0.5, ladder/wall filter) in volatile takes and passive skew/pull. R3 train WF 217012 vs r2-regime 206293 vs joint6 165590; continuous train 330085. See sprint/README.md and experiments/r3-20261108-005800z-r2regime-transfer/. |
 | [hb5](../strategies/hybrid_mm_hb5.py) | baseline | Odeslaný incumbent, nezměněná obchodní politika. |
 | [v](../strategies/hybrid_mm_v.py) | ablation | HB5 bez ENTRY; odděluje pojistky od ENTRY. |
 | [g](../strategies/hybrid_mm_g.py) | ablation | Základní take-replace. |
