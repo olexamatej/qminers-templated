@@ -71,6 +71,19 @@ The literature-features session started at 03:35 UTC includes order-age filterin
    - Require residual correlation ≥ 0.05 against the current forecast.
    - Run the R1/R2 cross-round check.
    - Run paired t via `experiment.py try`.
-3. **Fix the runner fit mode.** Until then, ignore runner deltas for HB25 strategies and use local WF with fixed coefficients. A patch adding `X-Fit: fixed` and `X-Model-Available-Us` (`1350000000` for C003/C006) is in `research/runner_fit_check_20261108/runner-fixed-fit.patch`, but it is not deployed. Also close the `FEATS: tuple = (...)` loophole, which skips both the refit and the availability check.
+3. **Upload with `X-Fit: fixed`.** Send `X-Model-Available-Us: 1350000000` for C003/C006. Treat runner deltas from jobs uploaded without these headers as measured on the refit model. The `FEATS: tuple = (...)` loophole, which skips both the refit and the availability check, should still be closed.
 4. **Work only where there is measured headroom:** forecast quality during slow cascades. Otherwise keep C003/C006 and prepare the R4 bootstrap (`sprint/r4/bootstrap.sh`).
 5. **Run one research session at a time on the laptop**, and send heavy sweeps to the runner only after its fit mode is fixed.
+
+## Update: runner fixed-fit mode (04:11 UTC)
+
+The deployed runner now reports `fit_modes: [auto, fixed]`, with `auto` as the default. Four uploads with `X-Fit: fixed` and `X-Model-Available-Us: 1350000000` reproduce the local fixed-coefficient WF exactly. The job records are in `research/runner_fit_check_20261108/runner_fixed/`.
+
+| Upload | F1 | F2 | F3 | F4 | F5 | Σ | Δ vs C003 | Folds won |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| C003 | 27 010 | 41 347 | 71 905 | 29 355 | 47 395 | 217 012 | — | — |
+| C006 | 27 643.53 | 44 552 | 74 093 | 28 172.03 | 46 557 | 221 017.56 | +4 006 | 3/5 |
+| tb75s | 26 903 | 40 478 | 71 464 | 29 056 | 49 663 | 217 564 | +552 | 1/5 |
+| fc75 + os100 | 26 821 | 40 099 | 71 544 | 29 151 | 48 019 | 215 634 | −1 378 | 1/5 |
+
+Runs: `20261108T041118515273Z-9f6cb7f5e1b7`, `…523430Z-988f2c37961f`, `…768876Z-95ae1d0aa520` and `…874107Z-0d6f6297d9c8`.
