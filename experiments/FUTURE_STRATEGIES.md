@@ -59,33 +59,33 @@ five reset-account train folds). They support the following **design heuristics*
 transfer to another parent or round remains unproved. The numerical settings are
 examples from this study, not universal defaults.
 
-1. **Choose the action using edge after latency and execution cost.** Pressure
+1. **[Choose the action using edge after latency and execution cost](decisions/signal-edge-and-action.md).** Pressure
    predicted +0.161 ticks of directional movement after the 5 ms delay, but the
    one-lot crossing proxy averaged −1.156 ticks. The signal still helped some
    passive opening-size caps. Test taking, quoting and exposure control as separate
    uses of a feature; a correct directional prediction alone does not justify an IOC.
 
-2. **Test new opening capacity before discretionary disruption of existing queues.**
+2. **[Test new opening capacity before discretionary disruption of existing queues](decisions/opening-cap-before-queue-disruption.md).**
    Flow's opening cap gained 1,345, while additionally pulling purely opening-side
    quotes lost 3,242. Pulls also hurt touch, microprice and OFI, but helped some
    depth/age settings. Response strength is feature-specific. Preserve reducing
    capacity and necessary stale-quote/risk cancellations; these results do not
    justify leaving a known stale order live.
 
-3. **Give each feature its own clock and termination rule.** Declare warmup,
+3. **[Give each feature its own clock and termination rule](decisions/feature-clock-and-termination.md).** Declare warmup,
    entry/evidence requirements, recovery, observed timeout, cooldown and gap reset.
    Change window, threshold, exit and response one at a time. Flow improved from
    −142 at 50 ms to +2,469 at 200 ms; quote age worsened when widened from 20 to
    40 ms. Faster reaction and longer persistence are choices to measure, not
    properties implied by a stronger signal.
 
-4. **Keep an explicit edge budget when changing quote prices.** Forcing one/two
+4. **[Keep an explicit edge budget when changing quote prices](decisions/quote-price-edge-budget.md).** Forcing one/two
    ticks of improvement during the tested wide-spread condition lost 10,555–17,126.
    Spread width alone did not justify that aggression. Test price changes separately
    from size changes, including their opening versus reducing role. This rejects
    the tested conditional response, not every inside-spread quoting policy.
 
-5. **Use controls and check whether parameters change actual behavior.** OFI's
+5. **[Use controls and check whether parameters change actual behavior](decisions/controls-and-behavioral-equivalence.md).** OFI's
    reversal control gained 2,936, beating every forward setting (at most 2,532).
    Positive PnL alone therefore did not establish the assumed direction. Momentum
    entry thresholds 0.25/0.5 and recovery thresholds 0/0.25 produced identical
@@ -93,7 +93,7 @@ examples from this study, not universal defaults.
    Check disabled, reversal/timing and execution-stream controls before widening
    a grid. Equal aggregate PnL can also hide different execution paths.
 
-6. **Judge the whole policy and test combinations explicitly.** Momentum's largest
+6. **[Judge the whole policy and test combinations explicitly](decisions/whole-policy-risk-and-combinations.md).** Momentum's largest
    gain (+3,134) raised penalties from 500 to 550. Microprice's +3,057 stayed within
    the parent penalty/drawdown limits but missed the predeclared 2% gain floor.
    Keep fold consistency, concentration, penalties and drawdown beside PnL. Gates
