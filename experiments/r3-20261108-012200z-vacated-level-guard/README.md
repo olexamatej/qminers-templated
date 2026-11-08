@@ -5,11 +5,17 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: LufyCZ · claude-opus-5-5 · xhigh.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL celkem (Σ u foldů) | Vzorkovaný propad | Pokuta | Protokol / fit / plán | Skórovaný čas / účty | PnL průměr na fold | PnL / min | Full-tape PnL | PnL jednotlivých foldů |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | ---: | ---: | --- | --- |
+| [20261108T012400900108Z-9fa33d1e01bb](../runs/20261108T012400900108Z-9fa33d1e01bb/outcome.json) | r3-20261108-012200z-vacated-level-guard-baseline | LufyCZ · claude-opus-5-5 · xhigh | 1021586b / train | Dokončeno | 217012 | 9624 | 350 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 43402.4 | 5786.99 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 27010.0; F2: 41347.0; F3: 71905.0; F4: 29355.0; F5: 47395.0 |
+| [20261108T012400914157Z-57ed6da559be](../runs/20261108T012400914157Z-57ed6da559be/outcome.json) | r3-20261108-012200z-vacated-level-guard-off | LufyCZ · claude-opus-5-5 · xhigh | 1021586b / train | Dokončeno | 217012 | 9624 | 350 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 43402.4 | 5786.99 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 27010.0; F2: 41347.0; F3: 71905.0; F4: 29355.0; F5: 47395.0 |
+| [20261108T012400982353Z-d1c266f753c1](../runs/20261108T012400982353Z-d1c266f753c1/outcome.json) | r3-20261108-012200z-vacated-level-guard-h250 | LufyCZ · claude-opus-5-5 · xhigh | 1021586b / train | Dokončeno | 211561 | 9624 | 350 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 42312.2 | 5641.63 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 26565.0; F2: 41347.0; F3: 71823.0; F4: 29355.0; F5: 42471.0 |
+| [20261108T012401000202Z-2ba20cdf4850](../runs/20261108T012401000202Z-2ba20cdf4850/outcome.json) | r3-20261108-012200z-vacated-level-guard-h50 | LufyCZ · claude-opus-5-5 · xhigh | 1021586b / train | Dokončeno | 216716 | 9624 | 350 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 43343.2 | 5779.1 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 27010.0; F2: 41347.0; F3: 71905.0; F4: 29355.0; F5: 47099.0 |
+| [20261108T012401110851Z-a078595b36de](../runs/20261108T012401110851Z-a078595b36de/outcome.json) | r3-20261108-012200z-vacated-level-guard-noimp | LufyCZ · claude-opus-5-5 · xhigh | 1021586b / train | Dokončeno | 228769 | 4638 | 300 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 45753.8 | 6100.51 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 17555.0; F2: 39698.0; F3: 89711.0; F4: 28899.0; F5: 52906.0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. PnL celkem je součet foldů, nikoli jejich průměr. PnL/min je popisná normalizace, nikoli extrapolace na celou pásku. Stejný plán sám nestačí: srovnatelnost zdrojů, prostředí a nastavení ověřuje `experiment.py compare`. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -80,10 +86,60 @@ more than the hidden-IOC catches and queue position it gives up.**
 
 ## 3. Results after running
 
-Not run.
+Runs: 2026-11-08 ~01:24Z, native engine, all five in parallel, exit 0. They use the same plan `4027adf6…` as the
+original C003 run.
+
+| Candidate | Run | Net PnL | Δ vs baseline | Paired fold Δ | Penalty | Sampled DD | Screen |
+| --- | --- | ---: | ---: | --- | ---: | ---: | --- |
+| `-baseline` | [`…9fa33d1e01bb`](../runs/20261108T012400900108Z-9fa33d1e01bb/outcome.json) | 217012 | — | — | 350 | 9624 | equals the original C003 run |
+| `-off` | [`…57ed6da559be`](../runs/20261108T012400914157Z-57ed6da559be/outcome.json) | 217012 | 0 | 0 / 0 / 0 / 0 / 0 | 350 | 9624 | parity ✓ |
+| `-h50` | [`…2ba20cdf4850`](../runs/20261108T012401000202Z-2ba20cdf4850/outcome.json) | 216716 | −296 (−0.1%) | 0 / 0 / 0 / 0 / −296 | 350 | 9624 | **fail** |
+| `-h250` | [`…d1c266f753c1`](../runs/20261108T012400982353Z-d1c266f753c1/outcome.json) | 211561 | −5451 (−2.5%) | −445 / 0 / −82 / 0 / −4924 | 350 | 9624 | **fail** |
+| `-noimp` (control) | [`…a078595b36de`](../runs/20261108T012401110851Z-a078595b36de/outcome.json) | 228769 | +11757 (+5.4%) | −9455 / −1649 / +17806 / −456 / +5511 | 300 | 4638 | **fail** (2/5 wins) |
+
+**Diagnostic continuous train replays** (`[0, 3600)` s, one account; not the benchmark). Fills are classified with
+[`fills.py`](../../research/r3_bait_orders_20261108/scripts/fills.py); tables are in
+[results/](../../research/r3_bait_orders_20261108/results/).
+
+| Replay | PnL | Trap fills, PnL @1 s | Hidden-IOC fills, PnL @1 s | Displaced passive fills, PnL @1 s |
+| --- | ---: | ---: | ---: | ---: |
+| C003 | 330,085 | −18.4k (648 lots) | +20.0k (5,367 lots) | +45.6k |
+| h50 | 329,840 | −18.4k (identical) | +20.0k (identical) | +45.6k |
+| noimp | 332,272 | −6.0k | +1.4k | +35.7k |
+
+### What the measurement shows
+
+- **The vacated-level guard is practically inert on C003.**
+  - At 50 ms it changed one fold by −296 and none of the trap fills.
+  - At 250 ms it only removed profitable quotes.
+  - C003's fair/edge rule already rarely re-quotes in front of the market on a level the market just left. With
+    spread 2 that would need fair ≥ old level + 0.75.
+- **Where C003's trap losses really come from** (`c003_trap_fills.txt`, `c003_trace_958.txt`):
+  - fresh quotes one tick inside a wide spread, at prices the market never held;
+  - overrun within the 5 ms cancel latency at jump onsets.
+  - Example, 958.95 s: a 200-lot ask at 9965 was filled by market buy LIMITs within 3.6 ms; then +44 ticks. A
+    memory of vacated levels cannot see either case.
+- **Quoting in front of the touch cuts both ways.**
+  - Banning it (`-noimp`) removes most trap losses (−18.4k → −6.0k) and almost all hidden-IOC profit (+20.0k → +1.4k).
+  - The net effect is decided by single jump seconds (`pnl_diff_noimp_vs_c003.txt`): +18.7k at 2618 s (fold 3),
+    −10.1k at 667 s, −10.0k at 1360 s (fold 1), +6.6k at 3408 s (fold 5).
+  - The +5.4% aggregate is mostly one jump. Lower drawdown and penalty are observed but not a pre-declared pass.
+
+### Decision
+
+`archive`. Neither guard variant passed the pre-declared screen.
+
+- The control did not pass it either (2/5 wins).
+- The "concrete" condition for [FUTURE_STRATEGIES](../FUTURE_STRATEGIES.md) is therefore not met; no rule is added there.
+- Reusable: the flag-guarded `_vlg` sliding window of the market-only touch, and the fill classification and trace
+  scripts in `research/r3_bait_orders_20261108/scripts/`.
+- A new experiment would need a different mechanism, for example sizing in-front quotes small (catch hidden IOCs,
+  cap trap size) or a jump-onset predictor. Do not widen this H grid.
 
 ### Progress
 
 | UTC / run / commit | Member / model / effort | What was tried | Result / lesson |
 | --- | --- | --- | --- |
 | 2026-11-08T01:22Z | LufyCZ / claude-opus-5-5 / xhigh | registered, four variants fixed | not run |
+| 2026-11-08T01:24Z / five runs above | LufyCZ / claude-opus-5-5 / xhigh | baseline, off, h50, h250, noimp on 5-fold expanding WF | parity exact; h50 −296, h250 −5451, noimp +11757 but 2/5 folds; archive |
+| 2026-11-08T01:35Z | LufyCZ / claude-opus-5-5 / xhigh | diagnostic train replays + fill classification (C003, h50, noimp) | h50 leaves trap fills unchanged; noimp trades trap losses for lost hidden-IOC profit; net decided by single jumps |

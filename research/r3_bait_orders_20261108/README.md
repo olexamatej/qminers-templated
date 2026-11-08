@@ -102,3 +102,15 @@ uv run python research/r3_bait_orders_20261108/scripts/{ioc_census,latent,trap_e
 
 Train CSV SHA-256 `792f2dbf…42f4`; probe source `4753c0a9…6eb9` (MODE line differs per copy). Result JSONs and all
 tables are in `results/`.
+
+## Follow-up experiment (2026-11-08)
+
+[r3-20261108-012200z-vacated-level-guard](../../experiments/r3-20261108-012200z-vacated-level-guard/README.md) tested
+suggestion 1 on C003 with five-fold expanding walk-forward. **Archived.**
+
+- The vacated-level guard was inert: 50 ms gave −296, 250 ms gave −5,451.
+- The never-improve control gave +11,757, but won only 2/5 folds. Its gain came mostly from one jump second (2618 s).
+- On C003, trap losses and hidden-IOC profits come from the same in-front quotes. They cancel out, and single jumps
+  decide the net.
+- Extra tables: `fills_c003.txt`, `fills_vlg_h50.txt`, `fills_vlg_noimp.txt`, `c003_trap_fills.txt`,
+  `c003_trace_958.txt`, `pnl_diff_noimp_vs_c003.txt`.
