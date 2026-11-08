@@ -97,3 +97,7 @@ Verdict: train ranking holds out of sample (C003 > C001 > joint6). C006 again â‰
 - R4 prep: `sprint/r4/bootstrap.sh`, `sprint/R3_LESSONS.md`.
 - Bootstrap end-to-end test on R3 (`sprint/r4/bootstrap.sh data/round3.csv.gz 3x`): 2 min 25 s, c003 reproduces 330,085 exactly; table in `sprint/runs/r3x-*`.
 - 02:05 UTC: C006 promoted to `strategies/hybrid_mm_r3_regime_fv_dmr.py` (id `r3-regime-fv-dmr`, role candidate); C003 kept as fallback. No submission.
+
+## Full Round 2 replay â€” 02:33 UTC (user-authorized historical comparison)
+
+Unchanged active C003 and C006, existing R3-fitted weights, native simulator, separate continuous accounts over all 2,193,064 events. C003 net PnL **419,907.52**, penalty **1,093.48**; C006 net PnL **425,751.72**, penalty **763.28**. C006 gains **5,844.20 (+1.39%)**. This is exposed historical evidence, not the R3 expanding benchmark. LufyCZ / gpt-6.1-sol / high. [Protocol, exact snapshots and run evidence](round2-full-20261108T023110Z/README.md).

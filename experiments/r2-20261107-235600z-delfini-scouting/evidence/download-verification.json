@@ -1,0 +1,461 @@
+{
+  "accepted_for_curve_alignment": false,
+  "bytes": 78512311,
+  "canonical_actual_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+  "canonical_expected_rows": 2193064,
+  "canonical_expected_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+  "canonical_file": "/home/lufy/hackathons/qminers/qminers-templated/data/snapshots/88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4.csv",
+  "canonical_identity_verified": true,
+  "canonical_prefix_normalized_events_equal": false,
+  "canonical_prefix_normalized_mismatch_examples": [
+    {
+      "error": "invalid literal for int() with base 10: ''",
+      "row": 18
+    },
+    {
+      "canonical": [
+        "0.086490",
+        "Insert",
+        "1000017",
+        "A",
+        "2",
+        "10001",
+        "G"
+      ],
+      "new": [
+        "0.091499",
+        "Insert",
+        "1000018",
+        "B",
+        "134",
+        "9999",
+        "G"
+      ],
+      "row": 20
+    },
+    {
+      "error": "invalid literal for int() with base 10: ''",
+      "row": 21
+    },
+    {
+      "canonical": [
+        "0.091499",
+        "Insert",
+        "1000018",
+        "B",
+        "134",
+        "9999",
+        "G"
+      ],
+      "new": [
+        "0.101403",
+        "Insert",
+        "1000020",
+        "B",
+        "5",
+        "9999",
+        "G"
+      ],
+      "row": 22
+    },
+    {
+      "canonical": [
+        "0.093075",
+        "Insert",
+        "1000019",
+        "A",
+        "13",
+        "10001",
+        "G"
+      ],
+      "new": [
+        "0.104418",
+        "Insert",
+        "1000021",
+        "B",
+        "16",
+        "9998",
+        "G"
+      ],
+      "row": 23
+    },
+    {
+      "canonical": [
+        "0.101403",
+        "Insert",
+        "1000020",
+        "B",
+        "5",
+        "9999",
+        "G"
+      ],
+      "new": [
+        "0.112098",
+        "Insert",
+        "1000022",
+        "A",
+        "3634",
+        "10001",
+        "G"
+      ],
+      "row": 25
+    },
+    {
+      "canonical": [
+        "0.104418",
+        "Insert",
+        "1000021",
+        "B",
+        "16",
+        "9998",
+        "G"
+      ],
+      "new": [
+        "0.113659",
+        "Insert",
+        "1000023",
+        "B",
+        "249",
+        "9999",
+        "G"
+      ],
+      "row": 26
+    },
+    {
+      "error": "invalid literal for int() with base 10: ''",
+      "row": 27
+    },
+    {
+      "canonical": [
+        "0.112098",
+        "Insert",
+        "1000022",
+        "A",
+        "3634",
+        "10001",
+        "G"
+      ],
+      "new": [
+        "0.120399",
+        "Insert",
+        "1000025",
+        "B",
+        "3",
+        "9998",
+        "G"
+      ],
+      "row": 28
+    },
+    {
+      "canonical": [
+        "0.113659",
+        "Insert",
+        "1000023",
+        "B",
+        "249",
+        "9999",
+        "G"
+      ],
+      "new": [
+        "0.123594",
+        "Insert",
+        "1000026",
+        "B",
+        "401",
+        "9999",
+        "G"
+      ],
+      "row": 29
+    }
+  ],
+  "canonical_prefix_raw_events_equal": false,
+  "canonical_prefix_raw_mismatch_examples": [
+    {
+      "canonical": [
+        "0.086277",
+        "Cancel",
+        "1000005",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "new": [
+        "0.086490",
+        "Insert",
+        "1000017",
+        "A",
+        "2",
+        "10001",
+        "G"
+      ],
+      "row": 18
+    },
+    {
+      "canonical": [
+        "0.086490",
+        "Insert",
+        "1000017",
+        "A",
+        "2",
+        "10001",
+        "G"
+      ],
+      "new": [
+        "0.091499",
+        "Insert",
+        "1000018",
+        "B",
+        "134",
+        "9999",
+        "G"
+      ],
+      "row": 20
+    },
+    {
+      "canonical": [
+        "0.087408",
+        "Cancel",
+        "1000006",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "new": [
+        "0.093075",
+        "Insert",
+        "1000019",
+        "A",
+        "13",
+        "10001",
+        "G"
+      ],
+      "row": 21
+    },
+    {
+      "canonical": [
+        "0.091499",
+        "Insert",
+        "1000018",
+        "B",
+        "134",
+        "9999",
+        "G"
+      ],
+      "new": [
+        "0.101403",
+        "Insert",
+        "1000020",
+        "B",
+        "5",
+        "9999",
+        "G"
+      ],
+      "row": 22
+    },
+    {
+      "canonical": [
+        "0.093075",
+        "Insert",
+        "1000019",
+        "A",
+        "13",
+        "10001",
+        "G"
+      ],
+      "new": [
+        "0.104418",
+        "Insert",
+        "1000021",
+        "B",
+        "16",
+        "9998",
+        "G"
+      ],
+      "row": 23
+    },
+    {
+      "canonical": [
+        "0.101403",
+        "Insert",
+        "1000020",
+        "B",
+        "5",
+        "9999",
+        "G"
+      ],
+      "new": [
+        "0.112098",
+        "Insert",
+        "1000022",
+        "A",
+        "3634",
+        "10001",
+        "G"
+      ],
+      "row": 25
+    },
+    {
+      "canonical": [
+        "0.104418",
+        "Insert",
+        "1000021",
+        "B",
+        "16",
+        "9998",
+        "G"
+      ],
+      "new": [
+        "0.113659",
+        "Insert",
+        "1000023",
+        "B",
+        "249",
+        "9999",
+        "G"
+      ],
+      "row": 26
+    },
+    {
+      "canonical": [
+        "0.111573",
+        "Cancel",
+        "1000003",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "new": [
+        "0.118363",
+        "Insert",
+        "1000024",
+        "B",
+        "47",
+        "9999",
+        "G"
+      ],
+      "row": 27
+    },
+    {
+      "canonical": [
+        "0.112098",
+        "Insert",
+        "1000022",
+        "A",
+        "3634",
+        "10001",
+        "G"
+      ],
+      "new": [
+        "0.120399",
+        "Insert",
+        "1000025",
+        "B",
+        "3",
+        "9998",
+        "G"
+      ],
+      "row": 28
+    },
+    {
+      "canonical": [
+        "0.113659",
+        "Insert",
+        "1000023",
+        "B",
+        "249",
+        "9999",
+        "G"
+      ],
+      "new": [
+        "0.123594",
+        "Insert",
+        "1000026",
+        "B",
+        "401",
+        "9999",
+        "G"
+      ],
+      "row": 29
+    }
+  ],
+  "content_type": "text/csv",
+  "counts": {
+    "canonical_rows_joined": 1123282,
+    "insert_F": 53423,
+    "insert_G": 1069859,
+    "invalid_rows": 1069782,
+    "lifespan_F": 53423,
+    "lifespan_G": 1069859,
+    "nondecreasing_time_rows": 1123282,
+    "operation_Insert": 1123282,
+    "rows": 2193064,
+    "side_A": 561738,
+    "side_B": 561544,
+    "unique_insert_order_ids": 1123282
+  },
+  "errors": [
+    "line 18: invalid literal for int() with base 10: ''",
+    "line 20: invalid literal for int() with base 10: ''",
+    "line 25: invalid literal for int() with base 10: ''",
+    "line 36: invalid literal for int() with base 10: ''",
+    "line 46: invalid literal for int() with base 10: ''",
+    "line 51: invalid literal for int() with base 10: ''",
+    "line 52: invalid literal for int() with base 10: ''",
+    "line 53: invalid literal for int() with base 10: ''",
+    "line 56: invalid literal for int() with base 10: ''",
+    "line 58: invalid literal for int() with base 10: ''",
+    "line 59: invalid literal for int() with base 10: ''",
+    "line 61: invalid literal for int() with base 10: ''",
+    "line 65: invalid literal for int() with base 10: ''",
+    "line 66: invalid literal for int() with base 10: ''",
+    "line 69: invalid literal for int() with base 10: ''",
+    "line 74: invalid literal for int() with base 10: ''",
+    "line 75: invalid literal for int() with base 10: ''",
+    "line 87: invalid literal for int() with base 10: ''",
+    "line 89: invalid literal for int() with base 10: ''",
+    "line 92: invalid literal for int() with base 10: ''",
+    "new tape does not extend the canonical row count",
+    "canonical joined 1123282 rows, expected 2193064",
+    "invalid event rows found",
+    "new tape ends too early for 200 minutes: 5999996013"
+  ],
+  "first_event": [
+    "0.000067",
+    "Insert",
+    "1000001",
+    "A",
+    "3",
+    "10001",
+    "G"
+  ],
+  "generated_utc": "2026-11-08T00:13:07.514473+00:00",
+  "header": [
+    "Time",
+    "Operation",
+    "OrderId",
+    "Side",
+    "Volume",
+    "Price",
+    "Lifespan"
+  ],
+  "last_event": [
+    "5999.996013",
+    "Insert",
+    "2123282",
+    "B",
+    "11",
+    "9689",
+    "G"
+  ],
+  "new_file": "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/delfini-scouting/data/round2_public_200min.csv",
+  "public_download_host": "qminers-hackathon-dev.cd8ed859c7ff0efa709c945b2c222600.r2.cloudflarestorage.com",
+  "range_us": [
+    67,
+    5999996013
+  ],
+  "sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+  "signed_url_retained": false
+}

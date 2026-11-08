@@ -32,7 +32,7 @@ class Workflow(unittest.TestCase):
         directory = Path(result['directory'])
         self.assertFalse(result['registered'])
         self.assertFalse((directory / 'index-row.md').exists())
-        self.assertTrue(any('catalog --write' in step for step in result['next']))
+        self.assertTrue(any('experiment.py try' in step for step in result['next']))
         self.assertFalse((self.store.base / 'hypotheses/new-hypothesis').exists())
         original = (directory / 'README.md').read_bytes()
         self.assertIn('| Člen tímu / model / reasoning effort | tester / `none` / `none` |', original.decode())
