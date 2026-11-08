@@ -21,3 +21,5 @@ Použity skills market-experiment a feature-verification; explicitní sprintové
 ## Výsledky
 
 Běží výzkum; skutečná čísla doplní `research.json` a závěrečný report.
+
+Dokončeno: gate nesplněn; viz RESULTS.cs.md, research.json a verification.json. Žádné nové replaye ani změna strategie.
