@@ -2,6 +2,13 @@
   "schema_version": 1,
   "models": [
     {
+      "id": "r3-regime-fv",
+      "strategy": "strategies/hybrid_mm_r3_regime_fv.py",
+      "sha256": "2fe9d821f94c0dbb29c629e8aeb227641a8e3e56a0d647f1578e5b4dbbdfc9ec",
+      "role": "candidate",
+      "purpose": "R3 incumbent C003: r2-regime + insert-price fair value (fit R3 train [0,1350) s, weight 0.5, ladder/wall filter) in volatile takes and passive skew/pull. R3 train WF 217012 vs r2-regime 206293 vs joint6 165590; continuous train 330085. See sprint/README.md and experiments/r3-20261108-005800z-r2regime-transfer/."
+    },
+    {
       "id": "hb5",
       "strategy": "strategies/hybrid_mm_hb5.py",
       "sha256": "f2747b98c75305e9d73efcecb9fdb62bce862259ee73be3e5bfa43cc7609bd58",

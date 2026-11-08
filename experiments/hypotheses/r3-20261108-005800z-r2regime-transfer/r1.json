@@ -1,0 +1,13 @@
+{
+  "based_on_runs": [
+    "20261108T004901115046Z-62e7e4d6021b"
+  ],
+  "change_reason": null,
+  "claim": "Pokud nahradím joint6 souborem r2-regime (strategies/hybrid_mm_r2_regime.py), zlepší se R3 train WF PnL proti joint6.",
+  "created_utc": "2026-11-08T00:57:36.036153+00:00",
+  "id": "r3-20261108-005800z-r2regime-transfer",
+  "parent": null,
+  "rationale": "r2-regime má oddělený volatilní stav s takes bez post-change wait; na R3 je ~75 % edge ve volatilním režimu.",
+  "revision": 1,
+  "success_criterion": "Development screen fixed before measurement: {'min_gain_pct': 2.0, 'min_gain': 0.0, 'min_wins': 3, 'max_penalty': None, 'max_drawdown': None}; unset risk budgets use baseline values; unset min_wins means ceil(0.6 * folds). No automatic promotion; disabled/control parity required."
+}

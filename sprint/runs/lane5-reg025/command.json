@@ -1,0 +1,14 @@
+{
+  "command": [
+    ".venv/bin/exchange-simulator",
+    "--strategy",
+    "sprint/lane5/reg025.py",
+    "--backtest",
+    "data/round3_train.csv",
+    "--log-dir",
+    "sprint/runs/lane5-reg025",
+    "--no-logs"
+  ],
+  "source_sha256": "fa3e572988de6c2413c84037604a064567e14fde4bae05268558cce8e86e58c5",
+  "attribution": "Dominik Huml \u00b7 gpt-6.1-sol \u00b7 high"
+}
