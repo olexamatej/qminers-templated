@@ -93,8 +93,8 @@ export default function App() {
       <div className="flex h-dvh flex-col">
         <header className="bg-background flex flex-wrap items-center gap-x-3 gap-y-2 border-b px-3 py-2 sm:px-4">
           {!transfer && <Button variant="ghost" size="icon-sm" className="lg:hidden" aria-label="Běhy" onClick={() => setListOpen(true)}><PanelLeft /></Button>}
-          <div className="mr-2 flex items-baseline gap-1.5 font-semibold tracking-tight">
-            Qminers<span className="text-muted-foreground font-normal">výzkum</span>
+          <div className="mr-2 flex items-center gap-2 font-semibold tracking-tight">
+            Qminers<img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="Výzkum" className="size-7" />
           </div>
           {!transfer && state && dataset && (
             <Select value={dataset.id} onValueChange={(v) => update({ dataset: v as string, split: undefined, runs: [], t0: undefined, t1: undefined })}>

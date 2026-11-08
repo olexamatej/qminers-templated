@@ -1,0 +1,30 @@
+{
+  "dataset": "1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15",
+  "dataset_name": "round-3-public-20261108",
+  "through_segment": "train",
+  "end_us": 3600000000,
+  "points": 3599,
+  "columns": [
+    "t_s",
+    "mid",
+    "bid",
+    "ask",
+    "spread",
+    "bid_q",
+    "ask_q",
+    "bid_visible",
+    "ask_visible",
+    "imbalance",
+    "trades",
+    "volume",
+    "signed_volume",
+    "ofi"
+  ],
+  "sampling": "stav po posledním eventu <= t_s; trades/volume/signed_volume/ofi za (t-1 s, t]",
+  "source_sha256": {
+    "dashboard/build_market.py": "adcd9e0fafa7ec412b540af0a7b0a711e5a4d5c9992c59b405d2e5a8ccb8ca0f",
+    "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+    "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d"
+  },
+  "grid_sha256": "abd12b4ab173c9dd70825d53da9fc8ef2fa89ec7ef881e24c87e1fa06ca21fb0"
+}
