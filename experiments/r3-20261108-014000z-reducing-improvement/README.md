@@ -5,11 +5,14 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: LufyCZ · gpt-6.1-sol · high.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL celkem (Σ u foldů) | Vzorkovaný propad | Pokuta | Protokol / fit / plán | Skórovaný čas / účty | PnL průměr na fold | PnL / min | Full-tape PnL | PnL jednotlivých foldů |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | ---: | ---: | --- | --- |
+| [20261108T014214795881Z-2280d24274f4](../runs/20261108T014214795881Z-2280d24274f4/outcome.json) | r3-reducing-improve-disabled | LufyCZ · gpt-6.1-sol · high | 1021586b / train | Dokončeno | 217012 | 9624 | 350 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 43402.4 | 5786.99 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 27010.0; F2: 41347.0; F3: 71905.0; F4: 29355.0; F5: 47395.0 |
+| [20261108T014218022784Z-9c0d5dd25686](../runs/20261108T014218022784Z-9c0d5dd25686/outcome.json) | r3-reducing-improve-enabled | LufyCZ · gpt-6.1-sol · high | 1021586b / train | Dokončeno | 215608 | 3494 | 350 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 43121.6 | 5749.55 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 24194.0; F2: 40570.0; F3: 80717.0; F4: 29005.0; F5: 41122.0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. PnL celkem je součet foldů, nikoli jejich průměr. PnL/min je popisná normalizace, nikoli extrapolace na celou pásku. Stejný plán sám nestačí: srovnatelnost zdrojů, prostředí a nastavení ověřuje `experiment.py compare`. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -65,8 +68,64 @@ opening parity and constructor loading. The disabled flag defaults to false.
 
 ## 3. Results
 
-Not run. Decision pending. This is the final planned mechanism in this targeted session.
+**Decision: no policy promotion; preserve the mechanism as an explicit opt-in alternative.** The final fixed-budget screen is complete; no more thresholds were measured.
 
 | UTC | Member / model / effort | Attempt | Outcome |
 | --- | --- | --- | --- |
 | 2026-11-08 01:40 | LufyCZ / gpt-6.1-sol / high | Register one closing-quantity mechanism and two-run budget | Not run |
+
+### Measured results
+
+| Policy / run | PnL | Delta | Max sampled DD | Penalty | Time at >=100 lots | Maker / taker 1s markout |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| C003 / 854800f2c86f | 217012 | 0 | 9624 | 350 | 74.44% | .242 / .875 |
+| Disabled / 2280d24274f4 | 217012 | 0 | 9624 | 350 | 74.44% | .242 / .875 |
+| Closing-only / 9c0d5dd25686 | 215608 | -1404 (-.65%) | 3494 | 350 | 74.23% | .157 / .871 |
+| Never improve / 47d3d0391175 (reused) | 228769 | +11757 (+5.42%) | 4638 | 300 | 74.63% | .164 / .871 |
+
+Closing-only reduces sampled DD **63.69%**, retains **99.35%** aggregate PnL and
+changes the targeted minute from **-6229 to +2583**. This is an observed train risk/PnL
+tradeoff, not a general improvement. Fold deltas are **-2816 / -777 / +8812 / -350 /
+-6273**: only F3 improves, F1 loses 10.43%, F5 loses 13.24%. Maker markout falls .085
+ticks/lot, outside the -.03 floor. Both predeclared acceptance booleans are **false**;
+no floor was relaxed. Inventory saturation and penalty barely change. The full
+price-only control has higher aggregate profit, but worse F1 and higher DD than this
+quantity-aware alternative. Do not infer diversification or a new predictive signal.
+
+[summary.json](summary.json) preserves complete run IDs, per-fold figures, mature
+markout volumes, hashes and acceptance checks. [comparison.json](comparison.json)
+passes the runner's source/plan/environment compatibility checks. Disabled reproduces
+C003's complete metrics, every fold PnL hash and both ordered action/private-event
+digests. All 20 focused tests across this session pass, including six specific
+closing-budget, pending-cancel, partial-fill, strong-signal and loader checks here.
+
+### Integration without changing the incumbent policy
+
+The exact disabled-control source is copied into
+`strategies/hybrid_mm_r3_regime_fv.py`; its active registry hash is updated to that
+measured artifact. The constructor defaults `CLOSE_ONLY_IMPROVE=False`, so its
+no-argument policy is the five-fold parity-tested C003. The opt-in flag retains this
+risk alternative for local comparisons; it is **not** selected as the new incumbent.
+The original byte-preserved C003 remains in baseline.py and all original runner bundles.
+No submission-shaped default-enabled variant was created and no submission occurred.
+
+Example local evaluation of the frozen enabled policy:
+
+```bash
+python experiment.py run --config experiments/configs/r3-reducing-improve-enabled.json \
+  --fit fixed --folds 5 --initial-train-fraction .375 \
+  --model-available-us 1350000000 --observe-execution
+```
+
+The default policy's source hash changes because an optional mechanism was added;
+its actions and economic outcomes remain exactly as measured. New strategy options
+are explicit constructor keywords, not automatic arbitrary class-attribute mutation.
+Only train folds were evaluated; repeated development selection, one-second DD sampling,
+EOF drain and overlapping markout limits remain. Prior Round 3 exposure is documented
+in the briefing; this session did not inspect new validation/test data.
+
+| UTC | Member / model / effort | Attempt | Result |
+| --- | --- | --- | --- |
+| 2026-11-08 01:45 | LufyCZ / gpt-6.1-sol / high | Two native five-fold runs, parity and exact artifact integration | DD -63.69%, PnL -.65%, fails breadth/markout criteria; retain optional flag, C003 default |
+
+Final validation: all **39** focused plus native-strategy checks pass with `PYTHONPATH=tests:.`; catalog consistency and authored-file whitespace checks pass. The integrated active source is byte-identical to the frozen disabled-control artifact, with both default-off and explicit opt-in constructor loading verified.
