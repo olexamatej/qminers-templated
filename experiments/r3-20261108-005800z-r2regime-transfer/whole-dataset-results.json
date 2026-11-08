@@ -1,5 +1,5 @@
 {
-  "provenance": "Padias / claude-opus-5-5 / high. User-authorized continuous full-tape replays (validation and test opened); evidence in full-tape/.",
+  "provenance": "Padias / claude-opus-5-5 / none. User-authorized continuous full-tape replays (validation and test opened); evidence in full-tape/.",
   "results": {
     "r3-20261108-005800z-r2regime-transfer-C005": {
       "dataset": "1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15",
@@ -103,6 +103,45 @@
         "member": "Padias",
         "model": "claude-opus-5-5",
         "reasoning_effort": "high"
+      }
+    },
+    "r3-20261108-005800z-r2regime-transfer-C009": {
+      "dataset": "1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15",
+      "strategy_sha256": "b860113f09af48cb6511931c0819acf87af409403a70e30ad2935510f9487cd0",
+      "params": {},
+      "seed": 0,
+      "pnl": 555710.76,
+      "source": "experiments/r3-20261108-005800z-r2regime-transfer/full-tape/r3-20261108-005800z-r2regime-transfer-C009.json",
+      "attribution": {
+        "member": "Padias",
+        "model": "claude-opus-5-5",
+        "reasoning_effort": "none"
+      }
+    },
+    "r3-20261108-005800z-r2regime-transfer-C010": {
+      "dataset": "1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15",
+      "strategy_sha256": "af85d9b0fc79b083d7bd2f1539e70e0ccef10dc3bc279382bbf268cebc73d04a",
+      "params": {},
+      "seed": 0,
+      "pnl": 558236.76,
+      "source": "experiments/r3-20261108-005800z-r2regime-transfer/full-tape/r3-20261108-005800z-r2regime-transfer-C010.json",
+      "attribution": {
+        "member": "Padias",
+        "model": "claude-opus-5-5",
+        "reasoning_effort": "none"
+      }
+    },
+    "r3-20261108-005800z-r2regime-transfer-C012": {
+      "dataset": "1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15",
+      "strategy_sha256": "eae3c61c39b75c428506a2b8da70759567e49b86fff93737e8c2a55410f90e31",
+      "params": {},
+      "seed": 0,
+      "pnl": 582488.56,
+      "source": "experiments/r3-20261108-005800z-r2regime-transfer/full-tape/r3-20261108-005800z-r2regime-transfer-C012.json",
+      "attribution": {
+        "member": "Padias",
+        "model": "claude-opus-5-5",
+        "reasoning_effort": "none"
       }
     }
   }
