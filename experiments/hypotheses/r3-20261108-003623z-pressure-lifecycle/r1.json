@@ -1,0 +1,13 @@
+{
+  "based_on_runs": [
+    "20261108T001041609363Z-408918c3879a"
+  ],
+  "change_reason": null,
+  "claim": "A fixed pressure lifecycle improves the frozen IFJ joint6 policy by avoiding new passive opening exposure against persistent market flow and resuming on observed recovery.",
+  "created_utc": "2026-11-08T00:37:53.064648+00:00",
+  "id": "r3-20261108-003623z-pressure-lifecycle",
+  "parent": null,
+  "rationale": "Use the toolbox buy/sell-pressure rules unchanged: 100ms signed/total matched flow, 20-lot evidence guard, entry magnitude 0.7, recovery 0.2, 100ms warmup, 500ms timeout, 20ms cooldown. Keep inventory-reducing quotes, IOC takes, risk handling and existing forecast unchanged.",
+  "revision": 1,
+  "success_criterion": "Development screen fixed before measurement: {'min_gain_pct': 2.0, 'min_gain': 0.0, 'min_wins': 3, 'max_penalty': None, 'max_drawdown': None}; unset risk budgets use baseline values; unset min_wins means ceil(0.6 * folds). No automatic promotion; disabled/control parity required. Lifecycle must also beat both the instantaneous and reversed-direction controls in aggregate. Exactly five policies; stop if it fails, no parameter grid."
+}
