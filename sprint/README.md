@@ -91,3 +91,4 @@ Verdict: train ranking holds out of sample (C003 > C001 > joint6). C006 again â‰
 - FV refit: the refit pipeline (`sprint/refit/fit.py <end_s> [csv] [tag]`) reproduces C003 byte-exactly at 1350. Coefs at 3600 are close to 1350 (0.411/0.329 vs 0.419/0.343), validation +0.9% â†’ noise, lane closed.
 - R4 prep: `sprint/r4/bootstrap.sh`, `sprint/R3_LESSONS.md`.
 - Bootstrap end-to-end test on R3 (`sprint/r4/bootstrap.sh data/round3.csv.gz 3x`): 2 min 25 s, c003 reproduces 330,085 exactly; table in `sprint/runs/r3x-*`.
+- 02:05 UTC: C006 promoted to `strategies/hybrid_mm_r3_regime_fv_dmr.py` (id `r3-regime-fv-dmr`, role candidate); C003 kept as fallback. No submission.
