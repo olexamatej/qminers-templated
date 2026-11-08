@@ -31,6 +31,20 @@ Arena evaluation:
 [Authorization/source identity](request.json), [receipt](receipt.json),
 [latest authenticated status](latest-status.json).
 
-Result pending. The first poll confirmed RUNNING and 3/15 submissions used.
-Final-selection status will be checked when the evaluation finishes. Tokens and
-signed download URLs are excluded from saved evidence.
+## Completed result
+
+At 02:54:21 UTC the authenticated API confirmed **COMPLETED**, public score
+**979,833.08**, and **isFinal=true**. This is **103,722.96 (+11.84%)** above
+the previously selected public evaluation (876,110.12). The server selected C006
+automatically; no manual final-selection mutation was needed. Round 3 has
+**3/15 submissions used** and no evaluation in progress.
+
+Runtime: 447,892 ms (7 min 27.892 s), below the 15-minute limit. Metrics:
+16,329 fills, 1,973,051 traded lots, ending inventory -17, cash 1,151,407,
+mark price 10,035, breach penalty 978.92, reported PnL SE 46,333.64.
+Absolute inventory quantiles Q50/Q68/Q95/Q99.7 are all 100 lots.
+
+[Completed API evidence](completed.json), [summary](summary.json).
+This is a public evaluation, not the private competition score. No result archive
+or full event logs were downloaded or analyzed. Tokens and signed download URLs
+are excluded from saved evidence.
