@@ -76,7 +76,7 @@ class Api:
 
     def view_segments(self, dataset):
         segments = list(dataset['segments'])
-        labels = {r.split for r in self.sources.runs({dataset['id']: dataset})
+        labels = {r.split for r in self.sources.runs()
                   if r.dataset == dataset['id'] and r.request.get('evaluation')}
         train = dataset['segments'][0]
         segments.extend({**train, 'name': label} for label in sorted(labels))
