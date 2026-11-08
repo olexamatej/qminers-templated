@@ -67,12 +67,12 @@ Stav práce přebíráme z [evidence kampaně](../../research/round1_execution_2
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
-| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
-| --- | --- | --- | --- | --- | ---: | ---: | ---: |
-| [20261107T125519628183Z-ea8aed8cea8e](../runs/20261107T125519628183Z-ea8aed8cea8e/outcome.json) | r1-20261107-121500z-t20-C001 | — | 362e8208 / train | Dokončeno | 1590 | 68 | 0 |
-| [20261107T132546744718Z-3c04f438e125](../runs/20261107T132546744718Z-3c04f438e125/outcome.json) | r1-20261107-121500z-t20-C001 | — | 362e8208 / validation | Dokončeno | 865 | 48 | 0 |
-| [20261107T132919411406Z-0d3d2b8ce6e3](../runs/20261107T132919411406Z-0d3d2b8ce6e3/outcome.json) | r1-20261107-132300z-alignment-A010 | — | 362e8208 / train | Dokončeno | 1590 | 68 | 0 |
-| [20261107T134820053486Z-684c634da7c6](../runs/20261107T134820053486Z-684c634da7c6/outcome.json) | r1-20261107-132300z-alignment-A010 | — | 362e8208 / validation | Dokončeno | 865 | 48 | 0 |
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL celkem (Σ u foldů) | Vzorkovaný propad | Pokuta | Protokol / fit / plán | Skórovaný čas / účty | PnL průměr na fold | PnL / min | Full-tape PnL | PnL jednotlivých foldů |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | ---: | ---: | --- | --- |
+| [20261107T125519628183Z-ea8aed8cea8e](../runs/20261107T125519628183Z-ea8aed8cea8e/outcome.json) | r1-20261107-121500z-t20-C001 | — | 362e8208 / train | Dokončeno | 1590 | 68 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 120 min; seconds [0.008661,7200); flat-cold-start-market-history-eof-drain-v1 | — | 13.25 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | samostatný replay úseku; PnL celkem ve sloupci vlevo |
+| [20261107T132546744718Z-3c04f438e125](../runs/20261107T132546744718Z-3c04f438e125/outcome.json) | r1-20261107-121500z-t20-C001 | — | 362e8208 / validation | Dokončeno | 865 | 48 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 40 min; seconds [7200,9600); flat-cold-start-market-history-eof-drain-v1 | — | 21.625 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | samostatný replay úseku; PnL celkem ve sloupci vlevo |
+| [20261107T132919411406Z-0d3d2b8ce6e3](../runs/20261107T132919411406Z-0d3d2b8ce6e3/outcome.json) | r1-20261107-132300z-alignment-A010 | — | 362e8208 / train | Dokončeno | 1590 | 68 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 120 min; seconds [0.008661,7200); flat-cold-start-market-history-eof-drain-v1 | — | 13.25 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | samostatný replay úseku; PnL celkem ve sloupci vlevo |
+| [20261107T134820053486Z-684c634da7c6](../runs/20261107T134820053486Z-684c634da7c6/outcome.json) | r1-20261107-132300z-alignment-A010 | — | 362e8208 / validation | Dokončeno | 865 | 48 | 0 | legacy-single-window-v1 / fit=unknown / plan=unknown | 1 account; 40 min; seconds [7200,9600); flat-cold-start-market-history-eof-drain-v1 | — | 21.625 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | samostatný replay úseku; PnL celkem ve sloupci vlevo |
 
-Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. PnL celkem je součet foldů, nikoli jejich průměr. PnL/min je popisná normalizace, nikoli extrapolace na celou pásku. Stejný plán sám nestačí: srovnatelnost zdrojů, prostředí a nastavení ověřuje `experiment.py compare`. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->

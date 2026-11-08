@@ -1,0 +1,8 @@
+# cwd: /home/dev/.t3/worktrees/qminers-templated/t3-449f5947
+# Exact sources extracted from registration commit, no switch/reset/merge.
+git show 8b4742ed519a976d061786df0ee337bee7d7d540:research/ifj_fast_gauntlet_20261107/baseline_hb25.py
+sha256sum experiments/r2-20261107-230400z-hb25-gauntlet-execution/baseline_hb25.py
+# Read fit metadata only; no new replay or suffix read.
+git show c56823e4469b73583b45315204eb4f19d03add75:experiments/r2-20261107-202500z-hb5-vol-extension/results/train_fit/fit.json
+PYTHONPATH=. OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python experiments/r2-20261107-230400z-hb25-gauntlet-execution/check_execution.py
+# No corrected experiment.py run: HB25 full-train literal provenance blocks requested causal scoring.

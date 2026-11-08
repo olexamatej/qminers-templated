@@ -1,0 +1,50 @@
+{
+  "source_sha256": "80123c78a02edd419ea54ac8f56a12fae1ae91990617984d51311229084ec9da",
+  "tape_sha256": "943feb86943125593f0e63d7dbd18a3a200c8b5e35edd63d9d33f046e64eedc1",
+  "backend": "simulator.simulator",
+  "events": 50005,
+  "error": {
+    "type": "IndexError",
+    "message": "list index out of range",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/dev/.t3/worktrees/qminers-templated/t3-84b29d39/experiments/r2-20261107-230400z-hb25-gauntlet-compliance/hb_compaction.py\", line 34, in main\n    try:engine.run(tape)\n        ~~~~~~~~~~^^^^^^\n  File \"/home/dev/.t3/worktrees/qminers-templated/t3-84b29d39/simulator/simulator.py\", line 816, in run\n    self._emit_public_snapshot()\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/home/dev/.t3/worktrees/qminers-templated/t3-84b29d39/simulator/simulator.py\", line 1290, in _emit_public_snapshot\n    self.strategy.on_order_book_change(snapshot, trades)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"/home/dev/.t3/worktrees/qminers-templated/t3-84b29d39/experiments/r2-20261107-230400z-hb25-gauntlet-compliance/hb_compaction.py\", line 29, in callback\n    original(snapshot,trades)\n    ~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/home/dev/.t3/worktrees/qminers-templated/t3-84b29d39/research/ifj_fast_gauntlet_20261107/baseline_hb25.py\", line 353, in on_order_book_change\n    self.p_hb = self._hb(now, b1, a1, bq, aq, bq2, aq2, nb, na, trades)\n                ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/dev/.t3/worktrees/qminers-templated/t3-84b29d39/research/ifj_fast_gauntlet_20261107/baseline_hb25.py\", line 738, in _hb\n    fsum[k] = self.hb_cf - ev_f[i - 1]\n                           ~~~~^^^^^^^\nIndexError: list index out of range\n"
+  },
+  "observations": [
+    {
+      "timestamp_us": 100003,
+      "phase": "before",
+      "flow_length": 50002,
+      "flow_pointers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "timestamp_us": 100003,
+      "phase": "after",
+      "flow_length": 50002,
+      "flow_pointers": [
+        50003,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "timestamp_us": 100004,
+      "phase": "before",
+      "flow_length": 50002,
+      "flow_pointers": [
+        50003,
+        2,
+        2,
+        2,
+        2
+      ]
+    }
+  ],
+  "runtime_seconds": 0.8891215599724092
+}

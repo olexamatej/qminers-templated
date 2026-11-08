@@ -1,0 +1,13 @@
+test_exact_target_and_parameters (__main__.CorrectedRegimeChecks.test_exact_target_and_parameters) ... ok
+test_hb_feature_price_translation (__main__.CorrectedRegimeChecks.test_hb_feature_price_translation) ... ok
+test_hb_gate_age_spread_and_threshold_boundaries (__main__.CorrectedRegimeChecks.test_hb_gate_age_spread_and_threshold_boundaries) ... ok
+test_raise_ifj_margin_can_reverse_take_through_hb_fallback (__main__.CorrectedRegimeChecks.test_raise_ifj_margin_can_reverse_take_through_hb_fallback) ... ok
+test_realized_volatility_exact_gate_boundary_expiry_translation (__main__.CorrectedRegimeChecks.test_realized_volatility_exact_gate_boundary_expiry_translation) ... ok
+test_synthetic_engine_private_inventory_correspondence (__main__.CorrectedRegimeChecks.test_synthetic_engine_private_inventory_correspondence) ... ok
+test_take_pending_guard_and_fill_consumer (__main__.CorrectedRegimeChecks.test_take_pending_guard_and_fill_consumer) ... ok
+test_thin_book_is_not_a_volatility_trigger (__main__.CorrectedRegimeChecks.test_thin_book_is_not_a_volatility_trigger) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.018s
+
+OK

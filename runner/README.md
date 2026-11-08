@@ -1,8 +1,8 @@
-# Temporary Round 2 upload runner
+# Temporary Round 3 upload runner
 
 A standard-library HTTP API wrapping `experiment.py run --config ...`, with the
 unchanged default five expanding folds, initial training fraction 0.375, inside
-Round 2 train `[67, 3600000000)` microseconds. Accounts reset between folds and
+Round 3 train `[1095, 3600000000)` microseconds (Round 2 until the 8 November import; earlier upload records are on `88ff641e…`). Accounts reset between folds and
 market history reconstructs the book. HB25 strategies use the existing automatic
 fit adapter; other policies run fixed. Unsupported learned feature contracts fail
 rather than silently selecting a different fit. This is local evaluation, not an
@@ -67,9 +67,18 @@ market-experiment workflow; preserve runner records when integrating evidence.
 
 ## Deployment
 
+IFJ per-prefix OLS is an opt-in evaluator capability, separate from continuous/full
+replay support. With the matching evaluator snapshot deployed, a standalone IFJ upload
+may declare class metadata `FIT_RECIPE = 'ifj-ols-v1'`; the existing auto-fit invocation
+then fits each expanding prefix. The unchanged markerless IFJ file remains the fixed
+control. Unsupported marked sources fail rather than falling back. See the
+[bounded deployment handoff](../research/r2_ifj_prefix_fit_20261107/DEPLOYMENT.md).
+Do not infer deployed support from `/health`, or replace missing server fitting with
+uploaded future-fold coefficients. This documentation does not claim deployment.
+
 `start.sh` is the concrete startup script for the requested Barbora2 deployment.
 It expects a private directory `/scratch/project/atr-26-7/xwitpe00/qminers-runner`
-containing `repo/` (this source plus `data/round2.csv.gz`), `tools/cloudflared`, and
+containing `repo/` (this source plus `data/round3.csv.gz`), `tools/cloudflared`, and
 `runtime/venv` created using the frozen lockfile and native extra. Managed Python
 must also live under `runtime/`, so it is visible within the sandbox. Start inside
 a Slurm allocation, account `atr-26-7`, partition `qcpu`, one CPU node, 16 hours.

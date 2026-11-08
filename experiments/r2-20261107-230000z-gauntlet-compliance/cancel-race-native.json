@@ -1,0 +1,626 @@
+{
+  "backend": "simulator._engine_native",
+  "result": {
+    "fills": 2,
+    "traded_volume": 199,
+    "inventory": 199,
+    "cash": -19801.0,
+    "mark_price": 99.0,
+    "breach_penalty": 50.0,
+    "pnl": -150.0,
+    "pnl_se": null,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 199,
+    "abs_inventory_q997": 199
+  },
+  "trace": [
+    [
+      "public",
+      0,
+      {
+        "timestamp_us": 0,
+        "bids": [
+          {
+            "order_id": "1",
+            "side": "B",
+            "price": 100,
+            "quantity": 400,
+            "owner": "market"
+          }
+        ],
+        "asks": []
+      },
+      []
+    ],
+    [
+      "public",
+      1000,
+      {
+        "timestamp_us": 1000,
+        "bids": [
+          {
+            "order_id": "1",
+            "side": "B",
+            "price": 100,
+            "quantity": 400,
+            "owner": "market"
+          }
+        ],
+        "asks": [
+          {
+            "order_id": "2",
+            "side": "A",
+            "price": 102,
+            "quantity": 400,
+            "owner": "market"
+          }
+        ]
+      },
+      []
+    ],
+    [
+      "features",
+      1000,
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    [
+      "send",
+      1000,
+      "u000000001",
+      {
+        "side": "B",
+        "price": 100,
+        "quantity": 100,
+        "order_type": "limit",
+        "client_order_id": null
+      }
+    ],
+    [
+      "send",
+      1000,
+      "u000000002",
+      {
+        "side": "A",
+        "price": 102,
+        "quantity": 100,
+        "order_type": "limit",
+        "client_order_id": null
+      }
+    ],
+    [
+      "public",
+      1000,
+      {
+        "timestamp_us": 1000,
+        "bids": [
+          {
+            "order_id": "1",
+            "side": "B",
+            "price": 100,
+            "quantity": 400,
+            "owner": "market"
+          }
+        ],
+        "asks": []
+      },
+      []
+    ],
+    [
+      "cancel",
+      1000,
+      "u000000001"
+    ],
+    [
+      "cancel",
+      1000,
+      "u000000002"
+    ],
+    [
+      "public",
+      1999,
+      {
+        "timestamp_us": 1999,
+        "bids": [
+          {
+            "order_id": "1",
+            "side": "B",
+            "price": 100,
+            "quantity": 400,
+            "owner": "market"
+          }
+        ],
+        "asks": [
+          {
+            "order_id": "4",
+            "side": "A",
+            "price": 106,
+            "quantity": 7,
+            "owner": "market"
+          }
+        ]
+      },
+      []
+    ],
+    [
+      "features",
+      1999,
+      [
+        0.0,
+        3.9592080000000003,
+        0.0,
+        3.9592080000000003,
+        -0.197375320224904,
+        0.9656019656019657,
+        0.0,
+        5.7936117936117935,
+        0.0,
+        0.0,
+        2.0,
+        2.0,
+        2.0,
+        0.0,
+        1.0
+      ]
+    ],
+    [
+      "send",
+      1999,
+      "u000000003",
+      {
+        "side": "B",
+        "price": 100,
+        "quantity": 100,
+        "order_type": "limit",
+        "client_order_id": null
+      }
+    ],
+    [
+      "send",
+      1999,
+      "u000000004",
+      {
+        "side": "A",
+        "price": 106,
+        "quantity": 100,
+        "order_type": "limit",
+        "client_order_id": null
+      }
+    ],
+    [
+      "private",
+      6000,
+      {
+        "timestamp_us": 6000,
+        "order_id": "u000000001",
+        "status": "accepted",
+        "filled_quantity": 0,
+        "remaining_quantity": 100,
+        "fill_price": null,
+        "message": null
+      }
+    ],
+    [
+      "private",
+      6000,
+      {
+        "timestamp_us": 6000,
+        "order_id": "u000000002",
+        "status": "accepted",
+        "filled_quantity": 0,
+        "remaining_quantity": 100,
+        "fill_price": null,
+        "message": null
+      }
+    ],
+    [
+      "private",
+      6000,
+      {
+        "timestamp_us": 6000,
+        "order_id": "u000000001",
+        "status": "canceled",
+        "filled_quantity": 0,
+        "remaining_quantity": 100,
+        "fill_price": null,
+        "message": null
+      }
+    ],
+    [
+      "private",
+      6000,
+      {
+        "timestamp_us": 6000,
+        "order_id": "u000000002",
+        "status": "canceled",
+        "filled_quantity": 0,
+        "remaining_quantity": 100,
+        "fill_price": null,
+        "message": null
+      }
+    ],
+    [
+      "private",
+      6999,
+      {
+        "timestamp_us": 6999,
+        "order_id": "u000000003",
+        "status": "accepted",
+        "filled_quantity": 0,
+        "remaining_quantity": 100,
+        "fill_price": null,
+        "message": null
+      }
+    ],
+    [
+      "private",
+      6999,
+      {
+        "timestamp_us": 6999,
+        "order_id": "u000000004",
+        "status": "accepted",
+        "filled_quantity": 0,
+        "remaining_quantity": 100,
+        "fill_price": null,
+        "message": null
+      }
+    ],
+    [
+      "public",
+      7000,
+      {
+        "timestamp_us": 7000,
+        "bids": [
+          {
+            "order_id": "5",
+            "side": "B",
+            "price": 101,
+            "quantity": 1,
+            "owner": "market"
+          },
+          {
+            "order_id": "1",
+            "side": "B",
+            "price": 100,
+            "quantity": 400,
+            "owner": "market"
+          },
+          {
+            "order_id": "u000000003",
+            "side": "B",
+            "price": 100,
+            "quantity": 100,
+            "owner": "user"
+          }
+        ],
+        "asks": [
+          {
+            "order_id": "4",
+            "side": "A",
+            "price": 106,
+            "quantity": 7,
+            "owner": "market"
+          },
+          {
+            "order_id": "u000000004",
+            "side": "A",
+            "price": 106,
+            "quantity": 100,
+            "owner": "user"
+          }
+        ]
+      },
+      []
+    ],
+    [
+      "features",
+      7000,
+      [
+        -0.9298139999999999,
+        3.9592080000000003,
+        -0.9298139999999999,
+        3.9592080000000003,
+        0.0,
+        -0.75,
+        0.9975062344139651,
+        -3.75,
+        0.0,
+        0.0,
+        2.5,
+        2.5,
+        2.5,
+        -1.0,
+        1.0
+      ]
+    ],
+    [
+      "cancel",
+      7000,
+      "u000000003"
+    ],
+    [
+      "send",
+      7000,
+      "u000000005",
+      {
+        "side": "B",
+        "price": 101,
+        "quantity": 100,
+        "order_type": "limit",
+        "client_order_id": null
+      }
+    ],
+    [
+      "cancel",
+      7000,
+      "u000000004"
+    ],
+    [
+      "private",
+      7000,
+      {
+        "timestamp_us": 7000,
+        "order_id": "u000000003",
+        "status": "filled",
+        "filled_quantity": 100,
+        "remaining_quantity": 0,
+        "fill_price": 100,
+        "message": null
+      }
+    ],
+    [
+      "cancel",
+      7000,
+      "u000000005"
+    ],
+    [
+      "public",
+      7000,
+      {
+        "timestamp_us": 7000,
+        "bids": [],
+        "asks": [
+          {
+            "order_id": "6",
+            "side": "A",
+            "price": 99,
+            "quantity": 99,
+            "owner": "market"
+          },
+          {
+            "order_id": "4",
+            "side": "A",
+            "price": 106,
+            "quantity": 7,
+            "owner": "market"
+          },
+          {
+            "order_id": "u000000004",
+            "side": "A",
+            "price": 106,
+            "quantity": 100,
+            "owner": "user"
+          }
+        ]
+      },
+      [
+        {
+          "timestamp_us": 7000,
+          "price": 101,
+          "quantity": 1,
+          "taker_order_id": "6",
+          "maker_order_id": "5",
+          "taker_owner": "market",
+          "maker_owner": "market",
+          "book_side": "bid"
+        },
+        {
+          "timestamp_us": 7000,
+          "price": 100,
+          "quantity": 400,
+          "taker_order_id": "6",
+          "maker_order_id": "1",
+          "taker_owner": "market",
+          "maker_owner": "market",
+          "book_side": "bid"
+        },
+        {
+          "timestamp_us": 7000,
+          "price": 100,
+          "quantity": 100,
+          "taker_order_id": "6",
+          "maker_order_id": "u000000003",
+          "taker_owner": "market",
+          "maker_owner": "user",
+          "book_side": "bid"
+        }
+      ]
+    ],
+    [
+      "private",
+      12000,
+      {
+        "timestamp_us": 12000,
+        "order_id": "u000000003",
+        "status": "rejected",
+        "filled_quantity": 0,
+        "remaining_quantity": 0,
+        "fill_price": null,
+        "message": "cancel rejected: no resting order with this id"
+      }
+    ],
+    [
+      "private",
+      12000,
+      {
+        "timestamp_us": 12000,
+        "order_id": "u000000005",
+        "status": "accepted",
+        "filled_quantity": 0,
+        "remaining_quantity": 100,
+        "fill_price": null,
+        "message": null
+      }
+    ],
+    [
+      "private",
+      12000,
+      {
+        "timestamp_us": 12000,
+        "order_id": "u000000005",
+        "status": "partially_filled",
+        "filled_quantity": 99,
+        "remaining_quantity": 1,
+        "fill_price": 99,
+        "message": null
+      }
+    ],
+    [
+      "send",
+      12000,
+      "u000000006",
+      {
+        "side": "A",
+        "price": 100,
+        "quantity": 99,
+        "order_type": "ioc",
+        "client_order_id": null
+      }
+    ],
+    [
+      "private",
+      12000,
+      {
+        "timestamp_us": 12000,
+        "order_id": "u000000004",
+        "status": "canceled",
+        "filled_quantity": 0,
+        "remaining_quantity": 100,
+        "fill_price": null,
+        "message": null
+      }
+    ],
+    [
+      "private",
+      12000,
+      {
+        "timestamp_us": 12000,
+        "order_id": "u000000005",
+        "status": "canceled",
+        "filled_quantity": 0,
+        "remaining_quantity": 1,
+        "fill_price": null,
+        "message": null
+      }
+    ],
+    [
+      "public",
+      12000,
+      {
+        "timestamp_us": 12000,
+        "bids": [],
+        "asks": [
+          {
+            "order_id": "7",
+            "side": "A",
+            "price": 98,
+            "quantity": 30,
+            "owner": "market"
+          },
+          {
+            "order_id": "4",
+            "side": "A",
+            "price": 106,
+            "quantity": 7,
+            "owner": "market"
+          }
+        ]
+      },
+      [
+        {
+          "timestamp_us": 12000,
+          "price": 99,
+          "quantity": 99,
+          "taker_order_id": "u000000005",
+          "maker_order_id": "6",
+          "taker_owner": "user",
+          "maker_owner": "market",
+          "book_side": "ask"
+        }
+      ]
+    ],
+    [
+      "private",
+      17000,
+      {
+        "timestamp_us": 17000,
+        "order_id": "u000000006",
+        "status": "accepted",
+        "filled_quantity": 0,
+        "remaining_quantity": 99,
+        "fill_price": null,
+        "message": null
+      }
+    ],
+    [
+      "private",
+      17000,
+      {
+        "timestamp_us": 17000,
+        "order_id": "u000000006",
+        "status": "canceled",
+        "filled_quantity": 0,
+        "remaining_quantity": 99,
+        "fill_price": null,
+        "message": null
+      }
+    ]
+  ],
+  "ledger": {
+    "inventory": 199,
+    "cash": -19801,
+    "volume": 199
+  },
+  "statuses": {
+    "accepted": 6,
+    "canceled": 5,
+    "filled": 1,
+    "rejected": 1,
+    "partially_filled": 1
+  },
+  "max_abs_inventory": 199,
+  "runtime_seconds": 0.0004866409581154585,
+  "source_sha256": "e20f087109b8fc9ef5e838a53705512c8c706fa824fd5cdde3c2534dce4b704e",
+  "tape_sha256": "3a887b20a5122200ccb077315826336a746b011c0bfea6ffad623e99cd28ff5f",
+  "config": {
+    "order_accept_delay_ms": 5,
+    "public_depth": 20,
+    "run_log_path": null,
+    "book_delta_log_path": null,
+    "event_log_path": null,
+    "trade_log_path": null,
+    "max_position": 100,
+    "max_potential_position": 1000,
+    "position_breach_penalty_per_second": 10000.0,
+    "min_log_level": "INFO",
+    "show_progress": false,
+    "progress_fd": 2
+  },
+  "final_strategy_orders": {}
+}

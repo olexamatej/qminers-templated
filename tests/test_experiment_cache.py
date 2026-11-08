@@ -150,7 +150,8 @@ class TrainingCacheContract(unittest.TestCase):
             candidate['params'] = params
             request = {'id': name, 'candidate': candidate, 'dataset': fixture.dataset.model_dump(),
                        'environment': environment(), 'expected_backend': ExchangeSimulator.__module__,
-                       'evaluation': {'fit': 'hb25-ols-v1', 'folds': [f.to_dict() for f in
+                       'evaluation': {'fit': 'hb25-ols-v1', 'requested_spec': EvaluationSpec(folds=count).model_dump(),
+                            'folds': [f.to_dict() for f in
                             make_plan(fixture.dataset, EvaluationSpec(folds=count))]}}
             publish(directory / 'request.json', json_bytes(request))
             worker(directory / 'request.json', fixture.tape, fixture.root / 'logs' / name)

@@ -6,7 +6,7 @@ Nové experimenty používají [výchozí walk-forward](WALK_FORWARD.cs.md): `py
 
 [Katalog](README.md) a reporty vysvětlují výzkum. `experiment.py` k nim ukládá neměnné vstupy a výsledky. Je to jeden workflow: report odkazuje na záznamy runneru, nic ručně nekopíruj do druhého archivu. Existující ruční běhy zůstávají platné podle své doložené evidence.
 
-**Aktuální Round 2:** [zamknuté hranice a pravidla](ROUND2_SPLITS.cs.md). Train `[0.000067,3600)`, validation `[3600,4800)`, rezervovaný test `[4800,5999.996014)` sekund. Registrace už existuje; obnov pouze cache. Dokud je test uzavřený, žádné celosouborové grafy, příznaky ani backtest Round 2. Round 1 je archivovaný (`data/archive/round1_ARCHIVED_DO_NOT_USE.csv.gz`) a pro nový výzkum se nepoužívá.
+**Aktuální Round 3:** [zamknuté hranice a pravidla](ROUND3_SPLITS.cs.md). Train `[0.001095,3600)`, validation `[3600,4800)`, rezervovaný test `[4800,5999.994334)` sekund. Registrace už existuje; obnov pouze cache. Dokud je test uzavřený, žádné celosouborové grafy, příznaky ani backtest Round 3. Round 1 a Round 2 jsou archivované (`data/archive/round{1,2}_ARCHIVED_DO_NOT_USE.csv.gz`) a pro nový výzkum se nepoužívají.
 
 ## Spuštění
 
@@ -42,8 +42,8 @@ Konfigurace agenta se čte jen uvnitř jeho session, takže ruční běh z termi
 ## Rychlé založení a porovnání
 
 ```bash
-.venv/bin/python experiment.py new r2-20261107-190000z-example \
-  --dataset 88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4
+.venv/bin/python experiment.py new r3-20261108-010000z-example \
+  --dataset 1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15
 ```
 
 Vznikne adresář s reportem ze šablony, kopií starter strategie, `hypothesis.json` a `candidate.json`. Jde o **editovatelné drafty**, zatím nejsou registrované a nic neběželo. Vyplň hlavně tvrzení, důvod a číselné kritérium v `hypothesis.json`; prázdné hodnoty při registraci neprojdou. Volitelné `--baseline <run-id>` připojí existující vývojovou baseline ze stejného datasetu. `new` existující adresář nepřepíše.
@@ -72,7 +72,9 @@ Explorer přizpůsobí i metadata starších runner běhů bez přepisování. K
 
 Registrace spojuje původ a zamknuté hranice v **jednom souboru** `datasets/<sha256 CSV>.json`. Hash rozbalených bajtů zabrání druhé registraci stejné pásky přebalené do jiného gzipu. Pásku nepřerovnávej; pořadí řádků se stejným časem ovlivňuje FIFO. Nástroj nezjistí překryv mezi jinak vyexportovanými soubory: původ, překryvy a předchozí přístupy ověřuje tým.
 
-Současná registrace je [Round 2 `88ff641e…`](datasets/88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4.json), 2 193 064 eventů. Hranice, původ, počty eventů a omezení tvrzení „unseen“ jsou v [protokolu Round 2](ROUND2_SPLITS.cs.md). Posledních 20 minut patří do rezervovaného `test`, který běžné `run` nepovolí.
+Současná registrace je [Round 3 `1021586b…`](datasets/1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15.json), 2 412 805 eventů. Hranice, původ, počty eventů a omezení tvrzení „unseen“ jsou v [protokolu Round 3](ROUND3_SPLITS.cs.md). Posledních 20 minut patří do rezervovaného `test`, který běžné `run` nepovolí.
+
+**Archivovaná registrace:** [Round 2 `88ff641e…`](datasets/88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4.json), 2 193 064 eventů, soubor `data/archive/round2_ARCHIVED_DO_NOT_USE.csv.gz`; celá páska včetně testu už byla prozkoumaná ([protokol Round 2](ROUND2_SPLITS.cs.md)). Jen pro reprodukci historických záznamů.
 
 **Archivovaná registrace:** [Round 1 `362e8208…`](datasets/362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940.json), 4 411 336 eventů, soubor `data/archive/round1_ARCHIVED_DO_NOT_USE.csv.gz`; celá páska včetně testu už byla prozkoumaná ([protokol Round 1](ROUND1_SPLITS.cs.md)). Jen pro reprodukci historických záznamů.
 
@@ -86,7 +88,7 @@ Současná registrace je [Round 2 `88ff641e…`](datasets/88ff641e962540c66fa1cc
 
 Hranice přebírají [existující audit](../research/data_recheck_20261107/frozen_plan.json). Poměr není obecné doporučení; zachováváme již provedenou volbu. **Zde není unseen test.** Staré manifesty 53tisícového syntetického starteru mají jiný hash. Syntetická data používej pro účetnictví, chyby a řízené scénáře; jejich PnL neprokazuje výhodu na round datech.
 
-Budoucí, dosud nezaregistrovaný dataset před grafy a tuningem (pro současný Round 2 tento příkaz neopakuj):
+Budoucí, dosud nezaregistrovaný dataset před grafy a tuningem (pro současný Round 3 tento příkaz neopakuj):
 
 ```bash
 .venv/bin/python experiment.py dataset --file data/round.csv.gz \
@@ -102,8 +104,8 @@ V novém checkoutu obnovíš ignorovanou kopii dat, **bez nové registrace**:
 
 ```bash
 .venv/bin/python experiment.py cache \
-  --dataset 88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4 \
-  --file data/round2.csv.gz
+  --dataset 1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15 \
+  --file data/round3.csv.gz
 ```
 
 ## 2. Hypotéza před výsledkem
@@ -156,9 +158,9 @@ Draft `/tmp/candidate.json`:
 
 `--from` používá uložený kód a parametry, nikoli aktuální pracovní soubory. Přenáší definici pokusu; účet ani stav strategie nepřenáší. Každé opakování má nové run ID. Změna pracovních zdrojů od registrace kandidáta je při novém `--config` odmítnuta jako zaznamenané selhání.
 
-Před tuningem stanov hlavní metriku, velikost pozic a limit propadu. Pro Round 1 platil [týmový plán](../research/next_round_campaign_20261107/PLAN.cs.md): **nejvýše 12 unikátních konfigurací celkem na validation**; pro Round 2 drž stejný strop, dokud tým neurčí jiný, nikoli limit vynucovaný CLI nebo statistická záruka. Každá ruční změna pravidla je pokus i bez ML tréninku. Uchovej všechny výsledky včetně chyb; reportuj baseline na stejném splitu, risku a účetním režimu. Vybraný zmrazený kandidát projde zvláštním `final` popsaným níže. `run --split check` patří pouze ke staré historické registraci, která takový blok má.
+Před tuningem stanov hlavní metriku, velikost pozic a limit propadu. Pro Round 1 platil [týmový plán](../research/next_round_campaign_20261107/PLAN.cs.md): **nejvýše 12 unikátních konfigurací celkem na validation**; pro Round 2 a Round 3 drž stejný strop, dokud tým neurčí jiný, nikoli limit vynucovaný CLI nebo statistická záruka. Každá ruční změna pravidla je pokus i bez ML tréninku. Uchovej všechny výsledky včetně chyb; reportuj baseline na stejném splitu, risku a účetním režimu. Vybraný zmrazený kandidát projde zvláštním `final` popsaným níže. `run --split check` patří pouze ke staré historické registraci, která takový blok má.
 
-Nový vývoj i baseline vždy měř přes expanding walk-forward na aktuálním Round 2 train. Výše uvedený single-window příklad je pouze historická reprodukce; `--legacy-replay` není alternativa pro nový výzkum. Před samostatnou validation zmraz konkrétní model — walk-forward batch nelze přímo použít jako `--from`.
+Nový vývoj i baseline vždy měř přes expanding walk-forward na aktuálním Round 3 train. Výše uvedený single-window příklad je pouze historická reprodukce; `--legacy-replay` není alternativa pro nový výzkum. Před samostatnou validation zmraz konkrétní model — walk-forward batch nelze přímo použít jako `--from`.
 
 ## Účet a čas
 

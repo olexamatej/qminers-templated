@@ -18,11 +18,11 @@ Stav práce přebíráme z [evidence kampaně](../../research/ifjm67xx_20261107/
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
-| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
-| --- | --- | --- | --- | --- | ---: | ---: | ---: |
-| [20261107T215849087114Z-168bd3b536f6](../runs/20261107T215849087114Z-168bd3b536f6/outcome.json) | IFJm6703-selected | olexamatej · gpt-6.1-sol · medium | 88ff641e / train / walk-forward | Dokončeno | 174526 | 3199 | 250 |
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL celkem (Σ u foldů) | Vzorkovaný propad | Pokuta | Protokol / fit / plán | Skórovaný čas / účty | PnL průměr na fold | PnL / min | Full-tape PnL | PnL jednotlivých foldů |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | ---: | ---: | --- | --- |
+| [20261107T215849087114Z-168bd3b536f6](../runs/20261107T215849087114Z-168bd3b536f6/outcome.json) | IFJm6703-selected | olexamatej · gpt-6.1-sol · medium | 88ff641e / train | Dokončeno | 174526 | 3199 | 250 | expanding-walk-forward-v1 / fit=fixed / plan=4f4e3444d667 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 34905.2 | 4654.03 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 31727.0; F2: 53342.0; F3: 41692.0; F4: 22901.0; F5: 24864.0 |
 
-Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. PnL celkem je součet foldů, nikoli jejich průměr. PnL/min je popisná normalizace, nikoli extrapolace na celou pásku. Stejný plán sám nestačí: srovnatelnost zdrojů, prostředí a nastavení ověřuje `experiment.py compare`. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
 
 Attribution: olexamatej / gpt-6.1-sol / medium, detected by repository session resolver.

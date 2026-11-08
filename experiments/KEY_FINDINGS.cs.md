@@ -1,6 +1,6 @@
 # Co si přenášíme do dalšího kola
 
-Všechna čísla níže jsou z Round 1 (archivovaná páska `362e8208…`). Pro Round 2 jde o hypotézy: baseline HB5 a ostatní aktivní modely je nutné znovu změřit na [Round 2 train](ROUND2_SPLITS.cs.md).
+Všechna čísla níže jsou z Round 1 (archivovaná páska `362e8208…`). Pro Round 2 šlo o hypotézy; čísla z Round 2 reportů jsou na archivované pásce `88ff641e…`. Pro aktuální Round 3 jsou obojí hypotézy: baseline a aktivní modely je nutné znovu změřit na [Round 3 train](ROUND3_SPLITS.cs.md).
 
 Pracovní základ je HB5. Uživatel potvrdil jeho submission a přibližně 701 374 PnL na private proti 696 155 lokálně. Zisk na lot je téměř stejný. To podporuje přenos v tomto běhu; není to měření HB6 ani důkaz pro libovolný nový trh.
 

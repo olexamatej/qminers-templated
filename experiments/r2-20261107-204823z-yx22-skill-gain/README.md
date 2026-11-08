@@ -18,13 +18,13 @@ Stav práce přebíráme z [evidence kampaně](../../research/yx_20261107/runtim
 
 Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
 
-| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
-| --- | --- | --- | --- | --- | ---: | ---: | ---: |
-| [20261107T205846893118Z-8e86527d5c03](../runs/20261107T205846893118Z-8e86527d5c03/outcome.json) | r2-20261107-204823z-yx22-skill-gain-tau-60 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | -8568.51 | 43397 | 718.51 |
-| [20261107T205846903069Z-9b9d0905ab7c](../runs/20261107T205846903069Z-9b9d0905ab7c/outcome.json) | r2-20261107-204823z-yx22-skill-gain-tau-180 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | -4669.51 | 42740 | 668.51 |
-| [20261107T205847194275Z-0d1b60275f25](../runs/20261107T205847194275Z-0d1b60275f25/outcome.json) | r2-20261107-204823z-yx22-skill-gain-tau-600 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train / walk-forward | Dokončeno | -4089.51 | 43023 | 668.51 |
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL celkem (Σ u foldů) | Vzorkovaný propad | Pokuta | Protokol / fit / plán | Skórovaný čas / účty | PnL průměr na fold | PnL / min | Full-tape PnL | PnL jednotlivých foldů |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | ---: | ---: | --- | --- |
+| [20261107T205846893118Z-8e86527d5c03](../runs/20261107T205846893118Z-8e86527d5c03/outcome.json) | r2-20261107-204823z-yx22-skill-gain-tau-60 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train | Dokončeno | -8568.51 | 43397 | 718.51 | expanding-walk-forward-v1 / fit=fixed / plan=4f4e3444d667 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | -1713.7 | -228.494 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 159.49; F2: -29422.0; F3: -9010.0; F4: 11253.0; F5: 18451.0 |
+| [20261107T205846903069Z-9b9d0905ab7c](../runs/20261107T205846903069Z-9b9d0905ab7c/outcome.json) | r2-20261107-204823z-yx22-skill-gain-tau-180 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train | Dokončeno | -4669.51 | 42740 | 668.51 | expanding-walk-forward-v1 / fit=fixed / plan=4f4e3444d667 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | -933.902 | -124.52 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: -191.51; F2: -28328.0; F3: -6918.0; F4: 11860.0; F5: 18908.0 |
+| [20261107T205847194275Z-0d1b60275f25](../runs/20261107T205847194275Z-0d1b60275f25/outcome.json) | r2-20261107-204823z-yx22-skill-gain-tau-600 | LufyCZ · gpt-6-astra · xhigh | 88ff641e / train | Dokončeno | -4089.51 | 43023 | 668.51 | expanding-walk-forward-v1 / fit=fixed / plan=4f4e3444d667 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | -817.902 | -109.054 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: -220.51; F2: -28637.0; F3: -7125.0; F4: 12798.0; F5: 19095.0 |
 
-Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. PnL celkem je součet foldů, nikoli jejich průměr. PnL/min je popisná normalizace, nikoli extrapolace na celou pásku. Stejný plán sám nestačí: srovnatelnost zdrojů, prostředí a nastavení ověřuje `experiment.py compare`. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
 
 | Field | Value |

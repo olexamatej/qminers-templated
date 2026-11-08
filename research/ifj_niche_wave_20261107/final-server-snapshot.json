@@ -1,0 +1,85 @@
+{
+  "time": 1794093132.410656,
+  "top": [
+    {
+      "job": "aacd59531b5b4f01ad89033ca6bd3285",
+      "hypothesis": "r2-20261107-230000z-qwen-sweep c3_ma: {\"EDGE1\": 0.2, \"HB_TH\": 0.9, \"IMPJ_GAP\": 0, \"MIN_ADD\": 20, \"OPPQ_LO\": 2}",
+      "run": "20261107T230817715419Z-1e3da18cfb04",
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "metrics": {
+        "breach_penalty": 150.0,
+        "drawdown_sampled": 3256.0,
+        "fills": 4263,
+        "pnl": 183025.0,
+        "pnl_per_second": 81.34444592672101,
+        "traded_volume": 483166,
+        "worst_fold_pnl": 22630.0
+      }
+    },
+    {
+      "job": "f1f25858f7a74861b19c533b44addce3",
+      "hypothesis": "r2-20261107-230000z-qwen-sweep c2_hb09: {\"EDGE1\": 0.2, \"HB_TH\": 0.9, \"IMPJ_GAP\": 0, \"OPPQ_LO\": 2}",
+      "run": "20261107T230705992798Z-6c035f1c54c7",
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "metrics": {
+        "breach_penalty": 250.0,
+        "drawdown_sampled": 3256.0,
+        "fills": 4525,
+        "pnl": 182952.0,
+        "pnl_per_second": 81.31200148168536,
+        "traded_volume": 485290,
+        "worst_fold_pnl": 22626.0
+      }
+    },
+    {
+      "job": "5f5b11960294469c9bc9f2f26aa6a1d2",
+      "hypothesis": "r2-20261107-230000z-qwen-sweep c3_hb092: {\"EDGE1\": 0.2, \"HB_TH\": 0.92, \"IMPJ_GAP\": 0, \"OPPQ_LO\": 2}",
+      "run": "20261107T230748969478Z-b6311260bdba",
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "metrics": {
+        "breach_penalty": 250.0,
+        "drawdown_sampled": 3258.0,
+        "fills": 4519,
+        "pnl": 182910.0,
+        "pnl_per_second": 81.29333481467853,
+        "traded_volume": 484864,
+        "worst_fold_pnl": 22624.0
+      }
+    },
+    {
+      "job": "cbb4b32417204c32a2cf2d3c6be42eb7",
+      "hypothesis": "r2-20261107-230000z-qwen-sweep c3_ma10: {\"EDGE1\": 0.2, \"HB_TH\": 0.9, \"IMPJ_GAP\": 0, \"MIN_ADD\": 10, \"OPPQ_LO\": 2}",
+      "run": "20261107T230749046911Z-0449c275a2b2",
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "metrics": {
+        "breach_penalty": 250.0,
+        "drawdown_sampled": 3256.0,
+        "fills": 4392,
+        "pnl": 182888.0,
+        "pnl_per_second": 81.28355703672258,
+        "traded_volume": 484492,
+        "worst_fold_pnl": 22612.0
+      }
+    },
+    {
+      "job": "9c6733ce681c49c6865511319bc4eac5",
+      "hypothesis": "r2-20261107-230000z-qwen-sweep c3_ma_e19: {\"EDGE1\": 0.19, \"HB_TH\": 0.9, \"IMPJ_GAP\": 0, \"MIN_ADD\": 20, \"OPPQ_LO\": 2}",
+      "run": "20261107T230817704272Z-c3e6407e344a",
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "metrics": {
+        "breach_penalty": 200.0,
+        "drawdown_sampled": 3265.0,
+        "fills": 4328,
+        "pnl": 182765.0,
+        "pnl_per_second": 81.22889036905977,
+        "traded_volume": 490100,
+        "worst_fold_pnl": 22038.0
+      }
+    }
+  ]
+}

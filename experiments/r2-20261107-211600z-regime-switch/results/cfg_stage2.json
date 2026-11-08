@@ -1,0 +1,120 @@
+[
+{
+"name": "parity2",
+"params": {}
+},
+{
+"name": "vt_th0.5",
+"params": {
+"VT_TH": 0.5
+}
+},
+{
+"name": "vt_th0.6",
+"params": {
+"VT_TH": 0.6
+}
+},
+{
+"name": "vt_th0.7",
+"params": {
+"VT_TH": 0.7
+}
+},
+{
+"name": "vt_th1.0",
+"params": {
+"VT_TH": 1.0
+}
+},
+{
+"name": "vt_th1.2",
+"params": {
+"VT_TH": 1.2
+}
+},
+{
+"name": "vt_th0.6_cool50",
+"params": {
+"VT_TH": 0.6,
+"VT_COOL_US": 50000
+}
+},
+{
+"name": "vt_th0.6_cool100",
+"params": {
+"VT_TH": 0.6,
+"VT_COOL_US": 100000
+}
+},
+{
+"name": "vt_th0.6_tsl0",
+"params": {
+"VT_TH": 0.6,
+"VT_TSL_US": 0
+}
+},
+{
+"name": "vt_th0.6_tsl50",
+"params": {
+"VT_TH": 0.6,
+"VT_TSL_US": 50000
+}
+},
+{
+"name": "vt_th0.6_tsl300",
+"params": {
+"VT_TH": 0.6,
+"VT_TSL_US": 300000
+}
+},
+{
+"name": "vt_th0.6_oppq10",
+"params": {
+"VT_TH": 0.6,
+"VT_OPPQ": 10
+}
+},
+{
+"name": "vt_th0.6_nocal",
+"params": {
+"VT_TH": 0.6,
+"VT_NOCAL": true
+}
+},
+{
+"name": "vt_th0.6_max100",
+"params": {
+"VT_TH": 0.6,
+"VT_MAX": 100
+}
+},
+{
+"name": "vt_nocal",
+"params": {
+"VT_NOCAL": true
+}
+},
+{
+"name": "ro_passive",
+"params": {
+"VG_PULL_ALL": false,
+"VG_CAP": 0
+}
+},
+{
+"name": "ro_passive_th0.6",
+"params": {
+"VG_PULL_ALL": false,
+"VG_CAP": 0,
+"VT_TH": 0.6
+}
+},
+{
+"name": "cap50_passive",
+"params": {
+"VG_PULL_ALL": false,
+"VG_CAP": 50
+}
+}
+]

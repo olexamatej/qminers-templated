@@ -1,0 +1,47 @@
+{
+  "kind": "prefix_screen_not_pnl",
+  "attribution": {
+    "member": "Dominik Huml",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "high"
+  },
+  "source_sha256": "e20f087109b8fc9ef5e838a53705512c8c706fa824fd5cdde3c2534dce4b704e",
+  "prefix_sha256": "23aaeb5a916f77ab46062097fe95005b8886b88ec61f684ad71856806257f6e3",
+  "tests_passed": 9,
+  "prefix_rows": 25459,
+  "cutoff_us": 1350000000,
+  "treatment": {
+    "episodes": 229,
+    "mean_residual": -0.04646923716183547,
+    "mean_markout": -0.017467248908296942,
+    "availability_5ms": 0.9956331877729258,
+    "mean_available_qty": 1167.9649122807018,
+    "executable_mid_markout": -0.581140350877193
+  },
+  "negative_control": {
+    "episodes": 224,
+    "mean_residual": 0.04520665081415418,
+    "mean_markout": 0.6941964285714286,
+    "availability_5ms": 0.9866071428571429,
+    "mean_available_qty": 583.3076923076923,
+    "executable_mid_markout": 0.11538461538461539
+  },
+  "matched_pairs": 86,
+  "paired_residual_delta": 0.006683978273700073,
+  "gates": {
+    "episodes": true,
+    "pairs": true,
+    "residual": false,
+    "control_delta": false,
+    "available": true,
+    "executable": false
+  },
+  "decision": "stop",
+  "limitations": [
+    "50ms sampling cannot observe sub50ms lead-lag; result only rejects this sustained-state definition",
+    "Fixed parent coefficients fitted on this same prefix; residual diagnostic is in-sample, not independent evaluation",
+    "Market-only trace; own IOC changes realized future book, no claim of counterfactual fills",
+    "5ms availability based on touch quantity, not individual order survival",
+    "Prefix cache reused from instrumented parent; no-action methods and feature formula inspected, full provenance not regenerated"
+  ]
+}

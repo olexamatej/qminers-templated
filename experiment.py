@@ -38,6 +38,24 @@ def main():
     comparison.add_argument('runs', nargs='+')
     comparison.add_argument('--baseline', required=True)
     comparison.add_argument('--json', action='store_true', help='Machine-readable context, parameters and metrics')
+    screening = argparse.ArgumentParser(add_help=False)
+    screening.add_argument('--min-gain-pct', type=float, default=2.0, help='Development screen: gain / abs(baseline PnL), default 2%%')
+    screening.add_argument('--min-gain', type=float, default=0.0, help='Additional absolute PnL improvement floor')
+    screening.add_argument('--min-wins', type=int, help='Minimum positive paired folds; default ceil(60%% of folds)')
+    screening.add_argument('--max-penalty', type=float, help='Default: baseline penalty')
+    screening.add_argument('--max-drawdown', type=float, help='Default: baseline sampled drawdown')
+    focus = sub.add_parser('focus', parents=[screening], help='Read saved train results: advance, inspect or stop against one exact baseline')
+    focus.add_argument('--baseline', help='Completed canonical walk-forward run ID; omitted lists separate compatible cohorts')
+    focus.add_argument('--dataset', help='Filter the baseline menu by exact dataset hash')
+    focus.add_argument('--runs', nargs='+', help='Specific run IDs; default scans canonical train records on the same dataset')
+    focus.add_argument('--limit', type=int, default=12, help='Maximum displayed rows; JSON retains every result')
+    focus.add_argument('--json', action='store_true')
+    idea = sub.add_parser('idea', parents=[attributed, screening], help='Draft one mechanism from the frozen measured parent, with controls and a fixed screen')
+    idea.add_argument('id')
+    idea.add_argument('--baseline', required=True)
+    idea.add_argument('--claim', required=True)
+    idea.add_argument('--mechanism', required=True)
+    idea.add_argument('--control', required=True, help='Disabled or other falsifying control')
     dataset = sub.add_parser('dataset', help='Register an immutable dataset and lock its one partition')
     dataset.add_argument('--file', type=Path, required=True)
     dataset.add_argument('--splits', type=Path, required=True, help='JSON object with a segments array')
@@ -63,7 +81,7 @@ def main():
     run.add_argument('--observe-forecast', action='store_true', help='Store causal HB8 forecast-scale diagnostics')
     run.add_argument('--observe-execution', action='store_true', help='Store compact per-fold execution counts and digests')
     run.add_argument('--plan-only', action='store_true', help='Print fold timestamps without fitting, replay or run records')
-    run.add_argument('--fit', choices=('auto', 'fixed', 'hb25-ols-v1', 'hb8-ols-v1', 'hb8-flow-ewma-v1', 'hb8-winsor-v1', 'yx-policy-v1', 'yx-model-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2'), default='auto')
+    run.add_argument('--fit', choices=('auto', 'fixed', 'hb25-ols-v1', 'hb8-ols-v1', 'hb8-flow-ewma-v1', 'hb8-winsor-v1', 'yx-policy-v1', 'yx-model-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2', 'ifj-ols-v1'), default='auto')
     run.add_argument('--folds', type=int, default=5)
     run.add_argument('--initial-train-fraction', type=float, default=0.375)
     run.add_argument('--model-available-us', type=int, default=0,
@@ -94,12 +112,33 @@ def main():
             parser.error('--legacy-replay requires --split train or --split check')
     store = Store(args.root)
     try:
-        if args.command in ('new', 'run', 'batch', 'final', 'note'):
+        if args.command in ('new', 'idea', 'run', 'batch', 'final', 'note'):
             attribution = resolve_attribution(store.root, member=args.member, model=args.model,
                                               reasoning_effort=args.reasoning_effort)
             print(f'attribution: {attribution.member} / {attribution.model} / {attribution.reasoning_effort}',
                   file=sys.stderr)
-        if args.command == 'catalog':
+        if args.command in ('focus', 'idea'):
+            from experiment_tools.iteration import Screen, cohorts, cohort_table, focus as focus_results, focus_table, idea as draft_idea
+            screen = Screen(args.min_gain_pct, args.min_gain, args.min_wins, args.max_penalty, args.max_drawdown)
+            if args.command == 'focus':
+                if args.limit < 1:
+                    raise ValueError('--limit must be positive')
+                if args.baseline:
+                    if args.dataset:
+                        raise ValueError('--dataset filters the baseline menu; --baseline already fixes the dataset')
+                    result = focus_results(store, args.baseline, args.runs, screen)
+                    rendered = focus_table(result, args.limit)
+                else:
+                    if args.runs:
+                        raise ValueError('--runs requires --baseline')
+                    result = cohorts(store, args.dataset)
+                    rendered = cohort_table(result, args.limit)
+                print(json.dumps(result, ensure_ascii=False, indent=2) if args.json else rendered)
+            else:
+                result = draft_idea(store, args.id, args.baseline, args.claim, args.mechanism, args.control, attribution, screen)
+                print(json.dumps(result, ensure_ascii=False, indent=2))
+            return 0
+        elif args.command == 'catalog':
             stale = catalog(store.root, write=args.write)
             if stale and args.check:
                 print('Stale experiment views: ' + ', '.join(stale) +

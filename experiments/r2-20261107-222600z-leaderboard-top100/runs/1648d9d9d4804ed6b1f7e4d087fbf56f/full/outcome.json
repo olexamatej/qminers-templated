@@ -1,0 +1,26 @@
+{
+  "job": "1648d9d9d4804ed6b1f7e4d087fbf56f",
+  "leaderboard_rank": 72,
+  "source_sha256": "a69f274b901e22065f1b2b9db4d28a53a247e4217e4b5bbe7135c757feb72584",
+  "leaderboard_pnl": 178142.29,
+  "hypothesis": "r2-20261107-223000z-bo-takes bo0058: {\"CF_MINC\": 0.1, \"CF_N\": 24, \"OPPQ_LO\": 1, \"TAKE_COOL_US\": 13804, \"TAKE_MAX\": 200, \"TAKE_SLIP_TH\": 1.75, \"TAKE_TH\": 0.45, \"TAKE_TH_G\": 0.15}",
+  "started_utc": "2026-11-07T22:34:01.720621+00:00",
+  "status": "completed",
+  "exit_code": 0,
+  "metrics": {
+    "fills": 11587,
+    "traded_volume": 1195306,
+    "inventory": -24,
+    "cash": 699513.0,
+    "mark_price": 9690.0,
+    "breach_penalty": 874.6599999999999,
+    "pnl": 466078.34,
+    "pnl_se": 27600.444311287112,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 100
+  },
+  "events": 2193064,
+  "runtime_seconds": 70.61806938517839
+}

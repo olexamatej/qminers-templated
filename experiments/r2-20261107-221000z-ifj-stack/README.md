@@ -9,14 +9,15 @@ Kdo / model / reasoning effort: Padias · claude-opus-5-5 · high.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
-| --- | --- | --- | --- | --- | ---: | ---: | ---: |
-| [20261107T220727874394Z-ca79d090e285](../runs/20261107T220727874394Z-ca79d090e285/outcome.json) | r2-20261107-221000z-ifj-stack-jk2-fk07 | Padias · claude-opus-5-5 · high | 88ff641e / train / walk-forward | Dokončeno | 177456 | 3211 | 250 |
-| [20261107T220727913453Z-736a614e2f98](../runs/20261107T220727913453Z-736a614e2f98/outcome.json) | r2-20261107-221000z-ifj-stack-jk2 | Padias · claude-opus-5-5 · high | 88ff641e / train / walk-forward | Dokončeno | 175644 | 3311 | 200 |
-| [20261107T220727916844Z-7d4540870684](../runs/20261107T220727916844Z-7d4540870684/outcome.json) | r2-20261107-221000z-ifj-stack-jk2-fk07-cf | Padias · claude-opus-5-5 · high | 88ff641e / train / walk-forward | Dokončeno | 179431 | 3099 | 250 |
-| [20261107T220727918797Z-e72af52b3bf5](../runs/20261107T220727918797Z-e72af52b3bf5/outcome.json) | r2-20261107-221000z-ifj-stack-ifj | Padias · claude-opus-5-5 · high | 88ff641e / train / walk-forward | Dokončeno | 173027 | 3311 | 250 |
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL celkem (Σ u foldů) | Vzorkovaný propad | Pokuta | Protokol / fit / plán | Skórovaný čas / účty | PnL průměr na fold | PnL / min | Full-tape PnL | PnL jednotlivých foldů |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | ---: | ---: | --- | --- |
+| [20261107T220727874394Z-ca79d090e285](../runs/20261107T220727874394Z-ca79d090e285/outcome.json) | r2-20261107-221000z-ifj-stack-jk2-fk07 | Padias · claude-opus-5-5 · high | 88ff641e / train | Dokončeno | 177456 | 3211 | 250 | expanding-walk-forward-v1 / fit=fixed / plan=unknown | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 35491.2 | 4732.16 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 34091.0; F2: 53013.0; F3: 41812.0; F4: 23765.0; F5: 24775.0 |
+| [20261107T220727913453Z-736a614e2f98](../runs/20261107T220727913453Z-736a614e2f98/outcome.json) | r2-20261107-221000z-ifj-stack-jk2 | Padias · claude-opus-5-5 · high | 88ff641e / train | Dokončeno | 175644 | 3311 | 200 | expanding-walk-forward-v1 / fit=fixed / plan=unknown | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 35128.8 | 4683.84 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 33510.0; F2: 52170.0; F3: 41886.0; F4: 23237.0; F5: 24841.0 |
+| [20261107T220727916844Z-7d4540870684](../runs/20261107T220727916844Z-7d4540870684/outcome.json) | r2-20261107-221000z-ifj-stack-jk2-fk07-cf | Padias · claude-opus-5-5 · high | 88ff641e / train | Dokončeno | 179431 | 3099 | 250 | expanding-walk-forward-v1 / fit=fixed / plan=unknown | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 35886.2 | 4784.83 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 33970.0; F2: 54490.0; F3: 42430.0; F4: 23804.0; F5: 24737.0 |
+| [20261107T220727918797Z-e72af52b3bf5](../runs/20261107T220727918797Z-e72af52b3bf5/outcome.json) | r2-20261107-221000z-ifj-stack-ifj | Padias · claude-opus-5-5 · high | 88ff641e / train | Dokončeno | 173027 | 3311 | 250 | expanding-walk-forward-v1 / fit=fixed / plan=unknown | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 34605.4 | 4614.05 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 31808.0; F2: 52505.0; F3: 40641.0; F4: 23242.0; F5: 24831.0 |
+| [20261107T222126329940Z-3353d0ad99da](../runs/20261107T222126329940Z-3353d0ad99da/outcome.json) | r2-20261107-221000z-ifj-stack-jk2-fk07-cf-rv | Padias · claude-opus-5-5 · high | 88ff641e / train | Dokončeno | 181165 | 3099 | 250 | expanding-walk-forward-v1 / fit=fixed / plan=unknown | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 36233 | 4831.07 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 34885.0; F2: 54265.0; F3: 41971.0; F4: 24258.0; F5: 25786.0 |
 
-Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. PnL celkem je součet foldů, nikoli jejich průměr. PnL/min je popisná normalizace, nikoli extrapolace na celou pásku. Stejný plán sám nestačí: srovnatelnost zdrojů, prostředí a nastavení ověřuje `experiment.py compare`. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
 
 | Field | Value |
@@ -55,6 +56,7 @@ Remote walk-forward, frozen uploads, recorded by [remote_batch.py](remote_batch.
 | jk2 | [20261107T220727913453Z-736a614e2f98](../runs/20261107T220727913453Z-736a614e2f98/outcome.json) | 175644 | 33510 / 52170 / 41886 / 23237 / 24841 | 200 | 3 | 4853 |
 | jk2-fk07 | [20261107T220727874394Z-ca79d090e285](../runs/20261107T220727874394Z-ca79d090e285/outcome.json) | 177456 | 34091 / 53013 / 41812 / 23765 / 24775 | 250 | 4 | 4493 |
 | **jk2-fk07-cf** | [20261107T220727916844Z-7d4540870684](../runs/20261107T220727916844Z-7d4540870684/outcome.json) | **179431** | 33970 / 54490 / 42430 / 23804 / 24737 | 250 | 4 | 4472 |
+| **jk2-fk07-cf-rv** | [20261107T222126329940Z-3353d0ad99da](../runs/20261107T222126329940Z-3353d0ad99da/outcome.json) | **181165** | 34885 / 54265 / 41971 / 24258 / 25786 | 250 | 5 | 4241 |
 
 All four reproduce the earlier exploratory runs exactly.
 
@@ -67,9 +69,56 @@ Exploratory probes (lead, before registration; runner job store only): FAIR_K on
 - Unknown: the component settings were selected on these folds; no untouched holdout exists for this combination. Full-tape and check-window behaviour were not measured here.
 - Decision: **candidate for team review** (LufyCZ owns jump-k2 and the IFJ line). Not copied into `strategies/` or `active.json`; no submission.
 
+### Full tape (follow-up, Padi142 / claude-sonnet-5-5 / high, 22:17 UTC, user-requested)
+
+Continuous replay of the whole 100-minute Round 2 tape on the native simulator, using the frozen uploads. It includes the explored [3600, 6000) window, so it is development evidence, not a holdout. Raw result: [results-full-tape/jk2-fk07-cf.json](results-full-tape/jk2-fk07-cf.json); dashboard record: [whole-dataset-results.json](whole-dataset-results.json).
+
+| Candidate | Walk-forward (5 reset folds) | Full tape | Penalty (full) | Fills (full) |
+| --- | ---: | ---: | ---: | ---: |
+| jk2 + FAIR_K 0.7 (`jk2-fk07`) | 177456 | **481670.05** | 666.95 | 11765 |
+| jk2 + FAIR_K 0.7 + gated-take confidence (`jk2-fk07-cf`) | **179431** | 468065.05 | 666.95 | 11680 |
+
+- The confidence stack leads on the walk-forward benchmark by +1975 but is **13605 lower** on the continuous tape (−2.8 %), with the same penalty and 85 fewer fills. The walk-forward advantage did not transfer to the full tape here.
+- `jk2-fk07` reuses the replay from [r2-20261107-220800z-ifj-jumpk2-fk07-remeasure](../r2-20261107-220800z-ifj-jumpk2-fk07-remeasure/README.md): its upload is byte-identical to that strategy (SHA-256 `03a46317…`).
+- This answers the "Unknown" above for the full tape only; the check window was not separated. Folds reset accounts and the full tape does not, so the two numbers are not directly comparable; their ordering is the point. The decision above is unchanged: candidate for review, and this result argues for caution before preferring the confidence stack.
+
+### Addendum 2026-11-07 22:25 UTC: slow-volatility elevated-regime pull
+
+`uploads/jk2-fk07-cf-rv.py` adds the mechanism of [ifj-regime-params](../r2-20261107-215000z-ifj-regime-params/README.md) (branch `experiments/r2-20261107-215000z-ifj-regime-params`): when 30 s realized volatility exceeds `RV_TH` 1.05 while the 2 s gate is off, the forecast pull threshold becomes `PULL_TH_E` 0.35 instead of 0.6. Its diff against `strategies/insert_fair_mm.py` was applied to `jk2-fk07-cf.py`; the take-margin and fair-value hunks were merged by hand because the confidence change touches the same lines (the elevated overrides compose with the confidence factor `ks`); the `stats()` debug hunk was omitted. With `RV_TH 0` the file reproduces 179431 exactly (exploratory run `20261107T222045585288Z-aff19c4858d7`).
+
+On IFJ alone the mechanism gave 175141 (+2114). On the stack (exploratory lead runs, then the frozen receipt above):
+
+| Variant on jk2-fk07-cf | Total | Folds | Folds > 179431 run |
+| --- | ---: | --- | ---: |
+| RV_TH 0 (off) | 179431 | 33970 / 54490 / 42430 / 23804 / 24737 | — |
+| **RV_TH 1.05, PULL_TH_E 0.35** | **181165** | 34885 / 54265 / 41971 / 24258 / 25786 | 3 |
+| RV_TH 1.0 | 181009 | 35050 / 54282 / 41802 / 24258 / 25617 | 3 |
+| RV_TH 1.1 | 180964 | 34885 / 53902 / 42027 / 24258 / 25892 | 3 |
+| PULL_TH_E 0.3 | 180952 | 35116 / 54005 / 42046 / 24121 / 25664 | 3 |
+| PULL_TH_E 0.4 | 179936 | 34073 / 54342 / 42280 / 23922 / 25319 | 3 |
+
++1734 over the stack, every neighbour above 179431; folds 2–3 dip slightly (−225 / −459), consistent with the fold-3 regression the source experiment reported. 181165 is 5/5 folds above IFJ. Same caveats as above: settings selected on these folds; candidate for team review, not promoted. Note for the source experiment: its `FAIR_K_E` and `EDGE1_E` overrides produced byte-identical results at different values on IFJ, so only `PULL_TH_E` is shown to matter.
+
 ## Progress
 
 | UTC | Member / model / effort | Attempt | Result |
 | --- | --- | --- | --- |
 | 2026-11-07 21:57–22:04 | Padias / claude-opus-5-5 / high | Exploratory stacking probes on the runner (jk2 × FAIR_K, + fill-toxicity, + confidence) | 177456 / 178023 / 179431 |
 | 2026-11-07 22:10 | Padias / claude-opus-5-5 / high | Register; frozen re-measurement of four uploads with receipts | exact reproduction; 179431; fold-5 criterion misses by 94; candidate for review |
+| 2026-11-07 22:17 | Padi142 / claude-sonnet-5-5 / high | Full-tape replay of the frozen uploads, user-requested | jk2-fk07 481670; jk2-fk07-cf 468065 (-13605) |
+| 2026-11-07 22:20–22:25 | Padias / claude-opus-5-5 / high | Add slow-vol elevated-regime pull to the stack; neighbours; frozen receipt | 181165 (run `20261107T222126329940Z-3353d0ad99da`) |
+
+## User-requested full-tape confirmation of commit124e92be
+
+Local native replay after user switched from unavailable remote full-tape mode: [full report and receipts](full-native-124e92be/README.md). One continuous account over the entire exposed Round2, unchanged frozen coefficients; no refit/tuning. Attribution: olexamatej / gpt-6.1-sol / medium.
+
+| Source | Full net PnL | Delta IFJ | Penalty |
+| --- | ---: | ---: | ---: |
+| ifj | 470459.05 | +0.00 | 916.95 |
+| jk2 | 480099.05 | +9640.00 | 916.95 |
+| jk2-fk07 | 481670.05 | +11211.00 | 666.95 |
+| jk2-fk07-cf | 468065.05 | -2394.00 | 666.95 |
+
+## Synthetic L2 oracle diagnostic
+
+User requested `synthetic-data.csv`: [conditional snapshot oracle](synthetic-l2-oracle/README.md) gives711828 at+/-100, or850240 net at+/-1000 after450000 penalty. Original IFJ PnL is not identifiable from these aggregated L2 snapshots, so no strategy-capture ratio is claimed.

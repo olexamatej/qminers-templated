@@ -4,7 +4,16 @@ Standalone context for a person or research model: data, simulator, strategy API
 
 **Verified on November 7, 2026 against revision `d489cd6152e4f4fc395faef66dcad295ed887d8b`.** The data profile applies only to the stated SHA-256. This document provides context and a proposed research workflow; it does not report a proven profitable strategy.
 
-## Current data — Round 2, November 7, 2026
+## Current data — Round 3, November 8, 2026
+
+- Matyas supplied a signed organizer R2 download (`backtests/public/1986cadb-e116-4447-bc2e-68ff66829bc0/round3_public.csv`, signed 00:00:03 UTC, valid one hour) as the Round 3 public input. It was saved byte-for-byte as `data/round3.csv` (git-ignored); the versioned file is `data/round3.csv.gz`, made with `gzip -9 -n` (20 MB), SHA-256 `9709d7e20406524a39389ce6a44b7635f181c1e18d06db94118eb9acb518f100`. Decompress with `gzip -dk data/round3.csv.gz`.
+- Plain CSV: 2 412 805 data rows, SHA-256 `1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15`, first `Time` 0.001095 s, last 5999.994333 s (100 minutes, same length as Round 2). Header matches the Arena schema (CRLF, like Round 2) and `Time` is non-decreasing. Import read metadata/integrity and per-segment counts only, plus a 2-head/2-tail-row download sanity print; no market analysis or strategy evaluation.
+- **Round 3 registered and locked:** [manifest](experiments/datasets/1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15.json), [rationale/access policy](experiments/ROUND3_SPLITS.cs.md). Train `[0.001095,3600)`, validation `[3600,4800)`, reserved test `[4800,5999.994334)` seconds (60/20/20 minutes, the Round 2 boundaries). Use the runner; do not run full-tape analysis or backtests while the test is reserved.
+- Overlap with Rounds 1/2 was not examined. Round 2 findings and fitted coefficients are hypotheses for Round 3, not evidence; re-measure on Round 3 train.
+
+## Previous data — Round 2, November 7, 2026 (archived, do not use for new work)
+
+- **Archived during Round 3 import:** `data/round2.csv.gz` was renamed to `data/archive/round2_ARCHIVED_DO_NOT_USE.csv.gz` (same bytes and hash). Historical reports, strategies and runner records below still cite `data/round2.csv(.gz)`; that path now means the archive. Restore the runner cache with `experiment.py cache --dataset 88ff641e… --file data/archive/round2_ARCHIVED_DO_NOT_USE.csv.gz` only to reproduce those records.
 
 - Matyas supplied a signed organizer R2 download (`backtests/public/b37ca084-2486-4ea5-bf65-c8cf910bb741/round2_public.csv`, signed 18:15:55 UTC, valid one hour) as the Round 2 public input. It was saved byte-for-byte as `data/round2.csv` (git-ignored); the versioned file is `data/round2.csv.gz`, made with `gzip -9 -n` (18 MB), SHA-256 `def3c12fc72316da991c1b6ef08542b6146ffba7fe9cc1efb2656c1e2a0e8253`. Decompress with `gzip -dk data/round2.csv.gz`.
 - Plain CSV: 2 193 064 data rows, SHA-256 `88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4`, first `Time` 0.000067 s, last 5999.996013 s (100 minutes, half the Round 1 duration). Header matches the Arena schema and `Time` is non-decreasing. Import read metadata/integrity only, plus a 3-head/2-tail-row download sanity print; no market analysis or strategy evaluation.
@@ -18,7 +27,7 @@ Standalone context for a person or research model: data, simulator, strategy API
 - Matyas supplied `~/Downloads/round1.csv` as the new Round 1 input. It is copied byte-for-byte to `data/round1.csv`; the download is preserved. Its dashboard origin has not been independently verified.
 - The versioned file is `data/round1.csv.gz` (36 332 583 bytes), SHA-256 `7546b737c03c858705c29e65e6c880c1f12fbe63ab65a46b3b0ee057d41d6b6d`. Decompress with `gzip -dk data/round1.csv.gz` to retain the archive.
 - Plain CSV: 161 219 988 bytes, 4 411 336 data rows, SHA-256 `362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940`. Header matches the Arena schema. The copied CSV and decompressed archive were verified against the download by SHA-256; no strategy evaluation or market analysis was performed during import.
-- Both previous `data/sample.csv` and `data/sample.csv.gz` were removed from the working tree. Their history and research records remain available. The sample statistics, old audit results and locked splits below describe the previous dataset, **not Round 1 or Round 2**.
+- Both previous `data/sample.csv` and `data/sample.csv.gz` were removed from the working tree. Their history and research records remain available. The sample statistics, old audit results and locked splits below describe the previous dataset, **not Round 1, 2 or 3**.
 - **Round 1 registered and locked:** [manifest](experiments/datasets/362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940.json), [rationale/access policy](experiments/ROUND1_SPLITS.cs.md). Train `[0.008661,7200)`, validation `[7200,9600)`, reserved test `[9600,11999.999026)` seconds. Initial split selection used duration/metadata only. Keep the immutable manifest and boundaries; use the runner and do not start new full-round analysis.
 - **Verified exposure correction, 7 November 2026:** historical receipts preserved by `c7aeb3f` identify this exact CSV SHA-256, successful completion and last market event `11999999025` µs. Captured code runs the baseline and hindsight policy without window bounds and reads future quote history. This establishes prior full-tape economic access, including the reserved test; `initial_exposure: uninspected` in the original registration is a historical declaration, not the current evidence status. The tail cannot establish untouched holdout performance. The audit inspected provenance/source metadata, without rerunning the tail or reading its economic metrics. See [source-linked exposure audit](research/experiment_alignment_20261107/exposure-audit.json) and [unified experiment audit](research/experiment_alignment_20261107/REPORT.cs.md). New independent validation requires new uninspected data; rerunning or relabeling this tape cannot supply it.
 
@@ -32,7 +41,7 @@ Standalone context for a person or research model: data, simulator, strategy API
 - Není to původní syntetický starter s 53 758 řádky. Zdroj stažení, round a reálný/generovaný původ nového souboru nejsou v commitu doložené; **neodvozovat je z názvu sample**. Starý README popis a staré audit/split manifesty platí pro původní hash.
 - [Recheck nových dat](research/data_recheck_20261107/REPORT.cs.md) a [HTML](research/data_recheck_20261107/overview.html) ověřují matching proti lokálnímu enginu. Pevná trendová sonda při 5 ms ztrácí ve všech časových blocích; výsledky původního starteru nelze přenášet. Jde o lokální výzkum, nikoli oficiální pravidla nebo private skóre.
 
-Historical sample splits and immutable experiment records: [runner workflow](experiments/WORKFLOW.cs.md). The last block of that already explored sample is `check`. Round 2 retains its original partition above, but all segments are now economically exposed.
+Historical sample splits and immutable experiment records: [runner workflow](experiments/WORKFLOW.cs.md). The last block of that already explored sample is `check`. Round 2 retains its original partition above, but all segments are now economically exposed. Current Round 3 uses its own reserved test above.
 
 ## 1. Context at a glance
 
@@ -68,7 +77,7 @@ PDF SHA-256: `e0c145376b08d27b3185b406d3d6014bd433d3c8aeb73e918b525ec7743634d8`.
 
 | Path | Purpose |
 | --- | --- |
-| `data/` | Market CSV files; `round2.csv.gz` (current) and `archive/round1_ARCHIVED_DO_NOT_USE.csv.gz` (superseded) are versioned, while plain/downloaded CSVs are git-ignored |
+| `data/` | Market CSV files; `round3.csv.gz` (current) and `archive/round{1,2}_ARCHIVED_DO_NOT_USE.csv.gz` (superseded) are versioned, while plain/downloaded CSVs are git-ignored |
 | `strategies/template_strategy.py` | Empty `BaseStrategy` template for a new strategy |
 | `strategies/trend_follower.py` | One-lot IOC baseline driven by signed trade flow; has a known bug, see §12 |
 | `simulator/simulator.py` | `OrderBook`, `ExchangeSimulator`, `SimulationConfig`, parser, and loggers |
@@ -87,8 +96,8 @@ uv sync
 python3 - <<'PY'
 import gzip
 import shutil
-with gzip.open('data/round2.csv.gz', 'rb') as source:
-    with open('data/round2.csv', 'xb') as target:
+with gzip.open('data/round3.csv.gz', 'rb') as source:
+    with open('data/round3.csv', 'xb') as target:
         shutil.copyfileobj(source, target)
 PY
 
@@ -99,7 +108,7 @@ uv run --no-sync python experiment.py run \
 uv run --no-sync backtest-explorer --log-dir logs/experiments/<run-id>
 ```
 
-No Round 1 or Round 2 strategy backtest was executed during import or split locking.
+No strategy backtest was executed during the Round 1, 2 or 3 import or split locking.
 
 **Direct engine use requires care:** `SimulationConfig()` defaults to 5 ms/20 ticks, but has no position limits or nonzero penalty configured. The CLI in `main.py` supplies 100/1000/10 000. A custom research harness must explicitly use those values to evaluate the same environment.
 
@@ -324,6 +333,7 @@ In the explorer, inspect fills against bid/ask, post-fill prices, PnL drops, inv
 ### Submission and scoring
 
 - **10 submissions per round**, one evaluation at a time. Public evaluation uses public data; competition scoring uses private data after the deadline.
+- **Live Round 2 discrepancy, 2026-11-07 22:42 UTC:** authenticated `GET /api/rounds/current` reports `maxPublicSubmissions: 15`, `publicSubmissionCount: 3`, submissions open until `2026-11-07T23:15:00Z`, and no evaluation in progress. This supersedes the supplied 10-submission limit for this active round only; preserve the original organizer statement above. [Credential-free API evidence](experiments/r2-20261107-222600z-leaderboard-top100/submissions/before.json). The user authorized sequential evaluations of full-tape ranks 1, 2 and 6; exact source hashes and receipts live beside that evidence.
 - According to the supplied Dashboard Info, the default final is the latest successful submission; a different one can be selected. A failed submission does not replace a successful final. Check the selection in the dashboard.
 - Four progressively harder rounds. Private leaderboards are released after each round, except round 4, which is released at the announcement/on Discord.
 - Supplied overall scoring: **`0.8*z1 + 1.0*z2 + 1.0*z3 + 1.2*z4`**, where `zr` standardizes a round's private PnL across teams. Teams with PnL ≤0 or no final are excluded from mean/deviation estimation and scored as having PnL 0; this **does not imply `z=0`**. The available text does not specify zero-deviation behavior, the standard deviation convention, or tie-break rules.

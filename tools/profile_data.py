@@ -1,6 +1,6 @@
 """Build a reproducible quant data pack, using a market-only native replay.
 
-    uv run python -m tools.profile_data --input data/round2.csv.gz
+    uv run python -m tools.profile_data --input data/round3.csv.gz
 
 Default window: [0, 3600) seconds. Outputs are descriptive, not fitted signals.
 """
@@ -370,10 +370,10 @@ def chart(frame, path):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('--input', type=Path, default=Path('data/round2.csv.gz'))
-    parser.add_argument('--out-dir', type=Path, default=Path('data/quant/round2-train'))
+    parser.add_argument('--input', type=Path, default=Path('data/round3.csv.gz'))
+    parser.add_argument('--out-dir', type=Path, default=Path('data/quant/round3-train'))
     parser.add_argument('--start', default='0', help='First sample time in seconds; replay still starts at zero')
-    parser.add_argument('--end', default='3600', help='Exclusive end in seconds (default: Round 2 train only)')
+    parser.add_argument('--end', default='3600', help='Exclusive end in seconds (default: Round 3 train only)')
     parser.add_argument('--allow-python', action='store_true', help='Reference/parity checks only')
     args = parser.parse_args(argv)
     summary = build(args.input, args.out_dir, args.start, args.end, args.allow_python)

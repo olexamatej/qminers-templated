@@ -1,0 +1,11 @@
+{
+  "based_on_runs": [],
+  "change_reason": null,
+  "claim": "Retaining cancel-pending exposure in quote and take sizing reduces latency-race inventory overshoot and improves paired net PnL.",
+  "created_utc": "2026-11-07T22:59:57.587181+00:00",
+  "id": "r2-20261107-230000z-gauntlet-execution",
+  "parent": null,
+  "rationale": "A resting quote can fill within the 5ms cancellation delay; immediate capacity reuse can double allocated inventory. Preserve original features and weights.",
+  "revision": 1,
+  "success_criterion": "Positive paired total PnL; >=4/5 positive fold deltas; no higher penalty; sampled max drawdown <=1.10 baseline. Synthetic histories must demonstrate pending-fill accounting and cancellation reservation."
+}

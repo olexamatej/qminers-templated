@@ -3,11 +3,11 @@
 ## Quant parser a prehľad pre agenta
 
 ```bash
-uv run python -m tools.profile_data --input data/round2.csv.gz
+uv run python -m tools.profile_data --input data/round3.csv.gz
 ```
 
-Predvolene spracuje iba **Round 2 train [0, 3600) s** a vytvorí
-`data/quant/round2-train/`. Začni súborom `AGENT_REPORT.md`, alebo otvor
+Predvolene spracuje iba **Round 3 train [0, 3600) s** a vytvorí
+`data/quant/round3-train/`. Začni súborom `AGENT_REPORT.md`, alebo otvor
 `overview.html` s interaktívnymi grafmi (funguje aj offline). Parser používa
 nativný simulátor bez odosielania objednávok; ak build chýba alebo je zastaraný,
 spusť `uv run --extra native python build_native.py`.
@@ -31,8 +31,8 @@ Načítanie pre ďalšiu analýzu:
 ```python
 import pandas as pd
 import numpy as np
-grid = pd.read_csv('data/quant/round2-train/grid_1s.csv.gz')
-with np.load('data/quant/round2-train/grid_1s.npz', allow_pickle=False) as pack:
+grid = pd.read_csv('data/quant/round3-train/grid_1s.csv.gz')
+with np.load('data/quant/round3-train/grid_1s.npz', allow_pickle=False) as pack:
     midpoint = pack['mid']
 ```
 
@@ -44,7 +44,7 @@ Za koniec vstupu sa dáta nepredlžujú. Prázdna strana knihy ostáva medzerou,
 výnosy a volatilita ju nepreklenujú. Ceny aj volatilita sú v tickoch;
 anualizácia ani kalendár sa nepredpokladajú.
 
-`--start 600 --end 1200 --out-dir data/quant/round2-600-1200` vyberie menšie
+`--start 600 --end 1200 --out-dir data/quant/round3-600-1200` vyberie menšie
 okno, ale stále prehrá prefix od nuly. `--end` je exkluzívny. Existujúci pack
 sa neprepisuje. Iné časové okno samo neautorizuje otvorenie validation/test;
 Round 1 je iba historický archív. Dátový prehľad nie je dôkaz prediktívnej
@@ -61,7 +61,7 @@ Z vybraného CSV alebo CSV.GZ vytvoríš L2 snímky a ich augmentované kópie:
 
 ```bash
 uv run python data/generate_snapshots.py \
-  --input data/round2.csv.gz \
+  --input data/round3.csv.gz \
   --out-dir data/lob_synthetic \
   --train-end 3600 \
   --copies 3 --seed 42
@@ -81,7 +81,7 @@ Výstup v `--out-dir` (opakované spustenie ho prepíše):
 
 | Parameter | Predvolené | Význam |
 | --- | --- | --- |
-| `--train-end` | `3600` | Exkluzívny koniec tréningových dát v sekundách (koniec Round 2 train) |
+| `--train-end` | `3600` | Exkluzívny koniec tréningových dát v sekundách (koniec Round 3 train) |
 | `--warmup` | `60` | Najskorší čas snímky; prefix sa stále prehráva |
 | `--interval` | `1` | Odstup snímok v sekundách, celé mikrosekundy |
 | `--horizon` | `5` | Horizont labelu; celočíselný násobok intervalu |
@@ -109,4 +109,4 @@ a labelov nie sú modelové vstupy; zoznam cenových/objemových vstupov vracia
 Ide o **ML tréningové snímky, nie Insert/Cancel pásku pre simulátor**.
 Kópie nevytvárajú nezávislé pozorovania a prínos zrkadlenia treba overiť.
 Validation/test oddeľ pred augmentáciou a nepoužívaj náhodné delenie výsledných
-riadkov. Pre Round 2 nechaj `--train-end 3600`; rezervované časti sa nepoužívajú. Archivovaný Round 1 (`data/archive/…`, train do 7200 s) len na reprodukciu starších výsledkov.
+riadkov. Pre Round 3 nechaj `--train-end 3600`; rezervované časti sa nepoužívajú. Archivované Round 1 (`data/archive/…`, train do 7200 s) a Round 2 (train do 3600 s) len na reprodukciu starších výsledkov.

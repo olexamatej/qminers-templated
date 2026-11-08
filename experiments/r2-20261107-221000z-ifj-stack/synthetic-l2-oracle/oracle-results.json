@@ -1,0 +1,32 @@
+{
+  "input_sha256": "80b777729006d4d75596984fb5501320e06571f58b9fae5dfc05d4c90675f663",
+  "input_rows": 10569,
+  "episodes": 359,
+  "duration_sum_s": 10210.0,
+  "model": "snapshot-only perfect-foresight taker DP; conditional benchmark, not original event simulator maximum",
+  "checks": {
+    "randomized_direct_enumeration_cases": 180,
+    "known_two_book_profit": 24,
+    "recovered_schedules_reconciled": true
+  },
+  "totals": {
+    "100": {
+      "pnl": 711828.0,
+      "cash_relative": 711828.0,
+      "penalty": 0.0,
+      "lots_including_terminal_sweep": 368206
+    },
+    "1000": {
+      "pnl": 850240.0,
+      "cash_relative": 1300240.0,
+      "penalty": 450000.0,
+      "lots_including_terminal_sweep": 407834
+    }
+  },
+  "runtime_s": 5.431549086999894,
+  "attribution": {
+    "member": "olexamatej",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "medium"
+  }
+}
