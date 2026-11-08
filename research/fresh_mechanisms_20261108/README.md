@@ -20,6 +20,8 @@ uv run python research/fresh_mechanisms_20261108/channel_regime.py          # 7.
 uv run python research/fresh_mechanisms_20261108/take_hold_decay.py         # 8. do held take positions decay?
 uv run python research/fresh_mechanisms_20261108/calm_reversion.py          # 9. slow calm reversion
 uv run python research/fresh_mechanisms_20261108/passive_slow_drift.py      # 9. ... and its concentration
+uv run python research/fresh_mechanisms_20261108/gap_onset.py               # 11. order-ID gaps as forecast timing
+uv run python research/fresh_mechanisms_20261108/gap_actions.py             # 12. gap x regime x spread action edges
 ```
 
 [book_replay.py](book_replay.py) is a minimal FIFO replay used only for these diagnostics.
@@ -64,6 +66,23 @@ uv run python research/fresh_mechanisms_20261108/passive_slow_drift.py      # 9.
     +.13 ticks/lot at 0.1 s and +1.56 at 0.5 s after entry crossing. A 900-lot excursion must also pay the exit crossing
     and sweep slippage (≥ 1 tick/lot) against 1000–5000 penalty for 0.1–0.5 s. Consistent with the oracle study's
     conclusion; not tested.
+
+11. **A revealed order-ID gap marks when C003's forecast pays** ([gap_onset.py](gap_onset.py)). An unseen market
+    insert (non-trading IOC, or insert beyond 20 ticks) is revealed when a higher ID appears in a snapshot or trade.
+    Reveals within 5 ms after a market trade are dropped. That leaves 30.9 reveals/min; a 100 ms window arms 2.9% of
+    calm time. Calm, spread 1, |pred+fv| > .5, IOC edge at 1 s: gap within 100 ms only +0.99 (n 922; thirds
+    +.81/+1.30/+.95, pre-onset share .02); fast RV > 2 only +0.69; both +5.86 (n 57); neither +0.03 (n 23,872).
+    Gaps also raise P(gate onset within 1 s) from 1.1% to 10.8%. Unlike the prior gap studies (jump alarm,
+    directionless pull, size-up), this uses the gap only as a timing signal for C003's own directional forecast.
+12. **Gap × regime × spread** ([gap_actions.py](gap_actions.py)). IOC edge at 1 s, |pred+fv| > .5, with vs without a
+    gap in the last 100 ms: gated spread 1 +3.77 vs +1.52; gated spread 2 +0.90 (n 135) vs −0.18; calm spread 2 +0.67
+    (n 69) vs −0.62. (The "adverse-side passive" column is −IOC by construction and carries no extra information.)
+
+Walk-forward tests:
+[r3-20261108-042502z-gap-armed-takes](../../experiments/r3-20261108-042502z-gap-armed-takes/README.md)
+(+9.04%, t 1.90, markout-PnL t 2.14 at 5 s, delayed placebo −1.30%; pending, strongest lead) and
+[r3-20261108-042843z-gap-spread2-takes](../../experiments/r3-20261108-042843z-gap-spread2-takes/README.md)
+(+0.49%, t 1.03; delayed placebo −1.63%, t −2.42; archived).
 
 Walk-forward test of 4–5: [r3-20261108-041427z-fast-onset-takes](../../experiments/r3-20261108-041427z-fast-onset-takes/README.md)
 (+7.6%, t 1.59, 5/5 folds positive, concentrated in two jumps; pending).
