@@ -1,0 +1,10 @@
+{
+  "status": "pending-adapter-deployment",
+  "baseline_pnl": 194339.53,
+  "baseline_run": "20261108T031423803917Z-857b1ef0ab8f",
+  "corrected_status": "failed",
+  "corrected_error": "attribution: olexamatej / gpt-6.1-sol / medium\nValueError: HB25 feature computation changed; update and verify its training adapter\n",
+  "economic_delta": null,
+  "paired_t": null,
+  "full_tape": "disabled by deployed remote, no validation/test replay"
+}

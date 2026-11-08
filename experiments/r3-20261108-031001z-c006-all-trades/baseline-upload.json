@@ -1,0 +1,14 @@
+{
+  "job": "288670e433ef4f55be94a67c1463af0a",
+  "sha256": "daf1eb821594fc10f7b3f60cc5ff218de4be8df4359ae8acfec5ca8995e4ec55",
+  "headers": {
+    "Content-Type": "text/x-python",
+    "X-Member": "olexamatej",
+    "X-Model": "gpt-6.1-sol",
+    "X-Reasoning-Effort": "medium",
+    "X-Evaluation-Mode": "walk-forward",
+    "X-Hypothesis": "r3-20261108-031001z-c006-all-trades: baseline; ingest all trades with execution timestamps before checking book"
+  },
+  "transport": "documented HTTP runner",
+  "created_utc": "2026-11-08T03:14:18Z"
+}
