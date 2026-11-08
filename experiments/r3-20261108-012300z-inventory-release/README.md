@@ -103,7 +103,7 @@ Before enabled measurements, code review added an early return inside `_release`
 
 ### Measured outcomes
 
-| Policy | Run | PnL | Delta | Sampled DD | Time |I|>=100 | Penalty | Maker / taker 1s markout |
+| Policy | Run | PnL | Delta | Sampled DD | Time at >=100 lots | Penalty | Maker / taker 1s markout |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Exact C003 | 20261108T012728272972Z-854800f2c86f | 217012 | 0 | 9624 | 74.44% | 350 | .242 / .875 |
 | Disabled + trace | 20261108T012858702750Z-0b212cd12d62 | 217012 | 0 | 9624 | 74.44% | 350 | .242 / .875 |
