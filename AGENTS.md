@@ -4,7 +4,7 @@
 - Read `README.md` for simulator usage and competition rules.
 - Round 4 data is committed as `data/round4_public.csv.gz`; decompress it to `data/round4_public.csv` (git-ignored) before running the simulator. Do not invent data or create train/validation/test copies.
 - **The entire Round 4 public dataset is TRAIN.** Use every row for analysis, fitting, tuning and evaluation. There is no validation set, test set, holdout, walk-forward plan or time cutoff. This explicit user decision supersedes historical Round 2/3 split rules and train-only defaults from `main`; do not use `sprint/r4/bootstrap.sh` or the old experiment runner to partition Round 4.
-- The dashboard is a bare Round 4 React page (`dashboard/web`: Vite, Tailwind, shadcn). Do not add metrics, runs, or leaderboard entries to it.
+- The dashboard is a React app (`dashboard/web`: Vite, Tailwind, shadcn) that charts the Round 4 market from `dashboard/market/round4_1s.csv`; rebuild that grid with `uv run python -m dashboard.build_market` (needs the decompressed CSV). It has no runs yet. Do not invent runs, metrics, or leaderboard entries.
 
 ## Development
 
