@@ -39,4 +39,33 @@ Joby jsou v [`jobs.txt`](jobs.txt), celé záznamy v [`runner_results.jsonl`](ru
 - **Calm fade 0.25 (P09): +0.83 %, 5/5 foldů, nižší penalizace.** Malý, ale konzistentní zisk. Pod prahem 2 %.
 - **Calm TAKE_TH 1.05 (P13): +1.55 %, 3/5 foldů.** Pod prahem 2 %.
 
-Druhá vlna (sousedé P09/P13 a jejich kombinace, `Q01`–`Q10`) nešla odeslat, protože tunel runneru spadl (Cloudflare 1033). Proto běží lokálně jako souvislé replaye train, viz níže.
+## Vlny 2–4 (nový tunel, ~03:15–03:40 UTC)
+
+Joby jsou v `jobs2.txt`–`jobs4.txt` a záznamy v `runner_results2.jsonl`–`runner_results4.jsonl`. Báze B = `sprint/laneB/fc75_os100.py` (FLIPCAP 75 + ORDER_SIZE 100), báze H = `sprint/laneB/C5_fc75_os100.py` (+ alarm na skrytý insert). Patch `make_p.py` přidá na libovolnou C006 bázi stejné přepínače P. Kontroly B00 = 196 238 a H00 = 205 466 přesně odpovídají runneru lane B.
+
+| var | báze | změna | WF | Δ vs báze | foldy |
+| --- | --- | --- | ---: | ---: | ---: |
+| Q10 | C006 | fade 0.15 | 195 853 | +0.63 % | 4/5 |
+| Q01 | C006 | fade 0.2 | 196 099 | +0.76 % | 4/5 |
+| Q02 | C006 | fade 0.3 | 194 389 | −0.12 % | 2/5 |
+| Q03 / Q04 | C006 | fade 0.25, okno 300 ms / 1 s | 195 464 / 191 793 | +0.43 / −1.45 % | 2/5, 1/5 |
+| Q05 | C006 | TAKE_TH 0.95 | 194 436 | −0.09 % | 2/5 |
+| P_t11 | C006 | TAKE_TH 1.1 | 197 395 | +1.43 % | 4/5 |
+| Q06 | C006 | TAKE_TH 1.15 | 197 693 | +1.58 % | 3/5 |
+| Q07 | C006 | TAKE_TH 1.3 | 193 780 | −0.43 % | 1/5 |
+| Q08 / Q09 | C006 | fade 0.25 + TAKE_TH 1.05 / 1.15 | 194 930 / 195 899 | +0.16 / +0.66 % | 3/5, 4/5 |
+| B01 | B | fade 0.25 | 197 701 | +0.75 % | 4/5 |
+| **B02** | B | TAKE_TH 1.05 | **200 165** | **+2.00 %** | 4/5 |
+| B_t11 / B_t115 / B_t12 | B | TAKE_TH 1.1 / 1.15 / 1.2 | 199 668 / 199 381 / 196 515 | +1.75 / +1.60 / +0.14 % | 4/5, 3/5, 2/5 |
+| B03 | B | fade 0.25 + TAKE_TH 1.05 | 197 121 | +0.45 % | 3/5 |
+| H01 | H | fade 0.25 | 207 085 | +0.79 % | 4/5 |
+| **H02** | H | TAKE_TH 1.05 | **209 549** | **+1.99 %** | 4/5 |
+| H_t11 / H_t115 / H_t12 | H | TAKE_TH 1.1 / 1.15 / 1.2 | 209 052 / 208 765 / 205 847 | +1.75 / +1.61 / +0.19 % | 4/5, 3/5, 2/5 |
+| H03 | H | fade 0.25 + TAKE_TH 1.05 | 206 600 | +0.55 % | 3/5 |
+
+- **Calm TAKE_TH 1.05–1.15 je plató +1.4–2.0 % na všech třech bázích.** Od 1.2 zisk mizí, 0.95 je nula. Většinu dává fold 2 (+2.3–2.9k); fold 1 je vždy mírně záporný (−0.4…−1.1k). Hranici 2 % atakuje jen na bázích z lane B.
+- **Calm fade 0.15–0.25 je plató +0.6–0.8 %, 4–5/5 foldů, s nižší penalizací.** Pod prahem.
+- **Fade a TAKE_TH se nesčítají**, protože oba ubírají stejné calm takes podle krátkého momenta.
+- **H02 (209 549) je nejvyšší WF na runneru**, +7.7 % nad C006. 4.7 % z toho je ale jediný skok 2617 s z alarmu (H00), samotný TAKE_TH přidává +2.0 %.
+
+Verdikt: nic nepromuji. TAKE_TH 1.05 je nejsilnější nový kandidát (plató, 4/5), ale WF zisk +1.5–2 % je na hraně prahu a fold 1 je konzistentně záporný. Další krok: lokální kontrola obou polovin train (běží) a teprve potom případná registrace.
