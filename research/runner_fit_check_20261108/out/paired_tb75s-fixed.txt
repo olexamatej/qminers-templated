@@ -1,0 +1,9 @@
+Paired: 20261108T034600733595Z-2580c385902b − baseline 20261108T034516858541Z-7b3c86807cec
+Δ +552, t +0.17, 95% CI [-5721, +6825], detectable ≈ 6401
+SE by block length: 30s 3201, 60s 3174, 150s 2884 (largest is used)
+Blocks (30s): 75; positive share 36%; Δ without 3 largest |blocks| -1098; top-3 positive blocks = 621% of Δ
+Fold deltas: 1: -107, 2: -869, 3: -441, 4: -299, 5: +2268
+Regimes unavailable: build the quant pack: uv run python -m tools.profile_data
+Worst blocks: F2 [2190.001, 2219.001] s -776, F5 [3180.0, 3209.0] s -465, F1 [1740.001, 1769.001] s -317
+Best blocks: F5 [3390.0, 3419.0] s +2891, F4 [2910.0, 2939.0] s +311, F4 [2850.0, 2879.0] s +225
+Verdict: indistinguishable from noise at this sample size (|t| < 2). Changes smaller than ≈6401 cannot be resolved by train PnL; use a lower-variance diagnostic (python experiment.py explain) or a stronger mechanism.
