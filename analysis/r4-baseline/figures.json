@@ -1,0 +1,66 @@
+{
+  "renderer": "matplotlib 3.11.2",
+  "numpy": "2.5.4",
+  "pandas": "3.0.6",
+  "source": "tools/r4_report.py",
+  "figures": [
+    {
+      "name": "overview",
+      "caption": "PnL poch\u00e1z\u00ed z p\u0159esn\u00fdch ulo\u017een\u00fdch sekundov\u00fdch k\u0159ivek. Mid je posledn\u00ed zn\u00e1m\u00e1 callback kotace. Drawdown na t\u00e9to k\u0159ivce je 11 988; hust\u0161\u00ed mark-to-mid stopa odhaluje 12 517."
+    },
+    {
+      "name": "execution",
+      "caption": "Markout = sign \u00d7 (budouc\u00ed pozorovan\u00fd mid \u2212 fill price), v\u00e1\u017een\u00fd loty; nejde o realizovan\u00e9 PnL. Horizonty za koncem stopy jsou vylou\u010deny. Panely pou\u017e\u00edvaj\u00ed dv\u011b r\u016fzn\u00e9 skupiny fill\u016f; unwind m\u00e1 jen 523 lot\u016f."
+    },
+    {
+      "name": "jumps-carry",
+      "caption": "Vlevo je aproximace pozice p\u0159ed timestampem \u00d7 zm\u011bna callback midu, nikoli p\u0159esn\u00fd \u00fa\u010detn\u00ed rozklad. Celkem 1 101 440 versus p\u0159esn\u00fd carry 1 059 516,50; rozd\u00edl vznik\u00e1 zejm\u00e9na intra-sweep a same-timestamp po\u0159ad\u00edm. Vpravo zelen\u00e1 znamen\u00e1 souhlas sm\u011bru pozice a \u010dist\u00e9ho posunu."
+    },
+    {
+      "name": "events-1",
+      "caption": "Detail ud\u00e1lost\u00ed 1: market mid, skute\u010dn\u00e9 filly, pozice a mark-to-mid equity. Ka\u017ed\u00fd panel za\u010d\u00edn\u00e1 2 s p\u0159ed ud\u00e1lost\u00ed; oran\u017eov\u00e1 \u010d\u00e1ra je prvn\u00ed callback krok \u22655 tick\u016f. \u0394 equity v obr\u00e1zku se m\u011b\u0159\u00ed od t\u22122s, tabulka pou\u017e\u00edv\u00e1 \u00b11s."
+    },
+    {
+      "name": "events-2",
+      "caption": "Detail ud\u00e1lost\u00ed 2: market mid, skute\u010dn\u00e9 filly, pozice a mark-to-mid equity. Ka\u017ed\u00fd panel za\u010d\u00edn\u00e1 2 s p\u0159ed ud\u00e1lost\u00ed; oran\u017eov\u00e1 \u010d\u00e1ra je prvn\u00ed callback krok \u22655 tick\u016f. \u0394 equity v obr\u00e1zku se m\u011b\u0159\u00ed od t\u22122s, tabulka pou\u017e\u00edv\u00e1 \u00b11s."
+    },
+    {
+      "name": "events-3",
+      "caption": "Detail ud\u00e1lost\u00ed 3: market mid, skute\u010dn\u00e9 filly, pozice a mark-to-mid equity. Ka\u017ed\u00fd panel za\u010d\u00edn\u00e1 2 s p\u0159ed ud\u00e1lost\u00ed; oran\u017eov\u00e1 \u010d\u00e1ra je prvn\u00ed callback krok \u22655 tick\u016f. \u0394 equity v obr\u00e1zku se m\u011b\u0159\u00ed od t\u22122s, tabulka pou\u017e\u00edv\u00e1 \u00b11s."
+    },
+    {
+      "name": "events-4",
+      "caption": "Detail ud\u00e1lost\u00ed 4: market mid, skute\u010dn\u00e9 filly, pozice a mark-to-mid equity. Ka\u017ed\u00fd panel za\u010d\u00edn\u00e1 2 s p\u0159ed ud\u00e1lost\u00ed; oran\u017eov\u00e1 \u010d\u00e1ra je prvn\u00ed callback krok \u22655 tick\u016f. \u0394 equity v obr\u00e1zku se m\u011b\u0159\u00ed od t\u22122s, tabulka pou\u017e\u00edv\u00e1 \u00b11s."
+    },
+    {
+      "name": "rider",
+      "caption": "Srovn\u00e1n\u00ed p\u0159esn\u00fdch ulo\u017een\u00fdch sekundov\u00fdch PnL k\u0159ivek. Okna 1365\u20131395, 2142\u20132172 a 4982\u20135012 s vysv\u011btluj\u00ed 34 186 z 34 258 p\u0159\u00edr\u016fstku. Pr\u016fb\u011bh fill\u016f rideru nen\u00ed k dispozici; detail panelu m\u00e1 sekundov\u00e9 rozli\u0161en\u00ed."
+    }
+  ],
+  "outputs": {
+    "jumps-carry.svg": "a0b3a05dd964507a1df9ab81f4761efaeaf04c0465d4dd925d8db873705c42b8",
+    "events-1.svg": "d28b5e2c910540c3f877fe226dc25d107b4be90f3931be09b38f6b51929ad274",
+    "rider.svg": "ac78f25bc66c99f6b0fa8bc36f08c3b15b62036fbbe5d8b6e640fc39c4933b3d",
+    "events-1.pdf": "43a6ab1ccb224711802b8447c164bb8b53e8551b292d1cab79c6ec9090918d3c",
+    "rider.png": "773f400e6ecc442afcd180e1cee43d726534b73f51d92c3057c9742cd7885306",
+    "events-2.svg": "f9bda6aa272310ada1261f8ac68ca196ac69cecd96740cf8bf7c8d4145061b49",
+    "rider.pdf": "05c460ab2277eedeee0c1805f2cba3b1f5bd0013ef94550b8a2699e42e3e881e",
+    "overview.png": "993d505fd99e0e1283e64dc42765e2d0a77a1d62021f2a9c20c67172bde8ba7b",
+    "execution.png": "279cefdf2ac561ddcf3bce7d0abf4568c41794e68ab2c0385db460b6210b8913",
+    "events-4.pdf": "7afff1d4ea19691ca8c0bae92b1a2e4d9f266a2362b1a67323c772b6e5d2a4fb",
+    "overview.pdf": "b4d9b8171de7f4da24ecdb3844cf020d7f466f672759ed8bb44f90865a8e3c0f",
+    "execution.pdf": "034f139ef494519b71af19b74dbe77c22c4b7838892f0bd2fd00b59450c5110d",
+    "events-3.png": "27093d5db7f28ae5e7546b94376fe8dbf50a190e485f4b6d7d07a5c32f8c18e9",
+    "events-3.pdf": "ccc75c6d71d77747645b2b207711ca85f0ffcf3572c71c0d6deacc4f0687aba8",
+    "events-2.png": "d185aeb25ee0c852574845c9a4c8e0cbe825bf48473d41d7882479ad1880228e",
+    "events-4.png": "82411175cbcf8d32cc89c19b0b6aefc8a7d082686a0c42a7d4b38f26e2f9437b",
+    "jumps-carry.pdf": "ee73df7f53028042a5da4cc300ee14e3a7fdedac08e05ee0ac06166d3d91f15b",
+    "overview.svg": "724e1ef220bd689a2295ec4f96147bdaf624f4656e9b25bd105e57e1b4a25b52",
+    "events-3.svg": "8f5bd86d614f43103045f8fbdb92d1977aea70d442fae336129ca7cdfea4a954",
+    "execution.svg": "619cb00c5ee2e9860edaab0782eacfe5d115d9538fb3e1cba73afacefd462a60",
+    "events-4.svg": "14dd20d0f0bb418e646ac4db1dd1b631f31d30b097e6646dcb5f4191ea7ddae1",
+    "jumps-carry.png": "cdee96fd881a52870aed351319413cb517f52db2b120eabb1302cc46422d75ac",
+    "events-1.png": "53ff68b7502e5267e86540d46bba969b422e866d093a1fc3ecf69cd389bdf1ae",
+    "events-2.pdf": "e7dc788977f7b4f86498bbf3a1f1ac1915fcfd05be4a9388e00037fdff0b8ed2"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "baseline",
+  "metrics": {
+    "fills": 7193,
+    "traded_volume": 873136,
+    "inventory": 100,
+    "cash": 141539.0,
+    "mark_price": 9554.0,
+    "breach_penalty": 695.2800000000001,
+    "pnl": 1096243.72,
+    "pnl_se": 45003.3185872266,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 100
+  },
+  "seconds": 140.38268472999334,
+  "first_timestamp_us": 5934,
+  "last_timestamp_us": 5999999361
+}
