@@ -1,6 +1,7 @@
 import type { Author } from './api'
 const number = new Intl.NumberFormat('cs-CZ', { maximumFractionDigits: 2 })
-const compact = new Intl.NumberFormat('cs-CZ', { maximumFractionDigits: 1, notation: 'compact' })
+// 4 significant digits so close PnLs (1,289 mil. vs 1,262 mil.) stay distinguishable.
+const compact = new Intl.NumberFormat('cs-CZ', { maximumSignificantDigits: 4, notation: 'compact' })
 
 export function fmt(value: number | null | undefined, opts: { signed?: boolean; digits?: number; compact?: boolean } = {}) {
   if (value === null || value === undefined || Number.isNaN(value)) return '—'
