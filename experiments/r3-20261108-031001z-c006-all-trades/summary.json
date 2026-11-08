@@ -1,10 +1,30 @@
 {
-  "status": "pending-adapter-deployment",
+  "status": "completed-local",
   "baseline_pnl": 194618.53,
   "baseline_run": "20261108T031423815536Z-404d56c2fecb",
   "corrected_status": "failed",
   "corrected_error": "attribution: olexamatej / gpt-6.1-sol / medium\nValueError: HB25 feature computation changed; update and verify its training adapter\n",
   "economic_delta": null,
   "paired_t": null,
-  "full_tape": "disabled by deployed remote, no validation/test replay"
+  "full_tape": "disabled by deployed remote, no validation/test replay",
+  "local": {
+    "baseline": "20261108T031944781182Z-23a087ceb9b8",
+    "corrected": "20261108T032230344895Z-99406cc293d3",
+    "baseline_pnl": 194618.53,
+    "corrected_pnl": 194797.53,
+    "delta_pnl": 179.0,
+    "delta_pct": 0.0919747980832041,
+    "paired_t": 0.13877432166080406,
+    "ci95": [
+      -2349.1334169121906,
+      2707.1334169121906
+    ],
+    "baseline_penalty": 410.47,
+    "corrected_penalty": 460.46999999999997,
+    "baseline_max_fold_dd": 9220.0,
+    "corrected_max_fold_dd": 9220.0,
+    "wins": 2,
+    "remote_baseline_exact_fold_metrics_curve_hash_parity": true,
+    "screen_pass": false
+  }
 }

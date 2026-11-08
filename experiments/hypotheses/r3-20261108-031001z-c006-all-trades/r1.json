@@ -1,0 +1,13 @@
+{
+  "based_on_runs": [
+    "20261108T012151773227Z-f1053e496927"
+  ],
+  "change_reason": null,
+  "claim": "Ingesting market trades on incomplete books improves current C006 train WF PnL",
+  "created_utc": "2026-11-08T03:10:11.934369+00:00",
+  "id": "r3-20261108-031001z-c006-all-trades",
+  "parent": null,
+  "rationale": "Same ingestion correction as C003, no changes to residual feature policy",
+  "revision": 1,
+  "success_criterion": "Development screen fixed before measurement: {'min_gain_pct': 2.0, 'min_gain': 0.0, 'min_wins': None, 'max_penalty': None, 'max_drawdown': None, 'min_t': 2.0}; unset risk budgets use baseline values; paired block t >= min_t; unset min_wins adds no fold gate. No automatic promotion; disabled/control parity required."
+}
