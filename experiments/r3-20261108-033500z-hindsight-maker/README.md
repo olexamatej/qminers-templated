@@ -1,5 +1,19 @@
 # Round 3 hindsight maker/taker — target 2 million
 
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Kdo / model / reasoning effort: LufyCZ · gpt-6.1-sol · high. Zpětně doplněno v [attribution.json](../attribution.json): Current-session detection and manual phase request.json under experiments/r3-20261108-033500z-hindsight-maker.
+
+Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
+
+V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. PnL celkem je součet foldů, nikoli jejich průměr. PnL/min je popisná normalizace, nikoli extrapolace na celou pásku. Stejný plán sám nestačí: srovnatelnost zdrojů, prostředí a nastavení ověřuje `experiment.py compare`. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
+
 Member / model / reasoning effort: LufyCZ / gpt-6.1-sol / high (current session detection).
 Created: 2026-11-08 03:35 UTC. Branch: `experiments/r3-20261108-033500z-hindsight-maker`.
 Parent: [full-tape IOC search](../r3-20261108-024100z-full-hindsight/README.md), [existing maker/taker planner](../../max_gain.py), [historical maker displacement evidence](../r1-20261107-140335z-oracle-max-gain/README.md).
