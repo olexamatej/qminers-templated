@@ -1,0 +1,76 @@
+{
+  "protocol": "continuous-full-tape-fixed-weights-v1",
+  "started_at": "2026-11-08T07:18:47.990612+00:00",
+  "completed_at": "2026-11-08T07:24:06.247227+00:00",
+  "source_commit": "a5dae6fe98cd1c0fba9768eaf77dbd30e2324fdd",
+  "strategy": {
+    "path": "strategies/ctfv_jump_rider_t300.py",
+    "sha256": "33e1604070a7826144b7e0b11bc9475f012c172c9a53242f54ac6e7949dc6224",
+    "parent": {
+      "path": "strategies/baseline_ctfv.py",
+      "sha256": "14c26688cf974a48b4894db5f14d3687a6be1099f30f22d83bfea0ed47bf985d"
+    },
+    "change": "RIDE_TARGET 100 -> 300 and EXIT_GUARD=True (ported literally from jump_rider_v1, 95e35754e) on baseline_ctfv; everything else identical"
+  },
+  "dataset": {
+    "path": "data/round4_public.csv.gz",
+    "compressed_sha256": "a5417c3cffb0d102c5f04b916dce4197ef395901424ab76f7f7a9599f52e2a11",
+    "csv_sha256": "61c0b6d149e5e50806f1b09ba17fa69ac3e5d8d2cf884d6f11ce17b833af8a56",
+    "events": 2398520,
+    "first_time_s": "0.005934",
+    "last_time_s": "5999.999361",
+    "scope": "entire-public-dataset-is-train"
+  },
+  "replay": {
+    "accounts": 1,
+    "runs": 1,
+    "refit": false,
+    "splits": false,
+    "logs": false,
+    "python": "3.13.15",
+    "backend": "simulator.simulator.ExchangeSimulator",
+    "command": [
+      "uv",
+      "run",
+      "python",
+      "evaluate.py",
+      "strategies/ctfv_jump_rider_t300.py",
+      "data/round4_public.csv",
+      "--output",
+      "logs/ctfv-jump-rider-t300-round4"
+    ],
+    "wall_seconds": 318.3,
+    "wall_note": "machine shared with other replays",
+    "latency_seconds": 0.005,
+    "max_position": 100,
+    "max_potential_position": 1000,
+    "position_breach_penalty_per_second": 10000.0
+  },
+  "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "xhigh"
+  },
+  "metrics": {
+    "fills": 7279,
+    "traded_volume": 852914,
+    "inventory": 100,
+    "cash": 216559.0,
+    "mark_price": 9554.0,
+    "breach_penalty": 12070.760000000007,
+    "pnl": 1159888.24,
+    "pnl_se": 62040.06581226357,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 100
+  },
+  "evidence": "main:sprint/r4/design/DESIGN.md, section \"Rozhodnut\u00ed A/B/M\"",
+  "checks": {
+    "exit_code": 0,
+    "unchanged_inputs": true,
+    "pnl_identity": true,
+    "final_curve_matches_result": true,
+    "curve_reaches_last_market_event": true
+  }
+}
