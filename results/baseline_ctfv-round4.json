@@ -1,0 +1,76 @@
+{
+  "protocol": "continuous-full-tape-fixed-weights-v1",
+  "started_at": "2026-11-08T06:57:12.659341+00:00",
+  "completed_at": "2026-11-08T07:01:26.659341+00:00",
+  "source_commit": "5528697deb086ecd1ff99b37fd3ae293c0c8b2ed",
+  "strategy": {
+    "path": "strategies/baseline_ctfv.py",
+    "sha256": "14c26688cf974a48b4894db5f14d3687a6be1099f30f22d83bfea0ed47bf985d",
+    "parent": {
+      "path": "strategies/baseline.py",
+      "sha256": "9a02addf106f326a2a93847ad778714fa33e34aece0450bbef4ce80b76a0233f"
+    },
+    "change": "CT_FV=1.0 (fv_signal added to the regular-state take signal) and TAKE_TH 0.85 -> 1.1758 (activity-matched); everything else identical"
+  },
+  "dataset": {
+    "path": "data/round4_public.csv.gz",
+    "compressed_sha256": "a5417c3cffb0d102c5f04b916dce4197ef395901424ab76f7f7a9599f52e2a11",
+    "csv_sha256": "61c0b6d149e5e50806f1b09ba17fa69ac3e5d8d2cf884d6f11ce17b833af8a56",
+    "events": 2398520,
+    "first_time_s": "0.005934",
+    "last_time_s": "5999.999361",
+    "scope": "entire-public-dataset-is-train"
+  },
+  "replay": {
+    "accounts": 1,
+    "runs": 1,
+    "refit": false,
+    "splits": false,
+    "logs": false,
+    "python": "3.13.15",
+    "backend": "simulator.simulator.ExchangeSimulator",
+    "command": [
+      "uv",
+      "run",
+      "python",
+      "evaluate.py",
+      "strategies/baseline_ctfv.py",
+      "data/round4_public.csv",
+      "--output",
+      "logs/baseline_ctfv-round4"
+    ],
+    "wall_seconds": 254.0,
+    "wall_note": "includes uv environment sync in a fresh worktree; machine shared with other replays",
+    "latency_seconds": 0.005,
+    "max_position": 100,
+    "max_potential_position": 1000,
+    "position_breach_penalty_per_second": 10000.0
+  },
+  "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "xhigh"
+  },
+  "metrics": {
+    "fills": 7232,
+    "traded_volume": 850372,
+    "inventory": 100,
+    "cash": 153586.0,
+    "mark_price": 9554.0,
+    "breach_penalty": 509.70000000000005,
+    "pnl": 1108476.3,
+    "pnl_se": 44959.9250604315,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 100
+  },
+  "evidence": "main:sprint/r4/design/DESIGN.md (R4 +12,233 vs baseline, 4/5 segments, paired t +2.82; R3 +11,313, t +2.92; sign-flip placebo -9.5%)",
+  "checks": {
+    "exit_code": 0,
+    "unchanged_inputs": true,
+    "pnl_identity": true,
+    "final_curve_matches_result": true,
+    "curve_reaches_last_market_event": true
+  }
+}
