@@ -1,0 +1,85 @@
+{
+  "protocol": "saved-full-train-observation-v1",
+  "name": "\u2605 R4 ARENA LEADER \u00b7 fair_value_rider_final (public 1,910,024)",
+  "experiment": "Round 4 \u00b7 Arena final",
+  "claim": "Current team leader on the hidden Arena R4 tape: public 1,910,024.17, isFinal. fair_value_rider (3a1fba15f) + ride direction fix + 90 ms ride timeout + VT_COOL_US 20 ms.",
+  "completed_at": "2026-11-08T08:38:00+00:00",
+  "source_commit": "main 5972ccda0 (sprint/r4/grind/final)",
+  "strategy": {
+    "path": "strategies/fair_value_rider_final.py",
+    "sha256": "a08a55df5eb079ef1b1653f61c03d5ab91fbff130bae7fae98cde6cda31c8933",
+    "parent": {
+      "path": "strategies/fair_value_rider.py",
+      "commit": "3a1fba15f"
+    },
+    "change": "Ride entry direction from the side that actually closed the spread (RIDE_CLOSE_K=0 logic), RIDE_TIMEOUT_US 150000->90000, VT_COOL_US 50000->20000; everything else identical."
+  },
+  "dataset": {
+    "path": "data/round4_public.csv.gz",
+    "compressed_sha256": "a5417c3cffb0d102c5f04b916dce4197ef395901424ab76f7f7a9599f52e2a11",
+    "csv_sha256": "61c0b6d149e5e50806f1b09ba17fa69ac3e5d8d2cf884d6f11ce17b833af8a56",
+    "events": 2398520,
+    "first_time_s": "0.005934",
+    "last_time_s": "5999.999361",
+    "scope": "entire-public-dataset-is-train"
+  },
+  "replay": {
+    "trader": "dev",
+    "trader_class": "FairValueRider",
+    "data_file": "data/round4.csv (byte-identical to round4_public.csv, csv sha256 61c0b6d1\u2026)",
+    "latency": 0.005,
+    "position_limit": 100,
+    "max_potential_position": 1000,
+    "position_breach_penalty_per_second": 10000.0,
+    "run_timestamp": "2026-11-08T08:33:42.709717",
+    "accounts": 1,
+    "splits": false,
+    "refit": false,
+    "backend": "simulator._engine_native"
+  },
+  "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+  },
+  "metrics": {
+    "fills": 8041,
+    "traded_volume": 922264,
+    "inventory": 100,
+    "cash": 332794.0,
+    "mark_price": 9554.0,
+    "breach_penalty": 11979.430000000006,
+    "pnl": 1276214.57,
+    "pnl_se": 93472.21060432386,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 100
+  },
+  "checks": {
+    "reached_last_market_event": true,
+    "final_curve_matches_result": true
+  },
+  "arena": {
+    "evaluation_id": "8d7d3434-c96a-401b-8b47-7a31ee47fc1b",
+    "type": "PUBLIC",
+    "status": "COMPLETED",
+    "score": 1910024.17,
+    "is_final": true,
+    "submitted_at": "2026-11-08T09:19:42Z",
+    "previous_final": {
+      "evaluation_id": "68cd9d40-0187-47a4-a1a7-c3dcac8c507a",
+      "file": "fair_value_rider.py",
+      "score": 1898001.53
+    }
+  },
+  "local_r3": {
+    "pnl": 615655,
+    "vs_parent": "+10,649"
+  },
+  "evidence": {
+    "source": "main:sprint/r4/grind/fast/runs/L1-vtc20/r4 and sprint/r4/grind/final/",
+    "curve_sha256": "a771a5e44a7ca8b6533467308de69286946c4af3234498224fa4d6238d72feb2",
+    "time_conversion": "elapsed_s + dataset.first_time_s; rounded to microseconds"
+  }
+}
