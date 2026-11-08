@@ -127,6 +127,22 @@ class StalePassiveExitTests(unittest.TestCase):
         self.assertEqual((result.pnl, p.cb_closed_cash, p.inv, p.cb_completed), (25, 25, 0, 1))
         self.assertEqual((p.cb_profit_cancels, p.cb_exits), (1, 0))
 
+    def test_frozen_defaults_reproduce_the_selected_parent(self):
+        from experiment_tools.store import digest, read_json
+        folder = DIRECTORY / 'frozen'
+        path = folder / 'stale_round_trip.py'
+        self.assertEqual(digest(path), read_json(folder / 'export.json')['export_sha256'])
+        frozen = load_strategy_from_file(path)
+        self.assertEqual((frozen.CB_ISOLATED, frozen.SP_ENABLED, frozen.SP_AGE_US), (1, 1, 100000))
+        self.assertEqual((frozen.QUOTE, frozen.TAKE_TH, frozen.SNIPE, frozen.IMPJ_K, frozen.HB_ON), (0, 0, 0, 0, 0))
+        if ExchangeSimulator.__module__ != 'simulator._engine_native':
+            self.skipTest('Native simulator is not built')
+        outcomes = []
+        parent = load_strategy_from_file(DIRECTORY / 'baseline.py', parameters={'CB_ISOLATED': 1})
+        for strategy in (parent, frozen):
+            result, trace, curve = run_tape(strategy, ['1.205,Cancel,missing,,,,', '1.211,Cancel,missing,,,,'])
+            outcomes.append((result.model_dump(), curve, trace['actions_sha256'], trace['private_sha256']))
+        self.assertEqual(outcomes[0], outcomes[1])
     def test_disabled_exactly_reproduces_ioc_parent(self):
         if ExchangeSimulator.__module__ != 'simulator._engine_native':
             self.skipTest('Native simulator is not built')
