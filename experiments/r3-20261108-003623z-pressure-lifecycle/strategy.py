@@ -208,8 +208,9 @@ class InsertFairMM(BaseStrategy):
                0.006655522161163602)
     INTERCEPT_HB = 0.03422616134086689
 
-    def __init__(self):
+    def __init__(self, PRESSURE_MODE=1):
         super().__init__()
+        self.PRESSURE_MODE = PRESSURE_MODE
         self.inv = 0
         self.pressure = PressureState(self.PRESSURE_MODE)
         self.orders = {}          # id -> [sign, price, remaining, state(0 sent,1 live,2 cancel sent), kind]

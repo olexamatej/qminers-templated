@@ -53,3 +53,5 @@ Not run. Decision: pending. Preserve every run and failed attempt; fill this sec
 | UTC | Member / model / effort | Attempt | Outcome |
 | --- | --- | --- | --- |
 | 2026-11-08 00:38 UTC | LufyCZ / gpt-6.1-sol / xhigh | Registered fixed budget and controls; inspected prior failure reports | Not run |
+
+Preflight notes: the initial full worktree exhausted disk before checks or measurement; sparse checkout recovered space without changing original data. The first four registered augmented configs remain unrun: the loader requires explicit optional constructor parameters, corrected before measurement; their replacement IDs end in `-v2`. No outcome-informed change.

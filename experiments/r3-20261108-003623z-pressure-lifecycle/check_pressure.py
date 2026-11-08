@@ -35,6 +35,9 @@ def check():
     source = Path(__file__).with_name('strategy.py')
     helper = Path(__file__).with_name('pressure_state.py').read_text().split('from collections import deque\n', 1)[1]
     assert helper in source.read_text()
+    for mode in range(4):
+        instance = load_strategy_from_file(source, parameters={'PRESSURE_MODE': mode})
+        assert instance.PRESSURE_MODE == instance.pressure.mode == mode
     s = load_strategy_from_file(source)
     sent = []
     s.send_order = lambda req: sent.append(req) or str(len(sent))
