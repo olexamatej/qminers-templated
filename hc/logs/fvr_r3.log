@@ -1,0 +1,4 @@
+done r3/fair_value_rider wall 141s cpu 141s slot 0
+FAIL fair_value_rider                   r3 d=    -6,078 (-1.01%) t=-0.74 h1=-5,393 h2=-685 segs+=2/5 top=None dpen=-1742 dfills=+620 cpu=141s x0.95 {}
+FAIL fair_value_rider                   r3 d=   -12,128 (-1.99%) t=-1.43 h1=-7,850 h2=-4,278 segs+=1/5 top=None dpen=-1692 dfills=+301 cpu=141s x0.84 {}
+FVR_DONE

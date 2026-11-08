@@ -1,0 +1,9 @@
+{
+ "base": "hc/v/Bc_base.py",
+ "base_sha256": "189b9fa253a3992d0b42eeda6242520c16bdd25b4ad65685dd753296a43629d9",
+ "overrides": {
+  "CHASE": "1",
+  "CHASE_TH": "0.5"
+ },
+ "sha256": "47d9c12616656cabf756cb154ffbb2c7ef1b35bcb2b1eda44f6b15410bed666d"
+}

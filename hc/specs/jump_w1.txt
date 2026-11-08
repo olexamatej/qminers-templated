@@ -1,0 +1,5 @@
+# JUMP lane wave 1 (pre-registered 07:16 UTC, trimmed to 3 runs per lead update 07:14).
+# jump_off/jump_di10: base hc/v/jump_base.py (jump_off must be d=0). jump_imp: param-only on strategies/baseline.py.
+jump_off
+jump_di10
+jump_imp

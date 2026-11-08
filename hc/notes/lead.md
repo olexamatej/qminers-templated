@@ -22,3 +22,29 @@ Lead: Dominik Huml session · `claude-opus-5-5` · xhigh. Base `strategies/basel
 
 ## Round B rule (manager, approved by Dominik)
 Base chosen by Dominik and the design thread (A = baseline_ctfv, or B/M = + rider oversize + EXIT_GUARD). Add only components with R4 t ≥ 2 and R3 Δ ≥ −0.5 %: currently `VT_COOL_US=20_000` and `FAIR_K=0.3`. Freeze 09:30 UTC. No Arena submission without Dominik's explicit OK.
+
+## Round B (07:45–07:55 UTC) — base B = `strategies/ctfv_jump_rider_t1000.py` (Dominik's choice; sha256 fe9c37a1…)
+References: R4 1,228,398.69 (design-thread run, copied), R3 603,504.46. All deltas paired against `B_off` (byte copy of the base).
+
+| variant | R4 Δ | R4 t | R4 segs+ | R3 Δ | R3 t | R3 segs+ | dPenalty R4 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| B_off (parity vs base run) | 0.00 | – | – | ref | – | – | 0 |
+| B_vtc20 `VT_COOL_US=20_000` | +3,126 | 2.53 | 5/5 | +3,401 | 2.60 | 5/5 | 0 |
+| B_fk03 `FAIR_K=0.3` | +3,278 | 1.73 | 4/5 | +2,649 | 1.83 | 5/5 | +150 |
+| **B_both** VT_COOL + FAIR_K | **+6,551** | **3.00** | 5/5 | **+6,050** | **3.12** | 5/5 | +150 |
+| B_chase_off (parity, CHASE ported as flag on B) | 0.00 | – | – | – | – | – | 0 |
+| B_chase `CHASE=1, CHASE_TH=0.5` | +2,774 | 2.11 | 4/5 | +3,627 | 2.30 | 5/5 | 0 |
+| B_all VT_COOL + FAIR_K + CHASE | +6,583 | 2.96 | 5/5 | +6,740 | 3.22 | 5/5 | +100 |
+| B_all vs B_both (CHASE increment) | +32 | 0.09 | 4/5 | +690 | 0.96 | 4/5 | −50 |
+
+- JUMP lane delivered no qualifying fix (`RIDE_OWNFILL` 9/14 decisive vs 16/18 for the current rider); `jumpB_on` was stopped unmeasured to free slots.
+- CPU ratios are unreliable under load (the B_chase_off control reads x1.09; R3 rows up to x1.34) and are not used for the decision.
+- Slot incident: killing `flock` holders left their `sleep` children holding the locks, so round B ran on one slot for ~15 min (07:31–07:47); fixed by killing the `sleep 9000` children.
+
+**Winner: B_both** → `strategies/ctfv_jump_rider_t1000_vtc20_fk03.py` (byte copy of `hc/v/B_both.py`, sha256 bb83b673…). Both components met the round-B rule as registered (VT_COOL R4 t 2.46/2.53, R3 +0.65 %/+0.56 %; FAIR_K screened at R4 t 2.02 with R3 guard +0.48 %, Dominik's explicit inclusion condition); the combination is PASS on both tapes. CHASE is excluded: it is the same effect as VT_COOL (block corr 0.94 on the baseline) and adds +32 (t 0.09) on R4 over B_both, so it would add new code without a measurable gain. Expected size: +0.5 % on R4, +1.0 % on R3 — small, consistent, not a regime bet.
+
+## Post-freeze check: Matyas's `fair_value_rider` (remote f77774722, 08:00 UTC)
+Measured unchanged from its saved R4 curve (no rerun) and one R3 run through the harness.
+- R4 (in-sample: its order-placement forecast and the retuned EDGE_INC/EDGE_RED/TAKE_TH were fitted on the full R4 tape per its docstring): 1,264,598.70; vs B_both +29,649 (t 3.27, 5/5 segs); vs B_off +36,200 (t 4.03).
+- R3 (out-of-sample): 597,426.01; vs B_both −12,128 (t −1.43, 1/5 segs); vs B_off −6,078 (t −0.74, 2/5); vs baseline −1,246.
+- Reading: fails the round-B R3 guard (≥ −0.5 % vs B_off). Its R4 edge cannot be separated from in-sample fit without a split-half refit (fit 0–3000 s, test 3000–6000 s). The frozen candidate stays B_both unless that check shows the gain out of sample.
