@@ -5,7 +5,7 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: Dominik Huml · claude-opus-5-5 · high.
+Kdo / model / reasoning effort: Dominik Huml · claude-opus-5-5 · high; Padias · claude-opus-5-5 · high.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
@@ -21,6 +21,7 @@ Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou
 | [20261108T010409476628Z-7e63ab1671eb](../runs/20261108T010409476628Z-7e63ab1671eb/outcome.json) | r3-20261108-005800z-r2regime-transfer-C005 | Dominik Huml · claude-opus-5-5 · high | 1021586b / train | Dokončeno | 215315 | 9624 | 300 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 43063 | 5741.74 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 26400.0; F2: 41075.0; F3: 71505.0; F4: 29836.0; F5: 46499.0 |
 | [20261108T012151773227Z-f1053e496927](../runs/20261108T012151773227Z-f1053e496927/outcome.json) | r3-20261108-005800z-r2regime-transfer-C006 | Dominik Huml · claude-opus-5-5 · high | 1021586b / train | Dokončeno | 221018 | 9212 | 665.44 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 44203.5 | 5893.8 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 27643.53; F2: 44552.0; F3: 74093.0; F4: 28172.03; F5: 46557.0 |
 | [20261108T012154912631Z-9f29bc71cb7b](../runs/20261108T012154912631Z-9f29bc71cb7b/outcome.json) | r3-20261108-005800z-r2regime-transfer-C007 | Dominik Huml · claude-opus-5-5 · high | 1021586b / train | Dokončeno | 219582 | 9654 | 300 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 43916.4 | 5855.52 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 28205.0; F2: 43079.0; F3: 72361.0; F4: 27994.0; F5: 47943.0 |
+| [20261108T020825448733Z-1c651cc70d69](../runs/20261108T020825448733Z-1c651cc70d69/outcome.json) | r3-20261108-005800z-r2regime-transfer-C008 | Padias · claude-opus-5-5 · high | 1021586b / train | Dokončeno | 230187 | 3377 | 665.44 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 46037.3 | 6138.31 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 27713.53; F2: 44522.0; F3: 83243.0; F4: 28151.03; F5: 46557.0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. PnL celkem je součet foldů, nikoli jejich průměr. PnL/min je popisná normalizace, nikoli extrapolace na celou pásku. Stejný plán sám nestačí: srovnatelnost zdrojů, prostředí a nastavení ověřuje `experiment.py compare`. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
