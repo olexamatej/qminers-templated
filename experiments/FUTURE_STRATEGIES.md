@@ -22,6 +22,12 @@ number does not replace an entry's explanation; preserve and link original evide
   buy from -100 closes 100 short and opens 100 long. This does not establish that a
   closing-only restriction is profitable: the R3 implementation failed its screen.
 
+- **[Do not equate fill markout with incremental policy profit](decisions/fill-markout-is-not-policy-profit.md).**
+  A learned opening gate improved its selected opening-fill markout (.8504→.8745
+  ticks/lot) while losing 2468 total PnL. Actual fill prices already include the
+  entry spread; do not subtract it twice. Exit costs and inventory effects still
+  require whole-policy evaluation.
+
 ## Signal-to-action design — lessons from Round 3 train
 
 Evidence: [pressure lifecycle test](r3-20261108-003623z-pressure-lifecycle/README.md)
