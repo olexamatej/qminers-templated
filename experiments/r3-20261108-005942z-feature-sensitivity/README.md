@@ -37,3 +37,5 @@ Not run. Preserve results in central runner records and refresh generated catalo
 | UTC | Member / model / effort | Attempt | Outcome |
 | --- | --- | --- | --- |
 | 2026-11-08T01:03:23.823669+00:00 | LufyCZ / gpt-6.1-sol / xhigh | Registered 92-evaluation one-factor plan | Not run |
+
+Preflight: a new --no-checkout worktree initially had no populated index; a failed setup command created an empty-tree checkpoint on this isolated branch. The parent tree was restored in a following commit before any measurements; main was unaffected and history was preserved. A hand-calculated microprice fixture was corrected from 0.5 to 0.375 for its two-event mean, before source/configuration freezing.
