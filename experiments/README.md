@@ -234,7 +234,7 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [opening maker action value (predictive gate)](r3-20261108-033000z-M01-maker-value/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [whole-policy opening maker selector economics](r3-20261108-034000z-M03-maker-economics/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | olexamatej · gpt-6.1-sol · high | 6 |
 | [r3-20261108-035800z-c003-dir-hb25-shrinkage](r3-20261108-035800z-c003-dir-hb25-shrinkage/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | olexamatej · gemini-4-argon · high | 6 |
-| [r3-20261108-041700z-c003-dir-f10s-plus-deep](r3-20261108-041700z-c003-dir-f10s-plus-deep/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | olexamatej · gemini-4-argon · high | 2 |
+| [r3-20261108-041700z-c003-dir-f10s-plus-deep](r3-20261108-041700z-c003-dir-f10s-plus-deep/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | olexamatej · gemini-4-argon · high | 6 |
 | [C006 historical R2 + R3 HB25 refit](r3-20261108-043000z-c006-r2r3/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | olexamatej · gpt-6.1-sol · medium | 4 |
 | [provenance bridge](upload/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 1 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
