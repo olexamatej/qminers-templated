@@ -120,3 +120,41 @@ suggestion 1 on C003 with five-fold expanding walk-forward. **Archived.**
     churn, C003 is positioned with the jump in 15/15 cases; with churn, in 4/10.
   - Scripts: `fold_replay.py`, `fold_diff.py`, `episode.py`, `jumps.py`, `jump_stats.py`, `prechurn.py`,
     `wide_spread.py`.
+
+## Who is "the bot"? Participant-class inventories (exploratory, 2026-11-08)
+
+Every R3 train trade is an IOC taker against a resting LIMIT maker. I treated each order class as one participant
+and tracked its inventory, cash and PnL from its own tape fills (`scripts/bot_inventory.py`, `scripts/bot_flow.py`;
+`results/bot_inventory.txt`, `results/bot_flow.txt`). PnL is marked at the final mid, in ticks.
+
+| Class | Orders | Lots traded | Inventory range | PnL / lot | Same-second corr with Δmid |
+| --- | ---: | ---: | --- | ---: | ---: |
+| IOC large (> 60 lots) | 16,530 | 3.83M | −134k … +5k (ends −126k) | **+3.20** | +0.49 |
+| IOC small (≤ 60) | 16,769 | 0.41M | −2.5k … +3.8k | −0.02 | +0.24 |
+| LIMIT join touch | 299,681 | 2.41M | −4k … +53k | −2.46 | −0.18 |
+| LIMIT 1–2 behind | 295,484 | 1.10M | −3k … +52k | −1.78 | −0.43 |
+| LIMIT 3–19 behind | 86,396 | 0.37M | −4k … +36k | −7.35 | −0.61 |
+| LIMIT improve touch | 4,230 | 0.10M | −1k … +12k | −9.45 | +0.08 |
+| LIMIT trap-refill (vacated ≤ 50 ms) | 17,475 | 0.25M | −2k … +8k | −3.50 | +0.17 |
+| LIMIT deep ≥ 20 (hidden jump inserts) | 61 | 1.6k | −1.2k … +0.1k | **+118.9** | −0.44 |
+
+- **No inventory-managed bot.** No class has a bounded or mean-reverting inventory: half-lives are 10–50 minutes, and
+  the maker classes simply accumulate the opposite of the large-IOC flow. There is no position limit or quote skew to
+  read or exploit.
+- **The trap-refill orders are not predatory.** They lose 3.5 ticks/lot in the tape, run over by later large IOCs,
+  like every other passive class. They are ordinary liquidity re-entering after a level is cleared. They hurt us only
+  when our quote is still in front.
+- **The only winners** are the large IOCs (+3.2 ticks/lot, net sellers into the hour's 360-tick decline) and the 61
+  hidden far inserts (+119 ticks/lot: the new price posted just before a jump).
+- **Large-IOC flow has a one-second lead, nothing longer:**
+  - correlation with the next second's mid change +0.15, with the next 10 s −0.02;
+  - in the 5 s before the 26 jumps, its net flow was on the jump side 14 times and against it 12 times;
+  - small IOCs: 11 with, 15 against.
+  - Nobody's inventory positions ahead of jumps. Jumps look exogenous, announced only by the hidden far inserts
+    (rule 1 of [FUTURE_STRATEGIES](../../experiments/FUTURE_STRATEGIES.md)).
+- The one-second lead of large-IOC flow is already what C003's flow features (`f100`, `f1s`) use. A strategy can see
+  only executed size per taker ID; the residual size of an IOC is hidden.
+
+Follow-up experiment: [r3-20261108-014200z-spread-position-lock](../../experiments/r3-20261108-014200z-spread-position-lock/README.md).
+It froze C003's position while the spread was ≥ 4–5 ticks. **Archived**: −25.6k, against −2.9k for the 10 s-late
+placebo. The position had already flipped 2–3 s before the spread blew out.
