@@ -1,0 +1,31 @@
+{
+  "cache": {
+    "fits": [
+      {
+        "status": "not-required"
+      },
+      {
+        "status": "not-required"
+      },
+      {
+        "status": "not-required"
+      },
+      {
+        "status": "not-required"
+      },
+      {
+        "status": "not-required"
+      }
+    ],
+    "native": {
+      "status": "managed-by-build-native"
+    }
+  },
+  "fold_workers": 5,
+  "seconds": {
+    "backend": 1.6201018008869141,
+    "fit": 0.11020073294639587,
+    "folds_wall": 14.256606501992792,
+    "replay": 65.80083401990123
+  }
+}

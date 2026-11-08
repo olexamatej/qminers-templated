@@ -1,0 +1,11 @@
+{
+  "based_on_runs": [],
+  "change_reason": null,
+  "claim": "Prázdná starter strategie musí na všech třech zamknutých blocích skončit bez obchodů s cash, inventory, penalty a PnL rovnými nule.",
+  "created_utc": "2026-11-07T11:32:04.436765+00:00",
+  "id": "r0-20261107-112900z-tracker-smoke",
+  "parent": null,
+  "rationale": "Kontrola propojení registrace, uloženého kódu, chronologického replaye a účetní evidence. Bez tvrzení o tržní výhodě. Parent: původní TemplateStrategy, commit 7fceba2.",
+  "revision": 1,
+  "success_criterion": "Všechny tři běhy completed; cash=inventory=breach_penalty=pnl=own_fill_events=0; parent řetězec train→validation→check, stejné hashe kandidáta a dat."
+}

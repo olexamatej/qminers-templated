@@ -1,0 +1,154 @@
+{
+  "checked_utc": "2026-11-07T22:50:52.629705+00:00",
+  "round": {
+    "id": "a717d948-0703-4a36-b0ce-c6c6b1660da6",
+    "startAt": "2026-11-07T18:15:00.000Z",
+    "submissionDeadline": "2026-11-07T23:15:00.000Z",
+    "endAt": "2026-11-08T00:00:00.000Z",
+    "isSubmissionOpen": true,
+    "maxStrategyFileSizeBytes": 1048576,
+    "maxPublicSubmissions": 15,
+    "publicSubmissionCount": 6,
+    "hasSubmissionInProgress": false
+  },
+  "evaluations": [
+    {
+      "id": "49cc6b05-cc87-45f0-860d-9a6d85110e29",
+      "createdAt": "2026-11-07T22:47:57.657Z",
+      "roundId": "a717d948-0703-4a36-b0ce-c6c6b1660da6",
+      "status": "COMPLETED",
+      "score": 1165156,
+      "metrics": {
+        "fills": 21937,
+        "tradedVolume": 2236366,
+        "inventory": 100,
+        "cash": 117486,
+        "markPrice": 10480.2,
+        "breachPenalty": 349.99999999999994,
+        "pnlSe": 47492.129780807045,
+        "absInventoryQ50": 100,
+        "absInventoryQ68": 100,
+        "absInventoryQ95": 100,
+        "absInventoryQ997": 100
+      },
+      "type": "PUBLIC",
+      "isFinal": true,
+      "simulationDurationMs": 122443
+    },
+    {
+      "id": "a6461cfc-6f68-4ccc-bf1b-f4532a1b92ce",
+      "createdAt": "2026-11-07T22:45:17.357Z",
+      "roundId": "a717d948-0703-4a36-b0ce-c6c6b1660da6",
+      "status": "COMPLETED",
+      "score": 1155665.85,
+      "metrics": {
+        "fills": 22496,
+        "tradedVolume": 2375844,
+        "inventory": 100,
+        "cash": 109125,
+        "markPrice": 10480.2,
+        "breachPenalty": 1479.1499999999999,
+        "pnlSe": 46997.299289444236,
+        "absInventoryQ50": 100,
+        "absInventoryQ68": 100,
+        "absInventoryQ95": 100,
+        "absInventoryQ997": 100
+      },
+      "type": "PUBLIC",
+      "isFinal": false,
+      "simulationDurationMs": 120250
+    },
+    {
+      "id": "68c13492-d5e6-40fd-8073-434522200592",
+      "createdAt": "2026-11-07T22:42:57.465Z",
+      "roundId": "a717d948-0703-4a36-b0ce-c6c6b1660da6",
+      "status": "COMPLETED",
+      "score": 1151851.01,
+      "metrics": {
+        "fills": 20980,
+        "tradedVolume": 2232444,
+        "inventory": 100,
+        "cash": 105061,
+        "markPrice": 10480.2,
+        "breachPenalty": 1229.9900000000002,
+        "pnlSe": 48334.84030499847,
+        "absInventoryQ50": 100,
+        "absInventoryQ68": 100,
+        "absInventoryQ95": 100,
+        "absInventoryQ997": 100
+      },
+      "type": "PUBLIC",
+      "isFinal": false,
+      "simulationDurationMs": 124722
+    },
+    {
+      "id": "e073c29c-c2e1-42b1-a7ab-9befb587ae9e",
+      "createdAt": "2026-11-07T21:58:05.061Z",
+      "roundId": "a717d948-0703-4a36-b0ce-c6c6b1660da6",
+      "status": "COMPLETED",
+      "score": 1152577.58,
+      "metrics": {
+        "fills": 24030,
+        "tradedVolume": 2509416,
+        "inventory": 100,
+        "cash": 106147,
+        "markPrice": 10480.2,
+        "breachPenalty": 1589.4199999999996,
+        "pnlSe": 46992.4630013681,
+        "absInventoryQ50": 100,
+        "absInventoryQ68": 100,
+        "absInventoryQ95": 100,
+        "absInventoryQ997": 100
+      },
+      "type": "PUBLIC",
+      "isFinal": false,
+      "simulationDurationMs": 119534
+    },
+    {
+      "id": "175d5a58-6e7b-48dd-bab4-d80b95b9c872",
+      "createdAt": "2026-11-07T21:18:24.536Z",
+      "roundId": "a717d948-0703-4a36-b0ce-c6c6b1660da6",
+      "status": "COMPLETED",
+      "score": 1084249.58,
+      "metrics": {
+        "fills": 23939,
+        "tradedVolume": 2484170,
+        "inventory": 100,
+        "cash": 37819,
+        "markPrice": 10480.2,
+        "breachPenalty": 1589.4199999999996,
+        "pnlSe": 49968.59163189692,
+        "absInventoryQ50": 100,
+        "absInventoryQ68": 100,
+        "absInventoryQ95": 100,
+        "absInventoryQ997": 100
+      },
+      "type": "PUBLIC",
+      "isFinal": false,
+      "simulationDurationMs": 119425
+    },
+    {
+      "id": "f5704c4d-7a3a-4c31-8544-e537cc25ab52",
+      "createdAt": "2026-11-07T20:42:35.887Z",
+      "roundId": "a717d948-0703-4a36-b0ce-c6c6b1660da6",
+      "status": "COMPLETED",
+      "score": 259300.62,
+      "metrics": {
+        "fills": 13492,
+        "tradedVolume": 1512342,
+        "inventory": 100,
+        "cash": -786213,
+        "markPrice": 10480.2,
+        "breachPenalty": 2506.3799999999997,
+        "pnlSe": 53898.373464677505,
+        "absInventoryQ50": 100,
+        "absInventoryQ68": 100,
+        "absInventoryQ95": 100,
+        "absInventoryQ997": 100
+      },
+      "type": "PUBLIC",
+      "isFinal": false,
+      "simulationDurationMs": 103895
+    }
+  ]
+}

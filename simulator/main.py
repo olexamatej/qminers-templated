@@ -20,7 +20,7 @@ MAX_POTENTIAL_POSITION = 1000
 POSITION_BREACH_PENALTY_PER_SECOND = 10_000.0
 
 
-def load_strategy_from_file(file_path: str | Path) -> BaseStrategy:
+def load_strategy_from_file(file_path: str | Path, *, parameters: dict[str, object] | None = None) -> BaseStrategy:
     """Import a Python file and return an instance of the `BaseStrategy` subclass it defines.
 
     `dir()` is sorted, so with several subclasses the alphabetically first one is used.
@@ -40,7 +40,7 @@ def load_strategy_from_file(file_path: str | Path) -> BaseStrategy:
     for name in dir(module):
         candidate = getattr(module, name)
         if isinstance(candidate, type) and issubclass(candidate, BaseStrategy) and candidate is not BaseStrategy:
-            return candidate()
+            return candidate(**(parameters or {}))
 
     raise ValueError(
         f'No BaseStrategy subclass found in {path}. Please define a class that inherits from BaseStrategy.'

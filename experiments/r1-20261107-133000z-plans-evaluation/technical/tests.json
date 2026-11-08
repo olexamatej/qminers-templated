@@ -1,0 +1,738 @@
+[
+  {
+    "suite": "tests",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 21.868050455115736
+  },
+  {
+    "suite": "finalization_tools",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "finalization_tools",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.18324377574026585
+  },
+  {
+    "suite": "experiments/r0-20261107-114016z-order-lifecycle",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r0-20261107-114016z-order-lifecycle",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.12040542811155319
+  },
+  {
+    "suite": "experiments/r0-20261107-114016z-validation-harness",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r0-20261107-114016z-validation-harness",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.7377332830801606
+  },
+  {
+    "suite": "experiments/r0-20261107-114338z-l1-ofi",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r0-20261107-114338z-l1-ofi",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.3633001549169421
+  },
+  {
+    "suite": "experiments/r0-20261107-114338z-market-trade-flow",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r0-20261107-114338z-market-trade-flow",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.3758936896920204
+  },
+  {
+    "suite": "experiments/r0-20261107-114338z-one-lot-passive",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r0-20261107-114338z-one-lot-passive",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.10692717041820288
+  },
+  {
+    "suite": "experiments/r0-20261107-114338z-qi-withdrawal",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r0-20261107-114338z-qi-withdrawal",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.16142091248184443
+  },
+  {
+    "suite": "experiments/r0-20261107-114421z-queue-conditioned-cancel",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r0-20261107-114421z-queue-conditioned-cancel",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.10296585690230131
+  },
+  {
+    "suite": "experiments/r0-20261107-114421z-queue-persistence",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r0-20261107-114421z-queue-persistence",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.0954794604331255
+  },
+  {
+    "suite": "experiments/r0-20261107-115523z-inventory-participation",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r0-20261107-115523z-inventory-participation",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.0991703113541007
+  },
+  {
+    "suite": "experiments/r0-20261107-115523z-inventory-price-skew",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r0-20261107-115523z-inventory-price-skew",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.09704177733510733
+  },
+  {
+    "suite": "experiments/r0-20261107-115523z-risk-ioc-valve",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r0-20261107-115523z-risk-ioc-valve",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.10060784593224525
+  },
+  {
+    "suite": "experiments/r0-20261107-115523z-size-robustness",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r0-20261107-115523z-size-robustness",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.09840346965938807
+  },
+  {
+    "suite": "experiments/r0-20261107-115622z-cost-gated-ioc",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r0-20261107-115622z-cost-gated-ioc",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.10343341995030642
+  },
+  {
+    "suite": "experiments/r0-20261107-123500z-glft-correctness-audit",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r0-20261107-123500z-glft-correctness-audit",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.09719017334282398
+  },
+  {
+    "suite": "experiments/r0-20261107-123500z-qas-alpha-price",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r0-20261107-123500z-qas-alpha-price",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.11007103137671947
+  },
+  {
+    "suite": "experiments/r0-20261107-123500z-qas-inventory-price",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r0-20261107-123500z-qas-inventory-price",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.10728833917528391
+  },
+  {
+    "suite": "experiments/r1-20261107-121500z-d03",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r1-20261107-121500z-d03",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.04342565219849348
+  },
+  {
+    "suite": "experiments/r1-20261107-121500z-d04",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r1-20261107-121500z-d04",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.04490915406495333
+  },
+  {
+    "suite": "experiments/r1-20261107-121500z-d05/tests",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r1-20261107-121500z-d05/tests",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 1,
+    "runtime_s": 0.035512715578079224
+  },
+  {
+    "suite": "experiments/r1-20261107-121500z-d06",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r1-20261107-121500z-d06",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.04103534575551748
+  },
+  {
+    "suite": "experiments/r1-20261107-121500z-d07",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r1-20261107-121500z-d07",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.036618199199438095
+  },
+  {
+    "suite": "experiments/r1-20261107-121500z-d08",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r1-20261107-121500z-d08",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.16254320461302996
+  },
+  {
+    "suite": "experiments/r1-20261107-121500z-r29",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r1-20261107-121500z-r29",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.03332139924168587
+  },
+  {
+    "suite": "experiments/r1-20261107-121500z-r30",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r1-20261107-121500z-r30",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.04353517387062311
+  },
+  {
+    "suite": "experiments/r1-20261107-121500z-r31",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r1-20261107-121500z-r31",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.15233789291232824
+  },
+  {
+    "suite": "experiments/r1-20261107-121500z-s09",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r1-20261107-121500z-s09",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.56160082295537
+  },
+  {
+    "suite": "experiments/r1-20261107-121500z-s10",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r1-20261107-121500z-s10",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.03890860266983509
+  },
+  {
+    "suite": "experiments/r1-20261107-121500z-s11",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r1-20261107-121500z-s11",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.44248872622847557
+  },
+  {
+    "suite": "experiments/r1-20261107-121500z-s12",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r1-20261107-121500z-s12",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.11572733893990517
+  },
+  {
+    "suite": "experiments/r1-20261107-121500z-s13",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r1-20261107-121500z-s13",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.29678074177354574
+  },
+  {
+    "suite": "experiments/r1-20261107-121500z-s14",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r1-20261107-121500z-s14",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.26815804839134216
+  },
+  {
+    "suite": "experiments/r1-20261107-121500z-s15",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r1-20261107-121500z-s15",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.1258508712053299
+  },
+  {
+    "suite": "experiments/r1-20261107-121500z-s16",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r1-20261107-121500z-s16",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.1285380693152547
+  },
+  {
+    "suite": "experiments/r1-20261107-121500z-t17",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r1-20261107-121500z-t17",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.12228281237185001
+  },
+  {
+    "suite": "experiments/r1-20261107-121500z-t18",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r1-20261107-121500z-t18",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.14194127451628447
+  },
+  {
+    "suite": "experiments/r1-20261107-121500z-t20",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r1-20261107-121500z-t20",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.15580001287162304
+  },
+  {
+    "suite": "experiments/r1-20261107-121500z-t21",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r1-20261107-121500z-t21",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.17768191173672676
+  },
+  {
+    "suite": "experiments/r1-20261107-121500z-t22",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r1-20261107-121500z-t22",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.7171446839347482
+  },
+  {
+    "suite": "experiments/r1-20261107-121500z-t23",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r1-20261107-121500z-t23",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.1678097415715456
+  },
+  {
+    "suite": "experiments/r1-20261107-121500z-t24",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r1-20261107-121500z-t24",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.16950679756700993
+  },
+  {
+    "suite": "experiments/r1-20261107-125300z-alpha-mm-combos",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r1-20261107-125300z-alpha-mm-combos",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.0359362568706274
+  },
+  {
+    "suite": "experiments/r1-20261107-125300z-ridge-mid-signal",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r1-20261107-125300z-ridge-mid-signal",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.033292374573647976
+  },
+  {
+    "suite": "experiments/r1-20261107-130600z-queue-mm/research",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r1-20261107-130600z-queue-mm/research",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.11013501696288586
+  },
+  {
+    "suite": "experiments/r1-20261107-131000z-modify-shrink-pull",
+    "command": [
+      "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/r1-20261107-131000z-modify-shrink-pull",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "runtime_s": 0.10125297028571367
+  }
+]

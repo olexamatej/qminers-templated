@@ -1,0 +1,12 @@
+Dataset 1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15; expanding-walk-forward-v1; train-only, reset account per fold.
+Baseline: 20261108T001041609363Z-408918c3879a. Historical single-window PnL is not comparable.
+
+| Candidate | Fit | Total PnL | Δ baseline | PnL/s | Worst fold | Penalty |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| r3-top-three-regime-ifj-joint6 | fixed | 165590 | +0 | 73.596 | 14569 | 500 |
+| r3-top-three-regime-ifj-joint5 | fixed | 163952 | -1638 | 72.868 | 13559 | 550 |
+| r3-top-three-ifj-filltox | fixed | 160363 | -5227.28 | 71.272 | 12202.7 | 452.28 |
+
+r3-top-three-regime-ifj-joint6 · Paired fold deltas: 1: +0, 2: +0, 3: +0, 4: +0, 5: +0
+r3-top-three-regime-ifj-joint5 · Paired fold deltas: 1: -1010, 2: -1844, 3: +90, 4: +847, 5: +279
+r3-top-three-ifj-filltox · Paired fold deltas: 1: -2366.28, 2: +2315, 3: -383, 4: -561, 5: -4232

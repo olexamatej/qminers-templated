@@ -1,0 +1,148 @@
+{
+  "provenance": "Padias / claude-opus-5-5 / none. User-authorized continuous full-tape replays (validation and test opened); evidence in full-tape/.",
+  "results": {
+    "r3-20261108-005800z-r2regime-transfer-C005": {
+      "dataset": "1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15",
+      "strategy_sha256": "214e57459dbfbf5beb71a16f247e852a15ac748808b21866c5753511b42f4264",
+      "params": {},
+      "seed": 0,
+      "pnl": 555821.76,
+      "source": "experiments/r3-20261108-005800z-r2regime-transfer/full-tape/r3-20261108-005800z-r2regime-transfer-C005.json",
+      "attribution": {
+        "member": "Padias",
+        "model": "claude-sonnet-5-5",
+        "reasoning_effort": "high"
+      }
+    },
+    "r3-20261108-005800z-r2regime-transfer-C004": {
+      "dataset": "1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15",
+      "strategy_sha256": "bc140719f8b9779f0bfced6387eae56db4abe9a14eb4854eaa15d3222f8ba8dc",
+      "params": {},
+      "seed": 0,
+      "pnl": 529674.76,
+      "source": "experiments/r3-20261108-005800z-r2regime-transfer/full-tape/r3-20261108-005800z-r2regime-transfer-C004.json",
+      "attribution": {
+        "member": "Padias",
+        "model": "claude-sonnet-5-5",
+        "reasoning_effort": "high"
+      }
+    },
+    "r3-20261108-005800z-r2regime-transfer-C003": {
+      "dataset": "1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15",
+      "strategy_sha256": "2fe9d821f94c0dbb29c629e8aeb227641a8e3e56a0d647f1578e5b4dbbdfc9ec",
+      "params": {},
+      "seed": 0,
+      "pnl": 546432.76,
+      "source": "experiments/r3-20261108-005800z-r2regime-transfer/full-tape/r3-20261108-005800z-r2regime-transfer-C003.json",
+      "attribution": {
+        "member": "Padias",
+        "model": "claude-sonnet-5-5",
+        "reasoning_effort": "high"
+      }
+    },
+    "r3-20261108-005800z-r2regime-transfer-C001": {
+      "dataset": "1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15",
+      "strategy_sha256": "f7c6ff4f4e1f581b2661e94c236028f19e66e5bd9f480fa4c613e8769f273e84",
+      "params": {},
+      "seed": 0,
+      "pnl": 508398.17,
+      "source": "experiments/r3-20261108-005800z-r2regime-transfer/full-tape/r3-20261108-005800z-r2regime-transfer-C001.json",
+      "attribution": {
+        "member": "Padias",
+        "model": "claude-sonnet-5-5",
+        "reasoning_effort": "high"
+      }
+    },
+    "r3-20261108-005800z-r2regime-transfer-C002": {
+      "dataset": "1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15",
+      "strategy_sha256": "0c92251f9e4a0ae0aaaf33eee1b64527fcbd590391c513cde3a3529f11839a9c",
+      "params": {},
+      "seed": 0,
+      "pnl": 548361.76,
+      "source": "experiments/r3-20261108-005800z-r2regime-transfer/full-tape/r3-20261108-005800z-r2regime-transfer-C002.json",
+      "attribution": {
+        "member": "Padias",
+        "model": "claude-sonnet-5-5",
+        "reasoning_effort": "high"
+      }
+    },
+    "r3-20261108-005800z-r2regime-transfer-C006": {
+      "dataset": "1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15",
+      "strategy_sha256": "daf1eb821594fc10f7b3f60cc5ff218de4be8df4359ae8acfec5ca8995e4ec55",
+      "params": {},
+      "seed": 0,
+      "pnl": 565994.56,
+      "source": "experiments/r3-20261108-005800z-r2regime-transfer/full-tape/r3-20261108-005800z-r2regime-transfer-C006.json",
+      "attribution": {
+        "member": "Padi142",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "high"
+      }
+    },
+    "r3-20261108-005800z-r2regime-transfer-C007": {
+      "dataset": "1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15",
+      "strategy_sha256": "73625a7e45f145a89b716140067d97ed8955a5c01bad94353e65260a5865c066",
+      "params": {},
+      "seed": 0,
+      "pnl": 547208.76,
+      "source": "experiments/r3-20261108-005800z-r2regime-transfer/full-tape/r3-20261108-005800z-r2regime-transfer-C007.json",
+      "attribution": {
+        "member": "Padi142",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "high"
+      }
+    },
+    "r3-20261108-005800z-r2regime-transfer-C008": {
+      "dataset": "1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15",
+      "strategy_sha256": "07536e25184fa527cbce246f5b70f1b1fbf8ef4a0d001c6f4b7084a1399c0f10",
+      "params": {},
+      "seed": 0,
+      "pnl": 582485.56,
+      "source": "experiments/r3-20261108-005800z-r2regime-transfer/full-tape/r3-20261108-005800z-r2regime-transfer-C008.json",
+      "attribution": {
+        "member": "Padias",
+        "model": "claude-opus-5-5",
+        "reasoning_effort": "high"
+      }
+    },
+    "r3-20261108-005800z-r2regime-transfer-C009": {
+      "dataset": "1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15",
+      "strategy_sha256": "b860113f09af48cb6511931c0819acf87af409403a70e30ad2935510f9487cd0",
+      "params": {},
+      "seed": 0,
+      "pnl": 555710.76,
+      "source": "experiments/r3-20261108-005800z-r2regime-transfer/full-tape/r3-20261108-005800z-r2regime-transfer-C009.json",
+      "attribution": {
+        "member": "Padias",
+        "model": "claude-opus-5-5",
+        "reasoning_effort": "none"
+      }
+    },
+    "r3-20261108-005800z-r2regime-transfer-C010": {
+      "dataset": "1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15",
+      "strategy_sha256": "af85d9b0fc79b083d7bd2f1539e70e0ccef10dc3bc279382bbf268cebc73d04a",
+      "params": {},
+      "seed": 0,
+      "pnl": 558236.76,
+      "source": "experiments/r3-20261108-005800z-r2regime-transfer/full-tape/r3-20261108-005800z-r2regime-transfer-C010.json",
+      "attribution": {
+        "member": "Padias",
+        "model": "claude-opus-5-5",
+        "reasoning_effort": "none"
+      }
+    },
+    "r3-20261108-005800z-r2regime-transfer-C012": {
+      "dataset": "1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15",
+      "strategy_sha256": "eae3c61c39b75c428506a2b8da70759567e49b86fff93737e8c2a55410f90e31",
+      "params": {},
+      "seed": 0,
+      "pnl": 582488.56,
+      "source": "experiments/r3-20261108-005800z-r2regime-transfer/full-tape/r3-20261108-005800z-r2regime-transfer-C012.json",
+      "attribution": {
+        "member": "Padias",
+        "model": "claude-opus-5-5",
+        "reasoning_effort": "none"
+      }
+    }
+  }
+}

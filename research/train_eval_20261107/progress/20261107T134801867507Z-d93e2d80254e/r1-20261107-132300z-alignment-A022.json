@@ -1,0 +1,104 @@
+{
+  "aliases": [
+    {
+      "hypothesis_revision": "r1-20261107-132300z-alignment-r1",
+      "kind": "standalone-strategy",
+      "label": "strategies/market_maker.py",
+      "original_strategy": "strategies/market_maker.py",
+      "params": {},
+      "recovered_from": "strategies/market_maker.py",
+      "seed": 0
+    }
+  ],
+  "candidate": "r1-20261107-132300z-alignment-A022",
+  "effective_params": {},
+  "outcome": {
+    "actual_end_us": 9599990128,
+    "backend": "simulator._engine_native",
+    "execution_config": {
+      "book_delta_log_path": "/home/dev/projects/personal/qminers-templated/logs/experiments/20261107T134843941802Z-4af45d5de6f7/book_deltas.csv",
+      "event_log_path": "/home/dev/projects/personal/qminers-templated/logs/experiments/20261107T134843941802Z-4af45d5de6f7/events.csv",
+      "max_position": 100,
+      "max_potential_position": 1000,
+      "min_log_level": "INFO",
+      "order_accept_delay_ms": 5,
+      "position_breach_penalty_per_second": 10000.0,
+      "progress_fd": 2,
+      "public_depth": 20,
+      "run_log_path": "/home/dev/projects/personal/qminers-templated/logs/experiments/20261107T134843941802Z-4af45d5de6f7/run.jsonl",
+      "show_progress": false,
+      "trade_log_path": "/home/dev/projects/personal/qminers-templated/logs/experiments/20261107T134843941802Z-4af45d5de6f7/trades.csv"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-11-07T13:49:02.118841+00:00",
+    "last_market_event_us": 9599990128,
+    "measured_events": 882283,
+    "metrics": {
+      "abs_inventory_q50": 37,
+      "abs_inventory_q68": 57,
+      "abs_inventory_q95": 95,
+      "abs_inventory_q997": 95,
+      "breach_penalty": 0.0,
+      "cash": 725559,
+      "closed_position_cycles": 2497,
+      "drawdown_sampled": 455.0,
+      "fills": 4344,
+      "inventory": -66,
+      "mark_price": 10004.0,
+      "own_fill_events": 6059,
+      "pnl": 65295.0,
+      "pnl_se": 3304.4799191824773,
+      "terminal_markout": -660264.0,
+      "traded_volume": 296582
+    },
+    "output_sha256": {
+      "book_deltas.csv": "678c76b73fe127fb75d7ae891be6f429048ee3c7bd9c7906a8cec294def0ff31",
+      "events.csv": "4dcb871b950851c7666057e6d283acf10e078fc5a53557c166af6e69d923a7c8",
+      "fills.csv": "9fc17d12206d2d15ded65a3fe8b6c64080636b7a24ec59c3e4db880f9ab25d8e",
+      "metadata.json": "0c9f40fe4e97db541a408068694158fb498fd1efa591b9f31ab2d181b7bb2484",
+      "pnl.csv": "b2f40274af0d6295a1c930f877e174d8addf377864ea1ea0d4be8a2b6bf213ef",
+      "result.json": "2e89d51d9c215691edffab8e53f70490e6d401d87a196c70878da2effff2123c",
+      "run.jsonl": "612855ef2fa84c95affbea892886a9343e6e0f65f876e38df809d1e2f343300a",
+      "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trades.csv": "509add9b29afcfa1d86252ef305212aa232fb363afa14454063537673fac6600",
+      "worker_result.json": "5b9e0b45c6c634d694641454e033900c5afecadd9d5e3112e0138130591476c6"
+    },
+    "runtime_seconds": 18.256760590011254,
+    "status": "completed",
+    "strategy_class": "MarketMakerStrategy"
+  },
+  "outcome_sha256": "657e73d62b5431bae919ddf840d7892c794a04b60f92c480a6b7e5b16595df91",
+  "params": {},
+  "pnl_per_traded_lot": 0.22015833732323606,
+  "request_sha256": "0151773b845040c48ae4224fa785f3cb2c6ad10a734d790f9aebd4f898fdcd8d",
+  "resolved_strategy_settings": {
+    "class_constants": {},
+    "dataclasses": {
+      "params": {
+        "edge": 0.25,
+        "flatten_above": 1000,
+        "flatten_to": 0,
+        "flow_halflife_s": 0.6,
+        "flow_skew": 0.0,
+        "hard_limit": 95,
+        "imbalance_weight": 0.0,
+        "inventory_skew": 0.01,
+        "level_step": 1,
+        "levels": 2,
+        "max_improve": 0,
+        "pull_imbalance": 1.0,
+        "quote_size": 95,
+        "regrow": false,
+        "requote_ticks": 1,
+        "shrink_imbalance": 1.0,
+        "shrink_to": 1,
+        "soft_limit": 80
+      }
+    },
+    "module_constants": {}
+  },
+  "run": "20261107T134843941802Z-4af45d5de6f7",
+  "status": "completed",
+  "train_run": "20261107T132958105785Z-860ffc2d38eb"
+}

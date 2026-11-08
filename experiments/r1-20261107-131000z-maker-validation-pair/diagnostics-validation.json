@@ -1,0 +1,26 @@
+{
+ "20261107T131215916157Z-ca3f34244fe9": {
+  "block_pnl_20min": [
+   43908.0,
+   44476.0
+  ],
+  "volume_lots": 528506,
+  "abs_inventory_at_fill_q95": 100,
+  "markout_ticks_per_lot": {
+   "1000ms": 0.1528,
+   "10000ms": 0.1649
+  }
+ },
+ "20261107T131215916157Z-8d575f266205": {
+  "block_pnl_20min": [
+   42722.0,
+   45401.0
+  ],
+  "volume_lots": 483182,
+  "abs_inventory_at_fill_q95": 100,
+  "markout_ticks_per_lot": {
+   "1000ms": 0.1717,
+   "10000ms": 0.1937
+  }
+ }
+}

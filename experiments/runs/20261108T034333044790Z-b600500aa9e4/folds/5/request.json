@@ -1,0 +1,18 @@
+{
+  "fit": "maker-value-v1",
+  "fold": {
+    "fold": 5,
+    "method": "expanding",
+    "training": [
+      [
+        1095,
+        3150000136
+      ]
+    ],
+    "validation": [
+      3150000136,
+      3600000000
+    ]
+  },
+  "parent": "20261108T034333044790Z-b600500aa9e4"
+}

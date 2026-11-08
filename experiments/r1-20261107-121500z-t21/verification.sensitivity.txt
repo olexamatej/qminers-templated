@@ -1,0 +1,70 @@
+exclude_buy_ties: baseline PASS; isolated mutant detected on intended behavioral assertion
+test_positive_negative_and_ties_at_fixed_zero (t21_checks.TouchImbalanceChecks.test_positive_negative_and_ties_at_fixed_zero) ...
+  test_positive_negative_and_ties_at_fixed_zero (t21_checks.TouchImbalanceChecks.test_positive_negative_and_ties_at_fixed_zero) (bid=2, ask=2) ... FAIL
+
+======================================================================
+FAIL: test_positive_negative_and_ties_at_fixed_zero (t21_checks.TouchImbalanceChecks.test_positive_negative_and_ties_at_fixed_zero) (bid=2, ask=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dev/.t3/worktrees/qminers-templated/t3-2ce2529d/experiments/r1-20261107-121500z-t21/test_strategy.py", line 164, in test_positive_negative_and_ties_at_fixed_zero
+    self.assertEqual([a[3] for a in actions], sides)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [<Side.SELL: 'A'>] != [<Side.BUY: 'B'>, <Side.SELL: 'A'>]
+
+First differing element 0:
+<Side.SELL: 'A'>
+<Side.BUY: 'B'>
+
+Second list contains 1 additional elements.
+First extra element 1:
+<Side.SELL: 'A'>
+
+- [<Side.SELL: 'A'>]
++ [<Side.BUY: 'B'>, <Side.SELL: 'A'>]
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (failures=1)
+
+exclude_buy_ties: restored PASS
+replace_pending_cancel: baseline PASS; isolated mutant detected on intended behavioral assertion
+test_pending_cancel_blocks_same_side_send_when_other_side_absent (t21_checks.TouchImbalanceChecks.test_pending_cancel_blocks_same_side_send_when_other_side_absent) ... FAIL
+
+======================================================================
+FAIL: test_pending_cancel_blocks_same_side_send_when_other_side_absent (t21_checks.TouchImbalanceChecks.test_pending_cancel_blocks_same_side_send_when_other_side_absent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dev/.t3/worktrees/qminers-templated/t3-2ce2529d/experiments/r1-20261107-121500z-t21/test_strategy.py", line 256, in test_pending_cancel_blocks_same_side_send_when_other_side_absent
+    _, _, actions, _, observations = self.run_fixture(rows, params={'refresh_us': 0})
+                                     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/.t3/worktrees/qminers-templated/t3-2ce2529d/experiments/r1-20261107-121500z-t21/test_strategy.py", line 110, in run_fixture
+    result = engine.run(path, start_us=start_us, end_us=end_us)
+  File "/home/dev/projects/personal/qminers-templated/simulator/simulator.py", line 816, in run
+    self._emit_public_snapshot()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/dev/projects/personal/qminers-templated/simulator/simulator.py", line 1290, in _emit_public_snapshot
+    self.strategy.on_order_book_change(snapshot, trades)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/dev/.t3/worktrees/qminers-templated/t3-2ce2529d/experiments/r1-20261107-121500z-t21/test_strategy.py", line 74, in record_public
+    on_public(snapshot, trades)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/tmp/t21-mutant-ms2i59mg/strategy.py", line 195, in on_order_book_change
+    order_id = self.core.submit(self, OrderRequest(
+        side=side, price=price, quantity=self.quantity, order_type=OrderType.LIMIT))
+  File "/tmp/t21-mutant-ms2i59mg/strategy.py", line 47, in submit
+    order_id = strategy.send_order(request)
+  File "/home/dev/.t3/worktrees/qminers-templated/t3-2ce2529d/experiments/r1-20261107-121500z-t21/test_strategy.py", line 54, in record_send
+    self.assertFalse(any(o.side == request.side for o in strategy.core.orders.values()),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     'must not replace a live or in-flight order')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : must not replace a live or in-flight order
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)
+
+replace_pending_cancel: restored PASS
+2/2 isolated faults detected; baseline/restored checks pass; source unchanged

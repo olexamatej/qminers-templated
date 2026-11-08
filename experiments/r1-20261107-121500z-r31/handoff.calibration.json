@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "experiment_id": "r1-20261107-121500z-r31",
+  "nodes": ["R31.measure"],
+  "assigned_worker": "event-stream1",
+  "phase_status": "T21 TRAIN calibration complete; R31 seed candidate replay not run",
+  "branch": "t3/calibrate-market-opportunities",
+  "source_commit": "e7d5bfb4d3eb90535624b9331e4e5ac68889d394",
+  "source_commit_role": "R31 standalone strategy implementation parent; source and strategy hash match handoff.prepare.json",
+  "calibration_source_commit": "79a77772e9f82cce51234c7366e5d0d755691d34",
+  "calibration_source_commit_role": "T21 actual TRAIN run request.git.head; frozen strategy and engine snapshot hashes verified",
+  "changed_paths": [
+    "experiments/r1-20261107-121500z-r31/calibration.py",
+    "experiments/r1-20261107-121500z-r31/calibration.csv",
+    "experiments/r1-20261107-121500z-r31/calibration.json",
+    "experiments/r1-20261107-121500z-r31/handoff.calibration.json"
+  ],
+  "dataset": {
+    "id": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+    "interval_us": {"start_inclusive": 8661, "end_exclusive": 7200000000},
+    "economic_suffix_read": false
+  },
+  "t21_run": {
+    "run_id": "20261107T125520781258Z-7582baa6c91c",
+    "candidate": "r1-20261107-121500z-t21-C001",
+    "status": "completed",
+    "exit_code": 0,
+    "measured_events": 2646627,
+    "last_market_event_us": 7199997241,
+    "source_strategy_sha256": "8e922472fe2321b30efcac673d1e51536cdccb2a3222dba2405d596dfae6021a",
+    "source_engine_sha256": "2510c1df8577ec5207e74b9dd4e3f89edf7c42e951cf1cbff9f0af3b8e5da422"
+  },
+  "calibration": {
+    "refresh_count": 69934,
+    "callback_count": 2646627,
+    "delta_rows_applied_at_callbacks": 2686224,
+    "opportunity_definition": "per-side valid positive market-only target on refresh, before live-order and capacity checks",
+    "eligible_definition": "both market touches valid; buy iff bid_qty >= ask_qty; sell iff bid_qty <= ask_qty",
+    "buy": {
+      "eligible_count": 34925,
+      "opportunity_count": 69930,
+      "missing_touch_count": 4,
+      "probability": 0.4994279994279994,
+      "probability_decimal": "0.49942799942799943"
+    },
+    "sell": {
+      "eligible_count": 35012,
+      "opportunity_count": 69924,
+      "missing_touch_count": 10,
+      "probability": 0.5007150620673875,
+      "probability_decimal": "0.50071506206738747"
+    }
+  },
+  "hashes": {
+    "inputs": {
+      "d02_events_gzip_sha256": "993464fa3d582e974cd194db91840723c2b724a67a3d05f2abac6ef0000416ec",
+      "t21_book_deltas_sha256": "68a289024dc0b9765ef0cc49b4e130b7cce4f3d4c27befafc3e6becce96f293b",
+      "t21_request_sha256": "cfe8c2ab48052e3c76c3dab93b3c4d32fd746d0fe1601eb7978d2949b207ee69",
+      "t21_outcome_sha256": "293292c5ecc7c21d0490d7efd3e6d91ba75300b8107e128f4d8d97006b3f3e3f"
+    },
+    "source": {
+      "t21_strategy_sha256": "8e922472fe2321b30efcac673d1e51536cdccb2a3222dba2405d596dfae6021a",
+      "t21_engine_sha256": "2510c1df8577ec5207e74b9dd4e3f89edf7c42e951cf1cbff9f0af3b8e5da422",
+      "calibration_script_sha256": "f9cfe50787453f3860d462660649c7361136ee64173ffa8f420aa3a6426df6ea"
+    },
+    "output": {
+      "calibration_csv_sha256": "1d1b897d507b9b410562b59d3063b7818be5b486044698f23a5de9acc6ad5457",
+      "calibration_json_sha256": "cea77e8748553ac1b752a8088bcfa0bdc17792f6e4f9716e1f654303cf52b7b3"
+    }
+  },
+  "artifact_schema": {
+    "calibration.json": "schema_version, interval and method, counts by side, exact eligible/opportunity probabilities, callback timestamp digest, input/source/output hashes, boundary assertions",
+    "calibration.csv": "side, refresh_count, opportunity_count, eligible_count, missing_touch_count, probability",
+    "handoff.calibration.json": "task identity, commits, changed paths, data/run provenance, calibration values, hashes, command/result, missing prerequisites and conclusion"
+  },
+  "verification_commands_results": [
+    {
+      "kind": "authorized TRAIN artifact extraction",
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python experiments/r1-20261107-121500z-r31/calibration.py --t21-run /home/dev/.t3/worktrees/qminers-templated/research-round1-dag-execution-20261107/experiments/runs/20261107T125520781258Z-7582baa6c91c --d02-events /home/dev/.t3/worktrees/qminers-templated/t3-b9b03309/logs/campaign/d02/train-v1/events.csv.gz",
+      "exit_code": 0,
+      "result": "calibrated; 2,646,627 callback timestamps streamed in row order; 2,686,224 deltas applied; all built-in artifact, range, order, nonnegative-book, refresh and denominator assertions passed",
+      "tests_or_replays_run": []
+    }
+  ],
+  "missing_prerequisites": [
+    "Coordinator registration and publication of R31 candidates for seeds 11, 23 and 47 using these same two probabilities",
+    "Coordinator authorization of the matched TRAIN seed runs and comparison against T21/T18/T17",
+    "No random-seed activity, ledger, penalty, PnL or fill outcomes were measured by this extraction"
+  ],
+  "conclusion": "Set shared R31 filter probabilities to buy=34925/69930=0.49942799942799943 and sell=35012/69924=0.50071506206738747. T21 refresh denominator totals 69,934; buy/sell missing touch counts are 4/10. These are train-derived eligibility rates, not evidence of realized randomized activity or economic performance.",
+  "limitations": [
+    "The frozen runner did not persist strategy counters; counts were reconstructed from the actual T21 book_deltas.csv and immutable D02 callback timestamps.",
+    "The extraction follows T21's market-only touch, full-side public window, 100,000 us refresh and sign-of-imbalance rule; it does not run the R31 strategy.",
+    "Eligibility matching does not establish realized quote time, sends, fills, inventory, penalty, PnL or seed comparability.",
+    "No synthetic fixture, test suite, strategy replay, candidate registration, validation, final, submission, push, network sharing or delegation was performed."
+  ],
+  "next_test": "After coordinator registration, run all three seeds 11/23/47 with these shared probabilities on authorized TRAIN and retain each full activity/ledger/penalty outcome against T21/T18/T17; do not select a seed by PnL."
+}

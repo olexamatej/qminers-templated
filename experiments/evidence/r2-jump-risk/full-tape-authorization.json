@@ -1,0 +1,19 @@
+{
+  "id": "full-public-r2-user-exception-20261107",
+  "source": "Explicit user message in the active jump-risk thread after initial train-only cycle",
+  "required_reporting": ["continuous full public R2 tape net PnL", "measured section and each reset walk-forward fold PnL plus aggregate"],
+  "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+  "authorized_full_interval_us": [67, 5999996014],
+  "optimization_protocol_unchanged": "five expanding folds inside locked train [67,3600000000), initial fraction 0.375, causal HB25 prefix refit",
+  "planned_full_replay_fit": {
+    "recipe": "hb25-ols-v1",
+    "fit_interval_us": [67, 3600000000],
+    "policy": "Freeze each policy with the same final R2-train fit, then replay the entire public tape using one continuous account.",
+    "fit_status": "not run; remote continuous mode unavailable",
+    "exposure": "The fitted prefix is in-sample, and the entire public tape is exposed development evidence. No independent holdout claim."
+  },
+  "competition_submission_authorized": false,
+  "remote_only_for_new_backtests": true,
+  "full_tape_status": "unavailable; existing HTTP API supports train expanding evaluation only",
+  "do_not_substitute": ["sum of reset folds", "extrapolation", "historical fixed R1-weight full-tape result"]
+}

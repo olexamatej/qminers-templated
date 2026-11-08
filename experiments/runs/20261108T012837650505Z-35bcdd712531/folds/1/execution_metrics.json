@@ -1,0 +1,88 @@
+{
+  "attribution_residual": -9.313225746154785e-10,
+  "groups": {
+    "maker_s1_cancel_inflight": {
+      "cash": -4432288.0,
+      "inventory": 439,
+      "markout_1s_lots": 575,
+      "markout_1s_per_lot": 0.9852173913043478,
+      "markout_1s_sum": 566.5,
+      "matches": 10,
+      "terminal_mark_pnl": 1576.8799999998882,
+      "volume": 575
+    },
+    "maker_s1_normal": {
+      "cash": -10481280.0,
+      "inventory": 1039,
+      "markout_1s_lots": 84835,
+      "markout_1s_per_lot": 0.21409795485353922,
+      "markout_1s_sum": 18163.0,
+      "matches": 1561,
+      "terminal_mark_pnl": 12536.88000000082,
+      "volume": 84855
+    },
+    "maker_s2_cancel_inflight": {
+      "cash": 131798.0,
+      "inventory": -13,
+      "markout_1s_lots": 149,
+      "markout_1s_per_lot": -0.9832214765100671,
+      "markout_1s_sum": -146.5,
+      "matches": 10,
+      "terminal_mark_pnl": 499.04000000000815,
+      "volume": 149
+    },
+    "maker_s2_normal": {
+      "cash": 15434521.0,
+      "inventory": -1528,
+      "markout_1s_lots": 3914,
+      "markout_1s_per_lot": -0.46895758814512006,
+      "markout_1s_sum": -1835.5,
+      "matches": 76,
+      "terminal_mark_pnl": 1843.2400000002235,
+      "volume": 3914
+    },
+    "maker_s3plus_cancel_inflight": {
+      "cash": 90964.0,
+      "inventory": -9,
+      "markout_1s_lots": 9,
+      "markout_1s_per_lot": -5.833333333333333,
+      "markout_1s_sum": -52.5,
+      "matches": 2,
+      "terminal_mark_pnl": 64.72000000000116,
+      "volume": 9
+    },
+    "maker_s3plus_normal": {
+      "cash": 280896.0,
+      "inventory": -28,
+      "markout_1s_lots": 28,
+      "markout_1s_per_lot": -67.5,
+      "markout_1s_sum": -1890.0,
+      "matches": 1,
+      "terminal_mark_pnl": -1901.7600000000093,
+      "volume": 28
+    }
+  },
+  "max_pending_marks": 41,
+  "own_fill_events": 1660,
+  "peak_rss_mib": 64.9921875,
+  "penalty_seconds": 0.005,
+  "requested_take_lots": 0,
+  "runtime_seconds": 9.425828466191888,
+  "strategy_stats": {
+    "hb_takes": 327,
+    "impj": 6,
+    "inv": -100,
+    "open": 0,
+    "snipes": 0,
+    "takes": 269,
+    "typ_a": 1.294,
+    "typ_b": -1.297,
+    "unwinds": 1
+  },
+  "take_filled_orders": 0,
+  "take_order_fill_rate": null,
+  "take_orders": 0,
+  "terminal_mid": 10098.5,
+  "terminal_sweep_cost": 142.00000000000728,
+  "unmarked_eof_lots": 20
+}

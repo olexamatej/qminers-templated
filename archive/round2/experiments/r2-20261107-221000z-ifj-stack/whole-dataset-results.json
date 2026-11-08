@@ -1,0 +1,52 @@
+{
+  "provenance": "Continuous full-tape replays by Padi142 / claude-sonnet-5-5 / high on 2026-11-07, requested by the user. Command: exchange-simulator --strategy <upload> --backtest round2.csv (decompressed data/round2.csv.gz, SHA-256 88ff641e...f9f4) --public-depth 20 --no-logs. jk2-fk07 is byte-identical to the strategy replayed in r2-20261107-220800z-ifj-jumpk2-fk07-remeasure (SHA-256 03a46317...), so that result is reused. Includes the explored [3600, 6000) window; development evidence, not a holdout score.",
+  "results": {
+    "r2-20261107-221000z-ifj-stack-jk2-fk07-cf": {
+      "dataset": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "strategy_sha256": "e565e9d8ccb16e92570a00191f70e2301bbae8c2a50e20b40652ef2eba538bd3",
+      "params": {},
+      "seed": 0,
+      "pnl": 468065.05,
+      "corroborating_replays": [
+        {
+          "source": "experiments/r2-20261107-222600z-leaderboard-top100/runs/dbadf3e61d7d44408517da5ff7b7fa8f/full/result.json",
+          "attribution": {
+            "member": "LufyCZ",
+            "model": "gpt-6.1-sol",
+            "reasoning_effort": "high"
+          }
+        }
+      ]
+    },
+    "r2-20261107-221000z-ifj-stack-jk2-fk07": {
+      "dataset": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "strategy_sha256": "03a46317e4158b23f84b2a0737db89d08252359d8e38191bdf4463c9ea6b0b0c",
+      "params": {},
+      "seed": 0,
+      "pnl": 481670.05,
+      "corroborating_replays": [
+        {
+          "source": "experiments/r2-20261107-222600z-leaderboard-top100/runs/2a87c563077e4cdcb70405eab6e6c46d/full/result.json",
+          "attribution": {
+            "member": "LufyCZ",
+            "model": "gpt-6.1-sol",
+            "reasoning_effort": "high"
+          }
+        }
+      ]
+    },
+    "r2-20261107-221000z-ifj-stack-jk2-fk07-cf-rv": {
+      "dataset": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+      "strategy_sha256": "0ac4a414c1548a3c76b45d81d38ff12928b16ea5e6f42f9690c2b23bba18d36a",
+      "params": {},
+      "seed": 0,
+      "pnl": 464028.05,
+      "source": "experiments/r2-20261107-222600z-leaderboard-top100/runs/6eb20b72ba6e4c9eb81a2beee50f0cd2/full/result.json",
+      "attribution": {
+        "member": "LufyCZ",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "high"
+      }
+    }
+  }
+}

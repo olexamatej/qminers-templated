@@ -1,0 +1,88 @@
+{
+  "protocol": "expanding-walk-forward-v1",
+  "scope": "train-only",
+  "dataset": "1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15",
+  "spec": {
+    "protocol": "expanding-walk-forward-v1",
+    "folds": 5,
+    "initial_train_fraction": 0.375,
+    "training_window_us": null,
+    "embargo_us": 0,
+    "fit": "fixed",
+    "observe_execution": true,
+    "observe_forecast": false,
+    "model_available_us": 1
+  },
+  "folds": [
+    {
+      "method": "expanding",
+      "fold": 1,
+      "training": [
+        [
+          1095,
+          1350000684
+        ]
+      ],
+      "validation": [
+        1350000684,
+        1800000547
+      ]
+    },
+    {
+      "method": "expanding",
+      "fold": 2,
+      "training": [
+        [
+          1095,
+          1800000547
+        ]
+      ],
+      "validation": [
+        1800000547,
+        2250000410
+      ]
+    },
+    {
+      "method": "expanding",
+      "fold": 3,
+      "training": [
+        [
+          1095,
+          2250000410
+        ]
+      ],
+      "validation": [
+        2250000410,
+        2700000273
+      ]
+    },
+    {
+      "method": "expanding",
+      "fold": 4,
+      "training": [
+        [
+          1095,
+          2700000273
+        ]
+      ],
+      "validation": [
+        2700000273,
+        3150000136
+      ]
+    },
+    {
+      "method": "expanding",
+      "fold": 5,
+      "training": [
+        [
+          1095,
+          3150000136
+        ]
+      ],
+      "validation": [
+        3150000136,
+        3600000000
+      ]
+    }
+  ]
+}

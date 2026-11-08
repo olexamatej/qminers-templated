@@ -1,0 +1,14 @@
+{
+  "transport": "HTTPS",
+  "method": "POST",
+  "route": "/jobs",
+  "headers": {
+    "Content-Type": "text/x-python",
+    "X-Member": "Padi142",
+    "X-Model": "claude-opus-5-5",
+    "X-Reasoning-Effort": "high",
+    "X-Hypothesis": "r2-20261107-213000z-ifj-calm-take-profit: baseline-vol; frozen calm take-profit grid"
+  },
+  "source_sha256": "b8c869d8538932fb5126a281f43942274764c16808b0f866b45780a0dd51547b",
+  "secret_url": "intentionally omitted"
+}

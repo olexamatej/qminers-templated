@@ -1,0 +1,8 @@
+[
+  {"name": "a6_r1_ctrl_vm100", "params": {"VM_MODE": 1, "VM_POS": 100}},
+  {"name": "a6_r1_p200_t60_h50_c2s", "params": {"VM_MODE": 1, "VM_POS": 200, "VM_TH": 60, "OVR_VM": true, "OVR_HOLD_PRED": null, "OVR_HOLD_US": 50000, "VM_COOL_US": 2000000}},
+  {"name": "a6_r1_p300_t60_h50_c2s", "params": {"VM_MODE": 1, "VM_POS": 300, "VM_TH": 60, "OVR_VM": true, "OVR_HOLD_PRED": null, "OVR_HOLD_US": 50000, "VM_COOL_US": 2000000}},
+  {"name": "a6_r1_p150_t40_h50_c2s", "params": {"VM_MODE": 1, "VM_POS": 150, "VM_TH": 40, "OVR_VM": true, "OVR_HOLD_PRED": null, "OVR_HOLD_US": 50000, "VM_COOL_US": 2000000}},
+  {"name": "a6_r1_p200_t60_w20s_h80", "params": {"VM_MODE": 1, "VM_WIN_US": 20000000, "VM_TH": 60, "VM_POS": 200, "OVR_VM": true, "OVR_HOLD_PRED": null, "OVR_HOLD_US": 80000, "VM_COOL_US": 2000000}},
+  {"name": "a6_r1_p200_t60_pred04_h100", "params": {"VM_MODE": 1, "VM_POS": 200, "VM_TH": 60, "OVR_VM": true, "OVR_HOLD_PRED": 0.4, "OVR_HOLD_US": 100000, "VM_COOL_US": 2000000}}
+]

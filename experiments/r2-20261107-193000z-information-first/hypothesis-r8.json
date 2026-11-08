@@ -1,0 +1,14 @@
+{
+  "based_on_runs": [
+    "20261107T200914766696Z-cacbe697918a",
+    "20261107T200419379116Z-856547763c07",
+    "20261107T201938388318Z-a4d861aef464"
+  ],
+  "change_reason": "RAND20 control: volatility timing carries information (VOL21 ahead 5/5 at matched volume). Next: which quote side carries it. Sol2 out-of-discovery premise: F4 high-vol passive 1s/5s -0.31/-0.73 (pass), F5 +0.32/+0.51 on 4.7k lots (fail).",
+  "claim": "The VOL21 gain over TSL0 (R2 refit) comes mainly from widening the inventory-increasing quote side (new risk), not the reducing/flip side.",
+  "id": "r2-20261107-193000z-information-first",
+  "parent": "r2-20261107-193000z-information-first-r7",
+  "rationale": "Variants by Sol5 (worker commit 2070b85): VOL_SIDE=1 increasing side only, VOL_SIDE=2 reducing side only; VOL_SIDE=0 parity with tsl0_vol21 verified on F2. Refit only.",
+  "revision": 8,
+  "success_criterion": "Refit; VOL21 gain over TSL0 = +43773.64. A side \"carries\" the gain if its variant total >= 31497.52 + 0.75*43773.64 = 64327.75. If both sides < that, the effect needs both sides (inconclusive about side). Descriptive only; no new selection beyond VOL21 unless a side variant also beats VOL21 75271.16 in >=3/5 folds with penalty <= 594."
+}

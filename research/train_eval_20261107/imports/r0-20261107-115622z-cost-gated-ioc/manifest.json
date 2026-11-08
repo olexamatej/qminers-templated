@@ -1,0 +1,2132 @@
+{
+  "id": "r0-20261107-115622z-cost-gated-ioc",
+  "chosen_ref": "refs/remotes/origin/experiments/finalization-09-12-20261107",
+  "chosen_commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+  "selection": "newest cached owning-ref commit timestamp, then SHA/ref lexical order",
+  "report_versions": [
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/README.md",
+      "git_blob": "5be80d5fe92fcc169f460384bc487849e623c88a",
+      "sha256": "dd3844da9e56be2f360ce8e3210dd4dbb505291e0b2def11c6992939e1916a49",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/README.md",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 15681
+    }
+  ],
+  "files": [
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/README.md",
+      "git_blob": "5be80d5fe92fcc169f460384bc487849e623c88a",
+      "sha256": "dd3844da9e56be2f360ce8e3210dd4dbb505291e0b2def11c6992939e1916a49",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/README.md",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 15681
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/calibrate.py",
+      "git_blob": "090a4b31ea4d4fbdc9a45a0758f7b600d4837e64",
+      "sha256": "68466e308a7ab8e2a27bb67d41005c043e7324fcaefce7f477d7bdd201a5dd11",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/calibrate.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 9072,
+      "imports": [
+        "import bisect",
+        "import hashlib",
+        "import importlib.util",
+        "import json",
+        "from array import array",
+        "from datetime import datetime, timezone",
+        "from pathlib import Path",
+        "import shutil",
+        "import subprocess",
+        "import sys",
+        "import time",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "TapeObserver"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/diagnostics.py",
+      "git_blob": "4b9f7dc4511f8f1dbe25e9667a7b13ee6dd9f792",
+      "sha256": "18bc67c2bdd0fb73e5facead5c84b570430ba7c169dcfa6a28c63cb99c393c1c",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/diagnostics.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6131,
+      "imports": [
+        "from simulator.models import OrderStatus, Side"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/measure.py",
+      "git_blob": "9a4e74786af845e60d49caa6dcf6ad258d152284",
+      "sha256": "c8ad8f895e190f8a8e14dbd48f3e6ef1ae199e0740a24d5cf3a8d434bf26b471",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/measure.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3893,
+      "imports": [
+        "import argparse",
+        "import json",
+        "from pathlib import Path",
+        "import shutil",
+        "from simulator.main import load_strategy_from_file",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from calibrate import HERE, ROOT, harness, load"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121113-a2d7c26fb0/diagnostics.py",
+      "git_blob": "4b9f7dc4511f8f1dbe25e9667a7b13ee6dd9f792",
+      "sha256": "18bc67c2bdd0fb73e5facead5c84b570430ba7c169dcfa6a28c63cb99c393c1c",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121113-a2d7c26fb0/diagnostics.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6131,
+      "imports": [
+        "from simulator.models import OrderStatus, Side"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121113-a2d7c26fb0/measure.py",
+      "git_blob": "9a4e74786af845e60d49caa6dcf6ad258d152284",
+      "sha256": "c8ad8f895e190f8a8e14dbd48f3e6ef1ae199e0740a24d5cf3a8d434bf26b471",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121113-a2d7c26fb0/measure.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3893,
+      "imports": [
+        "import argparse",
+        "import json",
+        "from pathlib import Path",
+        "import shutil",
+        "from simulator.main import load_strategy_from_file",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from calibrate import HERE, ROOT, harness, load"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121113-a2d7c26fb0/plan.json",
+      "git_blob": "005436e347abfa1ba8d56f56b19db751ab6711d6",
+      "sha256": "4707b5e51fafb7c1d3e16f9aa900fa69501fec71759529a2b823af3ba02db49d",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121113-a2d7c26fb0/plan.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 737
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121113-a2d7c26fb0/source.py",
+      "git_blob": "701aa31a16d4c647f7dc38ceb518d777c7c23251",
+      "sha256": "16946ffe4e84c489d52a5f7ecacca63c6bb1ba5e395b3432f816199c578a146e",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121113-a2d7c26fb0/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6038,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "CostGatedIOC"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121113-a2d7c26fb0/status.json",
+      "git_blob": "09881f35a8030c466167b199e97e134e52499ab7",
+      "sha256": "c2c3b8a56185c2ba56d6eb601e5ceabfa4d6ea1d764c1be1d9c884fbee48f521",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121113-a2d7c26fb0/status.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 78
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121113-a2d7c26fb0/strategy.py",
+      "git_blob": "3c4e113265df3b79e0e683dd98a98c6ef4eda481",
+      "sha256": "eb5e128e7f1e003bb0c9407e8251d98476250c2dd00b6854feb18164d065e86a",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121113-a2d7c26fb0/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6259,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "CostGatedIOC"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121114-d623e21855/comparison.json",
+      "git_blob": "afe2d7c326c5dda181955881905831b9bbe644e3",
+      "sha256": "1e37695ec83dc345c739bba85b297814a95c2c6e2c852d2106b16f6a735d96a2",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121114-d623e21855/comparison.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1448,
+      "config": {
+        "window": "smoke",
+        "baseline": "/tmp/qminers-r0-20261107-115622z-cost-gated-ioc/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121113-a2d7c26fb0",
+        "candidate": "/tmp/qminers-r0-20261107-115622z-cost-gated-ioc/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121114-d623e21855",
+        "comparison": {
+          "baseline": {
+            "fills": 0,
+            "traded_volume": 0,
+            "inventory": 0,
+            "cash": 0.0,
+            "mark_price": 0.0,
+            "breach_penalty": 0.0,
+            "pnl": 0.0,
+            "pnl_se": null,
+            "abs_inventory_q50": 0,
+            "abs_inventory_q68": 0,
+            "abs_inventory_q95": 0,
+            "abs_inventory_q997": 0,
+            "runtime_s": 0.4696871470005135,
+            "sampled_max_drawdown": 0.0,
+            "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+            "sample_intervals_s": [
+              0.3
+            ]
+          },
+          "candidate": {
+            "fills": 2,
+            "traded_volume": 2,
+            "inventory": 0,
+            "cash": -2.0,
+            "mark_price": 100.0,
+            "breach_penalty": 0.0,
+            "pnl": -2.0,
+            "pnl_se": null,
+            "abs_inventory_q50": 1,
+            "abs_inventory_q68": 1,
+            "abs_inventory_q95": 1,
+            "abs_inventory_q997": 1,
+            "runtime_s": 0.34559429499859107,
+            "sampled_max_drawdown": 2.0,
+            "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+            "sample_intervals_s": [
+              0.3
+            ]
+          },
+          "delta_pnl": -2.0
+        }
+      }
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121114-d623e21855/diagnostics.py",
+      "git_blob": "4b9f7dc4511f8f1dbe25e9667a7b13ee6dd9f792",
+      "sha256": "18bc67c2bdd0fb73e5facead5c84b570430ba7c169dcfa6a28c63cb99c393c1c",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121114-d623e21855/diagnostics.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6131,
+      "imports": [
+        "from simulator.models import OrderStatus, Side"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121114-d623e21855/measure.py",
+      "git_blob": "9a4e74786af845e60d49caa6dcf6ad258d152284",
+      "sha256": "c8ad8f895e190f8a8e14dbd48f3e6ef1ae199e0740a24d5cf3a8d434bf26b471",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121114-d623e21855/measure.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3893,
+      "imports": [
+        "import argparse",
+        "import json",
+        "from pathlib import Path",
+        "import shutil",
+        "from simulator.main import load_strategy_from_file",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from calibrate import HERE, ROOT, harness, load"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121114-d623e21855/plan.json",
+      "git_blob": "005436e347abfa1ba8d56f56b19db751ab6711d6",
+      "sha256": "4707b5e51fafb7c1d3e16f9aa900fa69501fec71759529a2b823af3ba02db49d",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121114-d623e21855/plan.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 737
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121114-d623e21855/source.py",
+      "git_blob": "9fd35a35710bde79e67fb88fc5812d6749bae7e7",
+      "sha256": "637b7826ce4c5f9938debe08678eb46bdc0377a801f1e022fea7efa8d3f5118a",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121114-d623e21855/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6048,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "CostGatedIOC"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121114-d623e21855/status.json",
+      "git_blob": "862d110e482bf681a09c2de327bc3d11c39895c6",
+      "sha256": "8c0f1b6e157b4f2b29853e940b49b28c51ddb23f115931ee7690a1a8b6543860",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121114-d623e21855/status.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 79
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121114-d623e21855/strategy.py",
+      "git_blob": "127c72b6b5b8a882ed4cc60ce8976ea9e8c9a0d2",
+      "sha256": "35726494304e7b3e00ac321c3d78900ca7239ebaaf2bd8b55ad68aa245855ff5",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121114-d623e21855/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6269,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "CostGatedIOC"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121149-2ecf5cf9df/diagnostics.py",
+      "git_blob": "4b9f7dc4511f8f1dbe25e9667a7b13ee6dd9f792",
+      "sha256": "18bc67c2bdd0fb73e5facead5c84b570430ba7c169dcfa6a28c63cb99c393c1c",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121149-2ecf5cf9df/diagnostics.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6131,
+      "imports": [
+        "from simulator.models import OrderStatus, Side"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121149-2ecf5cf9df/measure.py",
+      "git_blob": "9a4e74786af845e60d49caa6dcf6ad258d152284",
+      "sha256": "c8ad8f895e190f8a8e14dbd48f3e6ef1ae199e0740a24d5cf3a8d434bf26b471",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121149-2ecf5cf9df/measure.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3893,
+      "imports": [
+        "import argparse",
+        "import json",
+        "from pathlib import Path",
+        "import shutil",
+        "from simulator.main import load_strategy_from_file",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from calibrate import HERE, ROOT, harness, load"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121149-2ecf5cf9df/plan.json",
+      "git_blob": "0c2676be07953202b8848f7320ba26c8c58cf31e",
+      "sha256": "47ce722fa26731905f577ad32fb2caa0d72501dedabfa6cf71c0c740010748fa",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121149-2ecf5cf9df/plan.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1110
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121149-2ecf5cf9df/source.py",
+      "git_blob": "701aa31a16d4c647f7dc38ceb518d777c7c23251",
+      "sha256": "16946ffe4e84c489d52a5f7ecacca63c6bb1ba5e395b3432f816199c578a146e",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121149-2ecf5cf9df/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6038,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "CostGatedIOC"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121149-2ecf5cf9df/status.json",
+      "git_blob": "c82a67b76147f10a81c8588a2680fda37779e66d",
+      "sha256": "b8fc086e325ced479c42cf8530ee64d8dc5646c6afd02ef2959fab4bdf329b25",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121149-2ecf5cf9df/status.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 78
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121149-2ecf5cf9df/strategy.py",
+      "git_blob": "9d6af31c4e3fb10c7882e801a0fef893b4646205",
+      "sha256": "38e3c8b5eb176e21b8da9227bb1048802d22f9613d7ed5540839ecaa0a3e1b15",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121149-2ecf5cf9df/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6289,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "CostGatedIOC"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e/comparison.json",
+      "git_blob": "920bb3a8cd779d26b9aac4476e16f1feb84fb638",
+      "sha256": "9e6880d67ffd43b3b5c8183d959278f828b54bf589f637afca8a0d4b65232b01",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e/comparison.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1481,
+      "config": {
+        "window": "train",
+        "baseline": "/tmp/qminers-r0-20261107-115622z-cost-gated-ioc/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121149-2ecf5cf9df",
+        "candidate": "/tmp/qminers-r0-20261107-115622z-cost-gated-ioc/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e",
+        "comparison": {
+          "baseline": {
+            "fills": 0,
+            "traded_volume": 0,
+            "inventory": 0,
+            "cash": 0.0,
+            "mark_price": 9985.0,
+            "breach_penalty": 0.0,
+            "pnl": 0.0,
+            "pnl_se": 0.0,
+            "abs_inventory_q50": 0,
+            "abs_inventory_q68": 0,
+            "abs_inventory_q95": 0,
+            "abs_inventory_q997": 0,
+            "runtime_s": 28.499088003001816,
+            "sampled_max_drawdown": 0.0,
+            "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+            "sample_intervals_s": [
+              0.944767,
+              1.0
+            ]
+          },
+          "candidate": {
+            "fills": 0,
+            "traded_volume": 0,
+            "inventory": 0,
+            "cash": 0.0,
+            "mark_price": 9985.0,
+            "breach_penalty": 0.0,
+            "pnl": 0.0,
+            "pnl_se": 0.0,
+            "abs_inventory_q50": 0,
+            "abs_inventory_q68": 0,
+            "abs_inventory_q95": 0,
+            "abs_inventory_q997": 0,
+            "runtime_s": 49.62002799700349,
+            "sampled_max_drawdown": 0.0,
+            "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+            "sample_intervals_s": [
+              0.944767,
+              1.0
+            ]
+          },
+          "delta_pnl": 0.0
+        }
+      }
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e/diagnostics.py",
+      "git_blob": "4b9f7dc4511f8f1dbe25e9667a7b13ee6dd9f792",
+      "sha256": "18bc67c2bdd0fb73e5facead5c84b570430ba7c169dcfa6a28c63cb99c393c1c",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e/diagnostics.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6131,
+      "imports": [
+        "from simulator.models import OrderStatus, Side"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e/measure.py",
+      "git_blob": "9a4e74786af845e60d49caa6dcf6ad258d152284",
+      "sha256": "c8ad8f895e190f8a8e14dbd48f3e6ef1ae199e0740a24d5cf3a8d434bf26b471",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e/measure.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3893,
+      "imports": [
+        "import argparse",
+        "import json",
+        "from pathlib import Path",
+        "import shutil",
+        "from simulator.main import load_strategy_from_file",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from calibrate import HERE, ROOT, harness, load"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e/plan.json",
+      "git_blob": "0c2676be07953202b8848f7320ba26c8c58cf31e",
+      "sha256": "47ce722fa26731905f577ad32fb2caa0d72501dedabfa6cf71c0c740010748fa",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e/plan.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1110
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e/source.py",
+      "git_blob": "200bc71a56d314230cb54427036a85aab3183296",
+      "sha256": "a04afa6cf7e28a7caf0e6a8ca8d2c9dd80b4dce4b8451c577f6bdd89d3435862",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6360,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "CostGatedIOC"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e/status.json",
+      "git_blob": "9313f0a9b0d47809a94f0bb5b19a3f7aaf61558d",
+      "sha256": "b1a8d05897deeb7ac573dd966966c8c542ca323d0aaa36802eb5634093be50ef",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e/status.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 77
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e/strategy.py",
+      "git_blob": "e86d061f0028264e70a7c35e6b1e932b2edf63d6",
+      "sha256": "59807639e0efbedd83b2cc03f28d88926de604a3b5100c02a7ea94170c2e9d7a",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6611,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "CostGatedIOC"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/contracts-01/calibrate.py",
+      "git_blob": "090a4b31ea4d4fbdc9a45a0758f7b600d4837e64",
+      "sha256": "68466e308a7ab8e2a27bb67d41005c043e7324fcaefce7f477d7bdd201a5dd11",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/contracts-01/calibrate.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 9072,
+      "imports": [
+        "import bisect",
+        "import hashlib",
+        "import importlib.util",
+        "import json",
+        "from array import array",
+        "from datetime import datetime, timezone",
+        "from pathlib import Path",
+        "import shutil",
+        "import subprocess",
+        "import sys",
+        "import time",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "TapeObserver"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/contracts-01/diagnostics.py",
+      "git_blob": "4b9f7dc4511f8f1dbe25e9667a7b13ee6dd9f792",
+      "sha256": "18bc67c2bdd0fb73e5facead5c84b570430ba7c169dcfa6a28c63cb99c393c1c",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/contracts-01/diagnostics.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6131,
+      "imports": [
+        "from simulator.models import OrderStatus, Side"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/contracts-01/measure.py",
+      "git_blob": "9a4e74786af845e60d49caa6dcf6ad258d152284",
+      "sha256": "c8ad8f895e190f8a8e14dbd48f3e6ef1ae199e0740a24d5cf3a8d434bf26b471",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/contracts-01/measure.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3893,
+      "imports": [
+        "import argparse",
+        "import json",
+        "from pathlib import Path",
+        "import shutil",
+        "from simulator.main import load_strategy_from_file",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from calibrate import HERE, ROOT, harness, load"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/contracts-01/strategy.py",
+      "git_blob": "701aa31a16d4c647f7dc38ceb518d777c7c23251",
+      "sha256": "16946ffe4e84c489d52a5f7ecacca63c6bb1ba5e395b3432f816199c578a146e",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/contracts-01/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6038,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "CostGatedIOC"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/contracts-01/test_strategy.py",
+      "git_blob": "b0eefcab1fd5ac64d5ef51eae67f700dda0e48f9",
+      "sha256": "1fae55f657ae1bc5ea2dcfc7d37c876e26a22b2ece9291d7f7b47f5de9462775",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/contracts-01/test_strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 9282,
+      "imports": [
+        "import ast",
+        "import importlib.util",
+        "from pathlib import Path",
+        "import tempfile",
+        "import unittest",
+        "from types import SimpleNamespace",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/train-calibration-01/calibrate.py",
+      "git_blob": "0fe280fb5b6cf5519777fe1c3778955b724326ea",
+      "sha256": "f101e6e998ccbdb71c2d55cab5213912e46f9a85e35684056c2872898360af6c",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/train-calibration-01/calibrate.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 9071,
+      "imports": [
+        "import bisect",
+        "import hashlib",
+        "import importlib.util",
+        "import json",
+        "from array import array",
+        "from datetime import datetime, timezone",
+        "from pathlib import Path",
+        "import shutil",
+        "import subprocess",
+        "import sys",
+        "import time",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "TapeObserver"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/train-calibration-01/calibration.json",
+      "git_blob": "470caff9b2740296f1e74360418c9e088fdc9de4",
+      "sha256": "c34ce43910c2991b27ef6997c18915db1083ef657feb9fed754fafb78a854e9f",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/train-calibration-01/calibration.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 4690
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/train-calibration-01/frozen_strategy.py",
+      "git_blob": "200bc71a56d314230cb54427036a85aab3183296",
+      "sha256": "a04afa6cf7e28a7caf0e6a8ca8d2c9dd80b4dce4b8451c577f6bdd89d3435862",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/train-calibration-01/frozen_strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6360,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "CostGatedIOC"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/train-calibration-01/split-plan.json",
+      "git_blob": "0c2676be07953202b8848f7320ba26c8c58cf31e",
+      "sha256": "47ce722fa26731905f577ad32fb2caa0d72501dedabfa6cf71c0c740010748fa",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/train-calibration-01/split-plan.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1110
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/train-calibration-01/strategy.py",
+      "git_blob": "701aa31a16d4c647f7dc38ceb518d777c7c23251",
+      "sha256": "16946ffe4e84c489d52a5f7ecacca63c6bb1ba5e395b3432f816199c578a146e",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/train-calibration-01/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6038,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "CostGatedIOC"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/split-plan.json",
+      "git_blob": "0c2676be07953202b8848f7320ba26c8c58cf31e",
+      "sha256": "47ce722fa26731905f577ad32fb2caa0d72501dedabfa6cf71c0c740010748fa",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/split-plan.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1110
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/strategy.py",
+      "git_blob": "701aa31a16d4c647f7dc38ceb518d777c7c23251",
+      "sha256": "16946ffe4e84c489d52a5f7ecacca63c6bb1ba5e395b3432f816199c578a146e",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6038,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "CostGatedIOC"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/synthetic-plan.json",
+      "git_blob": "005436e347abfa1ba8d56f56b19db751ab6711d6",
+      "sha256": "4707b5e51fafb7c1d3e16f9aa900fa69501fec71759529a2b823af3ba02db49d",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/synthetic-plan.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 737
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/synthetic_strategy.py",
+      "git_blob": "9fd35a35710bde79e67fb88fc5812d6749bae7e7",
+      "sha256": "637b7826ce4c5f9938debe08678eb46bdc0377a801f1e022fea7efa8d3f5118a",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/synthetic_strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6048,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "CostGatedIOC"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/test_strategy.py",
+      "git_blob": "b0eefcab1fd5ac64d5ef51eae67f700dda0e48f9",
+      "sha256": "1fae55f657ae1bc5ea2dcfc7d37c876e26a22b2ece9291d7f7b47f5de9462775",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/test_strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 9282,
+      "imports": [
+        "import ast",
+        "import importlib.util",
+        "from pathlib import Path",
+        "import tempfile",
+        "import unittest",
+        "from types import SimpleNamespace",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig"
+      ],
+      "strategy_classes": []
+    }
+  ],
+  "strategy_variants": [
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/calibrate.py",
+      "git_blob": "090a4b31ea4d4fbdc9a45a0758f7b600d4837e64",
+      "sha256": "68466e308a7ab8e2a27bb67d41005c043e7324fcaefce7f477d7bdd201a5dd11",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/calibrate.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 9072,
+      "imports": [
+        "import bisect",
+        "import hashlib",
+        "import importlib.util",
+        "import json",
+        "from array import array",
+        "from datetime import datetime, timezone",
+        "from pathlib import Path",
+        "import shutil",
+        "import subprocess",
+        "import sys",
+        "import time",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "TapeObserver"
+      ],
+      "method_kind": "diagnostic-observer",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/calibrate.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121113-a2d7c26fb0/source.py",
+      "git_blob": "701aa31a16d4c647f7dc38ceb518d777c7c23251",
+      "sha256": "16946ffe4e84c489d52a5f7ecacca63c6bb1ba5e395b3432f816199c578a146e",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121113-a2d7c26fb0/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6038,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "CostGatedIOC"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121113-a2d7c26fb0/source.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121113-a2d7c26fb0/strategy.py",
+      "git_blob": "3c4e113265df3b79e0e683dd98a98c6ef4eda481",
+      "sha256": "eb5e128e7f1e003bb0c9407e8251d98476250c2dd00b6854feb18164d065e86a",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121113-a2d7c26fb0/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6259,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "CostGatedIOC"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121113-a2d7c26fb0/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121114-d623e21855/source.py",
+      "git_blob": "9fd35a35710bde79e67fb88fc5812d6749bae7e7",
+      "sha256": "637b7826ce4c5f9938debe08678eb46bdc0377a801f1e022fea7efa8d3f5118a",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121114-d623e21855/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6048,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "CostGatedIOC"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121114-d623e21855/source.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121114-d623e21855/strategy.py",
+      "git_blob": "127c72b6b5b8a882ed4cc60ce8976ea9e8c9a0d2",
+      "sha256": "35726494304e7b3e00ac321c3d78900ca7239ebaaf2bd8b55ad68aa245855ff5",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121114-d623e21855/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6269,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "CostGatedIOC"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121114-d623e21855/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121149-2ecf5cf9df/source.py",
+      "git_blob": "701aa31a16d4c647f7dc38ceb518d777c7c23251",
+      "sha256": "16946ffe4e84c489d52a5f7ecacca63c6bb1ba5e395b3432f816199c578a146e",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121149-2ecf5cf9df/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6038,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "CostGatedIOC"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121149-2ecf5cf9df/source.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121149-2ecf5cf9df/strategy.py",
+      "git_blob": "9d6af31c4e3fb10c7882e801a0fef893b4646205",
+      "sha256": "38e3c8b5eb176e21b8da9227bb1048802d22f9613d7ed5540839ecaa0a3e1b15",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121149-2ecf5cf9df/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6289,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "CostGatedIOC"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121149-2ecf5cf9df/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e/source.py",
+      "git_blob": "200bc71a56d314230cb54427036a85aab3183296",
+      "sha256": "a04afa6cf7e28a7caf0e6a8ca8d2c9dd80b4dce4b8451c577f6bdd89d3435862",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6360,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "CostGatedIOC"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e/source.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e/strategy.py",
+      "git_blob": "e86d061f0028264e70a7c35e6b1e932b2edf63d6",
+      "sha256": "59807639e0efbedd83b2cc03f28d88926de604a3b5100c02a7ea94170c2e9d7a",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6611,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "CostGatedIOC"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/contracts-01/calibrate.py",
+      "git_blob": "090a4b31ea4d4fbdc9a45a0758f7b600d4837e64",
+      "sha256": "68466e308a7ab8e2a27bb67d41005c043e7324fcaefce7f477d7bdd201a5dd11",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/contracts-01/calibrate.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 9072,
+      "imports": [
+        "import bisect",
+        "import hashlib",
+        "import importlib.util",
+        "import json",
+        "from array import array",
+        "from datetime import datetime, timezone",
+        "from pathlib import Path",
+        "import shutil",
+        "import subprocess",
+        "import sys",
+        "import time",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "TapeObserver"
+      ],
+      "method_kind": "diagnostic-observer",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/contracts-01/calibrate.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/contracts-01/strategy.py",
+      "git_blob": "701aa31a16d4c647f7dc38ceb518d777c7c23251",
+      "sha256": "16946ffe4e84c489d52a5f7ecacca63c6bb1ba5e395b3432f816199c578a146e",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/contracts-01/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6038,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "CostGatedIOC"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/contracts-01/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/train-calibration-01/calibrate.py",
+      "git_blob": "0fe280fb5b6cf5519777fe1c3778955b724326ea",
+      "sha256": "f101e6e998ccbdb71c2d55cab5213912e46f9a85e35684056c2872898360af6c",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/train-calibration-01/calibrate.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 9071,
+      "imports": [
+        "import bisect",
+        "import hashlib",
+        "import importlib.util",
+        "import json",
+        "from array import array",
+        "from datetime import datetime, timezone",
+        "from pathlib import Path",
+        "import shutil",
+        "import subprocess",
+        "import sys",
+        "import time",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "TapeObserver"
+      ],
+      "method_kind": "diagnostic-observer",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/train-calibration-01/calibrate.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/train-calibration-01/frozen_strategy.py",
+      "git_blob": "200bc71a56d314230cb54427036a85aab3183296",
+      "sha256": "a04afa6cf7e28a7caf0e6a8ca8d2c9dd80b4dce4b8451c577f6bdd89d3435862",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/train-calibration-01/frozen_strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6360,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "CostGatedIOC"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/train-calibration-01/frozen_strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/train-calibration-01/strategy.py",
+      "git_blob": "701aa31a16d4c647f7dc38ceb518d777c7c23251",
+      "sha256": "16946ffe4e84c489d52a5f7ecacca63c6bb1ba5e395b3432f816199c578a146e",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/train-calibration-01/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6038,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "CostGatedIOC"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/train-calibration-01/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/strategy.py",
+      "git_blob": "701aa31a16d4c647f7dc38ceb518d777c7c23251",
+      "sha256": "16946ffe4e84c489d52a5f7ecacca63c6bb1ba5e395b3432f816199c578a146e",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6038,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "CostGatedIOC"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/synthetic_strategy.py",
+      "git_blob": "9fd35a35710bde79e67fb88fc5812d6749bae7e7",
+      "sha256": "637b7826ce4c5f9938debe08678eb46bdc0377a801f1e022fea7efa8d3f5118a",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/synthetic_strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6048,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "CostGatedIOC"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/synthetic_strategy.py",
+      "seed": 0
+    }
+  ],
+  "scripts": [
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/diagnostics.py",
+      "git_blob": "4b9f7dc4511f8f1dbe25e9667a7b13ee6dd9f792",
+      "sha256": "18bc67c2bdd0fb73e5facead5c84b570430ba7c169dcfa6a28c63cb99c393c1c",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/diagnostics.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6131,
+      "imports": [
+        "from simulator.models import OrderStatus, Side"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/measure.py",
+      "git_blob": "9a4e74786af845e60d49caa6dcf6ad258d152284",
+      "sha256": "c8ad8f895e190f8a8e14dbd48f3e6ef1ae199e0740a24d5cf3a8d434bf26b471",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/measure.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3893,
+      "imports": [
+        "import argparse",
+        "import json",
+        "from pathlib import Path",
+        "import shutil",
+        "from simulator.main import load_strategy_from_file",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from calibrate import HERE, ROOT, harness, load"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121113-a2d7c26fb0/diagnostics.py",
+      "git_blob": "4b9f7dc4511f8f1dbe25e9667a7b13ee6dd9f792",
+      "sha256": "18bc67c2bdd0fb73e5facead5c84b570430ba7c169dcfa6a28c63cb99c393c1c",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121113-a2d7c26fb0/diagnostics.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6131,
+      "imports": [
+        "from simulator.models import OrderStatus, Side"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121113-a2d7c26fb0/measure.py",
+      "git_blob": "9a4e74786af845e60d49caa6dcf6ad258d152284",
+      "sha256": "c8ad8f895e190f8a8e14dbd48f3e6ef1ae199e0740a24d5cf3a8d434bf26b471",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121113-a2d7c26fb0/measure.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3893,
+      "imports": [
+        "import argparse",
+        "import json",
+        "from pathlib import Path",
+        "import shutil",
+        "from simulator.main import load_strategy_from_file",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from calibrate import HERE, ROOT, harness, load"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121114-d623e21855/diagnostics.py",
+      "git_blob": "4b9f7dc4511f8f1dbe25e9667a7b13ee6dd9f792",
+      "sha256": "18bc67c2bdd0fb73e5facead5c84b570430ba7c169dcfa6a28c63cb99c393c1c",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121114-d623e21855/diagnostics.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6131,
+      "imports": [
+        "from simulator.models import OrderStatus, Side"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121114-d623e21855/measure.py",
+      "git_blob": "9a4e74786af845e60d49caa6dcf6ad258d152284",
+      "sha256": "c8ad8f895e190f8a8e14dbd48f3e6ef1ae199e0740a24d5cf3a8d434bf26b471",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121114-d623e21855/measure.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3893,
+      "imports": [
+        "import argparse",
+        "import json",
+        "from pathlib import Path",
+        "import shutil",
+        "from simulator.main import load_strategy_from_file",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from calibrate import HERE, ROOT, harness, load"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121149-2ecf5cf9df/diagnostics.py",
+      "git_blob": "4b9f7dc4511f8f1dbe25e9667a7b13ee6dd9f792",
+      "sha256": "18bc67c2bdd0fb73e5facead5c84b570430ba7c169dcfa6a28c63cb99c393c1c",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121149-2ecf5cf9df/diagnostics.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6131,
+      "imports": [
+        "from simulator.models import OrderStatus, Side"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121149-2ecf5cf9df/measure.py",
+      "git_blob": "9a4e74786af845e60d49caa6dcf6ad258d152284",
+      "sha256": "c8ad8f895e190f8a8e14dbd48f3e6ef1ae199e0740a24d5cf3a8d434bf26b471",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121149-2ecf5cf9df/measure.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3893,
+      "imports": [
+        "import argparse",
+        "import json",
+        "from pathlib import Path",
+        "import shutil",
+        "from simulator.main import load_strategy_from_file",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from calibrate import HERE, ROOT, harness, load"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e/diagnostics.py",
+      "git_blob": "4b9f7dc4511f8f1dbe25e9667a7b13ee6dd9f792",
+      "sha256": "18bc67c2bdd0fb73e5facead5c84b570430ba7c169dcfa6a28c63cb99c393c1c",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e/diagnostics.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6131,
+      "imports": [
+        "from simulator.models import OrderStatus, Side"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e/measure.py",
+      "git_blob": "9a4e74786af845e60d49caa6dcf6ad258d152284",
+      "sha256": "c8ad8f895e190f8a8e14dbd48f3e6ef1ae199e0740a24d5cf3a8d434bf26b471",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e/measure.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3893,
+      "imports": [
+        "import argparse",
+        "import json",
+        "from pathlib import Path",
+        "import shutil",
+        "from simulator.main import load_strategy_from_file",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from calibrate import HERE, ROOT, harness, load"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/contracts-01/diagnostics.py",
+      "git_blob": "4b9f7dc4511f8f1dbe25e9667a7b13ee6dd9f792",
+      "sha256": "18bc67c2bdd0fb73e5facead5c84b570430ba7c169dcfa6a28c63cb99c393c1c",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/contracts-01/diagnostics.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6131,
+      "imports": [
+        "from simulator.models import OrderStatus, Side"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/contracts-01/measure.py",
+      "git_blob": "9a4e74786af845e60d49caa6dcf6ad258d152284",
+      "sha256": "c8ad8f895e190f8a8e14dbd48f3e6ef1ae199e0740a24d5cf3a8d434bf26b471",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/contracts-01/measure.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3893,
+      "imports": [
+        "import argparse",
+        "import json",
+        "from pathlib import Path",
+        "import shutil",
+        "from simulator.main import load_strategy_from_file",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from calibrate import HERE, ROOT, harness, load"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/contracts-01/test_strategy.py",
+      "git_blob": "b0eefcab1fd5ac64d5ef51eae67f700dda0e48f9",
+      "sha256": "1fae55f657ae1bc5ea2dcfc7d37c876e26a22b2ece9291d7f7b47f5de9462775",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/contracts-01/test_strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 9282,
+      "imports": [
+        "import ast",
+        "import importlib.util",
+        "from pathlib import Path",
+        "import tempfile",
+        "import unittest",
+        "from types import SimpleNamespace",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/test_strategy.py",
+      "git_blob": "b0eefcab1fd5ac64d5ef51eae67f700dda0e48f9",
+      "sha256": "1fae55f657ae1bc5ea2dcfc7d37c876e26a22b2ece9291d7f7b47f5de9462775",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/test_strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 9282,
+      "imports": [
+        "import ast",
+        "import importlib.util",
+        "from pathlib import Path",
+        "import tempfile",
+        "import unittest",
+        "from types import SimpleNamespace",
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig"
+      ],
+      "strategy_classes": []
+    }
+  ],
+  "configs": [
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121114-d623e21855/comparison.json",
+      "git_blob": "afe2d7c326c5dda181955881905831b9bbe644e3",
+      "sha256": "1e37695ec83dc345c739bba85b297814a95c2c6e2c852d2106b16f6a735d96a2",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121114-d623e21855/comparison.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1448,
+      "config": {
+        "window": "smoke",
+        "baseline": "/tmp/qminers-r0-20261107-115622z-cost-gated-ioc/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121113-a2d7c26fb0",
+        "candidate": "/tmp/qminers-r0-20261107-115622z-cost-gated-ioc/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121114-d623e21855",
+        "comparison": {
+          "baseline": {
+            "fills": 0,
+            "traded_volume": 0,
+            "inventory": 0,
+            "cash": 0.0,
+            "mark_price": 0.0,
+            "breach_penalty": 0.0,
+            "pnl": 0.0,
+            "pnl_se": null,
+            "abs_inventory_q50": 0,
+            "abs_inventory_q68": 0,
+            "abs_inventory_q95": 0,
+            "abs_inventory_q997": 0,
+            "runtime_s": 0.4696871470005135,
+            "sampled_max_drawdown": 0.0,
+            "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+            "sample_intervals_s": [
+              0.3
+            ]
+          },
+          "candidate": {
+            "fills": 2,
+            "traded_volume": 2,
+            "inventory": 0,
+            "cash": -2.0,
+            "mark_price": 100.0,
+            "breach_penalty": 0.0,
+            "pnl": -2.0,
+            "pnl_se": null,
+            "abs_inventory_q50": 1,
+            "abs_inventory_q68": 1,
+            "abs_inventory_q95": 1,
+            "abs_inventory_q997": 1,
+            "runtime_s": 0.34559429499859107,
+            "sampled_max_drawdown": 2.0,
+            "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+            "sample_intervals_s": [
+              0.3
+            ]
+          },
+          "delta_pnl": -2.0
+        }
+      }
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e/comparison.json",
+      "git_blob": "920bb3a8cd779d26b9aac4476e16f1feb84fb638",
+      "sha256": "9e6880d67ffd43b3b5c8183d959278f828b54bf589f637afca8a0d4b65232b01",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e/comparison.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1481,
+      "config": {
+        "window": "train",
+        "baseline": "/tmp/qminers-r0-20261107-115622z-cost-gated-ioc/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121149-2ecf5cf9df",
+        "candidate": "/tmp/qminers-r0-20261107-115622z-cost-gated-ioc/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e",
+        "comparison": {
+          "baseline": {
+            "fills": 0,
+            "traded_volume": 0,
+            "inventory": 0,
+            "cash": 0.0,
+            "mark_price": 9985.0,
+            "breach_penalty": 0.0,
+            "pnl": 0.0,
+            "pnl_se": 0.0,
+            "abs_inventory_q50": 0,
+            "abs_inventory_q68": 0,
+            "abs_inventory_q95": 0,
+            "abs_inventory_q997": 0,
+            "runtime_s": 28.499088003001816,
+            "sampled_max_drawdown": 0.0,
+            "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+            "sample_intervals_s": [
+              0.944767,
+              1.0
+            ]
+          },
+          "candidate": {
+            "fills": 0,
+            "traded_volume": 0,
+            "inventory": 0,
+            "cash": 0.0,
+            "mark_price": 9985.0,
+            "breach_penalty": 0.0,
+            "pnl": 0.0,
+            "pnl_se": 0.0,
+            "abs_inventory_q50": 0,
+            "abs_inventory_q68": 0,
+            "abs_inventory_q95": 0,
+            "abs_inventory_q997": 0,
+            "runtime_s": 49.62002799700349,
+            "sampled_max_drawdown": 0.0,
+            "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+            "sample_intervals_s": [
+              0.944767,
+              1.0
+            ]
+          },
+          "delta_pnl": 0.0
+        }
+      }
+    }
+  ],
+  "hypotheses": [],
+  "status": "imported-not-run",
+  "kind": "strategy",
+  "unresolved": [],
+  "execution_root": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+  "dependency_manifest": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/source-manifest.json",
+  "registered_configs": [],
+  "registered_hypotheses": [],
+  "unique_runnable_variants": [
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121113-a2d7c26fb0/source.py",
+      "git_blob": "701aa31a16d4c647f7dc38ceb518d777c7c23251",
+      "sha256": "16946ffe4e84c489d52a5f7ecacca63c6bb1ba5e395b3432f816199c578a146e",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121113-a2d7c26fb0/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6038,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "CostGatedIOC"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121113-a2d7c26fb0/source.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-115622z-cost-gated-ioc",
+          "path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121113-a2d7c26fb0/source.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-115622z-cost-gated-ioc",
+          "path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121149-2ecf5cf9df/source.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-115622z-cost-gated-ioc",
+          "path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/contracts-01/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-115622z-cost-gated-ioc",
+          "path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/train-calibration-01/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-115622z-cost-gated-ioc",
+          "path": "experiments/r0-20261107-115622z-cost-gated-ioc/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121113-a2d7c26fb0/strategy.py",
+      "git_blob": "3c4e113265df3b79e0e683dd98a98c6ef4eda481",
+      "sha256": "eb5e128e7f1e003bb0c9407e8251d98476250c2dd00b6854feb18164d065e86a",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121113-a2d7c26fb0/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6259,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "CostGatedIOC"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121113-a2d7c26fb0/strategy.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-115622z-cost-gated-ioc",
+          "path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121113-a2d7c26fb0/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121114-d623e21855/source.py",
+      "git_blob": "9fd35a35710bde79e67fb88fc5812d6749bae7e7",
+      "sha256": "637b7826ce4c5f9938debe08678eb46bdc0377a801f1e022fea7efa8d3f5118a",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121114-d623e21855/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6048,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "CostGatedIOC"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121114-d623e21855/source.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-115622z-cost-gated-ioc",
+          "path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121114-d623e21855/source.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-115622z-cost-gated-ioc",
+          "path": "experiments/r0-20261107-115622z-cost-gated-ioc/synthetic_strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121114-d623e21855/strategy.py",
+      "git_blob": "127c72b6b5b8a882ed4cc60ce8976ea9e8c9a0d2",
+      "sha256": "35726494304e7b3e00ac321c3d78900ca7239ebaaf2bd8b55ad68aa245855ff5",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121114-d623e21855/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6269,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "CostGatedIOC"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121114-d623e21855/strategy.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-115622z-cost-gated-ioc",
+          "path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121114-d623e21855/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121149-2ecf5cf9df/strategy.py",
+      "git_blob": "9d6af31c4e3fb10c7882e801a0fef893b4646205",
+      "sha256": "38e3c8b5eb176e21b8da9227bb1048802d22f9613d7ed5540839ecaa0a3e1b15",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121149-2ecf5cf9df/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6289,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "CostGatedIOC"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121149-2ecf5cf9df/strategy.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-115622z-cost-gated-ioc",
+          "path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121149-2ecf5cf9df/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e/source.py",
+      "git_blob": "200bc71a56d314230cb54427036a85aab3183296",
+      "sha256": "a04afa6cf7e28a7caf0e6a8ca8d2c9dd80b4dce4b8451c577f6bdd89d3435862",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6360,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "CostGatedIOC"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e/source.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-115622z-cost-gated-ioc",
+          "path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e/source.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-115622z-cost-gated-ioc",
+          "path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/train-calibration-01/frozen_strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e/strategy.py",
+      "git_blob": "e86d061f0028264e70a7c35e6b1e932b2edf63d6",
+      "sha256": "59807639e0efbedd83b2cc03f28d88926de604a3b5100c02a7ea94170c2e9d7a",
+      "path": "research/train_eval_20261107/imports/r0-20261107-115622z-cost-gated-ioc/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6611,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "CostGatedIOC"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e/strategy.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-115622z-cost-gated-ioc",
+          "path": "experiments/r0-20261107-115622z-cost-gated-ioc/runs/20261107T121243-f3e59a3a6e/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    }
+  ],
+  "technical_entrypoints": [
+    {
+      "path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/contracts-01/test_strategy.py",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/contracts-01",
+        "-p",
+        "test_strategy.py",
+        "-v"
+      ],
+      "status": "not-run"
+    },
+    {
+      "path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/test_strategy.py",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc",
+        "-p",
+        "test_strategy.py",
+        "-v"
+      ],
+      "status": "not-run"
+    }
+  ],
+  "train_fit_commands": [
+    {
+      "script": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/calibrate.py",
+      "status": "requires-boundary-review",
+      "scope": "train-only fit, never oldsample model reused as Round1 fit"
+    },
+    {
+      "script": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/contracts-01/calibrate.py",
+      "status": "requires-boundary-review",
+      "scope": "train-only fit, never oldsample model reused as Round1 fit"
+    },
+    {
+      "script": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-115622z-cost-gated-ioc/runs/train-calibration-01/calibrate.py",
+      "status": "requires-boundary-review",
+      "scope": "train-only fit, never oldsample model reused as Round1 fit"
+    }
+  ],
+  "training_requirement": "Review train_fit_commands and refit only Round1 train; preserved historical embedded weights/thresholds are historical variants, not newly fitted Round1 models.",
+  "aliases_to_other_implementations": []
+}

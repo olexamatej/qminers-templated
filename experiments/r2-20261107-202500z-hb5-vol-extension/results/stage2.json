@@ -1,0 +1,1537 @@
+[
+ {
+  "name": "G2_max_pos75_cap0_hold0.0_th0.75_win3.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 3000000,
+   "VG_TH": 0.75,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold5.0_th0.75_win3.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 3000000,
+   "VG_TH": 0.75,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold0.0_th1.0_win3.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 3000000,
+   "VG_TH": 1.0,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold5.0_th1.0_win3.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 3000000,
+   "VG_TH": 1.0,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold0.0_th1.25_win3.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 3000000,
+   "VG_TH": 1.25,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold5.0_th1.25_win3.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 3000000,
+   "VG_TH": 1.25,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold0.0_th1.5_win3.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 3000000,
+   "VG_TH": 1.5,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold5.0_th1.5_win3.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 3000000,
+   "VG_TH": 1.5,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold0.0_th1.75_win3.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 3000000,
+   "VG_TH": 1.75,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold5.0_th1.75_win3.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 3000000,
+   "VG_TH": 1.75,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold0.0_th2.0_win3.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 3000000,
+   "VG_TH": 2.0,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold5.0_th2.0_win3.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 3000000,
+   "VG_TH": 2.0,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold0.0_th0.75_win5.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 5000000,
+   "VG_TH": 0.75,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold5.0_th0.75_win5.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 5000000,
+   "VG_TH": 0.75,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold0.0_th1.0_win5.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 5000000,
+   "VG_TH": 1.0,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold5.0_th1.0_win5.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 5000000,
+   "VG_TH": 1.0,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold0.0_th1.25_win5.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 5000000,
+   "VG_TH": 1.25,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold5.0_th1.25_win5.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 5000000,
+   "VG_TH": 1.25,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold0.0_th1.5_win5.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 5000000,
+   "VG_TH": 1.5,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold5.0_th1.5_win5.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 5000000,
+   "VG_TH": 1.5,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold0.0_th1.75_win5.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 5000000,
+   "VG_TH": 1.75,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold5.0_th1.75_win5.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 5000000,
+   "VG_TH": 1.75,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold0.0_th2.0_win5.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 5000000,
+   "VG_TH": 2.0,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold5.0_th2.0_win5.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 5000000,
+   "VG_TH": 2.0,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold0.0_th0.75_win10.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 0.75,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold5.0_th0.75_win10.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 0.75,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold0.0_th1.0_win10.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 1.0,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold5.0_th1.0_win10.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 1.0,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold0.0_th1.25_win10.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 1.25,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold5.0_th1.25_win10.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 1.25,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold0.0_th1.5_win10.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 1.5,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold5.0_th1.5_win10.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 1.5,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold0.0_th1.75_win10.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 1.75,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold5.0_th1.75_win10.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 1.75,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold0.0_th2.0_win10.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 2.0,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold5.0_th2.0_win10.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 2.0,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold0.0_th0.75_win20.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 20000000,
+   "VG_TH": 0.75,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold5.0_th0.75_win20.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 20000000,
+   "VG_TH": 0.75,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold0.0_th1.0_win20.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 20000000,
+   "VG_TH": 1.0,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold5.0_th1.0_win20.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 20000000,
+   "VG_TH": 1.0,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold0.0_th1.25_win20.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 20000000,
+   "VG_TH": 1.25,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold5.0_th1.25_win20.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 20000000,
+   "VG_TH": 1.25,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold0.0_th1.5_win20.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 20000000,
+   "VG_TH": 1.5,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold5.0_th1.5_win20.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 20000000,
+   "VG_TH": 1.5,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold0.0_th1.75_win20.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 20000000,
+   "VG_TH": 1.75,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold5.0_th1.75_win20.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 20000000,
+   "VG_TH": 1.75,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold0.0_th2.0_win20.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 20000000,
+   "VG_TH": 2.0,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos75_cap0_hold5.0_th2.0_win20.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 20000000,
+   "VG_TH": 2.0,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold0.0_th0.75_win3.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 3000000,
+   "VG_TH": 0.75,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold5.0_th0.75_win3.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 3000000,
+   "VG_TH": 0.75,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold0.0_th1.0_win3.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 3000000,
+   "VG_TH": 1.0,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold5.0_th1.0_win3.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 3000000,
+   "VG_TH": 1.0,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold0.0_th1.25_win3.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 3000000,
+   "VG_TH": 1.25,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold5.0_th1.25_win3.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 3000000,
+   "VG_TH": 1.25,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold0.0_th1.5_win3.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 3000000,
+   "VG_TH": 1.5,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold5.0_th1.5_win3.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 3000000,
+   "VG_TH": 1.5,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold0.0_th1.75_win3.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 3000000,
+   "VG_TH": 1.75,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold5.0_th1.75_win3.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 3000000,
+   "VG_TH": 1.75,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold0.0_th2.0_win3.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 3000000,
+   "VG_TH": 2.0,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold5.0_th2.0_win3.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 3000000,
+   "VG_TH": 2.0,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold0.0_th0.75_win5.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 5000000,
+   "VG_TH": 0.75,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold5.0_th0.75_win5.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 5000000,
+   "VG_TH": 0.75,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold0.0_th1.0_win5.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 5000000,
+   "VG_TH": 1.0,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold5.0_th1.0_win5.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 5000000,
+   "VG_TH": 1.0,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold0.0_th1.25_win5.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 5000000,
+   "VG_TH": 1.25,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold5.0_th1.25_win5.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 5000000,
+   "VG_TH": 1.25,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold0.0_th1.5_win5.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 5000000,
+   "VG_TH": 1.5,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold5.0_th1.5_win5.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 5000000,
+   "VG_TH": 1.5,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold0.0_th1.75_win5.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 5000000,
+   "VG_TH": 1.75,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold5.0_th1.75_win5.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 5000000,
+   "VG_TH": 1.75,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold0.0_th2.0_win5.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 5000000,
+   "VG_TH": 2.0,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold5.0_th2.0_win5.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 5000000,
+   "VG_TH": 2.0,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold0.0_th0.75_win10.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 0.75,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold5.0_th0.75_win10.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 0.75,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold0.0_th1.0_win10.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 1.0,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold5.0_th1.0_win10.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 1.0,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold0.0_th1.25_win10.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 1.25,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold5.0_th1.25_win10.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 1.25,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold0.0_th1.5_win10.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 1.5,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold5.0_th1.5_win10.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 1.5,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold0.0_th1.75_win10.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 1.75,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold5.0_th1.75_win10.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 1.75,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold0.0_th2.0_win10.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 2.0,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold5.0_th2.0_win10.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 2.0,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold0.0_th0.75_win20.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 20000000,
+   "VG_TH": 0.75,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold5.0_th0.75_win20.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 20000000,
+   "VG_TH": 0.75,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold0.0_th1.0_win20.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 20000000,
+   "VG_TH": 1.0,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold5.0_th1.0_win20.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 20000000,
+   "VG_TH": 1.0,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold0.0_th1.25_win20.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 20000000,
+   "VG_TH": 1.25,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold5.0_th1.25_win20.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 20000000,
+   "VG_TH": 1.25,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold0.0_th1.5_win20.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 20000000,
+   "VG_TH": 1.5,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold5.0_th1.5_win20.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 20000000,
+   "VG_TH": 1.5,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold0.0_th1.75_win20.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 20000000,
+   "VG_TH": 1.75,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold5.0_th1.75_win20.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 20000000,
+   "VG_TH": 1.75,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold0.0_th2.0_win20.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 20000000,
+   "VG_TH": 2.0,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 0,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "G2_max_pos100_cap0_hold5.0_th2.0_win20.0",
+  "family": "G",
+  "params": {
+   "VG_WIN_US": 20000000,
+   "VG_TH": 2.0,
+   "VG_CAP": 0,
+   "VG_HOLD_US": 5000000,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "GS2_max_pos100_cap0_th1.5_win5.0_vs_ref0.75",
+  "family": "GS",
+  "params": {
+   "VG_WIN_US": 5000000,
+   "VG_TH": 1.5,
+   "VG_CAP": 0,
+   "MAX_POS": 100,
+   "VS_REF": 0.75
+  }
+ },
+ {
+  "name": "GS2_max_pos100_cap0_th1.5_win5.0_vs_ref1.0",
+  "family": "GS",
+  "params": {
+   "VG_WIN_US": 5000000,
+   "VG_TH": 1.5,
+   "VG_CAP": 0,
+   "MAX_POS": 100,
+   "VS_REF": 1.0
+  }
+ },
+ {
+  "name": "GS2_max_pos100_cap0_th1.5_win5.0_vs_ref1.5",
+  "family": "GS",
+  "params": {
+   "VG_WIN_US": 5000000,
+   "VG_TH": 1.5,
+   "VG_CAP": 0,
+   "MAX_POS": 100,
+   "VS_REF": 1.5
+  }
+ },
+ {
+  "name": "GS2_max_pos100_cap0_th2.0_win5.0_vs_ref0.75",
+  "family": "GS",
+  "params": {
+   "VG_WIN_US": 5000000,
+   "VG_TH": 2.0,
+   "VG_CAP": 0,
+   "MAX_POS": 100,
+   "VS_REF": 0.75
+  }
+ },
+ {
+  "name": "GS2_max_pos100_cap0_th2.0_win5.0_vs_ref1.0",
+  "family": "GS",
+  "params": {
+   "VG_WIN_US": 5000000,
+   "VG_TH": 2.0,
+   "VG_CAP": 0,
+   "MAX_POS": 100,
+   "VS_REF": 1.0
+  }
+ },
+ {
+  "name": "GS2_max_pos100_cap0_th2.0_win5.0_vs_ref1.5",
+  "family": "GS",
+  "params": {
+   "VG_WIN_US": 5000000,
+   "VG_TH": 2.0,
+   "VG_CAP": 0,
+   "MAX_POS": 100,
+   "VS_REF": 1.5
+  }
+ },
+ {
+  "name": "GS2_max_pos100_cap0_th1.5_win10.0_vs_ref0.75",
+  "family": "GS",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 1.5,
+   "VG_CAP": 0,
+   "MAX_POS": 100,
+   "VS_REF": 0.75
+  }
+ },
+ {
+  "name": "GS2_max_pos100_cap0_th1.5_win10.0_vs_ref1.0",
+  "family": "GS",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 1.5,
+   "VG_CAP": 0,
+   "MAX_POS": 100,
+   "VS_REF": 1.0
+  }
+ },
+ {
+  "name": "GS2_max_pos100_cap0_th1.5_win10.0_vs_ref1.5",
+  "family": "GS",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 1.5,
+   "VG_CAP": 0,
+   "MAX_POS": 100,
+   "VS_REF": 1.5
+  }
+ },
+ {
+  "name": "GS2_max_pos100_cap0_th2.0_win10.0_vs_ref0.75",
+  "family": "GS",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 2.0,
+   "VG_CAP": 0,
+   "MAX_POS": 100,
+   "VS_REF": 0.75
+  }
+ },
+ {
+  "name": "GS2_max_pos100_cap0_th2.0_win10.0_vs_ref1.0",
+  "family": "GS",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 2.0,
+   "VG_CAP": 0,
+   "MAX_POS": 100,
+   "VS_REF": 1.0
+  }
+ },
+ {
+  "name": "GS2_max_pos100_cap0_th2.0_win10.0_vs_ref1.5",
+  "family": "GS",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 2.0,
+   "VG_CAP": 0,
+   "MAX_POS": 100,
+   "VS_REF": 1.5
+  }
+ },
+ {
+  "name": "GPULL2_max_pos100_pull_th0.0_cap0_th1.25_win10.0",
+  "family": "GPULL",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 1.25,
+   "VG_CAP": 0,
+   "MAX_POS": 100,
+   "PULL_TH": 0.0
+  }
+ },
+ {
+  "name": "GPULL2_max_pos100_pull_th0.0_cap0_th1.5_win10.0",
+  "family": "GPULL",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 1.5,
+   "VG_CAP": 0,
+   "MAX_POS": 100,
+   "PULL_TH": 0.0
+  }
+ },
+ {
+  "name": "GPULL2_max_pos100_pull_th0.0_cap0_th2.0_win10.0",
+  "family": "GPULL",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 2.0,
+   "VG_CAP": 0,
+   "MAX_POS": 100,
+   "PULL_TH": 0.0
+  }
+ },
+ {
+  "name": "GPULL2_max_pos100_pull_th0.4_cap0_th1.25_win10.0",
+  "family": "GPULL",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 1.25,
+   "VG_CAP": 0,
+   "MAX_POS": 100,
+   "PULL_TH": 0.4
+  }
+ },
+ {
+  "name": "GPULL2_max_pos100_pull_th0.4_cap0_th1.5_win10.0",
+  "family": "GPULL",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 1.5,
+   "VG_CAP": 0,
+   "MAX_POS": 100,
+   "PULL_TH": 0.4
+  }
+ },
+ {
+  "name": "GPULL2_max_pos100_pull_th0.4_cap0_th2.0_win10.0",
+  "family": "GPULL",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 2.0,
+   "VG_CAP": 0,
+   "MAX_POS": 100,
+   "PULL_TH": 0.4
+  }
+ },
+ {
+  "name": "GPULL2_max_pos100_pull_th0.8_cap0_th1.25_win10.0",
+  "family": "GPULL",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 1.25,
+   "VG_CAP": 0,
+   "MAX_POS": 100,
+   "PULL_TH": 0.8
+  }
+ },
+ {
+  "name": "GPULL2_max_pos100_pull_th0.8_cap0_th1.5_win10.0",
+  "family": "GPULL",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 1.5,
+   "VG_CAP": 0,
+   "MAX_POS": 100,
+   "PULL_TH": 0.8
+  }
+ },
+ {
+  "name": "GPULL2_max_pos100_pull_th0.8_cap0_th2.0_win10.0",
+  "family": "GPULL",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 2.0,
+   "VG_CAP": 0,
+   "MAX_POS": 100,
+   "PULL_TH": 0.8
+  }
+ },
+ {
+  "name": "GE22_edge21.0_max_pos100_cap0_th1.25_win10.0",
+  "family": "GE2",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 1.25,
+   "VG_CAP": 0,
+   "MAX_POS": 100,
+   "EDGE2": 1.0
+  }
+ },
+ {
+  "name": "GE22_edge21.0_max_pos100_cap0_th1.5_win10.0",
+  "family": "GE2",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 1.5,
+   "VG_CAP": 0,
+   "MAX_POS": 100,
+   "EDGE2": 1.0
+  }
+ },
+ {
+  "name": "GE22_edge21.0_max_pos100_cap0_th2.0_win10.0",
+  "family": "GE2",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 2.0,
+   "VG_CAP": 0,
+   "MAX_POS": 100,
+   "EDGE2": 1.0
+  }
+ },
+ {
+  "name": "GJ2_max_pos100_cap0_hold15.0_jump3.0_th1.5_win10.0",
+  "family": "GJ",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 1.5,
+   "VG_JUMP": 3.0,
+   "VG_HOLD_US": 15000000,
+   "VG_CAP": 0,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "GJ2_max_pos100_cap0_hold15.0_jump3.0_th2.0_win10.0",
+  "family": "GJ",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 2.0,
+   "VG_JUMP": 3.0,
+   "VG_HOLD_US": 15000000,
+   "VG_CAP": 0,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "GJ2_max_pos100_cap0_hold15.0_jump5.0_th1.5_win10.0",
+  "family": "GJ",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 1.5,
+   "VG_JUMP": 5.0,
+   "VG_HOLD_US": 15000000,
+   "VG_CAP": 0,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "GJ2_max_pos100_cap0_hold15.0_jump5.0_th2.0_win10.0",
+  "family": "GJ",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 2.0,
+   "VG_JUMP": 5.0,
+   "VG_HOLD_US": 15000000,
+   "VG_CAP": 0,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "P2_max_pos100_pull_all1_th1.5_win10.0",
+  "family": "P",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 1.5,
+   "VG_PULL_ALL": true,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "P2_max_pos100_pull_all1_th2.0_win10.0",
+  "family": "P",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 2.0,
+   "VG_PULL_ALL": true,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "P2_max_pos100_pull_all1_th2.5_win10.0",
+  "family": "P",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 2.5,
+   "VG_PULL_ALL": true,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "P2_max_pos100_pull_all1_th1.5_win30.0",
+  "family": "P",
+  "params": {
+   "VG_WIN_US": 30000000,
+   "VG_TH": 1.5,
+   "VG_PULL_ALL": true,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "P2_max_pos100_pull_all1_th2.5_win30.0",
+  "family": "P",
+  "params": {
+   "VG_WIN_US": 30000000,
+   "VG_TH": 2.5,
+   "VG_PULL_ALL": true,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "P2_max_pos100_pull_all1_th1.75_win30.0",
+  "family": "P",
+  "params": {
+   "VG_WIN_US": 30000000,
+   "VG_TH": 1.75,
+   "VG_PULL_ALL": true,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "GSIZE2_max_pos100_order_size100_cap0_th1.5_win10.0",
+  "family": "GSIZE",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 1.5,
+   "VG_CAP": 0,
+   "MAX_POS": 100,
+   "ORDER_SIZE": 100
+  }
+ },
+ {
+  "name": "GN2_max_pos100_cap0_notake1_th1.5_win10.0",
+  "family": "GN",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 1.5,
+   "VG_CAP": 0,
+   "MAX_POS": 100,
+   "VG_NOTAKE": true
+  }
+ },
+ {
+  "name": "GSIZE2_max_pos100_order_size100_cap0_th2.0_win10.0",
+  "family": "GSIZE",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 2.0,
+   "VG_CAP": 0,
+   "MAX_POS": 100,
+   "ORDER_SIZE": 100
+  }
+ },
+ {
+  "name": "GN2_max_pos100_cap0_notake1_th2.0_win10.0",
+  "family": "GN",
+  "params": {
+   "VG_WIN_US": 10000000,
+   "VG_TH": 2.0,
+   "VG_CAP": 0,
+   "MAX_POS": 100,
+   "VG_NOTAKE": true
+  }
+ },
+ {
+  "name": "S2_max_pos75_win5.0_vs_ref0.5",
+  "family": "S",
+  "params": {
+   "VS_REF": 0.5,
+   "VG_WIN_US": 5000000,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "S2_max_pos100_win5.0_vs_ref0.5",
+  "family": "S",
+  "params": {
+   "VS_REF": 0.5,
+   "VG_WIN_US": 5000000,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "S2_max_pos75_win10.0_vs_ref0.5",
+  "family": "S",
+  "params": {
+   "VS_REF": 0.5,
+   "VG_WIN_US": 10000000,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "S2_max_pos100_win10.0_vs_ref0.5",
+  "family": "S",
+  "params": {
+   "VS_REF": 0.5,
+   "VG_WIN_US": 10000000,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "S2_max_pos75_win5.0_vs_ref0.75",
+  "family": "S",
+  "params": {
+   "VS_REF": 0.75,
+   "VG_WIN_US": 5000000,
+   "MAX_POS": 75
+  }
+ },
+ {
+  "name": "S2_max_pos100_win5.0_vs_ref0.75",
+  "family": "S",
+  "params": {
+   "VS_REF": 0.75,
+   "VG_WIN_US": 5000000,
+   "MAX_POS": 100
+  }
+ },
+ {
+  "name": "S2_max_pos75_win10.0_vs_ref0.75",
+  "family": "S",
+  "params": {
+   "VS_REF": 0.75,
+   "VG_WIN_US": 10000000,
+   "MAX_POS": 75
+  }
+ }
+]

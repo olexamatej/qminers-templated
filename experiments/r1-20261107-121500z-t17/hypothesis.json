@@ -1,0 +1,7 @@
+{
+  "id": "r1-20261107-121500z-t17",
+  "revision": 1,
+  "claim": "Prázdná strategie dává nulový účet.",
+  "rationale": "Round 1 campaign T17: No trade. Mechanism and dependencies: D08. Prior sample conclusions are not transferred.",
+  "success_criterion": "PnL=cash=inventory=penalty=own_fill_events=0 na příslušném splitu. Trading: penalty=0, declared cap <=20 except explicit size/risk experiment; train PnL delta >0 versus corresponding baseline and no-trade for promotion, runtime <=900 s. Analytical: disclose all horizons/blocks and missingness; no trading PnL claim."
+}

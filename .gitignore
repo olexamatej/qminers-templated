@@ -1,4 +1,5 @@
 .venv/
+.env
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -6,7 +7,29 @@ __pycache__/
 # The rounds' market data, downloaded from the website
 data/*
 !data/.gitkeep
-!data/sample.csv.gz
+!data/round3.csv.gz
+# Superseded Round 1 and Round 2 tapes, renamed so agents don't pick them up by accident
+!data/archive/
+data/archive/*
+!data/archive/round1_ARCHIVED_DO_NOT_USE.csv.gz
+!data/archive/round2_ARCHIVED_DO_NOT_USE.csv.gz
+!data/generate_snapshots.py
+!data/README.md
 # Simulator output
 logs/*
 !logs/.gitkeep
+experiments/**/.publish-*
+
+*.so
+build/
+simulator/_native_manifest.py
+
+# Local implementation briefs for delegated research
+/olexa-plan/
+
+# Dashboard frontend dependencies (built bundle in dashboard/static is committed)
+dashboard/web/node_modules/
+
+# Local planning documents (keep experiment evidence tracked)
+/*plan*.md
+/*PLAN*.md

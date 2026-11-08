@@ -1,0 +1,8 @@
+[
+  {"name": "a7_r1_dirp_q1_hold0", "params": {"DI_MINQ": 1, "DI_DIR": 1, "DI_QTY": 100, "OVR_HOLD_US": 0}},
+  {"name": "a7_r1_dirm_q1_hold0", "params": {"DI_MINQ": 1, "DI_DIR": -1, "DI_QTY": 100, "OVR_HOLD_US": 0}},
+  {"name": "a7_r1_dirp_q1_hold50x20", "params": {"DI_MINQ": 1, "DI_DIR": 1, "DI_QTY": 100, "OVR_HOLD_US": 50000, "JS_EXTRA": 20}},
+  {"name": "a7_r1_dirp_q100_hold0", "params": {"DI_MINQ": 100, "DI_DIR": 1, "DI_QTY": 100, "OVR_HOLD_US": 0}},
+  {"name": "a7_r1_dirp_q1_noextra", "params": {"DI_MINQ": 1, "DI_DIR": 1, "DI_QTY": 100, "JS_EXTRA": 0, "OVR_HOLD_US": 0}},
+  {"name": "a7_r1_dirp_q1_extra10_hold0", "params": {"DI_MINQ": 1, "DI_DIR": 1, "DI_QTY": 100, "JS_EXTRA": 10, "OVR_HOLD_US": 0}}
+]

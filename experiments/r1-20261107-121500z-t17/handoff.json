@@ -1,0 +1,72 @@
+{
+  "experiment_id": "r1-20261107-121500z-t17",
+  "nodes": [
+    "T17.prepare"
+  ],
+  "branch": "t3/prepare-no-trade-check",
+  "registration_commit": "c13159c08a860e6be4c667e06ace19b14d3747c8",
+  "implementation_commit": "d0190d95167a1b0a19f1a66e10ada4dd38683858",
+  "changed_paths": [
+    "experiments/r1-20261107-121500z-t17/analysis.py",
+    "experiments/r1-20261107-121500z-t17/test_analysis.py",
+    "experiments/r1-20261107-121500z-t17/schema.md",
+    "experiments/r1-20261107-121500z-t17/handoff.json"
+  ],
+  "verification": [
+    {
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python -m unittest discover -s experiments/r1-20261107-121500z-t17 -p test_analysis.py -v",
+      "result": "PASS: 2 tests; the actual simulator invoked the unchanged template on a five-event synthetic tape, including a market trade; cash, inventory, pnl, breach_penalty, fills, and traded_volume were all zero. The summary helper rejected missing and nonzero account fields."
+    },
+    {
+      "command": "sha256sum strategies/template_strategy.py experiments/r1-20261107-121500z-t17/strategy.py",
+      "result": "Both SHA-256 values were f6513d77cd9d83a6e5f8ab817ea196aa678b5ec6431f287872724da76ed9d2f3."
+    },
+    {
+      "command": "git var GIT_AUTHOR_IDENT && git var GIT_COMMITTER_IDENT",
+      "result": "Both resolved to Dominik Huml <ramsayofbolton@gmail.com>; implementation committed as d0190d95167a1b0a19f1a66e10ada4dd38683858."
+    }
+  ],
+  "artifact_schema": {
+    "t17_no_trade_summary": {
+      "fields": {
+        "cash": "number, exactly 0",
+        "inventory": "integer, exactly 0",
+        "pnl": "number, exactly 0",
+        "breach_penalty": "number, exactly 0",
+        "fills": "integer, exactly 0",
+        "traded_volume": "integer, exactly 0"
+      },
+      "details": "Defined by analysis.summarize_no_trade_result; sourced from an actual SimulationResult."
+    },
+    "d02_expected_grid": {
+      "sampling_interval_us": 100000,
+      "as_of_rule": "source time <= row time; source time retained and missingness explicit",
+      "features": [
+        "mid",
+        "best bid and ask",
+        "bid and ask quantity",
+        "bid and ask depth at levels 1 through 5",
+        "cumulative event OFI",
+        "cumulative signed market-to-market trade volume"
+      ],
+      "horizons_us": [
+        100000,
+        1000000,
+        5000000
+      ],
+      "label_source_time_exclusive_end_us": 7200000000,
+      "physical_column_names_and_serialization": "Not defined by the campaign contract; bind only after D02 supplies the immutable artifact and physical schema."
+    }
+  },
+  "missing_prerequisites": [
+    "D08 controlled verification must complete before T17.measure, as required by the DAG.",
+    "The coordinator must run the registered T17 train baseline; this worker did not publish a candidate or run economic data.",
+    "The immutable D02 artifact and its physical schema are not available yet; no D02 data was read."
+  ],
+  "conclusion": "T17.prepare is ready: the unchanged template remained at zero account values through a real-engine synthetic replay, and the result-summary checks passed.",
+  "limitations": [
+    "Synthetic technical evidence only; no Round 1 tape, economic interval, PnL measurement, candidate, validation, or final run was used.",
+    "The D02 grid is documented at the logical contract level only; physical names and serialization remain unspecified."
+  ],
+  "next_test": "After D08 verification, have the coordinator run the registered T17 baseline on train [8661,7200000000) us and check the same six account fields for exact zero."
+}

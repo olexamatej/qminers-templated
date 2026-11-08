@@ -1,0 +1,43 @@
+# Jednotná reprodukce a audit experimentů
+
+## Hypotéza
+
+Existující politiky lze reprodukovat na jediném Round 1 train se stejným enginem, účetnictvím a metrikami. Kritérium: všechny proveditelné politiky mají zachycené vstupy, dokončený běh a strict compare se stejnou cohort. Změny risku jsou explicitní, nikoli signal-only srovnání. Nejde o novou hypotézu ziskovosti.
+
+## Mechanismus
+
+Zmrazení existujících konfigurací, deduplikace přes zdroj/parametry/seed a nový nativní train replay. Žádný nový tuning.
+
+## Podmínky a metriky
+
+[Předem zmrazený společný protokol](../../research/experiment_alignment_20261107/PROTOCOL.cs.md); všechny metriky a rozdíly risku jsou v [úplném auditu](../../research/experiment_alignment_20261107/REPORT.cs.md).
+
+## Výsledky a závěr
+
+34 vstupů, 25/25 nových dokončených konfigurací, strict compare přijat. Původních 39 reportů přesně archivováno; 15 historických reportů/protokolů inventarizováno. Všechny tři R31 seedy dokončeny. Train evidence, bez nové propagace nebo tvrzení významnosti.
+
+[Všechny konkrétní nové runy a metriky](../../research/experiment_alignment_20261107/results.json) · [R29/R30/R30M receipts](../../research/experiment_alignment_20261107/trading-diagnostics/index.json).
+
+## Historie a důkazy
+
+[Zmrazené vstupy a aliasy](../../research/experiment_alignment_20261107/plan.json) · [Původní reporty a archivní hashe](../../research/experiment_alignment_20261107/report-audit.json) · [Původních sedm kohort](../../research/experiment_alignment_20261107/run-audit.json).
+
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Kdo / model / reasoning effort: neuvedeno.
+
+Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
+
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL | Vzorkovaný propad | Pokuta |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| [20261107T132952500775Z-45ba715ee94f](../runs/20261107T132952500775Z-45ba715ee94f/outcome.json) | r1-20261107-132300z-alignment-A021 | — | 362e8208 / train | Dokončeno | 8297 | 212 | 0 |
+| [20261107T132958105785Z-860ffc2d38eb](../runs/20261107T132958105785Z-860ffc2d38eb/outcome.json) | r1-20261107-132300z-alignment-A022 | — | 362e8208 / train | Dokončeno | 178899 | 604 | 0 |
+| [20261107T132959004155Z-7720d45cd1b5](../runs/20261107T132959004155Z-7720d45cd1b5/outcome.json) | r1-20261107-132300z-alignment-A023 | — | 362e8208 / train | Dokončeno | 2340 | 3360 | 0 |
+| [20261107T133000639356Z-9093b6b343bb](../runs/20261107T133000639356Z-9093b6b343bb/outcome.json) | r1-20261107-132300z-alignment-A024 | — | 362e8208 / train | Dokončeno | -410 | 410 | 0 |
+| [20261107T133005855650Z-e73127a1a0c7](../runs/20261107T133005855650Z-e73127a1a0c7/outcome.json) | r1-20261107-132300z-alignment-A025 | — | 362e8208 / train | Dokončeno | 154944 | 922 | 0 |
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->

@@ -1,0 +1,135 @@
+{
+  "accounts_summed": false,
+  "block_edges_us": [
+    8661,
+    2400000000,
+    4800000000,
+    7200000000
+  ],
+  "blocks": [
+    {
+      "contribution_pnl": 769.0,
+      "end_curve_timestamp_us": 2399008661,
+      "end_pnl": 769.0,
+      "end_us_exclusive": 2400000000,
+      "fills": {
+        "buy_volume": 1855,
+        "end_inventory": 6,
+        "exposure_duration_s": 2399.991339,
+        "exposure_lot_seconds": 18489.777233,
+        "fill_event_count": 3704,
+        "mean_abs_inventory": 7.70410164926016,
+        "peak_abs_inventory": 20,
+        "post_window_drain_fill_events": 0,
+        "sell_volume": 1849,
+        "start_inventory": 0,
+        "traded_volume": 3704,
+        "unique_order_count": 3704
+      },
+      "index": 1,
+      "label": "train_1",
+      "start_curve_timestamp_us": 8661,
+      "start_pnl": 0.0,
+      "start_us": 8661,
+      "terminal_block": false,
+      "valuation_coordinate_us": 2399008661
+    },
+    {
+      "contribution_pnl": 1186.0,
+      "end_curve_timestamp_us": 4799008661,
+      "end_pnl": 1955.0,
+      "end_us_exclusive": 4800000000,
+      "fills": {
+        "buy_volume": 1861,
+        "end_inventory": 0,
+        "exposure_duration_s": 2400.0,
+        "exposure_lot_seconds": 23540.295998,
+        "fill_event_count": 3728,
+        "mean_abs_inventory": 9.808456665833333,
+        "peak_abs_inventory": 20,
+        "post_window_drain_fill_events": 0,
+        "sell_volume": 1867,
+        "start_inventory": 6,
+        "traded_volume": 3728,
+        "unique_order_count": 3728
+      },
+      "index": 2,
+      "label": "train_2",
+      "start_curve_timestamp_us": 2399008661,
+      "start_pnl": 769.0,
+      "start_us": 2400000000,
+      "terminal_block": false,
+      "valuation_coordinate_us": 4799008661
+    },
+    {
+      "contribution_pnl": 863.0,
+      "end_curve_timestamp_us": 7199997241,
+      "end_pnl": 2818.0,
+      "end_us_exclusive": 7200000000,
+      "fills": {
+        "buy_volume": 1859,
+        "end_inventory": 12,
+        "exposure_duration_s": 2399.997241,
+        "exposure_lot_seconds": 25410.651579,
+        "fill_event_count": 3706,
+        "mean_abs_inventory": 10.587783662789636,
+        "peak_abs_inventory": 20,
+        "post_window_drain_fill_events": 0,
+        "sell_volume": 1847,
+        "start_inventory": 0,
+        "traded_volume": 3706,
+        "unique_order_count": 3706
+      },
+      "index": 3,
+      "label": "train_3",
+      "start_curve_timestamp_us": 4799008661,
+      "start_pnl": 1955.0,
+      "start_us": 4800000000,
+      "terminal_block": true,
+      "valuation_coordinate_us": 7199997241
+    }
+  ],
+  "provenance": {
+    "analysis_sha256": "6ce72638544c2eb6f2c7c53bd40cc6d291a6199cf01b012e31a2d9147deccac2",
+    "input_sha256": {
+      "fills.csv": "e37de42af48a8fb14d809831c0bd4cd6d1ff5b5f351877bec39ec799e7cf40d9",
+      "outcome.json": "827f56c8bf58a2c4b3278cc06a13d55c486207d541b9f9be48c1a0332d1b6084",
+      "pnl.csv": "58726600ccf4e88653fc6d7c153a94ffbcd1210f8902c74a940da0cfe7f8aafc"
+    },
+    "run_id": "20261107T132848835463Z-cc24c0b33faa"
+  },
+  "schema_version": 1,
+  "source": {
+    "fill_ledger_available": true,
+    "fills_csv_schema": [
+      "timestamp_us",
+      "order_id",
+      "side",
+      "price",
+      "quantity",
+      "cash",
+      "inventory"
+    ],
+    "pnl_csv_schema": [
+      "timestamp_us",
+      "elapsed_s",
+      "pnl"
+    ],
+    "pnl_points": 7201
+  },
+  "terminal": {
+    "curve_timestamp_us": 7199997241,
+    "eof_drain_us": 0,
+    "last_market_event_us": 7199997241,
+    "pnl": 2818.0,
+    "post_split_drain_us": 0,
+    "split_end_us": 7200000000,
+    "valuation_coordinate_us": 7199997241
+  },
+  "train_interval_us": {
+    "end_exclusive": 7200000000,
+    "start_inclusive": 8661
+  },
+  "worst_exposure_block": "train_1",
+  "worst_pnl_contribution_block": "train_1"
+}

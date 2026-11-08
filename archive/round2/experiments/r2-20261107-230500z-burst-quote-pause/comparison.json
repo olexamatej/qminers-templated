@@ -1,0 +1,96 @@
+{
+  "checks": {
+    "baseline_total_181377": true,
+    "original_leader_all_fold_metrics_equal": true,
+    "original_leader_curve_hashes_equal": true,
+    "disabled_all_fold_metrics_equal": true,
+    "disabled_curve_hashes_equal": true
+  },
+  "rows": [
+    {
+      "name": "baseline",
+      "run": "20261107T230939694210Z-16669b0ef65e",
+      "pnl": 181377.0,
+      "delta": 0.0,
+      "paired_fold_deltas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "paired_wins": 0,
+      "penalty": 250.0,
+      "drawdown_sampled": 3099.0,
+      "full_pnl": null,
+      "full_reason": "Remote API only five reset folds; no new full replay authorized in this wave."
+    },
+    {
+      "name": "burst20",
+      "run": "20261107T230939698387Z-e6b204473971",
+      "pnl": 178537.0,
+      "delta": -2840.0,
+      "paired_fold_deltas": [
+        -755.0,
+        -337.0,
+        -603.0,
+        -626.0,
+        -519.0
+      ],
+      "paired_wins": 0,
+      "penalty": 300.0,
+      "drawdown_sampled": 3099.0,
+      "full_pnl": null,
+      "full_reason": "Remote API only five reset folds; no new full replay authorized in this wave."
+    },
+    {
+      "name": "delayed100",
+      "run": "20261107T230939697160Z-41379cffd139",
+      "pnl": 181673.0,
+      "delta": 296.0,
+      "paired_fold_deltas": [
+        5.0,
+        -43.0,
+        334.0,
+        0.0,
+        0.0
+      ],
+      "paired_wins": 2,
+      "penalty": 250.0,
+      "drawdown_sampled": 3099.0,
+      "full_pnl": null,
+      "full_reason": "Remote API only five reset folds; no new full replay authorized in this wave."
+    },
+    {
+      "name": "disabled",
+      "run": "20261107T230939709596Z-51155b84cea0",
+      "pnl": 181377.0,
+      "delta": 0.0,
+      "paired_fold_deltas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "paired_wins": 0,
+      "penalty": 250.0,
+      "drawdown_sampled": 3099.0,
+      "full_pnl": null,
+      "full_reason": "Remote API only five reset folds; no new full replay authorized in this wave."
+    }
+  ],
+  "decision": "archive",
+  "attribution": {
+    "member": "Dominik Huml",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "xhigh"
+  },
+  "limitation": "HTTP client receipts; remote original requests/evaluator source/environment not exported.",
+  "project_compare": {
+    "status": "unsupported client receipt",
+    "exit_code": 2,
+    "error": "KeyError: 'plan_sha256'",
+    "interpretation": "Do not claim original evaluator/environment identity or formal experiment.py compare compatibility; exact fold metrics and output hashes are independently compared above."
+  }
+}

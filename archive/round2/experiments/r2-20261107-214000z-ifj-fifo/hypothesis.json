@@ -1,0 +1,7 @@
+{
+  "id": "r2-20261107-214000z-ifj-fifo",
+  "revision": 1,
+  "claim": "Conditional retention of one visible accepted quote one conservative tick behind target, when exact same-price FIFO ahead is small and forecast non-toxic, improves exact IFJ passive execution.",
+  "rationale": "Frozen IFJ e5e5fe...058b. Keep existing forecast/gate/IOC/risk; disable must match baseline curve hashes. Engine FIFO proven on synthetic native/reference traces. Max24 variants; first6 at100ms grace.",
+  "success_criterion": "First6 stop unless >=1% total gain and >=3/5 paired wins, pen<=baseline+250, DD<=1.25baseline. Final >=2% total and >=4/5 paired, worst fold>=baseline-1000, penalty<=baseline+250, DD<=1.25baseline. No follow-up grid if weak."
+}

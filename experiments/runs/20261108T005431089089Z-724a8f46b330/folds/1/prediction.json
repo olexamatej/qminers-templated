@@ -1,0 +1,59 @@
+{
+  "class_counts": [
+    19345,
+    9419,
+    9525,
+    4753
+  ],
+  "first_sample_us": 1352006711,
+  "heads": {
+    "any": {
+      "auc": 0.5,
+      "brier": 0.24782693327099492,
+      "calibration": [
+        {
+          "bin": 5,
+          "observed": 0.5505552715951861,
+          "predicted": 0.5701197485127513,
+          "samples": 43042
+        }
+      ],
+      "observed": 0.5505552715951861,
+      "predicted": 0.5701197485127513
+    },
+    "buy": {
+      "auc": 0.5,
+      "brier": 0.22108914859040205,
+      "calibration": [
+        {
+          "bin": 3,
+          "observed": 0.32925979276055944,
+          "predicted": 0.3447957819009116,
+          "samples": 43042
+        }
+      ],
+      "observed": 0.32925979276055944,
+      "predicted": 0.3447957819009116
+    },
+    "sell": {
+      "auc": 0.5,
+      "brier": 0.22179177496969776,
+      "calibration": [
+        {
+          "bin": 3,
+          "observed": 0.33172250360113376,
+          "predicted": 0.3421671560112523,
+          "samples": 43042
+        }
+      ],
+      "observed": 0.33172250360113376,
+      "predicted": 0.3421671560112523
+    }
+  },
+  "last_sample_us": 1799892089,
+  "log_loss": 1.269869403416062,
+  "log_loss_sum": 54657.71886183414,
+  "prediction_sha256": "ad149f8d0c10a78f125a4aa36d6ca2c1b2f9cd0060f79e4f2208398a3af58916",
+  "samples": 43042,
+  "target_sha256": "8f36a10a054df64ce5cc96bba9e8133777ac098bfc871dd77c4d6589981e8160"
+}

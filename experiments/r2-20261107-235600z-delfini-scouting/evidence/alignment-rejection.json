@@ -1,0 +1,24 @@
+{
+  "created_utc": "2026-11-08T00:45:00Z",
+  "decision": "reject public-tape/private-leaderboard alignment and quarantine derived associations",
+  "high_confidence_observations": [
+    "The organizer publicBacktestFileUrl downloaded byte-identical canonical Round 2 public data: SHA256 88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4, 2193064 rows, ending 5999.996013 seconds.",
+    "The public team curve ends at 1176398.49 for Olexa namichej, exactly matching PRIVATE evaluation 691bf87c-7735-4a5e-9404-b1f319517c08 rather than the public evaluation score 1219503.88.",
+    "PRIVATE evaluation 691bf87c has sourceEvaluationId 48e3a0ce-3e9e-4fae-9919-71066459e741 and exactly the same joint6 source SHA256 1d9c33c2a5b30aadfb3c16cf7286706fa8ad68f1566db360999a097df3dbb780.",
+    "The private archive starts its market log at 5369 us, B@9999 quantity 16; the public tape starts at 67 us, A@10001 quantity 3. They are different event chains.",
+    "The private archive is the authoritative same-policy source for any leaderboard-curve alignment; its events/book/trades logs remain frozen with archive SHA256 419f0b0da3e3594ba4cf4997302648856b2a539e18b615b0dacb08e8fa9066cb and passed CRC verification."
+  ],
+  "quarantined_artifacts_do_not_use_for_market_inference": [
+    "curve-analysis.json",
+    "block-gap.csv",
+    "top-gap-episodes.csv",
+    "largest-gap-boundaries-50ms.csv",
+    "largest-gap-boundaries-50ms-v2.csv",
+    "market-25s.csv (accurate public market observation, wrong chain for private leaderboard inference)"
+  ],
+  "other_diagnostic_defects": [
+    "largest-gap-boundaries-50ms.csv v1 also has invalid first-sample cumulative counters and is independently quarantined.",
+    "The public-chain analysis must not be described as evidence about Delfini's private-market fills, inventory, timing or order types."
+  ],
+  "next_gate": "Require a full 481-point match between own private result PnL and own public leaderboard curve, nonnegative market book reconstruction, independent fill/cash/inventory reconciliation, and explicit disclosure of own-footprint contamination before any private curve analysis."
+}

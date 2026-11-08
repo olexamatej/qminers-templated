@@ -1,0 +1,13 @@
+{
+  "based_on_runs": [
+    "20261107T200914766696Z-cacbe697918a"
+  ],
+  "change_reason": "D3: separation of directional position from spread capture was never enabled on R2 (Luna-D3 b13b62a: 0/44 R2 runs); R1 window c evidence negative even with oracle. Opus-C (a938b65) recommends no run and predicts failure; the lead runs exactly one setting to convert the untested claim into a measured result. Ablation D3-1R (SLOW_GAIN -1) only if D3-1 passes.",
+  "claim": "Blocking passive flips against a strong 10 s slow forecast (per-side inventory limits; reduce-to-flat still allowed) improves TSL0+VOL21 on R2 refit walk-forward.",
+  "created_utc": "2026-11-07T21:06:02.906362+00:00",
+  "id": "r2-20261107-203000z-toxicity-model",
+  "parent": "r2-20261107-203000z-toxicity-model-r4",
+  "rationale": "Setting D3-1 (variants/tsl0_vol21_d3lim.py, constants only vs tsl0_vol21.py): SLOW_EMA_US 10_000_000, SLOW_GAIN 1.0, LIM_K 20.0, LIM0 4.0, LIM_LO 0.0 -> lim_side = 100*clip(4 +/- 20*slow, 0, 1); active when |slow| > 0.15 (~20% of time on prefix). Opus-C verified online slow == offline EMA (max diff 0.0) and limits == formula. Lead prediction (recorded before run): fails both criteria; perfect-carry upper bound 2.5k (OOS) - 7.8k (in-sample) over five folds.",
+  "revision": 5,
+  "success_criterion": "R2 train expanding WF, 5 folds, init 0.375, fit hb25-ols-v1, native. Pass only if vs TSL0+VOL21 refit 75271.16 (cacbe697918a): total higher, >=3/5 paired fold wins, worst fold >= 9823, penalty <= 1009; reported also vs C 83142.00 (total > C, >=3/5 wins, worst >= 12938, penalty <= 1009). Extra reading: sum of gains over VOL21 in F1+F4+F5 must be > 0, else F2 artifact. If pass: run D3-1R ablation (SLOW_GAIN -1.0) before any interpretation."
+}

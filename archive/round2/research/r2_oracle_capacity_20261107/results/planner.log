@@ -1,0 +1,9 @@
+tape: 1,313,720 events, 13,235 taker slots, 22,992 maker opportunities (6s)
+iteration 0: planning value 1,034,815  simulator PnL 885,729  penalty 6,855  maker shortfall 88,913 lots
+iteration 1: planning value 968,516  simulator PnL 903,223  penalty 5,186  maker shortfall 31,047 lots
+
+Maximum gain found: 903,223.07  (simulator PnL, iteration 1)
+  cash 908,409, final inventory 0, penalty 5,185.93, 13,350 filled orders, 820,244 lots
+  planning-model value of that plan: 968,516
+  PnL at 7200 s: 903,223   at 9600 s: 903,223
+  15s on simulator._engine_native

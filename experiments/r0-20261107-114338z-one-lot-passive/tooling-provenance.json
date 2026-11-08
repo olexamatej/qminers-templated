@@ -1,0 +1,26 @@
+{
+  "frozen_alpha_off_sha256": "f024068be460063d3a53580167afaf24ff606a5f80512de42398f7dbaf7785a9",
+  "frozen_alpha_off_commit": "f1f9f4a",
+  "selected_soft25_commit": "0d6eac6",
+  "helper_origin": "harness.py copied byte-identical from technical plan01 source ef123e4 merged main b329239",
+  "helper_hashes": {
+    "harness.py": "5018fc51cce99aa14b859ae207c9abf3b9b70ffd32306e264c57ec69be7d2ee2",
+    "observe.py": "0bd97e2a50fd5457f039153c03e98e663aec36446db5d382c1e576bfc0826eb1",
+    "batch.py": "dd11c63fb5fc06d016edbae22a9471c4e6abb8fea810c5fbce27feaa38333c9c",
+    "validate.py": "a998faa820880fcd8e51d0af001e07b6dc91be750bf1f04a7108e5cd8b267a4a",
+    "analyze.py": "f4bdd434cb6ad3d30f59edb780b13f3d69ec4dce38d7aa018bd3edcd71fd4340",
+    "test_strategy.py": "69d8d075ed1a2c54e0109d1c7a96f76e0f180dd9767d7a4cb02444fe42b6e53f"
+  },
+  "source_reports": {
+    "docs/deep-research-report.md": "05c4984c6deb57c271a8c48296678b2063cb7a6533d9fd33962ef9ad28e13ca5",
+    "docs/gemini-strat.md": "d60ec3080c10aed3658eec71225187c93a65f90eaa7a853183ff70edb705db56"
+  },
+  "observer": "local read-only ExchangeSimulator subclass; result dictionary exact equality to separate official CLI on every archived economic run",
+  "private_event_contract": "delivered once per match by observed engine; no tuple-based fill deduplication",
+  "input_availability": "shared ignored /home/metju/qminers-templated/data/sample.csv; bundled source/round unknown",
+  "heldout_final": "80-100% never executed or analyzed",
+  "performance": "wall times include local process contention; not isolated single-CPU benchmark",
+  "test_command": "PYTHONPATH=. /home/metju/qminers-templated/.venv/bin/python experiments/r0-20261107-114338z-one-lot-passive/test_strategy.py",
+  "measurements_python": "3.13.18",
+  "baseline_resolution": "Initial train runs had pending labels because matched controls launched concurrently; comparisons.json resolves exact final run IDs without modifying immutable provenance"
+}

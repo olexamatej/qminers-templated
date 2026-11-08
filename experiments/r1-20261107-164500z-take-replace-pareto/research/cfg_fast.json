@@ -1,0 +1,58 @@
+{
+ "off": {
+  "strategy": "gstress",
+  "params": {
+   "TAKE_TH": 0.0
+  }
+ },
+ "T0.85_M200_I0": {
+  "strategy": "gstress",
+  "params": {
+   "TAKE_TH": 0.85,
+   "TAKE_MAX": 200,
+   "TAKE_TH_INC": 0.0
+  }
+ },
+ "T0.85_M200_I9": {
+  "strategy": "gstress",
+  "params": {
+   "TAKE_TH": 0.85,
+   "TAKE_MAX": 200,
+   "TAKE_TH_INC": 9.0
+  }
+ },
+ "Gcalm_M200": {
+  "strategy": "gstress",
+  "params": {
+   "TAKE_TH": 0.9,
+   "TAKE_MAX": 200,
+   "TAKE_TH_INC": 9.0,
+   "TAKE_COOLDOWN_US": 500000
+  }
+ },
+ "Gcalm_M100": {
+  "strategy": "gstress",
+  "params": {
+   "TAKE_TH": 0.9,
+   "TAKE_MAX": 100,
+   "TAKE_TH_INC": 9.0,
+   "TAKE_COOLDOWN_US": 500000
+  }
+ },
+ "T0.95_M200_I0": {
+  "strategy": "gstress",
+  "params": {
+   "TAKE_TH": 0.95,
+   "TAKE_MAX": 200,
+   "TAKE_TH_INC": 0.0
+  }
+ },
+ "T1.05_M200_I0": {
+  "strategy": "gstress",
+  "params": {
+   "TAKE_TH": 1.05,
+   "TAKE_MAX": 200,
+   "TAKE_TH_INC": 0.0
+  }
+ }
+}

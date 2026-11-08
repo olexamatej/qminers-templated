@@ -1,0 +1,13 @@
+{
+  "based_on_runs": [
+    "20261108T043535009620Z-774ef3edce7c"
+  ],
+  "change_reason": null,
+  "claim": "Asymmetric public-book sweep costs predict executable direction beyond top-of-book and parent historical-insert forecasts, improving take selection.",
+  "created_utc": "2026-11-08T05:05:28.577586+00:00",
+  "id": "r3-20261108-050700z-sweep-geometry",
+  "parent": null,
+  "rationale": "Measure full visible market-side sweep curves at fixed 1000-lot size. Positive ask-minus-bid slippage predicts upward moves when upward liquidity is easier to exhaust; observe actual visible gaps and exclude own orders. Screen residual information before any trading change.",
+  "revision": 1,
+  "success_criterion": "Development screen fixed before measurement: {'min_gain_pct': 2.0, 'min_gain': 0.0, 'min_wins': None, 'max_penalty': None, 'max_drawdown': None, 'min_t': 2.0}; unset risk budgets use baseline values; paired block t >= min_t; unset min_wins adds no fold gate. No automatic promotion; disabled/control parity required."
+}

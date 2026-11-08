@@ -1,0 +1,161 @@
+{
+  "allowed_economic_interval_us": [
+    8661,
+    7200000000
+  ],
+  "artifact_schema": {
+    "candidate": "unpublished project draft: candidate,hypothesis_revision,dataset,strategy,params,seed,artifacts=[]; coordinator owns publication",
+    "economic": "none produced; no candidate registration or tracker runs",
+    "handoff": "schema_version=1; experiment_id,nodes,branch,source_commit,changed_paths,source_hashes,verification_commands_results,artifact_schema,missing_prerequisites,conclusion,limitations,next_test",
+    "strategy": "standalone .py with exact core prefix, EventOFI helper and one BaseStrategy subclass",
+    "verification": "schema_version=1; checks[], source/test/core hashes, reference paths/hashes/source commits, engine settings, limits and limitations"
+  },
+  "branch": "t3/prepare-event-ofi-filter",
+  "changed_paths": [
+    "experiments/r1-20261107-121500z-t22/README.md",
+    "experiments/r1-20261107-121500z-t22/candidate.json",
+    "experiments/r1-20261107-121500z-t22/strategy.py",
+    "experiments/r1-20261107-121500z-t22/test_strategy.py",
+    "experiments/r1-20261107-121500z-t22/verification.json",
+    "experiments/r1-20261107-121500z-t22/verification.txt",
+    "experiments/r1-20261107-121500z-t22/project-verification.txt",
+    "experiments/r1-20261107-121500z-t22/handoff.prepare.json"
+  ],
+  "conclusion": "T22.prepare complete; 16/16 controlled synthetic checks and 37/37 repository checks pass. Required T18/T21 economic comparison remains unmeasured; no edge or PnL claim.",
+  "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+  "economic_reads": 0,
+  "economic_results": null,
+  "engine_settings": {
+    "account_mode": "flat-cold-start-market-history-eof-drain-v1",
+    "fees": 0,
+    "latency_us": 5000,
+    "matching": "FIFO",
+    "public_depth": 20
+  },
+  "experiment_id": "r1-20261107-121500z-t22",
+  "formula_reference_sources": [
+    {
+      "path": "research/round1_execution_20261107/causal.py",
+      "sha256": "16aec388108ecf02c698816a180b19a3523c959fbd784967bbaefff82df5404b",
+      "source_commit": "947f1faf80447fb8216b8e6a9e08a472251845bd"
+    },
+    {
+      "path": "experiments/r1-20261107-121500z-s11/ofi.py",
+      "sha256": "c9585d04b32803811c32228523b49323962520ba9a29c9d8cd2dcd4776ee3ba3",
+      "source_commit": "058cd34e0579be34eddafe191068c32ec8a47add"
+    },
+    {
+      "path": "experiments/r1-20261107-121500z-s11/consumer.py",
+      "sha256": "e5c14b3fa7b1d2027d57de1d2a93f2ef671ec2195b900cc9e64787826a13bae3",
+      "source_commit": "058cd34e0579be34eddafe191068c32ec8a47add"
+    },
+    {
+      "path": "experiments/r1-20261107-121500z-s11/test_adapter.py",
+      "sha256": "81940776be84cab9d25a17966cc57312e6e2820c60aaf5f03164602db383cabf",
+      "source_commit": "058cd34e0579be34eddafe191068c32ec8a47add"
+    }
+  ],
+  "limitations": [
+    "No Round 1 economic evidence or runtime measurement",
+    "Finite synthetic histories do not prove all possible histories",
+    "Sandbox deployment not exercised",
+    "Market-owned views can reflect own execution effects and public depth truncation",
+    "One callback can expire up to 100000 timestamps; amortized work bounded by stored timestamps",
+    "Read-only formula imports do not inspect real D02 artifacts",
+    "Order and feature warm-up start inside the measured segment; prefix reconstructs engine market book only",
+    "Filter cancellations are immediate; refresh cadence can postpone replacements after confirmation",
+    "No network sharing, push, submission, final, validation, dataset cache restoration or tape reads"
+  ],
+  "missing_prerequisites": {
+    "measure": [
+      "Coordinator acceptance, candidate registration and explicit T22.measure TRAIN authorization",
+      "Matched T18 and T21 TRAIN baselines under frozen engine/environment/account settings"
+    ],
+    "prepare": []
+  },
+  "next_test": "Coordinator freezes committed source/defaults and explicitly authorizes TRAIN comparison with matched T18/T21, inspecting penalty, terminal inventory, fill markout and runtime before any promotion.",
+  "nodes": [
+    "T22.prepare"
+  ],
+  "parameters": {
+    "position_limit": 20,
+    "quantity": 1,
+    "quote_offset": 0,
+    "refresh_us": 100000
+  },
+  "policy": {
+    "cadence": "unchanged T18 public-driven refresh; first callback starts cadence, subsequent >=100000us; unchanged quotes retain queue",
+    "cancel": "immediately once when invalid/disallowed; reservations survive until confirmation",
+    "formula": "(b>=b0)*B-(b<=b0)*B0-(a<=a0)*A+(a>=a0)*A0; consecutive two-sided market-owned public snapshots",
+    "gate": "buy OFI>=0; sell OFI<=0; neither until valid warmed window",
+    "lifecycle": "actions only in public callback; private callback only unchanged OrderCore accounting; own actions activate after 5ms; EOF drains without private resends",
+    "state_bound": "two fixed 100000-entry arrays with at most one stored contribution per integer microsecond; two tracked orders maximum",
+    "warmup": "full 100000us after initial observed BBO or last invalid transition; missing side invalidates incoming and recovery transitions; quiet valid windows are zero",
+    "window": "exact event sum in (now-100000,now], no sampled grid approximation; row order and intermediate equal-time decisions preserved"
+  },
+  "schema_version": 1,
+  "source_commit": "28275831d1270e5131a6327d1d8d2213c1112931",
+  "source_commit_role": "parent implementation commit; following commit adds handoff only",
+  "source_hashes": {
+    "experiments/r1-20261107-121500z-t22/README.md": "bc61b00ef369ba80ab06a0274528792a9736d404c02f76c597250b32f1dcb789",
+    "experiments/r1-20261107-121500z-t22/candidate.json": "5abdc95d069aa657a3b4ca4e87cbc6fde0d0677266360dceb8046c2e7e75ae5b",
+    "experiments/r1-20261107-121500z-t22/project-verification.txt": "e0b868607d01e4a040d5f5c66720e4a7c71e2da6699b81432319ebc66bd5bfcc",
+    "experiments/r1-20261107-121500z-t22/strategy.py": "20d13739f13a80abd841a6a423b974612a4cbbfd6214ec79dab9318da21fcb62",
+    "experiments/r1-20261107-121500z-t22/test_strategy.py": "b44b4438c85ac9f994064d5deacd1a6e72c143ed74c6e63cb4735767a82a83a1",
+    "experiments/r1-20261107-121500z-t22/verification.json": "0a7ebc7bc11cdd187abf9f4035078c50697ed0aacf7a7d16af4c0361f2ea0ead",
+    "experiments/r1-20261107-121500z-t22/verification.txt": "f24c928ccb2f66e823a8171cb549cdece24e2d04a3b8b46c263b12ace7cb3f39"
+  },
+  "standalone_source": {
+    "constructor_required_arguments": [],
+    "copied_core": {
+      "path": "experiments/r1-20261107-121500z-d08/order_core.py",
+      "preservation": "byte-identical prefix copied from exact T18 source",
+      "sha256": "2a65166f0703b90020ad7c8f8e2b1c50159baf5b7f426c532357ff786878e735",
+      "source_commit": "a2e80cb036ebbfe071a8400187680461ce1785f2"
+    },
+    "parent": {
+      "path": "experiments/r1-20261107-121500z-t18/strategy.py",
+      "sha256": "dfb587c0b8068b6db20463c1c93cca06c12255bd21a8841dcfc69060dc6e0732",
+      "source_commit": "43532f0bdfd8b2ffdf3c98eaee08f519d9a07256"
+    },
+    "path": "experiments/r1-20261107-121500z-t22/strategy.py",
+    "sha256": "20d13739f13a80abd841a6a423b974612a4cbbfd6214ec79dab9318da21fcb62",
+    "subclass": "EventOFIMakerStrategy"
+  },
+  "status": "prepared-ready-for-coordinator-registration",
+  "verification_commands_results": [
+    {
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python -m unittest discover -s experiments/r1-20261107-121500z-t22 -p test_strategy.py -v",
+      "errors": 0,
+      "exit_code": 0,
+      "failures": 0,
+      "output": "verification.txt",
+      "result": "OK",
+      "skipped": 0,
+      "tests_run": 16
+    },
+    {
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python -m unittest discover -s tests -v",
+      "errors": 0,
+      "exit_code": 0,
+      "failures": 0,
+      "output": "project-verification.txt",
+      "result": "OK",
+      "skipped": 0,
+      "tests_run": 37,
+      "warnings": [
+        "Existing Dash DataTable deprecation warnings"
+      ]
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "result": "no whitespace errors"
+    },
+    {
+      "command": "git diff --exit-code 6f1d726 -- simulator experiment_tools experiment.py",
+      "exit_code": 0,
+      "result": "empty; frozen engine and runner unchanged"
+    }
+  ]
+}

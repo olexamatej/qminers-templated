@@ -1,0 +1,194 @@
+[
+  {
+    "tag": "off_r1a",
+    "strategy": "/tmp/push1m/BB/bb01.py",
+    "params": {
+      "BB_MODE": 0
+    },
+    "window": "a",
+    "data": null,
+    "record": false
+  },
+  {
+    "tag": "tail1_r1a",
+    "strategy": "/tmp/push1m/BB/bb01.py",
+    "params": {
+      "BB_MODE": 1,
+      "BB_GATE_LO": 0.75,
+      "BB_GATE_HI": 0.9,
+      "BB_TAU_US": 60000000
+    },
+    "window": "a",
+    "data": null,
+    "record": false
+  },
+  {
+    "tag": "tail1_ind6101",
+    "strategy": "/tmp/push1m/BB/bb01.py",
+    "params": {
+      "BB_MODE": 1,
+      "BB_GATE_LO": 0.75,
+      "BB_GATE_HI": 0.9,
+      "BB_TAU_US": 60000000
+    },
+    "window": "all",
+    "data": "/tmp/push1m/AC/tapes/grid_impact_independent_s6101.csv",
+    "record": false
+  },
+  {
+    "tag": "tailfast_r1a",
+    "strategy": "/tmp/push1m/BB/bb01.py",
+    "params": {
+      "BB_MODE": 1,
+      "BB_GATE_LO": 0.8,
+      "BB_GATE_HI": 0.9,
+      "BB_TAU_US": 30000000
+    },
+    "window": "a",
+    "data": null,
+    "record": false
+  },
+  {
+    "tag": "tailfast_ind6101",
+    "strategy": "/tmp/push1m/BB/bb01.py",
+    "params": {
+      "BB_MODE": 1,
+      "BB_GATE_LO": 0.8,
+      "BB_GATE_HI": 0.9,
+      "BB_TAU_US": 30000000
+    },
+    "window": "all",
+    "data": "/tmp/push1m/AC/tapes/grid_impact_independent_s6101.csv",
+    "record": false
+  },
+  {
+    "tag": "tailhard_r1a",
+    "strategy": "/tmp/push1m/BB/bb01.py",
+    "params": {
+      "BB_MODE": 1,
+      "BB_GATE_LO": 0.9,
+      "BB_GATE_HI": 0.9,
+      "BB_TAU_US": 60000000
+    },
+    "window": "a",
+    "data": null,
+    "record": false
+  },
+  {
+    "tag": "tailhard_ind6101",
+    "strategy": "/tmp/push1m/BB/bb01.py",
+    "params": {
+      "BB_MODE": 1,
+      "BB_GATE_LO": 0.9,
+      "BB_GATE_HI": 0.9,
+      "BB_TAU_US": 60000000
+    },
+    "window": "all",
+    "data": "/tmp/push1m/AC/tapes/grid_impact_independent_s6101.csv",
+    "record": false
+  },
+  {
+    "tag": "tailslow_r1a",
+    "strategy": "/tmp/push1m/BB/bb01.py",
+    "params": {
+      "BB_MODE": 1,
+      "BB_GATE_LO": 0.8,
+      "BB_GATE_HI": 0.9,
+      "BB_TAU_US": 180000000
+    },
+    "window": "a",
+    "data": null,
+    "record": false
+  },
+  {
+    "tag": "tailslow_ind6101",
+    "strategy": "/tmp/push1m/BB/bb01.py",
+    "params": {
+      "BB_MODE": 1,
+      "BB_GATE_LO": 0.8,
+      "BB_GATE_HI": 0.9,
+      "BB_TAU_US": 180000000
+    },
+    "window": "all",
+    "data": "/tmp/push1m/AC/tapes/grid_impact_independent_s6101.csv",
+    "record": false
+  },
+  {
+    "tag": "value1_r1a",
+    "strategy": "/tmp/push1m/BB/bb01.py",
+    "params": {
+      "BB_MODE": 2,
+      "BB_VALUE_LO": 0.06,
+      "BB_VALUE_HI": 0.12,
+      "BB_TAU_US": 120000000
+    },
+    "window": "a",
+    "data": null,
+    "record": false
+  },
+  {
+    "tag": "value1_ind6101",
+    "strategy": "/tmp/push1m/BB/bb01.py",
+    "params": {
+      "BB_MODE": 2,
+      "BB_VALUE_LO": 0.06,
+      "BB_VALUE_HI": 0.12,
+      "BB_TAU_US": 120000000
+    },
+    "window": "all",
+    "data": "/tmp/push1m/AC/tapes/grid_impact_independent_s6101.csv",
+    "record": false
+  },
+  {
+    "tag": "value2_r1a",
+    "strategy": "/tmp/push1m/BB/bb01.py",
+    "params": {
+      "BB_MODE": 2,
+      "BB_VALUE_LO": 0.1,
+      "BB_VALUE_HI": 0.15,
+      "BB_TAU_US": 180000000
+    },
+    "window": "a",
+    "data": null,
+    "record": false
+  },
+  {
+    "tag": "value2_ind6101",
+    "strategy": "/tmp/push1m/BB/bb01.py",
+    "params": {
+      "BB_MODE": 2,
+      "BB_VALUE_LO": 0.1,
+      "BB_VALUE_HI": 0.15,
+      "BB_TAU_US": 180000000
+    },
+    "window": "all",
+    "data": "/tmp/push1m/AC/tapes/grid_impact_independent_s6101.csv",
+    "record": false
+  },
+  {
+    "tag": "value3_r1a",
+    "strategy": "/tmp/push1m/BB/bb01.py",
+    "params": {
+      "BB_MODE": 2,
+      "BB_VALUE_LO": 0.1,
+      "BB_VALUE_HI": 0.2,
+      "BB_TAU_US": 300000000
+    },
+    "window": "a",
+    "data": null,
+    "record": false
+  },
+  {
+    "tag": "value3_ind6101",
+    "strategy": "/tmp/push1m/BB/bb01.py",
+    "params": {
+      "BB_MODE": 2,
+      "BB_VALUE_LO": 0.1,
+      "BB_VALUE_HI": 0.2,
+      "BB_TAU_US": 300000000
+    },
+    "window": "all",
+    "data": "/tmp/push1m/AC/tapes/grid_impact_independent_s6101.csv",
+    "record": false
+  }
+]

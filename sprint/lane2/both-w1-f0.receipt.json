@@ -1,0 +1,18 @@
+{
+  "cfg": "both-w1-f0",
+  "command": [
+    "uv",
+    "run",
+    "exchange-simulator",
+    "--strategy",
+    "sprint/lane2/both-w1-f0.py",
+    "--backtest",
+    "data/round3_train.csv",
+    "--log-dir",
+    "sprint/runs/lane2-both-w1-f0",
+    "--no-logs"
+  ],
+  "source_sha256": "39acc3dbf31f55714badf03efbb81a4a9112b5252b2866db96e728bdc5c9701e",
+  "elapsed_s": 35.02256536483765,
+  "exit_code": 0
+}

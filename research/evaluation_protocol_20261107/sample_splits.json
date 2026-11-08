@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "purpose": "development_only",
+  "dataset": {
+    "path": "data/sample.csv.gz",
+    "provenance": "synthetic_starter",
+    "exposure": "already_explored",
+    "sha256": "c5f3538ca9c02362c5d1c4f4724230514df7f9850c3b6b6aaa661aef89e9b5f6",
+    "rows": 53758,
+    "first_us": 0,
+    "last_us": 3599000003
+  },
+  "clock": "CSV Time seconds converted as simulator: int(round(float(Time) * 1000000)); not UTC",
+  "interval_convention": "start_us <= timestamp_us < end_us",
+  "blocks": [
+    {"id": "A", "start_us": 0, "end_us": 900000000, "rows": 12970},
+    {"id": "B", "start_us": 900000000, "end_us": 1800000000, "rows": 13552},
+    {"id": "C", "start_us": 1800000000, "end_us": 2700000000, "rows": 13580},
+    {"id": "D", "start_us": 2700000000, "end_us": 3599000004, "rows": 13656}
+  ],
+  "walk_forward": [
+    {"id": "WF1", "train": ["A", "B"], "validation": ["C"]},
+    {"id": "WF2", "train": ["A", "B", "C"], "validation": ["D"]}
+  ],
+  "final_evaluation": null,
+  "prospective_defaults": {
+    "max_label_horizon_us": 10000000,
+    "feature_warmup_us": 60000000,
+    "label_rule": "actual last target dependency timestamp strictly before fit interval end",
+    "extra_embargo_us": 0,
+    "account_mode": "flat_at_scored_start_after_market_and_feature_warmup"
+  }
+}

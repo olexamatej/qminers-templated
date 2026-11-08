@@ -1,0 +1,40 @@
+{
+  "rank": 2,
+  "job": "2a87c563077e4cdcb70405eab6e6c46d",
+  "source": "experiments/r2-20261107-222600z-leaderboard-top100/top10/02-2a87c563077e4cdcb70405eab6e6c46d.py",
+  "sha256": "03a46317e4158b23f84b2a0737db89d08252359d8e38191bdf4463c9ea6b0b0c",
+  "started_utc": "2026-11-07T22:45:16.843076+00:00",
+  "round_id": "a717d948-0703-4a36-b0ce-c6c6b1660da6",
+  "before_count": 4,
+  "status": "COMPLETED",
+  "cli_exit_code": 0,
+  "response": {
+    "evaluationId": "a6461cfc-6f68-4ccc-bf1b-f4532a1b92ce"
+  },
+  "evaluation_id": "a6461cfc-6f68-4ccc-bf1b-f4532a1b92ce",
+  "evaluation": {
+    "id": "a6461cfc-6f68-4ccc-bf1b-f4532a1b92ce",
+    "createdAt": "2026-11-07T22:45:17.357Z",
+    "roundId": "a717d948-0703-4a36-b0ce-c6c6b1660da6",
+    "status": "COMPLETED",
+    "score": 1155665.85,
+    "metrics": {
+      "fills": 22496,
+      "tradedVolume": 2375844,
+      "inventory": 100,
+      "cash": 109125,
+      "markPrice": 10480.2,
+      "breachPenalty": 1479.1499999999999,
+      "pnlSe": 46997.299289444236,
+      "absInventoryQ50": 100,
+      "absInventoryQ68": 100,
+      "absInventoryQ95": 100,
+      "absInventoryQ997": 100
+    },
+    "type": "PUBLIC",
+    "isFinal": true,
+    "simulationDurationMs": 120250,
+    "resultFileZip": "[expiring download URL omitted]"
+  },
+  "checked_utc": "2026-11-07T22:47:49.707921+00:00"
+}

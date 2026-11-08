@@ -1,0 +1,11 @@
+{
+  "attribution": {
+    "member": "LufyCZ",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "xhigh"
+  },
+  "conclusion": "supported",
+  "created_utc": "2026-11-07T14:26:10.864043+00:00",
+  "run": "20261107T142514032633Z-9c5402b9a684",
+  "text": "HB1 validation 114846 vs queue_mm 91022 on identical runner path (+23824, +26.2%); penalty 50 (<0.5% PnL), sampled DD 567 <= D_max 2000; wins 4/4 10-min blocks. Pre-registered selection rule met: promote. One new unique validation configuration used."
+}

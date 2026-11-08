@@ -1,0 +1,11 @@
+--- baseline.py
++++ no-jump.py
+@@ -123,7 +123,7 @@
+     SN_HOLD_US = 300_000
+     # ---- jump-onset take: a fresh insert improves its own touch by >= IMPJ_K ticks and lands within IMPJ_GAP of the
+     # opposite (stale) touch -> IOC into the stale touch in the improver's direction
+-    IMPJ_K = 2
++    IMPJ_K = 0 
+     IMPJ_GAP = 1
+     IMPJ_MAXD = 1000
+     IMPJ_QTY = 0              # extra lots beyond the +-MAX_POS band (pays the breach penalty while held)

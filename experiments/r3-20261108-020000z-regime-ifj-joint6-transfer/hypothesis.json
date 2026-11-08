@@ -1,0 +1,7 @@
+{
+  "claim": "If the Round 2 regime-switch IFJ selection (final/regime_ifj_joint6.py, the file submitted to the Round 2 arena) transfers, it earns positive aggregate PnL in at least 4 of 5 expanding walk-forward folds on Round 3 train, with breach penalty not above 1% of PnL.",
+  "id": "r3-20261108-020000z-regime-ifj-joint6-transfer",
+  "rationale": "Round 2 selected constants and the IFJ fit are hypotheses on Round 3 (README rules). The strategy quotes around an insert-price fair value with jump/volatility protection; the mechanism is market-structure based, so it may transfer. This measures the frozen file unchanged on Round 3 train only; no tuning, no baseline variants.",
+  "revision": 1,
+  "success_criterion": "Aggregate walk-forward PnL > 0, positive in >=4/5 folds, breach penalty <=1% of PnL. Failure: negative aggregate or <=2 positive folds. Frozen markerless file runs as fixed policy (no per-prefix refit)."
+}

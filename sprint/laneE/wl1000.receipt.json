@@ -1,0 +1,34 @@
+{
+  "cfg": "wl1000",
+  "cmd": [
+    "uv",
+    "run",
+    "--no-sync",
+    "exchange-simulator",
+    "--strategy",
+    "sprint/laneE/wl1000.py",
+    "--backtest",
+    "data/round3_train.csv",
+    "--log-dir",
+    "sprint/runs/laneE-wl1000",
+    "--no-logs"
+  ],
+  "exit_code": 0,
+  "elapsed_s": 70.32973217964172,
+  "source_sha256": "9c01745923aa0a6dd9ebf8b2b4544360ac94dd84b92cebd8d99c886920850ac1",
+  "data_sha256": "792f2dbfaadc1cf05e97d3177f6fa69f7085fbc18ef170d5c91adfca31bd42f4",
+  "result": {
+    "fills": 4821,
+    "traded_volume": 589782,
+    "inventory": 100,
+    "cash": -660106.0,
+    "mark_price": 9874.0,
+    "breach_penalty": 929.4399999999999,
+    "pnl": 326364.56,
+    "pnl_se": 21933.79933525857,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 100
+  }
+}

@@ -1,0 +1,24 @@
+{
+ "name": "X05_ga15",
+ "train": 341238.56,
+ "d_train": 0.0,
+ "d_h1": 0.0,
+ "d_h2": 0.0,
+ "val": 103492.0,
+ "d_val": 0.0,
+ "wf": 221017.56,
+ "d_wf": 0.0,
+ "folds_won": 0,
+ "folds": [
+  27643.53,
+  44552.0,
+  74093.0,
+  28172.03,
+  46557.0
+ ],
+ "t60": 0.0,
+ "penalty_train_val": 765.44,
+ "verdict": "FAIL",
+ "sha256": "d812d0076b360dafc2caecacff88c12402a5a7a783f1f3829aa29a4ec47aefc8",
+ "cand": "/tmp/qm-paired/b2/X05_ga15.py"
+}

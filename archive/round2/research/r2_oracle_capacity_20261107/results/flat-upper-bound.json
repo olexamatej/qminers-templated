@@ -1,0 +1,32 @@
+{
+  "model": "static_volume_conserving_flat_ending_relaxation",
+  "exact_simulator_maximum": false,
+  "flat_ending_pnl_upper_bound": 866079636,
+  "units": "price_ticks_times_lots",
+  "matched_round_trip_lots": 12618707,
+  "user_traded_lots_in_relaxation": 25237414,
+  "ending_inventory": 0,
+  "baseline_pnl": 0,
+  "inserted_bid_lots": 25730757,
+  "inserted_ask_lots": 25907831,
+  "events": 1313720,
+  "inserts": 672318,
+  "first_time_seconds": 6.7e-05,
+  "last_time_seconds": 3599.997532,
+  "input": "/tmp/r2-oracle-train-20261107.csv",
+  "csv_sha256": "4be5b9521e9d57b335d0a68c54723214936cdccf5fc3db00ac95d061e838661b",
+  "script_sha256": "90eb62936b7e7cda892bb7eb5502c23772dde62db54684ccb543b54b3028de40",
+  "elapsed_seconds": 1.9394060099730268,
+  "assumptions": [
+    "Start and finish flat; each inserted market lot may be used at most once.",
+    "All market bids and asks are simultaneously available at their limit prices.",
+    "Ignore cancels, IOC expiry, market-market fills, queues, latency and intermediate position limits.",
+    "No fees or inventory penalties; zero-profit trades may be omitted."
+  ],
+  "limitations": [
+    "A rigorous upper bound for flat-ending strategies, not an executable strategy or proven attainable PnL.",
+    "Does not bound nonzero ending inventory under simulator sweep/fallback valuation.",
+    "Does not validate matching-engine consistency of order IDs; assumes a valid event tape.",
+    "Full hindsight over the input; this is not unseen validation evidence."
+  ]
+}

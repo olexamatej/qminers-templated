@@ -1,0 +1,7 @@
+{
+  "id": "r1-20261107-121500z-r26",
+  "revision": 1,
+  "claim": "Menší churn ušetří místo ve frontě a zlepší fill kvalitu.",
+  "rationale": "Round 1 campaign R26: Obnovování fronty. Mechanism and dependencies: T18. Prior sample conclusions are not transferred.",
+  "success_criterion": "Předem dané 2 refresh politiky; PnL, fill markout, počet cancelů, čas na trhu. Trading: penalty=0, declared cap <=20 except explicit size/risk experiment; train PnL delta >0 versus corresponding baseline and no-trade for promotion, runtime <=900 s. Analytical: disclose all horizons/blocks and missingness; no trading PnL claim."
+}

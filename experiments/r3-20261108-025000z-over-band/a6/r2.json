@@ -1,0 +1,6 @@
+[
+  {"name": "a6_r2_t80_c3s_p200", "params": {"VM_MODE": 1, "VM_POS": 200, "VM_TH": 80, "OVR_VM": true, "OVR_HOLD_PRED": null, "OVR_HOLD_US": 50000, "VM_COOL_US": 3000000}},
+  {"name": "a6_r2_t100_c3s_p200", "params": {"VM_MODE": 1, "VM_POS": 200, "VM_TH": 100, "OVR_VM": true, "OVR_HOLD_PRED": null, "OVR_HOLD_US": 50000, "VM_COOL_US": 3000000}},
+  {"name": "a6_r2_t60_exec1_p200", "params": {"VM_MODE": 1, "VM_POS": 200, "VM_TH": 60, "VM_EXEC": 1, "OVR_VM": true, "OVR_HOLD_PRED": null, "OVR_HOLD_US": 50000, "VM_COOL_US": 2000000}},
+  {"name": "a6_r2_t60_h20_p200", "params": {"VM_MODE": 1, "VM_POS": 200, "VM_TH": 60, "OVR_VM": true, "OVR_HOLD_PRED": null, "OVR_HOLD_US": 20000, "VM_COOL_US": 2000000}}
+]

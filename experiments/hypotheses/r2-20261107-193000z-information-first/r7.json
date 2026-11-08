@@ -1,0 +1,14 @@
+{
+  "based_on_runs": [
+    "20261107T200914766696Z-cacbe697918a",
+    "20261107T200419379116Z-856547763c07"
+  ],
+  "change_reason": "User scope 20:25 UTC: from now on only R2 train expanding WF with causal hb25-ols-v1 refit. Opus A first findings: VOL21 gain sits in inventory MTM during flag-on periods via fewer lots, not better per-lot selection; F1/F4/F5 gain ~0 at similar duty. Random-widening control separates \"any widening/less volume\" from \"volatility timing\".",
+  "claim": "Widening both passive edges by 1 tick in random 1 s blocks with probability 0.2 (no volatility information) on the TSL0 base yields less than half of the VOL21 gain over TSL0 under R2 refit.",
+  "created_utc": "2026-11-07T20:19:37.989131+00:00",
+  "id": "r2-20261107-193000z-information-first",
+  "parent": "r2-20261107-193000z-information-first-r6",
+  "rationale": "Control variant by Sol3 (worker commit ef82db9, file sha256 bf9602ad...). Same edge size, ~20% duty (prefix-matched), deterministic hash schedule. Only refit protocol.",
+  "revision": 7,
+  "success_criterion": "Refit only. Reference TSL0 refit 31497.52, VOL21 refit 75271.16 (gain +43773.64). If RAND20 refit total >= 31497.52 + 0.5*43773.64 = 53384.34, the VOL21 gain is mostly explained by generic widening/volume reduction (VOL timing not demonstrated). If < 53384.34 and VOL21 beats RAND20 in >=4/5 paired folds, volatility timing carries information. Otherwise inconclusive."
+}

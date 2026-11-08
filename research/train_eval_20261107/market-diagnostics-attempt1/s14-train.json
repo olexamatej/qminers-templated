@@ -1,0 +1,144 @@
+{
+  "schema": "train-eval-diagnostic-v1",
+  "experiment": "s14",
+  "kind": "market-analytical",
+  "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+  "split": "train",
+  "runner_split_name": "train",
+  "interval_us": [
+    8661,
+    7200000000
+  ],
+  "block_edges_us": [
+    8661,
+    2400000000,
+    4800000000,
+    7200000000
+  ],
+  "horizons_us": [
+    100000,
+    1000000,
+    5000000
+  ],
+  "inputs_sha256": {
+    "grid_100ms.csv": "6dfc53fa56157fb018ef159d8d834c8d484f4e356e90543e4d7668919b0df81b",
+    "events.csv.gz": "993464fa3d582e974cd194db91840723c2b724a67a3d05f2abac6ef0000416ec"
+  },
+  "driver_sha256": "3a2df8e0a42601b28f5bce6aaa880a174f5b43de25e7b6895ad3b1b392c2fd86",
+  "status": "completed",
+  "metrics": {
+    "rows": [
+      {
+        "block": 1,
+        "start_us": 8661,
+        "end_us": 2400000000,
+        "horizon_us": 100000,
+        "signal": "contrarian_past60s_z",
+        "paired_n": 23390,
+        "correlation": 0.00421983394964567,
+        "mean_signed_move_ticks": 0.0016246259085079093,
+        "zero_predictor_mse": 0.08548525010688328,
+        "missing_or_purged_n": 609
+      },
+      {
+        "block": 1,
+        "start_us": 8661,
+        "end_us": 2400000000,
+        "horizon_us": 1000000,
+        "signal": "contrarian_past60s_z",
+        "paired_n": 23381,
+        "correlation": 0.02366890650018157,
+        "mean_signed_move_ticks": 0.03028099739104401,
+        "zero_predictor_mse": 0.9075745263247936,
+        "missing_or_purged_n": 618
+      },
+      {
+        "block": 1,
+        "start_us": 8661,
+        "end_us": 2400000000,
+        "horizon_us": 5000000,
+        "signal": "contrarian_past60s_z",
+        "paired_n": 23341,
+        "correlation": 0.06550758394151218,
+        "mean_signed_move_ticks": 0.13932565014352427,
+        "zero_predictor_mse": 4.694507518958057,
+        "missing_or_purged_n": 658
+      },
+      {
+        "block": 2,
+        "start_us": 2400000000,
+        "end_us": 4800000000,
+        "horizon_us": 100000,
+        "signal": "contrarian_past60s_z",
+        "paired_n": 23997,
+        "correlation": -0.00027694322382938995,
+        "mean_signed_move_ticks": 0.0016252031503937992,
+        "zero_predictor_mse": 0.08143726299120724,
+        "missing_or_purged_n": 3
+      },
+      {
+        "block": 2,
+        "start_us": 2400000000,
+        "end_us": 4800000000,
+        "horizon_us": 1000000,
+        "signal": "contrarian_past60s_z",
+        "paired_n": 23988,
+        "correlation": 0.005501775944322191,
+        "mean_signed_move_ticks": 0.0063573453393363346,
+        "zero_predictor_mse": 0.8458187427046857,
+        "missing_or_purged_n": 12
+      },
+      {
+        "block": 2,
+        "start_us": 2400000000,
+        "end_us": 4800000000,
+        "horizon_us": 5000000,
+        "signal": "contrarian_past60s_z",
+        "paired_n": 23948,
+        "correlation": 0.014099857342292665,
+        "mean_signed_move_ticks": -0.0014614999164857191,
+        "zero_predictor_mse": 4.243329296809755,
+        "missing_or_purged_n": 52
+      },
+      {
+        "block": 3,
+        "start_us": 4800000000,
+        "end_us": 7200000000,
+        "horizon_us": 100000,
+        "signal": "contrarian_past60s_z",
+        "paired_n": 23995,
+        "correlation": 0.0008332697039418871,
+        "mean_signed_move_ticks": -0.0017503646593040217,
+        "zero_predictor_mse": 0.08618462179620755,
+        "missing_or_purged_n": 5
+      },
+      {
+        "block": 3,
+        "start_us": 4800000000,
+        "end_us": 7200000000,
+        "horizon_us": 1000000,
+        "signal": "contrarian_past60s_z",
+        "paired_n": 23986,
+        "correlation": 0.002772311713386107,
+        "mean_signed_move_ticks": -0.0196364545985158,
+        "zero_predictor_mse": 0.8554573501209038,
+        "missing_or_purged_n": 14
+      },
+      {
+        "block": 3,
+        "start_us": 4800000000,
+        "end_us": 7200000000,
+        "horizon_us": 5000000,
+        "signal": "contrarian_past60s_z",
+        "paired_n": 23946,
+        "correlation": 0.023514604101072215,
+        "mean_signed_move_ticks": 0.015012945794704753,
+        "zero_predictor_mse": 4.2872609204042424,
+        "missing_or_purged_n": 54
+      }
+    ],
+    "fit": "none; causal rolling mean/std from strictly past60s inside each split",
+    "missing_warmup_n": 607
+  },
+  "runtime_seconds": 0.10762296599568799
+}

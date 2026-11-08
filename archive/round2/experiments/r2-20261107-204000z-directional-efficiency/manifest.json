@@ -1,0 +1,1131 @@
+[
+  {
+    "name": "original",
+    "params": {},
+    "candidate": "r2-20261107-204000z-directional-efficiency-original",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/controls/original.py",
+    "sha256": "f2747b98c75305e9d73efcecb9fdb62bce862259ee73be3e5bfa43cc7609bd58"
+  },
+  {
+    "name": "reference",
+    "params": {},
+    "candidate": "r2-20261107-204000z-directional-efficiency-reference",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/controls/reference.py",
+    "sha256": "b48141d6853a25e3e6689d35f9ed4fd4e54f52a06fe3d103c32e7e28287d5d01"
+  },
+  {
+    "name": "ioc-all",
+    "params": {},
+    "candidate": "r2-20261107-204000z-directional-efficiency-ioc-all",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/controls/ioc-all.py",
+    "sha256": "01080bffbd356d4ddafe8443ab5424ba5d8c6542b584e9f021c59efe7141fa98"
+  },
+  {
+    "name": "parity",
+    "params": {},
+    "candidate": "r2-20261107-204000z-directional-efficiency-parity",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/strategy.py",
+    "sha256": "bf8b96b04afbb03ab33303b1b0bf137b225afc3f3363abe05760759d496046e6"
+  },
+  {
+    "name": "accounting",
+    "params": {
+      "REGIME_MODE": 3
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-accounting",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/accounting.py",
+    "sha256": "3faa4f9d54ceb2238560abe66ad64c340f1d15c3aa732f2edcfd5477782c9891"
+  },
+  {
+    "name": "dir-w1-m1-e20-f0",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 1000000,
+      "REGIME_MOVE": 1.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w1-m1-e20-f0",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w1-m1-e20-f0.py",
+    "sha256": "cb8d71b8265b0c88aade2f40c4d935ab1ed2af2fdb355b5e032b2aa88a9e4d0f"
+  },
+  {
+    "name": "dir-w1-m1-e20-f25",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 1000000,
+      "REGIME_MOVE": 1.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0.25
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w1-m1-e20-f25",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w1-m1-e20-f25.py",
+    "sha256": "1e1e086985e48dde9ca36eb88f9d9d66409cb6e2e59f967834d2a745bebeb5ee"
+  },
+  {
+    "name": "dir-w1-m1-e20-f50",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 1000000,
+      "REGIME_MOVE": 1.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0.5
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w1-m1-e20-f50",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w1-m1-e20-f50.py",
+    "sha256": "8e840d552ae817589c241e6043079c3784eebd99a637554e205bafb29dbbd0ba"
+  },
+  {
+    "name": "dir-w1-m1-e50-f0",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 1000000,
+      "REGIME_MOVE": 1.0,
+      "REGIME_EFF": 0.5,
+      "REGIME_FRACTION": 0
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w1-m1-e50-f0",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w1-m1-e50-f0.py",
+    "sha256": "a2211a46fc1f71dbd76e1644191f0373370623bae69f763ebd4ce02b50b32949"
+  },
+  {
+    "name": "dir-w1-m1-e50-f25",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 1000000,
+      "REGIME_MOVE": 1.0,
+      "REGIME_EFF": 0.5,
+      "REGIME_FRACTION": 0.25
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w1-m1-e50-f25",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w1-m1-e50-f25.py",
+    "sha256": "b351d5413c8fa68445a5622cf7721d5390ecb435cb51260ebc86e46c1b0b1c1f"
+  },
+  {
+    "name": "dir-w1-m1-e50-f50",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 1000000,
+      "REGIME_MOVE": 1.0,
+      "REGIME_EFF": 0.5,
+      "REGIME_FRACTION": 0.5
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w1-m1-e50-f50",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w1-m1-e50-f50.py",
+    "sha256": "5c8dc7a38b8100af3640d74d9a37bb9831a4f74fe31f6f3ff84a8aac6bf830e3"
+  },
+  {
+    "name": "dir-w1-m2-e20-f0",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 1000000,
+      "REGIME_MOVE": 2.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w1-m2-e20-f0",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w1-m2-e20-f0.py",
+    "sha256": "502727dc111a0964a835b0167ae04119c9ce6e001faf154104cc29ba591511d9"
+  },
+  {
+    "name": "dir-w1-m2-e20-f25",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 1000000,
+      "REGIME_MOVE": 2.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0.25
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w1-m2-e20-f25",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w1-m2-e20-f25.py",
+    "sha256": "9fbe6a7d696b4629ba10bb8ae60329cba673f6e6016931fbafef2a1bde64aad0"
+  },
+  {
+    "name": "dir-w1-m2-e20-f50",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 1000000,
+      "REGIME_MOVE": 2.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0.5
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w1-m2-e20-f50",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w1-m2-e20-f50.py",
+    "sha256": "666a2fa5044d2e8711647a7f4189c80e1135f92f9708d05148ca0b08726322f0"
+  },
+  {
+    "name": "dir-w1-m2-e50-f0",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 1000000,
+      "REGIME_MOVE": 2.0,
+      "REGIME_EFF": 0.5,
+      "REGIME_FRACTION": 0
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w1-m2-e50-f0",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w1-m2-e50-f0.py",
+    "sha256": "9f355f6a2b3d6f6eb783c66031794f6266ac68c518d61f71fd64ee3bc4f33d52"
+  },
+  {
+    "name": "dir-w1-m2-e50-f25",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 1000000,
+      "REGIME_MOVE": 2.0,
+      "REGIME_EFF": 0.5,
+      "REGIME_FRACTION": 0.25
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w1-m2-e50-f25",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w1-m2-e50-f25.py",
+    "sha256": "b7f01d0338bc543ced5838c6c2f33957d09b1de6dde4d3c6754917a6f7f1e5e2"
+  },
+  {
+    "name": "dir-w1-m2-e50-f50",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 1000000,
+      "REGIME_MOVE": 2.0,
+      "REGIME_EFF": 0.5,
+      "REGIME_FRACTION": 0.5
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w1-m2-e50-f50",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w1-m2-e50-f50.py",
+    "sha256": "e97890e38ef01f398549cd48774b0df07586f84bc483e5b69321f05c958fbae6"
+  },
+  {
+    "name": "dir-w1-m4-e20-f0",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 1000000,
+      "REGIME_MOVE": 4.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w1-m4-e20-f0",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w1-m4-e20-f0.py",
+    "sha256": "173329e0a5fa6472cb860727c9cd833e60957d91702463a20dbeb2694ddf6c8f"
+  },
+  {
+    "name": "dir-w1-m4-e20-f25",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 1000000,
+      "REGIME_MOVE": 4.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0.25
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w1-m4-e20-f25",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w1-m4-e20-f25.py",
+    "sha256": "d4f41ef17881fc2c2a31541a241e54a630125a07ee2cdba26b84faa32085f784"
+  },
+  {
+    "name": "dir-w1-m4-e20-f50",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 1000000,
+      "REGIME_MOVE": 4.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0.5
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w1-m4-e20-f50",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w1-m4-e20-f50.py",
+    "sha256": "cdf54a1d36791d1e0e598fb68102a7fa9d0cfa615b4435e5afc72687086406c3"
+  },
+  {
+    "name": "dir-w1-m4-e50-f0",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 1000000,
+      "REGIME_MOVE": 4.0,
+      "REGIME_EFF": 0.5,
+      "REGIME_FRACTION": 0
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w1-m4-e50-f0",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w1-m4-e50-f0.py",
+    "sha256": "763ef9e6ceee5642624539c0807d1f5f605fd8aa73b3986015272adc7e151e60"
+  },
+  {
+    "name": "dir-w1-m4-e50-f25",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 1000000,
+      "REGIME_MOVE": 4.0,
+      "REGIME_EFF": 0.5,
+      "REGIME_FRACTION": 0.25
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w1-m4-e50-f25",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w1-m4-e50-f25.py",
+    "sha256": "3fb7318ed578d15903bab6e769bc3982640b56a9337418cfc1c0b7f67dc785bc"
+  },
+  {
+    "name": "dir-w1-m4-e50-f50",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 1000000,
+      "REGIME_MOVE": 4.0,
+      "REGIME_EFF": 0.5,
+      "REGIME_FRACTION": 0.5
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w1-m4-e50-f50",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w1-m4-e50-f50.py",
+    "sha256": "f20736235c829d41f0570c830b8ea27a3d7583fed87b58ac4799fd3c092c5fca"
+  },
+  {
+    "name": "dir-w3-m1-e20-f0",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 3000000,
+      "REGIME_MOVE": 1.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w3-m1-e20-f0",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w3-m1-e20-f0.py",
+    "sha256": "ec7c6e958a7e25a79aff3b0269d8c329a4f9111e2d7576f1f8ce92a330f7b990"
+  },
+  {
+    "name": "dir-w3-m1-e20-f25",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 3000000,
+      "REGIME_MOVE": 1.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0.25
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w3-m1-e20-f25",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w3-m1-e20-f25.py",
+    "sha256": "104b57e5dbd7fd8171da791a69e60510361b87b9d9925738fe8c66316de473af"
+  },
+  {
+    "name": "dir-w3-m1-e20-f50",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 3000000,
+      "REGIME_MOVE": 1.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0.5
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w3-m1-e20-f50",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w3-m1-e20-f50.py",
+    "sha256": "6bae6e8013de22eb264f80f6ec2bdf899d0013a4d50b3e78b1ae6c0e4fe52e5d"
+  },
+  {
+    "name": "dir-w3-m1-e50-f0",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 3000000,
+      "REGIME_MOVE": 1.0,
+      "REGIME_EFF": 0.5,
+      "REGIME_FRACTION": 0
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w3-m1-e50-f0",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w3-m1-e50-f0.py",
+    "sha256": "5bf71b22fc2297143c6d7819b27823cf14b93d09c6ce061f1b9a1650cc87d00e"
+  },
+  {
+    "name": "dir-w3-m1-e50-f25",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 3000000,
+      "REGIME_MOVE": 1.0,
+      "REGIME_EFF": 0.5,
+      "REGIME_FRACTION": 0.25
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w3-m1-e50-f25",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w3-m1-e50-f25.py",
+    "sha256": "7a797f2795a3e2bb4d2e42bf33901721601d109b1139859c2b2f3c226fc07074"
+  },
+  {
+    "name": "dir-w3-m1-e50-f50",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 3000000,
+      "REGIME_MOVE": 1.0,
+      "REGIME_EFF": 0.5,
+      "REGIME_FRACTION": 0.5
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w3-m1-e50-f50",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w3-m1-e50-f50.py",
+    "sha256": "5ea6ea5a9f8412659752ab10bc6a7c0a3ab7363a7abeb86dc93958861cdb3221"
+  },
+  {
+    "name": "dir-w3-m2-e20-f0",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 3000000,
+      "REGIME_MOVE": 2.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w3-m2-e20-f0",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w3-m2-e20-f0.py",
+    "sha256": "aba0a7f9e97efa82d6e70e91f138d94a9b0a22636c18db547ad6cfd061aa5677"
+  },
+  {
+    "name": "dir-w3-m2-e20-f25",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 3000000,
+      "REGIME_MOVE": 2.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0.25
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w3-m2-e20-f25",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w3-m2-e20-f25.py",
+    "sha256": "7b814f510ee76487f0a0cb5b39d584b63b607f5a5d6578bb05c10b17ef8c6ceb"
+  },
+  {
+    "name": "dir-w3-m2-e20-f50",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 3000000,
+      "REGIME_MOVE": 2.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0.5
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w3-m2-e20-f50",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w3-m2-e20-f50.py",
+    "sha256": "0aebe3307ad0930aef09f9cc35393213f01c264b9e0f21dc48155b2aecfec75e"
+  },
+  {
+    "name": "dir-w3-m2-e50-f0",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 3000000,
+      "REGIME_MOVE": 2.0,
+      "REGIME_EFF": 0.5,
+      "REGIME_FRACTION": 0
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w3-m2-e50-f0",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w3-m2-e50-f0.py",
+    "sha256": "0a63043cbae828195bf9f3e026d1e4fc33922cd5cb5f7565c68bb5d2a0484926"
+  },
+  {
+    "name": "dir-w3-m2-e50-f25",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 3000000,
+      "REGIME_MOVE": 2.0,
+      "REGIME_EFF": 0.5,
+      "REGIME_FRACTION": 0.25
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w3-m2-e50-f25",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w3-m2-e50-f25.py",
+    "sha256": "33a68136d6fad82b5ce810a275d620299bc9fdf86e10756e55dd3d621107e2d6"
+  },
+  {
+    "name": "dir-w3-m2-e50-f50",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 3000000,
+      "REGIME_MOVE": 2.0,
+      "REGIME_EFF": 0.5,
+      "REGIME_FRACTION": 0.5
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w3-m2-e50-f50",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w3-m2-e50-f50.py",
+    "sha256": "722303ccc0eed5b3ece3c1e0b8107afecbbe3069f2bc361b58832520c4d82f28"
+  },
+  {
+    "name": "dir-w3-m4-e20-f0",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 3000000,
+      "REGIME_MOVE": 4.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w3-m4-e20-f0",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w3-m4-e20-f0.py",
+    "sha256": "6f93918a35f071bb4351f5aac79ee77bcf606be39c6b2a1126315ff5de1f8c37"
+  },
+  {
+    "name": "dir-w3-m4-e20-f25",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 3000000,
+      "REGIME_MOVE": 4.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0.25
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w3-m4-e20-f25",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w3-m4-e20-f25.py",
+    "sha256": "98ef94078d9f854554f7d52a4e3285d59a56afdc94b5be9f7f8dcd0ab5c6ded6"
+  },
+  {
+    "name": "dir-w3-m4-e20-f50",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 3000000,
+      "REGIME_MOVE": 4.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0.5
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w3-m4-e20-f50",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w3-m4-e20-f50.py",
+    "sha256": "1acc7d02d95b47b0ef725542212f8ccb51d384d6ffa94f73d14ad8a2a719115f"
+  },
+  {
+    "name": "dir-w3-m4-e50-f0",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 3000000,
+      "REGIME_MOVE": 4.0,
+      "REGIME_EFF": 0.5,
+      "REGIME_FRACTION": 0
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w3-m4-e50-f0",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w3-m4-e50-f0.py",
+    "sha256": "45f074d80821e52ffe7946a5951ec6c7055d2026527ec54b5df0ed01dceff68e"
+  },
+  {
+    "name": "dir-w3-m4-e50-f25",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 3000000,
+      "REGIME_MOVE": 4.0,
+      "REGIME_EFF": 0.5,
+      "REGIME_FRACTION": 0.25
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w3-m4-e50-f25",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w3-m4-e50-f25.py",
+    "sha256": "57e2407f5fdaee8b7bb9ac6e5c0f7b18420f3f50e664cb9772d78ff3ad02c56b"
+  },
+  {
+    "name": "dir-w3-m4-e50-f50",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 3000000,
+      "REGIME_MOVE": 4.0,
+      "REGIME_EFF": 0.5,
+      "REGIME_FRACTION": 0.5
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w3-m4-e50-f50",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w3-m4-e50-f50.py",
+    "sha256": "a10547ea87173f521ca1bfd586dbc0967c958bfa29a031a49f256613ce1d3238"
+  },
+  {
+    "name": "dir-w10-m1-e20-f0",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 10000000,
+      "REGIME_MOVE": 1.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w10-m1-e20-f0",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w10-m1-e20-f0.py",
+    "sha256": "1a1cf5c7df8731b686a792bc2c4f390e746f8ba0e16aa0432a3a94129ad3aa5e"
+  },
+  {
+    "name": "dir-w10-m1-e20-f25",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 10000000,
+      "REGIME_MOVE": 1.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0.25
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w10-m1-e20-f25",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w10-m1-e20-f25.py",
+    "sha256": "94fb4705b4925a1a7d19f241e86faf78f760a7692e07fbfe7d6321cab9cac4a7"
+  },
+  {
+    "name": "dir-w10-m1-e20-f50",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 10000000,
+      "REGIME_MOVE": 1.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0.5
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w10-m1-e20-f50",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w10-m1-e20-f50.py",
+    "sha256": "8534679660afbc0020e2ce4d9ca47dd2deef5db8ed9a863b2b2b3a62d2d2c959"
+  },
+  {
+    "name": "dir-w10-m1-e50-f0",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 10000000,
+      "REGIME_MOVE": 1.0,
+      "REGIME_EFF": 0.5,
+      "REGIME_FRACTION": 0
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w10-m1-e50-f0",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w10-m1-e50-f0.py",
+    "sha256": "376236114e86d858a865607923f16279c5240609df2dcedd076cddb4c3286f00"
+  },
+  {
+    "name": "dir-w10-m1-e50-f25",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 10000000,
+      "REGIME_MOVE": 1.0,
+      "REGIME_EFF": 0.5,
+      "REGIME_FRACTION": 0.25
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w10-m1-e50-f25",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w10-m1-e50-f25.py",
+    "sha256": "cda04b58f408bc2a0b7b3f163215b1ab45e1a597c6932ff3c0a427d4b970a6d0"
+  },
+  {
+    "name": "dir-w10-m1-e50-f50",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 10000000,
+      "REGIME_MOVE": 1.0,
+      "REGIME_EFF": 0.5,
+      "REGIME_FRACTION": 0.5
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w10-m1-e50-f50",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w10-m1-e50-f50.py",
+    "sha256": "65677dc854a0125258dcd137430219239ae460d306e7a08e149aca68079c644f"
+  },
+  {
+    "name": "dir-w10-m2-e20-f0",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 10000000,
+      "REGIME_MOVE": 2.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w10-m2-e20-f0",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w10-m2-e20-f0.py",
+    "sha256": "8b0c3277bb4fb67d94d061c2463e995bd565d85b745129bdb13c34d3cb958078"
+  },
+  {
+    "name": "dir-w10-m2-e20-f25",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 10000000,
+      "REGIME_MOVE": 2.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0.25
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w10-m2-e20-f25",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w10-m2-e20-f25.py",
+    "sha256": "fc5ed6211027c005b9e002b5ae97d0cf3abae93e6da1219d8d8d32e132b88df3"
+  },
+  {
+    "name": "dir-w10-m2-e20-f50",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 10000000,
+      "REGIME_MOVE": 2.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0.5
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w10-m2-e20-f50",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w10-m2-e20-f50.py",
+    "sha256": "646e33fa5504e149df300b3bf9918dcf9d5d0ee11a75ded49064937ad73fed99"
+  },
+  {
+    "name": "dir-w10-m2-e50-f0",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 10000000,
+      "REGIME_MOVE": 2.0,
+      "REGIME_EFF": 0.5,
+      "REGIME_FRACTION": 0
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w10-m2-e50-f0",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w10-m2-e50-f0.py",
+    "sha256": "985c5596cdd8605008de7422c46688ff24d663c78ad971e55ef9d2eca6b0f44a"
+  },
+  {
+    "name": "dir-w10-m2-e50-f25",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 10000000,
+      "REGIME_MOVE": 2.0,
+      "REGIME_EFF": 0.5,
+      "REGIME_FRACTION": 0.25
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w10-m2-e50-f25",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w10-m2-e50-f25.py",
+    "sha256": "d9fbe5a6951e76a0face2c9ba7ee0f17702d8a0b441f5e98b9962c10524a94c3"
+  },
+  {
+    "name": "dir-w10-m2-e50-f50",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 10000000,
+      "REGIME_MOVE": 2.0,
+      "REGIME_EFF": 0.5,
+      "REGIME_FRACTION": 0.5
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w10-m2-e50-f50",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w10-m2-e50-f50.py",
+    "sha256": "8c771f8463218da58b2d27132eaf657d822cf25dda68e643705c483c7e8dc601"
+  },
+  {
+    "name": "dir-w10-m4-e20-f0",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 10000000,
+      "REGIME_MOVE": 4.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w10-m4-e20-f0",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w10-m4-e20-f0.py",
+    "sha256": "3f1fe9a0be627734f5478042aae8d3eed582a5a3f0b38d5e7b8dc044a4b78b15"
+  },
+  {
+    "name": "dir-w10-m4-e20-f25",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 10000000,
+      "REGIME_MOVE": 4.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0.25
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w10-m4-e20-f25",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w10-m4-e20-f25.py",
+    "sha256": "4f4ec346f2c5ad337582cf5f6357a7f8d8a000b3cca02c783f6ad27187e7cc5d"
+  },
+  {
+    "name": "dir-w10-m4-e20-f50",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 10000000,
+      "REGIME_MOVE": 4.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0.5
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w10-m4-e20-f50",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w10-m4-e20-f50.py",
+    "sha256": "17d27c479f8fc0b8cb580f8433b4ada39c6c1a41b2af2ef79b00dfac611c8055"
+  },
+  {
+    "name": "dir-w10-m4-e50-f0",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 10000000,
+      "REGIME_MOVE": 4.0,
+      "REGIME_EFF": 0.5,
+      "REGIME_FRACTION": 0
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w10-m4-e50-f0",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w10-m4-e50-f0.py",
+    "sha256": "d3f0c47cb98166a20de2350185462c83ac3d2fa058bb776758c487962517c2b8"
+  },
+  {
+    "name": "dir-w10-m4-e50-f25",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 10000000,
+      "REGIME_MOVE": 4.0,
+      "REGIME_EFF": 0.5,
+      "REGIME_FRACTION": 0.25
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w10-m4-e50-f25",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w10-m4-e50-f25.py",
+    "sha256": "80909cd1f9a49945f0ed776fb22912fa5675f5784cfbf1753bcc9cba20c626a5"
+  },
+  {
+    "name": "dir-w10-m4-e50-f50",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 10000000,
+      "REGIME_MOVE": 4.0,
+      "REGIME_EFF": 0.5,
+      "REGIME_FRACTION": 0.5
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w10-m4-e50-f50",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w10-m4-e50-f50.py",
+    "sha256": "bf058bc43ed8ca70b703e7dfa0d47790bbc640b5b31994360e633b62edd31dda"
+  },
+  {
+    "name": "dir-w30-m1-e20-f0",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 30000000,
+      "REGIME_MOVE": 1.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w30-m1-e20-f0",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w30-m1-e20-f0.py",
+    "sha256": "06d88dd3d8040f6856954a2b643274dcf8f5d0edf56bb9fb16bf0fc857ba0517"
+  },
+  {
+    "name": "dir-w30-m1-e20-f25",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 30000000,
+      "REGIME_MOVE": 1.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0.25
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w30-m1-e20-f25",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w30-m1-e20-f25.py",
+    "sha256": "e4183aabb8456e99a2a95f4092d0c41fed2c9353d52f5c5fa811b378e81854e3"
+  },
+  {
+    "name": "dir-w30-m1-e20-f50",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 30000000,
+      "REGIME_MOVE": 1.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0.5
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w30-m1-e20-f50",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w30-m1-e20-f50.py",
+    "sha256": "d889696e570462ed219e53241a283abb3019638bcb935f7e8e883e676a957f31"
+  },
+  {
+    "name": "dir-w30-m1-e50-f0",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 30000000,
+      "REGIME_MOVE": 1.0,
+      "REGIME_EFF": 0.5,
+      "REGIME_FRACTION": 0
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w30-m1-e50-f0",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w30-m1-e50-f0.py",
+    "sha256": "799b8d84bafa09550d534a84046f6294d527b6a37de760448495e715a29f6d38"
+  },
+  {
+    "name": "dir-w30-m1-e50-f25",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 30000000,
+      "REGIME_MOVE": 1.0,
+      "REGIME_EFF": 0.5,
+      "REGIME_FRACTION": 0.25
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w30-m1-e50-f25",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w30-m1-e50-f25.py",
+    "sha256": "eca50020bcdfba0887a3131f5a8019dffc1dbcecad6d9e883f9c7b0ae71358dd"
+  },
+  {
+    "name": "dir-w30-m1-e50-f50",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 30000000,
+      "REGIME_MOVE": 1.0,
+      "REGIME_EFF": 0.5,
+      "REGIME_FRACTION": 0.5
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w30-m1-e50-f50",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w30-m1-e50-f50.py",
+    "sha256": "513f63d3497e49f64e08b31e13e0a661cb1eda7c0fd409eb630eaa19f0fc3440"
+  },
+  {
+    "name": "dir-w30-m2-e20-f0",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 30000000,
+      "REGIME_MOVE": 2.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w30-m2-e20-f0",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w30-m2-e20-f0.py",
+    "sha256": "bd070c9719978c85d460b2b9eff1959bf69a444844c642ac911b985e5d603fa9"
+  },
+  {
+    "name": "dir-w30-m2-e20-f25",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 30000000,
+      "REGIME_MOVE": 2.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0.25
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w30-m2-e20-f25",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w30-m2-e20-f25.py",
+    "sha256": "b343a5d2208eea7d1842d8b2c2a07faf26ce9945b947bcb3cbd855c593c81976"
+  },
+  {
+    "name": "dir-w30-m2-e20-f50",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 30000000,
+      "REGIME_MOVE": 2.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0.5
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w30-m2-e20-f50",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w30-m2-e20-f50.py",
+    "sha256": "3a21213f8f732bb5f07d5cd8d01bb41a8554a818988c2243f631504e0bd61b3f"
+  },
+  {
+    "name": "dir-w30-m2-e50-f0",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 30000000,
+      "REGIME_MOVE": 2.0,
+      "REGIME_EFF": 0.5,
+      "REGIME_FRACTION": 0
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w30-m2-e50-f0",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w30-m2-e50-f0.py",
+    "sha256": "3e686fdd51e5e62d0ac552bf50fa911725350d6bbc0b8502277bae2f5daa8215"
+  },
+  {
+    "name": "dir-w30-m2-e50-f25",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 30000000,
+      "REGIME_MOVE": 2.0,
+      "REGIME_EFF": 0.5,
+      "REGIME_FRACTION": 0.25
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w30-m2-e50-f25",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w30-m2-e50-f25.py",
+    "sha256": "28a812faf9faa4318523503af43b85a5e18da6991cce403461c0451f1c580268"
+  },
+  {
+    "name": "dir-w30-m2-e50-f50",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 30000000,
+      "REGIME_MOVE": 2.0,
+      "REGIME_EFF": 0.5,
+      "REGIME_FRACTION": 0.5
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w30-m2-e50-f50",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w30-m2-e50-f50.py",
+    "sha256": "c76a722d61bec208190ad450878f3de4f4e90e989c0534c19345977931fcc552"
+  },
+  {
+    "name": "dir-w30-m4-e20-f0",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 30000000,
+      "REGIME_MOVE": 4.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w30-m4-e20-f0",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w30-m4-e20-f0.py",
+    "sha256": "926fd999438ccea14136ce6e1f68007bc0382446a897e02f644e1deb099b9e06"
+  },
+  {
+    "name": "dir-w30-m4-e20-f25",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 30000000,
+      "REGIME_MOVE": 4.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0.25
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w30-m4-e20-f25",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w30-m4-e20-f25.py",
+    "sha256": "5a33a81e620e3a8888a3e9d63aac63f99498998a159d481a3b447d174757bc32"
+  },
+  {
+    "name": "dir-w30-m4-e20-f50",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 30000000,
+      "REGIME_MOVE": 4.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0.5
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w30-m4-e20-f50",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w30-m4-e20-f50.py",
+    "sha256": "a0f01e8191417803318243104d220f227538a9c34d618f29f26c1000abc785e4"
+  },
+  {
+    "name": "dir-w30-m4-e50-f0",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 30000000,
+      "REGIME_MOVE": 4.0,
+      "REGIME_EFF": 0.5,
+      "REGIME_FRACTION": 0
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w30-m4-e50-f0",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w30-m4-e50-f0.py",
+    "sha256": "5eff30491fb2a572a930d37aa4e5de1bdb79aa8dc1f7f72f471e125990c43d0d"
+  },
+  {
+    "name": "dir-w30-m4-e50-f25",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 30000000,
+      "REGIME_MOVE": 4.0,
+      "REGIME_EFF": 0.5,
+      "REGIME_FRACTION": 0.25
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w30-m4-e50-f25",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w30-m4-e50-f25.py",
+    "sha256": "727b3affedea736db5e5a6d644ca7cf5778070b4f0fd91326f9b12e5037c6f6a"
+  },
+  {
+    "name": "dir-w30-m4-e50-f50",
+    "params": {
+      "REGIME_MODE": 1,
+      "REGIME_WINDOW_US": 30000000,
+      "REGIME_MOVE": 4.0,
+      "REGIME_EFF": 0.5,
+      "REGIME_FRACTION": 0.5
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-dir-w30-m4-e50-f50",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/dir-w30-m4-e50-f50.py",
+    "sha256": "0fa70847b0711ef98ca465263c06300139a840d197c0d531bdbe7394fe7494d1"
+  },
+  {
+    "name": "sym-w1-m1",
+    "params": {
+      "REGIME_MODE": 2,
+      "REGIME_WINDOW_US": 1000000,
+      "REGIME_MOVE": 1.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0.25
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-sym-w1-m1",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/sym-w1-m1.py",
+    "sha256": "50c288d2d667526a252e85fad2e2c3dcde3df7b85be7ac518693f18f0c848b94"
+  },
+  {
+    "name": "sym-w1-m2",
+    "params": {
+      "REGIME_MODE": 2,
+      "REGIME_WINDOW_US": 1000000,
+      "REGIME_MOVE": 2.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0.25
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-sym-w1-m2",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/sym-w1-m2.py",
+    "sha256": "e69e76843b6bab24b4ff2652e5151b5cf41e2fa8b90a5c2390b37ee553c904dc"
+  },
+  {
+    "name": "sym-w1-m4",
+    "params": {
+      "REGIME_MODE": 2,
+      "REGIME_WINDOW_US": 1000000,
+      "REGIME_MOVE": 4.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0.25
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-sym-w1-m4",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/sym-w1-m4.py",
+    "sha256": "1c8360850b450408954ae56dc28523153abf9152960e4eaeb45636eac3dc8e4d"
+  },
+  {
+    "name": "sym-w3-m1",
+    "params": {
+      "REGIME_MODE": 2,
+      "REGIME_WINDOW_US": 3000000,
+      "REGIME_MOVE": 1.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0.25
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-sym-w3-m1",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/sym-w3-m1.py",
+    "sha256": "db7f6bcb495a87452f3127b91fb4e83a3471dc21eb08afd6e1b5ea0daef7e136"
+  },
+  {
+    "name": "sym-w3-m2",
+    "params": {
+      "REGIME_MODE": 2,
+      "REGIME_WINDOW_US": 3000000,
+      "REGIME_MOVE": 2.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0.25
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-sym-w3-m2",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/sym-w3-m2.py",
+    "sha256": "835ea7c219213a9f4a7f036eea0655c77e745c0ba6bd6cc6ed6d3ff24855e7ef"
+  },
+  {
+    "name": "sym-w3-m4",
+    "params": {
+      "REGIME_MODE": 2,
+      "REGIME_WINDOW_US": 3000000,
+      "REGIME_MOVE": 4.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0.25
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-sym-w3-m4",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/sym-w3-m4.py",
+    "sha256": "357f549b59deaa4feed4e6364806afde245a7b7d89fa7c500b8df4e84561c794"
+  },
+  {
+    "name": "sym-w10-m1",
+    "params": {
+      "REGIME_MODE": 2,
+      "REGIME_WINDOW_US": 10000000,
+      "REGIME_MOVE": 1.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0.25
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-sym-w10-m1",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/sym-w10-m1.py",
+    "sha256": "312a3f8040f3070f961405468ae5973f3708d57a11cfdc5287e1f58eab63d207"
+  },
+  {
+    "name": "sym-w10-m2",
+    "params": {
+      "REGIME_MODE": 2,
+      "REGIME_WINDOW_US": 10000000,
+      "REGIME_MOVE": 2.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0.25
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-sym-w10-m2",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/sym-w10-m2.py",
+    "sha256": "afb263c109e73b6a4659b6e52f8fc564f4c49763d1eda1c34319ae2887dc1d4a"
+  },
+  {
+    "name": "sym-w10-m4",
+    "params": {
+      "REGIME_MODE": 2,
+      "REGIME_WINDOW_US": 10000000,
+      "REGIME_MOVE": 4.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0.25
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-sym-w10-m4",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/sym-w10-m4.py",
+    "sha256": "20234197bc604f70270727f982a08ee7210ae6b39b4b93351e01287e5aff569f"
+  },
+  {
+    "name": "sym-w30-m1",
+    "params": {
+      "REGIME_MODE": 2,
+      "REGIME_WINDOW_US": 30000000,
+      "REGIME_MOVE": 1.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0.25
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-sym-w30-m1",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/sym-w30-m1.py",
+    "sha256": "52dd7cae15c99dea0fbfe1badb4421a805d5c95cb4c1358417af07c0b8c89575"
+  },
+  {
+    "name": "sym-w30-m2",
+    "params": {
+      "REGIME_MODE": 2,
+      "REGIME_WINDOW_US": 30000000,
+      "REGIME_MOVE": 2.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0.25
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-sym-w30-m2",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/sym-w30-m2.py",
+    "sha256": "9f175a17022c44638878c038fccb266fc7bb2be8986461bce8be65e42f600595"
+  },
+  {
+    "name": "sym-w30-m4",
+    "params": {
+      "REGIME_MODE": 2,
+      "REGIME_WINDOW_US": 30000000,
+      "REGIME_MOVE": 4.0,
+      "REGIME_EFF": 0.2,
+      "REGIME_FRACTION": 0.25
+    },
+    "candidate": "r2-20261107-204000z-directional-efficiency-sym-w30-m4",
+    "strategy": "experiments/r2-20261107-204000z-directional-efficiency/uploads/sym-w30-m4.py",
+    "sha256": "6648565321e3e310915429a8b8f14717b1f92e2fdb380bd27e745bde8dde9e63"
+  }
+]

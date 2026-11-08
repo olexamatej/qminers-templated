@@ -1,0 +1,155 @@
+{
+  "backend": "simulator._engine_native",
+  "completed_folds": 5,
+  "execution_config": {
+    "book_delta_log_path": null,
+    "event_log_path": null,
+    "max_position": 100,
+    "max_potential_position": 1000,
+    "min_log_level": "INFO",
+    "order_accept_delay_ms": 5,
+    "position_breach_penalty_per_second": 10000.0,
+    "progress_fd": 2,
+    "public_depth": 20,
+    "run_log_path": null,
+    "show_progress": false,
+    "trade_log_path": null
+  },
+  "exit_code": 0,
+  "finished_utc": "2026-11-07T23:03:49.936684+00:00",
+  "folds": [
+    {
+      "fold": 1,
+      "metrics": {
+        "abs_inventory_q50": 100,
+        "abs_inventory_q68": 100,
+        "abs_inventory_q95": 100,
+        "abs_inventory_q997": 100,
+        "breach_penalty": 0.0,
+        "cash": -956203.0,
+        "drawdown_sampled": 475.0,
+        "fills": 912,
+        "inventory": 100,
+        "mark_price": 9912.0,
+        "pnl": 34997.0,
+        "pnl_se": 7421.586981280534,
+        "traded_volume": 94536
+      },
+      "pnl_per_second": 77.77111266653336,
+      "validation": [
+        1350000041,
+        1800000032
+      ],
+      "validation_seconds": 449.999991
+    },
+    {
+      "fold": 2,
+      "metrics": {
+        "abs_inventory_q50": 100,
+        "abs_inventory_q68": 100,
+        "abs_inventory_q95": 100,
+        "abs_inventory_q997": 100,
+        "breach_penalty": 100.0,
+        "cash": -940107.0,
+        "drawdown_sampled": 1191.0,
+        "fills": 750,
+        "inventory": 100,
+        "mark_price": 9939.79,
+        "pnl": 53772.0,
+        "pnl_se": 6800.6892383104405,
+        "traded_volume": 83772
+      },
+      "pnl_per_second": 119.49333545765928,
+      "validation": [
+        1800000032,
+        2250000024
+      ],
+      "validation_seconds": 449.999992
+    },
+    {
+      "fold": 3,
+      "metrics": {
+        "abs_inventory_q50": 100,
+        "abs_inventory_q68": 100,
+        "abs_inventory_q95": 100,
+        "abs_inventory_q997": 100,
+        "breach_penalty": 50.0,
+        "cash": 51466.0,
+        "drawdown_sampled": 843.0,
+        "fills": 841,
+        "inventory": -1,
+        "mark_price": 9969.0,
+        "pnl": 41447.0,
+        "pnl_se": 6668.645498244003,
+        "traded_volume": 87321
+      },
+      "pnl_per_second": 92.10444608185682,
+      "validation": [
+        2250000024,
+        2700000016
+      ],
+      "validation_seconds": 449.999992
+    },
+    {
+      "fold": 4,
+      "metrics": {
+        "abs_inventory_q50": 100,
+        "abs_inventory_q68": 100,
+        "abs_inventory_q95": 100,
+        "abs_inventory_q997": 100,
+        "breach_penalty": 0.0,
+        "cash": -563796.0,
+        "drawdown_sampled": 3123.0,
+        "fills": 838,
+        "inventory": 59,
+        "mark_price": 9950.0,
+        "pnl": 23254.0,
+        "pnl_se": 6565.534549421155,
+        "traded_volume": 91161
+      },
+      "pnl_per_second": 51.67555647423211,
+      "validation": [
+        2700000016,
+        3150000008
+      ],
+      "validation_seconds": 449.999992
+    },
+    {
+      "fold": 5,
+      "metrics": {
+        "abs_inventory_q50": 100,
+        "abs_inventory_q68": 100,
+        "abs_inventory_q95": 100,
+        "abs_inventory_q997": 100,
+        "breach_penalty": 0.0,
+        "cash": -939353.0,
+        "drawdown_sampled": 832.0,
+        "fills": 879,
+        "inventory": 97,
+        "mark_price": 9945.0,
+        "pnl": 25312.0,
+        "pnl_se": 6374.914463011584,
+        "traded_volume": 97519
+      },
+      "pnl_per_second": 56.24888988886915,
+      "validation": [
+        3150000008,
+        3600000000
+      ],
+      "validation_seconds": 449.999992
+    }
+  ],
+  "metrics": {
+    "breach_penalty": 150.0,
+    "drawdown_sampled": 3123.0,
+    "fills": 4220,
+    "pnl": 178782.0,
+    "pnl_per_second": 79.45866811458016,
+    "traded_volume": 454309,
+    "worst_fold_pnl": 23254.0
+  },
+  "planned_folds": 5,
+  "runtime_seconds": 47.04370317800203,
+  "status": "completed",
+  "validation_seconds": 2249.999959
+}

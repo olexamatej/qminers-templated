@@ -1,0 +1,1 @@
+QMINERS_PYTHON=1 uv run python max_gain.py data/round1.csv.gz --iterations 1 --output experiments/r1-20261107-140335z-oracle-max-gain/runs/02-reference-engine-iteration0/result.json

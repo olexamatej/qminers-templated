@@ -1,0 +1,13 @@
+{
+  "based_on_runs": [
+    "20261108T004538745514Z-085af8d52af4"
+  ],
+  "change_reason": null,
+  "claim": "Old touch liquidity displaced from the recent fresh-quote center offers incremental executable IOC profit on Round 3 train.",
+  "created_utc": "2026-11-08T01:09:39.867598+00:00",
+  "id": "r3-20261108-011000z-stale-liquidity",
+  "parent": null,
+  "rationale": "Take at most 25 lots at an aged touch when fresh bid/ask quote medians imply at least one tick of edge, preserving pending-cancel capacity.",
+  "revision": 1,
+  "success_criterion": ">=2% aggregate net PnL vs fresh exact parent; >=3/5 wins; penalty and maximum sampled fold drawdown <= parent; greater PnL than age-free and mirrored controls; disabled full trace/curve parity. Exactly five expanding train-only runs, no grid expansion."
+}

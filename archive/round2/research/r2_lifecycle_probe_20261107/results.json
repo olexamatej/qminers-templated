@@ -1,0 +1,2897 @@
+{
+  "native": {
+    "module": "simulator._engine_native",
+    "cases": {
+      "latency": {
+        "pass": true,
+        "trace": [
+          {
+            "kind": "public",
+            "time": 0,
+            "mid": null,
+            "book": {
+              "timestamp_us": 0,
+              "bids": [],
+              "asks": [
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 110,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": []
+          },
+          {
+            "kind": "send",
+            "time": 0,
+            "id": "u000000001"
+          },
+          {
+            "kind": "send",
+            "time": 0,
+            "id": "u000000002"
+          },
+          {
+            "kind": "public",
+            "time": 4999,
+            "mid": null,
+            "book": {
+              "timestamp_us": 4999,
+              "bids": [],
+              "asks": [
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 110,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": []
+          },
+          {
+            "kind": "private",
+            "time": 5000,
+            "last_public_mid": null,
+            "timestamp_us": 5000,
+            "order_id": "u000000001",
+            "status": "accepted",
+            "filled_quantity": 0,
+            "remaining_quantity": 3,
+            "fill_price": null,
+            "message": null
+          },
+          {
+            "kind": "private",
+            "time": 5000,
+            "last_public_mid": null,
+            "timestamp_us": 5000,
+            "order_id": "u000000002",
+            "status": "accepted",
+            "filled_quantity": 0,
+            "remaining_quantity": 4,
+            "fill_price": null,
+            "message": null
+          },
+          {
+            "kind": "public",
+            "time": 5000,
+            "mid": 105.0,
+            "book": {
+              "timestamp_us": 5000,
+              "bids": [
+                {
+                  "order_id": "u000000001",
+                  "side": "B",
+                  "price": 100,
+                  "quantity": 3,
+                  "owner": "user"
+                },
+                {
+                  "order_id": "u000000002",
+                  "side": "B",
+                  "price": 99,
+                  "quantity": 4,
+                  "owner": "user"
+                }
+              ],
+              "asks": [
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 110,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": []
+          },
+          {
+            "kind": "public",
+            "time": 6000,
+            "mid": 105.0,
+            "book": {
+              "timestamp_us": 6000,
+              "bids": [
+                {
+                  "order_id": "u000000001",
+                  "side": "B",
+                  "price": 100,
+                  "quantity": 3,
+                  "owner": "user"
+                },
+                {
+                  "order_id": "u000000002",
+                  "side": "B",
+                  "price": 99,
+                  "quantity": 4,
+                  "owner": "user"
+                }
+              ],
+              "asks": [
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 110,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": []
+          },
+          {
+            "kind": "public",
+            "time": 10999,
+            "mid": 105.0,
+            "book": {
+              "timestamp_us": 10999,
+              "bids": [
+                {
+                  "order_id": "u000000001",
+                  "side": "B",
+                  "price": 100,
+                  "quantity": 3,
+                  "owner": "user"
+                },
+                {
+                  "order_id": "u000000002",
+                  "side": "B",
+                  "price": 99,
+                  "quantity": 4,
+                  "owner": "user"
+                }
+              ],
+              "asks": [
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 110,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": []
+          },
+          {
+            "kind": "private",
+            "time": 11000,
+            "last_public_mid": 105.0,
+            "timestamp_us": 11000,
+            "order_id": "u000000001",
+            "status": "canceled",
+            "filled_quantity": 0,
+            "remaining_quantity": 3,
+            "fill_price": null,
+            "message": null
+          },
+          {
+            "kind": "private",
+            "time": 11000,
+            "last_public_mid": 105.0,
+            "timestamp_us": 11000,
+            "order_id": "u000000002",
+            "status": "modified",
+            "filled_quantity": 0,
+            "remaining_quantity": 2,
+            "fill_price": null,
+            "message": null
+          },
+          {
+            "kind": "private",
+            "time": 11000,
+            "last_public_mid": 105.0,
+            "timestamp_us": 11000,
+            "order_id": "u000000002",
+            "status": "partially_filled",
+            "filled_quantity": 1,
+            "remaining_quantity": 1,
+            "fill_price": 99,
+            "message": null
+          },
+          {
+            "kind": "public",
+            "time": 11000,
+            "mid": 104.5,
+            "book": {
+              "timestamp_us": 11000,
+              "bids": [
+                {
+                  "order_id": "u000000002",
+                  "side": "B",
+                  "price": 99,
+                  "quantity": 1,
+                  "owner": "user"
+                }
+              ],
+              "asks": [
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 110,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": [
+              {
+                "timestamp_us": 11000,
+                "price": 99,
+                "quantity": 1,
+                "taker_order_id": "sell",
+                "maker_order_id": "u000000002",
+                "taker_owner": "market",
+                "maker_owner": "user",
+                "book_side": "bid"
+              }
+            ]
+          }
+        ],
+        "result": {
+          "fills": 1,
+          "traded_volume": 1,
+          "inventory": 1,
+          "cash": -99.0,
+          "mark_price": 99.0,
+          "breach_penalty": 0.0,
+          "pnl": 0.0,
+          "pnl_se": null,
+          "abs_inventory_q50": 0,
+          "abs_inventory_q68": 0,
+          "abs_inventory_q95": 0,
+          "abs_inventory_q997": 0
+        }
+      },
+      "pending_cancel": {
+        "pass": true,
+        "trace": [
+          {
+            "kind": "public",
+            "time": 0,
+            "mid": null,
+            "book": {
+              "timestamp_us": 0,
+              "bids": [],
+              "asks": [
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 110,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": []
+          },
+          {
+            "kind": "send",
+            "time": 0,
+            "id": "u000000001"
+          },
+          {
+            "kind": "private",
+            "time": 5000,
+            "last_public_mid": null,
+            "timestamp_us": 5000,
+            "order_id": "u000000001",
+            "status": "accepted",
+            "filled_quantity": 0,
+            "remaining_quantity": 2,
+            "fill_price": null,
+            "message": null
+          },
+          {
+            "kind": "public",
+            "time": 5000,
+            "mid": 105.0,
+            "book": {
+              "timestamp_us": 5000,
+              "bids": [
+                {
+                  "order_id": "u000000001",
+                  "side": "B",
+                  "price": 100,
+                  "quantity": 2,
+                  "owner": "user"
+                }
+              ],
+              "asks": [
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 110,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": []
+          },
+          {
+            "kind": "public",
+            "time": 6000,
+            "mid": 105.0,
+            "book": {
+              "timestamp_us": 6000,
+              "bids": [
+                {
+                  "order_id": "u000000001",
+                  "side": "B",
+                  "price": 100,
+                  "quantity": 2,
+                  "owner": "user"
+                }
+              ],
+              "asks": [
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 110,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": []
+          },
+          {
+            "kind": "private",
+            "time": 8000,
+            "last_public_mid": 105.0,
+            "timestamp_us": 8000,
+            "order_id": "u000000001",
+            "status": "filled",
+            "filled_quantity": 2,
+            "remaining_quantity": 0,
+            "fill_price": 100,
+            "message": null
+          },
+          {
+            "kind": "public",
+            "time": 8000,
+            "mid": null,
+            "book": {
+              "timestamp_us": 8000,
+              "bids": [],
+              "asks": [
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 110,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": [
+              {
+                "timestamp_us": 8000,
+                "price": 100,
+                "quantity": 2,
+                "taker_order_id": "sell",
+                "maker_order_id": "u000000001",
+                "taker_owner": "market",
+                "maker_owner": "user",
+                "book_side": "bid"
+              }
+            ]
+          },
+          {
+            "kind": "private",
+            "time": 11000,
+            "last_public_mid": null,
+            "timestamp_us": 11000,
+            "order_id": "u000000001",
+            "status": "rejected",
+            "filled_quantity": 0,
+            "remaining_quantity": 0,
+            "fill_price": null,
+            "message": "cancel rejected: no resting order with this id"
+          },
+          {
+            "kind": "public",
+            "time": 11000,
+            "mid": null,
+            "book": {
+              "timestamp_us": 11000,
+              "bids": [],
+              "asks": [
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 110,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": []
+          }
+        ],
+        "result": {
+          "fills": 1,
+          "traded_volume": 2,
+          "inventory": 2,
+          "cash": -200.0,
+          "mark_price": 100.0,
+          "breach_penalty": 0.0,
+          "pnl": 0.0,
+          "pnl_se": null,
+          "abs_inventory_q50": 0,
+          "abs_inventory_q68": 0,
+          "abs_inventory_q95": 2,
+          "abs_inventory_q997": 2
+        }
+      },
+      "fifo": {
+        "pass": true,
+        "trace": [
+          {
+            "kind": "public",
+            "time": 0,
+            "mid": null,
+            "book": {
+              "timestamp_us": 0,
+              "bids": [
+                {
+                  "order_id": "ahead",
+                  "side": "B",
+                  "price": 100,
+                  "quantity": 1,
+                  "owner": "market"
+                }
+              ],
+              "asks": []
+            },
+            "trades": []
+          },
+          {
+            "kind": "send",
+            "time": 0,
+            "id": "u000000001"
+          },
+          {
+            "kind": "private",
+            "time": 5000,
+            "last_public_mid": null,
+            "timestamp_us": 5000,
+            "order_id": "u000000001",
+            "status": "accepted",
+            "filled_quantity": 0,
+            "remaining_quantity": 4,
+            "fill_price": null,
+            "message": null
+          },
+          {
+            "kind": "public",
+            "time": 5000,
+            "mid": null,
+            "book": {
+              "timestamp_us": 5000,
+              "bids": [
+                {
+                  "order_id": "ahead",
+                  "side": "B",
+                  "price": 100,
+                  "quantity": 1,
+                  "owner": "market"
+                },
+                {
+                  "order_id": "u000000001",
+                  "side": "B",
+                  "price": 100,
+                  "quantity": 4,
+                  "owner": "user"
+                }
+              ],
+              "asks": []
+            },
+            "trades": []
+          },
+          {
+            "kind": "public",
+            "time": 6000,
+            "mid": null,
+            "book": {
+              "timestamp_us": 6000,
+              "bids": [
+                {
+                  "order_id": "ahead",
+                  "side": "B",
+                  "price": 100,
+                  "quantity": 1,
+                  "owner": "market"
+                },
+                {
+                  "order_id": "u000000001",
+                  "side": "B",
+                  "price": 100,
+                  "quantity": 4,
+                  "owner": "user"
+                },
+                {
+                  "order_id": "behind",
+                  "side": "B",
+                  "price": 100,
+                  "quantity": 5,
+                  "owner": "market"
+                }
+              ],
+              "asks": []
+            },
+            "trades": []
+          },
+          {
+            "kind": "public",
+            "time": 7000,
+            "mid": null,
+            "book": {
+              "timestamp_us": 7000,
+              "bids": [
+                {
+                  "order_id": "ahead",
+                  "side": "B",
+                  "price": 100,
+                  "quantity": 1,
+                  "owner": "market"
+                },
+                {
+                  "order_id": "u000000001",
+                  "side": "B",
+                  "price": 100,
+                  "quantity": 4,
+                  "owner": "user"
+                },
+                {
+                  "order_id": "behind",
+                  "side": "B",
+                  "price": 100,
+                  "quantity": 5,
+                  "owner": "market"
+                }
+              ],
+              "asks": []
+            },
+            "trades": []
+          },
+          {
+            "kind": "public",
+            "time": 11999,
+            "mid": null,
+            "book": {
+              "timestamp_us": 11999,
+              "bids": [
+                {
+                  "order_id": "ahead",
+                  "side": "B",
+                  "price": 100,
+                  "quantity": 1,
+                  "owner": "market"
+                },
+                {
+                  "order_id": "u000000001",
+                  "side": "B",
+                  "price": 100,
+                  "quantity": 4,
+                  "owner": "user"
+                },
+                {
+                  "order_id": "behind",
+                  "side": "B",
+                  "price": 100,
+                  "quantity": 5,
+                  "owner": "market"
+                }
+              ],
+              "asks": []
+            },
+            "trades": []
+          },
+          {
+            "kind": "private",
+            "time": 12000,
+            "last_public_mid": null,
+            "timestamp_us": 12000,
+            "order_id": "u000000001",
+            "status": "modified",
+            "filled_quantity": 0,
+            "remaining_quantity": 2,
+            "fill_price": null,
+            "message": null
+          },
+          {
+            "kind": "private",
+            "time": 12000,
+            "last_public_mid": null,
+            "timestamp_us": 12000,
+            "order_id": "u000000001",
+            "status": "filled",
+            "filled_quantity": 2,
+            "remaining_quantity": 0,
+            "fill_price": 100,
+            "message": null
+          },
+          {
+            "kind": "public",
+            "time": 12000,
+            "mid": null,
+            "book": {
+              "timestamp_us": 12000,
+              "bids": [
+                {
+                  "order_id": "behind",
+                  "side": "B",
+                  "price": 100,
+                  "quantity": 5,
+                  "owner": "market"
+                }
+              ],
+              "asks": []
+            },
+            "trades": [
+              {
+                "timestamp_us": 12000,
+                "price": 100,
+                "quantity": 1,
+                "taker_order_id": "sell",
+                "maker_order_id": "ahead",
+                "taker_owner": "market",
+                "maker_owner": "market",
+                "book_side": "bid"
+              },
+              {
+                "timestamp_us": 12000,
+                "price": 100,
+                "quantity": 2,
+                "taker_order_id": "sell",
+                "maker_order_id": "u000000001",
+                "taker_owner": "market",
+                "maker_owner": "user",
+                "book_side": "bid"
+              }
+            ]
+          }
+        ],
+        "result": {
+          "fills": 1,
+          "traded_volume": 2,
+          "inventory": 2,
+          "cash": -200.0,
+          "mark_price": 100.0,
+          "breach_penalty": 0.0,
+          "pnl": 0.0,
+          "pnl_se": null,
+          "abs_inventory_q50": 0,
+          "abs_inventory_q68": 0,
+          "abs_inventory_q95": 0,
+          "abs_inventory_q997": 0
+        }
+      },
+      "ioc_take_first": {
+        "pass": true,
+        "trace": [
+          {
+            "kind": "public",
+            "time": 0,
+            "mid": null,
+            "book": {
+              "timestamp_us": 0,
+              "bids": [],
+              "asks": [
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 102,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": []
+          },
+          {
+            "kind": "send",
+            "time": 0,
+            "id": "u000000001"
+          },
+          {
+            "kind": "send",
+            "time": 0,
+            "id": "u000000002"
+          },
+          {
+            "kind": "private",
+            "time": 5000,
+            "last_public_mid": null,
+            "timestamp_us": 5000,
+            "order_id": "u000000001",
+            "status": "accepted",
+            "filled_quantity": 0,
+            "remaining_quantity": 2,
+            "fill_price": null,
+            "message": null
+          },
+          {
+            "kind": "private",
+            "time": 5000,
+            "last_public_mid": null,
+            "timestamp_us": 5000,
+            "order_id": "u000000002",
+            "status": "accepted",
+            "filled_quantity": 0,
+            "remaining_quantity": 2,
+            "fill_price": null,
+            "message": null
+          },
+          {
+            "kind": "public",
+            "time": 5000,
+            "mid": 100.0,
+            "book": {
+              "timestamp_us": 5000,
+              "bids": [
+                {
+                  "order_id": "u000000001",
+                  "side": "B",
+                  "price": 99,
+                  "quantity": 2,
+                  "owner": "user"
+                }
+              ],
+              "asks": [
+                {
+                  "order_id": "u000000002",
+                  "side": "A",
+                  "price": 101,
+                  "quantity": 2,
+                  "owner": "user"
+                },
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 102,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": []
+          },
+          {
+            "kind": "public",
+            "time": 6000,
+            "mid": 100.0,
+            "book": {
+              "timestamp_us": 6000,
+              "bids": [
+                {
+                  "order_id": "u000000001",
+                  "side": "B",
+                  "price": 99,
+                  "quantity": 2,
+                  "owner": "user"
+                }
+              ],
+              "asks": [
+                {
+                  "order_id": "u000000002",
+                  "side": "A",
+                  "price": 101,
+                  "quantity": 2,
+                  "owner": "user"
+                },
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 102,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": []
+          },
+          {
+            "kind": "send",
+            "time": 6000,
+            "id": "u000000003"
+          },
+          {
+            "kind": "public",
+            "time": 10999,
+            "mid": 100.0,
+            "book": {
+              "timestamp_us": 10999,
+              "bids": [
+                {
+                  "order_id": "u000000001",
+                  "side": "B",
+                  "price": 99,
+                  "quantity": 2,
+                  "owner": "user"
+                }
+              ],
+              "asks": [
+                {
+                  "order_id": "u000000002",
+                  "side": "A",
+                  "price": 101,
+                  "quantity": 2,
+                  "owner": "user"
+                },
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 102,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": []
+          },
+          {
+            "kind": "private",
+            "time": 11000,
+            "last_public_mid": 100.0,
+            "timestamp_us": 11000,
+            "order_id": "u000000003",
+            "status": "accepted",
+            "filled_quantity": 0,
+            "remaining_quantity": 3,
+            "fill_price": null,
+            "message": null
+          },
+          {
+            "kind": "private",
+            "time": 11000,
+            "last_public_mid": 100.0,
+            "timestamp_us": 11000,
+            "order_id": "u000000003",
+            "status": "filled",
+            "filled_quantity": 3,
+            "remaining_quantity": 0,
+            "fill_price": 102,
+            "message": null
+          },
+          {
+            "kind": "private",
+            "time": 11000,
+            "last_public_mid": 100.0,
+            "timestamp_us": 11000,
+            "order_id": "u000000001",
+            "status": "canceled",
+            "filled_quantity": 0,
+            "remaining_quantity": 2,
+            "fill_price": null,
+            "message": null
+          },
+          {
+            "kind": "private",
+            "time": 11000,
+            "last_public_mid": 100.0,
+            "timestamp_us": 11000,
+            "order_id": "u000000002",
+            "status": "canceled",
+            "filled_quantity": 0,
+            "remaining_quantity": 2,
+            "fill_price": null,
+            "message": null
+          },
+          {
+            "kind": "public",
+            "time": 11000,
+            "mid": null,
+            "book": {
+              "timestamp_us": 11000,
+              "bids": [],
+              "asks": [
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 102,
+                  "quantity": 7,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": [
+              {
+                "timestamp_us": 11000,
+                "price": 102,
+                "quantity": 3,
+                "taker_order_id": "u000000003",
+                "maker_order_id": "ask",
+                "taker_owner": "user",
+                "maker_owner": "market",
+                "book_side": "ask"
+              }
+            ]
+          }
+        ],
+        "result": {
+          "fills": 1,
+          "traded_volume": 3,
+          "inventory": 3,
+          "cash": -306.0,
+          "mark_price": 102.0,
+          "breach_penalty": 0.0,
+          "pnl": 0.0,
+          "pnl_se": null,
+          "abs_inventory_q50": 0,
+          "abs_inventory_q68": 0,
+          "abs_inventory_q95": 0,
+          "abs_inventory_q997": 0
+        }
+      },
+      "ioc_cancel_first": {
+        "pass": true,
+        "trace": [
+          {
+            "kind": "public",
+            "time": 0,
+            "mid": null,
+            "book": {
+              "timestamp_us": 0,
+              "bids": [],
+              "asks": [
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 102,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": []
+          },
+          {
+            "kind": "send",
+            "time": 0,
+            "id": "u000000001"
+          },
+          {
+            "kind": "send",
+            "time": 0,
+            "id": "u000000002"
+          },
+          {
+            "kind": "private",
+            "time": 5000,
+            "last_public_mid": null,
+            "timestamp_us": 5000,
+            "order_id": "u000000001",
+            "status": "accepted",
+            "filled_quantity": 0,
+            "remaining_quantity": 2,
+            "fill_price": null,
+            "message": null
+          },
+          {
+            "kind": "private",
+            "time": 5000,
+            "last_public_mid": null,
+            "timestamp_us": 5000,
+            "order_id": "u000000002",
+            "status": "accepted",
+            "filled_quantity": 0,
+            "remaining_quantity": 2,
+            "fill_price": null,
+            "message": null
+          },
+          {
+            "kind": "public",
+            "time": 5000,
+            "mid": 100.0,
+            "book": {
+              "timestamp_us": 5000,
+              "bids": [
+                {
+                  "order_id": "u000000001",
+                  "side": "B",
+                  "price": 99,
+                  "quantity": 2,
+                  "owner": "user"
+                }
+              ],
+              "asks": [
+                {
+                  "order_id": "u000000002",
+                  "side": "A",
+                  "price": 101,
+                  "quantity": 2,
+                  "owner": "user"
+                },
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 102,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": []
+          },
+          {
+            "kind": "public",
+            "time": 6000,
+            "mid": 100.0,
+            "book": {
+              "timestamp_us": 6000,
+              "bids": [
+                {
+                  "order_id": "u000000001",
+                  "side": "B",
+                  "price": 99,
+                  "quantity": 2,
+                  "owner": "user"
+                }
+              ],
+              "asks": [
+                {
+                  "order_id": "u000000002",
+                  "side": "A",
+                  "price": 101,
+                  "quantity": 2,
+                  "owner": "user"
+                },
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 102,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": []
+          },
+          {
+            "kind": "send",
+            "time": 6000,
+            "id": "u000000003"
+          },
+          {
+            "kind": "public",
+            "time": 10999,
+            "mid": 100.0,
+            "book": {
+              "timestamp_us": 10999,
+              "bids": [
+                {
+                  "order_id": "u000000001",
+                  "side": "B",
+                  "price": 99,
+                  "quantity": 2,
+                  "owner": "user"
+                }
+              ],
+              "asks": [
+                {
+                  "order_id": "u000000002",
+                  "side": "A",
+                  "price": 101,
+                  "quantity": 2,
+                  "owner": "user"
+                },
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 102,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": []
+          },
+          {
+            "kind": "private",
+            "time": 11000,
+            "last_public_mid": 100.0,
+            "timestamp_us": 11000,
+            "order_id": "u000000001",
+            "status": "canceled",
+            "filled_quantity": 0,
+            "remaining_quantity": 2,
+            "fill_price": null,
+            "message": null
+          },
+          {
+            "kind": "private",
+            "time": 11000,
+            "last_public_mid": 100.0,
+            "timestamp_us": 11000,
+            "order_id": "u000000002",
+            "status": "canceled",
+            "filled_quantity": 0,
+            "remaining_quantity": 2,
+            "fill_price": null,
+            "message": null
+          },
+          {
+            "kind": "private",
+            "time": 11000,
+            "last_public_mid": 100.0,
+            "timestamp_us": 11000,
+            "order_id": "u000000003",
+            "status": "accepted",
+            "filled_quantity": 0,
+            "remaining_quantity": 3,
+            "fill_price": null,
+            "message": null
+          },
+          {
+            "kind": "private",
+            "time": 11000,
+            "last_public_mid": 100.0,
+            "timestamp_us": 11000,
+            "order_id": "u000000003",
+            "status": "filled",
+            "filled_quantity": 3,
+            "remaining_quantity": 0,
+            "fill_price": 102,
+            "message": null
+          },
+          {
+            "kind": "public",
+            "time": 11000,
+            "mid": null,
+            "book": {
+              "timestamp_us": 11000,
+              "bids": [],
+              "asks": [
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 102,
+                  "quantity": 7,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": [
+              {
+                "timestamp_us": 11000,
+                "price": 102,
+                "quantity": 3,
+                "taker_order_id": "u000000003",
+                "maker_order_id": "ask",
+                "taker_owner": "user",
+                "maker_owner": "market",
+                "book_side": "ask"
+              }
+            ]
+          }
+        ],
+        "result": {
+          "fills": 1,
+          "traded_volume": 3,
+          "inventory": 3,
+          "cash": -306.0,
+          "mark_price": 102.0,
+          "breach_penalty": 0.0,
+          "pnl": 0.0,
+          "pnl_se": null,
+          "abs_inventory_q50": 0,
+          "abs_inventory_q68": 0,
+          "abs_inventory_q95": 0,
+          "abs_inventory_q997": 0
+        }
+      },
+      "callback_order": {
+        "pass": true,
+        "trace": [
+          {
+            "kind": "public",
+            "time": 0,
+            "mid": null,
+            "book": {
+              "timestamp_us": 0,
+              "bids": [
+                {
+                  "order_id": "bid",
+                  "side": "B",
+                  "price": 99,
+                  "quantity": 1,
+                  "owner": "market"
+                }
+              ],
+              "asks": []
+            },
+            "trades": []
+          },
+          {
+            "kind": "public",
+            "time": 1000,
+            "mid": 100.0,
+            "book": {
+              "timestamp_us": 1000,
+              "bids": [
+                {
+                  "order_id": "bid",
+                  "side": "B",
+                  "price": 99,
+                  "quantity": 1,
+                  "owner": "market"
+                }
+              ],
+              "asks": [
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 101,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": []
+          },
+          {
+            "kind": "send",
+            "time": 1000,
+            "id": "u000000001"
+          },
+          {
+            "kind": "public",
+            "time": 2000,
+            "mid": 100.0,
+            "book": {
+              "timestamp_us": 2000,
+              "bids": [
+                {
+                  "order_id": "bid",
+                  "side": "B",
+                  "price": 99,
+                  "quantity": 1,
+                  "owner": "market"
+                },
+                {
+                  "order_id": "backup",
+                  "side": "B",
+                  "price": 98,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ],
+              "asks": [
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 101,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": []
+          },
+          {
+            "kind": "private",
+            "time": 6000,
+            "last_public_mid": 100.0,
+            "timestamp_us": 6000,
+            "order_id": "u000000001",
+            "status": "accepted",
+            "filled_quantity": 0,
+            "remaining_quantity": 1,
+            "fill_price": null,
+            "message": null
+          },
+          {
+            "kind": "public",
+            "time": 6000,
+            "mid": 100.5,
+            "book": {
+              "timestamp_us": 6000,
+              "bids": [
+                {
+                  "order_id": "u000000001",
+                  "side": "B",
+                  "price": 100,
+                  "quantity": 1,
+                  "owner": "user"
+                },
+                {
+                  "order_id": "bid",
+                  "side": "B",
+                  "price": 99,
+                  "quantity": 1,
+                  "owner": "market"
+                },
+                {
+                  "order_id": "backup",
+                  "side": "B",
+                  "price": 98,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ],
+              "asks": [
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 101,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": []
+          },
+          {
+            "kind": "private",
+            "time": 8000,
+            "last_public_mid": 100.5,
+            "timestamp_us": 8000,
+            "order_id": "u000000001",
+            "status": "filled",
+            "filled_quantity": 1,
+            "remaining_quantity": 0,
+            "fill_price": 100,
+            "message": null
+          },
+          {
+            "kind": "public",
+            "time": 8000,
+            "mid": 99.5,
+            "book": {
+              "timestamp_us": 8000,
+              "bids": [
+                {
+                  "order_id": "backup",
+                  "side": "B",
+                  "price": 98,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ],
+              "asks": [
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 101,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": [
+              {
+                "timestamp_us": 8000,
+                "price": 100,
+                "quantity": 1,
+                "taker_order_id": "sell",
+                "maker_order_id": "u000000001",
+                "taker_owner": "market",
+                "maker_owner": "user",
+                "book_side": "bid"
+              },
+              {
+                "timestamp_us": 8000,
+                "price": 99,
+                "quantity": 1,
+                "taker_order_id": "sell",
+                "maker_order_id": "bid",
+                "taker_owner": "market",
+                "maker_owner": "market",
+                "book_side": "bid"
+              }
+            ]
+          }
+        ],
+        "result": {
+          "fills": 1,
+          "traded_volume": 1,
+          "inventory": 1,
+          "cash": -100.0,
+          "mark_price": 98.0,
+          "breach_penalty": 0.0,
+          "pnl": -2.0,
+          "pnl_se": null,
+          "abs_inventory_q50": 0,
+          "abs_inventory_q68": 0,
+          "abs_inventory_q95": 0,
+          "abs_inventory_q997": 0
+        }
+      }
+    }
+  },
+  "reference": {
+    "module": "simulator.simulator",
+    "cases": {
+      "latency": {
+        "pass": true,
+        "trace": [
+          {
+            "kind": "public",
+            "time": 0,
+            "mid": null,
+            "book": {
+              "timestamp_us": 0,
+              "bids": [],
+              "asks": [
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 110,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": []
+          },
+          {
+            "kind": "send",
+            "time": 0,
+            "id": "u000000001"
+          },
+          {
+            "kind": "send",
+            "time": 0,
+            "id": "u000000002"
+          },
+          {
+            "kind": "public",
+            "time": 4999,
+            "mid": null,
+            "book": {
+              "timestamp_us": 4999,
+              "bids": [],
+              "asks": [
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 110,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": []
+          },
+          {
+            "kind": "private",
+            "time": 5000,
+            "last_public_mid": null,
+            "timestamp_us": 5000,
+            "order_id": "u000000001",
+            "status": "accepted",
+            "filled_quantity": 0,
+            "remaining_quantity": 3,
+            "fill_price": null,
+            "message": null
+          },
+          {
+            "kind": "private",
+            "time": 5000,
+            "last_public_mid": null,
+            "timestamp_us": 5000,
+            "order_id": "u000000002",
+            "status": "accepted",
+            "filled_quantity": 0,
+            "remaining_quantity": 4,
+            "fill_price": null,
+            "message": null
+          },
+          {
+            "kind": "public",
+            "time": 5000,
+            "mid": 105.0,
+            "book": {
+              "timestamp_us": 5000,
+              "bids": [
+                {
+                  "order_id": "u000000001",
+                  "side": "B",
+                  "price": 100,
+                  "quantity": 3,
+                  "owner": "user"
+                },
+                {
+                  "order_id": "u000000002",
+                  "side": "B",
+                  "price": 99,
+                  "quantity": 4,
+                  "owner": "user"
+                }
+              ],
+              "asks": [
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 110,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": []
+          },
+          {
+            "kind": "public",
+            "time": 6000,
+            "mid": 105.0,
+            "book": {
+              "timestamp_us": 6000,
+              "bids": [
+                {
+                  "order_id": "u000000001",
+                  "side": "B",
+                  "price": 100,
+                  "quantity": 3,
+                  "owner": "user"
+                },
+                {
+                  "order_id": "u000000002",
+                  "side": "B",
+                  "price": 99,
+                  "quantity": 4,
+                  "owner": "user"
+                }
+              ],
+              "asks": [
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 110,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": []
+          },
+          {
+            "kind": "public",
+            "time": 10999,
+            "mid": 105.0,
+            "book": {
+              "timestamp_us": 10999,
+              "bids": [
+                {
+                  "order_id": "u000000001",
+                  "side": "B",
+                  "price": 100,
+                  "quantity": 3,
+                  "owner": "user"
+                },
+                {
+                  "order_id": "u000000002",
+                  "side": "B",
+                  "price": 99,
+                  "quantity": 4,
+                  "owner": "user"
+                }
+              ],
+              "asks": [
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 110,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": []
+          },
+          {
+            "kind": "private",
+            "time": 11000,
+            "last_public_mid": 105.0,
+            "timestamp_us": 11000,
+            "order_id": "u000000001",
+            "status": "canceled",
+            "filled_quantity": 0,
+            "remaining_quantity": 3,
+            "fill_price": null,
+            "message": null
+          },
+          {
+            "kind": "private",
+            "time": 11000,
+            "last_public_mid": 105.0,
+            "timestamp_us": 11000,
+            "order_id": "u000000002",
+            "status": "modified",
+            "filled_quantity": 0,
+            "remaining_quantity": 2,
+            "fill_price": null,
+            "message": null
+          },
+          {
+            "kind": "private",
+            "time": 11000,
+            "last_public_mid": 105.0,
+            "timestamp_us": 11000,
+            "order_id": "u000000002",
+            "status": "partially_filled",
+            "filled_quantity": 1,
+            "remaining_quantity": 1,
+            "fill_price": 99,
+            "message": null
+          },
+          {
+            "kind": "public",
+            "time": 11000,
+            "mid": 104.5,
+            "book": {
+              "timestamp_us": 11000,
+              "bids": [
+                {
+                  "order_id": "u000000002",
+                  "side": "B",
+                  "price": 99,
+                  "quantity": 1,
+                  "owner": "user"
+                }
+              ],
+              "asks": [
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 110,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": [
+              {
+                "timestamp_us": 11000,
+                "price": 99,
+                "quantity": 1,
+                "taker_order_id": "sell",
+                "maker_order_id": "u000000002",
+                "taker_owner": "market",
+                "maker_owner": "user",
+                "book_side": "bid"
+              }
+            ]
+          }
+        ],
+        "result": {
+          "fills": 1,
+          "traded_volume": 1,
+          "inventory": 1,
+          "cash": -99.0,
+          "mark_price": 99.0,
+          "breach_penalty": 0.0,
+          "pnl": 0.0,
+          "pnl_se": null,
+          "abs_inventory_q50": 0,
+          "abs_inventory_q68": 0,
+          "abs_inventory_q95": 0,
+          "abs_inventory_q997": 0
+        }
+      },
+      "pending_cancel": {
+        "pass": true,
+        "trace": [
+          {
+            "kind": "public",
+            "time": 0,
+            "mid": null,
+            "book": {
+              "timestamp_us": 0,
+              "bids": [],
+              "asks": [
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 110,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": []
+          },
+          {
+            "kind": "send",
+            "time": 0,
+            "id": "u000000001"
+          },
+          {
+            "kind": "private",
+            "time": 5000,
+            "last_public_mid": null,
+            "timestamp_us": 5000,
+            "order_id": "u000000001",
+            "status": "accepted",
+            "filled_quantity": 0,
+            "remaining_quantity": 2,
+            "fill_price": null,
+            "message": null
+          },
+          {
+            "kind": "public",
+            "time": 5000,
+            "mid": 105.0,
+            "book": {
+              "timestamp_us": 5000,
+              "bids": [
+                {
+                  "order_id": "u000000001",
+                  "side": "B",
+                  "price": 100,
+                  "quantity": 2,
+                  "owner": "user"
+                }
+              ],
+              "asks": [
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 110,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": []
+          },
+          {
+            "kind": "public",
+            "time": 6000,
+            "mid": 105.0,
+            "book": {
+              "timestamp_us": 6000,
+              "bids": [
+                {
+                  "order_id": "u000000001",
+                  "side": "B",
+                  "price": 100,
+                  "quantity": 2,
+                  "owner": "user"
+                }
+              ],
+              "asks": [
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 110,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": []
+          },
+          {
+            "kind": "private",
+            "time": 8000,
+            "last_public_mid": 105.0,
+            "timestamp_us": 8000,
+            "order_id": "u000000001",
+            "status": "filled",
+            "filled_quantity": 2,
+            "remaining_quantity": 0,
+            "fill_price": 100,
+            "message": null
+          },
+          {
+            "kind": "public",
+            "time": 8000,
+            "mid": null,
+            "book": {
+              "timestamp_us": 8000,
+              "bids": [],
+              "asks": [
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 110,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": [
+              {
+                "timestamp_us": 8000,
+                "price": 100,
+                "quantity": 2,
+                "taker_order_id": "sell",
+                "maker_order_id": "u000000001",
+                "taker_owner": "market",
+                "maker_owner": "user",
+                "book_side": "bid"
+              }
+            ]
+          },
+          {
+            "kind": "private",
+            "time": 11000,
+            "last_public_mid": null,
+            "timestamp_us": 11000,
+            "order_id": "u000000001",
+            "status": "rejected",
+            "filled_quantity": 0,
+            "remaining_quantity": 0,
+            "fill_price": null,
+            "message": "cancel rejected: no resting order with this id"
+          },
+          {
+            "kind": "public",
+            "time": 11000,
+            "mid": null,
+            "book": {
+              "timestamp_us": 11000,
+              "bids": [],
+              "asks": [
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 110,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": []
+          }
+        ],
+        "result": {
+          "fills": 1,
+          "traded_volume": 2,
+          "inventory": 2,
+          "cash": -200.0,
+          "mark_price": 100.0,
+          "breach_penalty": 0.0,
+          "pnl": 0.0,
+          "pnl_se": null,
+          "abs_inventory_q50": 0,
+          "abs_inventory_q68": 0,
+          "abs_inventory_q95": 2,
+          "abs_inventory_q997": 2
+        }
+      },
+      "fifo": {
+        "pass": true,
+        "trace": [
+          {
+            "kind": "public",
+            "time": 0,
+            "mid": null,
+            "book": {
+              "timestamp_us": 0,
+              "bids": [
+                {
+                  "order_id": "ahead",
+                  "side": "B",
+                  "price": 100,
+                  "quantity": 1,
+                  "owner": "market"
+                }
+              ],
+              "asks": []
+            },
+            "trades": []
+          },
+          {
+            "kind": "send",
+            "time": 0,
+            "id": "u000000001"
+          },
+          {
+            "kind": "private",
+            "time": 5000,
+            "last_public_mid": null,
+            "timestamp_us": 5000,
+            "order_id": "u000000001",
+            "status": "accepted",
+            "filled_quantity": 0,
+            "remaining_quantity": 4,
+            "fill_price": null,
+            "message": null
+          },
+          {
+            "kind": "public",
+            "time": 5000,
+            "mid": null,
+            "book": {
+              "timestamp_us": 5000,
+              "bids": [
+                {
+                  "order_id": "ahead",
+                  "side": "B",
+                  "price": 100,
+                  "quantity": 1,
+                  "owner": "market"
+                },
+                {
+                  "order_id": "u000000001",
+                  "side": "B",
+                  "price": 100,
+                  "quantity": 4,
+                  "owner": "user"
+                }
+              ],
+              "asks": []
+            },
+            "trades": []
+          },
+          {
+            "kind": "public",
+            "time": 6000,
+            "mid": null,
+            "book": {
+              "timestamp_us": 6000,
+              "bids": [
+                {
+                  "order_id": "ahead",
+                  "side": "B",
+                  "price": 100,
+                  "quantity": 1,
+                  "owner": "market"
+                },
+                {
+                  "order_id": "u000000001",
+                  "side": "B",
+                  "price": 100,
+                  "quantity": 4,
+                  "owner": "user"
+                },
+                {
+                  "order_id": "behind",
+                  "side": "B",
+                  "price": 100,
+                  "quantity": 5,
+                  "owner": "market"
+                }
+              ],
+              "asks": []
+            },
+            "trades": []
+          },
+          {
+            "kind": "public",
+            "time": 7000,
+            "mid": null,
+            "book": {
+              "timestamp_us": 7000,
+              "bids": [
+                {
+                  "order_id": "ahead",
+                  "side": "B",
+                  "price": 100,
+                  "quantity": 1,
+                  "owner": "market"
+                },
+                {
+                  "order_id": "u000000001",
+                  "side": "B",
+                  "price": 100,
+                  "quantity": 4,
+                  "owner": "user"
+                },
+                {
+                  "order_id": "behind",
+                  "side": "B",
+                  "price": 100,
+                  "quantity": 5,
+                  "owner": "market"
+                }
+              ],
+              "asks": []
+            },
+            "trades": []
+          },
+          {
+            "kind": "public",
+            "time": 11999,
+            "mid": null,
+            "book": {
+              "timestamp_us": 11999,
+              "bids": [
+                {
+                  "order_id": "ahead",
+                  "side": "B",
+                  "price": 100,
+                  "quantity": 1,
+                  "owner": "market"
+                },
+                {
+                  "order_id": "u000000001",
+                  "side": "B",
+                  "price": 100,
+                  "quantity": 4,
+                  "owner": "user"
+                },
+                {
+                  "order_id": "behind",
+                  "side": "B",
+                  "price": 100,
+                  "quantity": 5,
+                  "owner": "market"
+                }
+              ],
+              "asks": []
+            },
+            "trades": []
+          },
+          {
+            "kind": "private",
+            "time": 12000,
+            "last_public_mid": null,
+            "timestamp_us": 12000,
+            "order_id": "u000000001",
+            "status": "modified",
+            "filled_quantity": 0,
+            "remaining_quantity": 2,
+            "fill_price": null,
+            "message": null
+          },
+          {
+            "kind": "private",
+            "time": 12000,
+            "last_public_mid": null,
+            "timestamp_us": 12000,
+            "order_id": "u000000001",
+            "status": "filled",
+            "filled_quantity": 2,
+            "remaining_quantity": 0,
+            "fill_price": 100,
+            "message": null
+          },
+          {
+            "kind": "public",
+            "time": 12000,
+            "mid": null,
+            "book": {
+              "timestamp_us": 12000,
+              "bids": [
+                {
+                  "order_id": "behind",
+                  "side": "B",
+                  "price": 100,
+                  "quantity": 5,
+                  "owner": "market"
+                }
+              ],
+              "asks": []
+            },
+            "trades": [
+              {
+                "timestamp_us": 12000,
+                "price": 100,
+                "quantity": 1,
+                "taker_order_id": "sell",
+                "maker_order_id": "ahead",
+                "taker_owner": "market",
+                "maker_owner": "market",
+                "book_side": "bid"
+              },
+              {
+                "timestamp_us": 12000,
+                "price": 100,
+                "quantity": 2,
+                "taker_order_id": "sell",
+                "maker_order_id": "u000000001",
+                "taker_owner": "market",
+                "maker_owner": "user",
+                "book_side": "bid"
+              }
+            ]
+          }
+        ],
+        "result": {
+          "fills": 1,
+          "traded_volume": 2,
+          "inventory": 2,
+          "cash": -200.0,
+          "mark_price": 100.0,
+          "breach_penalty": 0.0,
+          "pnl": 0.0,
+          "pnl_se": null,
+          "abs_inventory_q50": 0,
+          "abs_inventory_q68": 0,
+          "abs_inventory_q95": 0,
+          "abs_inventory_q997": 0
+        }
+      },
+      "ioc_take_first": {
+        "pass": true,
+        "trace": [
+          {
+            "kind": "public",
+            "time": 0,
+            "mid": null,
+            "book": {
+              "timestamp_us": 0,
+              "bids": [],
+              "asks": [
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 102,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": []
+          },
+          {
+            "kind": "send",
+            "time": 0,
+            "id": "u000000001"
+          },
+          {
+            "kind": "send",
+            "time": 0,
+            "id": "u000000002"
+          },
+          {
+            "kind": "private",
+            "time": 5000,
+            "last_public_mid": null,
+            "timestamp_us": 5000,
+            "order_id": "u000000001",
+            "status": "accepted",
+            "filled_quantity": 0,
+            "remaining_quantity": 2,
+            "fill_price": null,
+            "message": null
+          },
+          {
+            "kind": "private",
+            "time": 5000,
+            "last_public_mid": null,
+            "timestamp_us": 5000,
+            "order_id": "u000000002",
+            "status": "accepted",
+            "filled_quantity": 0,
+            "remaining_quantity": 2,
+            "fill_price": null,
+            "message": null
+          },
+          {
+            "kind": "public",
+            "time": 5000,
+            "mid": 100.0,
+            "book": {
+              "timestamp_us": 5000,
+              "bids": [
+                {
+                  "order_id": "u000000001",
+                  "side": "B",
+                  "price": 99,
+                  "quantity": 2,
+                  "owner": "user"
+                }
+              ],
+              "asks": [
+                {
+                  "order_id": "u000000002",
+                  "side": "A",
+                  "price": 101,
+                  "quantity": 2,
+                  "owner": "user"
+                },
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 102,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": []
+          },
+          {
+            "kind": "public",
+            "time": 6000,
+            "mid": 100.0,
+            "book": {
+              "timestamp_us": 6000,
+              "bids": [
+                {
+                  "order_id": "u000000001",
+                  "side": "B",
+                  "price": 99,
+                  "quantity": 2,
+                  "owner": "user"
+                }
+              ],
+              "asks": [
+                {
+                  "order_id": "u000000002",
+                  "side": "A",
+                  "price": 101,
+                  "quantity": 2,
+                  "owner": "user"
+                },
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 102,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": []
+          },
+          {
+            "kind": "send",
+            "time": 6000,
+            "id": "u000000003"
+          },
+          {
+            "kind": "public",
+            "time": 10999,
+            "mid": 100.0,
+            "book": {
+              "timestamp_us": 10999,
+              "bids": [
+                {
+                  "order_id": "u000000001",
+                  "side": "B",
+                  "price": 99,
+                  "quantity": 2,
+                  "owner": "user"
+                }
+              ],
+              "asks": [
+                {
+                  "order_id": "u000000002",
+                  "side": "A",
+                  "price": 101,
+                  "quantity": 2,
+                  "owner": "user"
+                },
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 102,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": []
+          },
+          {
+            "kind": "private",
+            "time": 11000,
+            "last_public_mid": 100.0,
+            "timestamp_us": 11000,
+            "order_id": "u000000003",
+            "status": "accepted",
+            "filled_quantity": 0,
+            "remaining_quantity": 3,
+            "fill_price": null,
+            "message": null
+          },
+          {
+            "kind": "private",
+            "time": 11000,
+            "last_public_mid": 100.0,
+            "timestamp_us": 11000,
+            "order_id": "u000000003",
+            "status": "filled",
+            "filled_quantity": 3,
+            "remaining_quantity": 0,
+            "fill_price": 102,
+            "message": null
+          },
+          {
+            "kind": "private",
+            "time": 11000,
+            "last_public_mid": 100.0,
+            "timestamp_us": 11000,
+            "order_id": "u000000001",
+            "status": "canceled",
+            "filled_quantity": 0,
+            "remaining_quantity": 2,
+            "fill_price": null,
+            "message": null
+          },
+          {
+            "kind": "private",
+            "time": 11000,
+            "last_public_mid": 100.0,
+            "timestamp_us": 11000,
+            "order_id": "u000000002",
+            "status": "canceled",
+            "filled_quantity": 0,
+            "remaining_quantity": 2,
+            "fill_price": null,
+            "message": null
+          },
+          {
+            "kind": "public",
+            "time": 11000,
+            "mid": null,
+            "book": {
+              "timestamp_us": 11000,
+              "bids": [],
+              "asks": [
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 102,
+                  "quantity": 7,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": [
+              {
+                "timestamp_us": 11000,
+                "price": 102,
+                "quantity": 3,
+                "taker_order_id": "u000000003",
+                "maker_order_id": "ask",
+                "taker_owner": "user",
+                "maker_owner": "market",
+                "book_side": "ask"
+              }
+            ]
+          }
+        ],
+        "result": {
+          "fills": 1,
+          "traded_volume": 3,
+          "inventory": 3,
+          "cash": -306.0,
+          "mark_price": 102.0,
+          "breach_penalty": 0.0,
+          "pnl": 0.0,
+          "pnl_se": null,
+          "abs_inventory_q50": 0,
+          "abs_inventory_q68": 0,
+          "abs_inventory_q95": 0,
+          "abs_inventory_q997": 0
+        }
+      },
+      "ioc_cancel_first": {
+        "pass": true,
+        "trace": [
+          {
+            "kind": "public",
+            "time": 0,
+            "mid": null,
+            "book": {
+              "timestamp_us": 0,
+              "bids": [],
+              "asks": [
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 102,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": []
+          },
+          {
+            "kind": "send",
+            "time": 0,
+            "id": "u000000001"
+          },
+          {
+            "kind": "send",
+            "time": 0,
+            "id": "u000000002"
+          },
+          {
+            "kind": "private",
+            "time": 5000,
+            "last_public_mid": null,
+            "timestamp_us": 5000,
+            "order_id": "u000000001",
+            "status": "accepted",
+            "filled_quantity": 0,
+            "remaining_quantity": 2,
+            "fill_price": null,
+            "message": null
+          },
+          {
+            "kind": "private",
+            "time": 5000,
+            "last_public_mid": null,
+            "timestamp_us": 5000,
+            "order_id": "u000000002",
+            "status": "accepted",
+            "filled_quantity": 0,
+            "remaining_quantity": 2,
+            "fill_price": null,
+            "message": null
+          },
+          {
+            "kind": "public",
+            "time": 5000,
+            "mid": 100.0,
+            "book": {
+              "timestamp_us": 5000,
+              "bids": [
+                {
+                  "order_id": "u000000001",
+                  "side": "B",
+                  "price": 99,
+                  "quantity": 2,
+                  "owner": "user"
+                }
+              ],
+              "asks": [
+                {
+                  "order_id": "u000000002",
+                  "side": "A",
+                  "price": 101,
+                  "quantity": 2,
+                  "owner": "user"
+                },
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 102,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": []
+          },
+          {
+            "kind": "public",
+            "time": 6000,
+            "mid": 100.0,
+            "book": {
+              "timestamp_us": 6000,
+              "bids": [
+                {
+                  "order_id": "u000000001",
+                  "side": "B",
+                  "price": 99,
+                  "quantity": 2,
+                  "owner": "user"
+                }
+              ],
+              "asks": [
+                {
+                  "order_id": "u000000002",
+                  "side": "A",
+                  "price": 101,
+                  "quantity": 2,
+                  "owner": "user"
+                },
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 102,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": []
+          },
+          {
+            "kind": "send",
+            "time": 6000,
+            "id": "u000000003"
+          },
+          {
+            "kind": "public",
+            "time": 10999,
+            "mid": 100.0,
+            "book": {
+              "timestamp_us": 10999,
+              "bids": [
+                {
+                  "order_id": "u000000001",
+                  "side": "B",
+                  "price": 99,
+                  "quantity": 2,
+                  "owner": "user"
+                }
+              ],
+              "asks": [
+                {
+                  "order_id": "u000000002",
+                  "side": "A",
+                  "price": 101,
+                  "quantity": 2,
+                  "owner": "user"
+                },
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 102,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": []
+          },
+          {
+            "kind": "private",
+            "time": 11000,
+            "last_public_mid": 100.0,
+            "timestamp_us": 11000,
+            "order_id": "u000000001",
+            "status": "canceled",
+            "filled_quantity": 0,
+            "remaining_quantity": 2,
+            "fill_price": null,
+            "message": null
+          },
+          {
+            "kind": "private",
+            "time": 11000,
+            "last_public_mid": 100.0,
+            "timestamp_us": 11000,
+            "order_id": "u000000002",
+            "status": "canceled",
+            "filled_quantity": 0,
+            "remaining_quantity": 2,
+            "fill_price": null,
+            "message": null
+          },
+          {
+            "kind": "private",
+            "time": 11000,
+            "last_public_mid": 100.0,
+            "timestamp_us": 11000,
+            "order_id": "u000000003",
+            "status": "accepted",
+            "filled_quantity": 0,
+            "remaining_quantity": 3,
+            "fill_price": null,
+            "message": null
+          },
+          {
+            "kind": "private",
+            "time": 11000,
+            "last_public_mid": 100.0,
+            "timestamp_us": 11000,
+            "order_id": "u000000003",
+            "status": "filled",
+            "filled_quantity": 3,
+            "remaining_quantity": 0,
+            "fill_price": 102,
+            "message": null
+          },
+          {
+            "kind": "public",
+            "time": 11000,
+            "mid": null,
+            "book": {
+              "timestamp_us": 11000,
+              "bids": [],
+              "asks": [
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 102,
+                  "quantity": 7,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": [
+              {
+                "timestamp_us": 11000,
+                "price": 102,
+                "quantity": 3,
+                "taker_order_id": "u000000003",
+                "maker_order_id": "ask",
+                "taker_owner": "user",
+                "maker_owner": "market",
+                "book_side": "ask"
+              }
+            ]
+          }
+        ],
+        "result": {
+          "fills": 1,
+          "traded_volume": 3,
+          "inventory": 3,
+          "cash": -306.0,
+          "mark_price": 102.0,
+          "breach_penalty": 0.0,
+          "pnl": 0.0,
+          "pnl_se": null,
+          "abs_inventory_q50": 0,
+          "abs_inventory_q68": 0,
+          "abs_inventory_q95": 0,
+          "abs_inventory_q997": 0
+        }
+      },
+      "callback_order": {
+        "pass": true,
+        "trace": [
+          {
+            "kind": "public",
+            "time": 0,
+            "mid": null,
+            "book": {
+              "timestamp_us": 0,
+              "bids": [
+                {
+                  "order_id": "bid",
+                  "side": "B",
+                  "price": 99,
+                  "quantity": 1,
+                  "owner": "market"
+                }
+              ],
+              "asks": []
+            },
+            "trades": []
+          },
+          {
+            "kind": "public",
+            "time": 1000,
+            "mid": 100.0,
+            "book": {
+              "timestamp_us": 1000,
+              "bids": [
+                {
+                  "order_id": "bid",
+                  "side": "B",
+                  "price": 99,
+                  "quantity": 1,
+                  "owner": "market"
+                }
+              ],
+              "asks": [
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 101,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": []
+          },
+          {
+            "kind": "send",
+            "time": 1000,
+            "id": "u000000001"
+          },
+          {
+            "kind": "public",
+            "time": 2000,
+            "mid": 100.0,
+            "book": {
+              "timestamp_us": 2000,
+              "bids": [
+                {
+                  "order_id": "bid",
+                  "side": "B",
+                  "price": 99,
+                  "quantity": 1,
+                  "owner": "market"
+                },
+                {
+                  "order_id": "backup",
+                  "side": "B",
+                  "price": 98,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ],
+              "asks": [
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 101,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": []
+          },
+          {
+            "kind": "private",
+            "time": 6000,
+            "last_public_mid": 100.0,
+            "timestamp_us": 6000,
+            "order_id": "u000000001",
+            "status": "accepted",
+            "filled_quantity": 0,
+            "remaining_quantity": 1,
+            "fill_price": null,
+            "message": null
+          },
+          {
+            "kind": "public",
+            "time": 6000,
+            "mid": 100.5,
+            "book": {
+              "timestamp_us": 6000,
+              "bids": [
+                {
+                  "order_id": "u000000001",
+                  "side": "B",
+                  "price": 100,
+                  "quantity": 1,
+                  "owner": "user"
+                },
+                {
+                  "order_id": "bid",
+                  "side": "B",
+                  "price": 99,
+                  "quantity": 1,
+                  "owner": "market"
+                },
+                {
+                  "order_id": "backup",
+                  "side": "B",
+                  "price": 98,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ],
+              "asks": [
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 101,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": []
+          },
+          {
+            "kind": "private",
+            "time": 8000,
+            "last_public_mid": 100.5,
+            "timestamp_us": 8000,
+            "order_id": "u000000001",
+            "status": "filled",
+            "filled_quantity": 1,
+            "remaining_quantity": 0,
+            "fill_price": 100,
+            "message": null
+          },
+          {
+            "kind": "public",
+            "time": 8000,
+            "mid": 99.5,
+            "book": {
+              "timestamp_us": 8000,
+              "bids": [
+                {
+                  "order_id": "backup",
+                  "side": "B",
+                  "price": 98,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ],
+              "asks": [
+                {
+                  "order_id": "ask",
+                  "side": "A",
+                  "price": 101,
+                  "quantity": 10,
+                  "owner": "market"
+                }
+              ]
+            },
+            "trades": [
+              {
+                "timestamp_us": 8000,
+                "price": 100,
+                "quantity": 1,
+                "taker_order_id": "sell",
+                "maker_order_id": "u000000001",
+                "taker_owner": "market",
+                "maker_owner": "user",
+                "book_side": "bid"
+              },
+              {
+                "timestamp_us": 8000,
+                "price": 99,
+                "quantity": 1,
+                "taker_order_id": "sell",
+                "maker_order_id": "bid",
+                "taker_owner": "market",
+                "maker_owner": "market",
+                "book_side": "bid"
+              }
+            ]
+          }
+        ],
+        "result": {
+          "fills": 1,
+          "traded_volume": 1,
+          "inventory": 1,
+          "cash": -100.0,
+          "mark_price": 98.0,
+          "breach_penalty": 0.0,
+          "pnl": -2.0,
+          "pnl_se": null,
+          "abs_inventory_q50": 0,
+          "abs_inventory_q68": 0,
+          "abs_inventory_q95": 0,
+          "abs_inventory_q997": 0
+        }
+      }
+    }
+  },
+  "provenance": {
+    "member": "Dominik Huml",
+    "model": "gpt-6.1-sol",
+    "effort": "low",
+    "recorded_at_utc": "2026-11-07T20:19:54.093401+00:00",
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 research/r2_lifecycle_probe_20261107/run_probe.py",
+    "probe_sha256": {
+      "prepare.py": "54e6a46a3f47f453485b67d087e72ce52fb429f37b6f9eaa3d3d158d17251b49",
+      "probe_strategy.py": "105862638234eafee6c5958f008567c7c8c2ec87372f42f75cd483b2ff6e236f",
+      "run_probe.py": "bf7d2aa2d2b6181357e93c1f87d1a4880b0fba3a029d1f8b054d9f456451213e"
+    },
+    "lead_head": "c7bb876705c17cccbf652d8d115107794b77eacb",
+    "python": "Python 3.13.15",
+    "source_sha256": {
+      "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+      "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+      "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+      "simulator/_native_manifest.py": "a113f15defe91a8db92ab7bd0855d94136106f5e7212656ab9ea84b3b370b8fe",
+      "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+      "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+      "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+      "simulator/_engine_native_helpers.pxi": "f343bc86b2b1861be1484033a422cb71ab7f1ea6263275c558a05c9b4fec64f8",
+      "simulator/_models_native.cpython-313-x86_64-linux-gnu.so": "df427af2f54febc61e902821d856e48b91453bd02fe36096c902f49be20216cb",
+      "simulator/_trend_native.cpython-313-x86_64-linux-gnu.so": "ef57cc7982643907b37d3c6f64f23ac657d0e45e93f27a1c22f7c4cd4af0e4f8",
+      "simulator/_strategy_native.cpython-313-x86_64-linux-gnu.so": "1ffbe15bfb56e91c92972d2bbd18bb143812b3ab781a30131fa3eebc7b80be08",
+      "simulator/_engine_native.cpython-313-x86_64-linux-gnu.so": "8ee79038a72c5db97e29fdda1a2b393c4e4e280b16e53db7404cd7eed72cef4c"
+    },
+    "fixture_sha256": {
+      "ioc_take_first.csv": "d3f7ae6afbadf97953420a798a468a41e246898262cea5b9a9cdaec487aae018",
+      "pending_cancel.csv": "03d83fa2bf186cc7f667855d8edcaa26f76bbed05e25c0e5ada14165be597993",
+      "ioc_cancel_first.csv": "d3f7ae6afbadf97953420a798a468a41e246898262cea5b9a9cdaec487aae018",
+      "latency.csv": "a39e312ab845fc18a8d6d475baf7589a92fd0a2d8f928e6b605e192cb3cb14d0",
+      "callback_order.csv": "f7daf4149181763ee9b2dcd1d8127ab7a501baa6ce4adfe832b672fc1e24b38f",
+      "fifo.csv": "0ef4db3cecd6fb9bc2e3dd2c30c963ad2b31695bc1eaad65b172447d897087c4"
+    },
+    "expectations_sha256": "ece1bc964da260e8b0fc9ac67a5c4864b43a3c63e315982759706809a7aacca2"
+  }
+}

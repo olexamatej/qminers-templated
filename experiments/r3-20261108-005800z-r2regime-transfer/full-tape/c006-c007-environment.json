@@ -1,0 +1,21 @@
+{
+  "uv_lock_sha256": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0",
+  "packages": {
+    "pydantic": "2.14.3",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1"
+  },
+  "dataset": {
+    "sha256": "1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15",
+    "events": 2412805,
+    "start_us": 1095,
+    "end_exclusive_us": 5999994334
+  },
+  "verification": {
+    "doctor": "passed after restoring locked data snapshot",
+    "catalog_tests": "12 passed",
+    "dashboard_app_tests": "12 passed"
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "attribution_residual": 0.0,
+  "groups": {
+    "packet_exit_s1_normal": {
+      "cash": -334145.0,
+      "inventory": 34,
+      "markout_1s_lots": 806,
+      "markout_1s_per_lot": 0.41935483870967744,
+      "markout_1s_sum": 338.0,
+      "matches": 54,
+      "terminal_mark_pnl": -1625.0,
+      "volume": 806
+    },
+    "packet_exit_s2_normal": {
+      "cash": -160200.0,
+      "inventory": 16,
+      "markout_1s_lots": 278,
+      "markout_1s_per_lot": -0.7194244604316546,
+      "markout_1s_sum": -200.0,
+      "matches": 18,
+      "terminal_mark_pnl": -3720.0,
+      "volume": 278
+    },
+    "profit_exit_s1_normal": {
+      "cash": -517224.0,
+      "inventory": 53,
+      "markout_1s_lots": 319,
+      "markout_1s_per_lot": -3.274294670846395,
+      "markout_1s_sum": -1044.5,
+      "matches": 14,
+      "terminal_mark_pnl": 1116.0,
+      "volume": 319
+    },
+    "profit_exit_s2_normal": {
+      "cash": 311326.0,
+      "inventory": -32,
+      "markout_1s_lots": 268,
+      "markout_1s_per_lot": -3.0727611940298507,
+      "markout_1s_sum": -823.5,
+      "matches": 20,
+      "terminal_mark_pnl": -1634.0,
+      "volume": 268
+    },
+    "profit_exit_s3plus_normal": {
+      "cash": 253720.0,
+      "inventory": -26,
+      "markout_1s_lots": 76,
+      "markout_1s_per_lot": -1.5263157894736843,
+      "markout_1s_sum": -116.0,
+      "matches": 5,
+      "terminal_mark_pnl": -560.0,
+      "volume": 76
+    },
+    "stale_s1_normal": {
+      "cash": 440794.0,
+      "inventory": -45,
+      "markout_1s_lots": 1497,
+      "markout_1s_per_lot": -1.4696058784235138,
+      "markout_1s_sum": -2200.0,
+      "matches": 104,
+      "terminal_mark_pnl": 694.0,
+      "volume": 1497
+    },
+    "stale_s2_normal": {
+      "cash": -243425.0,
+      "inventory": 25,
+      "markout_1s_lots": 175,
+      "markout_1s_per_lot": 1.0,
+      "markout_1s_sum": 175.0,
+      "matches": 12,
+      "terminal_mark_pnl": 1075.0,
+      "volume": 175
+    },
+    "stale_s3plus_normal": {
+      "cash": 244825.0,
+      "inventory": -25,
+      "markout_1s_lots": 75,
+      "markout_1s_per_lot": -1.1666666666666667,
+      "markout_1s_sum": -87.5,
+      "matches": 5,
+      "terminal_mark_pnl": 325.0,
+      "volume": 75
+    }
+  },
+  "max_pending_marks": 12,
+  "own_fill_events": 232,
+  "peak_rss_mib": 70.41796875,
+  "penalty_seconds": 0.0,
+  "requested_take_lots": 1758,
+  "runtime_seconds": 12.120963206514716,
+  "strategy_stats": {
+    "capacity_reserve": 0,
+    "hb_takes": 0,
+    "impj": 0,
+    "inv": 0,
+    "isolated": 1,
+    "open": 0,
+    "packet_completed": 72,
+    "packet_exits": 52,
+    "packet_open_cash": 0.0,
+    "packet_open_inventory": 0,
+    "packet_realized_cash": -4329.0,
+    "profit_cancels": 45,
+    "profit_limits": 72,
+    "snipes": 0,
+    "stale_candidates": 1963,
+    "stale_capacity_waits": 0,
+    "stale_requested_lots": 1758,
+    "stale_submits": 72,
+    "takes": 72,
+    "typ_a": 1.238,
+    "typ_b": -1.238,
+    "unwinds": 0
+  },
+  "take_filled_orders": 72,
+  "take_order_fill_rate": 1.0,
+  "take_orders": 72,
+  "terminal_mid": 9779.5,
+  "terminal_sweep_cost": -0.0,
+  "unmarked_eof_lots": 0
+}

@@ -1,0 +1,11 @@
+{
+  "based_on_runs": [],
+  "change_reason": null,
+  "claim": "The unchanged team market maker reproduces PnL 245851, ending inventory 49 and zero penalty on the locked Round 1 train segment, versus zero no-trade PnL.",
+  "created_utc": "2026-11-07T13:22:30.957112+00:00",
+  "id": "r1-20261107-132026z-maker-replay",
+  "parent": null,
+  "rationale": "User requested standard-protocol evaluation of the strategy whose full-tape result was 422391. This repeats the known train outcome without tuning.",
+  "revision": 1,
+  "success_criterion": "Exact train PnL 245851, ending inventory 49, breach penalty 0; no-trade PnL/inventory/penalty 0; equal runner comparison conditions and reconciled fill ledgers."
+}

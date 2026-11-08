@@ -1,0 +1,13 @@
+{
+  "based_on_runs": [
+    "20261108T043535009620Z-774ef3edce7c"
+  ],
+  "change_reason": null,
+  "claim": "Book-aware IOC price planning improves completion of already-approved parent takes and earns at least 2 percent paired PnL without increasing risk.",
+  "created_utc": "2026-11-08T05:14:13.164897+00:00",
+  "id": "r3-20261108-051500z-book-aware-sweep",
+  "parent": null,
+  "rationale": "At an existing parent take, derive extra price budget from signed forecast minus its existing threshold, then traverse only visible opposite-side market orders up to the requested quantity and within that budget. Keep touch pricing when visible touch quantity suffices. Compare forecast-budget-only and constant-one-tick controls to separate forecast pricing from current-book geometry.",
+  "revision": 1,
+  "success_criterion": "Development screen fixed before measurement: {'min_gain_pct': 2.0, 'min_gain': 0.0, 'min_wins': None, 'max_penalty': None, 'max_drawdown': None, 'min_t': 2.0}; unset risk budgets use baseline values; paired block t >= min_t; unset min_wins adds no fold gate. No automatic promotion; disabled/control parity required."
+}

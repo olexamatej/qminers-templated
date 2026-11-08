@@ -1,0 +1,24 @@
+{
+  "command": [
+    "uv",
+    "run",
+    "exchange-simulator",
+    "--strategy",
+    "sprint/lane3/th0p6.py",
+    "--backtest",
+    "data/round3_train.csv",
+    "--log-dir",
+    "sprint/runs/lane3-th0p6",
+    "--no-logs"
+  ],
+  "started_at": "2026-11-08T00:56:09.234049+00:00",
+  "source_sha256": "081f7a456bdc0d737de5c094d4ba35818bbdef7ee3f25c26c5a48cf987034cfe",
+  "attribution": {
+    "member": "Dominik Huml",
+    "model": "gpt-6.1-sol",
+    "effort": "high"
+  },
+  "exit_code": 0,
+  "elapsed_s": 19.390683523961343,
+  "finished_at": "2026-11-08T00:56:28.627614+00:00"
+}

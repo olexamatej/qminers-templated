@@ -1,0 +1,199 @@
+{
+  "id": "20261107T220727874394Z-ca79d090e285",
+  "created_utc": "2026-11-07T22:07:23.444467+00:00",
+  "candidate": {
+    "artifacts": [],
+    "candidate": "r2-20261107-221000z-ifj-stack-jk2-fk07",
+    "created_utc": "2026-11-07T22:07:14.233912+00:00",
+    "dataset": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+    "hypothesis_revision": "r2-20261107-221000z-ifj-stack-r1",
+    "params": {},
+    "seed": 0,
+    "source_sha256": {
+      "build_native.py": "ec30d473878208719b91cee904950be3961db71e40aa954fd93269411cfe32f6",
+      "experiment.py": "1b0b7e1f35aa5a408f600d030235ecc9df6e71b71cd5d0075761597315d23b49",
+      "experiment_tools/__init__.py": "f894e59a85654d2c402e141ad70fcbbff21863a72f8d5e6b01f37b2807bf413a",
+      "experiment_tools/attribution.py": "bf3ff060688428f2354251de20c7527d69099fc77d320d4624d770c75f85ae06",
+      "experiment_tools/batch.py": "0ec115da18cc4b5ab907b86f9eae5ff07ad8b34cdb1b84683f97c306687352b7",
+      "experiment_tools/cache.py": "ebb69a9322c7da2a92ea1a1a816c95091381c6fefde5e323e08c181f7d8c3aee",
+      "experiment_tools/catalog.py": "145a8444cc6d0c8b3d24294fff6b93f5a9c799ec21c6b0323096e55b8c089894",
+      "experiment_tools/evaluation.py": "1edc32abafd28db390dbcd166dab0f518e36e5a60f73c5c9bdbf72ceee2bb064",
+      "experiment_tools/execution_observer.py": "eaa95c4d07af37e4bc569f1d66d7db1346945191f91d14d28c59a3f468b1cfed",
+      "experiment_tools/forecast_observer.py": "964ec51239e21403dd97dd2667eba006a0b193e569bc2b7ba0e25435311f09d6",
+      "experiment_tools/hb25.py": "e79435d4388a159596f19ae049ed3199d953e0eead2daef99b72e70495b9f873",
+      "experiment_tools/hb8.py": "1a07664abf59d71befeba32d0eaf81f8ffa45e72b87668c222567220830dbac5",
+      "experiment_tools/models.py": "8ec8a115cbcbe339ad55d61042e6e096cf620c81ba972e113331683e17a71b3e",
+      "experiment_tools/runner.py": "7eea37eaf300d0687d171ecfb9d42722934b773b5f6290bd6d34bdb725e36255",
+      "experiment_tools/store.py": "0273cf5b40f4010f939234af79033f490bd7fc0995a394b3f8c816ea0976f424",
+      "experiment_tools/time_splits.py": "9f9ba2c840e5597439890f56727f778994372f424fcd5f7825dd0936e2e361a9",
+      "experiment_tools/tox.py": "1026581214d0306475e2aebd9d4f3296c771d812d8e25ab7ff38bad81a1f4016",
+      "experiment_tools/workflow.py": "aac520d294e704ce44df1bf29af3dc37a9323b10ca8b40a46ae6c329a072925a",
+      "experiments/r2-20261107-221000z-ifj-stack/uploads/jk2-fk07.py": "03a46317e4158b23f84b2a0737db89d08252359d8e38191bdf4463c9ea6b0b0c",
+      "pyproject.toml": "cfddf512b55bb61536b4419e59540f9aa3d51f9faeb1b84caa05e3454982fd2b",
+      "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+      "simulator/_engine_native.pxd": "524c7b522cf3689102997ba358b81210df1c58cccacd25cc2a40d53bfc061cbf",
+      "simulator/_engine_native_helpers.pxi": "f343bc86b2b1861be1484033a422cb71ab7f1ea6263275c558a05c9b4fec64f8",
+      "simulator/_models_native.pxd": "3f31d27a5304bf2e83c48e41376ccede014c7c7273e180b2998d048508d100aa",
+      "simulator/_strategy_native.pyx": "8b7513fc82d17d6175853e4a8431fe7f74dc7def85e05ce56630d6b57e04c3e6",
+      "simulator/_trend_native.pyx": "27e255e81c360be22eddbf877508c9b2c0958e9a48ebbc31bd1c08e22ee5272f",
+      "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+      "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+      "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+      "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+      "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+      "uv.lock": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0"
+    },
+    "strategy": "experiments/r2-20261107-221000z-ifj-stack/uploads/jk2-fk07.py"
+  },
+  "hypothesis": {
+    "based_on_runs": [],
+    "change_reason": null,
+    "claim": "Stacking three IFJ changes measured separately on the remote walk-forward (LufyCZ jump-k2 onset takes; FAIR_K 0.6->0.7 from the passive-calibration map; insert-count forecast confidence applied only to volatility-gated takes, CF_N 28) improves the 5-fold expanding walk-forward over IFJ 173027 and over jump-k2 175644, with every fold above IFJ.",
+    "created_utc": "2026-11-07T22:07:13.791949+00:00",
+    "id": "r2-20261107-221000z-ifj-stack",
+    "parent": null,
+    "rationale": "The three changes act on different parts of IFJ (jump-onset takes, passive skew weight, gated take margin) and each was measured on IFJ alone: jump-k2 175644, FAIR_K 0.7 175129 (neighbours 0.65/0.75 above IFJ), confidence-gated takes 175006 (CF_N 26/30 above IFJ). Exploratory stacking runs by the lead before this registration gave 177456 (jk2+FAIR_K 0.7) and 179431 (+confidence). This record re-measures the frozen files; the combination was chosen on the same five folds, so the gain is optimistic.",
+    "revision": 1,
+    "success_criterion": "Frozen stack above 177456 (jk2+FAIR_K 0.7) and 173027 (IFJ) on the remote walk-forward, all 5 folds above the IFJ folds, penalty <= 2250; each control reproduces its earlier remote number exactly."
+  },
+  "dataset": {
+    "created_utc": "2026-11-07T18:20:10.535562+00:00",
+    "first_us": 67,
+    "id": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+    "last_us": 5999996013,
+    "name": "round-2-public-20261107",
+    "original_path": "/Users/Matyas.Krejza/Documents/hackathons/qminers-templated/data/round2.csv.gz",
+    "original_sha256": "def3c12fc72316da991c1b6ef08542b6146ffba7fe9cc1efb2656c1e2a0e8253",
+    "provenance": "Round 2 public input supplied by Matyas on 2026-11-07 as a signed organizer R2 download (backtests/public/b37ca084-2486-4ea5-bf65-c8cf910bb741/round2_public.csv, signed 18:15:55 UTC); downloaded and imported by Padias with claude-opus-5-5 (effort low) about 18:19 UTC, byte-identical to the download, recompressed with gzip -9 -n. Import read the header, row count, Time monotonicity and hashes; a download sanity check printed 3 head rows and 2 tail rows, nothing else (no prices analysed, no LOB, features or strategy evaluation). Splits 60/20/20 minutes fixed from duration only, mirroring the Round 1 proportions on this 100-minute tape. Last 20 minutes reserved for one frozen final candidate; report any prior exploration before opening.",
+    "rows": 2193064,
+    "segments": [
+      {
+        "end_us": 3600000000,
+        "initial_exposure": "uninspected",
+        "name": "train",
+        "start_us": 67
+      },
+      {
+        "end_us": 4800000000,
+        "initial_exposure": "uninspected",
+        "name": "validation",
+        "start_us": 3600000000
+      },
+      {
+        "end_us": 5999996014,
+        "initial_exposure": "uninspected",
+        "name": "test",
+        "start_us": 4800000000
+      }
+    ]
+  },
+  "segment": {
+    "end_us": 3600000000,
+    "initial_exposure": "uninspected",
+    "name": "train",
+    "start_us": 67
+  },
+  "parent": null,
+  "final": false,
+  "attribution": {
+    "member": "Padias",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+  },
+  "evaluation": {
+    "protocol": "expanding-walk-forward-v1",
+    "scope": "train-only",
+    "dataset": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+    "spec": {
+      "protocol": "expanding-walk-forward-v1",
+      "folds": 5,
+      "initial_train_fraction": 0.375,
+      "training_window_us": null,
+      "embargo_us": 0,
+      "fit": "auto",
+      "observe_execution": false,
+      "model_available_us": 0
+    },
+    "folds": [
+      {
+        "method": "expanding",
+        "fold": 1,
+        "training": [
+          [
+            67,
+            1350000041
+          ]
+        ],
+        "validation": [
+          1350000041,
+          1800000032
+        ]
+      },
+      {
+        "method": "expanding",
+        "fold": 2,
+        "training": [
+          [
+            67,
+            1800000032
+          ]
+        ],
+        "validation": [
+          1800000032,
+          2250000024
+        ]
+      },
+      {
+        "method": "expanding",
+        "fold": 3,
+        "training": [
+          [
+            67,
+            2250000024
+          ]
+        ],
+        "validation": [
+          2250000024,
+          2700000016
+        ]
+      },
+      {
+        "method": "expanding",
+        "fold": 4,
+        "training": [
+          [
+            67,
+            2700000016
+          ]
+        ],
+        "validation": [
+          2700000016,
+          3150000008
+        ]
+      },
+      {
+        "method": "expanding",
+        "fold": 5,
+        "training": [
+          [
+            67,
+            3150000008
+          ]
+        ],
+        "validation": [
+          3150000008,
+          3600000000
+        ]
+      }
+    ],
+    "fit": "fixed"
+  },
+  "account_mode": "flat-cold-start-market-history-eof-drain-v1",
+  "environment": {
+    "remote_environment_not_exported": true
+  },
+  "evidence_origin": "remote-http-client-receipt-v1",
+  "remote_job": "2a87c563077e4cdcb70405eab6e6c46d",
+  "local_source_commit": "5a624037866c88fcdb7f73f05e48f2e96004989e",
+  "limitation": "Client receipt; not the original remote request. Remote evaluator source, fit receipts and curves are not exported by this API."
+}

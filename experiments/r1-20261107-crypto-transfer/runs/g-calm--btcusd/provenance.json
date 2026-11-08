@@ -1,0 +1,32 @@
+{
+  "attribution": "LufyCZ / gpt-6.1-terra / high",
+  "code_commit": "ba7e372",
+  "strategy_source": "experiments/r1-20261107-164500z-take-replace-pareto/strategy_gcalm.py",
+  "strategy_sha256": "6b982caf7c723445e1144a92f5cd9fb10a9492b0bc55a267402555df548af8d3",
+  "data": "/home/lufy/hackathons/qminers/qminers-templated/data/crypto_backtest_suite/btcusd.csv",
+  "data_sha256": "2a6c3c9345ff596456ca3d8f89eaffeb87d591a4894015d1aebce042fd7c7698",
+  "command": [
+    "/home/lufy/hackathons/qminers/qminers-templated/.venv/bin/exchange-simulator",
+    "--strategy",
+    "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/crypto-transfer/experiments/r1-20261107-crypto-transfer/runs/g-calm--btcusd/strategy.py",
+    "--backtest",
+    "/home/lufy/hackathons/qminers/qminers-templated/data/crypto_backtest_suite/btcusd.csv",
+    "--log-dir",
+    "/tmp/crypto-backtest-e1emydq2/log",
+    "--public-depth",
+    "20",
+    "--no-logs"
+  ],
+  "started_utc": "2026-11-07T18:08:26.773780+00:00",
+  "python": "3.13.6 (main, Aug 14 2025, 16:23:12) [Clang 20.1.4 ]",
+  "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.39",
+  "uv_lock_sha256": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0",
+  "settings": {
+    "latency_ms": 5,
+    "public_depth_ticks": 20,
+    "max_position": 100,
+    "max_potential_position": 1000,
+    "penalty_per_second": 10000,
+    "fees": 0
+  }
+}

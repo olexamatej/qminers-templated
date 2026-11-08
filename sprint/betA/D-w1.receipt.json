@@ -1,0 +1,18 @@
+{
+  "cfg": "D-w1",
+  "command": [
+    "uv",
+    "run",
+    "exchange-simulator",
+    "--strategy",
+    "sprint/betA/D-w1.py",
+    "--backtest",
+    "data/round3_train.csv",
+    "--log-dir",
+    "sprint/runs/betA-D-w1",
+    "--no-logs"
+  ],
+  "exit_code": 0,
+  "elapsed_s": 81.51204347610474,
+  "source_sha256": "3063995aa61c3cc5859b10af30e1b2851329c46c214492cf8f692a15999d4c1c"
+}

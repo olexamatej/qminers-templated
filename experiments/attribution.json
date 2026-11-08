@@ -1,0 +1,581 @@
+{
+  "r0-20261107-112900z-tracker-smoke": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "confidence": "guess",
+      "source": "Report names Codex as author; model and effort assumed from the later campaign"
+    }
+  ],
+  "r1-20261107-121500z-d01": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "confidence": "guess",
+      "source": "Campaign experiment without a recorded delegate; coordinator model and effort assumed"
+    }
+  ],
+  "r1-20261107-121500z-d02": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "Codex delegates recorded in research/round1_execution_20261107/delegations.*.json"
+    }
+  ],
+  "r1-20261107-121500z-d03": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "xhigh",
+      "confidence": "evidence",
+      "source": "Codex delegates recorded in research/round1_execution_20261107/delegations.*.json"
+    }
+  ],
+  "r1-20261107-121500z-d04": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "xhigh",
+      "confidence": "evidence",
+      "source": "Codex delegates recorded in research/round1_execution_20261107/delegations.*.json"
+    }
+  ],
+  "r1-20261107-121500z-d05": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "xhigh",
+      "confidence": "evidence",
+      "source": "Codex delegates recorded in research/round1_execution_20261107/delegations.*.json"
+    }
+  ],
+  "r1-20261107-121500z-d06": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "xhigh",
+      "confidence": "evidence",
+      "source": "Codex delegates recorded in research/round1_execution_20261107/delegations.*.json"
+    }
+  ],
+  "r1-20261107-121500z-d07": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "xhigh",
+      "confidence": "evidence",
+      "source": "Codex delegates recorded in research/round1_execution_20261107/delegations.*.json"
+    }
+  ],
+  "r1-20261107-121500z-d08": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "Codex delegates recorded in research/round1_execution_20261107/delegations.*.json"
+    }
+  ],
+  "r1-20261107-121500z-r25": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "confidence": "guess",
+      "source": "Campaign experiment without a recorded delegate; coordinator model and effort assumed"
+    }
+  ],
+  "r1-20261107-121500z-r26": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "Codex delegates recorded in research/round1_execution_20261107/delegations.*.json"
+    }
+  ],
+  "r1-20261107-121500z-r27": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "Codex delegates recorded in research/round1_execution_20261107/delegations.*.json"
+    }
+  ],
+  "r1-20261107-121500z-r28": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "Codex delegates recorded in research/round1_execution_20261107/delegations.*.json"
+    }
+  ],
+  "r1-20261107-121500z-r29": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "xhigh",
+      "confidence": "evidence",
+      "source": "Codex delegates recorded in research/round1_execution_20261107/delegations.*.json"
+    }
+  ],
+  "r1-20261107-121500z-r30": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "xhigh",
+      "confidence": "evidence",
+      "source": "Codex delegates recorded in research/round1_execution_20261107/delegations.*.json"
+    }
+  ],
+  "r1-20261107-121500z-r31": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "Codex delegates recorded in research/round1_execution_20261107/delegations.*.json"
+    }
+  ],
+  "r1-20261107-121500z-r32": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "confidence": "guess",
+      "source": "Campaign experiment without a recorded delegate; coordinator model and effort assumed"
+    }
+  ],
+  "r1-20261107-121500z-s09": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "xhigh",
+      "confidence": "evidence",
+      "source": "Codex delegates recorded in research/round1_execution_20261107/delegations.*.json"
+    },
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "Codex delegates recorded in research/round1_execution_20261107/delegations.*.json"
+    }
+  ],
+  "r1-20261107-121500z-s10": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "xhigh",
+      "confidence": "evidence",
+      "source": "Codex delegates recorded in research/round1_execution_20261107/delegations.*.json"
+    }
+  ],
+  "r1-20261107-121500z-s11": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "xhigh",
+      "confidence": "evidence",
+      "source": "Codex delegates recorded in research/round1_execution_20261107/delegations.*.json"
+    },
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "Codex delegates recorded in research/round1_execution_20261107/delegations.*.json"
+    }
+  ],
+  "r1-20261107-121500z-s12": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "xhigh",
+      "confidence": "evidence",
+      "source": "Codex delegates recorded in research/round1_execution_20261107/delegations.*.json"
+    }
+  ],
+  "r1-20261107-121500z-s13": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "xhigh",
+      "confidence": "evidence",
+      "source": "Codex delegates recorded in research/round1_execution_20261107/delegations.*.json"
+    }
+  ],
+  "r1-20261107-121500z-s14": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "xhigh",
+      "confidence": "evidence",
+      "source": "Codex delegates recorded in research/round1_execution_20261107/delegations.*.json"
+    }
+  ],
+  "r1-20261107-121500z-s15": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "xhigh",
+      "confidence": "evidence",
+      "source": "Codex delegates recorded in research/round1_execution_20261107/delegations.*.json"
+    }
+  ],
+  "r1-20261107-121500z-s16": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "xhigh",
+      "confidence": "evidence",
+      "source": "Codex delegates recorded in research/round1_execution_20261107/delegations.*.json"
+    }
+  ],
+  "r1-20261107-121500z-t17": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "xhigh",
+      "confidence": "evidence",
+      "source": "Codex delegates recorded in research/round1_execution_20261107/delegations.*.json"
+    }
+  ],
+  "r1-20261107-121500z-t18": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "Codex delegates recorded in research/round1_execution_20261107/delegations.*.json"
+    }
+  ],
+  "r1-20261107-121500z-t19": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "Codex delegates recorded in research/round1_execution_20261107/delegations.*.json"
+    }
+  ],
+  "r1-20261107-121500z-t20": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "Codex delegates recorded in research/round1_execution_20261107/delegations.*.json"
+    }
+  ],
+  "r1-20261107-121500z-t21": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "Codex delegates recorded in research/round1_execution_20261107/delegations.*.json"
+    }
+  ],
+  "r1-20261107-121500z-t22": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "Codex delegates recorded in research/round1_execution_20261107/delegations.*.json"
+    }
+  ],
+  "r1-20261107-121500z-t23": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "Codex delegates recorded in research/round1_execution_20261107/delegations.*.json"
+    }
+  ],
+  "r1-20261107-121500z-t24": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "Codex delegates recorded in research/round1_execution_20261107/delegations.*.json"
+    }
+  ],
+  "r1-20261107-122600z-overview-splits": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "confidence": "guess",
+      "source": "Commits by Dominik Huml during the Codex campaign; model and effort assumed"
+    }
+  ],
+  "r1-20261107-123100z-inventory-mm-audit": [
+    {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "Claude Code session a02e3843 on Padias machine: run worktrees in its scratchpad, transcript logs model and effort per reply"
+    }
+  ],
+  "r1-20261107-123500z-mm-capacity": [
+    {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "reasoning_effort": "high",
+      "confidence": "guess",
+      "source": "Commits by Padi142 (Padias) with Co-Authored-By: Claude Opus 5.5; effort assumed"
+    }
+  ],
+  "r1-20261107-125300z-alpha-mm-combos": [
+    {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "Claude Code session a02e3843 on Padias machine: run worktrees in its scratchpad, transcript logs model and effort per reply"
+    }
+  ],
+  "r1-20261107-125300z-ridge-mid-signal": [
+    {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "Claude Code session a02e3843 on Padias machine: run worktrees in its scratchpad, transcript logs model and effort per reply"
+    }
+  ],
+  "r1-20261107-125500z-r30m": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "confidence": "guess",
+      "source": "Campaign experiment without a recorded delegate; coordinator model and effort assumed"
+    }
+  ],
+  "r1-20261107-125829z-certified-pnl": [
+    {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "confidence": "guess",
+      "source": "Registered by LufyCZ; model and effort assumed (LufyCZ used Codex for legacy-mm)"
+    }
+  ],
+  "r1-20261107-125907z-legacy-mm": [
+    {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "confidence": "guess",
+      "source": "Report names LufyCZ + Codex; model and effort assumed"
+    }
+  ],
+  "r1-20261107-130600z-queue-mm": [
+    {
+      "member": "LufyCZ",
+      "model": "claude-opus-5-5",
+      "reasoning_effort": "high",
+      "confidence": "guess",
+      "source": "Report names a Claude agent for LufyCZ; model and effort assumed"
+    }
+  ],
+  "r1-20261107-131000z-improve-ablation": [
+    {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "Claude Code session a02e3843 on Padias machine: run worktrees in its scratchpad, transcript logs model and effort per reply"
+    }
+  ],
+  "r1-20261107-131000z-maker-validation-pair": [
+    {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "Claude Code session a02e3843 on Padias machine: run worktrees in its scratchpad, transcript logs model and effort per reply"
+    }
+  ],
+  "r1-20261107-131000z-modify-shrink-pull": [
+    {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "Claude Code session a02e3843 on Padias machine: run worktrees in its scratchpad, transcript logs model and effort per reply"
+    }
+  ],
+  "r1-20261107-133000z-plans-evaluation": [
+    {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "resolve_attribution read the active local Codex session/config and Git identity on 2026-11-07; measurements predate attribution integration; immutable requests were preserved."
+    }
+  ],
+  "r1-20261107-140335z-oracle-max-gain": [
+    {
+      "member": "LufyCZ",
+      "model": "claude-opus-5-5",
+      "reasoning_effort": "xhigh",
+      "confidence": "evidence",
+      "source": "Detected from the Claude Code session by experiment_tools.attribution.claude_code"
+    }
+  ],
+  "r1-20261107-165500z-hb5-cross-validation": [
+    {
+      "member": "olexamatej",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "medium",
+      "confidence": "evidence",
+      "source": "Manual CV run request.json files; experiment_tools.attribution.resolve_attribution live-session output before registration"
+    }
+  ],
+  "r2-20261107-212730z-insert-fair-slip15-remeasure": [
+    {
+      "member": "LufyCZ",
+      "model": "claude-opus-5-5",
+      "reasoning_effort": "xhigh",
+      "confidence": "evidence",
+      "source": "Strategy author and original remote measurement (r2-20261107-205200z-insert-fair-jump-mm, runner job eeddc2f196d34189869b30bec8ba9033); this run is a local re-measurement by Padi142"
+    }
+  ],
+  "r2-20261107-210707z-zx5-hb8-fit": [
+    {
+      "member": "LufyCZ",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "xhigh",
+      "confidence": "evidence",
+      "source": "Zx5 report progress rows and actual session attribution; technical synthetic checks only, no economic run."
+    }
+  ],
+  "r2-20261107-213200z-ifj-reachable-edge": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "research/ifj_astra_20261107/runner-records/ (explicit HTTP attribution headers and exact client receipts); see campaign README.md"
+    }
+  ],
+  "r2-20261107-213200z-ifj-online-margin": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "research/ifj_astra_20261107/runner-records/ (explicit HTTP attribution headers and exact client receipts); see campaign README.md"
+    }
+  ],
+  "r2-20261107-213200z-ifj-signal-timing": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "research/ifj_astra_20261107/runner-records/ (explicit HTTP attribution headers and exact client receipts); see campaign README.md"
+    }
+  ],
+  "r2-20261107-214000z-ifj-fifo": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "xhigh",
+      "confidence": "evidence",
+      "source": "experiments/r2-20261107-214000z-ifj-fifo/README.md and explicitly attributed HTTP client receipts"
+    }
+  ],
+  "r2-20261107-220800z-ifj-jumpk2-fk07-remeasure": [
+    {
+      "member": "Padias",
+      "model": "claude-opus-5-5",
+      "reasoning_effort": "unknown",
+      "confidence": "evidence",
+      "source": "Original remote measurement, runner job 2ee0a7a42db24ecf841f598e492a1ba4 (lead-ifj-jumpk2-fairk jk2_fk07); the runner records member and model but not effort. This run is a local re-measurement by Padi142"
+    },
+    {
+      "member": "LufyCZ",
+      "model": "claude-opus-5-5",
+      "reasoning_effort": "xhigh",
+      "confidence": "evidence",
+      "source": "Author of the base strategy final/ifj_jumpk2.py (r2-20261107-205200z-insert-fair-jump-mm)"
+    }
+  ],
+  "r2-20261107-211600z-regime-switch": [
+    {
+      "member": "LufyCZ",
+      "model": "claude-opus-5-5",
+      "reasoning_effort": "xhigh",
+      "confidence": "evidence",
+      "source": "Manual segment-suite runs and remote-runner uploads (headers recorded in results/wf1_runner.jsonl) without local central runner records; attribution resolved by experiment_tools.attribution for this Claude Code session"
+    }
+  ],
+  "r2-20261107-222600z-leaderboard-top100": [
+    {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "experiments/r2-20261107-222600z-leaderboard-top100/provenance.json"
+    }
+  ],
+  "r2-20261107-202500z-market-anatomy": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "medium",
+      "confidence": "evidence",
+      "source": "Active T3/Codex runtime and git var GIT_AUTHOR_IDENT; registration 27d3cd23 and research/r2_market_anatomy_20261107/REPORT.cs.md"
+    }
+  ],
+  "r2-20261107-204500z-oracle-capacity": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "medium",
+      "confidence": "evidence",
+      "source": "Active T3/Codex runtime and configured Git identity; registration c9093485"
+    }
+  ],
+  "r2-20261107-212200z-results-audit": [
+    {
+      "member": "Dominik Huml",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "Audit session runtime metadata and Git identity; experiments/r2-20261107-212200z-results-audit/README.md"
+    }
+  ],
+  "r3-20261108-024100z-full-hindsight": [
+    {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "Current-session attribution detected by experiment_tools.attribution; manual full-tape phase request.json files and provenance.json under experiments/r3-20261108-024100z-full-hindsight"
+    }
+  ],
+  "r3-20261108-033500z-hindsight-maker": [
+    {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "Current-session detection and manual phase request.json under experiments/r3-20261108-033500z-hindsight-maker"
+    }
+  ]
+}

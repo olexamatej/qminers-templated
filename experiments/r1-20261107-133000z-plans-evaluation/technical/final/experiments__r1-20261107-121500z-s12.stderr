@@ -1,0 +1,14 @@
+test_cumulative_offset_does_not_change_flow (test_analysis.PrepareS12GridTests.test_cumulative_offset_does_not_change_flow) ... ok
+test_feature_is_independent_of_later_cumulative_values (test_analysis.PrepareS12GridTests.test_feature_is_independent_of_later_cumulative_values) ... ok
+test_fixed_five_second_cumulative_difference (test_analysis.PrepareS12GridTests.test_fixed_five_second_cumulative_difference) ... ok
+test_future_source_timestamp_is_rejected (test_analysis.PrepareS12GridTests.test_future_source_timestamp_is_rejected) ... ok
+test_locked_train_suffix_is_rejected (test_analysis.PrepareS12GridTests.test_locked_train_suffix_is_rejected) ... ok
+test_missing_trade_source_masks_flow (test_analysis.PrepareS12GridTests.test_missing_trade_source_masks_flow) ... ok
+test_requires_market_market_cumulative_schema (test_analysis.PrepareS12GridTests.test_requires_market_market_cumulative_schema) ... ok
+test_target_labels_do_not_cross_analysis_block_end (test_analysis.PrepareS12GridTests.test_target_labels_do_not_cross_analysis_block_end) ... ok
+test_warmup_missingness_and_horizon_labels (test_analysis.PrepareS12GridTests.test_warmup_missingness_and_horizon_labels) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.027s
+
+OK

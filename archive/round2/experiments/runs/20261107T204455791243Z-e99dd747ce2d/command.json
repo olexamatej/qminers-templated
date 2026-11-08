@@ -1,0 +1,14 @@
+{
+  "transport": "HTTPS",
+  "method": "POST",
+  "route": "/jobs",
+  "headers": {
+    "Content-Type": "text/x-python",
+    "X-Member": "Padi142",
+    "X-Model": "gpt-6.1-sol",
+    "X-Reasoning-Effort": "high",
+    "X-Hypothesis": "r2-20261107-204000z-directional-efficiency: dir-w1-m1-e20-f0; frozen directional-efficiency campaign"
+  },
+  "source_sha256": "cb8d71b8265b0c88aade2f40c4d935ab1ed2af2fdb355b5e032b2aa88a9e4d0f",
+  "secret_url": "intentionally omitted"
+}

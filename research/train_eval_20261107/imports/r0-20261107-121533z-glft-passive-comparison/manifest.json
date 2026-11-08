@@ -1,0 +1,164 @@
+{
+  "id": "r0-20261107-121533z-glft-passive-comparison",
+  "chosen_ref": "refs/remotes/origin/experiments/finalization-09-12-20261107",
+  "chosen_commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+  "selection": "newest cached owning-ref commit timestamp, then SHA/ref lexical order",
+  "report_versions": [
+    {
+      "original_path": "experiments/r0-20261107-121533z-glft-passive-comparison/README.md",
+      "git_blob": "3d9bbb34ac940cc629f76aefb7079936e103ceb6",
+      "sha256": "75b1f1d313398f93b34365dc030aca5651eed6c909c2ec63afabd3eaa6eb3adc",
+      "path": "research/train_eval_20261107/imports/r0-20261107-121533z-glft-passive-comparison/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-121533z-glft-passive-comparison/README.md",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 4899
+    }
+  ],
+  "files": [
+    {
+      "original_path": "experiments/r0-20261107-121533z-glft-passive-comparison/README.md",
+      "git_blob": "3d9bbb34ac940cc629f76aefb7079936e103ceb6",
+      "sha256": "75b1f1d313398f93b34365dc030aca5651eed6c909c2ec63afabd3eaa6eb3adc",
+      "path": "research/train_eval_20261107/imports/r0-20261107-121533z-glft-passive-comparison/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-121533z-glft-passive-comparison/README.md",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 4899
+    },
+    {
+      "original_path": "experiments/r0-20261107-121533z-glft-passive-comparison/split-plan.json",
+      "git_blob": "0c2676be07953202b8848f7320ba26c8c58cf31e",
+      "sha256": "47ce722fa26731905f577ad32fb2caa0d72501dedabfa6cf71c0c740010748fa",
+      "path": "research/train_eval_20261107/imports/r0-20261107-121533z-glft-passive-comparison/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-121533z-glft-passive-comparison/split-plan.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1110
+    }
+  ],
+  "strategy_variants": [],
+  "scripts": [],
+  "configs": [],
+  "hypotheses": [],
+  "status": "imported-not-run",
+  "kind": "implementation-registration-alias",
+  "unresolved": [],
+  "execution_root": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+  "dependency_manifest": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/source-manifest.json",
+  "registered_configs": [],
+  "registered_hypotheses": [],
+  "unique_runnable_variants": [
+    {
+      "original_path": "experiments/r0-20261107-123500z-glft-passive-comparison/control.py",
+      "git_blob": "a746a4bd5266d361c07265bc6b57e49c3af1c00e",
+      "sha256": "d3a9aec241fe57d78688e1e4167d51015058fa3bff60e2efe8a5be4cdc8a0708",
+      "path": "research/train_eval_20261107/imports/r0-20261107-123500z-glft-passive-comparison/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-123500z-glft-passive-comparison/control.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107"
+      ],
+      "bytes": 13430,
+      "imports": [
+        "import dataclasses",
+        "import math",
+        "from simulator.models import BookOrderView, OrderBookSnapshot, OrderRequest, OrderStatus, OrderType, PrivateOrderEvent, Side, Trade",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "GLFTOFIStrategy"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-123500z-glft-passive-comparison/control.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-123500z-glft-passive-comparison",
+          "path": "experiments/r0-20261107-123500z-glft-passive-comparison/control.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-123500z-glft-passive-comparison/simple.py",
+      "git_blob": "de1ca2b80d7cda2ed5d905b55cd1e398bbd4dc3b",
+      "sha256": "7044804d96a5e40ccae912a16b3f5bd15bebd8c3c3c23c83238b148cf0b19644",
+      "path": "research/train_eval_20261107/imports/r0-20261107-123500z-glft-passive-comparison/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-123500z-glft-passive-comparison/simple.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107"
+      ],
+      "bytes": 3827,
+      "imports": [
+        "from simulator.models import OrderRequest, OrderStatus, OrderType, Side",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "PassiveMaker"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-123500z-glft-passive-comparison/simple.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-123500z-glft-passive-comparison",
+          "path": "experiments/r0-20261107-123500z-glft-passive-comparison/simple.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-123500z-glft-passive-comparison/strategy.py",
+      "git_blob": "9add04d56c25a53eb345441e898ac714cd5f2c14",
+      "sha256": "28c5fdc648983969eebd2177b505b94705b632c70dbdda80212b997c276a4fad",
+      "path": "research/train_eval_20261107/imports/r0-20261107-123500z-glft-passive-comparison/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-123500z-glft-passive-comparison/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107"
+      ],
+      "bytes": 13430,
+      "imports": [
+        "import dataclasses",
+        "import math",
+        "from simulator.models import BookOrderView, OrderBookSnapshot, OrderRequest, OrderStatus, OrderType, PrivateOrderEvent, Side, Trade",
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "GLFTOFIStrategy"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-123500z-glft-passive-comparison/strategy.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-123500z-glft-passive-comparison",
+          "path": "experiments/r0-20261107-123500z-glft-passive-comparison/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    }
+  ],
+  "technical_entrypoints": [],
+  "train_fit_commands": [],
+  "aliases_to_other_implementations": [
+    "r0-20261107-123500z-glft-passive-comparison"
+  ]
+}

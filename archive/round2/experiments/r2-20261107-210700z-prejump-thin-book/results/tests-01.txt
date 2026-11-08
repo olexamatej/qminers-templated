@@ -1,0 +1,11 @@
+test_future_append_does_not_change_past_signals (test_diagnose.DiagnosticTests.test_future_append_does_not_change_past_signals) ... ok
+test_latency_and_duplicate_timestamp_uses_last_completed_snapshot (test_diagnose.DiagnosticTests.test_latency_and_duplicate_timestamp_uses_last_completed_snapshot) ... ok
+test_missing_side_invalidates_antecedent_and_time_denominator (test_diagnose.DiagnosticTests.test_missing_side_invalidates_antecedent_and_time_denominator) ... ok
+test_time_share_uses_elapsed_time_and_correct_side (test_diagnose.DiagnosticTests.test_time_share_uses_elapsed_time_and_correct_side) ... ok
+test_variance_window_and_invalid_book_carry (test_diagnose.DiagnosticTests.test_variance_window_and_invalid_book_carry) ... ok
+test_wrong_side_rule_cannot_capture_ask_hole (test_diagnose.DiagnosticTests.test_wrong_side_rule_cannot_capture_ask_hole) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.010s
+
+OK

@@ -1,0 +1,75 @@
+{
+  "checks": [
+    {
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python -m unittest discover -s experiments/r1-20261107-121500z-r31 -p test_strategy.py -v",
+      "errors": 0,
+      "exit_code": 0,
+      "failures": 0,
+      "output": "verification.txt",
+      "result": "OK",
+      "tests_run": 24
+    },
+    {
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/dev/projects/personal/qminers-templated/.venv/bin/python -m unittest discover -s tests -v",
+      "errors": 0,
+      "exit_code": 0,
+      "failures": 0,
+      "output": "verification.repository.txt",
+      "result": "OK",
+      "tests_run": 37,
+      "warnings": [
+        "Existing Dash DataTable deprecation warnings"
+      ]
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "result": "PASS; no whitespace errors"
+    },
+    {
+      "command": "git diff --exit-code 06aebd1 -- simulator experiment_tools",
+      "exit_code": 0,
+      "result": "PASS; empty engine/runner diff"
+    }
+  ],
+  "copied_core": {
+    "preservation": "exact byte prefix from T18",
+    "sha256": "2a65166f0703b90020ad7c8f8e2b1c50159baf5b7f426c532357ff786878e735",
+    "source_commit": "a2e80cb036ebbfe071a8400187680461ce1785f2",
+    "source_path": "experiments/r1-20261107-121500z-d08/order_core.py"
+  },
+  "economic_results": null,
+  "engine_settings": {
+    "account": "flat-cold-start-market-history-eof-drain-v1",
+    "fee": 0,
+    "latency_ms": 5,
+    "matching": "FIFO",
+    "public_depth": 20,
+    "unchanged": true
+  },
+  "kind": "technical-controlled-verification",
+  "limitations": [
+    "Finite controlled histories are not a proof",
+    "No deployed sandbox acceptance check",
+    "T21 implementation/counter compatibility and TRAIN calibration pending",
+    "Draft p=0.5 is uncalibrated; all seeds 11/23/47 must be evaluated later",
+    "Eligibility rates do not guarantee realized activity matching"
+  ],
+  "node": "R31.prepare",
+  "parent": {
+    "experiment": "T18",
+    "sha256": "dfb587c0b8068b6db20463c1c93cca06c12255bd21a8841dcfc69060dc6e0732",
+    "source_commit": "43532f0bdfd8b2ffdf3c98eaee08f519d9a07256",
+    "source_path": "experiments/r1-20261107-121500z-t18/strategy.py"
+  },
+  "python": "3.13.15",
+  "schema_version": 1,
+  "scope": "Synthetic fixtures only. No economic tape/artifact reads, replay, cache, registration, validation, final, submission, push, sharing or delegation.",
+  "source_sha256": {
+    "experiments/r1-20261107-121500z-r31/candidate.json": "15b5657364ac07356e3d8903bb47d07df1bed5bca4b363a53670843a728ef7af",
+    "experiments/r1-20261107-121500z-r31/strategy.py": "62e2c0c3311cb343b0c9bcb665ca61ca375ee67ba85c843afaff460543eb7590",
+    "experiments/r1-20261107-121500z-r31/test_strategy.py": "6eeca90eeff92ce4f1f44abb77db05bd1f67134ada3fad8a40c136652667122e",
+    "experiments/r1-20261107-121500z-r31/verification.repository.txt": "735abf5229273ab5ba9241868088082a6e622703b69ca9de0d4830f0a65d6923",
+    "experiments/r1-20261107-121500z-r31/verification.txt": "27359c682dfc16bb33506d896b27ed4b9ca1d5f46276255e91feb00064c2af5f"
+  }
+}

@@ -1,0 +1,48 @@
+===== window a: HB6 pnl 139169 pen 217  events 882730
+bucket                      fills     lots cap/lot   mk.2    mk1    mk5 PnL_to_end   capture
+ALL                          7513   466692   0.430  0.324  0.317  0.299     139436    200766
+take                         1108    73100  -0.500 -0.028  0.559  0.504      91096    -36550
+unwind                          2       34  -0.838 -1.338 -0.824 -2.176       -235       -28
+passive                      6403   393558   0.603  0.390  0.272  0.261      48575    237344
+ passive lvl -1                19      950  -0.049 -0.191  0.438  0.579      -6644       -46
+ passive lvl 0               5998   365621   0.538  0.390  0.268  0.243     -31744    196822
+ passive lvl 1                386    26987   1.503  0.416  0.320  0.494      86962     40568
+ passive lvl 2                  0        0   0.000  0.000  0.000  0.000          0         0
+ passive reducing            4299   325406   0.604  0.394  0.290  0.285     -48220    196499
+ passive increasing          2104    68152   0.599  0.369  0.184  0.143      96795     40846
+HB6 decomposition: capture 200766  0-5s selection -61442  carry>5s 112  gross 139436  penalty 217 net 139219 (engine 139169)
+--- oracle (continuous train run) on window a: curve PnL 408975
+bucket                      fills     lots cap/lot   mk.2    mk1    mk5 PnL_to_end   capture
+ALL                          8070   509304   0.677  0.531  0.700  0.806     411627    344642
+make                         7391   492818   0.718  0.558  0.716  0.822     428943    353625
+take                          561    14990  -0.510 -0.202  0.408  0.547     -17016     -7638
+guard                         118     1496  -0.899 -1.300 -1.740 -1.971       -300     -1345
+ make lvl -1                  122     3130  -0.227  0.325  0.713  1.183      -4430      -712
+ make lvl 0                  6278   405863   0.564  0.543  0.694  0.804     304526    228860
+ make lvl 1                   981    82849   1.488  0.642  0.827  0.909     132438    123274
+ make lvl 2                    10      976   2.257  0.597  0.542 -0.338      -3591      2202
+oracle decomposition: inv0 0 capture 344642  0-5s selection 65606  carry>5s 1380 gross 411627
+===== window c: HB6 pnl 141712 pen 168  events 881579
+bucket                      fills     lots cap/lot   mk.2    mk1    mk5 PnL_to_end   capture
+ALL                          7739   478628   0.443  0.333  0.300  0.289     141930    212110
+take                         1157    69318  -0.500  0.001  0.485  0.437      69811    -34659
+unwind                          7      168  -0.500 -0.765 -1.119  0.089        337       -84
+passive                      6575   409142   0.603  0.390  0.269  0.264      71782    246854
+ passive lvl -1                14      710   0.193  0.487  0.707  0.644       6940       137
+ passive lvl 0               6151   380723   0.539  0.382  0.256  0.243      69136    205150
+ passive lvl 1                410    27709   1.500  0.499  0.433  0.545      -4294     41566
+ passive lvl 2                  0        0   0.000  0.000  0.000  0.000          0         0
+ passive reducing            4412   338632   0.604  0.388  0.268  0.262     -21107    204696
+ passive increasing          2163    70510   0.598  0.400  0.273  0.272      92889     42158
+HB6 decomposition: capture 212110  0-5s selection -73783  carry>5s 3602  gross 141930  penalty 168 net 141762 (engine 141712)
+--- oracle (continuous train run) on window c: curve PnL 412915
+bucket                      fills     lots cap/lot   mk.2    mk1    mk5 PnL_to_end   capture
+ALL                          8061   525284   0.695  0.532  0.699  0.790     412763    365024
+make                         7373   510176   0.731  0.555  0.712  0.800     406812    372898
+take                          576    13960  -0.502 -0.195  0.379  0.561       6629     -7003
+guard                         112     1148  -0.759 -1.170 -1.248 -0.802       -678      -871
+ make lvl -1                  123     2747  -0.181  0.254  0.538  0.599       4634      -497
+ make lvl 0                  6187   411135   0.557  0.535  0.692  0.765     234926    228958
+ make lvl 1                  1050    94761   1.484  0.648  0.796  0.952     137012    140634
+ make lvl 2                    13     1533   2.480  0.865  1.174  1.038      30240      3802
+oracle decomposition: inv0 -76 capture 365024  0-5s selection 49778  carry>5s -215 gross 414587

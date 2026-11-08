@@ -1,0 +1,31 @@
+{
+  "created_utc": "2026-11-07T18:20:10.535562+00:00",
+  "first_us": 67,
+  "id": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+  "last_us": 5999996013,
+  "name": "round-2-public-20261107",
+  "original_path": "/Users/Matyas.Krejza/Documents/hackathons/qminers-templated/data/round2.csv.gz",
+  "original_sha256": "def3c12fc72316da991c1b6ef08542b6146ffba7fe9cc1efb2656c1e2a0e8253",
+  "provenance": "Round 2 public input supplied by Matyas on 2026-11-07 as a signed organizer R2 download (backtests/public/b37ca084-2486-4ea5-bf65-c8cf910bb741/round2_public.csv, signed 18:15:55 UTC); downloaded and imported by Padias with claude-opus-5-5 (effort low) about 18:19 UTC, byte-identical to the download, recompressed with gzip -9 -n. Import read the header, row count, Time monotonicity and hashes; a download sanity check printed 3 head rows and 2 tail rows, nothing else (no prices analysed, no LOB, features or strategy evaluation). Splits 60/20/20 minutes fixed from duration only, mirroring the Round 1 proportions on this 100-minute tape. Last 20 minutes reserved for one frozen final candidate; report any prior exploration before opening.",
+  "rows": 2193064,
+  "segments": [
+    {
+      "end_us": 3600000000,
+      "initial_exposure": "uninspected",
+      "name": "train",
+      "start_us": 67
+    },
+    {
+      "end_us": 4800000000,
+      "initial_exposure": "uninspected",
+      "name": "validation",
+      "start_us": 3600000000
+    },
+    {
+      "end_us": 5999996014,
+      "initial_exposure": "uninspected",
+      "name": "test",
+      "start_us": 4800000000
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "method": "l1-qi",
+  "run": "experiments/r1-20261107-133000z-plans-evaluation/runs/20261107T133659-383720d26d",
+  "source": "experiments/r1-20261107-133000z-plans-evaluation/l1-qi.py",
+  "source_sha256": "9a4a875dae5a77908f4a3e62503f0bc683f1a19f1eef65553e400995021694c3",
+  "exit_code": 0,
+  "metrics": {
+    "fills": 8464,
+    "traded_volume": 8464,
+    "inventory": 2,
+    "cash": -17333.0,
+    "mark_price": 10052.0,
+    "breach_penalty": 0.0,
+    "pnl": 2771.0,
+    "pnl_se": 203.43586359683036,
+    "abs_inventory_q50": 2,
+    "abs_inventory_q68": 2,
+    "abs_inventory_q95": 4,
+    "abs_inventory_q997": 7,
+    "runtime_s": 53.4360283119604,
+    "sampled_max_drawdown": 52.0,
+    "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+    "sample_intervals_s": [
+      0.98858,
+      1.0
+    ]
+  }
+}

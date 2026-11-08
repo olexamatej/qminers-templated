@@ -1,0 +1,42 @@
+{
+  "attribution": {
+    "member": "Padi142",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "high"
+  },
+  "authorization": "User explicitly requested continuous full-tape replay for screenshot C006 and C007 and push to main.",
+  "command": [
+    "/home/padak/qminers-templated/.venv/bin/python",
+    "-m",
+    "tools.replay_full_tape",
+    "--dataset-csv",
+    "/home/padak/qminers-templated/data/snapshots/1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15.csv",
+    "--member",
+    "Padi142",
+    "--model",
+    "gpt-6.1-sol",
+    "--effort",
+    "high",
+    "20261108T012151773227Z-f1053e496927",
+    "20261108T012154912631Z-9f29bc71cb7b"
+  ],
+  "started_utc": "2026-11-08T02:14:28.284701+00:00",
+  "git_head": "6f845bb5fea3c6c6cbe8726267872e1de5fd8a96",
+  "python": "3.13.18",
+  "backend": "simulator._engine_native",
+  "tool_sha256": "d86cb66084090e7af033dca231fa53c776c028cdddca9c805cc1636ad320cdfa",
+  "execution": {
+    "public_depth": 20,
+    "order_accept_delay_ms": 5,
+    "max_position": 100,
+    "max_potential_position": 1000,
+    "position_breach_penalty_per_second": 10000
+  },
+  "account_mode": "one flat cold account per candidate from first event through EOF drain, no resets",
+  "fit_policy": "fixed original captured coefficients; no refit; fit-data prefix included",
+  "simulator_sources_match_original_requests": true,
+  "status": "completed",
+  "ended_utc": "2026-11-08T02:25:42.125375+00:00",
+  "runtime_seconds": 673.8367478679866,
+  "exit_code": 0
+}
