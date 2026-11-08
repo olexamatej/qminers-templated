@@ -1,0 +1,13 @@
+{
+  "based_on_runs": [
+    "20261108T043535009620Z-774ef3edce7c"
+  ],
+  "change_reason": null,
+  "claim": "Fresh quotes that remain visible after 20 ms carry incremental executable direction beyond the parent historical-insert forecast; live fresh-quote value can improve selection without flattening profitable inventory.",
+  "created_utc": "2026-11-08T04:58:17.987311+00:00",
+  "id": "r3-20261108-050000z-live-quote-value",
+  "parent": null,
+  "rationale": "Track publicly visible order births using a prior-callback ID high-water mark; exclude own orders, old depth reveals and large walls. Measure the symmetric price center and count imbalance of still-visible 20-500 ms quotes, with the center of all still-visible new quotes under 500 ms as an age-free control. Screen latency-adjusted direction and residual information against parent HB25, FV and R3 signals before an economic test.",
+  "revision": 1,
+  "success_criterion": "Development screen fixed before measurement: {'min_gain_pct': 2.0, 'min_gain': 0.0, 'min_wins': None, 'max_penalty': None, 'max_drawdown': None, 'min_t': 2.0}; unset risk budgets use baseline values; paired block t >= min_t; unset min_wins adds no fold gate. No automatic promotion; disabled/control parity required."
+}

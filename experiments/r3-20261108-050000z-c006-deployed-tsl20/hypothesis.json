@@ -1,0 +1,13 @@
+{
+  "based_on_runs": [
+    "20261108T012151773227Z-f1053e496927"
+  ],
+  "change_reason": null,
+  "claim": "If the deployed C006 (all-trades flow fix, sha 7a5cbe41) shortens its no-take-after-mid-change gate from 100 ms to 20 ms, walk-forward PnL improves vs the same deployed C006, replicating tsl20 on C003 (+6,019, t 1.36) and pre-fix C006 (+3,485, t 1.06). User-approved candidate for the new research parent.",
+  "created_utc": "2026-11-08T04:35:28.458881+00:00",
+  "id": "r3-20261108-050000z-c006-deployed-tsl20",
+  "parent": null,
+  "rationale": "Source = strategies/hybrid_mm_r3_regime_fv_dmr.py (deployed) with class constant TSL_MIN_US = 20_000 and an optional constructor override. Arm \"deployed\" (TSL_MIN_US=100000) is exactly the deployed C006 policy; arm \"tsl20\" is the file default. Decision statistic: paired tsl20 vs deployed. The pre-fix baseline run is only the idea anchor.",
+  "revision": 1,
+  "success_criterion": "Development screen fixed before measurement: {'min_gain_pct': 2.0, 'min_gain': 0.0, 'min_wins': None, 'max_penalty': None, 'max_drawdown': None, 'min_t': 2.0}; unset risk budgets use baseline values; paired block t >= min_t; unset min_wins adds no fold gate. No automatic promotion; disabled/control parity required."
+}

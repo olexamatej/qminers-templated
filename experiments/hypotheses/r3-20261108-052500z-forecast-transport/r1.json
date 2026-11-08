@@ -1,0 +1,13 @@
+{
+  "based_on_runs": [
+    "20261108T043535009620Z-774ef3edce7c"
+  ],
+  "change_reason": null,
+  "claim": "Separating corrected forecast ranking from its take-policy scale preserves information gains without the extra turnover that defeated the prior residual forecast.",
+  "created_utc": "2026-11-08T05:25:45.849262+00:00",
+  "id": "r3-20261108-052500z-forecast-transport",
+  "parent": null,
+  "rationale": "Reuse the frozen seven-feature R3 residual correction, including visible-depth imbalance. Fit monotone absolute-score quantile transport on the initial prefix, separately for calm and volatile spread-one public books, mapping corrected take forecasts to the parent scale. Keep quote forecasts, calibration, thresholds, account and execution machinery unchanged.",
+  "revision": 1,
+  "success_criterion": "Development screen fixed before measurement: {'min_gain_pct': 2.0, 'min_gain': 0.0, 'min_wins': None, 'max_penalty': None, 'max_drawdown': None, 'min_t': 2.0}; unset risk budgets use baseline values; paired block t >= min_t; unset min_wins adds no fold gate. No automatic promotion; disabled/control parity required."
+}

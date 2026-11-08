@@ -44,6 +44,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from scipy.stats import rankdata
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_PACK = ROOT / 'data/tape_toolbox/round3-train-v1'
@@ -131,18 +132,11 @@ def causality_check(f, e, module, names, cuts=(0.37, 0.71)):
     return problems
 
 
-def _rank(x):
-    order = np.argsort(x, kind='mergesort')
-    ranks = np.empty(len(x))
-    ranks[order] = np.arange(len(x))
-    return ranks
-
-
 def spearman(x, y):
     ok = np.isfinite(x) & np.isfinite(y)
     if ok.sum() < 20 or np.std(x[ok]) == 0 or np.std(y[ok]) == 0:
         return None
-    return float(np.corrcoef(_rank(x[ok]), _rank(y[ok]))[0, 1])
+    return float(np.corrcoef(rankdata(x[ok]), rankdata(y[ok]))[0, 1])
 
 
 class Grid:

@@ -1,0 +1,18 @@
+{
+  "attribution": {
+    "member": "LufyCZ",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "xhigh"
+  },
+  "dataset": "1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15",
+  "window_us": [
+    1095,
+    3600000000
+  ],
+  "samples": 36000,
+  "source_sha256": {
+    "book_state.py": "1a0445af63a4d1b2aa36b2883224dcb1224f9eeb89f59c5feed7fdf1fc590fe3",
+    "observe.py": "19ab7390a19547853408e48fab14f589a704e2b4956c9d50ebe1faa5adb94fbf"
+  },
+  "artifact_sha256": "ac2e22142d3699b466daba56efcf45b714995760bce0b103f6c708febb46ac15"
+}

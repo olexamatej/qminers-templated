@@ -1,0 +1,13 @@
+{
+  "based_on_runs": [
+    "20261108T043535009620Z-774ef3edce7c"
+  ],
+  "change_reason": null,
+  "claim": "Recent visible-depth depletion changes the economic scale of the existing forecast; a depth-conditioned forecast carries positive incremental executable information beyond parent signals and volatility.",
+  "created_utc": "2026-11-08T05:22:08.999269+00:00",
+  "id": "r3-20261108-052100z-liquidity-elasticity",
+  "parent": null,
+  "rationale": "Primary signal multiplies parent_pred by twice lagged one-second total visible market depth divided by current-plus-lagged depth. This preserves direction and increases magnitude during depletion, reduces it during replenishment. Test against parent_pred, parent_fv, parent_r3 and parent_pred times causal five-second realized volatility before changing trades.",
+  "revision": 1,
+  "success_criterion": "Development screen fixed before measurement: {'min_gain_pct': 2.0, 'min_gain': 0.0, 'min_wins': None, 'max_penalty': None, 'max_drawdown': None, 'min_t': 2.0}; unset risk budgets use baseline values; paired block t >= min_t; unset min_wins adds no fold gate. No automatic promotion; disabled/control parity required."
+}
