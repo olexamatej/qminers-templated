@@ -97,6 +97,22 @@ def number(value):
     return value
 
 
+def run_signature(directory):
+    """Change detector for one run directory: raw request/outcome bytes (rewrites can keep size and mtime)
+    plus the notes directory mtime (notes are added, never edited). Reading is cheap; validating is not."""
+    signature = []
+    for name in ('request.json', 'outcome.json'):
+        try:
+            signature.append(hashlib.sha256((directory / name).read_bytes()).digest())
+        except OSError:
+            signature.append(None)
+    try:
+        signature.append((directory / 'notes').lstat().st_mtime_ns)
+    except OSError:
+        signature.append(None)
+    return tuple(signature)
+
+
 def fingerprint(value):
     content = (json.dumps(value, sort_keys=True, indent=2, ensure_ascii=False, allow_nan=False) + '\n').encode()
     return hashlib.sha256(content).hexdigest()
@@ -134,6 +150,7 @@ class Sources:
         self.logs_roots = tuple(Path(p).absolute() for p in logs_roots)
         self.errors = []
         self._backfill = None
+        self._runs = {}  # run id -> ((registry, file signature), Run)
 
     def whole_dataset_result(self, run):
         """Read an explicitly recorded whole-tape audit, never sum reset split accounts.
@@ -303,6 +320,8 @@ class Sources:
             return False
 
     def runs(self, datasets=None):
+        """Validated runs. Settled runs are reused while their files are unchanged and their dataset still
+        matches the registry; re-validating ~1k request.json files costs seconds and every endpoint lists runs."""
         datasets = self.datasets() if datasets is None else datasets
         result = []
         try:
@@ -313,76 +332,92 @@ class Sources:
         for directory in paths:
             if not directory.is_dir() and not directory.is_symlink():
                 continue
-            run = Run(directory.name)
-            try:
-                request = self.request(run.id)
-                dataset = datasets.get(request['candidate']['dataset'])
-                if not dataset or request['dataset'] != dataset:
-                    raise ValueError('Registrace datasetu nesouhlasí')
-                # Gate before reading outcome, notes, or any local logs.
-                if request['final'] or request['segment']['name'] == 'test':
-                    if not self.authorized(request, dataset):
-                        continue
-                run.request = request
-                if request.get('evidence_origin') == REMOTE_RECEIPT:
-                    run.warnings.append('Remote HTTP upload: metriky z API; úplná provenance a PnL křivky nejsou dostupné.')
-                run.status = 'unfinished'
-                if (directory / 'outcome.json').exists() or (directory / 'outcome.json').is_symlink():
-                    outcome = read_json(directory / 'outcome.json')
-                    if outcome['status'] not in ('completed', 'failed'):
-                        raise ValueError('Neznámý stav')
-                    if outcome['status'] == 'completed':
-                        evaluation = request.get('evaluation')
-                        required_metrics = ('pnl', 'breach_penalty', 'drawdown_sampled', 'fills', 'traded_volume',
-                                            'pnl_per_second', 'worst_fold_pnl') if evaluation else METRICS
-                        for name in required_metrics:
-                            if name == 'pnl_se' and outcome['metrics'][name] is None:
-                                continue
-                            number(outcome['metrics'][name])
-                        if not isinstance(outcome.get('output_sha256', {}), dict):
-                            raise ValueError('Neplatné hashe výstupů')
-                        for name in RISK:
-                            number(outcome['execution_config'][name])
-                        if evaluation:
-                            if (evaluation['protocol'] not in EVALUATION_SEGMENTS
-                                    or outcome['completed_folds'] != outcome['planned_folds']
-                                    or len(outcome['folds']) != outcome['planned_folds']):
-                                raise ValueError('Neplatná nebo neúplná walk-forward evaluace')
-                            run.warnings.append(evaluation['protocol'] + ': samostatné účty po foldech; křivky jsou v folds/<n>/pnl.csv.')
-                        else:
-                            result_json = read_json(directory / 'result.json')
-                            read_json(directory / 'metadata.json')
-                            if result_json['pnl'] != outcome['metrics']['pnl']:
-                                raise ValueError('result.pnl ≠ metrics.pnl')
-                            start, end = request['segment']['start_us'], request['segment']['end_us']
-                            last, actual = outcome['last_market_event_us'], outcome['actual_end_us']
-                            if not start <= number(last) < end or number(actual) < last:
-                                raise ValueError('Neplatný konec běhu')
-                    else:
-                        if not isinstance(outcome['error']['message'], str):
-                            raise ValueError('Chybí chyba')
-                    run.outcome = outcome
-                    run.status = outcome['status']
-                if run.status == 'unfinished':
-                    created = datetime.fromisoformat(request['created_utc'])
-                    age = (datetime.now(timezone.utc) - created).total_seconds()
-                    run.warnings.append('pravděpodobně přerušeno' if age > request['timeout_seconds'] + 60 else 'možná běží')
-                for path in entries(directory / 'notes'):
-                    try:
-                        note = read_json(path)
-                        if (note['run'] != run.id or note['conclusion'] not in
-                                ('supported', 'refuted', 'inconclusive', 'comment') or not isinstance(note['text'], str)
-                                or not isinstance(note.get('created_utc'), str)):
-                            raise ValueError('Neplatná poznámka')
-                        run.notes.append(note)
-                    except (ValueError, OSError, KeyError, TypeError):
-                        run.warnings.append('Poškozená poznámka')
-            except (ValueError, OSError, KeyError, TypeError, RecursionError) as error:
-                run.status = 'corrupt_or_incomplete'
-                run.outcome = {}
-                run.error = str(error)
+            signature = run_signature(directory)
+            cached = self._runs.get(directory.name)
+            if cached and cached[0] == signature and datasets.get(cached[1].dataset) == cached[1].request['dataset']:
+                result.append(cached[1])
+                continue
+            run = self.load_run(directory, datasets)
+            if run is None:
+                continue
+            # Unfinished runs carry age-based warnings; final/test runs depend on the opening record.
+            if run.status in ('completed', 'failed') and not (
+                    run.request['final'] or run.request['segment']['name'] == 'test'):
+                self._runs[directory.name] = (signature, run)
             result.append(run)
         return result
+
+    def load_run(self, directory, datasets):
+        """Parse and validate one run directory; None when a gated final/test run is not authorized."""
+        run = Run(directory.name)
+        try:
+            request = self.request(run.id)
+            dataset = datasets.get(request['candidate']['dataset'])
+            if not dataset or request['dataset'] != dataset:
+                raise ValueError('Registrace datasetu nesouhlasí')
+            # Gate before reading outcome, notes, or any local logs.
+            if request['final'] or request['segment']['name'] == 'test':
+                if not self.authorized(request, dataset):
+                    return None
+            run.request = request
+            if request.get('evidence_origin') == REMOTE_RECEIPT:
+                run.warnings.append('Remote HTTP upload: metriky z API; úplná provenance a PnL křivky nejsou dostupné.')
+            run.status = 'unfinished'
+            if (directory / 'outcome.json').exists() or (directory / 'outcome.json').is_symlink():
+                outcome = read_json(directory / 'outcome.json')
+                if outcome['status'] not in ('completed', 'failed'):
+                    raise ValueError('Neznámý stav')
+                if outcome['status'] == 'completed':
+                    evaluation = request.get('evaluation')
+                    required_metrics = ('pnl', 'breach_penalty', 'drawdown_sampled', 'fills', 'traded_volume',
+                                        'pnl_per_second', 'worst_fold_pnl') if evaluation else METRICS
+                    for name in required_metrics:
+                        if name == 'pnl_se' and outcome['metrics'][name] is None:
+                            continue
+                        number(outcome['metrics'][name])
+                    if not isinstance(outcome.get('output_sha256', {}), dict):
+                        raise ValueError('Neplatné hashe výstupů')
+                    for name in RISK:
+                        number(outcome['execution_config'][name])
+                    if evaluation:
+                        if (evaluation['protocol'] not in EVALUATION_SEGMENTS
+                                or outcome['completed_folds'] != outcome['planned_folds']
+                                or len(outcome['folds']) != outcome['planned_folds']):
+                            raise ValueError('Neplatná nebo neúplná walk-forward evaluace')
+                        run.warnings.append(evaluation['protocol'] + ': samostatné účty po foldech; křivky jsou v folds/<n>/pnl.csv.')
+                    else:
+                        result_json = read_json(directory / 'result.json')
+                        read_json(directory / 'metadata.json')
+                        if result_json['pnl'] != outcome['metrics']['pnl']:
+                            raise ValueError('result.pnl ≠ metrics.pnl')
+                        start, end = request['segment']['start_us'], request['segment']['end_us']
+                        last, actual = outcome['last_market_event_us'], outcome['actual_end_us']
+                        if not start <= number(last) < end or number(actual) < last:
+                            raise ValueError('Neplatný konec běhu')
+                else:
+                    if not isinstance(outcome['error']['message'], str):
+                        raise ValueError('Chybí chyba')
+                run.outcome = outcome
+                run.status = outcome['status']
+            if run.status == 'unfinished':
+                created = datetime.fromisoformat(request['created_utc'])
+                age = (datetime.now(timezone.utc) - created).total_seconds()
+                run.warnings.append('pravděpodobně přerušeno' if age > request['timeout_seconds'] + 60 else 'možná běží')
+            for path in entries(directory / 'notes'):
+                try:
+                    note = read_json(path)
+                    if (note['run'] != run.id or note['conclusion'] not in
+                            ('supported', 'refuted', 'inconclusive', 'comment') or not isinstance(note['text'], str)
+                            or not isinstance(note.get('created_utc'), str)):
+                        raise ValueError('Neplatná poznámka')
+                    run.notes.append(note)
+                except (ValueError, OSError, KeyError, TypeError):
+                    run.warnings.append('Poškozená poznámka')
+        except (ValueError, OSError, KeyError, TypeError, RecursionError) as error:
+            run.status = 'corrupt_or_incomplete'
+            run.outcome = {}
+            run.error = str(error)
+        return run
 
     def log_paths(self, run):
         # Prefer archived run outputs, then older exported curves and local diagnostics.
