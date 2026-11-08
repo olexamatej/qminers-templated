@@ -20,7 +20,7 @@ Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky t
 | Team member / model / reasoning effort | LufyCZ / claude-opus-5-5 / xhigh |
 | Branch | `experiments/r2-20261107-205200z-insert-fair-jump-mm` |
 | Created | 2026-11-07 20:52 UTC |
-| Parents | [HB5-R2-VOL volatility gate](../r2-20261107-202500z-hb5-vol-extension/README.md) (current R2 candidate), [HB5 loss diagnosis](../r2-20261107-185500z-vol-regime-params/README.md) |
+| Parents | [HB5-R2-VOL volatility gate](../r2-20261107-202500z-hb5-vol-extension/README.md) (current R2 candidate), [HB5 loss diagnosis](../../archive/round2/experiments/r2-20261107-185500z-vol-regime-params/README.md) |
 | Baseline | [strategies/hybrid_mm_hb5_r2vol.py](../../strategies/hybrid_mm_hb5_r2vol.py) SHA-256 `1c3f9358…a2c`: runner WF 97133 (run `20261107T203736609544Z-4c7205a264db`), local full tape 232308.75, check [3600,6000) 81452.17 |
 | Experimental code | [strategy.py](strategy.py) (all flags); frozen selection [final/ifj_selected.py](final/ifj_selected.py) SHA-256 `425774f3…7823` |
 | Decision | **promote as candidate**: all pre-registered criteria pass; [strategies/insert_fair_mm.py](../../strategies/insert_fair_mm.py) is byte-identical to the frozen selection; no submission by this report (a separate user-requested submission is recorded below) |

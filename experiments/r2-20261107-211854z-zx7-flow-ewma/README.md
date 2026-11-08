@@ -23,7 +23,7 @@ Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky t
 | ID / round | r2-20261107-211854z-zx7-flow-ewma / 2 |
 | Member / model / effort | LufyCZ / gpt-6-astra / xhigh |
 | Branch | experiments/r2-20261107-211854z-zx7-flow-ewma |
-| Parent | Original frozen HB8; rejected [Zx6](../r2-20261107-211218z-zx6-hb8-refit/README.md) is an ablation control only |
+| Parent | Original frozen HB8; rejected [Zx6](../../archive/round2/experiments/r2-20261107-211218z-zx6-hb8-refit/README.md) is an ablation control only |
 | Baseline | HB8 e1cfb6f5…c257; new same-source fixed and raw-refit controls |
 
 ## 1. Hypothesis

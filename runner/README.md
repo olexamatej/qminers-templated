@@ -72,7 +72,7 @@ replay support. With the matching evaluator snapshot deployed, a standalone IFJ 
 may declare class metadata `FIT_RECIPE = 'ifj-ols-v1'`; the existing auto-fit invocation
 then fits each expanding prefix. The unchanged markerless IFJ file remains the fixed
 control. Unsupported marked sources fail rather than falling back. See the
-[bounded deployment handoff](../research/r2_ifj_prefix_fit_20261107/DEPLOYMENT.md).
+[bounded deployment handoff](../archive/round2/research/r2_ifj_prefix_fit_20261107/DEPLOYMENT.md).
 Do not infer deployed support from `/health`, or replace missing server fitting with
 uploaded future-fold coefficients. This documentation does not claim deployment.
 

@@ -7,16 +7,7 @@ Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručn
 
 Kdo / model / reasoning effort: Dominik Huml · claude-opus-5-5 · xhigh.
 
-Stav práce přebíráme z [evidence kampaně](../../research/r2_toxicity_model_20261107/runtime.json).
-
-| Fáze | Stav |
-| --- | --- |
-| Příprava | [Hotovo](README.md) |
-| Měření | [Hotovo](../runs/20261107T210603263159Z-40ccb508c35c/outcome.json) |
-| Vyhodnocení | [Hotovo](../../research/r2_toxicity_model_20261107/cycle3_results.json) |
-| Začlenění | [Hotovo](README.md) |
-
-Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
+Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
 | Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL celkem (Σ u foldů) | Vzorkovaný propad | Pokuta | Protokol / fit / plán | Skórovaný čas / účty | PnL průměr na fold | PnL / min | Full-tape PnL | PnL jednotlivých foldů |
 | --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | ---: | ---: | --- | --- |

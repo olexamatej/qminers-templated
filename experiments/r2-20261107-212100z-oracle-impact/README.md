@@ -16,7 +16,7 @@ Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky t
 
 Member / model / effort: LufyCZ / gpt-6.1-sol / high. 2026-11-07 21:21 UTC.
 Branch: `experiments/r2-20261107-212100z-oracle-impact`.
-Parent: [full-tape IOC oracle](../r2-20261107-210700z-oracle-ioc/README.md).
+Parent: [full-tape IOC oracle](../../archive/round2/experiments/r2-20261107-210700z-oracle-ioc/README.md).
 Baseline: `strategies/round2_hindsight_ioc.py`, SHA-256 `5d6ca9774ea768843db82698347e19673877fb49db7f45959210ae1c06c32f01`, net PnL 1137360.42, flat ending; original source/result retained in parent band-1000-dense-p2.
 
 ## Hypothesis

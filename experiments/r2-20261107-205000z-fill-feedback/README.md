@@ -120,7 +120,7 @@ Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky t
 | Branch | experiments/r2-20261107-205000z-fill-feedback |
 | Created | 2026-11-07 20:50 UTC |
 | Parent / primary baseline | [Lukáš volatility-gated HB5-R2](../r2-20261107-202500z-hb5-vol-extension/README.md), strategies/hybrid_mm_hb5_r2vol.py SHA-256 1c3f9358d1cbae937015b5cf5c00bb3c2b5fadb0d8b6409b8c53e89edd7caa2c |
-| Earlier rejected attempt | [Directional-efficiency controller](../r2-20261107-204000z-directional-efficiency/RESULTS.md), 89 configurations / 445 remote folds, no accepted improvement |
+| Earlier rejected attempt | [Directional-efficiency controller](../../archive/round2/experiments/r2-20261107-204000z-directional-efficiency/RESULTS.md), 89 configurations / 445 remote folds, no accepted improvement |
 
 ## 1. Hypothesis, declared before measurement
 
@@ -136,7 +136,7 @@ Frozen budget: HORIZON {0.25,1,3}s x MEMORY {500,2000,8000,32000} lots x GAIN {0
 
 User chose the existing remote API's five folds after initially preferring a continuous replay. Use unchanged train-only expanding-walk-forward-v1, 5 folds, 0.375 initial fraction, Round 2 dataset 88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4, train [67,3600000000) us; score [1350000041,3600000000). HB25 OLS prefix refits through --fit auto; retain _features AST/FEATS exactly. No new off-line model/feature fitting. Book/FIFO prefix reconstruction and cold account/online-state reset each fold, no lookahead warm-up. Native backend; 5ms delay; public depth20; penalty-free +/-100; potential1000; penalty10000/s. Entire Round2 is already exposed development data. Full replay 232308.75 and walk-forward 97133 from the parent are separate measures. No validation/test/full replay or organizer submission in this campaign.
 
-Remote API evidence has the same [boundary as the prior campaign](../r2-20261107-204000z-directional-efficiency/README.md#remote-evidence-boundary): central request files are explicitly labelled client receipts; original responses, outcomes and exact uploaded bytes are retained. Source/environment/fit receipts and curves remain remotely retained but are not exported by the HTTP API. Do not fabricate compatibility evidence. Verify all exported backend/settings/windows, source bytes and parity curve hashes; standard compare may remain unavailable without original worker requests.
+Remote API evidence has the same [boundary as the prior campaign](../../archive/round2/experiments/r2-20261107-204000z-directional-efficiency/README.md#remote-evidence-boundary): central request files are explicitly labelled client receipts; original responses, outcomes and exact uploaded bytes are retained. Source/environment/fit receipts and curves remain remotely retained but are not exported by the HTTP API. Do not fabricate compatibility evidence. Verify all exported backend/settings/windows, source bytes and parity curve hashes; standard compare may remain unavailable without original worker requests.
 
 ## 3. Results
 
