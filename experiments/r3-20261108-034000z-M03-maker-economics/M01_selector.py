@@ -986,9 +986,11 @@ class HybridTakeReplace(BaseStrategy):
         self.n_take += 1
 
     def _maker_action(self, sign, touch):
-        queue = self.maker_bq if sign > 0 else self.maker_aq
+        volume = self.maker_bq if sign > 0 else self.maker_aq
+        queue = volume + sum(o[2] for o in self.orders.values()
+                             if o[0] == sign and sign * (o[1] - touch) >= 0)
         x = (sign * self.pred, sign * self.fv_signal, self.a1 - self.b1,
-             log1p(queue), log1p(queue), tanh(sign * self.flow_sums[2] / 1000.0))
+             log1p(queue), log1p(volume), tanh(sign * self.flow_sums[2] / 1000.0))
         values = [self.maker_beta[0][0], self.maker_beta[0][1]]
         for j in range(6):
             z = (x[j] - self.maker_mu[j]) / self.maker_scale[j]

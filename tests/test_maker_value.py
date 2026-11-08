@@ -42,6 +42,14 @@ class MakerValueTests(unittest.TestCase):
  def test_slot_limit_prefers_closing(self):
   s=self.load();s.MAX_ORDERS=1;s._maker_action=lambda *a:2;s._side(1,101,100,101,101)
   self.assertEqual(len(self.sent),1);self.assertEqual(self.sent[0].quantity,100)
+ def test_queue_input_includes_own_ahead_but_touch_volume_does_not(self):
+  from math import log1p
+  s=self.load();s.maker_mu=(0,)*6;s.maker_scale=(1,)*6
+  # Value Touch = log(queue)-log(market volume)-.1: Wait without own queue.
+  s.maker_beta=((-0.1,-10), (0,0), (0,0), (0,0), (1,0), (-1,0), (0,0))
+  self.assertEqual(s._maker_action(1,100),0)
+  s.orders={'closing':[1,101,100,0,1]}
+  self.assertEqual(s._maker_action(1,100),1)
  def test_prefix_fit_has_no_future_labels(self):
   folds=make_folds('expanding',start_us=1095,end_us=3600000000,count=5,initial_train_fraction=.375,embargo_us=0)
   with tempfile.TemporaryDirectory() as tmp:
