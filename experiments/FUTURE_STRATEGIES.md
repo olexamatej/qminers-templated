@@ -38,6 +38,28 @@ not show exact FIFO rank. Inspect the book's pre/post-event timestamp convention
 
 Applied to the R3 incumbent: [viewer checklist audit](../research/r3_viewer_checklist_20261108/README.md).
 
+### Targeted R3 follow-ups (2026-11-08; train development evidence)
+
+- [Inventory release](r3-20261108-012300z-inventory-release/README.md): lowering time
+  at the band is not an objective by itself. A 1 s unsupported-position release cut
+  saturation 74.4%→62.5% but lost 8.45% PnL without reducing worst DD; cap 60 lost
+  33.9% PnL. Do not repeat a broad cap/age grid from this result.
+- [Forecast-supported price improvement](r3-20261108-013500z-supported-improvement/README.md):
+  simply banning improvement earns +5.42% overall and halves sampled DD, but loses
+  three folds and lowers maker markout. A threshold guard loses 4.7% PnL. A headline
+  gain concentrated in a known jump is not a robust successor.
+- [Closing-only improved quotes](r3-20261108-014000z-reducing-improvement/README.md):
+  retaining closing fills while budgeting weak opening exposure cuts sampled DD
+  9624→3494 with PnL 217012→215608. It still fails fold/markout floors; keep it as
+  `CLOSE_ONLY_IMPROVE=True`, not the default policy. All three disabled controls
+  reproduce C003 exactly. Count pending cancels against closing capacity.
+
+The diagnosed loss was long inventory **before** the jump: a weakly supported
+200-lot improved buy flipped -100→+100 about 280 ms beforehand. Distinguish exposure
+carried into a move from quotes filled during its cancellation delay. These are
+observations on explored train, not a transferable jump trigger or private evidence.
+
+
 ## What happened in Round 2
 
 Delfini finished at 1.875M; the median of ranks 2–20 was 1.02M, and we were 6th at 1.18M.
