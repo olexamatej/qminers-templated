@@ -42,3 +42,7 @@ Economic pass: >=2% whole-policy PnL, paired block t>=2 (30/60/150s max SE),
 >=3/5 positive folds, total penalties and max sampled fold DD <=parent; inspect
 concentration and reversal. OFF must match all fold metrics and PnL curves exactly.
 No automatic promotion or further sweep. Compare per-fold fits and record all failures.
+
+## Engineering correction before interpreting selector results
+
+The initial M01/M02 implementations duplicated market touch volume into queue-ahead. Before interpreting those outcomes, the code review identified missing own FIFO residuals. Final M01-v2/M02-v2 add same-side own quantity at touch or better, including pending/closing orders, to the queue input only. Touch volume remains market-only. This is the originally requested input, not a new feature or tuning grid. The flat training data still has collinear queue/touch features, so extrapolation to live own queues is a limitation. Initial two attempts and their records remain retained as superseded technical attempts. Four final policy types, six physical jobs total (two corrected repeats); no additional economic variants. Parent/OFF behavior is unaffected by this enabled-branch correction.
