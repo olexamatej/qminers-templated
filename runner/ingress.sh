@@ -4,10 +4,11 @@ set -euo pipefail
 umask 077
 cd /scratch/project/atr-26-7/xwitpe00/qminers-runner
 job=${1:?Usage: ingress.sh SLURM_JOB_ID}
+backend_port=${2:-8767}
 node=$(squeue -h -j "$job" -o '%N')
 [[ "$node" =~ ^cn[0-9]+$ ]] || { echo 'Job must be running on one CPU node' >&2; exit 1; }
 ssh -N -o BatchMode=yes -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 \
-  -L 127.0.0.1:18765:127.0.0.1:8767 "$node" > forward.log 2>&1 &
+  -L "127.0.0.1:18765:127.0.0.1:$backend_port" "$node" > forward.log 2>&1 &
 forward_pid=$!
 tools/cloudflared tunnel --no-autoupdate --url http://127.0.0.1:18765 --protocol http2 > tunnel.log 2>&1 &
 tunnel_pid=$!

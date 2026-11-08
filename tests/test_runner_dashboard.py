@@ -29,6 +29,8 @@ assert.equal(topPnl([job(99,'running'),job(99,'failed'),job(99,'completed',4),jo
 assert.equal(topPnl([job(-5),job(-2)]).metrics.pnl,-2);
 assert.equal(topPnl([job(-1),job(0)]).metrics.pnl,0);
 assert.equal(topPnl([job(8),job(20),job(10)]).metrics.pnl,20);
+const full={...job(8),full_tape:{metrics:{pnl:25}}};
+assert.equal(topPnl([job(99),full],true),full);
 '''
         subprocess.run(['node', '-e', function + checks], check=True)
 
@@ -55,7 +57,8 @@ assert.equal(topPnl([job(8),job(20),job(10)]).metrics.pnl,20);
         with tempfile.TemporaryDirectory() as temporary:
             state = Path(temporary)
             job = 'a' * 32
-            (state / (job + '.json')).write_text(json.dumps({'outcome': {'status': 'running'}}))
+            (state / (job + '.json')).write_text(json.dumps({'dataset': module.DATASET, 'outcome': {'status': 'running'}}))
+            (state / ('c' * 32 + '.json')).write_text(json.dumps({'dataset': 'round2', 'outcome': {'status': 'completed'}}))
             directory = state / job
             fold = directory / 'experiments/runs/run/folds/1'
             fold.mkdir(parents=True)
@@ -76,6 +79,7 @@ assert.equal(topPnl([job(8),job(20),job(10)]).metrics.pnl,20);
                         break
                     time.sleep(0.01)
                 self.assertEqual(snapshot['jobs'][0]['folds'], 1)
+                self.assertEqual(len(snapshot['jobs']), 1)
                 self.assertEqual(snapshot['jobs'][0]['status'], 'running')
                 self.assertTrue(snapshot['cpus'])
                 self.assertGreater(snapshot['memory_total_kb'], 0)
