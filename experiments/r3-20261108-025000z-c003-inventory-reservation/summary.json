@@ -1,0 +1,62 @@
+{
+  "baseline": {
+    "job": "d9b932580c654a34b028fa44fd205657",
+    "run": "20261108T025228394875Z-710a82189091",
+    "wf_pnl": 194339.53,
+    "delta": 0.0,
+    "delta_pct": 0.0,
+    "fold_deltas": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "wins": 0,
+    "penalty": 410.47,
+    "sampled_drawdown": 9421.0,
+    "full_pnl": 546432.76,
+    "full_penalty": 1089.2399999999998,
+    "screen_pass": false
+  },
+  "off": {
+    "job": "5320074106d04935aa380a1a1ac05ddf",
+    "run": "20261108T025228394321Z-443d38fcc372",
+    "wf_pnl": 194339.53,
+    "delta": 0.0,
+    "delta_pct": 0.0,
+    "fold_deltas": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "wins": 0,
+    "penalty": 410.47,
+    "sampled_drawdown": 9421.0,
+    "full_pnl": 546432.76,
+    "full_penalty": 1089.2399999999998,
+    "screen_pass": false
+  },
+  "strict": {
+    "job": "25f76a8632ed4f12be58b70ee02e7bc8",
+    "run": "20261108T025228568977Z-b4d5b0dc25bc",
+    "wf_pnl": 191324.0,
+    "delta": -3015.529999999999,
+    "delta_pct": -1.5516812251218262,
+    "fold_deltas": [
+      -508.52999999999884,
+      -506.0,
+      -554.0,
+      -236.0,
+      -1211.0
+    ],
+    "wins": 0,
+    "penalty": 0.0,
+    "sampled_drawdown": 9514.0,
+    "full_pnl": 537980.0,
+    "full_penalty": 0.0,
+    "screen_pass": false
+  }
+}

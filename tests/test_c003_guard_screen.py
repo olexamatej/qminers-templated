@@ -29,4 +29,16 @@ class GuardTests(unittest.TestCase):
   s=self.load(CB/'strategy.py');s.circuit_until=2000000;s.now_us=lambda:1000000;s._take(1,100,1000000);s._side(1,100,100,100,100);self.assertEqual(self.sent,[])
  def test_circuit_expiration(self):
   s=self.load(CB/'strategy.py');s.circuit_until=1000000;s._take(1,100,1000000);self.assertTrue(self.sent)
+ def test_public_spread_jump_and_empty_trigger(self):
+  from types import SimpleNamespace as N
+  for kind in ('spread','jump','empty'):
+   s=self.load(CB/'strategy.py');clock=[1000000];s.now_us=lambda:clock[0]
+   def snap(b,a):
+    return N(timestamp_us=clock[0],bids=[N(owner='market',price=b,quantity=100,order_id='1')] if b else [],asks=[N(owner='market',price=a,quantity=100,order_id='2')] if a else [])
+   s.on_order_book_change(snap(100,101),[])
+   self.assertEqual(s.circuit_until,0)
+   clock[0]+=10000
+   b,a={'spread':(100,103),'jump':(120,121),'empty':(0,101)}[kind]
+   s.on_order_book_change(snap(b,a),[])
+   self.assertEqual(s.circuit_until,clock[0]+3000000)
 if __name__=='__main__':unittest.main()
