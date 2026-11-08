@@ -114,3 +114,9 @@ suggestion 1 on C003 with five-fold expanding walk-forward. **Archived.**
   decide the net.
 - Extra tables: `fills_c003.txt`, `fills_vlg_h50.txt`, `fills_vlg_noimp.txt`, `c003_trap_fills.txt`,
   `c003_trace_958.txt`, `pnl_diff_noimp_vs_c003.txt`.
+- Per-fold anatomy (exploratory; details in the experiment report):
+  - Each fold's delta is one or two jump episodes. Which variant wins one is a coin flip.
+  - Before jumps the spread widens to 4+ ticks, and passive quotes churn C003's inventory between ±100. Without
+    churn, C003 is positioned with the jump in 15/15 cases; with churn, in 4/10.
+  - Scripts: `fold_replay.py`, `fold_diff.py`, `episode.py`, `jumps.py`, `jump_stats.py`, `prechurn.py`,
+    `wide_spread.py`.

@@ -136,6 +136,48 @@ original C003 run.
 - A new experiment would need a different mechanism, for example sizing in-front quotes small (catch hidden IOCs,
   cap trap size) or a jump-onset predictor. Do not widen this H grid.
 
+### Follow-up: why fold 3 won and the others did not (exploratory, post hoc)
+
+The fold windows were replayed with full logs through
+[`fold_replay.py`](../../research/r3_bait_orders_20261108/scripts/fold_replay.py); all ten fold PnLs match the runner
+exactly. Tables are in [results/](../../research/r3_bait_orders_20261108/results/).
+
+- **Each fold delta is one or two episodes.** C003 and `-noimp` have identical PnL in all but 4–14 of each fold's 451
+  seconds (`fold_diff_noimp_vs_c003.txt`).
+
+  | Fold | Δ | Decisive episode | Rest of fold |
+  | --- | ---: | --- | ---: |
+  | 1 | −9455 | 1360 s, +73 ticks: −10036 | −299 |
+  | 2 | −1649 | 1983–1985 s, −11 ticks: −1691 | +42 |
+  | 3 | +17806 | 2618 s, −96 ticks: +18675 | −7 |
+  | 4 | −456 | 3043–3046 s, +6 ticks: −701 | −149 |
+  | 5 | +5511 | 3408 s, +40 ticks: +6572 | −127 |
+
+- **Every episode has the same anatomy** (`episode_fold*.txt`). Just before the move the market spread widens to 4+
+  ticks. C003's quotes, mostly one tick inside, are then hit by hundreds of lots on both sides. Its inventory swings
+  between −100 and +100 every few hundred ms. Where it sits when the move lands decides the episode. `-noimp`
+  churns less, so it keeps an older position.
+- **The winner of each episode is random.**
+  - Over all 26 train jumps ≥ 15 ticks (continuous replays, `jumps_c003_vs_noimp.txt`, `jump_stats.txt`), the two
+    variants hold different positions at 6.
+  - noimp is better at 4 and C003 at 2 (sign test p = 0.69).
+  - Without the single 2617 s jump, noimp would be about −10k behind instead of +9k ahead.
+  - Fold 3's "success" is the largest jump of the hour landing on noimp's side.
+- **What is systematic is the churn itself.**
+  - When C003 had no passive fills in the 3 s before a jump, it was positioned with the jump in 15/15 cases.
+  - With ≥ 300 passive lots in those 3 s, it was with the jump in only 4/10 (Fisher p = 0.001, post hoc split).
+  - Yet 5 s before those 10 jumps, C003 was already with the jump in 8/10 (`prechurn.txt`). The pre-jump churn
+    scrambles a position that was usually right.
+  - noimp is also scrambled (5/10), because its quotes at the touch churn too.
+- **The precursor is visible** (`wide_spread.txt`, market-only book).
+  - Spread ≥ 5 occupies 0.29% of train time, in about 1.9 episodes/min. 19% of those episodes are followed by a
+    ≥ 15-tick jump within 3 s, and they precede 22 of the 26 jumps.
+  - Spread ≥ 4: 1.15% of time, 16% precision, 20/26 jumps.
+- **Candidate next hypothesis (not run, needs its own registration):** while the market spread is ≥ 4–5 ticks, do not
+  quote the passive side that would cut or flip the current inventory. That keeps the pre-jump position instead of
+  letting churn randomize it. A matched placebo would fire the same lock at random times. The thresholds above were
+  chosen after seeing this data, so they need a fresh walk-forward measurement.
+
 ### Progress
 
 | UTC / run / commit | Member / model / effort | What was tried | Result / lesson |
@@ -143,3 +185,4 @@ original C003 run.
 | 2026-11-08T01:22Z | LufyCZ / claude-opus-5-5 / xhigh | registered, four variants fixed | not run |
 | 2026-11-08T01:24Z / five runs above | LufyCZ / claude-opus-5-5 / xhigh | baseline, off, h50, h250, noimp on 5-fold expanding WF | parity exact; h50 −296, h250 −5451, noimp +11757 but 2/5 folds; archive |
 | 2026-11-08T01:35Z | LufyCZ / claude-opus-5-5 / xhigh | diagnostic train replays + fill classification (C003, h50, noimp) | h50 leaves trap fills unchanged; noimp trades trap losses for lost hidden-IOC profit; net decided by single jumps |
+| 2026-11-08T01:55Z | LufyCZ / claude-opus-5-5 / xhigh | per-fold anatomy: fold replays with full logs (exact runner parity), jump positioning over 26 train jumps | fold deltas = 1–2 jump episodes each; winner random (4 vs 2, p 0.69); pre-jump wide-spread churn scrambles C003's usually-correct position (15/15 calm vs 4/10 churned) |
