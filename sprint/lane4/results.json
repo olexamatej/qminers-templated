@@ -71,6 +71,32 @@
       "dh2": 1217.0,
       "source": "sprint/lane4/b8-1000.py",
       "accepted": true
+    },
+    {
+      "pnl": 298917.12,
+      "h1": 127165.41,
+      "h2": 171751.71,
+      "penalty": 960.88,
+      "neg25": 11,
+      "cfg": "b6-500",
+      "delta": -17140.04999999999,
+      "dh1": -10218.049999999988,
+      "dh2": -6922.0,
+      "source": "sprint/lane4/b6-500.py",
+      "accepted": false
+    },
+    {
+      "pnl": 319527.17,
+      "h1": 138406.46,
+      "h2": 181120.71,
+      "penalty": 1325.83,
+      "neg25": 5,
+      "cfg": "b8-500-ioc",
+      "delta": 3470.0,
+      "dh1": 1023.0,
+      "dh2": 2447.0,
+      "source": "sprint/lane4/b8-500-ioc.py",
+      "accepted": true
     }
   ]
 }

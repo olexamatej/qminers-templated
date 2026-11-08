@@ -43,3 +43,9 @@ WF (same plan, fit fixed, model available 1350 s) vs r2-regime 206 293:
 | C003 | both-w0.5-f1 | 217 012 | +10 719 (+5.2 %) | 27010 / 41347 / 71905 / 29355 / 47395 | 4/5 |
 
 Verdict: accepted (plateau at weight 0.5, both filter settings pass 2 % / ≥3 folds).
+
+## Closed lanes
+
+- **Lane 1 follow trigger (ioc300+mom3 / sweep3, ≤±100, hold 1–2 s): NO.** All 8 configs worse in both halves (−9.5k … −39.6k); penalty unchanged; off = exact parity. Takes already in r2-regime cover it; follow only adds turnover.
+- **Lane 3 regime knob recalibration: NO plateau.** Best single gate 1.0 (+4.6k) loses H1; threshold/cooldown flat or worse. R2 values stay.
+- **Per-fold HB25 refit on R3 prefix (`--fit hb25-ols-v1`): NO.** r2-regime 194 266 (vs 206 293 fixed), C003 194 340 (vs 217 012). R2 coefficients transfer better than a short R3 prefix refit.
