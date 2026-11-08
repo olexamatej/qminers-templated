@@ -5,11 +5,14 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: LufyCZ · gpt-6.1-sol · xhigh.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL celkem (Σ u foldů) | Vzorkovaný propad | Pokuta | Protokol / fit / plán | Skórovaný čas / účty | PnL průměr na fold | PnL / min | Full-tape PnL | PnL jednotlivých foldů |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | ---: | ---: | --- | --- |
+| [20261108T011040899651Z-fe195e781c13](../runs/20261108T011040899651Z-fe195e781c13/outcome.json) | fs-disabled | LufyCZ · gpt-6.1-sol · xhigh | 1021586b / train | Dokončeno | 165590 | 6598 | 500 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 33118 | 4415.73 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 14569.0; F2: 33737.0; F3: 62276.0; F4: 17996.0; F5: 37012.0 |
+| [20261108T011040902208Z-dfcd3b07347d](../runs/20261108T011040902208Z-dfcd3b07347d/outcome.json) | fs-parent | LufyCZ · gpt-6.1-sol · xhigh | 1021586b / train | Dokončeno | 165590 | 6598 | 500 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 33118 | 4415.73 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 14569.0; F2: 33737.0; F3: 62276.0; F4: 17996.0; F5: 37012.0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. PnL celkem je součet foldů, nikoli jejich průměr. PnL/min je popisná normalizace, nikoli extrapolace na celou pásku. Stejný plán sám nestačí: srovnatelnost zdrojů, prostředí a nastavení ověřuje `experiment.py compare`. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -46,8 +49,53 @@ Criterion for a feature candidate: >=2% gain vs newly replayed joint6, >=3/5 win
 
 ## 3. Results
 
-Not run. Preserve results in central runner records and refresh generated catalog views on main. Decision pending.
+Completed **92 unique configurations and 460 scored folds**, retaining every fixed setting. Disabled and flow-center parity passed before economic interpretation. [All values and parameters](sensitivity.json), [CSV](sensitivity.csv), [run identities](run_index.jsonl).
+
+| Feature | Center PnL | Best tested setting | Best PnL | Δ joint6 | Wins | Penalty | Max fold DD | Advancing settings |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [flow](../r3-20261108-005942z-feature-flow/README.md) | 166935 | window-long | 168059 | +2469 | 5/5 | 500 | 6358 | 0 |
+| [touch](../r3-20261108-005942z-feature-touch/README.md) | 168388 | window-long | 168419 | +2829 | 4/5 | 500 | 5931 | 0 |
+| [depth](../r3-20261108-005942z-feature-depth/README.md) | 167382 | response-more | 168090 | +2500 | 2/5 | 500 | 6598 | 0 |
+| [microprice](../r3-20261108-005942z-feature-microprice/README.md) | 168392 | entry-strict | 168647 | +3057 | 4/5 | 500 | 6568 | 0 |
+| [ofi](../r3-20261108-005942z-feature-ofi/README.md) | 168004 | entry-loose | 168122 | +2532 | 5/5 | 450 | 6497 | 0 |
+| [momentum](../r3-20261108-005942z-feature-momentum/README.md) | 166336 | exit-slow | 168724 | +3134 | 5/5 | 550 | 6488 | 0 |
+| [age](../r3-20261108-005942z-feature-age/README.md) | 167336 | response-more | 167581 | +1991 | 4/5 | 500 | 6598 | 0 |
+| [burst](../r3-20261108-005942z-feature-burst/README.md) | 165577 | exit-slow | 165634 | +44 | 2/5 | 500 | 6598 | 0 |
+| [spread](../r3-20261108-005942z-feature-spread/README.md) | 154216 | response-less | 165590 | +0 | 0/5 | 500 | 6598 | 0 |
+
+The center and paired one-factor changes are the measured mechanisms. A best setting at a tested boundary does not establish an optimum, and independently helpful settings must not be silently stacked. Advance flags apply the original 2%/three-wins/risk/control screen; they are a work filter. This study adds 90 development trials to earlier exposure, so ranking maxima is especially susceptible to selection and concentration effects. No validation/test, final confirmation, private evaluation or submission was opened.
+
 
 | UTC | Member / model / effort | Attempt | Outcome |
 | --- | --- | --- | --- |
 | 2026-11-08T01:03:23.823669+00:00 | LufyCZ / gpt-6.1-sol / xhigh | Registered 92-evaluation one-factor plan | Not run |
+
+Preflight: a new --no-checkout worktree initially had no populated index; a failed setup command created an empty-tree checkpoint on this isolated branch. The parent tree was restored in a following commit before any measurements; main was unaffected and history was preserved. A hand-calculated microprice fixture was corrected from 0.5 to 0.375 for its two-event mean, before source/configuration freezing.
+
+Operational checkpoint: shared free disk space dropped below the runner guard during flow cases. All completed central records were retained, including cases whose futures finished after the orchestration exception. Resume discovers only exact frozen configs from their canonical requests; no settings changed. Rebuildable, unhashed native .so copies are removed after each completed run to bound scratch storage; hashed sources/results remain intact. The guard is 100 MB before a new case, and every started future is retained before reporting an operational failure.
+
+A second storage guard paused the study after three full families and four microprice cases, before starting the remaining six settings. The user freed space (~4 GB available) and the identical frozen plan resumed, retaining 36 completed configurations with no economic reruns or parameter changes.
+
+## What the one-factor changes established
+
+- **Flow:** 200ms gained 2,469 (five paired wins), 100ms 1,345, 50ms −142. Changing .7 entry to .5/.9 moved PnL much less. Preserve existing queues: pure-opening quote pulls lost 3,242 and raised penalty from 500 to 550.
+- **Touch imbalance:** 40ms gained 2,829, 20ms 2,798 and 10ms 2,221. Loose .5 entry lost 427; .7/.9 were better. Standard opening caps beat half-strength and existing-quote pulls. The 40ms setting has four paired wins and lowers maximum sampled fold DD from 6,598 to 5,931.
+- **Visible depth imbalance:** best raw gain 2,500 uses stronger pure-opening pulls, but wins only two folds. Several equal aggregate PnLs still have different ordered execution streams. It is weaker evidence than the headline suggests.
+- **Microprice offset:** tightening event-mean entry from .35 to .5 ticks gained another 255, reaching +3,057 (four wins; penalty 500, DD 6,568). Loosening to .25 lost 444 overall. This is a risk-compliant tested point, below the 2% gain floor.
+- **OFI:** all forward settings were positive against joint6, but reversal gained 2,936 versus at most 2,532 forward. This does not support the assumed directional interpretation in this policy. Keep the control visible.
+- **Momentum:** waiting for a small opposite move (exit −.25 ticks) instead of exiting at flat 100ms momentum gained +3,134, versus +746 center. It also raises penalty to 550, failing the risk screen. Entry .25 versus .5 and exit .25 versus 0 have identical action/private streams; half-tick price resolution makes those particular boundaries redundant.
+- **Quote age:** center gained 1,746; stronger pure-opening pulls 1,991. A 40ms window and a fast .5 recovery performed worse than the center. The direction control lost 316. Gains remain modest.
+- **Bursts:** the best gain was 44, with only two positive paired folds. More persistent/broader gating mostly lost money. No useful incremental quote-cap result was demonstrated.
+- **Spread:** forcing one/two ticks of improvement on the event-mean wide-spread condition lost 10,555–17,126 across all eight nonzero-improvement settings. Zero improvement reproduces original actions/private events. The 2s-late control gained 1,873, so this is a failure of the tested conditional price response, not proof that every quote-improvement policy fails.
+
+Practical shortlist for further independent questions: flow at 200ms for consistency, touch imbalance at 40ms for the tested risk/PnL tradeoff, and microprice entry .5 ticks for the largest risk-compliant raw gain. These are uncombined, development-selected settings. **No candidate passed the fixed screen, no active strategy was changed, and no holdout was opened.** The full results are retained rather than relabeled as a successful optimization.
+
+### Reproduce and reuse
+
+`check.py` runs fixture/constructor checks; `check.py <existing feature pack>` repeats the causal full-stream parity check. `run_study.py` reads exact completed frozen records before launching missing cases; after completion it reuses all 92 outcomes. `summarize.py` regenerates the machine-readable sensitivity table, per-feature reports and a local offline chart at `data/tape_toolbox/feature-sensitivity-v1/sensitivity.html`. Replay changed sources or a new engine only through newly registered configs and a matched baseline. The pure-standard-library [feature recorder](feature_state.py) is byte-embedded in [the standalone strategy](strategy.py); `check.py` verifies their identity.
+
+### Final checkpoint
+
+| UTC | Member / model / effort | Attempt | Outcome |
+| --- | --- | --- | --- |
+| 2026-11-08 01:34 UTC | LufyCZ / gpt-6.1-sol / xhigh | Completed all 92 frozen configs / 460 folds; compared every setting against the same parent and its family control | All below gain/risk/control screen; retain sensitivity findings and archive fixed grids |

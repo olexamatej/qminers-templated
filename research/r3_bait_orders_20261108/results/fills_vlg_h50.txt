@@ -1,0 +1,9 @@
+                                                               fills    lots  tk/lot@0.0s  tk/lot@0.005s  tk/lot@0.05s  tk/lot@0.25s  tk/lot@1.0s  tk/lot@5.0s  tk/lot@30.0s  pnl@1.0s  pnl@30.0s
+cls                                                                                                                                                                                              
+A0 maker never filled without us                                2282   79446       -0.518         -0.520        -0.418         0.266        0.598        1.051         1.726   47470.0   137099.5
+A1 maker filled without us too                                  3302  221871       -0.497         -0.493        -0.410         0.239        0.916        1.006         0.295  203213.5    65470.0
+P0 hidden: taker trades nothing without us (IOC)                  82    5367        0.925          0.933         0.962         2.745        3.725        2.457         4.628   19989.5    24840.0
+P0 hidden: taker trades nothing without us (LIMIT would rest)     21     648       -1.275         -1.430       -25.365       -26.805      -28.350      -27.620       -27.458  -18370.5   -17793.0
+P2 displaced: taker volume unchanged, we stood in front         4007  282000        0.397          0.385         0.361         0.275        0.162        0.077         0.420   45602.5   118354.5
+
+all user lots 589332  passive 288015  aggressive 301317

@@ -1,0 +1,11 @@
+{
+  "artifacts": [],
+  "candidate": "r3-inventory-release-release1-v2",
+  "dataset": "1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15",
+  "hypothesis_revision": "r3-20261108-012300z-inventory-release-r1",
+  "params": {
+    "RELEASE_AFTER_US": 1000000
+  },
+  "seed": 0,
+  "strategy": "experiments/r3-20261108-012300z-inventory-release/strategy.py"
+}

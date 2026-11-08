@@ -1,0 +1,13 @@
+{
+  "candidate": "r3-stale-passive-exit-ioc",
+  "hypothesis_revision": "r3-20261108-013500z-stale-passive-exit-r1",
+  "dataset": "1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15",
+  "strategy": "experiments/r3-20261108-013500z-stale-passive-exit/baseline.py",
+  "params": {
+    "CB_ISOLATED": 1
+  },
+  "seed": 0,
+  "artifacts": [
+    "experiment_tools/execution_metrics.py"
+  ]
+}

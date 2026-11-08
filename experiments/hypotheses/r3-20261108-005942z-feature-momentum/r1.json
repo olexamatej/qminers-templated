@@ -1,0 +1,14 @@
+{
+  "based_on_runs": [
+    "20261108T004538745514Z-085af8d52af4",
+    "20261108T004710779212Z-1779a2c3ec4e"
+  ],
+  "change_reason": null,
+  "claim": "A single momentum condition has an execution response that can be improved by changing one observable scale, boundary or response strength while preserving the exact joint6 parent.",
+  "created_utc": "2026-11-08T01:03:23.823669+00:00",
+  "id": "r3-20261108-005942z-feature-momentum",
+  "parent": null,
+  "rationale": "Midpoint change from the last valid observation at/before now-window, in ticks. No feature stacking; response rules fixed before measurement.",
+  "revision": 1,
+  "success_criterion": "Development advance: >=2% net gain vs newly replayed joint6, >=3/5 paired wins, no higher aggregate penalty or maximum sampled fold drawdown, and higher aggregate PnL than the feature control. Report all ten settings and all prior exposure; no automatic promotion."
+}

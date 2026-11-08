@@ -65,6 +65,7 @@ class HybridTakeReplace(BaseStrategy):
     FV_WEIGHT = 0.5
     FV_FILTER = True
     FV_COEF = (0.4193079484219739, 0.34333490820019996, 0.24374383622663864, 0.36231412149540165)
+    CLOSE_ONLY_IMPROVE = False
     MAX_POS = 100
     ORDER_SIZE = 200
     MAX_ORDERS = 5
@@ -191,8 +192,9 @@ class HybridTakeReplace(BaseStrategy):
     VT_SLIP = None            # volatile-state take limit this many ticks through the touch (None = TAKE_SLIP)
     VT_PRED2 = False          # volatile state: take on the second forecast (COEF2/INTERCEPT2) instead of pred
 
-    def __init__(self):
+    def __init__(self, CLOSE_ONLY_IMPROVE=False):
         super().__init__()
+        self.CLOSE_ONLY_IMPROVE = CLOSE_ONLY_IMPROVE
         self.fv_maxid = -1
         self.fv_mid = 0.0
         self.fv_b = self.fv_a = 0
@@ -596,6 +598,11 @@ class HybridTakeReplace(BaseStrategy):
                 buy = b1
             if sell and sell < a1 and -pred < self.IMP_TH:
                 sell = a1
+        if self.CLOSE_ONLY_IMPROVE and spread > 1:
+            if buy > b1 and self.inv >= 0 and pred < self.PULL_TH:
+                buy = b1
+            if sell and sell < a1 and self.inv <= 0 and -pred < self.PULL_TH:
+                sell = a1
         mp = self.MAX_POS
         if self.FLIP:
             h = self.LIM_HYST
@@ -970,6 +977,10 @@ class HybridTakeReplace(BaseStrategy):
         active = 0
         expo = 0
         lim = self.lim[0] if sign > 0 else self.lim[1]
+        forecast = self.pred + (self.fv_signal if self.FV_MODE & 2 else 0.0)
+        closing = self.CLOSE_ONLY_IMPROVE and sign * (target - touch) > 0 and sign * forecast < self.PULL_TH
+        if closing:
+            lim = min(lim, 0)
         over = sign * self.inv >= lim
         for oid, o in self.orders.items():
             if o[0] != sign:
@@ -978,17 +989,17 @@ class HybridTakeReplace(BaseStrategy):
                 expo += o[2]
                 continue
             if o[3] == 2:
-                if not self.OVERSUB:
+                if not self.OVERSUB or closing:
                     expo += o[2]
                 continue
-            if target and lo <= o[1] <= hi and not over:
+            if target and lo <= o[1] <= hi and not over and (not closing or expo + o[2] <= lim - sign * self.inv):
                 active += 1
                 expo += o[2]
                 continue
             self.cancel_order(oid)
             o[3] = 2
             self.n_cancel += 1
-            if not self.OVERSUB:
+            if not self.OVERSUB or closing:
                 expo += o[2]
         if not target or active >= self.MAX_ORDERS:
             return

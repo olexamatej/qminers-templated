@@ -1,0 +1,6 @@
+calm (no C003 passive fills in 3 s before): n=15  C003 with/against 15/0   noimp with/against 15/0
+heavy (>=300 C003 passive lots in 3 s before): n=10  C003 with/against 4/6   noimp with/against 5/5
+other: n=1  C003 with/against 1/0   noimp with/against 1/0
+Fisher exact, C003 with/against, calm vs heavy: [[15, 0], [4, 6]] p=0.0012
+jumps where the two positions differ: 6; noimp better 4, C003 better 2; sign test p=0.69
+position-based delta (noimp - C003): all +9218, without the 2617 s jump -9982
