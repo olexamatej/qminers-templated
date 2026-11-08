@@ -16,16 +16,40 @@ ENV=dict(os.environ,QMINERS_FOLD_JOBS='2',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREA
 
 def completed():
     found={}
-    for line in LEDGER.read_text().splitlines() if LEDGER.exists() else []:
-        record=json.loads(line)
-        out=json.loads((ROOT/'experiments/runs'/record['run']/'outcome.json').read_text())
+    recorded={json.loads(line)['run'] for line in LEDGER.read_text().splitlines()} if LEDGER.exists() else set()
+    for request_file in sorted((ROOT/'experiments/runs').glob('*/request.json')):
+        request=json.loads(request_file.read_text())
+        if not request['hypothesis']['id'].startswith('r3-20261108-005942z-feature-'):
+            continue
+        output=request_file.parent/'outcome.json'
+        if not output.exists():
+            continue
+        out=json.loads(output.read_text())
+        candidate=request['candidate']['candidate']
+        expected=json.loads((ROOT/'experiments/configs'/f'{candidate}.json').read_text())
+        assert request['candidate']==expected
+        run=request_file.parent.name
+        if run not in recorded:
+            save(dict(candidate=candidate,run=run))
+            recorded.add(run)
         if out['status']=='completed':
-            found[record['candidate']]=record['run']
+            cleanup_binary_copies(run)
+            found[candidate]=run
     return found
 
 
+def cleanup_binary_copies(run):
+    directory=ROOT/'experiments/runs'/run
+    request=json.loads((directory/'request.json').read_text())
+    sources=request['candidate']['source_sha256']
+    assert 'build_native.py' in sources
+    for binary in (directory/'source/simulator').glob('*.so'):
+        assert str(binary.relative_to(directory/'source')) not in sources
+        binary.unlink()
+
+
 def run_one(candidate):
-    if shutil.disk_usage(ROOT).free<150_000_000:
+    if shutil.disk_usage(ROOT).free<100_000_000:
         raise RuntimeError('Insufficient free storage before new candidate; existing records retained')
     command=[sys.executable,str(ROOT/'experiment.py'),'run','--config',str(ROOT/'experiments/configs'/f'{candidate}.json'),
              '--fit','fixed','--model-available-us','1','--observe-execution']
@@ -35,6 +59,8 @@ def run_one(candidate):
     except ValueError:
         raise RuntimeError(f'{candidate}: CLI failed before receipt: {result.stderr[-2000:]}')
     record=dict(candidate=candidate,run=receipt['run'])
+    if receipt['outcome']['status']=='completed':
+        cleanup_binary_copies(receipt['run'])
     return record,receipt['outcome']
 
 
@@ -51,7 +77,12 @@ def evaluate(candidates,workers=4):
     with ThreadPoolExecutor(max_workers=workers) as pool:
         futures={pool.submit(run_one,c):c for c in todo}
         for future in as_completed(futures):
-            record,outcome=future.result()
+            try:
+                record,outcome=future.result()
+            except RuntimeError as error:
+                failures.append(dict(candidate=futures[future], error=str(error)))
+                print(json.dumps({'operational_failure':failures[-1]}),flush=True)
+                continue
             save(record)
             if outcome['status']!='completed':
                 failures.append(record)
