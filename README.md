@@ -36,6 +36,10 @@ The current input is the Round 3 public tape `data/round3.csv.gz` (2,412,805 eve
 
 ## Generating event tapes and training snapshots
 
+For causal event features, compact agent-readable cases and explicit pattern
+entry/recovery/timeout rules, use the [tape toolbox](tools/tape_toolbox.md).
+It complements the one-second quant overview and keeps future outcomes separate.
+
 For simulator-ready execution stress tapes, run:
 
 ```bash
