@@ -112,6 +112,9 @@ The API binds loopback only; the tunnel URL appears in `tunnel.log`, and the gen
 32-byte hex secret is in the owner-only `secret` file. The tunnel and service
 terminate with the Slurm allocation (ingress checks every 30 seconds).
 Stop early with `scancel JOB_ID`. A tunnel restart creates a new public hostname.
+Scheduler polling has a ten-second timeout. Transient scheduler errors retain
+ingress and retry; only a successful status query confirming the allocation is
+no longer running or completing shuts it down.
 
 Bubblewrap is required and must support user namespaces. Upload subprocesses get
 an isolated process/filesystem/network namespace: read-only system tools, Python
