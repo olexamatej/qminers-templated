@@ -44,7 +44,7 @@ Před srovnáváním použij `experiment.py compare`: různé limity pozice, vel
 
 ## Která data smíme použít
 
-Aktuální data jsou **Round 2** (`data/round2.csv.gz`, 100 minut) s pevným rozdělením:
+Aktuální data jsou **Round 3** (`data/round3.csv.gz`, 100 minut) s pevným rozdělením:
 
 | Část | Čas v záznamu | Použití |
 | --- | --- | --- |
@@ -52,9 +52,11 @@ Aktuální data jsou **Round 2** (`data/round2.csv.gz`, 100 minut) s pevným roz
 | Ověřovací | 3 600 až 4 800 s | Ověření vybrané varianty podle pravidel |
 | Testovací | od 4 800 s | Rezervováno pro závěrečné vyhodnocení |
 
-**Aktualizace 18:43 UTC:** uživatelem výslovně vyžádané [souvislé replaye HB5, V a G přes celý Round 2](r2-20261107-183000z-top-three/README.md#full-round-2-outcome-2026-11-07-1843-utc) jsou dokončené. Celá páska včetně původního testu je nyní prozkoumaná vývojová evidence; původní rozdělení a manifest zachováváme, žádná část již není neviděný holdout. Původní pravidlo před tímto otevřením: dokud je test uzavřený, nespouštět cenovou analýzu ani strategii přes celý soubor. Podrobnosti jsou v [pravidlech rozdělení dat](ROUND2_SPLITS.cs.md) a [manifestu aktuálního datasetu](datasets/88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4.json).
+Dokud je test uzavřený, nespouštěj cenovou analýzu ani strategii přes celý soubor. Podrobnosti jsou v [pravidlech rozdělení dat](ROUND3_SPLITS.cs.md) a [manifestu aktuálního datasetu](datasets/1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15.json). Kandidáty z Round 2 (včetně koeficientů fitovaných na Round 2) znovu změř na Round 3 train.
 
-**Round 1 je archivovaný** (`data/archive/round1_ARCHIVED_DO_NOT_USE.csv.gz`, [pravidla](ROUND1_SPLITS.cs.md)). Experimenty `r1-*` níže jsou historie na této pásce; jejich cesta `data/round1.csv` znamená archiv. Nový výzkum na něm nedělej, závěry z Round 1 ověř na Round 2 train. Starší dataset `dd4e00…` sloužil k vývoji a není to žádné kolo.
+**Round 2 je archivovaný** (`data/archive/round2_ARCHIVED_DO_NOT_USE.csv.gz`, [pravidla](ROUND2_SPLITS.cs.md)). Experimenty `r2-*` níže jsou historie na této pásce; jejich cesta `data/round2.csv` znamená archiv. Nový výzkum na něm nedělej. **Aktualizace 18:43 UTC:** uživatelem výslovně vyžádané [souvislé replaye HB5, V a G přes celý Round 2](r2-20261107-183000z-top-three/README.md#full-round-2-outcome-2026-11-07-1843-utc) jsou dokončené. Celá páska včetně původního testu je nyní prozkoumaná vývojová evidence; původní rozdělení a manifest zachováváme, žádná část již není neviděný holdout. Původní pravidlo před tímto otevřením: dokud je test uzavřený, nespouštět cenovou analýzu ani strategii přes celý soubor. Podrobnosti jsou v [pravidlech Round 2](ROUND2_SPLITS.cs.md) a [manifestu Round 2](datasets/88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4.json).
+
+**Round 1 je archivovaný** (`data/archive/round1_ARCHIVED_DO_NOT_USE.csv.gz`, [pravidla](ROUND1_SPLITS.cs.md)). Experimenty `r1-*` níže jsou historie na této pásce; jejich cesta `data/round1.csv` znamená archiv. Nový výzkum na něm nedělej, závěry z Round 1 ověř na Round 3 train. Starší dataset `dd4e00…` sloužil k vývoji a není to žádné kolo.
 
 **Upozornění na otevřenou rezervu Round 1:** pokus [queue-mm](r1-20261107-130600z-queue-mm/README.md) vznikl mimo tento workflow. Spustil své varianty, původní i současný `InventoryMarketMaker` a no-trade na ověřovací i testovací části Round 1 a čtyřikrát přes celý soubor (12:31–13:00 UTC, mimo runner). Pro tyto strategie test už není neviděný. Podrobný seznam běhů je v reportu.
 

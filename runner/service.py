@@ -1,4 +1,4 @@
-"""Temporary, secret-URL upload service for the existing Round 2 evaluator."""
+"""Temporary, secret-URL upload service for the existing Round 3 evaluator."""
 import argparse
 import ast
 import hmac
@@ -14,7 +14,7 @@ import sys
 import threading
 import uuid
 
-DATASET = '88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4'
+DATASET = '1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15'
 MAX_UPLOAD = 1024 * 1024
 
 
@@ -25,7 +25,7 @@ def evaluate(root):
     meta = json.loads((root / 'upload.json').read_text())
     store.add_hypothesis(dict(id='upload', revision=1, claim=meta['hypothesis'],
                              rationale='User supplied policy; infrastructure makes no improvement claim.',
-                             success_criterion='Complete all five locked Round 2 train folds.'))
+                             success_criterion='Complete all five locked Round 3 train folds.'))
     store.add_candidate(dict(candidate='upload', hypothesis_revision='upload-r1',
                              dataset=DATASET, strategy='strategy.py'))
     command = [sys.executable, 'experiment.py', 'run', '--config', 'experiments/configs/upload.json',

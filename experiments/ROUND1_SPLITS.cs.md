@@ -1,6 +1,6 @@
 # Round 1: zamknuté časové splity
 
-> **Archivováno 7. 11. 2026 při importu Round 2.** Soubor je nyní `data/archive/round1_ARCHIVED_DO_NOT_USE.csv.gz` (stejné bajty a hash); níže uváděná cesta `data/round1.csv.gz` znamená tento archiv. Pro nový výzkum používej [Round 2](ROUND2_SPLITS.cs.md).
+> **Archivováno 7. 11. 2026 při importu Round 2.** Soubor je nyní `data/archive/round1_ARCHIVED_DO_NOT_USE.csv.gz` (stejné bajty a hash); níže uváděná cesta `data/round1.csv.gz` znamená tento archiv. Pro nový výzkum používej [Round 3](ROUND3_SPLITS.cs.md).
 
 Zamknuto 7. 11. 2026 před ekonomickou analýzou tohoto souboru v tomto workflow. Autoritativní je neměnný [dataset manifest](datasets/362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940.json).
 
