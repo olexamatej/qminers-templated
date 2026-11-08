@@ -1,0 +1,14 @@
+{
+  "root": "/home/dev/.t3/worktrees/qminers-templated/r3-sprint",
+  "branch": "r3/sprint-20261108",
+  "head": "ed44f963752dbf816e5c762b00c420443829400b",
+  "baseline": "sprint/lane2/both-w0.5-f1.py",
+  "baseline_sha256": "2fe9d821f94c0dbb29c629e8aeb227641a8e3e56a0d647f1578e5b4dbbdfc9ec",
+  "data": "data/round3_train.csv",
+  "train_sha256": "792f2dbfaadc1cf05e97d3177f6fa69f7085fbc18ef170d5c91adfca31bd42f4",
+  "attribution": {
+    "member": "Dominik Huml",
+    "model": "gpt-6.1-sol",
+    "effort": "high"
+  }
+}
