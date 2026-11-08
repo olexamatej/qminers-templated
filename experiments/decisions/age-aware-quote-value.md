@@ -164,3 +164,37 @@ and separately authorized frozen-candidate confirmation on new data. If the sign
 adds no value after those controls, reject the generic trading response while
 retaining useful diagnostics. Recheck quote-ID semantics, visible-depth treatment
 and timing on a new round/feed. None of this authorizes opening additional data.
+
+
+## Combined-account follow-up: current-best C006, 2026-11-08
+
+The [matched integration experiment](../r3-20261108-021500z-c006-stale-overlay/README.md)
+now tests the previously proposed spare-capacity interface against C006 itself.
+Keep the observation/accounting pattern, **do not enable its trading overlay by default**:
+C006 earns 221017.56, aged timed integration 221127.56 (**+110 / +0.0498%**),
+and parent-exit-only integration 221380.56 (**+363 / +0.1642%**). Both win 3/5
+paired train folds; penalty 665.44 and sampled DD 9212 remain unchanged. Primary
+fails its predeclared 2% gain gate. Mirrored integration earns 181137.56 (-39880),
+so correct signal direction matters without establishing useful incremental alpha.
+
+The primary fills 1079 stale-entry lots: 806 reduce pre-existing opposite inventory,
+273 open stale inventory. Parent fills close 191 of those opening lots; timeout
+IOCs close 82. All stale packet ledgers end flat; base account inventory remains.
+Shared fills are booked once. Pending parent closes, including cancel-in-flight,
+reserve inventory before the timeout may submit another close. This is a concrete
+implementation of the worked account reconciliation above, not a sum of two PnLs.
+
+45245 of 47826 signal callbacks hit the spare-capacity constraint (repeated
+callbacks, not independent opportunities). Filled stale entries still average
++0.6057 tick/lot 1s midpoint markout, yet account gain is negligible. This supports
+testing marginal account contribution before porting a profitable standalone
+signal. It does not prove alpha overlap is the sole cause, nor that a fixed
+reservation helps; the prior reservation experiment is counterevidence.
+
+Evidence is five native expanding train folds, initial fraction .375, same frozen
+25-lot/100ms-age/100ms-history/1s-exit values, unchanged C006 weights and exact
+disabled metrics/curve/action/private parity. The report and summary preserve
+sources, controls, rejected gate and full run links. This adds no validation or
+private scoring confirmation. Reconsider trading only for a distinct allocation
+or selection mechanism with a new fixed budget and matched baseline; reuse the
+causal observer, purpose tags and shared-account reconciliation now.
