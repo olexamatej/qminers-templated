@@ -108,3 +108,17 @@ By contrast, a plain OLS model of the 3 s return shows a small positive incremen
 2. The transferable piece (clean-burst continuation, gated on spread = 1) is real but already exploited by C003.
    Check this first when designing a new parent (`incumbent_at_triggers.py`).
 3. Do not "hold through the move" against a strategy's own reversal takes: most bursts are not jumps.
+
+## Follow-up: structural screens (2026-11-08, train only)
+
+| Idea | Script | Result |
+| --- | --- | --- |
+| Capture non-crossing IOCs priced inside the spread (tape does not react to us) | [ioc_capture.py](ioc_capture.py) | Rare (538 on train, 77k lots). Edge about +0.9 at 100 ms, about 0 at 1 s, mixed at 5 s. Improving to meet *crossing* IOCs costs −3 ticks/lot at 1 s. Dead. |
+| Deep resting orders that only sweeps reach (resting qty is penalty-free) | [deep_sweep.py](deep_sweep.py) | −2 to −4 ticks/lot at 1 s for depths 1–6 in both halves. Sweeps reaching depth are informed. Dead. |
+| Public jump precursors | [jump_precursors.py](jump_precursors.py) | One-sided thin visible depth: 5.4× lift for a ≥6-tick move within 1 s (A and B). Flickering big orders and ID gaps are weaker. |
+| Is that depth information new to C003? | [depth_incremental.py](depth_incremental.py) | No. Partial IC after C003's forecast is negative in all 6 windows: C003 already over-weights depth through its queue-imbalance terms. |
+| Residual information C003 lacks | [residual_screen.py](residual_screen.py), [residual_fit_final.py](residual_fit_final.py) | Consistent: C003 over-reacts to 1 s flow, follows 100 ms flow too little, and lacks 10–120 s reversion. The correction raises IC in all 6 windows, but the walk-forward loses −23.5k (t −3.22) through extra takes; see [experiment](../../experiments/r3-20261108-043000z-c003-residual-forecast/README.md). |
+| Volatile-mode timing | (inline) | C003 is already gated at 94.5% of clean bursts; the oracle's ±100 carry is 409k in gated time vs 152k in calm time. |
+
+Lesson: on Round 3 the binding constraint is how C003 turns a forecast into IOC takes at fixed thresholds,
+not forecast quality. Any forecast change alters take counts and must keep execution cost constant.
