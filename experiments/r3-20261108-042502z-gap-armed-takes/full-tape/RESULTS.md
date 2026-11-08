@@ -23,3 +23,7 @@ Observations:
 - Unseen Δ is +3.6 % of C003's unseen PnL, smaller than the +9.0 % train walk-forward gain. Part of the train gain was selection (the window was chosen on all of train) and jump concentration.
 
 **Decision (by the preregistered rule): not confirmed. Archive as an effect resolved only on train.** The unseen evidence is directionally consistent and the downside appears small, but it does not reach the bar. Any adoption despite that is a team decision outside this rule. Validation and test have now been used for this comparison, so they cannot confirm a retuned version.
+
+## Arena submission
+
+On 2026-11-08, shortly before the 05:00 UTC Round 3 close, the user (LufyCZ) submitted [ga100_frozen.py](ga100_frozen.py) (SHA-256 `e7bd15e0dbf0dfbd258abddc873c6d1984d11d8151845ac6107f05e0b4892005`) with `submit_strategy.py` from their own terminal, on their explicit decision and after these results. No receipt is stored here, and the evaluation outcome and final selection were not checked from this session. Per the dashboard info, the latest successful submission becomes the default final unless another is selected.
