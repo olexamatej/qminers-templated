@@ -1,0 +1,13 @@
+{
+  "based_on_runs": [
+    "20261108T043535009620Z-774ef3edce7c"
+  ],
+  "change_reason": null,
+  "claim": "Nonlinear interactions between multilevel public book state and the parent forecast supply incremental one-second direction that survives costs and native policy evaluation.",
+  "created_utc": "2026-11-08T05:33:19.462777+00:00",
+  "id": "r3-20261108-053300z-book-state-trees",
+  "parent": null,
+  "rationale": "Fit one fixed small histogram gradient-boosted residual model on the initial prefix, using current depth/count imbalances at 0/1/3/7/19 ticks plus gap and concentration features. Compare a same-recipe model restricted to existing forecast/flow/volatility inputs. Add a bounded residual only to the take score; preserve quote and account machinery.",
+  "revision": 1,
+  "success_criterion": "Development screen fixed before measurement: {'min_gain_pct': 2.0, 'min_gain': 0.0, 'min_wins': None, 'max_penalty': None, 'max_drawdown': None, 'min_t': 2.0}; unset risk budgets use baseline values; paired block t >= min_t; unset min_wins adds no fold gate. No automatic promotion; disabled/control parity required."
+}

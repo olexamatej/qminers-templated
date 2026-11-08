@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/lufy/hackathons/qminers/qminers-templated/experiments/r3-20261108-052500z-forecast-transport/observe.py", line 70, in <module>
+    main()
+    ~~~~^^
+  File "/home/lufy/hackathons/qminers/qminers-templated/experiments/r3-20261108-052500z-forecast-transport/observe.py", line 28, in main
+    strategy=load_strategy_from_file(HERE/'observer_source.py', {'RT_MODE':1})
+TypeError: load_strategy_from_file() takes 1 positional argument but 2 were given

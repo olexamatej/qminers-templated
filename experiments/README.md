@@ -264,6 +264,9 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [r3-20261108-050700z-sweep-geometry](r3-20261108-050700z-sweep-geometry/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [r3-20261108-051000z-parent-take-retry](r3-20261108-051000z-parent-take-retry/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · high | 3 |
 | [r3-20261108-051500z-book-aware-sweep](r3-20261108-051500z-book-aware-sweep/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 4 |
+| [r3-20261108-052100z-liquidity-elasticity](r3-20261108-052100z-liquidity-elasticity/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [r3-20261108-052500z-forecast-transport](r3-20261108-052500z-forecast-transport/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [r3-20261108-053300z-book-state-trees](r3-20261108-053300z-book-state-trees/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [provenance bridge](upload/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 1 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->
