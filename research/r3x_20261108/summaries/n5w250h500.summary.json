@@ -1,0 +1,24 @@
+{
+ "name": "n5w250h500",
+ "train": 341238.56,
+ "d_train": 0.0,
+ "d_h1": 0.0,
+ "d_h2": 0.0,
+ "val": 103662.0,
+ "d_val": 170.0,
+ "wf": 221017.56,
+ "d_wf": 0.0,
+ "folds_won": 0,
+ "folds": [
+  27643.53,
+  44552.0,
+  74093.0,
+  28172.03,
+  46557.0
+ ],
+ "t60": 1.0,
+ "penalty_train_val": 765.44,
+ "verdict": "FAIL",
+ "sha256": "d94a1d938deb7c51f20dc81e6d79105fe237d5890c591d87e92ba6bb1a3b9c88",
+ "cand": "/tmp/qm-paired/b3/n5w250h500.py"
+}
