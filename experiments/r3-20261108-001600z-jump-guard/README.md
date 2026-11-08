@@ -94,6 +94,39 @@ Proposed, not yet verified.
   - Alarms during non-jump bursts cost fills.
   - Own quotes shifting the 20-tick window can hide some market inserts. The window is relative to the best order, which may be ours.
 
+## Revision 1 — 2026-11-08 00:25 UTC, before any measurement under this ID
+
+A concurrent session registered [r3-20261108-001500z-id-gap-jump](../r3-20261108-001500z-id-gap-jump/README.md) one minute earlier.
+
+- Same parent, same baseline run, same mechanism.
+- Its d1/d2 variants are the defensive guard of Phase B above, and its x-variants test the large-position version.
+- It also measured that non-crossing market IOCs consume IDs at about 32/min on R3 train, a rate I reproduced (`research/jump_tell_20261108/results/r3_train_gap_classes.txt`). The plain alarm is therefore about 1.5% precise.
+
+**Phase B is withdrawn**; no C000–C003 runs will be made under this ID. **Phase A is re-scoped** to the bottleneck both experiments share: separating hidden deep inserts from non-crossing IOCs with causal observables.
+
+**Units and labels**
+
+- **Detection timing:** replay R3 train `[0, 3600)` s market-only. A gap is detected at the callback of the next market insert the strategy observes, either as a visible order or as a trade taker ID.
+- **Label D:** the detected gap contains ≥1 deep (≥20-tick) insert.
+- **Label J:** |mid(t+300 ms) − mid(t)| ≥ 10 ticks after detection.
+
+**Features, fixed now**
+
+| Feature | Definition |
+| --- | --- |
+| F1 | Unexplained IDs in the trailing 30 ms ≥ 1, 2 or 3 |
+| F2 | A market trade in the 5 ms before detection, or none |
+| F3 | Confirmation within 10 ms after detection: the visible best bid falls ≥2 ticks, the best ask rises ≥2 ticks, or a side's best level empties. This costs 10 ms of lead. |
+| F4 | Spread at detection ≥ 3 ticks |
+
+**Evaluation**
+
+- Report every single feature and the F1×F3 combinations.
+- Show `[0, 1350)` s and `[1350, 3600)` s separately.
+- **Pass:** a rule must reach, on `[1350, 3600)`, J-precision ≥ 30% and coverage ≥ 50% of D events, at ≤ 2 alarms/min.
+- Labels use future mids by construction (descriptive only). No strategy PnL.
+- Positives are few (about 29 D events in all of train), so any pass is weak evidence and needs a later economic test.
+
 ## 3. Results after running
 
 Not run.
@@ -103,3 +136,4 @@ Not run.
 | UTC / run / commit | Member / model / effort | Attempt | Outcome |
 | --- | --- | --- | --- |
 | 2026-11-08 00:16 / registration | LufyCZ / claude-opus-5-5 / xhigh | Draft via `experiment.py idea` from the baseline run; fixed Phase A/B protocol and budget | not run |
+| 2026-11-08 00:25 / revision 1 | LufyCZ / claude-opus-5-5 / xhigh | Withdrew Phase B (duplicate of id-gap-jump d1/d2); re-scoped Phase A to alarm discrimination with fixed features and pass rule | not run |

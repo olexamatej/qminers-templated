@@ -52,6 +52,6 @@ The scripts were run ad hoc from a scratch directory and are kept verbatim. Thei
 
 Not established here:
 
-- The false-alarm rate of a strategy-side ID-gap detector, given that non-crossing IOCs also skip IDs.
+- How to separate hidden inserts from non-crossing IOCs. The rate itself was checked afterwards on R3 train: 32.3 non-trading IOC IDs and 0.5 hidden inserts per minute, so a plain gap alarm is ~1.5% precise; ≥3 unexplained IDs within 30 ms gives ~23%, covering 10/29 (`results/r3_train_gap_classes.txt`).
 - Any trading PnL.
 - Delfini's actual mechanism.

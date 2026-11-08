@@ -1,7 +1,7 @@
 # For future strategies — lessons from the Round 2 winner (Delfini)
 
 Written 2026-11-08 after Round 2. Evidence and scripts: [research/jump_tell_20261108](../research/jump_tell_20261108/README.md).
-Live test of rule 1: [r3-20261108-001600z-jump-guard](r3-20261108-001600z-jump-guard/README.md).
+Live tests of rule 1: [r3-20261108-001500z-id-gap-jump](r3-20261108-001500z-id-gap-jump/README.md) (economics), [r3-20261108-001600z-jump-guard](r3-20261108-001600z-jump-guard/README.md) (alarm discrimination).
 Each item says how strong its evidence is. Re-check them when the engine or round data change.
 
 ## What happened in Round 2
@@ -19,7 +19,7 @@ We have only their 25 s PnL curve, not their code, fills or inventory. The leade
 
 ## Rules every strategy should follow
 
-### 1. Watch for hidden inserts and pull quotes when one appears — **verified signal; trading value under test**
+### 1. Watch for hidden inserts — **the tell is real, but the observable alarm is noisy**
 
 - Market orders inserted ≥20 ticks behind their own side's best are invisible in the 20-tick snapshot. The generator almost only places them when a jump is under way: they are quotes at the new fair value, posted before the stale side is cleared.
 
@@ -28,10 +28,15 @@ We have only their 25 s PnL curve, not their code, fills or inventory. The leade
   | R2 public tape (fully explored) | 29/29 | 10/18 |
   | R3 train only | 30/30 | 8/11 |
 
-- **How to detect:** market order IDs are strictly consecutive in both rounds. Track the highest market ID you have seen, counting both visible orders and `Trade.taker_order_id`.
-  - A later ID that skips numbers means inserts you could not see.
-  - IOCs that neither rest nor trade also skip IDs. Measure this false-alarm source before relying on the detector.
-- **What to do:** cancel resting quotes on both sides and suppress new quotes for a short hold. The direction of the jump is not yet known at that point.
+- **How a strategy sees them:** market order IDs are strictly consecutive in both rounds. Track the highest market ID seen, counting both visible orders and `Trade.taker_order_id`. A later ID that skips numbers means inserts you could not see.
+- **Catch:** market IOCs that neither rest nor trade also skip IDs, and they are far more common.
+  - On R3 train there were 32.3 such IOCs per minute against 0.5 hidden inserts per minute.
+  - A plain "any gap" alarm is therefore only about 1.5% precise.
+  - Requiring ≥3 unexplained IDs within 30 ms raises precision to about 23%, but it then catches only 10 of the 29 hidden inserts.
+- **What to do:** a gap alone is not enough to pull quotes on. Use it only together with a confirmation or a burst filter, and pause briefly. Do not size up on it.
+- **Measurements:**
+  - The trading value of pulling quotes is under test in [r3-20261108-001500z-id-gap-jump](r3-20261108-001500z-id-gap-jump/README.md) (d1/d2).
+  - Better ways to tell real hidden inserts from IOC noise are studied in [r3-20261108-001600z-jump-guard](r3-20261108-001600z-jump-guard/README.md).
 
 ### 2. Never leave stale quotes through a jump — **observed on the tape**
 
