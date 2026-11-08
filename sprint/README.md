@@ -241,3 +241,12 @@ state lives outside that method.
 
 Every exposure limiter helps on R3, the hour with one 360-tick decline and big pre-jump sweeps. Each one loses on R1 and R2.
 The R3 gain is regime-specific, not edge. For R4, keep C003's full quote size.
+
+## Lane K: literature features and Hawkes-kernel flow on C003 (Padias / claude-opus-5-5 / effort unconfirmed)
+
+Online sweep of recent LOB work: book filtration, queue-reactive depletion, Cont OFI and Hawkes order flow. Each idea was
+screened as a residual of C003's own forecast on train. Details and sources are in `research/lit_features_20261108/README.md`.
+Only the fast Hawkes kernel, a signed count of market takers over 20–100 ms, passed: residual corr 0.05/0.08, and
+0.16/0.17 in the volatile regime. In trading (`sprint/laneK`, continuous train, C003 330 084.76) it loses when added to the forecast
+(−2.6k … −93k). Fair-only and take veto are noise (+285, +240). The signal pays where C003 already holds ±100 in its direction.
+Where C003 is opposed and could act, the take edge is −0.27 tick/lot. **Closed.**
