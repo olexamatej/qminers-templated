@@ -29,7 +29,7 @@ own Zx reports. Importing evidence does not promote or submit a strategy.
 
 ## 2. Mechanism and provenance
 
-[Zx1 remote continuation](../r2-20261107-202011z-zx1-baseline-audit/README.md)
+[Zx1 remote continuation](../../archive/round2/experiments/r2-20261107-202011z-zx1-baseline-audit/README.md)
 registered the unchanged HB8/HB5 uploads before execution. HTTP job IDs and failed
 pre-run receipts live there. Successful records are imported intact under
 `experiments/runs/`; this bridge holds no second archive. A pre-run failure without

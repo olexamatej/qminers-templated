@@ -1,5 +1,14 @@
 # Event tapes a tréningové snímky
 
+## Event features and pattern lifecycles
+
+The [tape toolbox](../tools/tape_toolbox.md) builds train-only causal features at
+every public callback, scans explicit entry/recovery/timeout rules, and produces
+compact agent reports and bounded window queries. Start with
+`uv run python -m tools.tape_toolbox build --out-dir data/tape_toolbox/round3-train-v1`.
+See the guide for pressure/spread/repricing examples, feature definitions and
+separate retrospective outcomes. Candidate responses remain hypotheses.
+
 ## Quant parser a prehľad pre agenta
 
 ```bash

@@ -34,7 +34,7 @@ class EvaluationSpec(Record):
     initial_train_fraction: float = Field(default=0.375, gt=0, lt=1)
     training_window_us: int | None = Field(default=None, gt=0)
     embargo_us: int = Field(default=0, ge=0)
-    fit: Literal['auto', 'fixed', 'hb25-ols-v1', 'hb8-ols-v1', 'hb8-flow-ewma-v1', 'hb8-winsor-v1', 'yx-policy-v1', 'yx-model-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2', 'ifj-ols-v1'] = 'auto'
+    fit: Literal['auto', 'fixed', 'hb25-ols-v1', 'hb8-ols-v1', 'hb8-flow-ewma-v1', 'hb8-winsor-v1', 'yx-policy-v1', 'yx-model-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2', 'ifj-ols-v1', 'trade-history-v1'] = 'auto'
     observe_execution: bool = False
     observe_forecast: bool = False
     # Required for explicitly frozen learned models; no coefficient-OOS claim.
@@ -55,6 +55,12 @@ def make_plan(dataset, spec):
 
 def resolve_fit(source, spec):
     """Recognize the existing HB25 contract; arbitrary learned models need a recipe."""
+    if spec.fit == 'trade-history-v1':
+        from .trade_prediction import validate_source
+        if spec.protocol != PROTOCOL:
+            raise ValueError('Trade-history fitting supports expanding train prefixes only')
+        validate_source(source)
+        return spec.fit
     from . import ifj
     selected_ifj = ifj.resolve(source, spec.fit, spec.protocol)
     if selected_ifj is not None:
@@ -134,6 +140,9 @@ def run_evaluation(store, *, config, attribution, spec=None, timeout=900, fold_w
     for name, expected in candidate.source_sha256.items():
         if digest(relative_file(store.root, name)) != expected:
             raise ValueError(f'Source changed: {name}; register a new candidate with the same strategy bytes')
+    if fit == 'trade-history-v1':
+        from .trade_prediction import validate_parameters
+        validate_parameters(candidate.params)
     if 'experiment_tools/evaluation.py' not in candidate.source_sha256:
         raise ValueError('Legacy candidate has no walk-forward worker; register a new candidate')
     run_id = new_id()
@@ -273,6 +282,15 @@ def _run_fold(index):
         if fitted_path != target:
             publish(target / 'fit.json', (fitted_path / 'fit.json').read_bytes())
         hb8.apply(strategy, read_json(target / 'fit.json'))
+    elif plan['fit'] == 'trade-history-v1':
+        from . import trade_prediction
+        fitted_path, fit_cache = materialize('trade-history-fit',
+            {'training': fingerprint(context['training_inputs']), 'fold': fold.to_dict(),
+             'kind': strategy.MODEL_KIND},
+            lambda output: trade_prediction.fit(fold, context['cache'], output, strategy), fallback=target)
+        if fitted_path != target:
+            publish(target / 'fit.json', (fitted_path / 'fit.json').read_bytes())
+        trade_prediction.apply(strategy, read_json(target / 'fit.json'))
     elif plan['fit'] == 'ifj-ols-v1':
         from . import ifj
         fitted_path, fit_cache = materialize('ifj-fit',
@@ -345,6 +363,11 @@ def _run_fold(index):
                 'run': context['request_id'], 'fold': fold.fold, 'score_interval_us': fold.validation,
                 'source_sha256': candidate.source_sha256}))
         row['output_sha256']['forecast.json'] = digest(target / 'forecast.json')
+    if plan['fit'] == 'trade-history-v1':
+        from .trade_prediction import finish
+        diagnostic = finish(strategy, fold, engine.last_event_us)
+        publish(target / 'prediction.json', json_bytes(diagnostic))
+        row['output_sha256']['prediction.json'] = digest(target / 'prediction.json')
     publish(target / 'outcome.json', json_bytes({'status': 'completed', **row}))
     publish(target / 'performance.json', json_bytes({'fit_seconds': fit_seconds,
             'replay_seconds': replay_seconds, 'fit_cache': fit_cache}))
@@ -404,6 +427,18 @@ def worker(request_path, data_path, logs):
         started = time.perf_counter()
         cache, caches['training'] = materialize('hb8-training', training_inputs,
             lambda target: hb8.prepare(Path(data_path), target, start_us, end_us, candidate, plan['fit']), fallback=cache)
+        seconds['prepare'] = time.perf_counter() - started
+    elif plan['fit'] == 'trade-history-v1':
+        from . import trade_prediction
+        start_us = min(lo for f in folds for lo, hi in f.training)
+        end_us = max(hi for f in folds for lo, hi in f.training)
+        training_inputs = {'dataset': request['dataset']['id'], 'start_us': start_us,
+            'end_us': end_us, 'recipe': plan['fit'], 'backend': request['expected_backend'],
+            'environment': request['environment'], 'sources': candidate.source_sha256}
+        started = time.perf_counter()
+        cache, caches['training'] = materialize('trade-history-training', training_inputs,
+            lambda target: trade_prediction.prepare(Path(data_path), target, start_us, end_us, candidate),
+            fallback=cache)
         seconds['prepare'] = time.perf_counter() - started
     elif plan['fit'] == 'ifj-ols-v1':
         from . import ifj

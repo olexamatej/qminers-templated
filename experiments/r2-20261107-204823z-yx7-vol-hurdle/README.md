@@ -7,16 +7,7 @@ Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručn
 
 Kdo / model / reasoning effort: LufyCZ · gpt-6-astra · xhigh.
 
-Stav práce přebíráme z [evidence kampaně](../../research/yx_20261107/runtime.json).
-
-| Fáze | Stav |
-| --- | --- |
-| Příprava | [Hotovo](../../research/yx_20261107/tranche2-queue.json) |
-| Měření | [Hotovo](README.md) |
-| Vyhodnocení | [Hotovo](README.md) |
-| Začlenění | [Začleněno](../../research/yx_20261107/tranche2-ranking.json) |
-
-Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
+Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
 | Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL celkem (Σ u foldů) | Vzorkovaný propad | Pokuta | Protokol / fit / plán | Skórovaný čas / účty | PnL průměr na fold | PnL / min | Full-tape PnL | PnL jednotlivých foldů |
 | --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | ---: | ---: | --- | --- |
@@ -42,7 +33,7 @@ Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky t
 | Member / model / effort | LufyCZ / gpt-6-astra / xhigh |
 | Created | 2026-11-07T20:48:23.639021+00:00 |
 | Branch | experiments/r2-20261107-204823z-yx2-measurement-contract (shared first-tranche implementation; each family keeps its own immutable identity) |
-| Parent / scope | [Campaign contract](../../research/yx_20261107/README.md); HB5/HB8 are controls, independent probe where stated |
+| Parent / scope | [Campaign contract](../../archive/round2/research/yx_20261107/README.md); HB5/HB8 are controls, independent probe where stated |
 
 ## 1. Hypothesis
 
@@ -58,7 +49,7 @@ Default expanding 5 folds / .375, R2 locked train [67,3600000000)us only. Histor
 
 Prior evidence: Yx first-tranche surfaces, ordinary I-TIME/quote ablations, HB8 parameter study, archived vol-regime-params diagnostic and Zx3 safe reservation were audited. None is this exact matched strict-policy grid; no historical full-tape data are newly replayed. Zx6 raw130-feature refit has since failed its economic rule; it is not a promoted parent. Zx7 flow normalization is a distinct ongoing model mechanism.
 
-New main candidate allocation: 12. Full settings are frozen in [tranche2-plan.json](../../research/yx_20261107/tranche2-plan.json). Instrumentation lacks matured fill markout and exact queue-at-fill; these are unavailable, not zero.
+New main candidate allocation: 12. Full settings are frozen in [tranche2-plan.json](../../archive/round2/research/yx_20261107/tranche2-plan.json). Instrumentation lacks matured fill markout and exact queue-at-fill; these are unavailable, not zero.
 
 ## 3. Actual results
 
@@ -72,7 +63,7 @@ All preregistered tranche2 evaluations completed remotely; see detailed evidence
 
 Family verdict: **supported** within this declared grid. 1/12 pass the registered economic screen against the isolated parent; 1 also satisfy the applicable matched mechanism comparison. Workflow: archive research evidence; no active strategy change or submission. Matched same-H0 static controls are also compared in the surface. A higher static hurdle alone does not support dynamic indexing/hybrid adaptation.
 
-Parent [20261107T212657651617Z-5d66c0838038](../runs/20261107T212657651617Z-5d66c0838038/outcome.json), exact controls and full params/fold deltas/execution counts/inventory/runtime/source identities are linked from [surface](../../research/yx_20261107/tranche2-surface.json) and [guarded comparisons](../../research/yx_20261107/tranche2-comparisons/Yx7-parent.json).
+Parent [20261107T212657651617Z-5d66c0838038](../runs/20261107T212657651617Z-5d66c0838038/outcome.json), exact controls and full params/fold deltas/execution counts/inventory/runtime/source identities are linked from [surface](../../archive/round2/research/yx_20261107/tranche2-surface.json) and [guarded comparisons](../../archive/round2/research/yx_20261107/tranche2-comparisons/Yx7-parent.json).
 
 | Config | PnL | Delta parent | Positive folds | Penalty | Worst fold | Batch seconds | Economic pass |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |

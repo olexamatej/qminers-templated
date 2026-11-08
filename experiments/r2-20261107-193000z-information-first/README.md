@@ -332,7 +332,7 @@ Ověření této opravy je L0: výsledný HTML payload a CSV proti raw outcomes,
 
 ### Falsifikace K1 dokončena: matching neplatný (worker `4cdd99f1`)
 
-Původní Opus E (claude-opus-5-5 / xhigh), dokončení Dominik Huml / gpt-6.1-sol / high. [Úplný report](../../research/r2_opus_e_k1_20261107/README.md), původní předregistrace `63e61bbe`, dodatek `00b1ce7d`; celá historie integrována přes merge.
+Původní Opus E (claude-opus-5-5 / xhigh), dokončení Dominik Huml / gpt-6.1-sol / high. [Úplný report](../../archive/round2/research/r2_opus_e_k1_20261107/README.md), původní předregistrace `63e61bbe`, dodatek `00b1ce7d`; celá historie integrována přes merge.
 
 | Mechanismus | Δ proti TSL0 | Medián placeba Δ | Výsledek |
 | --- | ---: | ---: | --- |
@@ -353,7 +353,7 @@ A1 zůstalo na 100/150 kalibračních foldech; testovací seedy 21–30 se nespu
 
 Nový výslovný pokyn uživatele otevírá celou veřejnou R2 `[67,5999996014)` µs pro jeden souvislý replay a vyžaduje vedle něj každý resetovaný WF fold i jeho agregaci. Optimalizace dál používá původní expanding train-only protokol; tato výjimka nepovoluje submission a veřejná páska není nezávislý holdout.
 
-[Generovaný PnL view](../../research/r2_information_first_20261107/pnl-views.json) pokrývá všech 63 záznamů vlastního ledgeru. Obsahuje přesnou identitu zdroje a dat, foldová okna, reset režim, baseline odkazy a oddělené `full_tape`/`measured_segment`. Generátor odmítá nesoulad foldového součtu s outcome; foldový součet nikdy nevyplní full-tape PnL. U dvou historických fixed-source případů (HB5, G) znovu používá skutečný continuous replay až po shodě strategie, datasetu, engine source hashes a execution nastavení. Tyto výsledky nejsou R2 refit výsledky. Ostatní full údaje jsou `pnl=null`, `status=unavailable`: autorizovaný remote API zatím nemá dokumentovaný continuous mód. Žádný nový lokální backtest ani náhradní WF nebyl spuštěn.
+[Generovaný PnL view](../../archive/round2/research/r2_information_first_20261107/pnl-views.json) pokrývá všech 63 záznamů vlastního ledgeru. Obsahuje přesnou identitu zdroje a dat, foldová okna, reset režim, baseline odkazy a oddělené `full_tape`/`measured_segment`. Generátor odmítá nesoulad foldového součtu s outcome; foldový součet nikdy nevyplní full-tape PnL. U dvou historických fixed-source případů (HB5, G) znovu používá skutečný continuous replay až po shodě strategie, datasetu, engine source hashes a execution nastavení. Tyto výsledky nejsou R2 refit výsledky. Ostatní full údaje jsou `pnl=null`, `status=unavailable`: autorizovaný remote API zatím nemá dokumentovaný continuous mód. Žádný nový lokální backtest ani náhradní WF nebyl spuštěn.
 
 Návrh budoucího continuous benchmarku pro R2-refit kohortu: stejný HB25 fit na celém train `[67,3600000000)` pro kandidáta i baseline, poté souvislý účet přes celou pásku. Fit prefix bude in-sample; budoucí OOS fold váhy se do něj nepřenášejí. Toto je plán, nikoli provedené měření. Konkrétní požadavek vlastníkovi runneru je [issue #2](https://github.com/olexamatej/qminers-templated/issues/2); koordinaci následné podpory přebírá jeden infrastrukturní vlastník.
 

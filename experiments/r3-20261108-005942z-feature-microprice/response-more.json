@@ -1,0 +1,20 @@
+{
+  "candidate": "fs-microprice-response-more",
+  "hypothesis_revision": "r3-20261108-005942z-feature-microprice-r1",
+  "dataset": "1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15",
+  "strategy": "experiments/r3-20261108-005942z-feature-sensitivity/strategy.py",
+  "params": {
+    "FEATURE": "microprice",
+    "WINDOW_US": 20000,
+    "ENTER": 0.35,
+    "EXIT": 0.1,
+    "MAX_ACTIVE_US": 500000,
+    "MIN_VOLUME": 0,
+    "RESPONSE": 2,
+    "REVERSE": 0,
+    "DELAY_US": 0,
+    "ENABLED": 1
+  },
+  "seed": 0,
+  "artifacts": []
+}

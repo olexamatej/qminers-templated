@@ -41,7 +41,7 @@ The fixed control's historical reported WF171682 and full469088 are separate his
 
 `experiment_tools/ifj.py` implements source recording, causal labels, per-prefix plain OLS and weight application. CLI and evaluator select it explicitly or through the refit file's literal class marker. The exact markerless control stays fixed. All 15 strategy-method ASTs, module globals, base class and feature parameters are checked for the initially supported source. Policy constants are allowed; method rewrites and FSET2 require separate verification. The HB8-only forecast observer is rejected for IFJ before run allocation.
 
-[Prepared source identities](source-contract.json): control SHA `e5e5fe0247820c6b0b024f9adc86bbb18ed76bf516287ef3b1188d7001ef058b`; refit SHA `00b7a195c8dc6da7ac2ebc6c57d8cf318a1899de53d9a8cd4a453f292c95e4d6`. The refit file differs only by class metadata; original coefficient literals and policy are retained. [Deployment handoff](../../research/r2_ifj_prefix_fit_20261107/DEPLOYMENT.md). Candidate configs capture the local runner snapshot; recapture them normally if runner sources change before measuring.
+[Prepared source identities](source-contract.json): control SHA `e5e5fe0247820c6b0b024f9adc86bbb18ed76bf516287ef3b1188d7001ef058b`; refit SHA `00b7a195c8dc6da7ac2ebc6c57d8cf318a1899de53d9a8cd4a453f292c95e4d6`. The refit file differs only by class metadata; original coefficient literals and policy are retained. [Deployment handoff](../../archive/round2/research/r2_ifj_prefix_fit_20261107/DEPLOYMENT.md). Candidate configs capture the local runner snapshot; recapture them normally if runner sources change before measuring.
 
 Actual checks (all synthetic, no R2 economics):
 

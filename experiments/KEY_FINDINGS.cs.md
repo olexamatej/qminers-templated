@@ -2,6 +2,8 @@
 
 Všechna čísla níže jsou z Round 1 (archivovaná páska `362e8208…`). Pro Round 2 šlo o hypotézy; čísla z Round 2 reportů jsou na archivované pásce `88ff641e…`. Pro aktuální Round 3 jsou obojí hypotézy: baseline a aktivní modely je nutné znovu změřit na [Round 3 train](ROUND3_SPLITS.cs.md).
 
+**Po Round 2:** poučení z vítěze (Delfini) a pravidla pro všechny nové strategie jsou v [FUTURE_STRATEGIES.md](FUTURE_STRATEGIES.md) (skryté inserty jako signál skoku, žádné stale kotace přes skok, plochá penalta).
+
 Pracovní základ je HB5. Uživatel potvrdil jeho submission a přibližně 701 374 PnL na private proti 696 155 lokálně. Zisk na lot je téměř stejný. To podporuje přenos v tomto běhu; není to měření HB6 ani důkaz pro libovolný nový trh.
 
 ## Mechanismy, které se vyplatilo zachovat
@@ -36,4 +38,4 @@ Souvislý full replay, resetované bloky a předpovědi fitované na budoucích 
 
 Staré modely jsou fyzicky přesunuté do [archivu Round 1](../strategies/archive/round1/README.md), bez změny kódu. Ve `strategies/` zůstávají pouze aktivní modely a template.
 
-Aktivní modely a jejich přesné zdroje určuje [active.json](../strategies/active.json). Všechny původní reporty, zdroje a runner records zůstávají v rozbalovacím historickém katalogu. [Podrobný audit](../research/round2_preparation_20261107/README.cs.md) obsahuje historii a omezení evidence.
+Aktivní modely a jejich přesné zdroje určuje [active.json](../strategies/active.json). Všechny původní reporty, zdroje a runner records zůstávají v rozbalovacím historickém katalogu. [Podrobný audit](../archive/round2/research/round2_preparation_20261107/README.cs.md) obsahuje historii a omezení evidence.
