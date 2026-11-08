@@ -6,6 +6,7 @@ import resource
 class ExecutionObserver:
     def __init__(self, strategy):
         self.strategy = strategy
+        self.sleeves = getattr(strategy, 'EXECUTION_SLEEVES', {8: 'take', 9: 'unwind'})
         self.groups = {}
         self.pending = deque()
         self.mid = None
@@ -34,7 +35,7 @@ class ExecutionObserver:
                 row['markout_1s_lots'] += quantity
         self.original_public(snapshot, trades)
         for oid, order in self.strategy.orders.items():
-            if order[4] == 8 and oid not in self.seen_takes:
+            if self.sleeves.get(order[4]) in ('take', 'jump', 'stale') and oid not in self.seen_takes:
                 self.seen_takes.add(oid)
                 self.requested_take_lots += order[2]
                 self.take_orders += 1
@@ -43,7 +44,7 @@ class ExecutionObserver:
         order = self.strategy.orders.get(event.order_id)
         if order is not None and event.filled_quantity:
             sign, _, _, state, kind = order
-            sleeve = 'take' if kind == 8 else ('unwind' if kind == 9 else 'maker')
+            sleeve = self.sleeves.get(kind, 'maker')
             bucket = 's1' if self.spread == 1 else ('s2' if self.spread == 2 else 's3plus')
             group = sleeve + '_' + bucket + ('_cancel_inflight' if state == 2 else '_normal')
             row = self.groups.setdefault(group, dict(cash=0.0, inventory=0, volume=0,
@@ -56,7 +57,7 @@ class ExecutionObserver:
             self.fills += 1
             self.pending.append((event.timestamp_us + 1000000, group, sign, event.fill_price, quantity))
             self.max_pending_marks = max(self.max_pending_marks, len(self.pending))
-            if sleeve == 'take':
+            if sleeve in ('take', 'jump', 'stale'):
                 self.take_filled_orders.add(event.order_id)
         self.original_private(event)
 
