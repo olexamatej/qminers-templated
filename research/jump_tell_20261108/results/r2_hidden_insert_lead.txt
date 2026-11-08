@@ -1,0 +1,20 @@
+insert ids consecutive: True
+     jump dir move1s |  far ins side dist | next-insert detect | lots/value at detect+5ms | thin side @detect | oracle best
+ 1288.697  DN  -14.5 | none                                                            |    0.5k
+ 1559.588  UP  +52.0 | none                                                            |   19.3k
+ 1793.730  DN  -16.5 | none                                                            |   13.6k
+ 2264.119  DN  -36.5 |   +54.3ms    B      |   +56.3ms |  121 /    3.9k | bid OK (130/298) |   19.0k
+ 2467.463  UP  +31.0 | none                                                            |   20.8k
+ 2763.030  DN  -54.5 | none                                                            |   11.8k
+ 3056.167  UP  +29.0 |   +37.9ms    A      |   +55.4ms |    6 /    0.2k | ask OK (193/6) |   16.3k
+ 3208.784  UP  +31.5 |   +79.0ms    A      |   +81.5ms |   33 /    1.0k | ask OK (255/33) |   16.4k
+ 3423.077  DN  -53.0 |   +76.2ms    B      |   +85.0ms |    8 /    0.4k | bid OK (8/224) |   50.1k
+ 3620.663  DN  -23.5 |   +60.0ms    B      |   +64.9ms |   18 /    0.4k | ask WRONG (745/144) |   21.5k
+ 3873.084  DN  -87.5 |   +93.7ms    B      |  +101.4ms |    0 /    0.0k | bid OK (16/112) |   30.8k
+ 3875.631  UP  +12.5 | none                                                            |   11.4k
+ 4267.310  DN  -41.0 |   +10.0ms    B      |   +17.7ms |   81 /    2.4k | ask WRONG (183/41) |   15.1k
+ 4414.266  UP  +17.5 |   +68.9ms    A      |   +76.5ms |  503 /    7.8k | bid WRONG (294/503) |    8.0k
+ 4825.521  UP  +45.5 |   +83.3ms    A      |   +86.5ms |   50 /    2.2k | ask OK (332/111) |    6.3k
+ 5398.768  UP +120.0 |   +76.7ms    A      |   +77.2ms | 1000 /  113.6k | bid WRONG (143/272) |  117.2k
+ 5569.881  UP  +96.5 | none                                                            |   58.2k
+ 5720.023  DN  -14.0 | none                                                            |   14.5k
