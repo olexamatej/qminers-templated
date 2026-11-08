@@ -1,5 +1,7 @@
 # Qminers Arena — Agent Essentials
 
+- **Recommended R3 submit candidate: C003**, `strategies/hybrid_mm_r3_regime_fv.py` (`r3-regime-fv`); C006 is a retained, non-promoted attempt. This is a repository recommendation, not the Arena final selection. Submission/final choice belongs exclusively to Dominik Huml. See [correction and evidence](sprint/R3_CANDIDATE_CORRECTION.cs.md).
+
 Default briefing for agents. Read only task-relevant sections of [CORE_KNOWLEDGE.md](CORE_KNOWLEDGE.md) when more detail is needed. Research workflow and Git/team rules are in [AGENTS.md](AGENTS.md).
 
 ## Market and execution

@@ -1,0 +1,13 @@
+{
+  "based_on_runs": [
+    "20261108T012728272972Z-854800f2c86f"
+  ],
+  "change_reason": null,
+  "claim": "Retain weakly supported inside-spread quotes only for closing existing inventory; prevent the same fill from flipping into a full opposite position.",
+  "created_utc": "2026-11-08T01:39:18.938073+00:00",
+  "id": "r3-20261108-014000z-reducing-improvement",
+  "parent": null,
+  "rationale": "Cap improving closing quote quantity at the current position to close, reserve pending cancels, and join market touch for weakly supported opening quotes. Strongly supported and IOC behavior stay inherited.",
+  "revision": 1,
+  "success_criterion": "Exactly two new policies, disabled and enabled, then stop. Reuse compatible C003 and no-improvement control. Disabled exact parity. Economic: +2% PnL, >=3/5 wins, DD/penalty no worse. Risk: >=98% PnL, DD <=80%, penalty no worse, no fold <-10%. Both maker/taker 1s markouts >= baseline-.03; justify complexity against unconditional control. No holdout or submission."
+}

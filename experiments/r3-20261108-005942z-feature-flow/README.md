@@ -5,11 +5,22 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: LufyCZ · gpt-6.1-sol · xhigh.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL celkem (Σ u foldů) | Vzorkovaný propad | Pokuta | Protokol / fit / plán | Skórovaný čas / účty | PnL průměr na fold | PnL / min | Full-tape PnL | PnL jednotlivých foldů |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | ---: | ---: | --- | --- |
+| [20261108T011040900887Z-b60fc4e97a3f](../runs/20261108T011040900887Z-b60fc4e97a3f/outcome.json) | fs-flow-center | LufyCZ · gpt-6.1-sol · xhigh | 1021586b / train | Dokončeno | 166935 | 6398 | 500 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 33387 | 4451.6 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 14888.0; F2: 34068.0; F3: 62394.0; F4: 18149.0; F5: 37436.0 |
+| [20261108T011109317375Z-f7e41684ca3c](../runs/20261108T011109317375Z-f7e41684ca3c/outcome.json) | fs-flow-window-short | LufyCZ · gpt-6.1-sol · xhigh | 1021586b / train | Dokončeno | 165448 | 6598 | 500 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 33089.6 | 4411.95 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 14618.0; F2: 33839.0; F3: 62217.0; F4: 17802.0; F5: 36972.0 |
+| [20261108T011109332145Z-9be4dcd707c9](../runs/20261108T011109332145Z-9be4dcd707c9/outcome.json) | fs-flow-window-long | LufyCZ · gpt-6.1-sol · xhigh | 1021586b / train | Dokončeno | 168059 | 6358 | 500 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 33611.8 | 4481.57 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 15527.0; F2: 34049.0; F3: 62491.0; F4: 18414.0; F5: 37578.0 |
+| [20261108T011109332403Z-9a00319d001f](../runs/20261108T011109332403Z-9a00319d001f/outcome.json) | fs-flow-entry-loose | LufyCZ · gpt-6.1-sol · xhigh | 1021586b / train | Dokončeno | 166935 | 6398 | 500 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 33387 | 4451.6 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 14888.0; F2: 34068.0; F3: 62394.0; F4: 18149.0; F5: 37436.0 |
+| [20261108T011109336207Z-6af2d2a47ecb](../runs/20261108T011109336207Z-6af2d2a47ecb/outcome.json) | fs-flow-entry-strict | LufyCZ · gpt-6.1-sol · xhigh | 1021586b / train | Dokončeno | 166987 | 6398 | 500 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 33397.4 | 4452.99 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 14924.0; F2: 34068.0; F3: 62410.0; F4: 18149.0; F5: 37436.0 |
+| [20261108T011142940361Z-918a606eab8e](../runs/20261108T011142940361Z-918a606eab8e/outcome.json) | fs-flow-exit-fast | LufyCZ · gpt-6.1-sol · xhigh | 1021586b / train | Dokončeno | 166999 | 6398 | 500 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 33399.8 | 4453.31 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 14888.0; F2: 34032.0; F3: 62509.0; F4: 18134.0; F5: 37436.0 |
+| [20261108T011143415182Z-fa2712805b77](../runs/20261108T011143415182Z-fa2712805b77/outcome.json) | fs-flow-exit-slow | LufyCZ · gpt-6.1-sol · xhigh | 1021586b / train | Dokončeno | 166790 | 6398 | 500 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 33358 | 4447.73 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 14806.0; F2: 34068.0; F3: 62394.0; F4: 18086.0; F5: 37436.0 |
+| [20261108T011143751839Z-b42df168f7c9](../runs/20261108T011143751839Z-b42df168f7c9/outcome.json) | fs-flow-response-less | LufyCZ · gpt-6.1-sol · xhigh | 1021586b / train | Dokončeno | 166014 | 6684 | 500 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 33202.8 | 4427.04 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 14806.0; F2: 33889.0; F3: 62340.0; F4: 17948.0; F5: 37031.0 |
+| [20261108T011144121728Z-7b9d311a497e](../runs/20261108T011144121728Z-7b9d311a497e/outcome.json) | fs-flow-response-more | LufyCZ · gpt-6.1-sol · xhigh | 1021586b / train | Dokončeno | 162348 | 6471 | 550 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 32469.6 | 4329.28 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 14239.0; F2: 32387.0; F3: 61859.0; F4: 17045.0; F5: 36818.0 |
+| [20261108T011545022333Z-d3537335bf8e](../runs/20261108T011545022333Z-d3537335bf8e/outcome.json) | fs-flow-control | LufyCZ · gpt-6.1-sol · xhigh | 1021586b / train | Dokončeno | 163879 | 6733 | 300 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 32775.8 | 4370.11 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 15256.0; F2: 33109.0; F3: 62649.0; F4: 16561.0; F5: 36304.0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. PnL celkem je součet foldů, nikoli jejich průměr. PnL/min je popisná normalizace, nikoli extrapolace na celou pásku. Stejný plán sám nestačí: srovnatelnost zdrojů, prostředí a nastavení ověřuje `experiment.py compare`. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -53,8 +64,29 @@ Entry and recovery are inclusive thresholds with hysteresis. Timeout is observed
 
 ## 3. Results
 
-Not run. Decision pending. Runner records will own metrics; retain every setting, failure and source snapshot. No submission.
+<!-- sensitivity-results:begin -->
+Completed the ten frozen settings on the same five expanding scored windows. These are reset-account sums, not a full-tape PnL. The original joint6 parent is [165590](../runs/20261108T011040902208Z-dfcd3b07347d/outcome.json).
+
+| Setting | Net PnL | Δ parent | Δ center | Wins | Penalty | Max fold DD | Active % | Entries | Screen |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| [center](../runs/20261108T011040900887Z-b60fc4e97a3f/outcome.json) | 166935 | +1345 | +0 | 5/5 | 500 | 6398 | 48.08 | 10039 | stop |
+| [window-short](../runs/20261108T011109317375Z-f7e41684ca3c/outcome.json) | 165448 | -142 | -1487 | 2/5 | 500 | 6598 | 30.32 | 12756 | stop |
+| [window-long](../runs/20261108T011109332145Z-9be4dcd707c9/outcome.json) | 168059 | +2469 | +1124 | 5/5 | 500 | 6358 | 63.48 | 7174 | stop |
+| [entry-loose](../runs/20261108T011109332403Z-9a00319d001f/outcome.json) | 166935 | +1345 | +0 | 5/5 | 500 | 6398 | 49.30 | 10205 | stop |
+| [entry-strict](../runs/20261108T011109336207Z-6af2d2a47ecb/outcome.json) | 166987 | +1397 | +52 | 5/5 | 500 | 6398 | 46.29 | 9838 | stop |
+| [exit-fast](../runs/20261108T011142940361Z-918a606eab8e/outcome.json) | 166999 | +1409 | +64 | 5/5 | 500 | 6398 | 46.38 | 10164 | stop |
+| [exit-slow](../runs/20261108T011143415182Z-fa2712805b77/outcome.json) | 166790 | +1200 | -145 | 5/5 | 500 | 6398 | 49.10 | 9971 | stop |
+| [response-less](../runs/20261108T011143751839Z-b42df168f7c9/outcome.json) | 166014 | +424 | -921 | 4/5 | 500 | 6684 | 48.08 | 10036 | stop |
+| [response-more](../runs/20261108T011144121728Z-7b9d311a497e/outcome.json) | 162348 | -3242 | -4587 | 0/5 | 550 | 6471 | 48.08 | 10042 | stop |
+| [control](../runs/20261108T011545022333Z-d3537335bf8e/outcome.json) | 163879 | -1711 | -3056 | 2/5 | 300 | 6733 | 48.10 | 10039 | control |
+
+Best of the nine tested non-control settings: **window-long**, net PnL 168059, +1.491% against joint6, paired deltas [958.0, 312.0, 215.0, 418.0, 566.0]. 0 settings meet the predeclared development screen. Decision: **archive this fixed screen**; no automatic promotion or new grid. There are 10 distinct ordered execution paths among the ten settings. Center-equivalent settings (both action and private-event digests identical in all five folds): none. These are not independent confirmations. Full per-setting parameters, counts, risk failures and run links are in [the shared sensitivity table](../r3-20261108-005942z-feature-sensitivity/sensitivity.json).
+
+Interpretation is within this single-feature family. These settings are not combined with other features or with each other. The largest observed PnL is selected from exposed development data, not a new independent estimate. Event means weight callbacks rather than elapsed time. Active % is detector-state elapsed time between observed callbacks, not executed inventory exposure. Cap changes count tightened capacity computations, pull calls count eligible side calls, and improve calls count changed targets; actual orders/fills are in the runner execution record. The timing control is not activation-matched. Unproven: optimal boundaries, later-round transfer and private-data robustness.
+
+<!-- sensitivity-results:end -->
 
 | UTC | Member / model / effort | Attempt | Outcome |
 | --- | --- | --- | --- |
 | 2026-11-08T01:03:23.823669+00:00 | LufyCZ / gpt-6.1-sol / xhigh | Fixed ten-setting budget before measurement | Not run |
+| 2026-11-08 01:34 UTC | LufyCZ / gpt-6.1-sol / xhigh | Completed all ten fixed settings with identical train folds | Archive this fixed screen; see measured table and control |

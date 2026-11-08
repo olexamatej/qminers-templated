@@ -1,0 +1,6 @@
+# Run from repository root. Shared pre-existing Python 3.13 environment, no network.
+# Cache restored using experiment.py cache --dataset 1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15 --file data/round3.csv.gz
+# data/round3_train.csv: header and rows with Time < 3600 from the verified dataset snapshot; stop at boundary.
+QMINERS_NATIVE_CACHE=/tmp/qminers-native /home/dev/projects/personal/qminers-templated/.venv/bin/python build_native.py
+/home/dev/projects/personal/qminers-templated/.venv/bin/python -c "from simulator.simulator import ExchangeSimulator; assert ExchangeSimulator.__module__ == 'simulator._engine_native'"
+/home/dev/projects/personal/qminers-templated/.venv/bin/python -m simulator.main --strategy strategies/hybrid_mm_r3_regime_fv.py --backtest data/round3_train.csv --log-dir logs/c003-correction-train --no-logs

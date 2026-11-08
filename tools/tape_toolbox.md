@@ -157,3 +157,22 @@ and reversed-direction controls gained 1,044 and lost 1,711 respectively. The
 lifecycle failed its predeclared 2% screen and was archived without tuning or
 promotion. This is a worked test of information, action and termination, with
 limited positive development evidence; it does not establish an optimal policy.
+
+
+## Feature-by-feature sensitivity
+
+The [92-case follow-up](../experiments/r3-20261108-005942z-feature-sensitivity/README.md)
+tests nine signals separately, changing one of window, entry, recovery or response
+strength at a time. It retains [all 90 settings](../experiments/r3-20261108-005942z-feature-sensitivity/sensitivity.json)
+and two parity controls across 460 train folds. Each feature has a separate
+hypothesis/report; no feature stacking or joint parameter search was performed.
+
+The measured shapes matter more than the largest development score: longer flow
+and touch windows helped, loose touch/microprice entries hurt, queue-preserving caps beat pure-opening pulls for flow, touch, microprice and OFI, OFI reversal outperformed the assumed direction,
+and forcing inside-price improvement on wide spreads lost heavily. Momentum’s
+best raw gain came with extra penalty; some of its thresholds were behaviorally
+identical because midpoint moves are half-tick quantized. The full gain/risk/control
+screen passed zero candidates. Read the per-feature cards before reusing a response.
+The shared `feature_state.py` is a bounded standard-library recorder, embedded
+in each frozen candidate’s standalone source; its default flow states match the
+original event pack and its policy matches the earlier pressure run exactly.

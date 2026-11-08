@@ -1,3 +1,4 @@
+from collections import deque
 """Regime-switch IFJ: IFJ jumpk2 regular state + a separately parameterised volatile state.
 
 Research file of experiment r2-20261107-211600z-regime-switch (parent: r2-20261107-205200z-insert-fair-jump-mm
@@ -43,6 +44,144 @@ _QUOTE = 0
 _TAKE = 1
 _UNWIND = 2
 _SNIPE = 3
+
+
+class FeatureState:
+    def __init__(self, feature='flow', window_us=100000, enter=.7, exit=.2,
+                 max_active_us=500000, min_volume=20, response=1, reverse=0, delay_us=0):
+        self.feature, self.window_us, self.enter, self.exit = feature, window_us, enter, exit
+        self.max_active_us, self.min_volume = max_active_us, min_volume
+        self.response, self.reverse, self.delay_us = response, reverse, delay_us
+        self.active = [False, False]
+        self.deadline, self.ready = [0, 0], [0, 0]
+        self.last = None
+        self.changes = []
+        self.entries = self.active_us = self.cap_calls = self.pull_calls = self.improve_calls = 0
+        self.reset_history()
+
+    def reset_history(self):
+        self.window, self.delayed = deque(), deque()
+        self.sums = [0, 0, 0, 0, 0.0]
+        self.origin = self.quote = None
+        self.bid_since = self.ask_since = 0
+        self.lag_mid = 0.0
+
+    def step(self, now, bid, ask, B, A, bid_depth, ask_depth, volume, signed):
+        gap = self.last is not None and now - self.last > 1000000
+        if self.last is not None and any(self.active):
+            self.active_us += now - self.last
+        self.last = now
+        valid = bool(bid and ask)
+        self.changes = []
+        if not valid or gap:
+            self.reset_history()
+        value, eligible = 0.0, False
+        if valid:
+            mid = (bid + ask) * .5
+            ofi = touch = 0
+            if self.origin is None:
+                self.origin = self.bid_since = self.ask_since = now
+                self.lag_mid = mid
+            if self.quote is not None:
+                b0, a0, B0, A0 = self.quote
+                ofi = (bid >= b0) * B - (bid <= b0) * B0 - (ask <= a0) * A + (ask >= a0) * A0
+                touch = int(bid != b0 or ask != a0)
+                if bid != b0:
+                    self.bid_since = now
+                if ask != a0:
+                    self.ask_since = now
+            self.quote = (bid, ask, B, A)
+            raw = 0.0
+            if self.feature == 'touch':
+                raw = (B - A) / (B + A)
+            elif self.feature == 'depth':
+                raw = (bid_depth - ask_depth) / (bid_depth + ask_depth)
+            elif self.feature == 'microprice':
+                raw = (ask * B + bid * A) / (B + A) - mid
+            elif self.feature == 'age':
+                ba, aa = now - self.bid_since, now - self.ask_since
+                raw = (aa - ba) / (aa + ba + 1000)
+            elif self.feature == 'spread':
+                raw = ask - bid
+            values = (volume, signed, ofi, touch, raw)
+            self.window.append((now, values, mid))
+            for i, x in enumerate(values):
+                self.sums[i] += x
+            while self.window and self.window[0][0] <= now - self.window_us:
+                _, old, self.lag_mid = self.window.popleft()
+                for i, x in enumerate(old):
+                    self.sums[i] -= x
+            total = self.sums[0]
+            if self.feature == 'flow':
+                value = self.sums[1] / total if total else 0.0
+            elif self.feature == 'ofi':
+                value = self.sums[2] / (B + A)
+            elif self.feature == 'momentum':
+                value = mid - self.lag_mid
+            elif self.feature == 'burst':
+                value = self.sums[3]
+            else:
+                value = self.sums[4] / len(self.window)
+            eligible = not gap and now - self.origin >= self.window_us + self.delay_us
+            if self.delay_us:
+                self.delayed.append((now, value, total))
+                cut = now - self.delay_us
+                while len(self.delayed) > 1 and self.delayed[1][0] <= cut:
+                    self.delayed.popleft()
+                if self.delayed[0][0] <= cut:
+                    _, value, total = self.delayed[0]
+                else:
+                    eligible = False
+            eligible = eligible and total >= self.min_volume
+        if self.reverse:
+            value = -value
+        self.value = value
+        for i, direction in enumerate((1, -1)):
+            x = value if self.feature in ('burst', 'spread') else direction * value
+            if self.active[i]:
+                reason = ('invalid_book' if not valid else 'gap' if gap else
+                          'timeout' if now >= self.deadline[i] else 'recovered' if x <= self.exit else None)
+                if reason:
+                    self.active[i] = False
+                    self.ready[i] = now + 20000
+                    self.changes.append((i, False, reason))
+                continue
+            if eligible and now >= self.ready[i] and x >= self.enter:
+                self.active[i] = True
+                self.deadline[i] = now + self.max_active_us
+                self.changes.append((i, True, 'entry'))
+                if self.feature not in ('burst', 'spread') or i == 0:
+                    self.entries += 1
+        return self.active
+
+    def threatened(self, sign):
+        return self.active[0 if sign < 0 else 1]
+
+    def target(self, sign, target, inventory, bid, ask):
+        if not target or not self.threatened(sign):
+            return target
+        if self.feature == 'spread':
+            moved = min(ask - 1, target + self.response) if sign > 0 else max(bid + 1, target - self.response)
+            self.improve_calls += int(moved != target)
+            return moved
+        if self.response == 2 and sign * inventory >= 0:
+            self.pull_calls += 1
+            return 0
+        return target
+
+    def opening_cap(self, sign, inventory, other_exposure, cap):
+        if self.feature == 'spread' or not self.threatened(sign):
+            return cap
+        reducing = max(0, -sign * inventory - other_exposure)
+        allowed = reducing + (floor(max(0, cap - reducing) * .5) if self.response == 0 else 0)
+        changed = min(cap, allowed)
+        self.cap_calls += int(changed < cap)
+        return changed
+
+    def stats(self):
+        return {'pattern_entries': self.entries, 'pattern_active_us_observed': self.active_us,
+                'pattern_cap_changes': self.cap_calls, 'pattern_pure_open_pull_calls': self.pull_calls,
+                'pattern_quote_improve_calls': self.improve_calls}
 
 
 class InsertFairMM(BaseStrategy):
@@ -145,8 +284,13 @@ class InsertFairMM(BaseStrategy):
                0.006655522161163602)
     INTERCEPT_HB = 0.03422616134086689
 
-    def __init__(self):
+    def __init__(self, FEATURE='flow', WINDOW_US=100000, ENTER=.7, EXIT=.2,
+                 MAX_ACTIVE_US=500000, MIN_VOLUME=20, RESPONSE=1, REVERSE=0,
+                 DELAY_US=0, ENABLED=1):
         super().__init__()
+        self.ENABLED = ENABLED
+        self.pattern = FeatureState(FEATURE, WINDOW_US, ENTER, EXIT, MAX_ACTIVE_US,
+                                    MIN_VOLUME, RESPONSE, REVERSE, DELAY_US)
         self.inv = 0
         self.orders = {}          # id -> [sign, price, remaining, state(0 sent,1 live,2 cancel sent), kind]
         self.unwind_id = None
@@ -272,6 +416,10 @@ class InsertFairMM(BaseStrategy):
                 if new is None:
                     new = []
                 new.append((-1, p, oid))
+        if self.ENABLED:
+            matched = sum(t.quantity for t in trades)
+            signed = sum(t.quantity * (1 if t.book_side == 'ask' else -1) for t in trades)
+            self.pattern.step(now, b1, a1, bq, aq, dbv, dav, matched, signed)
         self.prev_ids = ids
         self.dbv = dbv
         self.dav = dav
@@ -835,6 +983,8 @@ class InsertFairMM(BaseStrategy):
 
         Size at the target = min(ORDER_SIZE, MAX_POS + CAP_EXTRA - sign*inv - other same-side exposure): with
         ORDER_SIZE > MAX_POS a full fill flips the position toward the opposite band edge (HB5 semantics)."""
+        if self.ENABLED:
+            target = self.pattern.target(sign, target, self.inv, self.b1, self.a1)
         orders = self.orders
         lim = self.MAX_POS
         over = sign * self.inv >= lim
@@ -862,6 +1012,8 @@ class InsertFairMM(BaseStrategy):
             r = -sign * self.inv - expo
             if cap > r:
                 cap = r
+        if self.ENABLED:
+            cap = self.pattern.opening_cap(sign, self.inv, expo, cap)
         if cap > self.ORDER_SIZE:
             cap = self.ORDER_SIZE
         need = cap - at_target
@@ -1026,5 +1178,8 @@ class InsertFairMM(BaseStrategy):
         self._rec_lastmid = None
 
     def stats(self):
-        return {'hb_takes': self.n_hb, 'takes': self.n_take, 'unwinds': self.n_unwind, 'snipes': self.n_snipe, 'impj': self.n_impj, 'inv': self.inv,
+        result = {'hb_takes': self.n_hb, 'takes': self.n_take, 'unwinds': self.n_unwind, 'snipes': self.n_snipe, 'impj': self.n_impj, 'inv': self.inv,
                 'open': len(self.orders), 'typ_b': round(self.typ_b, 3), 'typ_a': round(self.typ_a, 3)}
+        if self.ENABLED:
+            result.update(self.pattern.stats())
+        return result

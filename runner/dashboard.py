@@ -10,6 +10,7 @@ import socket
 import threading
 import time
 
+DATASET = '1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15'
 
 class Dashboard(ThreadingHTTPServer):
     daemon_threads = True
@@ -59,22 +60,35 @@ class Dashboard(ThreadingHTTPServer):
                 previous = self.jobs.get(path.stem)
                 # Terminal records are immutable; retries always receive a new job ID.
                 if previous and previous['status'] != 'running':
-                    jobs.append(previous)
+                    if previous.get('dataset') == DATASET:
+                        jobs.append(previous)
                     continue
                 result = json.loads(path.read_text())
                 directory = self.state / path.stem
+                dataset = result.get('dataset')
+                if dataset != DATASET:
+                    continue
+                if result.get('outcome', {}).get('status') == 'running' and (directory / 'walk-forward.json').exists():
+                    partial = json.loads((directory / 'walk-forward.json').read_text())
+                else:
+                    partial = result
                 meta_path = directory / 'upload.json'
                 meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
-                outcome = result.get('outcome', {})
+                outcome = partial.get('outcome', {})
                 folds = outcome.get('completed_folds')
                 if folds is None:
                     folds = len(list((directory / 'experiments/runs').glob('*/folds/*/outcome.json')))
-                row = {'job': path.stem, 'status': outcome.get('status', 'unknown'),
+                full = result.get('full_tape', {})
+                status = result.get('status', result.get('outcome', {}).get('status', 'unknown'))
+                row = {'job': path.stem, 'dataset': dataset, 'status': status,
+                             'stage': 'full tape' if status == 'running' and partial is not result else status,
+                             'full_tape': full,
                              'created': meta_path.stat().st_mtime if meta_path.exists() else path.stat().st_mtime,
                              'folds': folds, 'member': meta.get('member', ''), 'model': meta.get('model', ''),
-                             'hypothesis': meta.get('hypothesis', ''), 'run': result.get('run'),
-                             'runtime_seconds': outcome.get('runtime_seconds'), 'metrics': outcome.get('metrics', {}),
-                             'error': outcome.get('error'), 'performance': outcome.get('performance')}
+                             'hypothesis': meta.get('hypothesis', ''), 'run': partial.get('run'),
+                             'runtime_seconds': None if status == 'running' else (outcome.get('runtime_seconds', 0) + full.get('runtime_seconds', 0)),
+                             'metrics': outcome.get('metrics', {}),
+                             'error': outcome.get('error') or full.get('error'), 'performance': outcome.get('performance')}
                 self.jobs[path.stem] = row
                 jobs.append(row)
             except (OSError, ValueError):

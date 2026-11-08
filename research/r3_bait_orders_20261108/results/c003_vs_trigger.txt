@@ -1,0 +1,15 @@
+== executed >= 600: 1217 events. C003 position relative to the IOC direction just before it:
+                   n  drift2s  inv_with_after2s
+w                                              
+against at -100  380     2.53             -6.12
+against          152     1.19              0.16
+flat               3    -0.17             -2.67
+with             172     1.41             12.27
+with at +100     510     3.00             10.35
+== sweep 3+ levels, >= 300: 418 events. C003 position relative to the IOC direction just before it:
+                   n  drift2s  inv_with_after2s
+w                                              
+against at -100   73     1.89            -16.63
+against           18     4.67             23.94
+with              30     3.03              0.53
+with at +100     297     4.88             10.10

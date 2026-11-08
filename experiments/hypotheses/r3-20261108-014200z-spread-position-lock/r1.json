@@ -1,0 +1,13 @@
+{
+  "based_on_runs": [
+    "20261108T010012657393Z-b7a8413552ad"
+  ],
+  "change_reason": null,
+  "claim": "While the market-only spread is blown out (>= W ticks, held for 2 s), not quoting the passive side that would cut or flip C003's inventory raises C003 net PnL on Round 3 train expanding walk-forward, and beats the same lock fired 10 s late.",
+  "created_utc": "2026-11-08T01:42:33.428751+00:00",
+  "id": "r3-20261108-014200z-spread-position-lock",
+  "parent": null,
+  "rationale": "Exploratory anatomy of r3-20261108-012200z-vacated-level-guard (R3 train, post hoc): every >=15-tick jump (26/hour) was preceded within 3 s by a market spread >= 4; spread >= 5 covers 0.29% of time, ~1.9 episodes/min, 19% followed by such a jump within 3 s, preceding 22/26 jumps. Without passive fills in the 3 s before a jump C003 sat on the jump side 15/15; with >= 300 churned passive lots only 4/10, although it was on the jump side 8/10 five seconds earlier. Blocking the inventory-reducing passive side during the wide-spread window freezes the usually-correct pre-jump position; forecast takes and other order kinds are unchanged.",
+  "revision": 1,
+  "success_criterion": "Versus C003 (matched '-baseline' run; original 20261108T010012657393Z-b7a8413552ad: 217012, penalty 350, sampled drawdown 9624) on the same 5-fold expanding plan: '-off' (LOCK_ON=0) must reproduce it exactly. A lock variant ('-w5' LOCK_W=5 or '-w4' LOCK_W=4, both LOCK_HOLD_US=2000000) passes the development screen if aggregate net PnL >= +2% (>= 221352), >= 3/5 paired fold wins, penalty <= 350 and sampled drawdown <= 9624, AND beats the placebo '-w5late' (W=5, 2 s, LOCK_DELAY_US=10000000) in aggregate. Concrete (eligible for experiments/FUTURE_STRATEGIES.md) additionally requires that a continuous train-only diagnostic replay puts the variant on the jump side at more of the 26 >=15-tick train jumps than C003 (23/26 -> more). Caveat fixed now: W and the 3 s/2 s windows were chosen after inspecting these same train hours, so this walk-forward is in-sample development evidence only. Four variants fixed before measurement, all reported, no further search on these folds."
+}
