@@ -1,0 +1,8 @@
+{
+ "base": "/tmp/qminers-clean-round4/strategies/baseline.py",
+ "base_sha256": "9a02addf106f326a2a93847ad778714fa33e34aece0450bbef4ce80b76a0233f",
+ "overrides": {
+  "USE_QMM_FAIR": "False"
+ },
+ "sha256": "30628c9de30a1f9fa9e4ebfd15c101c03ed4ac7f9d53e5927508f08c0a6c0e3e"
+}

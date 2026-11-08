@@ -1,0 +1,8 @@
+{
+ "base": "/tmp/qminers-clean-round4/strategies/baseline.py",
+ "base_sha256": "9a02addf106f326a2a93847ad778714fa33e34aece0450bbef4ce80b76a0233f",
+ "overrides": {
+  "TAKE_MAX": "100"
+ },
+ "sha256": "2dfc8467e94e4b5ebfddad17451d843ab7be27bca9dda64dcbd96c28a26308c8"
+}

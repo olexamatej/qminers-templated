@@ -1,0 +1,5 @@
+FAIL dm_step                            r4 d=   -14,477 (-1.32%) t=-1.42 h1=-5,170 h2=-9,307 segs+=2/5 top=None dpen=-150 dfills=-1319 wall=225s x1.64 {'STEP_TH': '0.3', 'STEP_N': '1'}
+FAIL dm_clip                            r4 d=    -1,998 (-0.18%) t=-1.48 h1=-33 h2=-1,965 segs+=1/5 top=None dpen=+0 dfills=-4 wall=260s x1.9 {'PRED_CLIP': '1.0'}
+FAIL dm_invskew                         r4 d=   -38,572 (-3.52%) t=-1.59 h1=-23,628 h2=-14,944 segs+=0/5 top=None dpen=+571 dfills=+612 wall=246s x1.79 {'INV_SKEW': '0.003'}
+FAIL dm_entryoff                        r4 d=    -3,359 (-0.31%) t=-2.15 h1=-1,598 h2=-1,761 segs+=1/5 top=None dpen=+0 dfills=+282 wall=249s x1.82 {'ENTRY_U': '0.0'}
+FAIL dm_s2edges                         r4 d=   -25,115 (-2.29%) t=-1.11 h1=-23,022 h2=-2,093 segs+=2/5 top=None dpen=+0 dfills=+62 wall=247s x1.8 {'EDGE2_INC': '0.9', 'EDGE2_RED': '0.6'}
