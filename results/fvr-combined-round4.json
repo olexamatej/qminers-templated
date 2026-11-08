@@ -1,0 +1,75 @@
+{
+  "protocol": "continuous-full-tape-fixed-weights-v1",
+  "started_at": "2026-11-08T08:48:53.550235+00:00",
+  "completed_at": "2026-11-08T08:51:47.425752+00:00",
+  "source_commit": "85c7c0592adb9b2001ef0773868088b9f8383340",
+  "name": "Fair-value rider, tuned (combined)",
+  "strategy": {
+    "path": "strategies/fvr_combined_best.py",
+    "sha256": "24b3d46ecd396add62ae92cb1b44f9f175b83c53beae00370de3661ed159873c",
+    "parent": {
+      "path": "strategies/fair_value_rider.py",
+      "sha256": "5ce0b05ba19e7d779d85fab6f8581696b05b0abb0037defeb885ec027272ba90"
+    },
+    "change": "Parent is fair_value_rider.py as of 85c7c0592 (sha256 above; that file was edited upstream afterwards, so this is not the current fair_value_rider.py). Per-lane hill-climb on fair_value_rider, combined: OPPQ_LO 30->10, TSL_MIN_US 100000->70000, RIDE_TIMEOUT_US 150000->20000, VT_COOL_US 50000->5000, ENTRY_U -0.2->-0.4, ENTRY_ZHI -0.1->-0.2, EDGE2 0.75->1.05, EDGE_INC 0.15->0.0; everything else identical"
+  },
+  "dataset": {
+    "path": "data/round4_public.csv.gz",
+    "compressed_sha256": "a5417c3cffb0d102c5f04b916dce4197ef395901424ab76f7f7a9599f52e2a11",
+    "csv_sha256": "61c0b6d149e5e50806f1b09ba17fa69ac3e5d8d2cf884d6f11ce17b833af8a56",
+    "events": 2398520,
+    "first_time_s": "0.005934",
+    "last_time_s": "5999.999361",
+    "scope": "entire-public-dataset-is-train"
+  },
+  "replay": {
+    "accounts": 1,
+    "runs": 1,
+    "refit": false,
+    "splits": false,
+    "logs": false,
+    "python": "3.13.5",
+    "backend": "simulator.simulator.ExchangeSimulator",
+    "command": [
+      "uv",
+      "run",
+      "python",
+      "evaluate.py",
+      "strategies/fvr_combined_best.py",
+      "data/round4_public.csv",
+      "--output",
+      "logs/tune/combined/runs/dashboard"
+    ],
+    "wall_seconds": 173.9,
+    "latency_seconds": 0.005,
+    "max_position": 100,
+    "max_potential_position": 1000,
+    "position_breach_penalty_per_second": 10000.0
+  },
+  "attribution": {
+    "member": "Matyas Krejza",
+    "model": "claude-sonnet-5-5",
+    "reasoning_effort": "mixed"
+  },
+  "metrics": {
+    "fills": 7984,
+    "traded_volume": 881184,
+    "inventory": 100,
+    "cash": 345141.0,
+    "mark_price": 9554.0,
+    "breach_penalty": 11419.390000000005,
+    "pnl": 1289121.61,
+    "pnl_se": 94733.49264815764,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 100
+  },
+  "checks": {
+    "exit_code": 0,
+    "unchanged_inputs": true,
+    "pnl_identity": true,
+    "final_curve_matches_result": true,
+    "curve_reaches_last_market_event": true
+  }
+}
