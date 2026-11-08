@@ -18,6 +18,14 @@ organizer submission. When enabled, each upload also runs a continuous replay ac
 Round 3 tape, using the uploaded weights without refitting. This diagnostic
 includes exposed validation/test periods and is not an out-of-sample score.
 
+Auto-fitting also recognises two verified HB25 variants: Astra's risk-only cluster
+hook retains the original `hb25-ols-v1` predictive features; execution-time trade
+ingestion uses `hb25-all-trades-ols-v1`. The latter includes market trades from
+one-sided-book callbacks and applies flow windows at trade execution timestamps.
+Its preparation and fit cache keys are separate from the original recipe. Both
+retain five expanding train folds and the same label purge. Exact feature/helper
+signatures are checked; unknown feature changes still require a verified adapter.
+
 Set `RUNNER_URL` to the private HTTPS base URL supplied at deployment (including
 its secret path, without a trailing slash). Upload the raw `.py` file:
 
