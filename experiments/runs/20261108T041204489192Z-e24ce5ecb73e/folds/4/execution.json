@@ -1,0 +1,202 @@
+{
+  "actions": {
+    "cancel": 2298,
+    "submit": 2764
+  },
+  "actions_sha256": "d25e56411dcdda15ab160faccc9204212d6b2bd1cacd400ca14d3777f13584d9",
+  "by_order_type": {
+    "ioc": {
+      "accepted": 204,
+      "canceled": 41,
+      "fill_matches": 511,
+      "fill_ratio_lots": 0.8970456830112812,
+      "filled": 163,
+      "filled_lots": 32125,
+      "orders": 204,
+      "partially_filled": 348,
+      "requested_lots": 35812
+    },
+    "limit": {
+      "accepted": 2560,
+      "canceled": 2291,
+      "fill_matches": 570,
+      "fill_ratio_lots": 0.12598730463664295,
+      "filled": 267,
+      "filled_lots": 43546,
+      "orders": 2560,
+      "partially_filled": 303,
+      "requested_lots": 345638
+    }
+  },
+  "definitions": {
+    "actions": "Calls successfully returned by the engine context, including later rejects.",
+    "by_order_type": "LIMIT/IOC submission types, not maker/taker liquidity roles; ratio includes rejected requested lots.",
+    "digests": "Ordered concatenation of store.json_bytes records; actions include send time and returned ID.",
+    "fill_markout_1s": "side*(last valid market-only public mid at fill_time+1s - actual fill_price), matured strictly after endpoint including all same-timestamp rows; net of spread already, no extra half-tick deduction; EOF incomplete excluded. LIMIT is not a passive-liquidity claim.",
+    "fill_matches": "Private events with nonzero per-match filled_quantity; not unique order IDs.",
+    "filled_lots": "Sum of private per-match filled_quantity across LIMIT and IOC.",
+    "inventory_time_ge_us": "Exact private-fill inventory duration through engine end, inclusive thresholds; fresh zero account.",
+    "liquidity_markout_1s": "Actual public Trade maker_owner/taker_owner roles; alternative view of the same fills, do not sum with submission types. EOF private fills lacking another public callback are counted as liquidity-unobserved.",
+    "queue_residence": "First LIMIT acceptance to terminal private fill/cancel, with live EOF orders censored; modify keeps origin. Maker fill ages use concrete maker ID. Residence at order price, not continuous market touch. Includes actual native EOF drain for lifecycle times; no future market labels.",
+    "requested_lots": "Sum of submit quantities across LIMIT and IOC; modify is not a new request.",
+    "strategy_stats": "Existing strategy stats at fold end; unavailable when no stats method.",
+    "unavailable": [
+      "queue_ahead_behind",
+      "race_fills",
+      "forecast",
+      "callback_latency",
+      "pending_cancel_lots",
+      "captured_spread"
+    ]
+  },
+  "fill_markout_1s": {
+    "ioc": {
+      "event_sum_ticks": 233.0,
+      "event_weighted_ticks": 0.45596868884540115,
+      "events": 511,
+      "lot_sum_tick_lots": 17779.0,
+      "lots": 32125,
+      "missing_mid_lots": 0,
+      "missing_price_lots": 0,
+      "unmatured_events": 0,
+      "unmatured_lots": 0,
+      "volume_weighted_ticks": 0.553431906614786
+    },
+    "limit": {
+      "event_sum_ticks": 168.5,
+      "event_weighted_ticks": 0.29770318021201414,
+      "events": 566,
+      "lot_sum_tick_lots": 3731.0,
+      "lots": 43288,
+      "missing_mid_lots": 0,
+      "missing_price_lots": 0,
+      "unmatured_events": 4,
+      "unmatured_lots": 258,
+      "volume_weighted_ticks": 0.0861901681759379
+    }
+  },
+  "fill_matches": 1081,
+  "filled_lots": 75671,
+  "fold": 4,
+  "inventory_time_ge_us": {
+    "100": 333929291,
+    "80": 351929634,
+    "90": 346139687
+  },
+  "liquidity_markout_1s": {
+    "maker": {
+      "event_sum_ticks": 168.5,
+      "event_weighted_ticks": 0.29770318021201414,
+      "events": 566,
+      "lot_sum_tick_lots": 3731.0,
+      "lots": 43288,
+      "missing_mid_lots": 0,
+      "missing_price_lots": 0,
+      "unmatured_events": 4,
+      "unmatured_lots": 258,
+      "volume_weighted_ticks": 0.0861901681759379
+    },
+    "taker": {
+      "event_sum_ticks": 233.0,
+      "event_weighted_ticks": 0.45596868884540115,
+      "events": 511,
+      "lot_sum_tick_lots": 17779.0,
+      "lots": 32125,
+      "missing_mid_lots": 0,
+      "missing_price_lots": 0,
+      "unmatured_events": 0,
+      "unmatured_lots": 0,
+      "volume_weighted_ticks": 0.553431906614786
+    }
+  },
+  "liquidity_unobserved_lots": 0,
+  "private_minus_public_lots": 0,
+  "private_sha256": "c2b86f59d32f8c03059c6f3df0e88f2e2063d12fbf17854178b770656a557a09",
+  "private_statuses": {
+    "accepted": 2764,
+    "canceled": 2332,
+    "filled": 430,
+    "partially_filled": 651,
+    "rejected": 7
+  },
+  "queue_residence": {
+    "censored_elapsed_us": 942372,
+    "censored_limit_orders": 2,
+    "completed_limit_mean_us": 174506.64268960126,
+    "completed_limit_orders": 2558,
+    "completed_limit_p95_us": 824155.45,
+    "maker_age_lot_us": 20238621628,
+    "maker_age_lots": 43546,
+    "maker_fill_age_median_us": 404560.5,
+    "maker_fill_age_p95_us": 1297343.5999999996,
+    "maker_fill_age_volume_weighted_us": 464764.19482845726,
+    "maker_fill_matches_with_age": 570,
+    "maker_missing_origin_lots": 0
+  },
+  "requested_lots": 381450,
+  "run": "20261108T041204489192Z-e24ce5ecb73e",
+  "schema_version": 4,
+  "score_interval_us": [
+    2700000273,
+    3150000136
+  ],
+  "source_sha256": {
+    "build_native.py": "ec30d473878208719b91cee904950be3961db71e40aa954fd93269411cfe32f6",
+    "experiment.py": "76dd57263e1beac2e3123cc39b569bcc086c2377b927293b2e04d3440ec73d7f",
+    "experiment_tools/__init__.py": "f894e59a85654d2c402e141ad70fcbbff21863a72f8d5e6b01f37b2807bf413a",
+    "experiment_tools/attribution.py": "bf3ff060688428f2354251de20c7527d69099fc77d320d4624d770c75f85ae06",
+    "experiment_tools/audit_results.py": "d4064ab985fe8247f7ecbf35e895003822a310b4f7fe036d49bbed76331d8d28",
+    "experiment_tools/batch.py": "0ec115da18cc4b5ab907b86f9eae5ff07ad8b34cdb1b84683f97c306687352b7",
+    "experiment_tools/cache.py": "ebb69a9322c7da2a92ea1a1a816c95091381c6fefde5e323e08c181f7d8c3aee",
+    "experiment_tools/catalog.py": "5623f0cc3e25fc5d7fa7826dde7144cbbc9d08c959045fb6d5c0a70533e162a4",
+    "experiment_tools/evaluation.py": "3d45f93254343d4dc325626779e4df3f7b6a1d8af207842420178435af383c65",
+    "experiment_tools/execution_metrics.py": "ad3fb4b36401cbfaf7413792fe7500b2dafae2b09940c1a9b42a5887f33196a6",
+    "experiment_tools/execution_observer.py": "3d7bcc1473eb242525ed5068e2152f2211a7f7cde2adc38ecf6bda81b6570839",
+    "experiment_tools/forecast_observer.py": "2a5d4506d7828dcab7144093bf20fe5b59b169fdafd01bc9d29ebc5a2cfba96d",
+    "experiment_tools/hb25.py": "e79435d4388a159596f19ae049ed3199d953e0eead2daef99b72e70495b9f873",
+    "experiment_tools/hb8.py": "df0847495171eb8756d26115dd0da6bfc0de93a36b3eea0618641d10befcda00",
+    "experiment_tools/ifj.py": "6ddeae17fccef2355c55b614285c02da3ad3b94526d1e2392bbd270b03388013",
+    "experiment_tools/iteration.py": "ab034be45591993231eab34eee96622a562641b330381cd3c26813dc46276061",
+    "experiment_tools/models.py": "8ec8a115cbcbe339ad55d61042e6e096cf620c81ba972e113331683e17a71b3e",
+    "experiment_tools/paired.py": "418fbb5817a6bce1c677bc50261e813c6a57492e751505e934c49f66bdfb784c",
+    "experiment_tools/reporting.py": "e0f9f2b51be08ab107bc45d96e6baa983b540570a4914654e0c64d20a6fc5a9d",
+    "experiment_tools/runner.py": "7eea37eaf300d0687d171ecfb9d42722934b773b5f6290bd6d34bdb725e36255",
+    "experiment_tools/signal_observer.py": "e1976d3032ca06ef916dfdf5408621e6699e619377fba166af970b84f6241e93",
+    "experiment_tools/store.py": "0273cf5b40f4010f939234af79033f490bd7fc0995a394b3f8c816ea0976f424",
+    "experiment_tools/time_splits.py": "9f9ba2c840e5597439890f56727f778994372f424fcd5f7825dd0936e2e361a9",
+    "experiment_tools/tox.py": "1026581214d0306475e2aebd9d4f3296c771d812d8e25ab7ff38bad81a1f4016",
+    "experiment_tools/trade_prediction.py": "af59c08f23ba9fc1cb9f9ea0b7042ffea5555e5600ee2426d7fb9a68568bd4ad",
+    "experiment_tools/workflow.py": "b89b03b57ec0ec2c6baf1286e1151400ad16da9f700d906b282eaa8f5f93b704",
+    "experiment_tools/yx_models.py": "d5c7034a70e893bde11d2b1bc0a383854ceb40302dd0fbef9c5fd71874547238",
+    "experiment_tools/yx_policy.py": "3bbcbedde8d9548e9c0a5af1a3ba07b11016e59f69c9381f192a87739040d61c",
+    "experiments/r3-20261108-043000z-c003-residual-forecast/strategy.py": "c77b7c7d2f26ab0f871a232b40c4ee63ff9e57e7069bfdc21c42454fefac6050",
+    "pyproject.toml": "cfddf512b55bb61536b4419e59540f9aa3d51f9faeb1b84caa05e3454982fd2b",
+    "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+    "simulator/_engine_native.pxd": "524c7b522cf3689102997ba358b81210df1c58cccacd25cc2a40d53bfc061cbf",
+    "simulator/_engine_native_helpers.pxi": "f343bc86b2b1861be1484033a422cb71ab7f1ea6263275c558a05c9b4fec64f8",
+    "simulator/_models_native.pxd": "3f31d27a5304bf2e83c48e41376ccede014c7c7273e180b2998d048508d100aa",
+    "simulator/_strategy_native.pyx": "8b7513fc82d17d6175853e4a8431fe7f74dc7def85e05ce56630d6b57e04c3e6",
+    "simulator/_trend_native.pyx": "27e255e81c360be22eddbf877508c9b2c0958e9a48ebbc31bd1c08e22ee5272f",
+    "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+    "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+    "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+    "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+    "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+    "uv.lock": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0"
+  },
+  "strategy_stats": {
+    "cal_r": 1.0,
+    "cancels": 2298,
+    "flattens": 0,
+    "gate_activations": 6,
+    "inventory": 33,
+    "mom_orders": 0,
+    "mom_vol": 0,
+    "open_orders": 2,
+    "regimes": 6,
+    "sent": 2560,
+    "take_vol": 31980,
+    "takes": 201,
+    "unwinds": 3
+  }
+}

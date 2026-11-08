@@ -1,0 +1,14 @@
+P00	Lane P control: C006 + P flags all off (parity)
+P01	Lane P: enter volatile state while spread >= 3 (hold 500 ms), pre-jump hazard
+P02	Lane P: enter volatile state while spread >= 4 (hold 500 ms)
+P03	Lane P: enter volatile state on one-update mid jump >= 3 ticks (hold 500 ms)
+P04	Lane P: enter volatile state on one-update mid jump >= 5 ticks (hold 500 ms)
+P05	Lane P: enter volatile state while visible depth20 < 6000 lots (thin book hazard, hold 500 ms)
+P06	Lane P: enter volatile state while visible depth20 < 7500 lots (hold 500 ms)
+P07	Lane P: enter volatile state while spread >= 3, hold 1.5 s
+P08	Lane P: calm fade of 500 ms two-sided level move, pred -= 0.1*move
+P09	Lane P: calm fade of 500 ms two-sided level move, pred -= 0.25*move
+P10	Lane P: calm fade of 500 ms two-sided level move, pred -= 0.5*move
+P11	Lane P: volatile take threshold VT_TH 0.4 (forecast underscaled 1.4x in volatile)
+P12	Lane P: volatile take threshold VT_TH 0.35
+P13	Lane P: calm take threshold TAKE_TH 1.05 (forecast overscaled 0.8x in calm)

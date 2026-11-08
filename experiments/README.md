@@ -29,6 +29,8 @@ Generováno z `strategies/active.json`; modely jsou reference, nikoli nové tvrz
 | [round2-hindsight-ioc](../strategies/round2_hindsight_ioc.py) | oracle-reference | Full Round 2 IOC-only hindsight schedule; 1502597.57 net PnL, flat ending. Future information intentionally embedded; no private-data claim. See experiments/r2-20261107-212100z-oracle-impact/README.md. |
 | [ifj](../strategies/insert_fair_mm.py) | candidate | New R2 maker-taker: insert-price fair-value forecast (0.5 s, fit R2 [0,1350) s) for quote skew/pull and IOC takes, 2 s volatility gate with lower gated take margin. R2 WF 173027 vs HB5-R2-VOL 97133; full tape 470459. See experiments/r2-20261107-205200z-insert-fair-jump-mm/README.md. |
 | [r2-regime](../strategies/hybrid_mm_r2_regime.py) | candidate | r2-pnlmax regular state + separate volatile state (5 s RV gate 1.5; volatile takes without post-change wait, 50 ms cooldown, threshold 0.5, no calibration). Runner WF 125877 vs 107900, full tape 416002 vs 235586. Dominated by ifj. See experiments/r2-20261107-211600z-regime-switch/README.md. |
+| [round3-hindsight-ioc](../strategies/round3_hindsight_ioc.py) | oracle-reference | Full Round 3 hindsight IOC schedule; 1747782.89 net PnL, flat ending; best of 24 full-tape fits/combinations. Future information intentionally embedded. See experiments/r3-20261108-024100z-full-hindsight/README.md. |
+| [round3-hindsight-mixed](../strategies/round3_hindsight_mixed.py) | oracle-reference | Full Round 3 hindsight maker/taker schedule; 2454768.70 net PnL, flat ending, above IOC-only 1747782.89. Exact-tape future information embedded; no generalization/submission claim. See experiments/r3-20261108-033500z-hindsight-maker/README.md. |
 <!-- active-models:end -->
 
 <!-- canonical-train-eval:pointer -->
@@ -204,7 +206,7 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [Does an explicit pressure lifecycle improve decisions?](r3-20261108-003623z-pressure-lifecycle/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · xhigh | 7 |
 | [Short-history bot trade predictor](r3-20261108-004800z-trade-history/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · high | 4 |
 | [joint6 + hidden-insert quote guard (d2), frozen and placebo-tested](r3-20261108-005100z-gap-pull/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · xhigh | 4 |
-| [r3-20261108-005800z-r2regime-transfer](r3-20261108-005800z-r2regime-transfer/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Dominik Huml · claude-opus-5-5 · high; LufyCZ · gpt-6.1-sol · high | 12 |
+| [r3-20261108-005800z-r2regime-transfer](r3-20261108-005800z-r2regime-transfer/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Dominik Huml · claude-opus-5-5 · high; LufyCZ · gpt-6.1-sol · high; Padias · claude-opus-5-5 · high | 18 |
 | [age: one-factor lifecycle sensitivity](r3-20261108-005942z-feature-age/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · xhigh | 10 |
 | [burst: one-factor lifecycle sensitivity](r3-20261108-005942z-feature-burst/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · xhigh | 10 |
 | [depth: one-factor lifecycle sensitivity](r3-20261108-005942z-feature-depth/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · xhigh | 10 |
@@ -227,17 +229,28 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [learn opening IOC quality](r3-20261108-020000z-opening-ioc-quality/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · xhigh | 4 |
 | [Round 2 regime-switch IFJ na Round 3](r3-20261108-020000z-regime-ifj-joint6-transfer/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padias · claude-sonnet-5-5 · high | 1 |
 | [Add stale-liquidity trades to C006](r3-20261108-021500z-c006-stale-overlay/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · high | 5 |
-| [Round 3 full-tape hindsight PnL optimization](r3-20261108-024100z-full-hindsight/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Round 3 full-tape hindsight PnL optimization](r3-20261108-024100z-full-hindsight/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · high | 0 |
 | [r3-20261108-024100z-tooling-parity](r3-20261108-024100z-tooling-parity/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · xhigh | 1 |
 | [r3-20261108-025000z-c003-inventory-reservation](r3-20261108-025000z-c003-inventory-reservation/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [vědomé držení inventáře nad ±100](r3-20261108-025000z-over-band/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [r3-20261108-025100z-c003-circuit-breaker](r3-20261108-025100z-c003-circuit-breaker/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [r3-20261108-031000z-c003-all-trades](r3-20261108-031000z-c003-all-trades/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | olexamatej · gpt-6.1-sol · medium | 2 |
 | [r3-20261108-031001z-c006-all-trades](r3-20261108-031001z-c006-all-trades/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | olexamatej · gpt-6.1-sol · medium | 2 |
 | [opening maker action value (predictive gate)](r3-20261108-033000z-M01-maker-value/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [target 2 million](r3-20261108-033500z-hindsight-maker/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · high | 0 |
 | [whole-policy opening maker selector economics](r3-20261108-034000z-M03-maker-economics/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | olexamatej · gpt-6.1-sol · high | 6 |
+| [r3-20261108-034442z-rdf-gated-take](r3-20261108-034442z-rdf-gated-take/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · high | 6 |
+| [r3-20261108-034443z-crx-gated-controller](r3-20261108-034443z-crx-gated-controller/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · high | 13 |
+| [r3-20261108-034444z-ohc-opening-half](r3-20261108-034444z-ohc-opening-half/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · high | 6 |
+| [r3-20261108-034500z-oracle-momentum-hold](r3-20261108-034500z-oracle-momentum-hold/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · high | 7 |
 | [r3-20261108-035800z-c003-dir-hb25-shrinkage](r3-20261108-035800z-c003-dir-hb25-shrinkage/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | olexamatej · gemini-4-argon · high | 6 |
+| [r3-20261108-040500z-c003-take-gates](r3-20261108-040500z-c003-take-gates/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · high | 7 |
+| [r3-20261108-040536z-gated-forecast-fit](r3-20261108-040536z-gated-forecast-fit/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · high | 4 |
+| [r3-20261108-041427z-fast-onset-takes](r3-20261108-041427z-fast-onset-takes/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · high | 5 |
 | [r3-20261108-041700z-c003-dir-f10s-plus-deep](r3-20261108-041700z-c003-dir-f10s-plus-deep/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | olexamatej · gemini-4-argon · high | 6 |
+| [r3-20261108-043000z-c003-residual-forecast](r3-20261108-043000z-c003-residual-forecast/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · high | 8 |
 | [C006 historical R2 + R3 HB25 refit](r3-20261108-043000z-c006-r2r3/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | olexamatej · gpt-6.1-sol · medium | 4 |
+| [r3-20261108-044500z-runner-fit-check](r3-20261108-044500z-runner-fit-check/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padias · claude-opus-5-5 · high | 8 |
 | [provenance bridge](upload/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 1 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->

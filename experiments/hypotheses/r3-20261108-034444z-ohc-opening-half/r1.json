@@ -1,0 +1,13 @@
+{
+  "based_on_runs": [
+    "20261108T014214795881Z-2280d24274f4"
+  ],
+  "change_reason": null,
+  "claim": "If calm reducing-side quotes are split into a closing order and an opening order behind it, and only the opening order is removed when the forecast opposes the position it would open (s_O*(pred+fv) < -0.3), paired fold PnL improves >=2% with t>=2 vs C003 because adverse opening fills on sweeps are avoided while the closing queue slot is kept",
+  "created_utc": "2026-11-08T03:44:52.025240+00:00",
+  "id": "r3-20261108-034444z-ohc-opening-half",
+  "parent": null,
+  "rationale": "_side with OHC_MODE>=1: closing qty c=min(200,max(0,-s*I)) then opening qty sent after it at the same price (mode 1) or one tick worse (mode 2); adv_O cancels/reduces only the queue tail beyond c, re-arm after 100 ms (Fable 01 F3). Gated state unchanged.",
+  "revision": 1,
+  "success_criterion": "Development screen fixed before measurement: {'min_gain_pct': 2.0, 'min_gain': 0.0, 'min_wins': None, 'max_penalty': 850.0, 'max_drawdown': 12030.0, 'min_t': 2.0}; unset risk budgets use baseline values; paired block t >= min_t; unset min_wins adds no fold gate. No automatic promotion; disabled/control parity required."
+}

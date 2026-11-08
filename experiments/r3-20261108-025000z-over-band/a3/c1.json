@@ -1,0 +1,12 @@
+[
+ {"name":"base","params":{}},
+ {"name":"cap10","params":{"CAP_EXTRA":10,"GUARD_EXTRA":10}},
+ {"name":"cap20","params":{"CAP_EXTRA":20,"GUARD_EXTRA":20}},
+ {"name":"cap40","params":{"CAP_EXTRA":40,"GUARD_EXTRA":40}},
+ {"name":"cap60","params":{"CAP_EXTRA":60,"GUARD_EXTRA":60}},
+ {"name":"cap100","params":{"CAP_EXTRA":100,"GUARD_EXTRA":100}},
+ {"name":"cap200","params":{"CAP_EXTRA":200,"GUARD_EXTRA":200}},
+ {"name":"cap60_g0","params":{"CAP_EXTRA":60,"GUARD_EXTRA":0}},
+ {"name":"cap60_g30","params":{"CAP_EXTRA":60,"GUARD_EXTRA":30}},
+ {"name":"cap60_slip0","params":{"CAP_EXTRA":60,"GUARD_EXTRA":60,"UNWIND_SLIP":0}}
+]

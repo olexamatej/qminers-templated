@@ -1,0 +1,86 @@
+[
+ {
+  "name": "a4_r4_d1_j3_h20_sl-1",
+  "params": {
+   "OVR_HOLD_PRED": null,
+   "JS_QTY": 100,
+   "JS_EXTRA": 100,
+   "JS_COOL_US": 1000,
+   "JS_DIR": 1,
+   "JS_JUMP": 3,
+   "JS_HOLD_US": 20000,
+   "JS_SLIP": -1,
+   "OVR_HOLD_US": 20000
+  }
+ },
+ {
+  "name": "a4_r4_d1_j3_h20_sl-2",
+  "params": {
+   "OVR_HOLD_PRED": null,
+   "JS_QTY": 100,
+   "JS_EXTRA": 100,
+   "JS_COOL_US": 1000,
+   "JS_DIR": 1,
+   "JS_JUMP": 3,
+   "JS_HOLD_US": 20000,
+   "JS_SLIP": -2,
+   "OVR_HOLD_US": 20000
+  }
+ },
+ {
+  "name": "a4_r4_d-1_j3_h20_sl-1",
+  "params": {
+   "OVR_HOLD_PRED": null,
+   "JS_QTY": 100,
+   "JS_EXTRA": 100,
+   "JS_COOL_US": 1000,
+   "JS_DIR": -1,
+   "JS_JUMP": 3,
+   "JS_HOLD_US": 20000,
+   "JS_SLIP": -1,
+   "OVR_HOLD_US": 20000
+  }
+ },
+ {
+  "name": "a4_r4_d-1_j3_h20_sl-2",
+  "params": {
+   "OVR_HOLD_PRED": null,
+   "JS_QTY": 100,
+   "JS_EXTRA": 100,
+   "JS_COOL_US": 1000,
+   "JS_DIR": -1,
+   "JS_JUMP": 3,
+   "JS_HOLD_US": 20000,
+   "JS_SLIP": -2,
+   "OVR_HOLD_US": 20000
+  }
+ },
+ {
+  "name": "a4_r4_d-1_j5_h20_sl-1",
+  "params": {
+   "OVR_HOLD_PRED": null,
+   "JS_QTY": 100,
+   "JS_EXTRA": 100,
+   "JS_COOL_US": 1000,
+   "JS_DIR": -1,
+   "JS_JUMP": 5,
+   "JS_HOLD_US": 20000,
+   "JS_SLIP": -1,
+   "OVR_HOLD_US": 20000
+  }
+ },
+ {
+  "name": "a4_r4_d1_j3_h20_sl-1_q30",
+  "params": {
+   "OVR_HOLD_PRED": null,
+   "JS_QTY": 30,
+   "JS_EXTRA": 30,
+   "JS_COOL_US": 1000,
+   "JS_DIR": 1,
+   "JS_JUMP": 3,
+   "JS_HOLD_US": 20000,
+   "JS_SLIP": -1,
+   "OVR_HOLD_US": 20000
+  }
+ }
+]

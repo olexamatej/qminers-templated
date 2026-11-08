@@ -1,0 +1,20 @@
+C003 t_pred                  corr1s +0.3291 corr3s +0.1810 proxy@.5    158077 th* 0.5 proxy@th*    158077
+hb+fv H1.0 lam0.001          corr1s +0.3321 corr3s +0.1985 proxy@.5    132390 th* 0.75 proxy@th*    135290
+hb+fv H1.0 lam0.1            corr1s +0.3376 corr3s +0.2032 proxy@.5    143890 th* 1.5 proxy@th*    139764
+hb+fvx H1.0 lam0.001         corr1s +0.3320 corr3s +0.1987 proxy@.5    129190 th* 0.75 proxy@th*    136990
+hb+fvx H1.0 lam0.1           corr1s +0.3361 corr3s +0.2027 proxy@.5    139890 th* 1.5 proxy@th*    138064
+hb+fvx+ext H1.0 lam0.001     corr1s +0.3314 corr3s +0.1982 proxy@.5    133290 th* 1.0 proxy@th*    140464
+hb+fvx+ext H1.0 lam0.1       corr1s +0.3359 corr3s +0.2025 proxy@.5    140690 th* 1.0 proxy@th*    144364
+hb+fv H2.0 lam0.001          corr1s +0.3209 corr3s +0.2221 proxy@.5    113290 th* 0.75 proxy@th*    127490
+hb+fv H2.0 lam0.1            corr1s +0.3279 corr3s +0.2273 proxy@.5    126190 th* 1.5 proxy@th*    139164
+hb+fvx H2.0 lam0.001         corr1s +0.3214 corr3s +0.2227 proxy@.5    116890 th* 1.0 proxy@th*    129290
+hb+fvx H2.0 lam0.1           corr1s +0.3264 corr3s +0.2263 proxy@.5    125890 th* 1.5 proxy@th*    137664
+hb+fvx+ext H2.0 lam0.001     corr1s +0.3195 corr3s +0.2209 proxy@.5    113290 th* 0.5 proxy@th*    113290
+hb+fvx+ext H2.0 lam0.1       corr1s +0.3250 corr3s +0.2247 proxy@.5    122990 th* 1.5 proxy@th*    136564
+hb+fv H3.0 lam0.001          corr1s +0.2867 corr3s +0.2290 proxy@.5     71990 th* 1.5 proxy@th*     95439
+hb+fv H3.0 lam0.1            corr1s +0.2934 corr3s +0.2351 proxy@.5     94539 th* 1.5 proxy@th*     97639
+hb+fvx H3.0 lam0.001         corr1s +0.2877 corr3s +0.2293 proxy@.5     68690 th* 1.5 proxy@th*     99939
+hb+fvx H3.0 lam0.1           corr1s +0.2933 corr3s +0.2337 proxy@.5     87690 th* 1.5 proxy@th*    100639
+hb+fvx+ext H3.0 lam0.001     corr1s +0.2848 corr3s +0.2262 proxy@.5     70690 th* 1.5 proxy@th*     93639
+hb+fvx+ext H3.0 lam0.1       corr1s +0.2907 corr3s +0.2312 proxy@.5     97090 th* 1.5 proxy@th*     98039
+n_fit {1.0: 29011, 2.0: 29011, 3.0: 29011} n_oos 56229

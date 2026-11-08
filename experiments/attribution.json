@@ -559,5 +559,23 @@
       "confidence": "evidence",
       "source": "Audit session runtime metadata and Git identity; experiments/r2-20261107-212200z-results-audit/README.md"
     }
+  ],
+  "r3-20261108-024100z-full-hindsight": [
+    {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "Current-session attribution detected by experiment_tools.attribution; manual full-tape phase request.json files and provenance.json under experiments/r3-20261108-024100z-full-hindsight"
+    }
+  ],
+  "r3-20261108-033500z-hindsight-maker": [
+    {
+      "member": "LufyCZ",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "confidence": "evidence",
+      "source": "Current-session detection and manual phase request.json under experiments/r3-20261108-033500z-hindsight-maker"
+    }
   ]
 }

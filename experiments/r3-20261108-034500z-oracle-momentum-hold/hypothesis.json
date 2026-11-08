@@ -1,0 +1,13 @@
+{
+  "based_on_runs": [
+    "20261108T024125643797Z-8ce57eb2778f"
+  ],
+  "change_reason": null,
+  "claim": "If C003 tops up to +-100 in the direction of a clean momentum burst (mid moved >=3 ticks within 100 ms and spread back to 1 tick) and optionally holds that exposure for 1-2 s, walk-forward PnL improves vs C003, because on Round 3 train such bursts continue: round-trip IOC edge +2.2..+3.8 ticks/lot at 1-2 s, positive in all five 720 s blocks; the hindsight oracle earns 63% of its train carry in these jump episodes and 72% of each jump remains after a 2-tick confirmation.",
+  "created_utc": "2026-11-08T03:45:09.336420+00:00",
+  "id": "r3-20261108-034500z-oracle-momentum-hold",
+  "parent": null,
+  "rationale": "Pattern mined from the hindsight IOC oracle (strategies/round3_hindsight_ioc.py) on the train prefix: oracle big-inventory episodes start 0-10 ms before a 10-90 tick move that unfolds over 100-2000 ms. Causal proxy: clean repricing momentum. On trigger send an IOC at the touch for the gap to +-MAX_POS (worst-case band respected); during MH_HOLD_US suppress forecast takes and passive quotes that reduce the aligned position.",
+  "revision": 1,
+  "success_criterion": "Development screen fixed before measurement: {'min_gain_pct': 2.0, 'min_gain': 0.0, 'min_wins': None, 'max_penalty': None, 'max_drawdown': None, 'min_t': 2.0}; unset risk budgets use baseline values; paired block t >= min_t; unset min_wins adds no fold gate. No automatic promotion; disabled/control parity required."
+}

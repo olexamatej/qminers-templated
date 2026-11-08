@@ -56,3 +56,7 @@ Okno `[−5, +30]` a K = 15/30 jsou ve `scorecard.json`.
 - Detekce skrytého insertu je nejcennější otevřený problém: obrana i útok na 4 skocích ≈ 44k na train. Blokátor zůstává z [id-gap experimentu](../../experiments/r3-20261108-001500z-id-gap-jump/README.md): ID mezera má ~1.5 % přesnost a žádný směr. Další krok: hledat viditelnou signaturu ve stejných ~10–60 ms (cancel stale strany, druhý insert, směr posledních IOC), která by mezeru zpřesnila a dala směr.
 - Zbytek mezery (117k na 141 pomalých skocích ≥500 ms) je kvalita forecastu během pohybu; to už řeší FV z insertů (C003) a Bet A.
 - Katalog K = 10 je vhodný jako společný rozpad pro další R3 ablace: místo celkového PnL porovnávat "v oknech skoků / mimo" proti C003.
+
+## Lane H: skrytý insert jako alarm (8. 11. ~03:30 UTC, Padias / `claude-opus-5-5`)
+
+Popis: `scripts/hidden_sig.py` (L3 rekonstrukce, jen viditelné featury u skrytých řádků), runner alarmů `scripts/hi_alarms.py`. Kill rule z handoffu neprošel (přesnost ≥30 % jen v H1). Strategický test na C006 za flagem (`sprint/laneH/`, vypnutý = 341 238.56 přesně): alarm chytí 5/8 clusterů vždy správným směrem a IOC v nich vydělá +10k, ale 6.3% přesnost stojí −32k mimo ně; T −22.2k, P −1.6k, obě poloviny horší. Lane zavřen, detaily v `sprint/README.md` (Lane H). Scorecard má nové řádky C006 / laneH-P / laneH-T.

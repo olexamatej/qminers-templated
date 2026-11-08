@@ -76,7 +76,8 @@ def prepare(data, cache, end_us, *, all_trades=False):
     sim.run(data, start_us=0, end_us=end_us)
     d = np.frombuffer(obs.rows, dtype=np.int64).reshape(-1, 11)
     np.save(cache / 'market.npy', d)
-    flow = np.frombuffer(obs.trades, dtype=np.int64).reshape(-1, 3).copy() if all_trades else None
+    if all_trades:
+        np.save(cache / 'flow.npy', np.frombuffer(obs.trades, dtype=np.int64).reshape(-1, 3))
     del sim, obs, d
     d = np.load(cache / 'market.npy', mmap_mode='r')
     ts = d[:, 0]
@@ -89,6 +90,7 @@ def prepare(data, cache, end_us, *, all_trades=False):
     def back(w):
         return np.maximum(np.searchsorted(ts, ts - w, side='right') - 1, 0)
     if all_trades:
+        flow = np.load(cache / 'flow.npy', mmap_mode='r')
         flow_times = flow[:, 0]
         if np.any(np.diff(flow_times) < 0):
             raise ValueError('Trade timestamps must be chronological')
@@ -139,6 +141,7 @@ def prepare(data, cache, end_us, *, all_trades=False):
              information_end=label_end, label_available=label_end <= ts[-1])
     save(cache / 'extraction.json', {'rows': len(ts), 'first_us': int(ts[0]), 'last_us': int(ts[-1]),
          'end_exclusive_us': end_us, 'feature_order': list(FEATURES),
+         'flow_recipe': 'all-market-trades-execution-time' if all_trades else 'valid-book-callback-time',
          'flow_contract': 'all-trades-original-timestamps-v1' if all_trades else 'legacy-valid-callback-v1',
          'source': 'market-only parent observe.py + cv_fit.py, no holdout replay'})
 

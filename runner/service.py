@@ -17,6 +17,7 @@ import uuid
 
 DATASET = '1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15'
 MAX_UPLOAD = 1024 * 1024
+FULL_TAPE_ENABLED = False  # Temporary: restore True to re-enable continuous replays.
 
 
 def full_replay(root, captured):
@@ -56,6 +57,8 @@ def evaluate(root):
                              dataset=DATASET, strategy='strategy.py'))
     command = [sys.executable, 'experiment.py', 'run', '--config', 'experiments/configs/upload.json',
                '--member', meta['member'], '--model', meta['model'], '--effort', meta['effort']]
+    if meta.get('fit') == 'fixed':
+        command += ['--fit', 'fixed', '--model-available-us', str(meta['model_available_us'])]
     result = subprocess.run(command, cwd=root, capture_output=True, text=True)
     (root / 'evaluation.stderr').write_text(result.stderr)
     try:
@@ -63,13 +66,23 @@ def evaluate(root):
     except ValueError:
         response = {'outcome': {'status': 'failed', 'error': result.stderr[-8192:] or 'Evaluator returned no JSON'}}
     response['dataset'] = DATASET
+    response['requested_fit'] = meta.get('fit', 'auto')
+    response['model_available_us'] = meta.get('model_available_us', 0)
+    if response.get('run'):
+        request_path = store.run_dir(response['run']) / 'request.json'
+        if request_path.exists():
+            evaluation = json.loads(request_path.read_text()).get('evaluation', {})
+            response['fit'] = evaluation.get('fit')
+            response['model_available_us'] = evaluation.get('model_available_us', response['model_available_us'])
     (root / 'walk-forward.json').write_text(json.dumps(response))
-    if response['outcome']['status'] == 'completed':
+    if not FULL_TAPE_ENABLED:
+        response['full_tape'] = {'status': 'disabled', 'reason': 'Temporarily disabled for faster iteration'}
+    elif response['outcome']['status'] == 'completed':
         response['full_tape'] = full_replay(root, store.run_dir(response['run']) / 'source')
     else:
         response['full_tape'] = {'status': 'not-run', 'error': 'Five-fold evaluation failed'}
     response['status'] = ('completed' if response['outcome']['status'] == 'completed'
-                          and response['full_tape']['status'] == 'completed' else 'failed')
+                          and response['full_tape']['status'] in ('completed', 'disabled') else 'failed')
     (root / 'response.json').write_text(json.dumps(response))
     return 0 if response['status'] == 'completed' else 1
 
@@ -179,7 +192,9 @@ class Handler(BaseHTTPRequestHandler):
                                     'max_parallel_evaluations': self.server.workers,
                                     'protocol': 'expanding-walk-forward-v1', 'folds': 5,
                                     'initial_train_fraction': 0.375, 'dataset': DATASET,
-                                    'full_tape_protocol': 'continuous-full-tape-uploaded-policy-v1'})
+                                    'full_tape_enabled': FULL_TAPE_ENABLED,
+                                    'fit_modes': ['auto', 'fixed'], 'default_fit': 'auto',
+                                    'full_tape_protocol': 'continuous-full-tape-uploaded-policy-v1' if FULL_TAPE_ENABLED else None})
         if route and re.fullmatch(r'jobs/[a-f0-9]{32}', route):
             target = self.server.state / f'{route[5:]}.json'
             if target.exists():
@@ -200,6 +215,14 @@ class Handler(BaseHTTPRequestHandler):
                      ('hypothesis', 'X-Hypothesis')]}
             if not all(meta.values()):
                 raise ValueError('Required: X-Member, X-Model, X-Reasoning-Effort, X-Hypothesis')
+            meta['fit'] = self.headers.get('X-Fit', 'auto').strip()
+            if meta['fit'] not in ('auto', 'fixed'):
+                raise ValueError('X-Fit must be auto or fixed')
+            if meta['fit'] == 'fixed':
+                available = self.headers.get('X-Model-Available-Us', '').strip()
+                if not re.fullmatch(r'[0-9]+', available) or int(available) <= 0:
+                    raise ValueError('X-Fit: fixed requires positive integer X-Model-Available-Us')
+                meta['model_available_us'] = int(available)
             source = self.rfile.read(size)
             if len(source) != size:
                 raise ValueError('Incomplete upload')

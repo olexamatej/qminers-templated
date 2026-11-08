@@ -1,0 +1,25 @@
+fpt2: up 0.451 down 0.468 timeout 0.081
+fpt3: up 0.433 down 0.461 timeout 0.105
+fpt5: up 0.405 down 0.444 timeout 0.151
+C003 t_pred              oos   158077 [9303, 27020, 73500, 16344, 31910] lots 114448.0  prefix 84208
+veto g1 v+0.0            oos   157076 [9296, 26620, 73100, 15944, 32116] lots 109624.0  prefix 84608  corr(g,t_pred) 0.86
+blend g1 w0.5            oos   160183 [11403, 26720, 73700, 14644, 33716] lots 135438.0  prefix 85308
+blend g1 w1.0            oos   157876 [10796, 25920, 72500, 13944, 34716] lots 143624.0  prefix 84708
+veto g3 v-0.5            oos   152476 [9096, 26020, 74300, 15544, 27516] lots 106224.0  prefix 84708  corr(g,t_pred) 0.62
+veto g3 v+0.0            oos   143076 [9496, 24020, 65500, 16944, 27116] lots 88224.0  prefix 78908  corr(g,t_pred) 0.62
+blend g3 w0.5            oos   154777 [11203, 22520, 72100, 14844, 34110] lots 134248.0  prefix 83908
+blend g3 w1.0            oos   149583 [9303, 22920, 72300, 14344, 30716] lots 136438.0  prefix 83608
+veto g5 v-0.5            oos   145015 [9303, 19158, 73500, 16344, 26710] lots 88648.0  prefix 81108  corr(g,t_pred) 0.32
+veto g5 v+0.0            oos    99525 [10203, 6558, 50700, 14344, 17720] lots 60838.0  prefix 67908  corr(g,t_pred) 0.32
+blend g5 w0.5            oos   148177 [9603, 21120, 71700, 15244, 30510] lots 128848.0  prefix 84008
+blend g5 w1.0            oos   134777 [8603, 15520, 68600, 15544, 26510] lots 126448.0  prefix 80608
+veto fpt2 v+0.0          oos   157476 [9096, 27020, 73700, 16344, 31316] lots 112424.0  prefix 84608  corr(g,t_pred) 0.91
+veto fpt2 v+0.5          oos   156250 [9570, 26220, 70000, 17744, 32716] lots 89875.0  prefix 88208  corr(g,t_pred) 0.91
+blend fpt2 w0.5          oos   162283 [11003, 27620, 74500, 15944, 33216] lots 135238.0  prefix 84108
+blend fpt2 w1.0          oos   154290 [9710, 25120, 72300, 13744, 33416] lots 149624.0  prefix 83708
+veto fpt3 v+0.0          oos   154950 [8570, 28220, 73500, 16344, 28316] lots 105275.0  prefix 87408  corr(g,t_pred) 0.84
+blend fpt3 w0.5          oos   156583 [10203, 25020, 72900, 16244, 32216] lots 135838.0  prefix 84908
+blend fpt3 w1.0          oos   148690 [9710, 21920, 71700, 14344, 31016] lots 148824.0  prefix 80508
+veto fpt5 v+0.0          oos   147676 [8896, 22620, 72600, 16044, 27516] lots 91024.0  prefix 86908  corr(g,t_pred) 0.75
+blend fpt5 w0.5          oos   160483 [11003, 25420, 74300, 15844, 33916] lots 128438.0  prefix 83908
+blend fpt5 w1.0          oos   153983 [10303, 23020, 73200, 14944, 32516] lots 132038.0  prefix 82508
