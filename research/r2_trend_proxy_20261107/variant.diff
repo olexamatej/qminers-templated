@@ -1,0 +1,74 @@
+diff --git a/home/dev/.t3/worktrees/qminers-templated/research-r2-information-first/experiments/r2-20261107-193000z-information-first/variants/tsl0_vol21.py b/research/r2_trend_proxy_20261107/tsl0_trend80.py
+index 01000641..24e2f4c7 100644
+--- a/home/dev/.t3/worktrees/qminers-templated/research-r2-information-first/experiments/r2-20261107-193000z-information-first/variants/tsl0_vol21.py
++++ b/research/r2_trend_proxy_20261107/tsl0_trend80.py
+@@ -144,7 +144,8 @@ class HybridTakeReplace(BaseStrategy):
+     K_REF = 0.9
+     CAL_RMIN = 0.3
+     FAIR_KF = 0.0             # fair += FAIR_KF * fast
+-    VOL_HI = 21.0              # >0: widen passive edges by VOL_EDGE while the trailing VOL_WIN_US |dmid| path exceeds this
++    VOL_KIND = 1               # 0: trailing path; 1: absolute net move from last callback <= now-window
++    VOL_HI = 6.0              # >0: widen both passive edges when selected trailing VOL_WIN_US movement exceeds this
+     VOL_EDGE = 1.0
+     VOL_WIN_US = 10_000_000
+ 
+@@ -391,24 +392,41 @@ class HybridTakeReplace(BaseStrategy):
+             eb = red if self.inv < 0 else inc
+             es = red if self.inv > 0 else inc
+         if self.VOL_HI:
+-            if self.vprev and mid != self.vprev:
+-                self.vq_t.append(now)
+-                d = mid - self.vprev
+-                d = d if d > 0 else -d
+-                self.vq_v.append(d)
+-                self.vsum += d
+-            self.vprev = mid
+-            vt = self.vq_t
+-            vi = self.vq_i
+-            cut = now - self.VOL_WIN_US
+-            while vi < len(vt) and vt[vi] <= cut:
+-                self.vsum -= self.vq_v[vi]
+-                vi += 1
+-            if vi > 5000:
+-                del vt[:vi]
+-                del self.vq_v[:vi]
+-                vi = 0
+-            self.vq_i = vi
++            if self.VOL_KIND == 1:
++                if not self.vq_t or mid != self.vprev:
++                    self.vq_t.append(now)
++                    self.vq_v.append(mid)
++                self.vprev = mid
++                vi = self.vq_i
++                cut = now - self.VOL_WIN_US
++                while vi + 1 < len(self.vq_t) and self.vq_t[vi + 1] <= cut:
++                    vi += 1
++                # Before a full window exists, use the first observed mid.
++                self.vsum = abs(mid - self.vq_v[vi])
++                if vi > 5000:
++                    del self.vq_t[:vi]
++                    del self.vq_v[:vi]
++                    vi = 0
++                self.vq_i = vi
++            else:
++                if self.vprev and mid != self.vprev:
++                    self.vq_t.append(now)
++                    d = mid - self.vprev
++                    d = d if d > 0 else -d
++                    self.vq_v.append(d)
++                    self.vsum += d
++                self.vprev = mid
++                vt = self.vq_t
++                vi = self.vq_i
++                cut = now - self.VOL_WIN_US
++                while vi < len(vt) and vt[vi] <= cut:
++                    self.vsum -= self.vq_v[vi]
++                    vi += 1
++                if vi > 5000:
++                    del vt[:vi]
++                    del self.vq_v[:vi]
++                    vi = 0
++                self.vq_i = vi
+             if self.vsum > self.VOL_HI + 1e-9:
+                 eb += self.VOL_EDGE
+                 es += self.VOL_EDGE

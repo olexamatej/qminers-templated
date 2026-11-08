@@ -1,0 +1,297 @@
+{
+  "protocol": "expanding-walk-forward-v1",
+  "scope": "train-only",
+  "dataset": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+  "spec": {
+    "protocol": "expanding-walk-forward-v1",
+    "folds": 20,
+    "initial_train_fraction": 0.05,
+    "training_window_us": null,
+    "embargo_us": 0,
+    "fit": "fixed",
+    "observe_execution": true,
+    "model_available_us": 67
+  },
+  "folds": [
+    {
+      "method": "expanding",
+      "fold": 1,
+      "training": [
+        [
+          67,
+          180000063
+        ]
+      ],
+      "validation": [
+        180000063,
+        351000059
+      ]
+    },
+    {
+      "method": "expanding",
+      "fold": 2,
+      "training": [
+        [
+          67,
+          351000059
+        ]
+      ],
+      "validation": [
+        351000059,
+        522000056
+      ]
+    },
+    {
+      "method": "expanding",
+      "fold": 3,
+      "training": [
+        [
+          67,
+          522000056
+        ]
+      ],
+      "validation": [
+        522000056,
+        693000053
+      ]
+    },
+    {
+      "method": "expanding",
+      "fold": 4,
+      "training": [
+        [
+          67,
+          693000053
+        ]
+      ],
+      "validation": [
+        693000053,
+        864000050
+      ]
+    },
+    {
+      "method": "expanding",
+      "fold": 5,
+      "training": [
+        [
+          67,
+          864000050
+        ]
+      ],
+      "validation": [
+        864000050,
+        1035000047
+      ]
+    },
+    {
+      "method": "expanding",
+      "fold": 6,
+      "training": [
+        [
+          67,
+          1035000047
+        ]
+      ],
+      "validation": [
+        1035000047,
+        1206000044
+      ]
+    },
+    {
+      "method": "expanding",
+      "fold": 7,
+      "training": [
+        [
+          67,
+          1206000044
+        ]
+      ],
+      "validation": [
+        1206000044,
+        1377000040
+      ]
+    },
+    {
+      "method": "expanding",
+      "fold": 8,
+      "training": [
+        [
+          67,
+          1377000040
+        ]
+      ],
+      "validation": [
+        1377000040,
+        1548000037
+      ]
+    },
+    {
+      "method": "expanding",
+      "fold": 9,
+      "training": [
+        [
+          67,
+          1548000037
+        ]
+      ],
+      "validation": [
+        1548000037,
+        1719000034
+      ]
+    },
+    {
+      "method": "expanding",
+      "fold": 10,
+      "training": [
+        [
+          67,
+          1719000034
+        ]
+      ],
+      "validation": [
+        1719000034,
+        1890000031
+      ]
+    },
+    {
+      "method": "expanding",
+      "fold": 11,
+      "training": [
+        [
+          67,
+          1890000031
+        ]
+      ],
+      "validation": [
+        1890000031,
+        2061000028
+      ]
+    },
+    {
+      "method": "expanding",
+      "fold": 12,
+      "training": [
+        [
+          67,
+          2061000028
+        ]
+      ],
+      "validation": [
+        2061000028,
+        2232000025
+      ]
+    },
+    {
+      "method": "expanding",
+      "fold": 13,
+      "training": [
+        [
+          67,
+          2232000025
+        ]
+      ],
+      "validation": [
+        2232000025,
+        2403000022
+      ]
+    },
+    {
+      "method": "expanding",
+      "fold": 14,
+      "training": [
+        [
+          67,
+          2403000022
+        ]
+      ],
+      "validation": [
+        2403000022,
+        2574000018
+      ]
+    },
+    {
+      "method": "expanding",
+      "fold": 15,
+      "training": [
+        [
+          67,
+          2574000018
+        ]
+      ],
+      "validation": [
+        2574000018,
+        2745000015
+      ]
+    },
+    {
+      "method": "expanding",
+      "fold": 16,
+      "training": [
+        [
+          67,
+          2745000015
+        ]
+      ],
+      "validation": [
+        2745000015,
+        2916000012
+      ]
+    },
+    {
+      "method": "expanding",
+      "fold": 17,
+      "training": [
+        [
+          67,
+          2916000012
+        ]
+      ],
+      "validation": [
+        2916000012,
+        3087000009
+      ]
+    },
+    {
+      "method": "expanding",
+      "fold": 18,
+      "training": [
+        [
+          67,
+          3087000009
+        ]
+      ],
+      "validation": [
+        3087000009,
+        3258000006
+      ]
+    },
+    {
+      "method": "expanding",
+      "fold": 19,
+      "training": [
+        [
+          67,
+          3258000006
+        ]
+      ],
+      "validation": [
+        3258000006,
+        3429000003
+      ]
+    },
+    {
+      "method": "expanding",
+      "fold": 20,
+      "training": [
+        [
+          67,
+          3429000003
+        ]
+      ],
+      "validation": [
+        3429000003,
+        3600000000
+      ]
+    }
+  ]
+}

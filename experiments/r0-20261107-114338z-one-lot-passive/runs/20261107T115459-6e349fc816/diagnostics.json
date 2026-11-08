@@ -1,0 +1,89 @@
+{
+  "official_cli_result_parity": true,
+  "observer_runtime_s": 0.07527103499887744,
+  "ledger_private_checks": 38,
+  "lifecycle_and_matches": {
+    "accepted": 20,
+    "canceled": 6,
+    "matches_maker": 12,
+    "filled": 12
+  },
+  "role_volume": {
+    "maker": 12
+  },
+  "side_volume": {
+    "B": 5,
+    "A": 7
+  },
+  "side_cash": {
+    "B": -49997,
+    "A": 70001
+  },
+  "fill_wait_us": {
+    "count": 12,
+    "mean": 593220.8333333334,
+    "q95": 1631155
+  },
+  "markouts": [
+    {
+      "horizon_us": 5000,
+      "covered_matches": 12,
+      "total_matches": 12,
+      "censored_or_missing_mid": 0,
+      "mean_ticks": 0.5,
+      "quantity_weighted_ticks": 0.5,
+      "max_observation_delay_us": 5711,
+      "buy_mean_ticks": 0.5,
+      "sell_mean_ticks": 0.5
+    },
+    {
+      "horizon_us": 50000,
+      "covered_matches": 12,
+      "total_matches": 12,
+      "censored_or_missing_mid": 0,
+      "mean_ticks": 0.5,
+      "quantity_weighted_ticks": 0.5,
+      "max_observation_delay_us": 14006,
+      "buy_mean_ticks": 0.5,
+      "sell_mean_ticks": 0.5
+    },
+    {
+      "horizon_us": 250000,
+      "covered_matches": 9,
+      "total_matches": 12,
+      "censored_or_missing_mid": 3,
+      "mean_ticks": 0.5555555555555556,
+      "quantity_weighted_ticks": 0.5555555555555556,
+      "max_observation_delay_us": 3747,
+      "buy_mean_ticks": 0.375,
+      "sell_mean_ticks": 0.7
+    }
+  ],
+  "markout_reference": "first valid market-only visible midpoint callback at/after fill+h; missing mid censored; not executable PnL",
+  "time_weighted_abs_inventory": 0.797088,
+  "active_duration_us": 5000000,
+  "long_duration_us": 2263657,
+  "short_duration_us": 1514058,
+  "max_abs_inventory": 3,
+  "terminal_sweep": -19998.0,
+  "before_drain": {
+    "internal_us": 10027441,
+    "cash": 20004.0,
+    "inventory": -2,
+    "sweep": -19998.0,
+    "pnl": 6.0
+  },
+  "after_drain": {
+    "internal_us": 10027441,
+    "cash": 20004.0,
+    "inventory": -2,
+    "sweep": -19998.0,
+    "pnl": 6.0
+  },
+  "eof_delta_pnl": 0.0,
+  "anchor_mid": 10000.0,
+  "terminal_visible_market_mid": 9998.5,
+  "inventory_drift_contribution": 3.0,
+  "cash_plus_inventory_at_anchor": 4.0,
+  "sweep_minus_terminal_mid": -1.0
+}

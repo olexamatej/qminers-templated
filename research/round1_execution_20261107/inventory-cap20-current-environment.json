@@ -1,0 +1,31 @@
+{
+  "run": "20261107T130321897144Z-618a74af9460",
+  "status": "coordinator actual-ledger verified",
+  "maximum_abs_inventory": 20,
+  "every_fill_account_reconciled": true,
+  "metrics": {
+    "abs_inventory_q50": 20,
+    "abs_inventory_q68": 20,
+    "abs_inventory_q95": 20,
+    "abs_inventory_q997": 20,
+    "breach_penalty": 0.0,
+    "cash": -113134,
+    "closed_position_cycles": 10069,
+    "drawdown_sampled": 107.0,
+    "fills": 23200,
+    "inventory": 20,
+    "mark_price": 10052.0,
+    "own_fill_events": 26382,
+    "pnl": 87906.0,
+    "pnl_se": 1854.816481876115,
+    "terminal_markout": 201040.0,
+    "traded_volume": 400634
+  },
+  "runtime_seconds": 22.10417566000251,
+  "environment_equal_T18": true,
+  "limitations": [
+    "same cap, different lot20 and quote/refresh policy, not one-factor causal ablation",
+    "TRAIN only; no validation/test",
+    "other worker historical Python3.13.9 result is not this measured context"
+  ]
+}

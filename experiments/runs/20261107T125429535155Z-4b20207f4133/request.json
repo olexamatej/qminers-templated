@@ -1,0 +1,149 @@
+{
+  "account_mode": "flat-cold-start-market-history-eof-drain-v1",
+  "bundle": "fcf0a9652e98820414253460284beb503b302fa767ebd0739e0d75b1aa791966",
+  "candidate": {
+    "artifacts": [],
+    "candidate": "r1-20261107-123500z-mm-capacity-C003",
+    "created_utc": "2026-11-07T12:54:21.196454+00:00",
+    "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+    "hypothesis_revision": "r1-20261107-123500z-mm-capacity-r2",
+    "params": {},
+    "seed": 0,
+    "source_sha256": {
+      "experiment.py": "63c860c1931f0358fb7fa9b269e93453f840a8d1c356db543ae61cda32979409",
+      "experiment_tools/__init__.py": "f894e59a85654d2c402e141ad70fcbbff21863a72f8d5e6b01f37b2807bf413a",
+      "experiment_tools/models.py": "f0d1f9381f57f8556d2ac28d3f9cfc786317bb8bbf9b71d04a5192825a3c4716",
+      "experiment_tools/runner.py": "b58360db2ba55dc7232223e7a04d77f21bc0cc53b70d90c863860006767e8cf3",
+      "experiment_tools/store.py": "a289cf48c7ae8767aad7ca4ba0b9e2a0d5e0f178469e6310e7c5df2ba37ba618",
+      "experiment_tools/workflow.py": "4328ac2d834525458e3172c38c776f012538f36afc1ca5b1d27d5865943122d7",
+      "experiments/r1-20261107-123500z-mm-capacity/strategy.py": "0f90883cb1e77ca4a9f3badace7780b0f3dfde66b5e57aad2e6efb122b100a6b",
+      "pyproject.toml": "d278a8b9888bd880a8768208985042f6228502caa9af86a6682f3c7b5e594e46",
+      "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+      "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+      "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+      "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+      "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+      "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+      "uv.lock": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0"
+    },
+    "strategy": "experiments/r1-20261107-123500z-mm-capacity/strategy.py"
+  },
+  "created_utc": "2026-11-07T12:54:29.535443+00:00",
+  "dataset": {
+    "created_utc": "2026-11-07T12:05:21.809642+00:00",
+    "first_us": 8661,
+    "id": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+    "last_us": 11999999025,
+    "name": "round-1-public-20261107",
+    "original_path": "/home/dev/projects/personal/qminers-templated/data/round1.csv.gz",
+    "original_sha256": "7546b737c03c858705c29e65e6c880c1f12fbe63ab65a46b3b0ee057d41d6b6d",
+    "provenance": "Round 1 public input supplied by Matyas, imported in team commit 68ec02f from ~/Downloads/round1.csv; dashboard download origin not independently verified. Import and split registration used schema, row count, Time, integrity hashes only; no prices, LOB, features or strategy evaluation inspected here. Initial uninspected is the economic-access status supported by available records, not a team-wide access audit. Last 40 minutes reserved for one frozen final candidate; report any prior external exploration before opening. Time boundaries fixed before economic analysis.",
+    "rows": 4411336,
+    "segments": [
+      {
+        "end_us": 7200000000,
+        "initial_exposure": "uninspected",
+        "name": "train",
+        "start_us": 8661
+      },
+      {
+        "end_us": 9600000000,
+        "initial_exposure": "uninspected",
+        "name": "validation",
+        "start_us": 7200000000
+      },
+      {
+        "end_us": 11999999026,
+        "initial_exposure": "uninspected",
+        "name": "test",
+        "start_us": 9600000000
+      }
+    ]
+  },
+  "environment": {
+    "implementation": "CPython",
+    "packages": {
+      "annotated-types": "0.8.0",
+      "blinker": "1.9.0",
+      "certifi": "2026.10.23",
+      "charset-normalizer": "3.5.2",
+      "click": "8.5.0",
+      "cloudpickle": "3.1.2",
+      "comm": "0.2.3",
+      "cython": "3.3.1",
+      "dash": "4.5.0",
+      "flask": "3.1.3",
+      "idna": "3.20",
+      "importlib-metadata": "10.1.0",
+      "itsdangerous": "2.2.0",
+      "janus": "2.0.0",
+      "jinja2": "3.1.6",
+      "joblib": "1.6.0",
+      "markupsafe": "3.0.4",
+      "narwhals": "2.28.0",
+      "nest-asyncio": "1.6.0",
+      "numpy": "2.5.4",
+      "orjson": "3.13.0",
+      "packaging": "26.3",
+      "pandas": "3.0.6",
+      "plotly": "6.9.0",
+      "plotly-resampler": "0.11.1",
+      "pydantic": "2.14.3",
+      "pydantic-core": "2.50.4",
+      "pydantic_core": "2.50.4",
+      "python-dateutil": "4.0.0",
+      "pytz": "2026.6",
+      "qminers-algo-arena": "0.1.0",
+      "requests": "2.34.2",
+      "retrying": "1.4.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "setuptools": "84.2.1",
+      "threadpoolctl": "3.8.0",
+      "tsdownsample": "0.1.5.1",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.0",
+      "werkzeug": "3.1.9",
+      "zipp": "4.1.2"
+    },
+    "python": "3.13.18"
+  },
+  "final": false,
+  "git": {
+    "branch": "feat/market-making-strategies",
+    "head": "7c41b921b95d536128117bf5469422c4c4516966",
+    "root": "/home/padak/qminers-templated",
+    "tracked_changes": ""
+  },
+  "hypothesis": {
+    "based_on_runs": [],
+    "change_reason": "r1 was registered against a local split registration of 362e8208 (train [0,6000s), validation [6000,9000s)) made unaware of the team lock on main (train [0,7200s), validation [7200,9600s), test [9600s,end)). r2 restates the claim on the team train split only. Exposure before r2: train-split sweeps of ~100 market_maker configs over [0,6000s); 6 configs scored with tools/compare.py and 2 runner runs over [6000,9000s), which covers [7200,9000s) of the team validation block. Team test [9600s,end) never touched.",
+    "claim": "C004 (market_maker with quote_size 95, inventory_skew 0.01, levels 2, soft_limit 80) earns more than C003 (the previous market_maker defaults: quote_size 60, inventory_skew 0.05, levels 1, soft_limit 50) on the team Round 1 train split, with zero breach penalty. C005 (team InventoryMarketMaker, unchanged) is measured alongside as the strongest known reference.",
+    "created_utc": "2026-11-07T12:54:20.976466+00:00",
+    "id": "r1-20261107-123500z-mm-capacity",
+    "parent": "r1-20261107-123500z-mm-capacity-r1",
+    "rationale": "Spread is 1 tick ~93% of the time and passive fills earn ~0.2 ticks/lot after 1 s regardless of book imbalance, so PnL scales with filled volume; the binding constraint is the worst-case inventory cap. Post-hoc: chosen from sweeps on [0,6000s), which is inside the team train split, so this is in-sample development evidence only.",
+    "revision": 2,
+    "success_criterion": "Train PnL of C004 >= 1.3x C003, breach penalty 0 for both, and C004 PnL increase positive in at least 5 of 6 twenty-minute train blocks. Comparison with C005 is reported, not part of the criterion."
+  },
+  "id": "20261107T125429535155Z-4b20207f4133",
+  "parent": null,
+  "retry": null,
+  "segment": {
+    "end_us": 7200000000,
+    "initial_exposure": "uninspected",
+    "name": "train",
+    "start_us": 8661
+  },
+  "timeout_seconds": 900,
+  "worker_command": [
+    "/home/padak/qminers-templated/.venv/bin/python",
+    "/home/padak/qminers-templated/experiments/runs/20261107T125429535155Z-4b20207f4133/source/experiment.py",
+    "_worker",
+    "/home/padak/qminers-templated/experiments/runs/20261107T125429535155Z-4b20207f4133/request.json",
+    "/home/padak/qminers-templated/data/snapshots/362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940.csv",
+    "/home/padak/qminers-templated/logs/experiments/20261107T125429535155Z-4b20207f4133"
+  ]
+}

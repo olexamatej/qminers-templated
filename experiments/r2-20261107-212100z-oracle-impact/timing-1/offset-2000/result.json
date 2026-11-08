@@ -1,0 +1,18 @@
+{
+  "offset_us": 2000,
+  "result": {
+    "fills": 4218,
+    "traded_volume": 355019,
+    "inventory": 723,
+    "cash": -5689402.0,
+    "mark_price": 9689.0,
+    "breach_penalty": 38567443.839999124,
+    "pnl": -37251698.839999124,
+    "pnl_se": 401916.73058523133,
+    "abs_inventory_q50": 172,
+    "abs_inventory_q68": 328,
+    "abs_inventory_q95": 785,
+    "abs_inventory_q997": 956
+  },
+  "strategy_sha256": "62127225b5915b21bb0b875d9c110e67152fc835e69e5fdd5ee0c81bb5ac9879"
+}

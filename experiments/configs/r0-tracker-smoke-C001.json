@@ -1,0 +1,25 @@
+{
+  "artifacts": [],
+  "candidate": "r0-tracker-smoke-C001",
+  "created_utc": "2026-11-07T11:32:49.102577+00:00",
+  "dataset": "dd4e00e281abe50c9a19e16c147ccbc0b5b69835fee567f00136402ef1e01d08",
+  "hypothesis_revision": "r0-20261107-112900z-tracker-smoke-r1",
+  "params": {},
+  "seed": 0,
+  "source_sha256": {
+    "experiment.py": "09a14db271bc4221304bcd78bc2a48dcdd8d0f744c9951cf01e7ccec1f31d9db",
+    "experiment_tools/__init__.py": "f894e59a85654d2c402e141ad70fcbbff21863a72f8d5e6b01f37b2807bf413a",
+    "experiment_tools/models.py": "f0d1f9381f57f8556d2ac28d3f9cfc786317bb8bbf9b71d04a5192825a3c4716",
+    "experiment_tools/runner.py": "b58360db2ba55dc7232223e7a04d77f21bc0cc53b70d90c863860006767e8cf3",
+    "experiment_tools/store.py": "a289cf48c7ae8767aad7ca4ba0b9e2a0d5e0f178469e6310e7c5df2ba37ba618",
+    "experiments/r0-20261107-112900z-tracker-smoke/strategy.py": "f6513d77cd9d83a6e5f8ab817ea196aa678b5ec6431f287872724da76ed9d2f3",
+    "pyproject.toml": "b033c20c7f6dd242dee77028c5c5e95bc55fec1e6f7dc5d4d027eac48ea01bbc",
+    "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+    "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+    "simulator/models.py": "d66d6155376fae92285dae5d749a5c0d58b94a8f1e5dc01a37da6d0ac6974f63",
+    "simulator/simulator.py": "2510c1df8577ec5207e74b9dd4e3f89edf7c42e951cf1cbff9f0af3b8e5da422",
+    "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+    "uv.lock": "6f7803004c4c4fe5fbe354b88c4958593bb0673ebe73419aed9e2620d37d1ccc"
+  },
+  "strategy": "experiments/r0-20261107-112900z-tracker-smoke/strategy.py"
+}

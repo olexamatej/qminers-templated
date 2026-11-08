@@ -1,0 +1,682 @@
+[
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx7-vol-hurdle-T2-01.json",
+    "family": "Yx7",
+    "fit": "yx-policy-v1",
+    "label": "Yx7-T2-01",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx7-vol-hurdle-T2-02.json",
+    "family": "Yx7",
+    "fit": "yx-policy-v1",
+    "label": "Yx7-T2-02",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx7-vol-hurdle-T2-03.json",
+    "family": "Yx7",
+    "fit": "yx-policy-v1",
+    "label": "Yx7-T2-03",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx7-vol-hurdle-T2-04.json",
+    "family": "Yx7",
+    "fit": "yx-policy-v1",
+    "label": "Yx7-T2-04",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx7-vol-hurdle-T2-05.json",
+    "family": "Yx7",
+    "fit": "yx-policy-v1",
+    "label": "Yx7-T2-05",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx7-vol-hurdle-T2-06.json",
+    "family": "Yx7",
+    "fit": "yx-policy-v1",
+    "label": "Yx7-T2-06",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx7-vol-hurdle-T2-07.json",
+    "family": "Yx7",
+    "fit": "yx-policy-v1",
+    "label": "Yx7-T2-07",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx7-vol-hurdle-T2-08.json",
+    "family": "Yx7",
+    "fit": "yx-policy-v1",
+    "label": "Yx7-T2-08",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx7-vol-hurdle-T2-09.json",
+    "family": "Yx7",
+    "fit": "yx-policy-v1",
+    "label": "Yx7-T2-09",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx7-vol-hurdle-T2-10.json",
+    "family": "Yx7",
+    "fit": "yx-policy-v1",
+    "label": "Yx7-T2-10",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx7-vol-hurdle-T2-11.json",
+    "family": "Yx7",
+    "fit": "yx-policy-v1",
+    "label": "Yx7-T2-11",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx7-vol-hurdle-T2-12.json",
+    "family": "Yx7",
+    "fit": "yx-policy-v1",
+    "label": "Yx7-T2-12",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx8-forecast-hurdle-T2-01.json",
+    "family": "Yx8",
+    "fit": "yx-policy-v1",
+    "label": "Yx8-T2-01",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx8-forecast-hurdle-T2-02.json",
+    "family": "Yx8",
+    "fit": "yx-policy-v1",
+    "label": "Yx8-T2-02",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx8-forecast-hurdle-T2-03.json",
+    "family": "Yx8",
+    "fit": "yx-policy-v1",
+    "label": "Yx8-T2-03",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx8-forecast-hurdle-T2-04.json",
+    "family": "Yx8",
+    "fit": "yx-policy-v1",
+    "label": "Yx8-T2-04",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx8-forecast-hurdle-T2-05.json",
+    "family": "Yx8",
+    "fit": "yx-policy-v1",
+    "label": "Yx8-T2-05",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx8-forecast-hurdle-T2-06.json",
+    "family": "Yx8",
+    "fit": "yx-policy-v1",
+    "label": "Yx8-T2-06",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx9-hybrid-hurdle-T2-01.json",
+    "family": "Yx9",
+    "fit": "yx-policy-v1",
+    "label": "Yx9-T2-01",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx9-hybrid-hurdle-T2-02.json",
+    "family": "Yx9",
+    "fit": "yx-policy-v1",
+    "label": "Yx9-T2-02",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx9-hybrid-hurdle-T2-03.json",
+    "family": "Yx9",
+    "fit": "yx-policy-v1",
+    "label": "Yx9-T2-03",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx9-hybrid-hurdle-T2-04.json",
+    "family": "Yx9",
+    "fit": "yx-policy-v1",
+    "label": "Yx9-T2-04",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx9-hybrid-hurdle-T2-05.json",
+    "family": "Yx9",
+    "fit": "yx-policy-v1",
+    "label": "Yx9-T2-05",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx9-hybrid-hurdle-T2-06.json",
+    "family": "Yx9",
+    "fit": "yx-policy-v1",
+    "label": "Yx9-T2-06",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx9-hybrid-hurdle-T2-07.json",
+    "family": "Yx9",
+    "fit": "yx-policy-v1",
+    "label": "Yx9-T2-07",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx9-hybrid-hurdle-T2-08.json",
+    "family": "Yx9",
+    "fit": "yx-policy-v1",
+    "label": "Yx9-T2-08",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx9-hybrid-hurdle-T2-09.json",
+    "family": "Yx9",
+    "fit": "yx-policy-v1",
+    "label": "Yx9-T2-09",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx9-hybrid-hurdle-T2-10.json",
+    "family": "Yx9",
+    "fit": "yx-policy-v1",
+    "label": "Yx9-T2-10",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx9-hybrid-hurdle-T2-11.json",
+    "family": "Yx9",
+    "fit": "yx-policy-v1",
+    "label": "Yx9-T2-11",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx9-hybrid-hurdle-T2-12.json",
+    "family": "Yx9",
+    "fit": "yx-policy-v1",
+    "label": "Yx9-T2-12",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx14-confidence-sizing-T2-01.json",
+    "family": "Yx14",
+    "fit": "yx-policy-v1",
+    "label": "Yx14-T2-01",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx14-confidence-sizing-T2-02.json",
+    "family": "Yx14",
+    "fit": "yx-policy-v1",
+    "label": "Yx14-T2-02",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx14-confidence-sizing-T2-03.json",
+    "family": "Yx14",
+    "fit": "yx-policy-v1",
+    "label": "Yx14-T2-03",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx14-confidence-sizing-T2-04.json",
+    "family": "Yx14",
+    "fit": "yx-policy-v1",
+    "label": "Yx14-T2-04",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx14-confidence-sizing-T2-05.json",
+    "family": "Yx14",
+    "fit": "yx-policy-v1",
+    "label": "Yx14-T2-05",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx14-confidence-sizing-T2-06.json",
+    "family": "Yx14",
+    "fit": "yx-policy-v1",
+    "label": "Yx14-T2-06",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx14-confidence-sizing-T2-07.json",
+    "family": "Yx14",
+    "fit": "yx-policy-v1",
+    "label": "Yx14-T2-07",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx14-confidence-sizing-T2-08.json",
+    "family": "Yx14",
+    "fit": "yx-policy-v1",
+    "label": "Yx14-T2-08",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx14-confidence-sizing-T2-09.json",
+    "family": "Yx14",
+    "fit": "yx-policy-v1",
+    "label": "Yx14-T2-09",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx15-deep-ioc-T2-01.json",
+    "family": "Yx15",
+    "fit": "yx-policy-v1",
+    "label": "Yx15-T2-01",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx15-deep-ioc-T2-02.json",
+    "family": "Yx15",
+    "fit": "yx-policy-v1",
+    "label": "Yx15-T2-02",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx15-deep-ioc-T2-03.json",
+    "family": "Yx15",
+    "fit": "yx-policy-v1",
+    "label": "Yx15-T2-03",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx15-deep-ioc-T2-04.json",
+    "family": "Yx15",
+    "fit": "yx-policy-v1",
+    "label": "Yx15-T2-04",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx15-deep-ioc-T2-05.json",
+    "family": "Yx15",
+    "fit": "yx-policy-v1",
+    "label": "Yx15-T2-05",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx15-deep-ioc-T2-06.json",
+    "family": "Yx15",
+    "fit": "yx-policy-v1",
+    "label": "Yx15-T2-06",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx18-pending-risk-T2-01.json",
+    "family": "Yx18",
+    "fit": "yx-policy-v1",
+    "label": "Yx18-T2-01",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx18-pending-risk-T2-02.json",
+    "family": "Yx18",
+    "fit": "yx-policy-v1",
+    "label": "Yx18-T2-02",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx29-conditional-fair-T2-01.json",
+    "family": "Yx29",
+    "fit": "yx-policy-v1",
+    "label": "Yx29-T2-01",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx29-conditional-fair-T2-02.json",
+    "family": "Yx29",
+    "fit": "yx-policy-v1",
+    "label": "Yx29-T2-02",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx29-conditional-fair-T2-03.json",
+    "family": "Yx29",
+    "fit": "yx-policy-v1",
+    "label": "Yx29-T2-03",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx29-conditional-fair-T2-04.json",
+    "family": "Yx29",
+    "fit": "yx-policy-v1",
+    "label": "Yx29-T2-04",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx29-conditional-fair-T2-05.json",
+    "family": "Yx29",
+    "fit": "yx-policy-v1",
+    "label": "Yx29-T2-05",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx29-conditional-fair-T2-06.json",
+    "family": "Yx29",
+    "fit": "yx-policy-v1",
+    "label": "Yx29-T2-06",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx29-conditional-fair-T2-07.json",
+    "family": "Yx29",
+    "fit": "yx-policy-v1",
+    "label": "Yx29-T2-07",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx29-conditional-fair-T2-08.json",
+    "family": "Yx29",
+    "fit": "yx-policy-v1",
+    "label": "Yx29-T2-08",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx29-conditional-fair-T2-09.json",
+    "family": "Yx29",
+    "fit": "yx-policy-v1",
+    "label": "Yx29-T2-09",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx30-toxic-l2-T2-01.json",
+    "family": "Yx30",
+    "fit": "yx-policy-v1",
+    "label": "Yx30-T2-01",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx30-toxic-l2-T2-02.json",
+    "family": "Yx30",
+    "fit": "yx-policy-v1",
+    "label": "Yx30-T2-02",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx30-toxic-l2-T2-03.json",
+    "family": "Yx30",
+    "fit": "yx-policy-v1",
+    "label": "Yx30-T2-03",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx30-toxic-l2-T2-04.json",
+    "family": "Yx30",
+    "fit": "yx-policy-v1",
+    "label": "Yx30-T2-04",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx30-toxic-l2-T2-05.json",
+    "family": "Yx30",
+    "fit": "yx-policy-v1",
+    "label": "Yx30-T2-05",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx30-toxic-l2-T2-06.json",
+    "family": "Yx30",
+    "fit": "yx-policy-v1",
+    "label": "Yx30-T2-06",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx34-asymmetric-ladder-T2-01.json",
+    "family": "Yx34",
+    "fit": "fixed",
+    "label": "Yx34-T2-01",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx34-asymmetric-ladder-T2-02.json",
+    "family": "Yx34",
+    "fit": "fixed",
+    "label": "Yx34-T2-02",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx34-asymmetric-ladder-T2-03.json",
+    "family": "Yx34",
+    "fit": "fixed",
+    "label": "Yx34-T2-03",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx34-asymmetric-ladder-T2-04.json",
+    "family": "Yx34",
+    "fit": "fixed",
+    "label": "Yx34-T2-04",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx35-conditional-capacity-T2-01.json",
+    "family": "Yx35",
+    "fit": "yx-policy-v1",
+    "label": "Yx35-T2-01",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx35-conditional-capacity-T2-02.json",
+    "family": "Yx35",
+    "fit": "yx-policy-v1",
+    "label": "Yx35-T2-02",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx35-conditional-capacity-T2-03.json",
+    "family": "Yx35",
+    "fit": "yx-policy-v1",
+    "label": "Yx35-T2-03",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx35-conditional-capacity-T2-04.json",
+    "family": "Yx35",
+    "fit": "yx-policy-v1",
+    "label": "Yx35-T2-04",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx35-conditional-capacity-T2-05.json",
+    "family": "Yx35",
+    "fit": "yx-policy-v1",
+    "label": "Yx35-T2-05",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx35-conditional-capacity-T2-06.json",
+    "family": "Yx35",
+    "fit": "yx-policy-v1",
+    "label": "Yx35-T2-06",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx36-inventory-target-T2-01.json",
+    "family": "Yx36",
+    "fit": "yx-policy-v1",
+    "label": "Yx36-T2-01",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx36-inventory-target-T2-02.json",
+    "family": "Yx36",
+    "fit": "yx-policy-v1",
+    "label": "Yx36-T2-02",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx36-inventory-target-T2-03.json",
+    "family": "Yx36",
+    "fit": "yx-policy-v1",
+    "label": "Yx36-T2-03",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx36-inventory-target-T2-04.json",
+    "family": "Yx36",
+    "fit": "yx-policy-v1",
+    "label": "Yx36-T2-04",
+    "observe": true,
+    "stage": "main"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx2-measurement-contract-T2-hb8.json",
+    "family": "Yx2",
+    "fit": "fixed",
+    "label": "hb8",
+    "observe": true,
+    "stage": "controls"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx2-measurement-contract-T2-hb5.json",
+    "family": "Yx2",
+    "fit": "fixed",
+    "label": "hb5",
+    "observe": true,
+    "stage": "controls"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx2-measurement-contract-T2-hb5-r2ref.json",
+    "family": "Yx2",
+    "fit": "fixed",
+    "label": "hb5-r2ref",
+    "observe": true,
+    "stage": "controls"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx2-measurement-contract-T2-hb5-strict.json",
+    "family": "Yx2",
+    "fit": "fixed",
+    "label": "hb5-strict",
+    "observe": true,
+    "stage": "controls"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx2-measurement-contract-T2-policy.json",
+    "family": "Yx2",
+    "fit": "yx-policy-v1",
+    "label": "policy",
+    "observe": true,
+    "stage": "controls"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx2-measurement-contract-T2-ladder.json",
+    "family": "Yx2",
+    "fit": "fixed",
+    "label": "ladder",
+    "observe": true,
+    "stage": "controls"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx2-measurement-contract-T2-ladder-copy.json",
+    "family": "Yx2",
+    "fit": "fixed",
+    "label": "ladder-copy",
+    "observe": true,
+    "stage": "controls"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx2-measurement-contract-T2-static-50.json",
+    "family": "Yx2",
+    "fit": "yx-policy-v1",
+    "label": "static-50",
+    "observe": true,
+    "stage": "controls"
+  },
+  {
+    "config": "experiments/configs/r2-20261107-204823z-yx2-measurement-contract-T2-static-75.json",
+    "family": "Yx2",
+    "fit": "yx-policy-v1",
+    "label": "static-75",
+    "observe": true,
+    "stage": "controls"
+  }
+]

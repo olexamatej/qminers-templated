@@ -1,0 +1,9 @@
+# Keep ordinary code searches focused on live code. Results/manifests remain visible.
+# Read a specific archive with: rg --no-ignore <pattern> <archive-path>
+experiments/runs/*/source/
+experiments/*/archive/
+strategies/archive/
+research/train_eval_20261107/imports/
+research/train_eval_20261107/imported-source/
+research/train_eval_20261107/oracle_sources/
+research/native_method_ports_20261107/original_sources/

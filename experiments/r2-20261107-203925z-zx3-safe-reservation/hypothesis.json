@@ -1,0 +1,7 @@
+{
+  "id": "r2-20261107-203925z-zx3-safe-reservation",
+  "revision": 1,
+  "claim": "Zx3: reserving all unconfirmed same-side quantity and processing each cumulative fill once prevents new-order race exposure without changing HB8 alpha.",
+  "rationale": "HB8 OVERSUB and TAKE_OVERSUB release pending-cancel capacity before confirmation. Reject handling can delete pending orders; duplicate private fills can double inventory. Keep pending-new/live/pending-modify/pending-cancel capacity until confirmed.",
+  "success_criterion": "Mechanical invariant: sends never make signed inventory plus all remaining same-side reservations exceed 100, except an existing imported breach; partial fills, rejected modify and duplicate callbacks are correct. Safety non-inferiority: full five-fold PnL >=99% of compatible original HB8, no higher total penalty and no worse worst fold. One safe candidate plus flag-off parity control and remote unchanged HB8/HB5 controls; no tuning."
+}

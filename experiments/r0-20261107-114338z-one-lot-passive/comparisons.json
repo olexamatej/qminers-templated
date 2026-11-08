@@ -1,0 +1,56 @@
+[
+  {
+    "window": "train",
+    "baseline_experiment": "r0-20261107-114338z-one-lot-passive",
+    "baseline_run": "20261107T115508-f07003cc06",
+    "candidate_experiment": "r0-20261107-114338z-one-lot-passive",
+    "candidate_run": "20261107T115521-f358f0d4a4",
+    "delta_pnl": 1856.0,
+    "matched_keys": [
+      "data",
+      "prefix",
+      "window",
+      "endpoint",
+      "settings",
+      "simulator_sha256",
+      "lock_sha256"
+    ],
+    "branch_commits_may_differ": true
+  },
+  {
+    "window": "validation1",
+    "baseline_experiment": "r0-20261107-114338z-one-lot-passive",
+    "baseline_run": "20261107T120943-8b7d4a24dd",
+    "candidate_experiment": "r0-20261107-114338z-one-lot-passive",
+    "candidate_run": "20261107T121045-cf96808679",
+    "delta_pnl": 1182.0,
+    "matched_keys": [
+      "data",
+      "prefix",
+      "window",
+      "endpoint",
+      "settings",
+      "simulator_sha256",
+      "lock_sha256"
+    ],
+    "branch_commits_may_differ": true
+  },
+  {
+    "window": "validation2",
+    "baseline_experiment": "r0-20261107-114338z-one-lot-passive",
+    "baseline_run": "20261107T120944-a51145744a",
+    "candidate_experiment": "r0-20261107-114338z-one-lot-passive",
+    "candidate_run": "20261107T121105-eabc39a526",
+    "delta_pnl": 1308.0,
+    "matched_keys": [
+      "data",
+      "prefix",
+      "window",
+      "endpoint",
+      "settings",
+      "simulator_sha256",
+      "lock_sha256"
+    ],
+    "branch_commits_may_differ": true
+  }
+]

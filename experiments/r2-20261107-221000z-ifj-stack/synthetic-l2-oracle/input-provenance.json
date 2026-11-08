@@ -1,0 +1,8 @@
+{
+  "path": "/home/metju/qminers-templated/synthetic-data.csv",
+  "sha256": "80b777729006d4d75596984fb5501320e06571f58b9fae5dfc05d4c90675f663",
+  "matches_decompressed_round2_snapshot_file": true,
+  "snapshot_gzip_path": "/home/metju/qminers-templated/data/lob_synthetic_round2_20261107/synthetic_train_snapshots.csv.gz",
+  "native_strategy_pnl": "not identifiable from aggregated snapshots",
+  "comparison_fraction": "not computed; R2 event-tape PnL is a different dataset/protocol"
+}

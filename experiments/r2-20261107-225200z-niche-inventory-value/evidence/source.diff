@@ -1,0 +1,71 @@
+diff --git a/experiments/r2-20261107-225200z-niche-inventory-value/README.md b/experiments/r2-20261107-225200z-niche-inventory-value/README.md
+index 39fff6e8..fb4070d6 100644
+--- a/experiments/r2-20261107-225200z-niche-inventory-value/README.md
++++ b/experiments/r2-20261107-225200z-niche-inventory-value/README.md
+@@ -21,7 +21,7 @@ Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky t
+ | Parent coordinator | Dominik Huml / gpt-6.1-sol / xhigh |
+ | Registrace | 2026-11-07, před novým měřením této vlny |
+ | Baseline | research/ifj_niche_wave_20261107/baseline_181377.py SHA256 e20f087109b8fc9ef5e838a53705512c8c706fa824fd5cdde3c2534dce4b704e |
+-| Branch | Tool-managed experiment worktree; actual branch recorded by worker |
++| Branch | t3/0b3d75ac; HEAD před prací c9e03b8c834c69179d5002e200b9ee8f3311f8e8 |
+ 
+ ## 1. Hypotéza
+ 
+@@ -37,4 +37,56 @@ Navržený, neověřený. První praktický důkaz má přednost před širokým
+ 
+ ## 3. Výsledky
+ 
+-Not run. WF a full reportovat odděleně. Full zatím unavailable; součet foldů jej nenahrazuje. Rozhodnutí pending.
++Syntetický technický gate prošel; learned action-value politika zastavena pro chybějící empirický label harness. Žádný kandidát k promotion. Podrobnosti a přesná omezení níže.
++
++## Předregistrace konkrétního testu (před novým měřením)
++
++Veřejný kauzální stav: aktuální inventář, pending/reducing lots, IFJ signál a veřejná opačná hloubka do20ticků. Akce A je původní IOC q; B ponechá reducing `min(q,max(0,-s*I))` a odebere nejvýše50 opening lots. Label případného učení je `V_A(t+2s)-V_B(t+2s)` při nezměněném pokračování celé IFJ, kde V je cash + engine executable markout − skutečná penalta. Není to mid label ani povinný exit. Zatím žádný fit ani enabled ekonomická varianta.
++
++První falsifikovatelný gate: deepcopy+rebind musí zachovat přesný sled public/private callbacků a jejich now_us, FIFO fill pořadí, pending send/cancel/modify a jejich aktivaci, účet, exposure/penalty a sampling timers v malé syntetické historii; no-rebind negativní kontrola musí selhat. Navíc rozvětvení nesmí měnit původní větev a identické pokračování skutečné zmrazené IFJ musí být shodné. Neshoda znamená STOP pro learned action-value. Úspěch tohoto gate opravňuje jen syntetický důkaz možnosti, nikoliv PnL tvrzení. Bez dostupného kauzálního checkpoint/continuation label harnessu na prefixu a remote podpory nebudou zástupné mid labely ani generic cap/cooldown nasazeny.
++
++Novost: coverage + Astra B sekce4/REPORT73–77 již odmítají generic skew/cap/reduce; nový objekt je párová hodnota při vlastní změně knihy a pokračování stejné policy. Parent fork probe ověřil pouze jednu pending objednávku a clock alias, zde je cílem chybějící konkrétní historie. Ověření dle feature-verification: L0 deterministické consumer historie, přímo native engine, pozitivní a negativní kontroly; nejde o retained model ani obecný důkaz checkpoint správnosti.
++
++## Skutečný výsledek, 2026-11-07
++
++Dominik Huml / **gpt-6-astra / high**; skutečná větev `t3/0b3d75ac`. Žádný další checkout, subagent, push, merge ani submission. Žádná R2 data nebyla při tomto testu čtena.
++
++**Mechanismus je možný, ekonomická hypotéza zatím neověřená.** Dva krátké skripty používají skutečný `simulator._engine_native`, 5ms latenci, veřejnou depth20, limity100/1000 a penalty10000/s. Přesný parent je uložen v [source snapshotu](evidence/source/baseline_181377.py), SHA256 `e20f087109b8fc9ef5e838a53705512c8c706fa824fd5cdde3c2534dce4b704e`. Není garantována byte-identita s historickým uploadem.
++
++### Technický checkpoint gate
++
++[checkpoint_probe.py](checkpoint_probe.py), [výsledek](evidence/synthetic.json), [callback trace](evidence/trace.json), [syntetická CSV](evidence/fixture.csv):
++
++- Deepcopy + **celý nový StrategyContext** dává shodnou historii a stav původního a kopírovaného enginu: 9 public a12 private callbacků, pending IOC/modify/cancel, FIFO, cash, inventory, penalty, vzorkování a lazy inventory timers. Samostatně ověřeno, že pokračování kopie nemění původní checkpoint.
++- FIFO: v12ms nejprve market10, potom první user15; v20ms první user25 před druhým user20. Reduce-size zachová pořadí, cancel se provede v12ms a časovaná IOC v18ms. Přesné fill pořadí je v JSON.
++- Negativní kontrola bez rebinding selže: private modify má event timestamp12000us, ale `now_us()` vrací7000us. To je přímo pozorovaná chyba kopie, ne hypotéza.
++- Ruční jednotlivé kroky navíc odpovídají standardnímu `engine.run(fixture.csv)` po stejném finálním materializování statistik. Native optimalizace ukládá dobu inventáře odloženě v `_native_inventory_level/_native_inventory_since`; `run()` ji flushuje přes `_abs_inventory_quantile`. První porovnání bez flush mělo rozdíl posledních1080000us při inventory175. Po zohlednění skutečného kontraktu stav přesně souhlasí. Tuto důležitou kontrolu parentův původní probe neměl.
++
++První pracovní fixture měla dvě chyby očekávání: časovaná sell99 neměla cizí likviditu (self-trade zakázaný), následně byla podhodnocena penalta, protože market sell plní naše BUY a inventář navyšuje. Fixture nyní explicitně přidává bid98 a testuje sell98; skutečný výsledný inventory175 a penalty10880 jsou pevné assertions. Nejde o optimalizaci policy podle zisku.
++
++### Párové pokračování celé zmrazené IFJ
++
++[ifj_pair_probe.py](ifj_pair_probe.py), [výsledek](evidence/ifj-pair.json), [obě callback historie](evidence/ifj-traces.json). Subclass přidává jen záznam callbacků a volá beze změny parent implementation. Identické pokračování po kopii se shoduje v engine i strategickém stavu. Šest příkladů ověřuje zachování reducing části pro obě strany.
++
++V oddělené syntetické větvi je v1ms vynucen jediný `_take(BUY,101)`; nejde o empiricky vybraný IFJ signál. A kupuje100, B50. Pouze pro tuto jednu akci se změní `TAKE_MAX`, potom se vrátí200. Obě větve dále běží skutečnými IFJ callbacks do2001000us, přesně2s od checkpointu. Pending za horizontem se **nedrainuje**, aby se nezapočítala budoucnost. Před pokračováním se kontroluje shoda pending quantity a policy order registry.
++
++| Syntetická veličina v2s | A: q100 | B: q50 |
++| --- | ---: | ---: |
++| Cash | −3030 | −3030 |
++| Inventory (engine i policy) | 30 | 30 |
++| Executable hodnota účtu | −30 | −30 |
++| Penalty | 0 | 0 |
++| User traded lots | 170 | 70 |
++| Marginální A−B hodnota | 0 | 0 |
++
++Proč: po větší IOC už na ask101 nezůstává market fronta, a následný market buy70 plní naši původní ask70. Po menší IOC nejprve spotřebuje market50 a pak naši ask20. Stejná budoucí páska tedy vytváří rozdílný market/market flow a vlastní fills; po pokračování se účty opět sejdou. **+100 lotů obratu zde nepřidalo ani jednotku hodnoty.** Toto je konkrétní důkaz možné redundantní exekuce v IFJ, nikoli důkaz četnosti, predikovatelnosti či pozitivní PnL delta na R2. Filtrace user trades z jediné větve neobnoví druhou knihu.
++
++### Stop a chybějící část
++
++Rozhodnutí: **archivovat technický důkaz; nepouštět generic cap/skew a netvrdit příspěvek.** Kód poskytuje malý reusable `fork/step/state` lever a citlivou negativní kontrolu. Není to univerzálně ověřený checkpoint serializer: nemáme pokrytí každého engine stavu, native-specialized strategy callback adaptéru, souborových loggerů ani dlouhých historií.
++
++Pro skutečný kandidát chybí runner podporující zachycení checkpointu těsně před zamýšlenou IOC, dvojí vlastní knihu a continuation2s, přitom zachované pending/cancel a všechna policy state. Poté je potřeba několik set prefix-only párů s koncem labelu <1350s, kontrola překryvů a časové oddělení fitu, jednoduchý kauzální predictor marginální hodnoty proti stejně časté nekondicionální redukci. To není dostupné přes dokumentované raw-source `/jobs` API a nesmí se nahradit market-only mid proxy. Místní dlouhý ekonomický prefix replay nebyl povolen, takže se neprováděl.
++
++**WF:** žádný nový remote run, žádné fold metrics ani aggregate; baseline181377 v této větvi fresh nereprodukována. Bez ekonomického kandidáta nebyla poslána kontrolní zakázka. Historický181377 je pouze očekávaná reference, nikoli zde ověřený výsledek. **Full:** unavailable; dokumentované remote API full nepodporuje a zadání nové full výslovně zakazuje. Žádná extrapolace. Server evaluator/build hash API kompletně neexportuje; nebyl z něj odvozován local/remote parity claim. Contribution gate>=2%,4/5 wins,penalty+250,DD1.10 nebyl vyhodnocen a +30000 se netvrdí. Enabled ekonomické varianty: **0**.
++
++Přesné příkazy, exit codes, zdrojové a native binary hashes a lokální prostředí jsou v [evidence/run.json](evidence/run.json) a [sourcehashes.json](evidence/sourcehashes.json). Skripty jsou výslovně research-only, vyžadují interní engine přístup a nejsou competition upload. Žádný generovaný katalog ani sdílený runtime nebyl ručně měněn; integraci a refresh katalogu vlastní parent.

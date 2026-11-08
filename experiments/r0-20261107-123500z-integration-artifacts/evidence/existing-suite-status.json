@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/home/lufy/hackathons/qminers/qminers-templated/.venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "before": {
+    "tests": 82,
+    "failures": 1,
+    "errors": 1
+  },
+  "after": {
+    "tests": 86,
+    "exit_code": 0,
+    "runtime_s": 18.038
+  },
+  "scope": "Existing suite includes mocked upload tests; no live submission/network evaluation invoked"
+}

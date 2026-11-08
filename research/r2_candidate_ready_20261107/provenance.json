@@ -1,0 +1,20 @@
+{
+  "member": "Dominik Huml",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "low",
+  "lead_checkout": "/home/dev/.t3/worktrees/qminers-templated/research-r2-information-first",
+  "lead_head_observed": "427f2684859ae8dce0efb20eaca789e8afd1eeab",
+  "source_hashes": {
+    "build_native.py": "01fa2f86481104b8adc68fd6ea3ebebb8692a73388c37527e5740011342c1dca",
+    "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+    "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+    "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+    "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+    "simulator/_engine_native.pxd": "524c7b522cf3689102997ba358b81210df1c58cccacd25cc2a40d53bfc061cbf",
+    "simulator/_engine_native_helpers.pxi": "f343bc86b2b1861be1484033a422cb71ab7f1ea6263275c558a05c9b4fec64f8"
+  },
+  "native_build": "Byte-copy of lead simulator and build_native.py to /tmp/r2-ready-native; lead .venv/bin/python build_native.py; native import asserted at runtime",
+  "cpu": 18,
+  "load_average_before": "7.90 7.89 7.77; 14 CPUs available",
+  "scope": "User-authorized technical continuous train replay; not strategy selection/WF evidence"
+}

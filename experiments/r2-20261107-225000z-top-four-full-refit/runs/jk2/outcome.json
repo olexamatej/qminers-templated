@@ -1,0 +1,32 @@
+{
+  "name": "jk2",
+  "exit_code": 0,
+  "runtime_seconds": 30.5819477729965,
+  "strategy_sha256": "7b4cf4d9fa896fa700125f604a7db466f85bc7fa1801cf1c074df983221ff630",
+  "finished_utc": "2026-11-07T22:53:58.435448+00:00",
+  "result": {
+    "fills": 13360,
+    "traded_volume": 1529186,
+    "inventory": -24,
+    "cash": 597870.0,
+    "mark_price": 9690.0,
+    "breach_penalty": 1654.269999999999,
+    "pnl": 363655.73,
+    "pnl_se": 26272.920897680186,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 100
+  },
+  "progress_tail": [
+    {
+      "kind": "progress",
+      "done": 2193064,
+      "total": 2193064,
+      "percent": 100.0,
+      "events_per_s": 71995,
+      "elapsed_s": 30.5,
+      "eta_s": 0.0
+    }
+  ]
+}

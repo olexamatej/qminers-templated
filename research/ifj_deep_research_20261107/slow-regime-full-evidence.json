@@ -1,0 +1,46 @@
+{
+  "source_provenance": {
+    "strategy_sha256": "0ac4a414c1548a3c76b45d81d38ff12928b16ea5e6f42f9690c2b23bba18d36a",
+    "strategy_origin_commit": "44d604733d48d539ed4abfedbdf374f9790a508e",
+    "data_file": "/tmp/qminers-round2-explorer.csv",
+    "data_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+    "protocol": "full tape, continuous account, user authorized",
+    "params": {},
+    "member": "Dominik Huml",
+    "model": "gpt-6.1-sol",
+    "effort": "medium",
+    "started_utc": "2026-11-07T22:29:58.743458+00:00",
+    "engine_checkout_head": "04f14c5c7e61b45afc35a118a06f135b9c23d6f7",
+    "finished_utc": "2026-11-07T22:30:54.413521+00:00",
+    "backend": "simulator._engine_native",
+    "exit_code": 0,
+    "final_curve_elapsed_s": 5999.995946,
+    "comparison": {
+      "cf_full": 468065.05,
+      "delta_vs_cf": -4037.0,
+      "fk07_full": 481670.05,
+      "delta_vs_fk07": -17642.0
+    }
+  },
+  "existing_result": {
+    "fills": 11047,
+    "traded_volume": 1173156,
+    "inventory": -24,
+    "cash": 697155.0,
+    "mark_price": 9690.0,
+    "breach_penalty": 566.95,
+    "pnl": 464028.05,
+    "pnl_se": 27783.3490245257,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 100
+  },
+  "source_verified_against_commit": true,
+  "original_file": "experiments/r2-20261107-221000z-ifj-stack/full-tape-20261107T222958Z/result.json",
+  "original_result_sha256": "a190e58acb9a517cfaf1f9a7e214778fc31ea9e18239f72d1d0e1c694822c5e8",
+  "analysis_member": "Dominik Huml",
+  "analysis_model": "gpt-6.1-sol",
+  "analysis_effort": "xhigh",
+  "new_economic_replays": 0
+}

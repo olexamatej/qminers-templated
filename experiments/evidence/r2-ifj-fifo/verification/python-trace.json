@@ -1,0 +1,3649 @@
+[
+  {
+    "ids": {
+      "a": "u000000001",
+      "b": "u000000002"
+    },
+    "rows": [
+      [
+        0,
+        "Insert",
+        "early",
+        "B",
+        1,
+        100,
+        "G"
+      ],
+      [
+        5000,
+        "Cancel",
+        "absent",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        9999,
+        "Insert",
+        "hit",
+        "A",
+        3,
+        100,
+        "F"
+      ],
+      [
+        10000,
+        "Cancel",
+        "absent",
+        "",
+        "",
+        "",
+        ""
+      ]
+    ],
+    "timeline": [
+      [
+        "public",
+        {
+          "A": [],
+          "B": [
+            [
+              "early",
+              100,
+              1,
+              "market"
+            ]
+          ],
+          "t": 0,
+          "trades": []
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": null,
+          "filled_quantity": 0,
+          "message": null,
+          "order_id": "u000000001",
+          "remaining_quantity": 4,
+          "status": "accepted",
+          "timestamp_us": 5000
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": null,
+          "filled_quantity": 0,
+          "message": null,
+          "order_id": "u000000002",
+          "remaining_quantity": 6,
+          "status": "accepted",
+          "timestamp_us": 5000
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [],
+          "B": [
+            [
+              "early",
+              100,
+              1,
+              "market"
+            ],
+            [
+              "u000000001",
+              100,
+              4,
+              "user"
+            ],
+            [
+              "u000000002",
+              100,
+              6,
+              "user"
+            ]
+          ],
+          "t": 5000,
+          "trades": []
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": 100,
+          "filled_quantity": 2,
+          "message": null,
+          "order_id": "u000000001",
+          "remaining_quantity": 2,
+          "status": "partially_filled",
+          "timestamp_us": 9999
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [],
+          "B": [
+            [
+              "u000000001",
+              100,
+              2,
+              "user"
+            ],
+            [
+              "u000000002",
+              100,
+              6,
+              "user"
+            ]
+          ],
+          "t": 9999,
+          "trades": [
+            {
+              "book_side": "bid",
+              "maker_order_id": "early",
+              "maker_owner": "market",
+              "price": 100,
+              "quantity": 1,
+              "taker_order_id": "hit",
+              "taker_owner": "market",
+              "timestamp_us": 9999
+            },
+            {
+              "book_side": "bid",
+              "maker_order_id": "u000000001",
+              "maker_owner": "user",
+              "price": 100,
+              "quantity": 2,
+              "taker_order_id": "hit",
+              "taker_owner": "market",
+              "timestamp_us": 9999
+            }
+          ]
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": null,
+          "filled_quantity": 0,
+          "message": null,
+          "order_id": "u000000001",
+          "remaining_quantity": 2,
+          "status": "canceled",
+          "timestamp_us": 10000
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [],
+          "B": [
+            [
+              "u000000002",
+              100,
+              6,
+              "user"
+            ]
+          ],
+          "t": 10000,
+          "trades": []
+        }
+      ]
+    ]
+  },
+  {
+    "ids": {
+      "a": "u000000001",
+      "b": "u000000002"
+    },
+    "rows": [
+      [
+        0,
+        "Insert",
+        "early",
+        "A",
+        1,
+        100,
+        "G"
+      ],
+      [
+        5000,
+        "Cancel",
+        "absent",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        9999,
+        "Insert",
+        "hit",
+        "B",
+        3,
+        100,
+        "F"
+      ],
+      [
+        10000,
+        "Cancel",
+        "absent",
+        "",
+        "",
+        "",
+        ""
+      ]
+    ],
+    "timeline": [
+      [
+        "public",
+        {
+          "A": [
+            [
+              "early",
+              100,
+              1,
+              "market"
+            ]
+          ],
+          "B": [],
+          "t": 0,
+          "trades": []
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": null,
+          "filled_quantity": 0,
+          "message": null,
+          "order_id": "u000000001",
+          "remaining_quantity": 4,
+          "status": "accepted",
+          "timestamp_us": 5000
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": null,
+          "filled_quantity": 0,
+          "message": null,
+          "order_id": "u000000002",
+          "remaining_quantity": 6,
+          "status": "accepted",
+          "timestamp_us": 5000
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [
+            [
+              "early",
+              100,
+              1,
+              "market"
+            ],
+            [
+              "u000000001",
+              100,
+              4,
+              "user"
+            ],
+            [
+              "u000000002",
+              100,
+              6,
+              "user"
+            ]
+          ],
+          "B": [],
+          "t": 5000,
+          "trades": []
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": 100,
+          "filled_quantity": 2,
+          "message": null,
+          "order_id": "u000000001",
+          "remaining_quantity": 2,
+          "status": "partially_filled",
+          "timestamp_us": 9999
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [
+            [
+              "u000000001",
+              100,
+              2,
+              "user"
+            ],
+            [
+              "u000000002",
+              100,
+              6,
+              "user"
+            ]
+          ],
+          "B": [],
+          "t": 9999,
+          "trades": [
+            {
+              "book_side": "ask",
+              "maker_order_id": "early",
+              "maker_owner": "market",
+              "price": 100,
+              "quantity": 1,
+              "taker_order_id": "hit",
+              "taker_owner": "market",
+              "timestamp_us": 9999
+            },
+            {
+              "book_side": "ask",
+              "maker_order_id": "u000000001",
+              "maker_owner": "user",
+              "price": 100,
+              "quantity": 2,
+              "taker_order_id": "hit",
+              "taker_owner": "market",
+              "timestamp_us": 9999
+            }
+          ]
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": null,
+          "filled_quantity": 0,
+          "message": null,
+          "order_id": "u000000001",
+          "remaining_quantity": 2,
+          "status": "canceled",
+          "timestamp_us": 10000
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [
+            [
+              "u000000002",
+              100,
+              6,
+              "user"
+            ]
+          ],
+          "B": [],
+          "t": 10000,
+          "trades": []
+        }
+      ]
+    ]
+  },
+  {
+    "ids": {
+      "a": "u000000001",
+      "b": "u000000002"
+    },
+    "rows": [
+      [
+        0,
+        "Insert",
+        "early",
+        "B",
+        7,
+        100,
+        "G"
+      ],
+      [
+        5000,
+        "Insert",
+        "later",
+        "B",
+        9,
+        100,
+        "G"
+      ],
+      [
+        9999,
+        "Cancel",
+        "absent",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        10000,
+        "Insert",
+        "hit",
+        "A",
+        8,
+        100,
+        "F"
+      ]
+    ],
+    "timeline": [
+      [
+        "public",
+        {
+          "A": [],
+          "B": [
+            [
+              "early",
+              100,
+              7,
+              "market"
+            ]
+          ],
+          "t": 0,
+          "trades": []
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": null,
+          "filled_quantity": 0,
+          "message": null,
+          "order_id": "u000000001",
+          "remaining_quantity": 4,
+          "status": "accepted",
+          "timestamp_us": 5000
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": null,
+          "filled_quantity": 0,
+          "message": null,
+          "order_id": "u000000002",
+          "remaining_quantity": 6,
+          "status": "accepted",
+          "timestamp_us": 5000
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [],
+          "B": [
+            [
+              "early",
+              100,
+              7,
+              "market"
+            ],
+            [
+              "u000000001",
+              100,
+              4,
+              "user"
+            ],
+            [
+              "u000000002",
+              100,
+              6,
+              "user"
+            ],
+            [
+              "later",
+              100,
+              9,
+              "market"
+            ]
+          ],
+          "t": 5000,
+          "trades": []
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [],
+          "B": [
+            [
+              "early",
+              100,
+              7,
+              "market"
+            ],
+            [
+              "u000000001",
+              100,
+              4,
+              "user"
+            ],
+            [
+              "u000000002",
+              100,
+              6,
+              "user"
+            ],
+            [
+              "later",
+              100,
+              9,
+              "market"
+            ]
+          ],
+          "t": 9999,
+          "trades": []
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": null,
+          "filled_quantity": 0,
+          "message": null,
+          "order_id": "u000000001",
+          "remaining_quantity": 4,
+          "status": "canceled",
+          "timestamp_us": 10000
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": 100,
+          "filled_quantity": 1,
+          "message": null,
+          "order_id": "u000000002",
+          "remaining_quantity": 5,
+          "status": "partially_filled",
+          "timestamp_us": 10000
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [],
+          "B": [
+            [
+              "u000000002",
+              100,
+              5,
+              "user"
+            ],
+            [
+              "later",
+              100,
+              9,
+              "market"
+            ]
+          ],
+          "t": 10000,
+          "trades": [
+            {
+              "book_side": "bid",
+              "maker_order_id": "early",
+              "maker_owner": "market",
+              "price": 100,
+              "quantity": 7,
+              "taker_order_id": "hit",
+              "taker_owner": "market",
+              "timestamp_us": 10000
+            },
+            {
+              "book_side": "bid",
+              "maker_order_id": "u000000002",
+              "maker_owner": "user",
+              "price": 100,
+              "quantity": 1,
+              "taker_order_id": "hit",
+              "taker_owner": "market",
+              "timestamp_us": 10000
+            }
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "ids": {
+      "a": "u000000001",
+      "b": "u000000002"
+    },
+    "rows": [
+      [
+        0,
+        "Insert",
+        "early",
+        "A",
+        7,
+        100,
+        "G"
+      ],
+      [
+        5000,
+        "Insert",
+        "later",
+        "A",
+        9,
+        100,
+        "G"
+      ],
+      [
+        9999,
+        "Cancel",
+        "absent",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        10000,
+        "Insert",
+        "hit",
+        "B",
+        8,
+        100,
+        "F"
+      ]
+    ],
+    "timeline": [
+      [
+        "public",
+        {
+          "A": [
+            [
+              "early",
+              100,
+              7,
+              "market"
+            ]
+          ],
+          "B": [],
+          "t": 0,
+          "trades": []
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": null,
+          "filled_quantity": 0,
+          "message": null,
+          "order_id": "u000000001",
+          "remaining_quantity": 4,
+          "status": "accepted",
+          "timestamp_us": 5000
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": null,
+          "filled_quantity": 0,
+          "message": null,
+          "order_id": "u000000002",
+          "remaining_quantity": 6,
+          "status": "accepted",
+          "timestamp_us": 5000
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [
+            [
+              "early",
+              100,
+              7,
+              "market"
+            ],
+            [
+              "u000000001",
+              100,
+              4,
+              "user"
+            ],
+            [
+              "u000000002",
+              100,
+              6,
+              "user"
+            ],
+            [
+              "later",
+              100,
+              9,
+              "market"
+            ]
+          ],
+          "B": [],
+          "t": 5000,
+          "trades": []
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [
+            [
+              "early",
+              100,
+              7,
+              "market"
+            ],
+            [
+              "u000000001",
+              100,
+              4,
+              "user"
+            ],
+            [
+              "u000000002",
+              100,
+              6,
+              "user"
+            ],
+            [
+              "later",
+              100,
+              9,
+              "market"
+            ]
+          ],
+          "B": [],
+          "t": 9999,
+          "trades": []
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": null,
+          "filled_quantity": 0,
+          "message": null,
+          "order_id": "u000000001",
+          "remaining_quantity": 4,
+          "status": "canceled",
+          "timestamp_us": 10000
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": 100,
+          "filled_quantity": 1,
+          "message": null,
+          "order_id": "u000000002",
+          "remaining_quantity": 5,
+          "status": "partially_filled",
+          "timestamp_us": 10000
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [
+            [
+              "u000000002",
+              100,
+              5,
+              "user"
+            ],
+            [
+              "later",
+              100,
+              9,
+              "market"
+            ]
+          ],
+          "B": [],
+          "t": 10000,
+          "trades": [
+            {
+              "book_side": "ask",
+              "maker_order_id": "early",
+              "maker_owner": "market",
+              "price": 100,
+              "quantity": 7,
+              "taker_order_id": "hit",
+              "taker_owner": "market",
+              "timestamp_us": 10000
+            },
+            {
+              "book_side": "ask",
+              "maker_order_id": "u000000002",
+              "maker_owner": "user",
+              "price": 100,
+              "quantity": 1,
+              "taker_order_id": "hit",
+              "taker_owner": "market",
+              "timestamp_us": 10000
+            }
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "ids": {
+      "a": "u000000001",
+      "b": "u000000002"
+    },
+    "rows": [
+      [
+        0,
+        "Insert",
+        "z_first",
+        "B",
+        2,
+        100,
+        "G"
+      ],
+      [
+        0,
+        "Insert",
+        "a_second",
+        "B",
+        3,
+        100,
+        "G"
+      ],
+      [
+        5000,
+        "Insert",
+        "z_third",
+        "B",
+        5,
+        100,
+        "G"
+      ],
+      [
+        5000,
+        "Insert",
+        "a_fourth",
+        "B",
+        7,
+        100,
+        "G"
+      ]
+    ],
+    "timeline": [
+      [
+        "public",
+        {
+          "A": [],
+          "B": [
+            [
+              "z_first",
+              100,
+              2,
+              "market"
+            ]
+          ],
+          "t": 0,
+          "trades": []
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [],
+          "B": [
+            [
+              "z_first",
+              100,
+              2,
+              "market"
+            ],
+            [
+              "a_second",
+              100,
+              3,
+              "market"
+            ]
+          ],
+          "t": 0,
+          "trades": []
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": null,
+          "filled_quantity": 0,
+          "message": null,
+          "order_id": "u000000001",
+          "remaining_quantity": 4,
+          "status": "accepted",
+          "timestamp_us": 5000
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": null,
+          "filled_quantity": 0,
+          "message": null,
+          "order_id": "u000000002",
+          "remaining_quantity": 6,
+          "status": "accepted",
+          "timestamp_us": 5000
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [],
+          "B": [
+            [
+              "z_first",
+              100,
+              2,
+              "market"
+            ],
+            [
+              "a_second",
+              100,
+              3,
+              "market"
+            ],
+            [
+              "u000000001",
+              100,
+              4,
+              "user"
+            ],
+            [
+              "u000000002",
+              100,
+              6,
+              "user"
+            ],
+            [
+              "z_third",
+              100,
+              5,
+              "market"
+            ]
+          ],
+          "t": 5000,
+          "trades": []
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [],
+          "B": [
+            [
+              "z_first",
+              100,
+              2,
+              "market"
+            ],
+            [
+              "a_second",
+              100,
+              3,
+              "market"
+            ],
+            [
+              "u000000001",
+              100,
+              4,
+              "user"
+            ],
+            [
+              "u000000002",
+              100,
+              6,
+              "user"
+            ],
+            [
+              "z_third",
+              100,
+              5,
+              "market"
+            ],
+            [
+              "a_fourth",
+              100,
+              7,
+              "market"
+            ]
+          ],
+          "t": 5000,
+          "trades": []
+        }
+      ]
+    ]
+  },
+  {
+    "ids": {
+      "a": "u000000001"
+    },
+    "rows": [
+      [
+        0,
+        "Insert",
+        "early",
+        "B",
+        7,
+        100,
+        "G"
+      ]
+    ],
+    "timeline": [
+      [
+        "public",
+        {
+          "A": [],
+          "B": [
+            [
+              "early",
+              100,
+              7,
+              "market"
+            ]
+          ],
+          "t": 0,
+          "trades": []
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": null,
+          "filled_quantity": 0,
+          "message": null,
+          "order_id": "u000000001",
+          "remaining_quantity": 4,
+          "status": "accepted",
+          "timestamp_us": 5000
+        }
+      ]
+    ]
+  },
+  {
+    "ids": {
+      "a": "u000000001",
+      "b": "u000000002"
+    },
+    "rows": [
+      [
+        0,
+        "Insert",
+        "early",
+        "B",
+        7,
+        100,
+        "G"
+      ],
+      [
+        5000,
+        "Insert",
+        "later",
+        "B",
+        9,
+        100,
+        "G"
+      ],
+      [
+        9999,
+        "Cancel",
+        "absent",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        10000,
+        "Insert",
+        "latest",
+        "B",
+        2,
+        100,
+        "G"
+      ],
+      [
+        11000,
+        "Insert",
+        "hit",
+        "A",
+        12,
+        100,
+        "F"
+      ]
+    ],
+    "timeline": [
+      [
+        "public",
+        {
+          "A": [],
+          "B": [
+            [
+              "early",
+              100,
+              7,
+              "market"
+            ]
+          ],
+          "t": 0,
+          "trades": []
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": null,
+          "filled_quantity": 0,
+          "message": null,
+          "order_id": "u000000001",
+          "remaining_quantity": 10,
+          "status": "accepted",
+          "timestamp_us": 5000
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": null,
+          "filled_quantity": 0,
+          "message": null,
+          "order_id": "u000000002",
+          "remaining_quantity": 6,
+          "status": "accepted",
+          "timestamp_us": 5000
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [],
+          "B": [
+            [
+              "early",
+              100,
+              7,
+              "market"
+            ],
+            [
+              "u000000001",
+              100,
+              10,
+              "user"
+            ],
+            [
+              "u000000002",
+              100,
+              6,
+              "user"
+            ],
+            [
+              "later",
+              100,
+              9,
+              "market"
+            ]
+          ],
+          "t": 5000,
+          "trades": []
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [],
+          "B": [
+            [
+              "early",
+              100,
+              7,
+              "market"
+            ],
+            [
+              "u000000001",
+              100,
+              10,
+              "user"
+            ],
+            [
+              "u000000002",
+              100,
+              6,
+              "user"
+            ],
+            [
+              "later",
+              100,
+              9,
+              "market"
+            ]
+          ],
+          "t": 9999,
+          "trades": []
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": null,
+          "filled_quantity": 0,
+          "message": null,
+          "order_id": "u000000001",
+          "remaining_quantity": 4,
+          "status": "modified",
+          "timestamp_us": 10000
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [],
+          "B": [
+            [
+              "early",
+              100,
+              7,
+              "market"
+            ],
+            [
+              "u000000001",
+              100,
+              4,
+              "user"
+            ],
+            [
+              "u000000002",
+              100,
+              6,
+              "user"
+            ],
+            [
+              "later",
+              100,
+              9,
+              "market"
+            ],
+            [
+              "latest",
+              100,
+              2,
+              "market"
+            ]
+          ],
+          "t": 10000,
+          "trades": []
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": 100,
+          "filled_quantity": 4,
+          "message": null,
+          "order_id": "u000000001",
+          "remaining_quantity": 0,
+          "status": "filled",
+          "timestamp_us": 11000
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": 100,
+          "filled_quantity": 1,
+          "message": null,
+          "order_id": "u000000002",
+          "remaining_quantity": 5,
+          "status": "partially_filled",
+          "timestamp_us": 11000
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [],
+          "B": [
+            [
+              "u000000002",
+              100,
+              5,
+              "user"
+            ],
+            [
+              "later",
+              100,
+              9,
+              "market"
+            ],
+            [
+              "latest",
+              100,
+              2,
+              "market"
+            ]
+          ],
+          "t": 11000,
+          "trades": [
+            {
+              "book_side": "bid",
+              "maker_order_id": "early",
+              "maker_owner": "market",
+              "price": 100,
+              "quantity": 7,
+              "taker_order_id": "hit",
+              "taker_owner": "market",
+              "timestamp_us": 11000
+            },
+            {
+              "book_side": "bid",
+              "maker_order_id": "u000000001",
+              "maker_owner": "user",
+              "price": 100,
+              "quantity": 4,
+              "taker_order_id": "hit",
+              "taker_owner": "market",
+              "timestamp_us": 11000
+            },
+            {
+              "book_side": "bid",
+              "maker_order_id": "u000000002",
+              "maker_owner": "user",
+              "price": 100,
+              "quantity": 1,
+              "taker_order_id": "hit",
+              "taker_owner": "market",
+              "timestamp_us": 11000
+            }
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "ids": {
+      "a": "u000000001",
+      "b": "u000000002"
+    },
+    "rows": [
+      [
+        0,
+        "Insert",
+        "early",
+        "A",
+        7,
+        100,
+        "G"
+      ],
+      [
+        5000,
+        "Insert",
+        "later",
+        "A",
+        9,
+        100,
+        "G"
+      ],
+      [
+        9999,
+        "Cancel",
+        "absent",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        10000,
+        "Insert",
+        "latest",
+        "A",
+        2,
+        100,
+        "G"
+      ],
+      [
+        11000,
+        "Insert",
+        "hit",
+        "B",
+        12,
+        100,
+        "F"
+      ]
+    ],
+    "timeline": [
+      [
+        "public",
+        {
+          "A": [
+            [
+              "early",
+              100,
+              7,
+              "market"
+            ]
+          ],
+          "B": [],
+          "t": 0,
+          "trades": []
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": null,
+          "filled_quantity": 0,
+          "message": null,
+          "order_id": "u000000001",
+          "remaining_quantity": 10,
+          "status": "accepted",
+          "timestamp_us": 5000
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": null,
+          "filled_quantity": 0,
+          "message": null,
+          "order_id": "u000000002",
+          "remaining_quantity": 6,
+          "status": "accepted",
+          "timestamp_us": 5000
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [
+            [
+              "early",
+              100,
+              7,
+              "market"
+            ],
+            [
+              "u000000001",
+              100,
+              10,
+              "user"
+            ],
+            [
+              "u000000002",
+              100,
+              6,
+              "user"
+            ],
+            [
+              "later",
+              100,
+              9,
+              "market"
+            ]
+          ],
+          "B": [],
+          "t": 5000,
+          "trades": []
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [
+            [
+              "early",
+              100,
+              7,
+              "market"
+            ],
+            [
+              "u000000001",
+              100,
+              10,
+              "user"
+            ],
+            [
+              "u000000002",
+              100,
+              6,
+              "user"
+            ],
+            [
+              "later",
+              100,
+              9,
+              "market"
+            ]
+          ],
+          "B": [],
+          "t": 9999,
+          "trades": []
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": null,
+          "filled_quantity": 0,
+          "message": null,
+          "order_id": "u000000001",
+          "remaining_quantity": 4,
+          "status": "modified",
+          "timestamp_us": 10000
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [
+            [
+              "early",
+              100,
+              7,
+              "market"
+            ],
+            [
+              "u000000001",
+              100,
+              4,
+              "user"
+            ],
+            [
+              "u000000002",
+              100,
+              6,
+              "user"
+            ],
+            [
+              "later",
+              100,
+              9,
+              "market"
+            ],
+            [
+              "latest",
+              100,
+              2,
+              "market"
+            ]
+          ],
+          "B": [],
+          "t": 10000,
+          "trades": []
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": 100,
+          "filled_quantity": 4,
+          "message": null,
+          "order_id": "u000000001",
+          "remaining_quantity": 0,
+          "status": "filled",
+          "timestamp_us": 11000
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": 100,
+          "filled_quantity": 1,
+          "message": null,
+          "order_id": "u000000002",
+          "remaining_quantity": 5,
+          "status": "partially_filled",
+          "timestamp_us": 11000
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [
+            [
+              "u000000002",
+              100,
+              5,
+              "user"
+            ],
+            [
+              "later",
+              100,
+              9,
+              "market"
+            ],
+            [
+              "latest",
+              100,
+              2,
+              "market"
+            ]
+          ],
+          "B": [],
+          "t": 11000,
+          "trades": [
+            {
+              "book_side": "ask",
+              "maker_order_id": "early",
+              "maker_owner": "market",
+              "price": 100,
+              "quantity": 7,
+              "taker_order_id": "hit",
+              "taker_owner": "market",
+              "timestamp_us": 11000
+            },
+            {
+              "book_side": "ask",
+              "maker_order_id": "u000000001",
+              "maker_owner": "user",
+              "price": 100,
+              "quantity": 4,
+              "taker_order_id": "hit",
+              "taker_owner": "market",
+              "timestamp_us": 11000
+            },
+            {
+              "book_side": "ask",
+              "maker_order_id": "u000000002",
+              "maker_owner": "user",
+              "price": 100,
+              "quantity": 1,
+              "taker_order_id": "hit",
+              "taker_owner": "market",
+              "timestamp_us": 11000
+            }
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "ids": {
+      "a": "u000000001"
+    },
+    "rows": [
+      [
+        0,
+        "Insert",
+        "early",
+        "B",
+        7,
+        100,
+        "G"
+      ],
+      [
+        5000,
+        "Insert",
+        "edge19",
+        "B",
+        1,
+        119,
+        "G"
+      ],
+      [
+        6000,
+        "Insert",
+        "edge20",
+        "B",
+        1,
+        120,
+        "G"
+      ],
+      [
+        7000,
+        "Cancel",
+        "edge20",
+        "",
+        "",
+        "",
+        ""
+      ]
+    ],
+    "timeline": [
+      [
+        "public",
+        {
+          "A": [],
+          "B": [
+            [
+              "early",
+              100,
+              7,
+              "market"
+            ]
+          ],
+          "t": 0,
+          "trades": []
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": null,
+          "filled_quantity": 0,
+          "message": null,
+          "order_id": "u000000001",
+          "remaining_quantity": 4,
+          "status": "accepted",
+          "timestamp_us": 5000
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [],
+          "B": [
+            [
+              "edge19",
+              119,
+              1,
+              "market"
+            ],
+            [
+              "early",
+              100,
+              7,
+              "market"
+            ],
+            [
+              "u000000001",
+              100,
+              4,
+              "user"
+            ]
+          ],
+          "t": 5000,
+          "trades": []
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [],
+          "B": [
+            [
+              "edge20",
+              120,
+              1,
+              "market"
+            ],
+            [
+              "edge19",
+              119,
+              1,
+              "market"
+            ]
+          ],
+          "t": 6000,
+          "trades": []
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [],
+          "B": [
+            [
+              "edge19",
+              119,
+              1,
+              "market"
+            ],
+            [
+              "early",
+              100,
+              7,
+              "market"
+            ],
+            [
+              "u000000001",
+              100,
+              4,
+              "user"
+            ]
+          ],
+          "t": 7000,
+          "trades": []
+        }
+      ]
+    ]
+  },
+  {
+    "ids": {
+      "a": "u000000001"
+    },
+    "rows": [
+      [
+        0,
+        "Insert",
+        "early",
+        "A",
+        7,
+        100,
+        "G"
+      ],
+      [
+        5000,
+        "Insert",
+        "edge19",
+        "A",
+        1,
+        81,
+        "G"
+      ],
+      [
+        6000,
+        "Insert",
+        "edge20",
+        "A",
+        1,
+        80,
+        "G"
+      ],
+      [
+        7000,
+        "Cancel",
+        "edge20",
+        "",
+        "",
+        "",
+        ""
+      ]
+    ],
+    "timeline": [
+      [
+        "public",
+        {
+          "A": [
+            [
+              "early",
+              100,
+              7,
+              "market"
+            ]
+          ],
+          "B": [],
+          "t": 0,
+          "trades": []
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": null,
+          "filled_quantity": 0,
+          "message": null,
+          "order_id": "u000000001",
+          "remaining_quantity": 4,
+          "status": "accepted",
+          "timestamp_us": 5000
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [
+            [
+              "edge19",
+              81,
+              1,
+              "market"
+            ],
+            [
+              "early",
+              100,
+              7,
+              "market"
+            ],
+            [
+              "u000000001",
+              100,
+              4,
+              "user"
+            ]
+          ],
+          "B": [],
+          "t": 5000,
+          "trades": []
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [
+            [
+              "edge20",
+              80,
+              1,
+              "market"
+            ],
+            [
+              "edge19",
+              81,
+              1,
+              "market"
+            ]
+          ],
+          "B": [],
+          "t": 6000,
+          "trades": []
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [
+            [
+              "edge19",
+              81,
+              1,
+              "market"
+            ],
+            [
+              "early",
+              100,
+              7,
+              "market"
+            ],
+            [
+              "u000000001",
+              100,
+              4,
+              "user"
+            ]
+          ],
+          "B": [],
+          "t": 7000,
+          "trades": []
+        }
+      ]
+    ]
+  },
+  {
+    "ids": {
+      "a": "u000000001",
+      "b": "u000000002"
+    },
+    "rows": [
+      [
+        0,
+        "Insert",
+        "early",
+        "B",
+        7,
+        100,
+        "G"
+      ],
+      [
+        5000,
+        "Insert",
+        "later",
+        "B",
+        9,
+        100,
+        "G"
+      ],
+      [
+        6000,
+        "Insert",
+        "hit_market",
+        "A",
+        3,
+        100,
+        "F"
+      ],
+      [
+        7000,
+        "Cancel",
+        "early",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        8000,
+        "Insert",
+        "hit_own",
+        "A",
+        2,
+        100,
+        "F"
+      ],
+      [
+        9000,
+        "Insert",
+        "finish_then_next",
+        "A",
+        3,
+        100,
+        "F"
+      ]
+    ],
+    "timeline": [
+      [
+        "public",
+        {
+          "A": [],
+          "B": [
+            [
+              "early",
+              100,
+              7,
+              "market"
+            ]
+          ],
+          "t": 0,
+          "trades": []
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": null,
+          "filled_quantity": 0,
+          "message": null,
+          "order_id": "u000000001",
+          "remaining_quantity": 4,
+          "status": "accepted",
+          "timestamp_us": 5000
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": null,
+          "filled_quantity": 0,
+          "message": null,
+          "order_id": "u000000002",
+          "remaining_quantity": 6,
+          "status": "accepted",
+          "timestamp_us": 5000
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [],
+          "B": [
+            [
+              "early",
+              100,
+              7,
+              "market"
+            ],
+            [
+              "u000000001",
+              100,
+              4,
+              "user"
+            ],
+            [
+              "u000000002",
+              100,
+              6,
+              "user"
+            ],
+            [
+              "later",
+              100,
+              9,
+              "market"
+            ]
+          ],
+          "t": 5000,
+          "trades": []
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [],
+          "B": [
+            [
+              "early",
+              100,
+              4,
+              "market"
+            ],
+            [
+              "u000000001",
+              100,
+              4,
+              "user"
+            ],
+            [
+              "u000000002",
+              100,
+              6,
+              "user"
+            ],
+            [
+              "later",
+              100,
+              9,
+              "market"
+            ]
+          ],
+          "t": 6000,
+          "trades": [
+            {
+              "book_side": "bid",
+              "maker_order_id": "early",
+              "maker_owner": "market",
+              "price": 100,
+              "quantity": 3,
+              "taker_order_id": "hit_market",
+              "taker_owner": "market",
+              "timestamp_us": 6000
+            }
+          ]
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [],
+          "B": [
+            [
+              "u000000001",
+              100,
+              4,
+              "user"
+            ],
+            [
+              "u000000002",
+              100,
+              6,
+              "user"
+            ],
+            [
+              "later",
+              100,
+              9,
+              "market"
+            ]
+          ],
+          "t": 7000,
+          "trades": []
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": 100,
+          "filled_quantity": 2,
+          "message": null,
+          "order_id": "u000000001",
+          "remaining_quantity": 2,
+          "status": "partially_filled",
+          "timestamp_us": 8000
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [],
+          "B": [
+            [
+              "u000000001",
+              100,
+              2,
+              "user"
+            ],
+            [
+              "u000000002",
+              100,
+              6,
+              "user"
+            ],
+            [
+              "later",
+              100,
+              9,
+              "market"
+            ]
+          ],
+          "t": 8000,
+          "trades": [
+            {
+              "book_side": "bid",
+              "maker_order_id": "u000000001",
+              "maker_owner": "user",
+              "price": 100,
+              "quantity": 2,
+              "taker_order_id": "hit_own",
+              "taker_owner": "market",
+              "timestamp_us": 8000
+            }
+          ]
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": 100,
+          "filled_quantity": 2,
+          "message": null,
+          "order_id": "u000000001",
+          "remaining_quantity": 0,
+          "status": "filled",
+          "timestamp_us": 9000
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": 100,
+          "filled_quantity": 1,
+          "message": null,
+          "order_id": "u000000002",
+          "remaining_quantity": 5,
+          "status": "partially_filled",
+          "timestamp_us": 9000
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [],
+          "B": [
+            [
+              "u000000002",
+              100,
+              5,
+              "user"
+            ],
+            [
+              "later",
+              100,
+              9,
+              "market"
+            ]
+          ],
+          "t": 9000,
+          "trades": [
+            {
+              "book_side": "bid",
+              "maker_order_id": "u000000001",
+              "maker_owner": "user",
+              "price": 100,
+              "quantity": 2,
+              "taker_order_id": "finish_then_next",
+              "taker_owner": "market",
+              "timestamp_us": 9000
+            },
+            {
+              "book_side": "bid",
+              "maker_order_id": "u000000002",
+              "maker_owner": "user",
+              "price": 100,
+              "quantity": 1,
+              "taker_order_id": "finish_then_next",
+              "taker_owner": "market",
+              "timestamp_us": 9000
+            }
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "ids": {
+      "a": "u000000001",
+      "b": "u000000002"
+    },
+    "rows": [
+      [
+        0,
+        "Insert",
+        "early",
+        "A",
+        7,
+        100,
+        "G"
+      ],
+      [
+        5000,
+        "Insert",
+        "later",
+        "A",
+        9,
+        100,
+        "G"
+      ],
+      [
+        6000,
+        "Insert",
+        "hit_market",
+        "B",
+        3,
+        100,
+        "F"
+      ],
+      [
+        7000,
+        "Cancel",
+        "early",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        8000,
+        "Insert",
+        "hit_own",
+        "B",
+        2,
+        100,
+        "F"
+      ],
+      [
+        9000,
+        "Insert",
+        "finish_then_next",
+        "B",
+        3,
+        100,
+        "F"
+      ]
+    ],
+    "timeline": [
+      [
+        "public",
+        {
+          "A": [
+            [
+              "early",
+              100,
+              7,
+              "market"
+            ]
+          ],
+          "B": [],
+          "t": 0,
+          "trades": []
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": null,
+          "filled_quantity": 0,
+          "message": null,
+          "order_id": "u000000001",
+          "remaining_quantity": 4,
+          "status": "accepted",
+          "timestamp_us": 5000
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": null,
+          "filled_quantity": 0,
+          "message": null,
+          "order_id": "u000000002",
+          "remaining_quantity": 6,
+          "status": "accepted",
+          "timestamp_us": 5000
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [
+            [
+              "early",
+              100,
+              7,
+              "market"
+            ],
+            [
+              "u000000001",
+              100,
+              4,
+              "user"
+            ],
+            [
+              "u000000002",
+              100,
+              6,
+              "user"
+            ],
+            [
+              "later",
+              100,
+              9,
+              "market"
+            ]
+          ],
+          "B": [],
+          "t": 5000,
+          "trades": []
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [
+            [
+              "early",
+              100,
+              4,
+              "market"
+            ],
+            [
+              "u000000001",
+              100,
+              4,
+              "user"
+            ],
+            [
+              "u000000002",
+              100,
+              6,
+              "user"
+            ],
+            [
+              "later",
+              100,
+              9,
+              "market"
+            ]
+          ],
+          "B": [],
+          "t": 6000,
+          "trades": [
+            {
+              "book_side": "ask",
+              "maker_order_id": "early",
+              "maker_owner": "market",
+              "price": 100,
+              "quantity": 3,
+              "taker_order_id": "hit_market",
+              "taker_owner": "market",
+              "timestamp_us": 6000
+            }
+          ]
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [
+            [
+              "u000000001",
+              100,
+              4,
+              "user"
+            ],
+            [
+              "u000000002",
+              100,
+              6,
+              "user"
+            ],
+            [
+              "later",
+              100,
+              9,
+              "market"
+            ]
+          ],
+          "B": [],
+          "t": 7000,
+          "trades": []
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": 100,
+          "filled_quantity": 2,
+          "message": null,
+          "order_id": "u000000001",
+          "remaining_quantity": 2,
+          "status": "partially_filled",
+          "timestamp_us": 8000
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [
+            [
+              "u000000001",
+              100,
+              2,
+              "user"
+            ],
+            [
+              "u000000002",
+              100,
+              6,
+              "user"
+            ],
+            [
+              "later",
+              100,
+              9,
+              "market"
+            ]
+          ],
+          "B": [],
+          "t": 8000,
+          "trades": [
+            {
+              "book_side": "ask",
+              "maker_order_id": "u000000001",
+              "maker_owner": "user",
+              "price": 100,
+              "quantity": 2,
+              "taker_order_id": "hit_own",
+              "taker_owner": "market",
+              "timestamp_us": 8000
+            }
+          ]
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": 100,
+          "filled_quantity": 2,
+          "message": null,
+          "order_id": "u000000001",
+          "remaining_quantity": 0,
+          "status": "filled",
+          "timestamp_us": 9000
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": 100,
+          "filled_quantity": 1,
+          "message": null,
+          "order_id": "u000000002",
+          "remaining_quantity": 5,
+          "status": "partially_filled",
+          "timestamp_us": 9000
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [
+            [
+              "u000000002",
+              100,
+              5,
+              "user"
+            ],
+            [
+              "later",
+              100,
+              9,
+              "market"
+            ]
+          ],
+          "B": [],
+          "t": 9000,
+          "trades": [
+            {
+              "book_side": "ask",
+              "maker_order_id": "u000000001",
+              "maker_owner": "user",
+              "price": 100,
+              "quantity": 2,
+              "taker_order_id": "finish_then_next",
+              "taker_owner": "market",
+              "timestamp_us": 9000
+            },
+            {
+              "book_side": "ask",
+              "maker_order_id": "u000000002",
+              "maker_owner": "user",
+              "price": 100,
+              "quantity": 1,
+              "taker_order_id": "finish_then_next",
+              "taker_owner": "market",
+              "timestamp_us": 9000
+            }
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "ids": {
+      "a": "u000000001",
+      "b": "u000000002"
+    },
+    "rows": [
+      [
+        0,
+        "Insert",
+        "early",
+        "B",
+        7,
+        100,
+        "G"
+      ],
+      [
+        0,
+        "Insert",
+        "better",
+        "B",
+        11,
+        101,
+        "G"
+      ],
+      [
+        0,
+        "Insert",
+        "opposite",
+        "A",
+        3,
+        110,
+        "G"
+      ],
+      [
+        4999,
+        "Insert",
+        "while_pending",
+        "B",
+        5,
+        100,
+        "G"
+      ],
+      [
+        5000,
+        "Insert",
+        "same_time_row",
+        "B",
+        13,
+        100,
+        "G"
+      ]
+    ],
+    "timeline": [
+      [
+        "public",
+        {
+          "A": [],
+          "B": [
+            [
+              "early",
+              100,
+              7,
+              "market"
+            ]
+          ],
+          "t": 0,
+          "trades": []
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [],
+          "B": [
+            [
+              "better",
+              101,
+              11,
+              "market"
+            ],
+            [
+              "early",
+              100,
+              7,
+              "market"
+            ]
+          ],
+          "t": 0,
+          "trades": []
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [
+            [
+              "opposite",
+              110,
+              3,
+              "market"
+            ]
+          ],
+          "B": [
+            [
+              "better",
+              101,
+              11,
+              "market"
+            ],
+            [
+              "early",
+              100,
+              7,
+              "market"
+            ]
+          ],
+          "t": 0,
+          "trades": []
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [
+            [
+              "opposite",
+              110,
+              3,
+              "market"
+            ]
+          ],
+          "B": [
+            [
+              "better",
+              101,
+              11,
+              "market"
+            ],
+            [
+              "early",
+              100,
+              7,
+              "market"
+            ],
+            [
+              "while_pending",
+              100,
+              5,
+              "market"
+            ]
+          ],
+          "t": 4999,
+          "trades": []
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": null,
+          "filled_quantity": 0,
+          "message": null,
+          "order_id": "u000000001",
+          "remaining_quantity": 4,
+          "status": "accepted",
+          "timestamp_us": 5000
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": null,
+          "filled_quantity": 0,
+          "message": null,
+          "order_id": "u000000002",
+          "remaining_quantity": 6,
+          "status": "accepted",
+          "timestamp_us": 5000
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [
+            [
+              "opposite",
+              110,
+              3,
+              "market"
+            ]
+          ],
+          "B": [
+            [
+              "better",
+              101,
+              11,
+              "market"
+            ],
+            [
+              "early",
+              100,
+              7,
+              "market"
+            ],
+            [
+              "while_pending",
+              100,
+              5,
+              "market"
+            ],
+            [
+              "u000000001",
+              100,
+              4,
+              "user"
+            ],
+            [
+              "u000000002",
+              100,
+              6,
+              "user"
+            ],
+            [
+              "same_time_row",
+              100,
+              13,
+              "market"
+            ]
+          ],
+          "t": 5000,
+          "trades": []
+        }
+      ]
+    ]
+  },
+  {
+    "ids": {
+      "a": "u000000001",
+      "b": "u000000002"
+    },
+    "rows": [
+      [
+        0,
+        "Insert",
+        "early",
+        "A",
+        7,
+        100,
+        "G"
+      ],
+      [
+        0,
+        "Insert",
+        "better",
+        "A",
+        11,
+        99,
+        "G"
+      ],
+      [
+        0,
+        "Insert",
+        "opposite",
+        "B",
+        3,
+        90,
+        "G"
+      ],
+      [
+        4999,
+        "Insert",
+        "while_pending",
+        "A",
+        5,
+        100,
+        "G"
+      ],
+      [
+        5000,
+        "Insert",
+        "same_time_row",
+        "A",
+        13,
+        100,
+        "G"
+      ]
+    ],
+    "timeline": [
+      [
+        "public",
+        {
+          "A": [
+            [
+              "early",
+              100,
+              7,
+              "market"
+            ]
+          ],
+          "B": [],
+          "t": 0,
+          "trades": []
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [
+            [
+              "better",
+              99,
+              11,
+              "market"
+            ],
+            [
+              "early",
+              100,
+              7,
+              "market"
+            ]
+          ],
+          "B": [],
+          "t": 0,
+          "trades": []
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [
+            [
+              "better",
+              99,
+              11,
+              "market"
+            ],
+            [
+              "early",
+              100,
+              7,
+              "market"
+            ]
+          ],
+          "B": [
+            [
+              "opposite",
+              90,
+              3,
+              "market"
+            ]
+          ],
+          "t": 0,
+          "trades": []
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [
+            [
+              "better",
+              99,
+              11,
+              "market"
+            ],
+            [
+              "early",
+              100,
+              7,
+              "market"
+            ],
+            [
+              "while_pending",
+              100,
+              5,
+              "market"
+            ]
+          ],
+          "B": [
+            [
+              "opposite",
+              90,
+              3,
+              "market"
+            ]
+          ],
+          "t": 4999,
+          "trades": []
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": null,
+          "filled_quantity": 0,
+          "message": null,
+          "order_id": "u000000001",
+          "remaining_quantity": 4,
+          "status": "accepted",
+          "timestamp_us": 5000
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": null,
+          "filled_quantity": 0,
+          "message": null,
+          "order_id": "u000000002",
+          "remaining_quantity": 6,
+          "status": "accepted",
+          "timestamp_us": 5000
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [
+            [
+              "better",
+              99,
+              11,
+              "market"
+            ],
+            [
+              "early",
+              100,
+              7,
+              "market"
+            ],
+            [
+              "while_pending",
+              100,
+              5,
+              "market"
+            ],
+            [
+              "u000000001",
+              100,
+              4,
+              "user"
+            ],
+            [
+              "u000000002",
+              100,
+              6,
+              "user"
+            ],
+            [
+              "same_time_row",
+              100,
+              13,
+              "market"
+            ]
+          ],
+          "B": [
+            [
+              "opposite",
+              90,
+              3,
+              "market"
+            ]
+          ],
+          "t": 5000,
+          "trades": []
+        }
+      ]
+    ]
+  },
+  {
+    "ids": {
+      "a": "u000000001",
+      "b": "u000000002"
+    },
+    "rows": [
+      [
+        0,
+        "Insert",
+        "better",
+        "B",
+        2,
+        101,
+        "G"
+      ],
+      [
+        0,
+        "Insert",
+        "early",
+        "B",
+        3,
+        100,
+        "G"
+      ],
+      [
+        5000,
+        "Insert",
+        "later",
+        "B",
+        6,
+        100,
+        "G"
+      ],
+      [
+        6000,
+        "Insert",
+        "sweep",
+        "A",
+        11,
+        100,
+        "F"
+      ]
+    ],
+    "timeline": [
+      [
+        "public",
+        {
+          "A": [],
+          "B": [
+            [
+              "better",
+              101,
+              2,
+              "market"
+            ]
+          ],
+          "t": 0,
+          "trades": []
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [],
+          "B": [
+            [
+              "better",
+              101,
+              2,
+              "market"
+            ],
+            [
+              "early",
+              100,
+              3,
+              "market"
+            ]
+          ],
+          "t": 0,
+          "trades": []
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": null,
+          "filled_quantity": 0,
+          "message": null,
+          "order_id": "u000000001",
+          "remaining_quantity": 4,
+          "status": "accepted",
+          "timestamp_us": 5000
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": null,
+          "filled_quantity": 0,
+          "message": null,
+          "order_id": "u000000002",
+          "remaining_quantity": 5,
+          "status": "accepted",
+          "timestamp_us": 5000
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [],
+          "B": [
+            [
+              "better",
+              101,
+              2,
+              "market"
+            ],
+            [
+              "early",
+              100,
+              3,
+              "market"
+            ],
+            [
+              "u000000001",
+              100,
+              4,
+              "user"
+            ],
+            [
+              "u000000002",
+              100,
+              5,
+              "user"
+            ],
+            [
+              "later",
+              100,
+              6,
+              "market"
+            ]
+          ],
+          "t": 5000,
+          "trades": []
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": 100,
+          "filled_quantity": 4,
+          "message": null,
+          "order_id": "u000000001",
+          "remaining_quantity": 0,
+          "status": "filled",
+          "timestamp_us": 6000
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": 100,
+          "filled_quantity": 2,
+          "message": null,
+          "order_id": "u000000002",
+          "remaining_quantity": 3,
+          "status": "partially_filled",
+          "timestamp_us": 6000
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [],
+          "B": [
+            [
+              "u000000002",
+              100,
+              3,
+              "user"
+            ],
+            [
+              "later",
+              100,
+              6,
+              "market"
+            ]
+          ],
+          "t": 6000,
+          "trades": [
+            {
+              "book_side": "bid",
+              "maker_order_id": "better",
+              "maker_owner": "market",
+              "price": 101,
+              "quantity": 2,
+              "taker_order_id": "sweep",
+              "taker_owner": "market",
+              "timestamp_us": 6000
+            },
+            {
+              "book_side": "bid",
+              "maker_order_id": "early",
+              "maker_owner": "market",
+              "price": 100,
+              "quantity": 3,
+              "taker_order_id": "sweep",
+              "taker_owner": "market",
+              "timestamp_us": 6000
+            },
+            {
+              "book_side": "bid",
+              "maker_order_id": "u000000001",
+              "maker_owner": "user",
+              "price": 100,
+              "quantity": 4,
+              "taker_order_id": "sweep",
+              "taker_owner": "market",
+              "timestamp_us": 6000
+            },
+            {
+              "book_side": "bid",
+              "maker_order_id": "u000000002",
+              "maker_owner": "user",
+              "price": 100,
+              "quantity": 2,
+              "taker_order_id": "sweep",
+              "taker_owner": "market",
+              "timestamp_us": 6000
+            }
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "ids": {
+      "a": "u000000001",
+      "b": "u000000002"
+    },
+    "rows": [
+      [
+        0,
+        "Insert",
+        "better",
+        "A",
+        2,
+        99,
+        "G"
+      ],
+      [
+        0,
+        "Insert",
+        "early",
+        "A",
+        3,
+        100,
+        "G"
+      ],
+      [
+        5000,
+        "Insert",
+        "later",
+        "A",
+        6,
+        100,
+        "G"
+      ],
+      [
+        6000,
+        "Insert",
+        "sweep",
+        "B",
+        11,
+        100,
+        "F"
+      ]
+    ],
+    "timeline": [
+      [
+        "public",
+        {
+          "A": [
+            [
+              "better",
+              99,
+              2,
+              "market"
+            ]
+          ],
+          "B": [],
+          "t": 0,
+          "trades": []
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [
+            [
+              "better",
+              99,
+              2,
+              "market"
+            ],
+            [
+              "early",
+              100,
+              3,
+              "market"
+            ]
+          ],
+          "B": [],
+          "t": 0,
+          "trades": []
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": null,
+          "filled_quantity": 0,
+          "message": null,
+          "order_id": "u000000001",
+          "remaining_quantity": 4,
+          "status": "accepted",
+          "timestamp_us": 5000
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": null,
+          "filled_quantity": 0,
+          "message": null,
+          "order_id": "u000000002",
+          "remaining_quantity": 5,
+          "status": "accepted",
+          "timestamp_us": 5000
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [
+            [
+              "better",
+              99,
+              2,
+              "market"
+            ],
+            [
+              "early",
+              100,
+              3,
+              "market"
+            ],
+            [
+              "u000000001",
+              100,
+              4,
+              "user"
+            ],
+            [
+              "u000000002",
+              100,
+              5,
+              "user"
+            ],
+            [
+              "later",
+              100,
+              6,
+              "market"
+            ]
+          ],
+          "B": [],
+          "t": 5000,
+          "trades": []
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": 100,
+          "filled_quantity": 4,
+          "message": null,
+          "order_id": "u000000001",
+          "remaining_quantity": 0,
+          "status": "filled",
+          "timestamp_us": 6000
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": 100,
+          "filled_quantity": 2,
+          "message": null,
+          "order_id": "u000000002",
+          "remaining_quantity": 3,
+          "status": "partially_filled",
+          "timestamp_us": 6000
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [
+            [
+              "u000000002",
+              100,
+              3,
+              "user"
+            ],
+            [
+              "later",
+              100,
+              6,
+              "market"
+            ]
+          ],
+          "B": [],
+          "t": 6000,
+          "trades": [
+            {
+              "book_side": "ask",
+              "maker_order_id": "better",
+              "maker_owner": "market",
+              "price": 99,
+              "quantity": 2,
+              "taker_order_id": "sweep",
+              "taker_owner": "market",
+              "timestamp_us": 6000
+            },
+            {
+              "book_side": "ask",
+              "maker_order_id": "early",
+              "maker_owner": "market",
+              "price": 100,
+              "quantity": 3,
+              "taker_order_id": "sweep",
+              "taker_owner": "market",
+              "timestamp_us": 6000
+            },
+            {
+              "book_side": "ask",
+              "maker_order_id": "u000000001",
+              "maker_owner": "user",
+              "price": 100,
+              "quantity": 4,
+              "taker_order_id": "sweep",
+              "taker_owner": "market",
+              "timestamp_us": 6000
+            },
+            {
+              "book_side": "ask",
+              "maker_order_id": "u000000002",
+              "maker_owner": "user",
+              "price": 100,
+              "quantity": 2,
+              "taker_order_id": "sweep",
+              "taker_owner": "market",
+              "timestamp_us": 6000
+            }
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "ids": {
+      "a": "u000000001"
+    },
+    "rows": [
+      [
+        0,
+        "Insert",
+        "early",
+        "B",
+        7,
+        100,
+        "G"
+      ],
+      [
+        10000,
+        "Cancel",
+        "absent",
+        "",
+        "",
+        "",
+        ""
+      ]
+    ],
+    "timeline": [
+      [
+        "public",
+        {
+          "A": [],
+          "B": [
+            [
+              "early",
+              100,
+              7,
+              "market"
+            ]
+          ],
+          "t": 0,
+          "trades": []
+        }
+      ],
+      [
+        "private",
+        {
+          "fill_price": null,
+          "filled_quantity": 0,
+          "message": null,
+          "order_id": "u000000001",
+          "remaining_quantity": 4,
+          "status": "accepted",
+          "timestamp_us": 5000
+        }
+      ],
+      [
+        "public",
+        {
+          "A": [],
+          "B": [
+            [
+              "early",
+              100,
+              7,
+              "market"
+            ],
+            [
+              "u000000001",
+              100,
+              4,
+              "user"
+            ]
+          ],
+          "t": 10000,
+          "trades": []
+        }
+      ]
+    ]
+  }
+]

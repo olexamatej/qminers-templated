@@ -1,0 +1,4297 @@
+{
+  "attribution": {
+    "member": "Dominik Huml",
+    "model": "gpt-6.1-sol",
+    "effort": "low"
+  },
+  "synthetic": {
+    "-1/0/race=False": {
+      "trace": [
+        [
+          5000,
+          "accepted",
+          0,
+          20,
+          10,
+          10
+        ],
+        [
+          11000,
+          "modified",
+          0,
+          10,
+          10,
+          10
+        ],
+        [
+          18000,
+          "filled",
+          10,
+          0,
+          10,
+          0
+        ]
+      ],
+      "modifies": [
+        [
+          6000,
+          10
+        ]
+      ],
+      "pre_first_modify_cross_zero_fills": 0,
+      "before_corrective_modify_cross_zero_fills": 0
+    },
+    "-1/3/race=False": {
+      "trace": [
+        [
+          5000,
+          "accepted",
+          0,
+          20,
+          10,
+          10
+        ],
+        [
+          8000,
+          "partially_filled",
+          3,
+          17,
+          10,
+          7
+        ],
+        [
+          11000,
+          "modified",
+          0,
+          10,
+          7,
+          7
+        ],
+        [
+          16000,
+          "modified",
+          0,
+          7,
+          7,
+          7
+        ],
+        [
+          18000,
+          "filled",
+          7,
+          0,
+          7,
+          0
+        ]
+      ],
+      "modifies": [
+        [
+          6000,
+          10
+        ],
+        [
+          11000,
+          7
+        ]
+      ],
+      "pre_first_modify_cross_zero_fills": 0,
+      "before_corrective_modify_cross_zero_fills": 0
+    },
+    "-1/12/race=False": {
+      "trace": [
+        [
+          5000,
+          "accepted",
+          0,
+          20,
+          10,
+          10
+        ],
+        [
+          8000,
+          "partially_filled",
+          12,
+          8,
+          10,
+          -2
+        ],
+        [
+          11000,
+          "rejected",
+          0,
+          8,
+          -2,
+          -2
+        ]
+      ],
+      "modifies": [
+        [
+          6000,
+          10
+        ]
+      ],
+      "pre_first_modify_cross_zero_fills": 1,
+      "before_corrective_modify_cross_zero_fills": 0
+    },
+    "-1/3/race=True": {
+      "trace": [
+        [
+          5000,
+          "accepted",
+          0,
+          20,
+          10,
+          10
+        ],
+        [
+          8000,
+          "partially_filled",
+          3,
+          17,
+          10,
+          7
+        ],
+        [
+          11000,
+          "modified",
+          0,
+          10,
+          7,
+          7
+        ],
+        [
+          12000,
+          "filled",
+          10,
+          0,
+          7,
+          -3
+        ]
+      ],
+      "modifies": [
+        [
+          6000,
+          10
+        ],
+        [
+          11000,
+          7
+        ]
+      ],
+      "pre_first_modify_cross_zero_fills": 0,
+      "before_corrective_modify_cross_zero_fills": 1
+    },
+    "1/0/race=False": {
+      "trace": [
+        [
+          5000,
+          "accepted",
+          0,
+          20,
+          -10,
+          -10
+        ],
+        [
+          11000,
+          "modified",
+          0,
+          10,
+          -10,
+          -10
+        ],
+        [
+          18000,
+          "filled",
+          10,
+          0,
+          -10,
+          0
+        ]
+      ],
+      "modifies": [
+        [
+          6000,
+          10
+        ]
+      ],
+      "pre_first_modify_cross_zero_fills": 0,
+      "before_corrective_modify_cross_zero_fills": 0
+    },
+    "1/3/race=False": {
+      "trace": [
+        [
+          5000,
+          "accepted",
+          0,
+          20,
+          -10,
+          -10
+        ],
+        [
+          8000,
+          "partially_filled",
+          3,
+          17,
+          -10,
+          -7
+        ],
+        [
+          11000,
+          "modified",
+          0,
+          10,
+          -7,
+          -7
+        ],
+        [
+          16000,
+          "modified",
+          0,
+          7,
+          -7,
+          -7
+        ],
+        [
+          18000,
+          "filled",
+          7,
+          0,
+          -7,
+          0
+        ]
+      ],
+      "modifies": [
+        [
+          6000,
+          10
+        ],
+        [
+          11000,
+          7
+        ]
+      ],
+      "pre_first_modify_cross_zero_fills": 0,
+      "before_corrective_modify_cross_zero_fills": 0
+    },
+    "1/12/race=False": {
+      "trace": [
+        [
+          5000,
+          "accepted",
+          0,
+          20,
+          -10,
+          -10
+        ],
+        [
+          8000,
+          "partially_filled",
+          12,
+          8,
+          -10,
+          2
+        ],
+        [
+          11000,
+          "rejected",
+          0,
+          8,
+          2,
+          2
+        ]
+      ],
+      "modifies": [
+        [
+          6000,
+          10
+        ]
+      ],
+      "pre_first_modify_cross_zero_fills": 1,
+      "before_corrective_modify_cross_zero_fills": 0
+    },
+    "1/3/race=True": {
+      "trace": [
+        [
+          5000,
+          "accepted",
+          0,
+          20,
+          -10,
+          -10
+        ],
+        [
+          8000,
+          "partially_filled",
+          3,
+          17,
+          -10,
+          -7
+        ],
+        [
+          11000,
+          "modified",
+          0,
+          10,
+          -7,
+          -7
+        ],
+        [
+          12000,
+          "filled",
+          10,
+          0,
+          -7,
+          3
+        ]
+      ],
+      "modifies": [
+        [
+          6000,
+          10
+        ],
+        [
+          11000,
+          7
+        ]
+      ],
+      "pre_first_modify_cross_zero_fills": 0,
+      "before_corrective_modify_cross_zero_fills": 1
+    },
+    "unit_checks": {
+      "caps": [
+        10,
+        100,
+        110,
+        110
+      ],
+      "pending_cancel_reserved": true,
+      "newest_first": true,
+      "take_excluded": true
+    }
+  },
+  "backend": "simulator._engine_native",
+  "reference": {
+    "result": {
+      "fills": 1317,
+      "traded_volume": 136104,
+      "inventory": 100,
+      "cash": -1009800.0,
+      "mark_price": 9939.06,
+      "breach_penalty": 196.16999999999996,
+      "pnl": -16090.17,
+      "pnl_se": 6080.676095847019,
+      "abs_inventory_q50": 100,
+      "abs_inventory_q68": 100,
+      "abs_inventory_q95": 100,
+      "abs_inventory_q997": 100
+    },
+    "passive_fill_events": 1463,
+    "flip_excess_hi": 18977,
+    "flip_events_hi": [
+      {
+        "timestamp_us": 1823522849,
+        "sign": 1,
+        "inv_before": -16,
+        "quantity": 22,
+        "excess": 6
+      },
+      {
+        "timestamp_us": 1878789604,
+        "sign": 1,
+        "inv_before": -33,
+        "quantity": 133,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 1947877049,
+        "sign": -1,
+        "inv_before": 74,
+        "quantity": 172,
+        "excess": 98
+      },
+      {
+        "timestamp_us": 1948179043,
+        "sign": 1,
+        "inv_before": -98,
+        "quantity": 192,
+        "excess": 94
+      },
+      {
+        "timestamp_us": 1961854627,
+        "sign": 1,
+        "inv_before": -17,
+        "quantity": 74,
+        "excess": 57
+      },
+      {
+        "timestamp_us": 1963133356,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 1963758789,
+        "sign": 1,
+        "inv_before": -96,
+        "quantity": 145,
+        "excess": 49
+      },
+      {
+        "timestamp_us": 1971365219,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 1971406408,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 112,
+        "excess": 12
+      },
+      {
+        "timestamp_us": 1971674877,
+        "sign": 1,
+        "inv_before": -12,
+        "quantity": 20,
+        "excess": 8
+      },
+      {
+        "timestamp_us": 1971759265,
+        "sign": -1,
+        "inv_before": 8,
+        "quantity": 88,
+        "excess": 80
+      },
+      {
+        "timestamp_us": 1974289922,
+        "sign": 1,
+        "inv_before": -12,
+        "quantity": 112,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 1974612660,
+        "sign": -1,
+        "inv_before": 96,
+        "quantity": 196,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 1975098868,
+        "sign": 1,
+        "inv_before": -43,
+        "quantity": 68,
+        "excess": 25
+      },
+      {
+        "timestamp_us": 1976005074,
+        "sign": -1,
+        "inv_before": 55,
+        "quantity": 93,
+        "excess": 38
+      },
+      {
+        "timestamp_us": 1976181809,
+        "sign": 1,
+        "inv_before": -38,
+        "quantity": 45,
+        "excess": 7
+      },
+      {
+        "timestamp_us": 1976253534,
+        "sign": -1,
+        "inv_before": 7,
+        "quantity": 32,
+        "excess": 25
+      },
+      {
+        "timestamp_us": 1978122717,
+        "sign": -1,
+        "inv_before": 50,
+        "quantity": 51,
+        "excess": 1
+      },
+      {
+        "timestamp_us": 2016533931,
+        "sign": -1,
+        "inv_before": 40,
+        "quantity": 97,
+        "excess": 57
+      },
+      {
+        "timestamp_us": 2017145351,
+        "sign": 1,
+        "inv_before": -57,
+        "quantity": 74,
+        "excess": 17
+      },
+      {
+        "timestamp_us": 2017374538,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 169,
+        "excess": 69
+      },
+      {
+        "timestamp_us": 2017510796,
+        "sign": 1,
+        "inv_before": -69,
+        "quantity": 169,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2017857188,
+        "sign": -1,
+        "inv_before": 95,
+        "quantity": 178,
+        "excess": 83
+      },
+      {
+        "timestamp_us": 2018424948,
+        "sign": 1,
+        "inv_before": -51,
+        "quantity": 65,
+        "excess": 14
+      },
+      {
+        "timestamp_us": 2018459787,
+        "sign": -1,
+        "inv_before": 14,
+        "quantity": 28,
+        "excess": 14
+      },
+      {
+        "timestamp_us": 2019409243,
+        "sign": 1,
+        "inv_before": -92,
+        "quantity": 192,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2020263508,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2020342058,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 117,
+        "excess": 17
+      },
+      {
+        "timestamp_us": 2020829987,
+        "sign": -1,
+        "inv_before": 19,
+        "quantity": 119,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2020926901,
+        "sign": 1,
+        "inv_before": -74,
+        "quantity": 174,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2021192817,
+        "sign": -1,
+        "inv_before": 25,
+        "quantity": 125,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2021235987,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 189,
+        "excess": 89
+      },
+      {
+        "timestamp_us": 2021470516,
+        "sign": -1,
+        "inv_before": 75,
+        "quantity": 137,
+        "excess": 62
+      },
+      {
+        "timestamp_us": 2021788622,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2022122096,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 185,
+        "excess": 85
+      },
+      {
+        "timestamp_us": 2024245272,
+        "sign": 1,
+        "inv_before": -84,
+        "quantity": 189,
+        "excess": 105
+      },
+      {
+        "timestamp_us": 2024948756,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 108,
+        "excess": 8
+      },
+      {
+        "timestamp_us": 2027578588,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2029514489,
+        "sign": -1,
+        "inv_before": 77,
+        "quantity": 81,
+        "excess": 4
+      },
+      {
+        "timestamp_us": 2030580348,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2030710128,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2031150995,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2031311064,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2032092680,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2032437795,
+        "sign": 1,
+        "inv_before": -95,
+        "quantity": 162,
+        "excess": 67
+      },
+      {
+        "timestamp_us": 2032886112,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2033149437,
+        "sign": 1,
+        "inv_before": -3,
+        "quantity": 21,
+        "excess": 18
+      },
+      {
+        "timestamp_us": 2033725880,
+        "sign": -1,
+        "inv_before": 36,
+        "quantity": 136,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2034709004,
+        "sign": 1,
+        "inv_before": -29,
+        "quantity": 129,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2034744943,
+        "sign": 1,
+        "inv_before": -10,
+        "quantity": 20,
+        "excess": 10
+      },
+      {
+        "timestamp_us": 2035605359,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2035674393,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2035944619,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2035980377,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2036027896,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2036667440,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 158,
+        "excess": 58
+      },
+      {
+        "timestamp_us": 2042710325,
+        "sign": 1,
+        "inv_before": -75,
+        "quantity": 86,
+        "excess": 11
+      },
+      {
+        "timestamp_us": 2044191442,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 173,
+        "excess": 73
+      },
+      {
+        "timestamp_us": 2045086207,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2047345637,
+        "sign": -1,
+        "inv_before": 54,
+        "quantity": 120,
+        "excess": 66
+      },
+      {
+        "timestamp_us": 2047942568,
+        "sign": 1,
+        "inv_before": -3,
+        "quantity": 103,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2048714280,
+        "sign": 1,
+        "inv_before": -30,
+        "quantity": 130,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2048969797,
+        "sign": 1,
+        "inv_before": -93,
+        "quantity": 193,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2049299309,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 166,
+        "excess": 66
+      },
+      {
+        "timestamp_us": 2049625320,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2050111024,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 166,
+        "excess": 66
+      },
+      {
+        "timestamp_us": 2050242619,
+        "sign": -1,
+        "inv_before": 33,
+        "quantity": 133,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2051730601,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2051779813,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 107,
+        "excess": 7
+      },
+      {
+        "timestamp_us": 2051884507,
+        "sign": -1,
+        "inv_before": 7,
+        "quantity": 59,
+        "excess": 52
+      },
+      {
+        "timestamp_us": 2052392568,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2052836525,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2053293508,
+        "sign": 1,
+        "inv_before": -16,
+        "quantity": 23,
+        "excess": 7
+      },
+      {
+        "timestamp_us": 2053379547,
+        "sign": -1,
+        "inv_before": 7,
+        "quantity": 28,
+        "excess": 21
+      },
+      {
+        "timestamp_us": 2053499802,
+        "sign": 1,
+        "inv_before": -63,
+        "quantity": 163,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2053994674,
+        "sign": -1,
+        "inv_before": 45,
+        "quantity": 66,
+        "excess": 21
+      },
+      {
+        "timestamp_us": 2054029924,
+        "sign": 1,
+        "inv_before": -21,
+        "quantity": 121,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2054210744,
+        "sign": -1,
+        "inv_before": 36,
+        "quantity": 136,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2054710201,
+        "sign": 1,
+        "inv_before": -46,
+        "quantity": 146,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2055786365,
+        "sign": 1,
+        "inv_before": -19,
+        "quantity": 59,
+        "excess": 40
+      },
+      {
+        "timestamp_us": 2055981360,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2056144165,
+        "sign": 1,
+        "inv_before": -54,
+        "quantity": 74,
+        "excess": 20
+      },
+      {
+        "timestamp_us": 2056618169,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2058633175,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2059476701,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 101,
+        "excess": 1
+      },
+      {
+        "timestamp_us": 2060672468,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2060713181,
+        "sign": 1,
+        "inv_before": -51,
+        "quantity": 60,
+        "excess": 9
+      },
+      {
+        "timestamp_us": 2061012122,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 103,
+        "excess": 3
+      },
+      {
+        "timestamp_us": 2061070232,
+        "sign": 1,
+        "inv_before": -3,
+        "quantity": 6,
+        "excess": 3
+      },
+      {
+        "timestamp_us": 2062600517,
+        "sign": -1,
+        "inv_before": 93,
+        "quantity": 100,
+        "excess": 7
+      },
+      {
+        "timestamp_us": 2063244208,
+        "sign": 1,
+        "inv_before": -83,
+        "quantity": 183,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2063351794,
+        "sign": -1,
+        "inv_before": 87,
+        "quantity": 187,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2064805940,
+        "sign": 1,
+        "inv_before": -51,
+        "quantity": 151,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2064908309,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2064959733,
+        "sign": 1,
+        "inv_before": -18,
+        "quantity": 30,
+        "excess": 12
+      },
+      {
+        "timestamp_us": 2065056114,
+        "sign": -1,
+        "inv_before": 40,
+        "quantity": 44,
+        "excess": 4
+      },
+      {
+        "timestamp_us": 2065057854,
+        "sign": 1,
+        "inv_before": -4,
+        "quantity": 12,
+        "excess": 8
+      },
+      {
+        "timestamp_us": 2066409085,
+        "sign": -1,
+        "inv_before": 58,
+        "quantity": 87,
+        "excess": 29
+      },
+      {
+        "timestamp_us": 2066483248,
+        "sign": 1,
+        "inv_before": -29,
+        "quantity": 50,
+        "excess": 21
+      },
+      {
+        "timestamp_us": 2066628672,
+        "sign": -1,
+        "inv_before": 21,
+        "quantity": 121,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2067314031,
+        "sign": -1,
+        "inv_before": 84,
+        "quantity": 89,
+        "excess": 5
+      },
+      {
+        "timestamp_us": 2067370363,
+        "sign": -1,
+        "inv_before": 1,
+        "quantity": 87,
+        "excess": 86
+      },
+      {
+        "timestamp_us": 2067587659,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 124,
+        "excess": 24
+      },
+      {
+        "timestamp_us": 2067853027,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2067959373,
+        "sign": -1,
+        "inv_before": 6,
+        "quantity": 106,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2068382685,
+        "sign": 1,
+        "inv_before": -12,
+        "quantity": 22,
+        "excess": 10
+      },
+      {
+        "timestamp_us": 2068443657,
+        "sign": -1,
+        "inv_before": 10,
+        "quantity": 88,
+        "excess": 78
+      },
+      {
+        "timestamp_us": 2068614806,
+        "sign": 1,
+        "inv_before": -46,
+        "quantity": 81,
+        "excess": 35
+      },
+      {
+        "timestamp_us": 2069030296,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2069764837,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2070097342,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2070889762,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2072301088,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2072466553,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2073583126,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2074144784,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2074371408,
+        "sign": -1,
+        "inv_before": 8,
+        "quantity": 108,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2074844658,
+        "sign": -1,
+        "inv_before": 49,
+        "quantity": 82,
+        "excess": 33
+      },
+      {
+        "timestamp_us": 2075020341,
+        "sign": 1,
+        "inv_before": -33,
+        "quantity": 82,
+        "excess": 49
+      },
+      {
+        "timestamp_us": 2075134411,
+        "sign": -1,
+        "inv_before": 20,
+        "quantity": 38,
+        "excess": 18
+      },
+      {
+        "timestamp_us": 2075240565,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2075703166,
+        "sign": 1,
+        "inv_before": -42,
+        "quantity": 131,
+        "excess": 89
+      },
+      {
+        "timestamp_us": 2076560002,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 135,
+        "excess": 35
+      },
+      {
+        "timestamp_us": 2076652194,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2076857388,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2077258362,
+        "sign": -1,
+        "inv_before": 51,
+        "quantity": 151,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2077956754,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 162,
+        "excess": 62
+      },
+      {
+        "timestamp_us": 2078409903,
+        "sign": -1,
+        "inv_before": 83,
+        "quantity": 183,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2078679873,
+        "sign": 1,
+        "inv_before": -38,
+        "quantity": 138,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2079164335,
+        "sign": -1,
+        "inv_before": 96,
+        "quantity": 143,
+        "excess": 47
+      },
+      {
+        "timestamp_us": 2079633789,
+        "sign": -1,
+        "inv_before": 90,
+        "quantity": 190,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2080383360,
+        "sign": 1,
+        "inv_before": -67,
+        "quantity": 104,
+        "excess": 37
+      },
+      {
+        "timestamp_us": 2080687765,
+        "sign": -1,
+        "inv_before": 37,
+        "quantity": 107,
+        "excess": 70
+      },
+      {
+        "timestamp_us": 2081261751,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2081396322,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2081540409,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2082541176,
+        "sign": -1,
+        "inv_before": 5,
+        "quantity": 28,
+        "excess": 23
+      },
+      {
+        "timestamp_us": 2082702167,
+        "sign": 1,
+        "inv_before": -23,
+        "quantity": 123,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2082930060,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2083817306,
+        "sign": -1,
+        "inv_before": 15,
+        "quantity": 115,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2084189195,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2086036793,
+        "sign": -1,
+        "inv_before": 61,
+        "quantity": 161,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2086320199,
+        "sign": 1,
+        "inv_before": -16,
+        "quantity": 70,
+        "excess": 54
+      },
+      {
+        "timestamp_us": 2086973306,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 173,
+        "excess": 73
+      },
+      {
+        "timestamp_us": 2087881463,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 140,
+        "excess": 40
+      },
+      {
+        "timestamp_us": 2088054647,
+        "sign": -1,
+        "inv_before": 40,
+        "quantity": 140,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2088217837,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 110,
+        "excess": 10
+      },
+      {
+        "timestamp_us": 2090093931,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 177,
+        "excess": 77
+      },
+      {
+        "timestamp_us": 2090196888,
+        "sign": 1,
+        "inv_before": -77,
+        "quantity": 177,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2090443327,
+        "sign": 1,
+        "inv_before": -7,
+        "quantity": 107,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2090553537,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2090765773,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2091234426,
+        "sign": 1,
+        "inv_before": -31,
+        "quantity": 52,
+        "excess": 21
+      },
+      {
+        "timestamp_us": 2091428147,
+        "sign": -1,
+        "inv_before": 21,
+        "quantity": 46,
+        "excess": 25
+      },
+      {
+        "timestamp_us": 2092281501,
+        "sign": 1,
+        "inv_before": -73,
+        "quantity": 173,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2094026689,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 166,
+        "excess": 66
+      },
+      {
+        "timestamp_us": 2094269055,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2094404493,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2095319199,
+        "sign": 1,
+        "inv_before": -31,
+        "quantity": 58,
+        "excess": 27
+      },
+      {
+        "timestamp_us": 2095701250,
+        "sign": -1,
+        "inv_before": 2,
+        "quantity": 102,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2095849824,
+        "sign": 1,
+        "inv_before": -57,
+        "quantity": 129,
+        "excess": 72
+      },
+      {
+        "timestamp_us": 2096122181,
+        "sign": -1,
+        "inv_before": 86,
+        "quantity": 186,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2097138980,
+        "sign": -1,
+        "inv_before": 11,
+        "quantity": 111,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2097937940,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2098576573,
+        "sign": 1,
+        "inv_before": -14,
+        "quantity": 114,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2098897790,
+        "sign": -1,
+        "inv_before": 30,
+        "quantity": 35,
+        "excess": 5
+      },
+      {
+        "timestamp_us": 2099148538,
+        "sign": 1,
+        "inv_before": -5,
+        "quantity": 64,
+        "excess": 59
+      },
+      {
+        "timestamp_us": 2099441351,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2099455983,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2099778933,
+        "sign": -1,
+        "inv_before": 20,
+        "quantity": 22,
+        "excess": 2
+      },
+      {
+        "timestamp_us": 2099973725,
+        "sign": 1,
+        "inv_before": -2,
+        "quantity": 102,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2101413928,
+        "sign": -1,
+        "inv_before": 41,
+        "quantity": 141,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2102635550,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 144,
+        "excess": 44
+      },
+      {
+        "timestamp_us": 2103911063,
+        "sign": -1,
+        "inv_before": 13,
+        "quantity": 113,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2104025486,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2104369514,
+        "sign": 1,
+        "inv_before": -8,
+        "quantity": 108,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2106994358,
+        "sign": -1,
+        "inv_before": 88,
+        "quantity": 188,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2107172716,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 107,
+        "excess": 7
+      },
+      {
+        "timestamp_us": 2107347863,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2107601437,
+        "sign": 1,
+        "inv_before": -73,
+        "quantity": 173,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2107804323,
+        "sign": 1,
+        "inv_before": -3,
+        "quantity": 17,
+        "excess": 14
+      },
+      {
+        "timestamp_us": 2108637138,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2108761984,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2110487446,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 128,
+        "excess": 28
+      },
+      {
+        "timestamp_us": 2110663845,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2111094720,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 167,
+        "excess": 67
+      },
+      {
+        "timestamp_us": 2111130800,
+        "sign": -1,
+        "inv_before": 91,
+        "quantity": 105,
+        "excess": 14
+      },
+      {
+        "timestamp_us": 2112608890,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 199,
+        "excess": 99
+      },
+      {
+        "timestamp_us": 2112726526,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2113014067,
+        "sign": 1,
+        "inv_before": -78,
+        "quantity": 178,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2113060419,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2113429774,
+        "sign": 1,
+        "inv_before": -68,
+        "quantity": 81,
+        "excess": 13
+      },
+      {
+        "timestamp_us": 2113495061,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2113564350,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2113638768,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2114857377,
+        "sign": 1,
+        "inv_before": -4,
+        "quantity": 8,
+        "excess": 4
+      },
+      {
+        "timestamp_us": 2115795896,
+        "sign": 1,
+        "inv_before": -24,
+        "quantity": 55,
+        "excess": 31
+      },
+      {
+        "timestamp_us": 2118156282,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 145,
+        "excess": 45
+      },
+      {
+        "timestamp_us": 2118363674,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 163,
+        "excess": 63
+      },
+      {
+        "timestamp_us": 2118705090,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2119030016,
+        "sign": -1,
+        "inv_before": 59,
+        "quantity": 159,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2119898787,
+        "sign": 1,
+        "inv_before": -74,
+        "quantity": 114,
+        "excess": 40
+      },
+      {
+        "timestamp_us": 2120305440,
+        "sign": -1,
+        "inv_before": 6,
+        "quantity": 20,
+        "excess": 14
+      },
+      {
+        "timestamp_us": 2120457351,
+        "sign": 1,
+        "inv_before": -14,
+        "quantity": 28,
+        "excess": 14
+      },
+      {
+        "timestamp_us": 2121015468,
+        "sign": 1,
+        "inv_before": -68,
+        "quantity": 168,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2122379868,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2124396348,
+        "sign": 1,
+        "inv_before": -13,
+        "quantity": 24,
+        "excess": 11
+      },
+      {
+        "timestamp_us": 2124486905,
+        "sign": -1,
+        "inv_before": 11,
+        "quantity": 48,
+        "excess": 37
+      },
+      {
+        "timestamp_us": 2124764418,
+        "sign": 1,
+        "inv_before": -82,
+        "quantity": 161,
+        "excess": 79
+      },
+      {
+        "timestamp_us": 2125304416,
+        "sign": -1,
+        "inv_before": 79,
+        "quantity": 145,
+        "excess": 66
+      },
+      {
+        "timestamp_us": 2125552653,
+        "sign": 1,
+        "inv_before": -66,
+        "quantity": 148,
+        "excess": 82
+      },
+      {
+        "timestamp_us": 2126389851,
+        "sign": 1,
+        "inv_before": -66,
+        "quantity": 80,
+        "excess": 14
+      },
+      {
+        "timestamp_us": 2126462948,
+        "sign": -1,
+        "inv_before": 71,
+        "quantity": 171,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2127176396,
+        "sign": -1,
+        "inv_before": 74,
+        "quantity": 106,
+        "excess": 32
+      },
+      {
+        "timestamp_us": 2127306937,
+        "sign": 1,
+        "inv_before": -32,
+        "quantity": 132,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2127765261,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 194,
+        "excess": 94
+      },
+      {
+        "timestamp_us": 2127877299,
+        "sign": 1,
+        "inv_before": -26,
+        "quantity": 95,
+        "excess": 69
+      },
+      {
+        "timestamp_us": 2130735118,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 111,
+        "excess": 11
+      },
+      {
+        "timestamp_us": 2131381483,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2131772486,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2133389109,
+        "sign": -1,
+        "inv_before": 93,
+        "quantity": 193,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2135243776,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 102,
+        "excess": 2
+      },
+      {
+        "timestamp_us": 2135617756,
+        "sign": 1,
+        "inv_before": -45,
+        "quantity": 145,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2135774846,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 184,
+        "excess": 84
+      },
+      {
+        "timestamp_us": 2136284472,
+        "sign": 1,
+        "inv_before": -24,
+        "quantity": 124,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2136307681,
+        "sign": -1,
+        "inv_before": 63,
+        "quantity": 157,
+        "excess": 94
+      },
+      {
+        "timestamp_us": 2136401888,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 142,
+        "excess": 42
+      },
+      {
+        "timestamp_us": 2136788500,
+        "sign": 1,
+        "inv_before": -53,
+        "quantity": 81,
+        "excess": 28
+      },
+      {
+        "timestamp_us": 2136799660,
+        "sign": -1,
+        "inv_before": 28,
+        "quantity": 31,
+        "excess": 3
+      },
+      {
+        "timestamp_us": 2138317587,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 107,
+        "excess": 7
+      },
+      {
+        "timestamp_us": 2139279112,
+        "sign": -1,
+        "inv_before": 45,
+        "quantity": 145,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2139441939,
+        "sign": -1,
+        "inv_before": 69,
+        "quantity": 169,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2139573199,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2139781918,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 187,
+        "excess": 87
+      },
+      {
+        "timestamp_us": 2140004816,
+        "sign": 1,
+        "inv_before": -57,
+        "quantity": 61,
+        "excess": 4
+      },
+      {
+        "timestamp_us": 2140896678,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2141365771,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2141911880,
+        "sign": -1,
+        "inv_before": 16,
+        "quantity": 116,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2142040770,
+        "sign": -1,
+        "inv_before": 20,
+        "quantity": 110,
+        "excess": 90
+      },
+      {
+        "timestamp_us": 2142733923,
+        "sign": 1,
+        "inv_before": -39,
+        "quantity": 139,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2142989082,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2143281411,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 120,
+        "excess": 20
+      },
+      {
+        "timestamp_us": 2143829297,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2143892533,
+        "sign": -1,
+        "inv_before": 99,
+        "quantity": 199,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2143927437,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2149905903,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2150593222,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 176,
+        "excess": 76
+      },
+      {
+        "timestamp_us": 2150931654,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 127,
+        "excess": 27
+      },
+      {
+        "timestamp_us": 2151138312,
+        "sign": -1,
+        "inv_before": 31,
+        "quantity": 50,
+        "excess": 19
+      },
+      {
+        "timestamp_us": 2151554281,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2151905318,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2153766896,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 146,
+        "excess": 46
+      },
+      {
+        "timestamp_us": 2154991060,
+        "sign": -1,
+        "inv_before": 17,
+        "quantity": 29,
+        "excess": 12
+      },
+      {
+        "timestamp_us": 2155472010,
+        "sign": 1,
+        "inv_before": -4,
+        "quantity": 104,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2155584152,
+        "sign": -1,
+        "inv_before": 61,
+        "quantity": 161,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2156073162,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 164,
+        "excess": 64
+      },
+      {
+        "timestamp_us": 2156093944,
+        "sign": 1,
+        "inv_before": -64,
+        "quantity": 87,
+        "excess": 23
+      },
+      {
+        "timestamp_us": 2156117557,
+        "sign": -1,
+        "inv_before": 23,
+        "quantity": 36,
+        "excess": 13
+      },
+      {
+        "timestamp_us": 2156522230,
+        "sign": 1,
+        "inv_before": -47,
+        "quantity": 49,
+        "excess": 2
+      },
+      {
+        "timestamp_us": 2156556736,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2157994001,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 112,
+        "excess": 12
+      },
+      {
+        "timestamp_us": 2158013874,
+        "sign": 1,
+        "inv_before": -11,
+        "quantity": 55,
+        "excess": 44
+      },
+      {
+        "timestamp_us": 2158219350,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2158321698,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2159691930,
+        "sign": -1,
+        "inv_before": 7,
+        "quantity": 9,
+        "excess": 2
+      },
+      {
+        "timestamp_us": 2160027913,
+        "sign": 1,
+        "inv_before": -83,
+        "quantity": 102,
+        "excess": 19
+      },
+      {
+        "timestamp_us": 2163812540,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 136,
+        "excess": 36
+      },
+      {
+        "timestamp_us": 2164249499,
+        "sign": 1,
+        "inv_before": -36,
+        "quantity": 136,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2165407678,
+        "sign": 1,
+        "inv_before": -5,
+        "quantity": 15,
+        "excess": 10
+      },
+      {
+        "timestamp_us": 2166047481,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2166279439,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2166389990,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2191360947,
+        "sign": 1,
+        "inv_before": -86,
+        "quantity": 149,
+        "excess": 63
+      }
+    ],
+    "runtime_s": 3.216727620048914
+  },
+  "disabled": {
+    "result": {
+      "fills": 1317,
+      "traded_volume": 136104,
+      "inventory": 100,
+      "cash": -1009800.0,
+      "mark_price": 9939.06,
+      "breach_penalty": 196.16999999999996,
+      "pnl": -16090.17,
+      "pnl_se": 6080.676095847019,
+      "abs_inventory_q50": 100,
+      "abs_inventory_q68": 100,
+      "abs_inventory_q95": 100,
+      "abs_inventory_q997": 100
+    },
+    "passive_fill_events": 1463,
+    "flip_excess_hi": 18977,
+    "flip_events_hi": [
+      {
+        "timestamp_us": 1823522849,
+        "sign": 1,
+        "inv_before": -16,
+        "quantity": 22,
+        "excess": 6
+      },
+      {
+        "timestamp_us": 1878789604,
+        "sign": 1,
+        "inv_before": -33,
+        "quantity": 133,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 1947877049,
+        "sign": -1,
+        "inv_before": 74,
+        "quantity": 172,
+        "excess": 98
+      },
+      {
+        "timestamp_us": 1948179043,
+        "sign": 1,
+        "inv_before": -98,
+        "quantity": 192,
+        "excess": 94
+      },
+      {
+        "timestamp_us": 1961854627,
+        "sign": 1,
+        "inv_before": -17,
+        "quantity": 74,
+        "excess": 57
+      },
+      {
+        "timestamp_us": 1963133356,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 1963758789,
+        "sign": 1,
+        "inv_before": -96,
+        "quantity": 145,
+        "excess": 49
+      },
+      {
+        "timestamp_us": 1971365219,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 1971406408,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 112,
+        "excess": 12
+      },
+      {
+        "timestamp_us": 1971674877,
+        "sign": 1,
+        "inv_before": -12,
+        "quantity": 20,
+        "excess": 8
+      },
+      {
+        "timestamp_us": 1971759265,
+        "sign": -1,
+        "inv_before": 8,
+        "quantity": 88,
+        "excess": 80
+      },
+      {
+        "timestamp_us": 1974289922,
+        "sign": 1,
+        "inv_before": -12,
+        "quantity": 112,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 1974612660,
+        "sign": -1,
+        "inv_before": 96,
+        "quantity": 196,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 1975098868,
+        "sign": 1,
+        "inv_before": -43,
+        "quantity": 68,
+        "excess": 25
+      },
+      {
+        "timestamp_us": 1976005074,
+        "sign": -1,
+        "inv_before": 55,
+        "quantity": 93,
+        "excess": 38
+      },
+      {
+        "timestamp_us": 1976181809,
+        "sign": 1,
+        "inv_before": -38,
+        "quantity": 45,
+        "excess": 7
+      },
+      {
+        "timestamp_us": 1976253534,
+        "sign": -1,
+        "inv_before": 7,
+        "quantity": 32,
+        "excess": 25
+      },
+      {
+        "timestamp_us": 1978122717,
+        "sign": -1,
+        "inv_before": 50,
+        "quantity": 51,
+        "excess": 1
+      },
+      {
+        "timestamp_us": 2016533931,
+        "sign": -1,
+        "inv_before": 40,
+        "quantity": 97,
+        "excess": 57
+      },
+      {
+        "timestamp_us": 2017145351,
+        "sign": 1,
+        "inv_before": -57,
+        "quantity": 74,
+        "excess": 17
+      },
+      {
+        "timestamp_us": 2017374538,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 169,
+        "excess": 69
+      },
+      {
+        "timestamp_us": 2017510796,
+        "sign": 1,
+        "inv_before": -69,
+        "quantity": 169,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2017857188,
+        "sign": -1,
+        "inv_before": 95,
+        "quantity": 178,
+        "excess": 83
+      },
+      {
+        "timestamp_us": 2018424948,
+        "sign": 1,
+        "inv_before": -51,
+        "quantity": 65,
+        "excess": 14
+      },
+      {
+        "timestamp_us": 2018459787,
+        "sign": -1,
+        "inv_before": 14,
+        "quantity": 28,
+        "excess": 14
+      },
+      {
+        "timestamp_us": 2019409243,
+        "sign": 1,
+        "inv_before": -92,
+        "quantity": 192,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2020263508,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2020342058,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 117,
+        "excess": 17
+      },
+      {
+        "timestamp_us": 2020829987,
+        "sign": -1,
+        "inv_before": 19,
+        "quantity": 119,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2020926901,
+        "sign": 1,
+        "inv_before": -74,
+        "quantity": 174,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2021192817,
+        "sign": -1,
+        "inv_before": 25,
+        "quantity": 125,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2021235987,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 189,
+        "excess": 89
+      },
+      {
+        "timestamp_us": 2021470516,
+        "sign": -1,
+        "inv_before": 75,
+        "quantity": 137,
+        "excess": 62
+      },
+      {
+        "timestamp_us": 2021788622,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2022122096,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 185,
+        "excess": 85
+      },
+      {
+        "timestamp_us": 2024245272,
+        "sign": 1,
+        "inv_before": -84,
+        "quantity": 189,
+        "excess": 105
+      },
+      {
+        "timestamp_us": 2024948756,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 108,
+        "excess": 8
+      },
+      {
+        "timestamp_us": 2027578588,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2029514489,
+        "sign": -1,
+        "inv_before": 77,
+        "quantity": 81,
+        "excess": 4
+      },
+      {
+        "timestamp_us": 2030580348,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2030710128,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2031150995,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2031311064,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2032092680,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2032437795,
+        "sign": 1,
+        "inv_before": -95,
+        "quantity": 162,
+        "excess": 67
+      },
+      {
+        "timestamp_us": 2032886112,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2033149437,
+        "sign": 1,
+        "inv_before": -3,
+        "quantity": 21,
+        "excess": 18
+      },
+      {
+        "timestamp_us": 2033725880,
+        "sign": -1,
+        "inv_before": 36,
+        "quantity": 136,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2034709004,
+        "sign": 1,
+        "inv_before": -29,
+        "quantity": 129,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2034744943,
+        "sign": 1,
+        "inv_before": -10,
+        "quantity": 20,
+        "excess": 10
+      },
+      {
+        "timestamp_us": 2035605359,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2035674393,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2035944619,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2035980377,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2036027896,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2036667440,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 158,
+        "excess": 58
+      },
+      {
+        "timestamp_us": 2042710325,
+        "sign": 1,
+        "inv_before": -75,
+        "quantity": 86,
+        "excess": 11
+      },
+      {
+        "timestamp_us": 2044191442,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 173,
+        "excess": 73
+      },
+      {
+        "timestamp_us": 2045086207,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2047345637,
+        "sign": -1,
+        "inv_before": 54,
+        "quantity": 120,
+        "excess": 66
+      },
+      {
+        "timestamp_us": 2047942568,
+        "sign": 1,
+        "inv_before": -3,
+        "quantity": 103,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2048714280,
+        "sign": 1,
+        "inv_before": -30,
+        "quantity": 130,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2048969797,
+        "sign": 1,
+        "inv_before": -93,
+        "quantity": 193,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2049299309,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 166,
+        "excess": 66
+      },
+      {
+        "timestamp_us": 2049625320,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2050111024,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 166,
+        "excess": 66
+      },
+      {
+        "timestamp_us": 2050242619,
+        "sign": -1,
+        "inv_before": 33,
+        "quantity": 133,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2051730601,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2051779813,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 107,
+        "excess": 7
+      },
+      {
+        "timestamp_us": 2051884507,
+        "sign": -1,
+        "inv_before": 7,
+        "quantity": 59,
+        "excess": 52
+      },
+      {
+        "timestamp_us": 2052392568,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2052836525,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2053293508,
+        "sign": 1,
+        "inv_before": -16,
+        "quantity": 23,
+        "excess": 7
+      },
+      {
+        "timestamp_us": 2053379547,
+        "sign": -1,
+        "inv_before": 7,
+        "quantity": 28,
+        "excess": 21
+      },
+      {
+        "timestamp_us": 2053499802,
+        "sign": 1,
+        "inv_before": -63,
+        "quantity": 163,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2053994674,
+        "sign": -1,
+        "inv_before": 45,
+        "quantity": 66,
+        "excess": 21
+      },
+      {
+        "timestamp_us": 2054029924,
+        "sign": 1,
+        "inv_before": -21,
+        "quantity": 121,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2054210744,
+        "sign": -1,
+        "inv_before": 36,
+        "quantity": 136,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2054710201,
+        "sign": 1,
+        "inv_before": -46,
+        "quantity": 146,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2055786365,
+        "sign": 1,
+        "inv_before": -19,
+        "quantity": 59,
+        "excess": 40
+      },
+      {
+        "timestamp_us": 2055981360,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2056144165,
+        "sign": 1,
+        "inv_before": -54,
+        "quantity": 74,
+        "excess": 20
+      },
+      {
+        "timestamp_us": 2056618169,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2058633175,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2059476701,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 101,
+        "excess": 1
+      },
+      {
+        "timestamp_us": 2060672468,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2060713181,
+        "sign": 1,
+        "inv_before": -51,
+        "quantity": 60,
+        "excess": 9
+      },
+      {
+        "timestamp_us": 2061012122,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 103,
+        "excess": 3
+      },
+      {
+        "timestamp_us": 2061070232,
+        "sign": 1,
+        "inv_before": -3,
+        "quantity": 6,
+        "excess": 3
+      },
+      {
+        "timestamp_us": 2062600517,
+        "sign": -1,
+        "inv_before": 93,
+        "quantity": 100,
+        "excess": 7
+      },
+      {
+        "timestamp_us": 2063244208,
+        "sign": 1,
+        "inv_before": -83,
+        "quantity": 183,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2063351794,
+        "sign": -1,
+        "inv_before": 87,
+        "quantity": 187,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2064805940,
+        "sign": 1,
+        "inv_before": -51,
+        "quantity": 151,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2064908309,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2064959733,
+        "sign": 1,
+        "inv_before": -18,
+        "quantity": 30,
+        "excess": 12
+      },
+      {
+        "timestamp_us": 2065056114,
+        "sign": -1,
+        "inv_before": 40,
+        "quantity": 44,
+        "excess": 4
+      },
+      {
+        "timestamp_us": 2065057854,
+        "sign": 1,
+        "inv_before": -4,
+        "quantity": 12,
+        "excess": 8
+      },
+      {
+        "timestamp_us": 2066409085,
+        "sign": -1,
+        "inv_before": 58,
+        "quantity": 87,
+        "excess": 29
+      },
+      {
+        "timestamp_us": 2066483248,
+        "sign": 1,
+        "inv_before": -29,
+        "quantity": 50,
+        "excess": 21
+      },
+      {
+        "timestamp_us": 2066628672,
+        "sign": -1,
+        "inv_before": 21,
+        "quantity": 121,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2067314031,
+        "sign": -1,
+        "inv_before": 84,
+        "quantity": 89,
+        "excess": 5
+      },
+      {
+        "timestamp_us": 2067370363,
+        "sign": -1,
+        "inv_before": 1,
+        "quantity": 87,
+        "excess": 86
+      },
+      {
+        "timestamp_us": 2067587659,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 124,
+        "excess": 24
+      },
+      {
+        "timestamp_us": 2067853027,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2067959373,
+        "sign": -1,
+        "inv_before": 6,
+        "quantity": 106,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2068382685,
+        "sign": 1,
+        "inv_before": -12,
+        "quantity": 22,
+        "excess": 10
+      },
+      {
+        "timestamp_us": 2068443657,
+        "sign": -1,
+        "inv_before": 10,
+        "quantity": 88,
+        "excess": 78
+      },
+      {
+        "timestamp_us": 2068614806,
+        "sign": 1,
+        "inv_before": -46,
+        "quantity": 81,
+        "excess": 35
+      },
+      {
+        "timestamp_us": 2069030296,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2069764837,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2070097342,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2070889762,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2072301088,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2072466553,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2073583126,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2074144784,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2074371408,
+        "sign": -1,
+        "inv_before": 8,
+        "quantity": 108,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2074844658,
+        "sign": -1,
+        "inv_before": 49,
+        "quantity": 82,
+        "excess": 33
+      },
+      {
+        "timestamp_us": 2075020341,
+        "sign": 1,
+        "inv_before": -33,
+        "quantity": 82,
+        "excess": 49
+      },
+      {
+        "timestamp_us": 2075134411,
+        "sign": -1,
+        "inv_before": 20,
+        "quantity": 38,
+        "excess": 18
+      },
+      {
+        "timestamp_us": 2075240565,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2075703166,
+        "sign": 1,
+        "inv_before": -42,
+        "quantity": 131,
+        "excess": 89
+      },
+      {
+        "timestamp_us": 2076560002,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 135,
+        "excess": 35
+      },
+      {
+        "timestamp_us": 2076652194,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2076857388,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2077258362,
+        "sign": -1,
+        "inv_before": 51,
+        "quantity": 151,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2077956754,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 162,
+        "excess": 62
+      },
+      {
+        "timestamp_us": 2078409903,
+        "sign": -1,
+        "inv_before": 83,
+        "quantity": 183,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2078679873,
+        "sign": 1,
+        "inv_before": -38,
+        "quantity": 138,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2079164335,
+        "sign": -1,
+        "inv_before": 96,
+        "quantity": 143,
+        "excess": 47
+      },
+      {
+        "timestamp_us": 2079633789,
+        "sign": -1,
+        "inv_before": 90,
+        "quantity": 190,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2080383360,
+        "sign": 1,
+        "inv_before": -67,
+        "quantity": 104,
+        "excess": 37
+      },
+      {
+        "timestamp_us": 2080687765,
+        "sign": -1,
+        "inv_before": 37,
+        "quantity": 107,
+        "excess": 70
+      },
+      {
+        "timestamp_us": 2081261751,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2081396322,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2081540409,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2082541176,
+        "sign": -1,
+        "inv_before": 5,
+        "quantity": 28,
+        "excess": 23
+      },
+      {
+        "timestamp_us": 2082702167,
+        "sign": 1,
+        "inv_before": -23,
+        "quantity": 123,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2082930060,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2083817306,
+        "sign": -1,
+        "inv_before": 15,
+        "quantity": 115,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2084189195,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2086036793,
+        "sign": -1,
+        "inv_before": 61,
+        "quantity": 161,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2086320199,
+        "sign": 1,
+        "inv_before": -16,
+        "quantity": 70,
+        "excess": 54
+      },
+      {
+        "timestamp_us": 2086973306,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 173,
+        "excess": 73
+      },
+      {
+        "timestamp_us": 2087881463,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 140,
+        "excess": 40
+      },
+      {
+        "timestamp_us": 2088054647,
+        "sign": -1,
+        "inv_before": 40,
+        "quantity": 140,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2088217837,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 110,
+        "excess": 10
+      },
+      {
+        "timestamp_us": 2090093931,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 177,
+        "excess": 77
+      },
+      {
+        "timestamp_us": 2090196888,
+        "sign": 1,
+        "inv_before": -77,
+        "quantity": 177,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2090443327,
+        "sign": 1,
+        "inv_before": -7,
+        "quantity": 107,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2090553537,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2090765773,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2091234426,
+        "sign": 1,
+        "inv_before": -31,
+        "quantity": 52,
+        "excess": 21
+      },
+      {
+        "timestamp_us": 2091428147,
+        "sign": -1,
+        "inv_before": 21,
+        "quantity": 46,
+        "excess": 25
+      },
+      {
+        "timestamp_us": 2092281501,
+        "sign": 1,
+        "inv_before": -73,
+        "quantity": 173,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2094026689,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 166,
+        "excess": 66
+      },
+      {
+        "timestamp_us": 2094269055,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2094404493,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2095319199,
+        "sign": 1,
+        "inv_before": -31,
+        "quantity": 58,
+        "excess": 27
+      },
+      {
+        "timestamp_us": 2095701250,
+        "sign": -1,
+        "inv_before": 2,
+        "quantity": 102,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2095849824,
+        "sign": 1,
+        "inv_before": -57,
+        "quantity": 129,
+        "excess": 72
+      },
+      {
+        "timestamp_us": 2096122181,
+        "sign": -1,
+        "inv_before": 86,
+        "quantity": 186,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2097138980,
+        "sign": -1,
+        "inv_before": 11,
+        "quantity": 111,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2097937940,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2098576573,
+        "sign": 1,
+        "inv_before": -14,
+        "quantity": 114,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2098897790,
+        "sign": -1,
+        "inv_before": 30,
+        "quantity": 35,
+        "excess": 5
+      },
+      {
+        "timestamp_us": 2099148538,
+        "sign": 1,
+        "inv_before": -5,
+        "quantity": 64,
+        "excess": 59
+      },
+      {
+        "timestamp_us": 2099441351,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2099455983,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2099778933,
+        "sign": -1,
+        "inv_before": 20,
+        "quantity": 22,
+        "excess": 2
+      },
+      {
+        "timestamp_us": 2099973725,
+        "sign": 1,
+        "inv_before": -2,
+        "quantity": 102,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2101413928,
+        "sign": -1,
+        "inv_before": 41,
+        "quantity": 141,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2102635550,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 144,
+        "excess": 44
+      },
+      {
+        "timestamp_us": 2103911063,
+        "sign": -1,
+        "inv_before": 13,
+        "quantity": 113,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2104025486,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2104369514,
+        "sign": 1,
+        "inv_before": -8,
+        "quantity": 108,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2106994358,
+        "sign": -1,
+        "inv_before": 88,
+        "quantity": 188,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2107172716,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 107,
+        "excess": 7
+      },
+      {
+        "timestamp_us": 2107347863,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2107601437,
+        "sign": 1,
+        "inv_before": -73,
+        "quantity": 173,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2107804323,
+        "sign": 1,
+        "inv_before": -3,
+        "quantity": 17,
+        "excess": 14
+      },
+      {
+        "timestamp_us": 2108637138,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2108761984,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2110487446,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 128,
+        "excess": 28
+      },
+      {
+        "timestamp_us": 2110663845,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2111094720,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 167,
+        "excess": 67
+      },
+      {
+        "timestamp_us": 2111130800,
+        "sign": -1,
+        "inv_before": 91,
+        "quantity": 105,
+        "excess": 14
+      },
+      {
+        "timestamp_us": 2112608890,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 199,
+        "excess": 99
+      },
+      {
+        "timestamp_us": 2112726526,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2113014067,
+        "sign": 1,
+        "inv_before": -78,
+        "quantity": 178,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2113060419,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2113429774,
+        "sign": 1,
+        "inv_before": -68,
+        "quantity": 81,
+        "excess": 13
+      },
+      {
+        "timestamp_us": 2113495061,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2113564350,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2113638768,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2114857377,
+        "sign": 1,
+        "inv_before": -4,
+        "quantity": 8,
+        "excess": 4
+      },
+      {
+        "timestamp_us": 2115795896,
+        "sign": 1,
+        "inv_before": -24,
+        "quantity": 55,
+        "excess": 31
+      },
+      {
+        "timestamp_us": 2118156282,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 145,
+        "excess": 45
+      },
+      {
+        "timestamp_us": 2118363674,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 163,
+        "excess": 63
+      },
+      {
+        "timestamp_us": 2118705090,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2119030016,
+        "sign": -1,
+        "inv_before": 59,
+        "quantity": 159,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2119898787,
+        "sign": 1,
+        "inv_before": -74,
+        "quantity": 114,
+        "excess": 40
+      },
+      {
+        "timestamp_us": 2120305440,
+        "sign": -1,
+        "inv_before": 6,
+        "quantity": 20,
+        "excess": 14
+      },
+      {
+        "timestamp_us": 2120457351,
+        "sign": 1,
+        "inv_before": -14,
+        "quantity": 28,
+        "excess": 14
+      },
+      {
+        "timestamp_us": 2121015468,
+        "sign": 1,
+        "inv_before": -68,
+        "quantity": 168,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2122379868,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2124396348,
+        "sign": 1,
+        "inv_before": -13,
+        "quantity": 24,
+        "excess": 11
+      },
+      {
+        "timestamp_us": 2124486905,
+        "sign": -1,
+        "inv_before": 11,
+        "quantity": 48,
+        "excess": 37
+      },
+      {
+        "timestamp_us": 2124764418,
+        "sign": 1,
+        "inv_before": -82,
+        "quantity": 161,
+        "excess": 79
+      },
+      {
+        "timestamp_us": 2125304416,
+        "sign": -1,
+        "inv_before": 79,
+        "quantity": 145,
+        "excess": 66
+      },
+      {
+        "timestamp_us": 2125552653,
+        "sign": 1,
+        "inv_before": -66,
+        "quantity": 148,
+        "excess": 82
+      },
+      {
+        "timestamp_us": 2126389851,
+        "sign": 1,
+        "inv_before": -66,
+        "quantity": 80,
+        "excess": 14
+      },
+      {
+        "timestamp_us": 2126462948,
+        "sign": -1,
+        "inv_before": 71,
+        "quantity": 171,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2127176396,
+        "sign": -1,
+        "inv_before": 74,
+        "quantity": 106,
+        "excess": 32
+      },
+      {
+        "timestamp_us": 2127306937,
+        "sign": 1,
+        "inv_before": -32,
+        "quantity": 132,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2127765261,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 194,
+        "excess": 94
+      },
+      {
+        "timestamp_us": 2127877299,
+        "sign": 1,
+        "inv_before": -26,
+        "quantity": 95,
+        "excess": 69
+      },
+      {
+        "timestamp_us": 2130735118,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 111,
+        "excess": 11
+      },
+      {
+        "timestamp_us": 2131381483,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2131772486,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2133389109,
+        "sign": -1,
+        "inv_before": 93,
+        "quantity": 193,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2135243776,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 102,
+        "excess": 2
+      },
+      {
+        "timestamp_us": 2135617756,
+        "sign": 1,
+        "inv_before": -45,
+        "quantity": 145,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2135774846,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 184,
+        "excess": 84
+      },
+      {
+        "timestamp_us": 2136284472,
+        "sign": 1,
+        "inv_before": -24,
+        "quantity": 124,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2136307681,
+        "sign": -1,
+        "inv_before": 63,
+        "quantity": 157,
+        "excess": 94
+      },
+      {
+        "timestamp_us": 2136401888,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 142,
+        "excess": 42
+      },
+      {
+        "timestamp_us": 2136788500,
+        "sign": 1,
+        "inv_before": -53,
+        "quantity": 81,
+        "excess": 28
+      },
+      {
+        "timestamp_us": 2136799660,
+        "sign": -1,
+        "inv_before": 28,
+        "quantity": 31,
+        "excess": 3
+      },
+      {
+        "timestamp_us": 2138317587,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 107,
+        "excess": 7
+      },
+      {
+        "timestamp_us": 2139279112,
+        "sign": -1,
+        "inv_before": 45,
+        "quantity": 145,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2139441939,
+        "sign": -1,
+        "inv_before": 69,
+        "quantity": 169,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2139573199,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2139781918,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 187,
+        "excess": 87
+      },
+      {
+        "timestamp_us": 2140004816,
+        "sign": 1,
+        "inv_before": -57,
+        "quantity": 61,
+        "excess": 4
+      },
+      {
+        "timestamp_us": 2140896678,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2141365771,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2141911880,
+        "sign": -1,
+        "inv_before": 16,
+        "quantity": 116,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2142040770,
+        "sign": -1,
+        "inv_before": 20,
+        "quantity": 110,
+        "excess": 90
+      },
+      {
+        "timestamp_us": 2142733923,
+        "sign": 1,
+        "inv_before": -39,
+        "quantity": 139,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2142989082,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2143281411,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 120,
+        "excess": 20
+      },
+      {
+        "timestamp_us": 2143829297,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2143892533,
+        "sign": -1,
+        "inv_before": 99,
+        "quantity": 199,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2143927437,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2149905903,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2150593222,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 176,
+        "excess": 76
+      },
+      {
+        "timestamp_us": 2150931654,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 127,
+        "excess": 27
+      },
+      {
+        "timestamp_us": 2151138312,
+        "sign": -1,
+        "inv_before": 31,
+        "quantity": 50,
+        "excess": 19
+      },
+      {
+        "timestamp_us": 2151554281,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2151905318,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2153766896,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 146,
+        "excess": 46
+      },
+      {
+        "timestamp_us": 2154991060,
+        "sign": -1,
+        "inv_before": 17,
+        "quantity": 29,
+        "excess": 12
+      },
+      {
+        "timestamp_us": 2155472010,
+        "sign": 1,
+        "inv_before": -4,
+        "quantity": 104,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2155584152,
+        "sign": -1,
+        "inv_before": 61,
+        "quantity": 161,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2156073162,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 164,
+        "excess": 64
+      },
+      {
+        "timestamp_us": 2156093944,
+        "sign": 1,
+        "inv_before": -64,
+        "quantity": 87,
+        "excess": 23
+      },
+      {
+        "timestamp_us": 2156117557,
+        "sign": -1,
+        "inv_before": 23,
+        "quantity": 36,
+        "excess": 13
+      },
+      {
+        "timestamp_us": 2156522230,
+        "sign": 1,
+        "inv_before": -47,
+        "quantity": 49,
+        "excess": 2
+      },
+      {
+        "timestamp_us": 2156556736,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2157994001,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 112,
+        "excess": 12
+      },
+      {
+        "timestamp_us": 2158013874,
+        "sign": 1,
+        "inv_before": -11,
+        "quantity": 55,
+        "excess": 44
+      },
+      {
+        "timestamp_us": 2158219350,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2158321698,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2159691930,
+        "sign": -1,
+        "inv_before": 7,
+        "quantity": 9,
+        "excess": 2
+      },
+      {
+        "timestamp_us": 2160027913,
+        "sign": 1,
+        "inv_before": -83,
+        "quantity": 102,
+        "excess": 19
+      },
+      {
+        "timestamp_us": 2163812540,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 136,
+        "excess": 36
+      },
+      {
+        "timestamp_us": 2164249499,
+        "sign": 1,
+        "inv_before": -36,
+        "quantity": 136,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2165407678,
+        "sign": 1,
+        "inv_before": -5,
+        "quantity": 15,
+        "excess": 10
+      },
+      {
+        "timestamp_us": 2166047481,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2166279439,
+        "sign": -1,
+        "inv_before": 100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2166389990,
+        "sign": 1,
+        "inv_before": -100,
+        "quantity": 200,
+        "excess": 100
+      },
+      {
+        "timestamp_us": 2191360947,
+        "sign": 1,
+        "inv_before": -86,
+        "quantity": 149,
+        "excess": 63
+      }
+    ],
+    "runtime_s": 3.2904562260373496
+  },
+  "candidate": {
+    "result": {
+      "fills": 1310,
+      "traded_volume": 112076,
+      "inventory": 100,
+      "cash": -999910.0,
+      "mark_price": 9939.06,
+      "breach_penalty": 150.0,
+      "pnl": -6154.0,
+      "pnl_se": 5951.283029058884,
+      "abs_inventory_q50": 100,
+      "abs_inventory_q68": 100,
+      "abs_inventory_q95": 100,
+      "abs_inventory_q997": 100
+    },
+    "passive_fill_events": 1432,
+    "flip_excess_hi": 69,
+    "flip_events_hi": [
+      {
+        "timestamp_us": 2101759650,
+        "sign": -1,
+        "inv_before": 31,
+        "quantity": 100,
+        "excess": 69
+      }
+    ],
+    "runtime_s": 3.389572423999198
+  },
+  "exact_disabled_parity": true,
+  "mechanism_threshold_pass": true,
+  "candidate_fraction_of_18977": 0.0036359803973230755,
+  "source_sha256": "7d45d1e9d8d4a99c986213265bbfab83c27efdce337d7d645bf02997837830e3",
+  "data_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+  "reference_synthetic_exact_parity": true,
+  "reference_synthetic_backend": "simulator.simulator",
+  "provenance": {
+    "lead_head": "58c14552f14281672d60c09157d9972a46338e32",
+    "worker_base": "3e6313e42e681c9667c2e25d88ae52bfd4e41285",
+    "window_us": [
+      1800000032,
+      2250000024
+    ],
+    "config": {
+      "public_depth": 20,
+      "order_accept_delay_ms": 5,
+      "max_position": 100,
+      "max_potential_position": 1000,
+      "position_breach_penalty_per_second": 10000.0
+    },
+    "base_sha256": "e387d3ee768821bfd32a5365e80a1b37d69d8cb16f02a5f885ff9a8e1733d29d",
+    "fit_sha256": "f08dd4419df0dc7ada88b15d0e237653b453c77c5c86e59e707e6709d3ec0124",
+    "simulator_source_sha256": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+    "verify_sha256": "a0ce9f7db7dd12a16dc7bbfccb889de5ed864cc6c0eeba8cfa685654dac76530"
+  },
+  "latency_exceptions": {
+    "before_first_modify_cross_zero_fills": 2,
+    "before_corrective_modify_cross_zero_fills": 2,
+    "after_completed_correction_cross_zero_fills": 0,
+    "strict_after_first_ack_guarantee": false
+  }
+}

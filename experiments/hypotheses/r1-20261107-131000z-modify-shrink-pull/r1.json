@@ -1,0 +1,11 @@
+{
+  "based_on_runs": [],
+  "change_reason": null,
+  "claim": "Shrinking the threatened side via modify (queue priority kept) instead of canceling when |pred_1s| > 0.5 earns more than cancel-pull A2 on Round 1 train blocks 5-6.",
+  "created_utc": "2026-11-07T13:14:36.508524+00:00",
+  "id": "r1-20261107-131000z-modify-shrink-pull",
+  "parent": null,
+  "rationale": "alpha-mm-combos: direction worth ~11k vs random side, canceling costs ~8k of queue position. Modify keeps priority for the retained size.",
+  "revision": 1,
+  "success_criterion": "Blocks 5-6 (train 80-120 min) PnL of S0 or S50 > B1 (cancel pull) on the same engine; penalty 0; cap +-100; runtime <= 900 s. B1-B0 should match the earlier +3246 as engine parity check."
+}

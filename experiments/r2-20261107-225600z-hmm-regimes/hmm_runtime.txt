@@ -1,0 +1,55 @@
+    def _hmm_init(self):
+        self.hmm_started = None
+        self.hmm_updated = None
+        self.hmm_posterior = None
+
+    def _hmm_observation(self, x, spread, bq, aq):
+        raw = (log1p(abs(x[10])), log1p(abs(x[11])), log1p(abs(x[12])),
+               log1p(spread), abs(x[8]), log1p(bq + aq))
+        model = self.HMM_MODEL
+        return [max(-8.0, min(8.0, (raw[d] - model['center'][d]) /
+                             max(1e-6, model['scale'][d]))) for d in model['dims']]
+
+    def _hmm_step(self, observation):
+        model = self.HMM_MODEL
+        k = model['n_states']
+        previous = self.hmm_posterior
+        if model['iid']:
+            prior = model['occupancy']
+        elif previous is None:
+            prior = model['prior']
+        else:
+            prior = [sum(previous[i] * model['transition'][i][j] for i in range(k))
+                     for j in range(k)]
+        scores = []
+        for state in range(k):
+            score = log(prior[state]) if prior[state] > 0 else -float('inf')
+            for value, mean, variance in zip(observation, model['means'][state], model['vars'][state]):
+                score -= 0.5 * (log(variance) + (value - mean) ** 2 / variance)
+            scores.append(score)
+        peak = max(scores)
+        weights = [exp(score - peak) for score in scores]
+        total = sum(weights)
+        self.hmm_posterior = [weight / total for weight in weights]
+
+    def _hmm_prediction(self, now, x, spread, bq, aq, base_pred):
+        if not self.HMM_ON:
+            return base_pred
+        if self.hmm_started is None:
+            self.hmm_started = now
+        if self.hmm_updated is None or now - self.hmm_updated >= 50_000:
+            self._hmm_step(self._hmm_observation(x, spread, bq, aq))
+            self.hmm_updated = now
+        if now - self.hmm_started < 60_000_000:
+            return base_pred
+        model = self.HMM_MODEL
+        weights = self.hmm_posterior
+        if model['hard']:
+            chosen = max(range(model['n_states']), key=lambda i: weights[i])
+            correction = (model['calibration_a'][chosen] +
+                          (model['calibration_b'][chosen] - 1.0) * base_pred)
+        else:
+            correction = sum(weight * (a + (b - 1.0) * base_pred)
+                             for weight, a, b in zip(weights, model['calibration_a'], model['calibration_b']))
+        # Residual form gives exact identity for every (a=0, b=1) state.
+        return max(-self.PRED_CLIP, min(self.PRED_CLIP, base_pred + correction))

@@ -1,0 +1,222 @@
+{
+ "[0,1350)": {
+  "all gaps": {
+   "alarms": 729,
+   "per_min": 32.44775971330976,
+   "j_prec": 0.039780521262002745,
+   "j_prec_decision": 0.039780521262002745,
+   "d_prec": 0.01646090534979424,
+   "d_recall": 1.0,
+   "passes": false
+  },
+  "F1>=2": {
+   "alarms": 112,
+   "per_min": 4.985115346900813,
+   "j_prec": 0.11607142857142858,
+   "j_prec_decision": 0.11607142857142858,
+   "d_prec": 0.08928571428571429,
+   "d_recall": 0.8333333333333334,
+   "passes": false
+  },
+  "F1>=3": {
+   "alarms": 17,
+   "per_min": 0.7566692937260163,
+   "j_prec": 0.5294117647058824,
+   "j_prec_decision": 0.5294117647058824,
+   "d_prec": 0.47058823529411764,
+   "d_recall": 0.6666666666666666,
+   "passes": false
+  },
+  "F2 trade<5ms": {
+   "alarms": 19,
+   "per_min": 0.8456892106349594,
+   "j_prec": 0.0,
+   "j_prec_decision": 0.0,
+   "d_prec": 0.0,
+   "d_recall": 0.0,
+   "passes": false
+  },
+  "F2 no trade": {
+   "alarms": 710,
+   "per_min": 31.6020705026748,
+   "j_prec": 0.04084507042253521,
+   "j_prec_decision": 0.04084507042253521,
+   "d_prec": 0.016901408450704224,
+   "d_recall": 1.0,
+   "passes": false
+  },
+  "F3 confirm": {
+   "alarms": 13,
+   "per_min": 0.5786294599081301,
+   "j_prec": 0.23076923076923078,
+   "j_prec_decision": 0.07692307692307693,
+   "d_prec": 0.15384615384615385,
+   "d_recall": 0.16666666666666666,
+   "passes": false
+  },
+  "F4 spread>=3": {
+   "alarms": 120,
+   "per_min": 5.341195014536585,
+   "j_prec": 0.075,
+   "j_prec_decision": 0.075,
+   "d_prec": 0.008333333333333333,
+   "d_recall": 0.08333333333333333,
+   "passes": false
+  },
+  "F1>=1 & F3": {
+   "alarms": 13,
+   "per_min": 0.5786294599081301,
+   "j_prec": 0.23076923076923078,
+   "j_prec_decision": 0.07692307692307693,
+   "d_prec": 0.15384615384615385,
+   "d_recall": 0.16666666666666666,
+   "passes": false
+  },
+  "F1>=2 & F3": {
+   "alarms": 5,
+   "per_min": 0.22254979227235772,
+   "j_prec": 0.4,
+   "j_prec_decision": 0.0,
+   "d_prec": 0.4,
+   "d_recall": 0.16666666666666666,
+   "passes": false
+  },
+  "F1>=3 & F3": {
+   "alarms": 3,
+   "per_min": 0.13352987536341462,
+   "j_prec": 0.6666666666666666,
+   "j_prec_decision": 0.0,
+   "d_prec": 0.6666666666666666,
+   "d_recall": 0.16666666666666666,
+   "passes": false
+  },
+  "F3 & F4": {
+   "alarms": 1,
+   "per_min": 0.044509958454471546,
+   "j_prec": 0.0,
+   "j_prec_decision": 0.0,
+   "d_prec": 0.0,
+   "d_recall": 0.0,
+   "passes": false
+  },
+  "F1>=2 & F4": {
+   "alarms": 20,
+   "per_min": 0.8901991690894309,
+   "j_prec": 0.1,
+   "j_prec_decision": 0.1,
+   "d_prec": 0.05,
+   "d_recall": 0.08333333333333333,
+   "passes": false
+  }
+ },
+ "[1350,3600)": {
+  "all gaps": {
+   "alarms": 1161,
+   "per_min": 31.015495391809992,
+   "j_prec": 0.023255813953488372,
+   "j_prec_decision": 0.023255813953488372,
+   "d_prec": 0.008613264427217916,
+   "d_recall": 1.0,
+   "passes": false
+  },
+  "F1>=2": {
+   "alarms": 185,
+   "per_min": 4.942176268290137,
+   "j_prec": 0.04864864864864865,
+   "j_prec_decision": 0.04864864864864865,
+   "d_prec": 0.03783783783783784,
+   "d_recall": 0.7,
+   "passes": false
+  },
+  "F1>=3": {
+   "alarms": 29,
+   "per_min": 0.7747195231373728,
+   "j_prec": 0.06896551724137931,
+   "j_prec_decision": 0.06896551724137931,
+   "d_prec": 0.10344827586206896,
+   "d_recall": 0.3,
+   "passes": false
+  },
+  "F2 trade<5ms": {
+   "alarms": 31,
+   "per_min": 0.8281484557675364,
+   "j_prec": 0.0,
+   "j_prec_decision": 0.0,
+   "d_prec": 0.0,
+   "d_recall": 0.0,
+   "passes": false
+  },
+  "F2 no trade": {
+   "alarms": 1130,
+   "per_min": 30.187346936042456,
+   "j_prec": 0.023893805309734513,
+   "j_prec_decision": 0.023893805309734513,
+   "d_prec": 0.008849557522123894,
+   "d_recall": 1.0,
+   "passes": false
+  },
+  "F3 confirm": {
+   "alarms": 23,
+   "per_min": 0.6144327252468819,
+   "j_prec": 0.17391304347826086,
+   "j_prec_decision": 0.043478260869565216,
+   "d_prec": 0.13043478260869565,
+   "d_recall": 0.3,
+   "passes": false
+  },
+  "F4 spread>=3": {
+   "alarms": 223,
+   "per_min": 5.957325988263246,
+   "j_prec": 0.07174887892376682,
+   "j_prec_decision": 0.07174887892376682,
+   "d_prec": 0.008968609865470852,
+   "d_recall": 0.2,
+   "passes": false
+  },
+  "F1>=1 & F3": {
+   "alarms": 23,
+   "per_min": 0.6144327252468819,
+   "j_prec": 0.17391304347826086,
+   "j_prec_decision": 0.043478260869565216,
+   "d_prec": 0.13043478260869565,
+   "d_recall": 0.3,
+   "passes": false
+  },
+  "F1>=2 & F3": {
+   "alarms": 9,
+   "per_min": 0.24043019683573638,
+   "j_prec": 0.3333333333333333,
+   "j_prec_decision": 0.1111111111111111,
+   "d_prec": 0.3333333333333333,
+   "d_recall": 0.3,
+   "passes": false
+  },
+  "F1>=3 & F3": {
+   "alarms": 2,
+   "per_min": 0.05342893263016364,
+   "j_prec": 0.5,
+   "j_prec_decision": 0.0,
+   "d_prec": 0.5,
+   "d_recall": 0.1,
+   "passes": false
+  },
+  "F3 & F4": {
+   "alarms": 1,
+   "per_min": 0.02671446631508182,
+   "j_prec": 0.0,
+   "j_prec_decision": 0.0,
+   "d_prec": 0.0,
+   "d_recall": 0.0,
+   "passes": false
+  },
+  "F1>=2 & F4": {
+   "alarms": 37,
+   "per_min": 0.9884352536580273,
+   "j_prec": 0.13513513513513514,
+   "j_prec_decision": 0.13513513513513514,
+   "d_prec": 0.05405405405405406,
+   "d_recall": 0.2,
+   "passes": false
+  }
+ }
+}

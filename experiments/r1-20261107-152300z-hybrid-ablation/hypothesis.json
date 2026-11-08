@@ -1,0 +1,7 @@
+{
+  "id": "r1-20261107-152300z-hybrid-ablation",
+  "revision": 1,
+  "claim": "Removing predeclared weak or redundant feature groups from HB1's fixed 25-term causal one-second mid forecast improves passive-maker PnL by reducing noisy fair-value quote repositioning, with execution and the +-100 inventory band unchanged.",
+  "rationale": "Parent hybrid-mm shows that fair-value skew rather than taking or pulling supplies the gain, order-count imbalance and short flow dominate, and small feature additions add at most 0.003 R2. Queue imbalance also has a separate fair-value term. Test only removal of existing terms, using the parent's frozen fit on [0,4740) seconds; no refit, new feature, horizon or execution action.",
+  "success_criterion": "On identical native-engine conditions, advance only an ablation with at least +1% PnL over HB1 on both train [0,4800) and [4800,7200), then require full-train improvement, no worse minimum 20-minute block, sampled drawdown <=2000 and penalty <0.5% of PnL. One frozen finalist and the same-environment HB1 control may run once on validation [7200,9600); promotion requires +1% PnL, penalty <0.5% and sampled drawdown <=2000. Otherwise archive. No test-suffix access."
+}

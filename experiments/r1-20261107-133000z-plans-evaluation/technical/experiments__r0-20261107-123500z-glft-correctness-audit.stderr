@@ -1,0 +1,9 @@
+test_actual_engine_serial_cap_and_rejected_modify (test_audit.AuditTests.test_actual_engine_serial_cap_and_rejected_modify) ... ok
+test_aggregate_and_elapsed_decay (test_audit.AuditTests.test_aggregate_and_elapsed_decay) ... ok
+test_bounded_distance_state_and_fallback (test_audit.AuditTests.test_bounded_distance_state_and_fallback) ... ok
+test_rejected_modify_with_source_compatible_cap_retains_live_quote (test_audit.AuditTests.test_rejected_modify_with_source_compatible_cap_retains_live_quote) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.008s
+
+OK

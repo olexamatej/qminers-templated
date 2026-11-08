@@ -1,0 +1,81 @@
+diff --git a/experiments/r2-20261107-230400z-hb25-gauntlet-inventory/baseline.py b/experiments/r2-20261107-230400z-hb25-gauntlet-inventory/reserve.py
+index 5211a2fe..42dddc78 100644
+--- a/experiments/r2-20261107-230400z-hb25-gauntlet-inventory/baseline.py
++++ b/experiments/r2-20261107-230400z-hb25-gauntlet-inventory/reserve.py
+@@ -51,6 +51,7 @@ class InsertFairMM(BaseStrategy):
+     ORDER_SIZE = 200
+     UNWIND_SLIP = 1
+     FILL_GUARD = 1
++    RESERVE_CANCELS = 1
+     CAP_EXTRA = 0
+     MIN_ADD = 1
+     MIN_TOPUP = 20
+@@ -826,7 +827,7 @@ class InsertFairMM(BaseStrategy):
+     def _expo(self, sign):
+         e = 0
+         for o in self.orders.values():
+-            if o[0] == sign and o[3] != 2:
++            if o[0] == sign and (self.RESERVE_CANCELS or o[3] != 2):
+                 e += o[2]
+         return e
+ 
+@@ -842,7 +843,11 @@ class InsertFairMM(BaseStrategy):
+         expo = 0
+         kd = self.KEEP_DEEP
+         for oid, o in orders.items():
+-            if o[0] != sign or o[3] == 2:
++            if o[0] != sign:
++                continue
++            if o[3] == 2:
++                if self.RESERVE_CANCELS:
++                    expo += o[2]
+                 continue
+             if o[4] != _QUOTE:
+                 expo += o[2]
+@@ -855,6 +860,8 @@ class InsertFairMM(BaseStrategy):
+                 continue
+             self.cancel_order(oid)
+             o[3] = 2
++            if self.RESERVE_CANCELS:
++                expo += o[2]
+         if not target or over:
+             return
+         cap = lim + self.CAP_EXTRA - sign * self.inv - expo
+@@ -877,11 +884,17 @@ class InsertFairMM(BaseStrategy):
+                 return
+         expo = 0
+         for oid, o in self.orders.items():
+-            if o[0] != sign or o[3] == 2:
++            if o[0] != sign:
++                continue
++            if o[3] == 2:
++                if self.RESERVE_CANCELS:
++                    expo += o[2]
+                 continue
+             if o[4] == _QUOTE:
+                 self.cancel_order(oid)
+                 o[3] = 2
++                if self.RESERVE_CANCELS:
++                    expo += o[2]
+             else:
+                 expo += o[2]
+         qty = self.MAX_POS - sign * self.inv - expo
+@@ -898,11 +911,17 @@ class InsertFairMM(BaseStrategy):
+     def _jtake(self, sign, price, now):
+         expo = 0
+         for oid, o in self.orders.items():
+-            if o[0] != sign or o[3] == 2:
++            if o[0] != sign:
++                continue
++            if o[3] == 2:
++                if self.RESERVE_CANCELS:
++                    expo += o[2]
+                 continue
+             if o[4] == _QUOTE:
+                 self.cancel_order(oid)
+                 o[3] = 2
++                if self.RESERVE_CANCELS:
++                    expo += o[2]
+             else:
+                 expo += o[2]
+         qty = self.MAX_POS - sign * self.inv - expo

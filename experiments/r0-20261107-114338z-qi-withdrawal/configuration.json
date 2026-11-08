@@ -1,0 +1,32 @@
+{
+  "soft_cap": 25,
+  "thresholds": [
+    {
+      "off": -0.45779334500875657,
+      "add": -0.12849162011173185,
+      "quantiles": [
+        0.2,
+        0.4
+      ]
+    },
+    {
+      "off": -0.27175843694493784,
+      "add": 0.0,
+      "quantiles": [
+        0.3,
+        0.5
+      ]
+    },
+    {
+      "off": -0.12849162011173185,
+      "add": 0.12849162011173185,
+      "quantiles": [
+        0.4,
+        0.6
+      ]
+    }
+  ],
+  "baseline_raw_sha256": "f024068be460063d3a53580167afaf24ff606a5f80512de42398f7dbaf7785a9",
+  "baseline_source_sha256": "7e9cea746cc9af14bc9288cc81c0e33ee847717f596810bff0deefbdf91011ec",
+  "off_sha256": "e4b163f7d996c6adcaf23723fd1758de3dc981aa1babb1aa8a290f64fcdb3784"
+}

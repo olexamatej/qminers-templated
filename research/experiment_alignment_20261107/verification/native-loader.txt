@@ -1,0 +1,14 @@
+test_changed_globals_keep_the_original_callbacks (test_native_loading.NativeLoadingTests.test_changed_globals_keep_the_original_callbacks) ... ok
+test_changed_numpy_functions_keep_the_original_callbacks (test_native_loading.NativeLoadingTests.test_changed_numpy_functions_keep_the_original_callbacks) ... ok
+test_class_callback_wrapper_is_not_removed (test_native_loading.NativeLoadingTests.test_class_callback_wrapper_is_not_removed) ... ok
+test_custom_strategies_do_not_import_native_strategy_modules (test_native_loading.NativeLoadingTests.test_custom_strategies_do_not_import_native_strategy_modules) ... ok
+test_disabled_and_stale_builds_fall_back (test_native_loading.NativeLoadingTests.test_disabled_and_stale_builds_fall_back) ... ok
+test_tape_file_is_closed_while_strategy_runs (test_native_loading.NativeLoadingTests.test_tape_file_is_closed_while_strategy_runs) ... ok
+test_trend_modified_sum_and_class_wrappers_are_not_fused (test_native_loading.NativeLoadingTests.test_trend_modified_sum_and_class_wrappers_are_not_fused) ... ok
+test_trend_template_is_eligible_and_keeps_private_callback (test_native_loading.NativeLoadingTests.test_trend_template_is_eligible_and_keeps_private_callback) ... ok
+test_unchanged_strategy_is_eligible (test_native_loading.NativeLoadingTests.test_unchanged_strategy_is_eligible) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.016s
+
+OK

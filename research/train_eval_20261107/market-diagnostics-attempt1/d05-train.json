@@ -1,0 +1,132 @@
+{
+  "schema": "train-eval-diagnostic-v1",
+  "experiment": "d05",
+  "kind": "market-analytical",
+  "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+  "split": "train",
+  "runner_split_name": "train",
+  "interval_us": [
+    8661,
+    7200000000
+  ],
+  "block_edges_us": [
+    8661,
+    2400000000,
+    4800000000,
+    7200000000
+  ],
+  "horizons_us": [
+    100000,
+    1000000,
+    5000000
+  ],
+  "inputs_sha256": {
+    "grid_100ms.csv": "6dfc53fa56157fb018ef159d8d834c8d484f4e356e90543e4d7668919b0df81b",
+    "events.csv.gz": "993464fa3d582e974cd194db91840723c2b724a67a3d05f2abac6ef0000416ec"
+  },
+  "driver_sha256": "3a2df8e0a42601b28f5bce6aaa880a174f5b43de25e7b6895ad3b1b392c2fd86",
+  "status": "completed",
+  "metrics": {
+    "event_time": {
+      "measurement_basis": "Exact post-event D02 scalar state, held until the next source timestamp; equal-time rows preserve input order and only the last state has positive duration.",
+      "event_rows": 2646627,
+      "same_timestamp_updates": 0,
+      "coverage": {
+        "window_us": 7199991339,
+        "covered_us": 7199991339,
+        "unobserved_us": 0,
+        "empty_bid_us": 381999,
+        "empty_ask_us": 569945,
+        "both_sides_empty_us": 0,
+        "two_sided_us": 7199039395,
+        "locked_or_crossed_us": 0
+      },
+      "initial_state_before_first_train_event": {
+        "status": "unknown",
+        "duration_within_interval_us": 0
+      },
+      "mean_spread_ticks": 1.0699195277844427,
+      "spread_denominator_us": 7199039395,
+      "full": {
+        "bid": {
+          "total_depth_lots": 2875.793991316772,
+          "touch_queue_lots": 1316.1965867385609
+        },
+        "ask": {
+          "total_depth_lots": 2835.453547904747,
+          "touch_queue_lots": 1294.777210134919
+        }
+      },
+      "public20": {
+        "bid": {
+          "total_depth_lots": 2875.793991316772,
+          "touch_queue_lots": 1316.1965867385609
+        },
+        "ask": {
+          "total_depth_lots": 2835.453547904747,
+          "touch_queue_lots": 1294.777210134919
+        }
+      },
+      "full_vs_public20": {
+        "bid": {
+          "full_minus_public_mean_lots": 0.0,
+          "public_share_of_full": 1.0
+        },
+        "ask": {
+          "full_minus_public_mean_lots": 0.0,
+          "public_share_of_full": 1.0
+        }
+      },
+      "price_level_profiles_available": false,
+      "ownership_context": {
+        "source": "D02 is a market-only reconstruction with no user actions or user orders.",
+        "own_resting_quantity_in_input_lots": 0,
+        "all_input_quantity_is_market_book_quantity": true
+      },
+      "initial_prefix_coverage": "Any interval before first measured event is explicitly unobserved in event-time integrals; 100ms grid starts from reconstructed prefix."
+    },
+    "sampled_grid": {
+      "measurement_basis": "D02 100 ms epoch-aligned as-of grid; each sampled value is held to the next grid timestamp and the last is clipped at train end. This is sampled depth, not exact-event depth.",
+      "grid_rows": 71999,
+      "same_timestamp_updates": 0,
+      "sample_rows_with_positive_duration": 71999,
+      "rows_with_source_state_and_positive_duration": 71999,
+      "coverage": {
+        "window_us": 7199991339,
+        "covered_us": 7199900000,
+        "missing_source_us": 0,
+        "unobserved_us": 91339,
+        "empty_bid_us": 100000,
+        "empty_ask_us": 600000,
+        "both_sides_empty_us": 0,
+        "two_sided_us": 7199200000,
+        "locked_or_crossed_us": 0
+      },
+      "initial_state_before_first_grid_sample": {
+        "status": "unknown",
+        "duration_within_interval_us": 91339
+      },
+      "first5_public_occupied_level_quantities": {
+        "values_are_cumulative": true,
+        "meaning": "bid_depth_k and ask_depth_k sum lots across the first k occupied public price levels; when fewer than k levels exist, the value saturates.",
+        "average_lots_by_cumulative_level": {
+          "bid": {
+            "level_1_cumulative": 1315.8342199197211,
+            "level_2_cumulative": 2561.5137988027614,
+            "level_3_cumulative": 2822.3471714884927,
+            "level_4_cumulative": 2866.9081515021044,
+            "level_5_cumulative": 2873.4689231794887
+          },
+          "ask": {
+            "level_1_cumulative": 1296.1736551896554,
+            "level_2_cumulative": 2530.6646897873584,
+            "level_3_cumulative": 2785.503895887443,
+            "level_4_cumulative": 2830.4918957207738,
+            "level_5_cumulative": 2836.5200072223224
+          }
+        }
+      }
+    }
+  },
+  "runtime_seconds": 15.515041982987896
+}

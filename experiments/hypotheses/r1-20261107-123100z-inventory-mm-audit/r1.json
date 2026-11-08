@@ -1,0 +1,11 @@
+{
+  "based_on_runs": [],
+  "change_reason": null,
+  "claim": "Unmeasured team InventoryMarketMaker (touch quoting, +1 tick improve at spread>=3, position bounded to +-100 including pending orders) earns positive Round 1 train PnL versus no-trade with zero penalty.",
+  "created_utc": "2026-11-07T12:35:12.885665+00:00",
+  "id": "r1-20261107-123100z-inventory-mm-audit",
+  "parent": null,
+  "rationale": "Spread capture by a bounded passive maker; source strategies/inventory_market_maker.py ff12c8d5 (commit d8f7e02) without report or Round 1 evidence. Constants exposed as constructor params with identical defaults. Variants fixed before running: C002 cap 20 lots, C003 inventory skew 0.02.",
+  "revision": 1,
+  "success_criterion": "C001 train PnL > 0 (delta vs C000 no-trade), breach_penalty == 0, runtime <= 900 s, and positive PnL increment in >= 4 of 6 twenty-minute train blocks from the per-second pnl.csv. Train only; no validation/test."
+}

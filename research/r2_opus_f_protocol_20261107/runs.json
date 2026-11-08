@@ -1,0 +1,3895 @@
+{
+ "runs": [
+  {
+   "run": "20261107T193215469453Z-0e6f17bfe799",
+   "candidate": "r2-20261107-193000z-information-first-hb5-fixed",
+   "strategy": "strategies/hybrid_mm_hb5.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r1",
+   "hyp_created_utc": "2026-11-07T19:31:59.871435+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T19:31:59.988786+00:00",
+   "run_created_utc": "2026-11-07T19:32:15.469610+00:00",
+   "git_head": "762686e8233ec7c4a759e6f74f76f4ad6595851f",
+   "git_head_commit_utc": "2026-11-07T19:32:10+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "fixed",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": null,
+   "fold_pnl": [],
+   "fold_penalty": [],
+   "fold_dd": [],
+   "fold_volume": [],
+   "fold_end_inventory": [],
+   "fold_inv_q50": [],
+   "total": null,
+   "penalty": null,
+   "outcome_sha256": "acb57c43c946a7d63167998bee1f411f061c14c0f86cda0212f52a9676ea76d8"
+  },
+  {
+   "run": "20261107T193215504280Z-4e9fae12dfac",
+   "candidate": "r2-20261107-193000z-information-first-hb8-ur-th085",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb8_ur_th085.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r1",
+   "hyp_created_utc": "2026-11-07T19:31:59.871435+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T19:32:00.537594+00:00",
+   "run_created_utc": "2026-11-07T19:32:15.511069+00:00",
+   "git_head": "762686e8233ec7c4a759e6f74f76f4ad6595851f",
+   "git_head_commit_utc": "2026-11-07T19:32:10+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "fixed",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": null,
+   "fold_pnl": [],
+   "fold_penalty": [],
+   "fold_dd": [],
+   "fold_volume": [],
+   "fold_end_inventory": [],
+   "fold_inv_q50": [],
+   "total": null,
+   "penalty": null,
+   "outcome_sha256": "6ac6dfdcc06c01950fcb9ddf0e8c5eae95321cf04679f5252e8904fd90c36fef"
+  },
+  {
+   "run": "20261107T193215516076Z-5bc5b75909ea",
+   "candidate": "r2-20261107-193000z-information-first-hb8-uonly-th085",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb8_uonly_th085.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r1",
+   "hyp_created_utc": "2026-11-07T19:31:59.871435+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T19:32:00.425367+00:00",
+   "run_created_utc": "2026-11-07T19:32:15.516200+00:00",
+   "git_head": "762686e8233ec7c4a759e6f74f76f4ad6595851f",
+   "git_head_commit_utc": "2026-11-07T19:32:10+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "fixed",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": null,
+   "fold_pnl": [],
+   "fold_penalty": [],
+   "fold_dd": [],
+   "fold_volume": [],
+   "fold_end_inventory": [],
+   "fold_inv_q50": [],
+   "total": null,
+   "penalty": null,
+   "outcome_sha256": "86c2baacf1780299bb32bb56c233fd5801418685b7bfe0b91cbe0d0e04062d93"
+  },
+  {
+   "run": "20261107T193215539361Z-33a0e45cdb16",
+   "candidate": "r2-20261107-193000z-information-first-hb8-shipped",
+   "strategy": "strategies/hybrid_mm_hb8.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r1",
+   "hyp_created_utc": "2026-11-07T19:31:59.871435+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T19:32:00.167624+00:00",
+   "run_created_utc": "2026-11-07T19:32:15.539535+00:00",
+   "git_head": "762686e8233ec7c4a759e6f74f76f4ad6595851f",
+   "git_head_commit_utc": "2026-11-07T19:32:10+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "fixed",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": null,
+   "fold_pnl": [],
+   "fold_penalty": [],
+   "fold_dd": [],
+   "fold_volume": [],
+   "fold_end_inventory": [],
+   "fold_inv_q50": [],
+   "total": null,
+   "penalty": null,
+   "outcome_sha256": "0aa2518638488e741c5d5649664e889a0af0d1faf34fe601f5c7d21cf28c4fa1"
+  },
+  {
+   "run": "20261107T193215558228Z-61b6fd905731",
+   "candidate": "r2-20261107-193000z-information-first-hb8-ronly-th085",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb8_ronly_th085.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r1",
+   "hyp_created_utc": "2026-11-07T19:31:59.871435+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T19:32:00.303919+00:00",
+   "run_created_utc": "2026-11-07T19:32:15.558329+00:00",
+   "git_head": "762686e8233ec7c4a759e6f74f76f4ad6595851f",
+   "git_head_commit_utc": "2026-11-07T19:32:10+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "fixed",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": null,
+   "fold_pnl": [],
+   "fold_penalty": [],
+   "fold_dd": [],
+   "fold_volume": [],
+   "fold_end_inventory": [],
+   "fold_inv_q50": [],
+   "total": null,
+   "penalty": null,
+   "outcome_sha256": "524214d860c11f43f8ae9d114d06ee278d63dfc4bbb024aa8b3e3aa06baf06c9"
+  },
+  {
+   "run": "20261107T193230405313Z-2219743f3fc6",
+   "candidate": "r2-20261107-193000z-information-first-hb8-ronly-th085",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb8_ronly_th085.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r1",
+   "hyp_created_utc": "2026-11-07T19:31:59.871435+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T19:32:00.303919+00:00",
+   "run_created_utc": "2026-11-07T19:32:30.405444+00:00",
+   "git_head": "762686e8233ec7c4a759e6f74f76f4ad6595851f",
+   "git_head_commit_utc": "2026-11-07T19:32:10+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "fixed",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    16207.0,
+    -27092.0,
+    -10118.13,
+    13082.0,
+    22420.0
+   ],
+   "fold_penalty": [
+    199.99999999999997,
+    49.99999999999999,
+    245.13,
+    50.0,
+    0.0
+   ],
+   "fold_dd": [
+    4998.0,
+    42910.0,
+    16698.129999999997,
+    3134.0,
+    2800.0
+   ],
+   "fold_volume": [
+    92904,
+    110760,
+    95058,
+    83168,
+    82512
+   ],
+   "fold_end_inventory": [
+    100,
+    -8,
+    -100,
+    -100,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 14498.87,
+   "penalty": 545.13,
+   "outcome_sha256": "588454dcf31c0e023d026540bd3fd2bc25c5cac4c94f40cbffb572d18194e1f4"
+  },
+  {
+   "run": "20261107T193230405380Z-56e89ae94031",
+   "candidate": "r2-20261107-193000z-information-first-hb5-fixed",
+   "strategy": "strategies/hybrid_mm_hb5.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r1",
+   "hyp_created_utc": "2026-11-07T19:31:59.871435+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T19:31:59.988786+00:00",
+   "run_created_utc": "2026-11-07T19:32:30.405511+00:00",
+   "git_head": "762686e8233ec7c4a759e6f74f76f4ad6595851f",
+   "git_head_commit_utc": "2026-11-07T19:32:10+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "fixed",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    16207.0,
+    -27092.0,
+    -10118.13,
+    13082.0,
+    22420.0
+   ],
+   "fold_penalty": [
+    199.99999999999997,
+    49.99999999999999,
+    245.13,
+    50.0,
+    0.0
+   ],
+   "fold_dd": [
+    4998.0,
+    42910.0,
+    16698.129999999997,
+    3134.0,
+    2800.0
+   ],
+   "fold_volume": [
+    92904,
+    110760,
+    95058,
+    83168,
+    82512
+   ],
+   "fold_end_inventory": [
+    100,
+    -8,
+    -100,
+    -100,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 14498.87,
+   "penalty": 545.13,
+   "outcome_sha256": "fc02fac5691cda5f96b28f9dddf162af816d79155f65dbc0fe06faa8113443c1"
+  },
+  {
+   "run": "20261107T193230469893Z-b22c6cc70358",
+   "candidate": "r2-20261107-193000z-information-first-hb8-uonly-th085",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb8_uonly_th085.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r1",
+   "hyp_created_utc": "2026-11-07T19:31:59.871435+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T19:32:00.425367+00:00",
+   "run_created_utc": "2026-11-07T19:32:30.470048+00:00",
+   "git_head": "762686e8233ec7c4a759e6f74f76f4ad6595851f",
+   "git_head_commit_utc": "2026-11-07T19:32:10+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "fixed",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    17161.0,
+    -25899.0,
+    -10051.13,
+    11649.0,
+    20636.0
+   ],
+   "fold_penalty": [
+    100.0,
+    149.99999999999997,
+    245.13,
+    0.0,
+    0.0
+   ],
+   "fold_dd": [
+    5224.0,
+    41813.0,
+    15862.13,
+    3337.0,
+    2925.0
+   ],
+   "fold_volume": [
+    87216,
+    101852,
+    86304,
+    79560,
+    78278
+   ],
+   "fold_end_inventory": [
+    100,
+    -8,
+    -100,
+    -100,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 13495.87,
+   "penalty": 495.13,
+   "outcome_sha256": "25cf5a2a3f44d4ab617425a5c0407eeaeac9d9245aa3c175b6137ed0995f024f"
+  },
+  {
+   "run": "20261107T193230485059Z-a74229826d35",
+   "candidate": "r2-20261107-193000z-information-first-hb8-shipped",
+   "strategy": "strategies/hybrid_mm_hb8.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r1",
+   "hyp_created_utc": "2026-11-07T19:31:59.871435+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T19:32:00.167624+00:00",
+   "run_created_utc": "2026-11-07T19:32:30.485180+00:00",
+   "git_head": "762686e8233ec7c4a759e6f74f76f4ad6595851f",
+   "git_head_commit_utc": "2026-11-07T19:32:10+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "fixed",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    11353.0,
+    -25763.0,
+    -8962.77,
+    11867.0,
+    20830.0
+   ],
+   "fold_penalty": [
+    100.0,
+    149.99999999999997,
+    187.77,
+    0.0,
+    0.0
+   ],
+   "fold_dd": [
+    5360.0,
+    41813.0,
+    15165.77,
+    3337.0,
+    2925.0
+   ],
+   "fold_volume": [
+    80400,
+    101048,
+    85982,
+    79042,
+    77586
+   ],
+   "fold_end_inventory": [
+    100,
+    -8,
+    -100,
+    -100,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 9324.23,
+   "penalty": 437.77,
+   "outcome_sha256": "852ab2a0a6c18ddb2819c47d36743752cd7ab087e6934b6bcd023764954c3b90"
+  },
+  {
+   "run": "20261107T193230518496Z-08cd319b1d46",
+   "candidate": "r2-20261107-193000z-information-first-hb8-ur-th085",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb8_ur_th085.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r1",
+   "hyp_created_utc": "2026-11-07T19:31:59.871435+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T19:32:00.537594+00:00",
+   "run_created_utc": "2026-11-07T19:32:30.518647+00:00",
+   "git_head": "762686e8233ec7c4a759e6f74f76f4ad6595851f",
+   "git_head_commit_utc": "2026-11-07T19:32:10+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "fixed",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    12569.0,
+    -25899.0,
+    -10051.13,
+    11649.0,
+    20636.0
+   ],
+   "fold_penalty": [
+    100.0,
+    149.99999999999997,
+    245.13,
+    0.0,
+    0.0
+   ],
+   "fold_dd": [
+    5360.0,
+    41813.0,
+    15862.13,
+    3337.0,
+    2925.0
+   ],
+   "fold_volume": [
+    82560,
+    101852,
+    86304,
+    79560,
+    78278
+   ],
+   "fold_end_inventory": [
+    100,
+    -8,
+    -100,
+    -100,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 8903.87,
+   "penalty": 495.13,
+   "outcome_sha256": "c7475525d89401dea222a81361cc110b7743dd5deba021fd713fc9f51399011e"
+  },
+  {
+   "run": "20261107T195628230357Z-949dfb2f93e2",
+   "candidate": "r2-20261107-193000z-information-first-hb5-cal0",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb5_cal0.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r2",
+   "hyp_created_utc": "2026-11-07T19:56:20.540165+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T19:56:20.930188+00:00",
+   "run_created_utc": "2026-11-07T19:56:28.230538+00:00",
+   "git_head": "a7805438bca49bed73b6a84bbb79c174153bdaf3",
+   "git_head_commit_utc": "2026-11-07T19:56:21+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "fixed",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    17366.0,
+    -27092.0,
+    -8056.13,
+    15019.0,
+    28211.0
+   ],
+   "fold_penalty": [
+    199.99999999999997,
+    49.99999999999999,
+    245.13,
+    150.0,
+    50.0
+   ],
+   "fold_dd": [
+    4998.0,
+    42910.0,
+    16698.129999999997,
+    2922.0,
+    2800.0
+   ],
+   "fold_volume": [
+    97234,
+    110760,
+    99896,
+    91636,
+    95512
+   ],
+   "fold_end_inventory": [
+    100,
+    -8,
+    -100,
+    -100,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 25447.87,
+   "penalty": 695.13,
+   "outcome_sha256": "97e3e9cc00aa3e4cd9299e6d12d08adce76803e3d66b68a6376aac7febaa0558"
+  },
+  {
+   "run": "20261107T195628235477Z-9c3748aa9b77",
+   "candidate": "r2-20261107-193000z-information-first-hb5-oppq0",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb5_oppq0.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r2",
+   "hyp_created_utc": "2026-11-07T19:56:20.540165+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T19:56:20.805816+00:00",
+   "run_created_utc": "2026-11-07T19:56:28.235583+00:00",
+   "git_head": "a7805438bca49bed73b6a84bbb79c174153bdaf3",
+   "git_head_commit_utc": "2026-11-07T19:56:21+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "fixed",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    16041.0,
+    -26956.0,
+    -10154.13,
+    12753.0,
+    22420.0
+   ],
+   "fold_penalty": [
+    199.99999999999997,
+    49.99999999999999,
+    245.13,
+    100.00000000000001,
+    0.0
+   ],
+   "fold_dd": [
+    4998.0,
+    42812.0,
+    16679.129999999997,
+    3134.0,
+    2800.0
+   ],
+   "fold_volume": [
+    92730,
+    110808,
+    95100,
+    82958,
+    82562
+   ],
+   "fold_end_inventory": [
+    100,
+    -8,
+    -100,
+    -100,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 14103.87,
+   "penalty": 595.13,
+   "outcome_sha256": "6a32e8792be83b4d15a519cf01760fd68bf5c40417584bd1cc3bdb935ba97dde"
+  },
+  {
+   "run": "20261107T195628249786Z-b97c04caa0f2",
+   "candidate": "r2-20261107-193000z-information-first-hb5-tsl0",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb5_tsl0.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r2",
+   "hyp_created_utc": "2026-11-07T19:56:20.540165+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T19:56:20.671939+00:00",
+   "run_created_utc": "2026-11-07T19:56:28.249934+00:00",
+   "git_head": "a7805438bca49bed73b6a84bbb79c174153bdaf3",
+   "git_head_commit_utc": "2026-11-07T19:56:21+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "fixed",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    16299.0,
+    -20411.65,
+    -3752.0,
+    12711.0,
+    22206.0
+   ],
+   "fold_penalty": [
+    199.99999999999997,
+    121.65000000000002,
+    0.0,
+    50.0,
+    0.0
+   ],
+   "fold_dd": [
+    4822.0,
+    36736.65,
+    10332.0,
+    3134.0,
+    2800.0
+   ],
+   "fold_volume": [
+    93186,
+    115850,
+    99020,
+    83274,
+    82566
+   ],
+   "fold_end_inventory": [
+    100,
+    -8,
+    -100,
+    -100,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 27052.35,
+   "penalty": 371.65,
+   "outcome_sha256": "329f9136a7f8fac271bf35229c075b3d5707a983b0bf9a1eaf67e25aea112773"
+  },
+  {
+   "run": "20261107T195702898932Z-9e1013ab1377",
+   "candidate": "r2-20261107-193000z-information-first-hb5-oppq0",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb5_oppq0.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r2",
+   "hyp_created_utc": "2026-11-07T19:56:20.540165+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T19:56:20.805816+00:00",
+   "run_created_utc": "2026-11-07T19:57:02.899049+00:00",
+   "git_head": "a7805438bca49bed73b6a84bbb79c174153bdaf3",
+   "git_head_commit_utc": "2026-11-07T19:56:21+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "fixed",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    16041.0,
+    -26956.0,
+    -10154.13,
+    12753.0,
+    22420.0
+   ],
+   "fold_penalty": [
+    199.99999999999997,
+    49.99999999999999,
+    245.13,
+    100.00000000000001,
+    0.0
+   ],
+   "fold_dd": [
+    4998.0,
+    42812.0,
+    16679.129999999997,
+    3134.0,
+    2800.0
+   ],
+   "fold_volume": [
+    92730,
+    110808,
+    95100,
+    82958,
+    82562
+   ],
+   "fold_end_inventory": [
+    100,
+    -8,
+    -100,
+    -100,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 14103.87,
+   "penalty": 595.13,
+   "outcome_sha256": "9b149a73fc9365513474452bc49c769214cfe22b7b78ca83d127d27839600926"
+  },
+  {
+   "run": "20261107T195702939875Z-76063101075c",
+   "candidate": "r2-20261107-193000z-information-first-hb5-tsl0",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb5_tsl0.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r2",
+   "hyp_created_utc": "2026-11-07T19:56:20.540165+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T19:56:20.671939+00:00",
+   "run_created_utc": "2026-11-07T19:57:02.940051+00:00",
+   "git_head": "a7805438bca49bed73b6a84bbb79c174153bdaf3",
+   "git_head_commit_utc": "2026-11-07T19:56:21+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "fixed",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    16299.0,
+    -20411.65,
+    -3752.0,
+    12711.0,
+    22206.0
+   ],
+   "fold_penalty": [
+    199.99999999999997,
+    121.65000000000002,
+    0.0,
+    50.0,
+    0.0
+   ],
+   "fold_dd": [
+    4822.0,
+    36736.65,
+    10332.0,
+    3134.0,
+    2800.0
+   ],
+   "fold_volume": [
+    93186,
+    115850,
+    99020,
+    83274,
+    82566
+   ],
+   "fold_end_inventory": [
+    100,
+    -8,
+    -100,
+    -100,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 27052.35,
+   "penalty": 371.65,
+   "outcome_sha256": "2a1d40462cfebd6650b57f97b07be8906787ce0c6d1c2a3f41aeb7b502f11aa5"
+  },
+  {
+   "run": "20261107T195702941161Z-33519dfd54a3",
+   "candidate": "r2-20261107-193000z-information-first-hb5-cal0",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb5_cal0.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r2",
+   "hyp_created_utc": "2026-11-07T19:56:20.540165+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T19:56:20.930188+00:00",
+   "run_created_utc": "2026-11-07T19:57:02.941320+00:00",
+   "git_head": "a7805438bca49bed73b6a84bbb79c174153bdaf3",
+   "git_head_commit_utc": "2026-11-07T19:56:21+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "fixed",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    17366.0,
+    -27092.0,
+    -8056.13,
+    15019.0,
+    28211.0
+   ],
+   "fold_penalty": [
+    199.99999999999997,
+    49.99999999999999,
+    245.13,
+    150.0,
+    50.0
+   ],
+   "fold_dd": [
+    4998.0,
+    42910.0,
+    16698.129999999997,
+    2922.0,
+    2800.0
+   ],
+   "fold_volume": [
+    97234,
+    110760,
+    99896,
+    91636,
+    95512
+   ],
+   "fold_end_inventory": [
+    100,
+    -8,
+    -100,
+    -100,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 25447.87,
+   "penalty": 695.13,
+   "outcome_sha256": "aa0f74097a303b36cb6cc48d84a13ed699960d695af9c5dfb9a47e5e0830cb92"
+  },
+  {
+   "run": "20261107T195721509522Z-23b03c962304",
+   "candidate": "r2-20261107-193000z-information-first-hb5-zeropred",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb5_zeropred.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r2",
+   "hyp_created_utc": "2026-11-07T19:56:20.540165+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T19:56:21.327025+00:00",
+   "run_created_utc": "2026-11-07T19:57:21.509699+00:00",
+   "git_head": "a7805438bca49bed73b6a84bbb79c174153bdaf3",
+   "git_head_commit_utc": "2026-11-07T19:56:21+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "fixed",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    -1161.51,
+    -39580.0,
+    -13635.59,
+    9655.0,
+    16880.0
+   ],
+   "fold_penalty": [
+    568.51,
+    150.0,
+    121.58999999999999,
+    0.0,
+    0.0
+   ],
+   "fold_dd": [
+    13157.51,
+    49657.0,
+    19756.59,
+    3633.0,
+    2789.0
+   ],
+   "fold_volume": [
+    105872,
+    118388,
+    114002,
+    102314,
+    103858
+   ],
+   "fold_end_inventory": [
+    100,
+    100,
+    58,
+    58,
+    100
+   ],
+   "fold_inv_q50": [
+    91,
+    98,
+    88,
+    90,
+    94
+   ],
+   "total": -27842.1,
+   "penalty": 840.1,
+   "outcome_sha256": "55cc0f70114628b703e76d44a474f19cb467daa7974c840f4b9c5ccc4a4166a2"
+  },
+  {
+   "run": "20261107T195721509694Z-cfb76df3ec60",
+   "candidate": "r2-20261107-193000z-information-first-hb5-edgered0",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb5_edgered0.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r2",
+   "hyp_created_utc": "2026-11-07T19:56:20.540165+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T19:56:21.065603+00:00",
+   "run_created_utc": "2026-11-07T19:57:21.509849+00:00",
+   "git_head": "a7805438bca49bed73b6a84bbb79c174153bdaf3",
+   "git_head_commit_utc": "2026-11-07T19:56:21+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "fixed",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    16820.0,
+    -27774.0,
+    -8959.13,
+    13390.0,
+    21242.0
+   ],
+   "fold_penalty": [
+    199.99999999999997,
+    49.99999999999999,
+    245.13,
+    50.0,
+    0.0
+   ],
+   "fold_dd": [
+    5220.0,
+    44224.0,
+    17234.129999999997,
+    3053.0,
+    2800.0
+   ],
+   "fold_volume": [
+    96132,
+    115970,
+    100731,
+    86374,
+    86646
+   ],
+   "fold_end_inventory": [
+    100,
+    -8,
+    59,
+    -100,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    98,
+    100,
+    100
+   ],
+   "total": 14718.87,
+   "penalty": 545.13,
+   "outcome_sha256": "f5faa122a2999d967ed6e3d54bc899c5ecae82a7e06bbe9a3b73f13ef61569e9"
+  },
+  {
+   "run": "20261107T195721517284Z-aca7ee7d5ea0",
+   "candidate": "r2-20261107-193000z-information-first-hb5-noskew",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb5_noskew.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r2",
+   "hyp_created_utc": "2026-11-07T19:56:20.540165+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T19:56:21.188269+00:00",
+   "run_created_utc": "2026-11-07T19:57:21.517450+00:00",
+   "git_head": "a7805438bca49bed73b6a84bbb79c174153bdaf3",
+   "git_head_commit_utc": "2026-11-07T19:56:21+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "fixed",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    -1430.4399999999991,
+    -34674.0,
+    -12253.72,
+    9940.0,
+    17176.0
+   ],
+   "fold_penalty": [
+    1451.4399999999991,
+    200.0,
+    366.71999999999997,
+    50.0,
+    0.0
+   ],
+   "fold_dd": [
+    14395.439999999999,
+    48592.0,
+    18481.72,
+    3785.0,
+    2797.0
+   ],
+   "fold_volume": [
+    109554,
+    128406,
+    117709,
+    102390,
+    103154
+   ],
+   "fold_end_inventory": [
+    100,
+    100,
+    79,
+    -100,
+    100
+   ],
+   "fold_inv_q50": [
+    96,
+    100,
+    88,
+    95,
+    96
+   ],
+   "total": -21242.16,
+   "penalty": 2068.16,
+   "outcome_sha256": "95c3c9ac3b3762d14438240c7d41df4f2f0e38df3519501f3d930fb1d9e13bc2"
+  },
+  {
+   "run": "20261107T195759349413Z-35654b6f5ec5",
+   "candidate": "r2-20261107-193000z-information-first-hb5-zeropred",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb5_zeropred.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r2",
+   "hyp_created_utc": "2026-11-07T19:56:20.540165+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T19:56:21.327025+00:00",
+   "run_created_utc": "2026-11-07T19:57:59.349523+00:00",
+   "git_head": "a7805438bca49bed73b6a84bbb79c174153bdaf3",
+   "git_head_commit_utc": "2026-11-07T19:56:21+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "fixed",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    -1161.51,
+    -39580.0,
+    -13635.59,
+    9655.0,
+    16880.0
+   ],
+   "fold_penalty": [
+    568.51,
+    150.0,
+    121.58999999999999,
+    0.0,
+    0.0
+   ],
+   "fold_dd": [
+    13157.51,
+    49657.0,
+    19756.59,
+    3633.0,
+    2789.0
+   ],
+   "fold_volume": [
+    105872,
+    118388,
+    114002,
+    102314,
+    103858
+   ],
+   "fold_end_inventory": [
+    100,
+    100,
+    58,
+    58,
+    100
+   ],
+   "fold_inv_q50": [
+    91,
+    98,
+    88,
+    90,
+    94
+   ],
+   "total": -27842.1,
+   "penalty": 840.1,
+   "outcome_sha256": "86e768441820c8aaf5dddd882b62d39f9e093659fe4ccba06bffdc221507923c"
+  },
+  {
+   "run": "20261107T195759389055Z-e2ca34312c5d",
+   "candidate": "r2-20261107-193000z-information-first-hb5-noskew",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb5_noskew.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r2",
+   "hyp_created_utc": "2026-11-07T19:56:20.540165+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T19:56:21.188269+00:00",
+   "run_created_utc": "2026-11-07T19:57:59.389220+00:00",
+   "git_head": "a7805438bca49bed73b6a84bbb79c174153bdaf3",
+   "git_head_commit_utc": "2026-11-07T19:56:21+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "fixed",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    -1430.4399999999991,
+    -34674.0,
+    -12253.72,
+    9940.0,
+    17176.0
+   ],
+   "fold_penalty": [
+    1451.4399999999991,
+    200.0,
+    366.71999999999997,
+    50.0,
+    0.0
+   ],
+   "fold_dd": [
+    14395.439999999999,
+    48592.0,
+    18481.72,
+    3785.0,
+    2797.0
+   ],
+   "fold_volume": [
+    109554,
+    128406,
+    117709,
+    102390,
+    103154
+   ],
+   "fold_end_inventory": [
+    100,
+    100,
+    79,
+    -100,
+    100
+   ],
+   "fold_inv_q50": [
+    96,
+    100,
+    88,
+    95,
+    96
+   ],
+   "total": -21242.16,
+   "penalty": 2068.16,
+   "outcome_sha256": "6bfddca5d6327c0f51f66997bfe728357a2e9d0101ab3d29b2f29d12b27c016d"
+  },
+  {
+   "run": "20261107T195759389136Z-648cd4291256",
+   "candidate": "r2-20261107-193000z-information-first-hb5-edgered0",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb5_edgered0.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r2",
+   "hyp_created_utc": "2026-11-07T19:56:20.540165+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T19:56:21.065603+00:00",
+   "run_created_utc": "2026-11-07T19:57:59.389283+00:00",
+   "git_head": "a7805438bca49bed73b6a84bbb79c174153bdaf3",
+   "git_head_commit_utc": "2026-11-07T19:56:21+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "fixed",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    16820.0,
+    -27774.0,
+    -8959.13,
+    13390.0,
+    21242.0
+   ],
+   "fold_penalty": [
+    199.99999999999997,
+    49.99999999999999,
+    245.13,
+    50.0,
+    0.0
+   ],
+   "fold_dd": [
+    5220.0,
+    44224.0,
+    17234.129999999997,
+    3053.0,
+    2800.0
+   ],
+   "fold_volume": [
+    96132,
+    115970,
+    100731,
+    86374,
+    86646
+   ],
+   "fold_end_inventory": [
+    100,
+    -8,
+    59,
+    -100,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    98,
+    100,
+    100
+   ],
+   "total": 14718.87,
+   "penalty": 545.13,
+   "outcome_sha256": "89b3c3f83b0ea77436b5dba5887a0f0bcf01deb8b2d1b56588c443f039dc7a7b"
+  },
+  {
+   "run": "20261107T200006509819Z-b38a80e7a648",
+   "candidate": "r2-20261107-193000z-information-first-tsl0-cal0",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb5_tsl0_cal0.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r3",
+   "hyp_created_utc": "2026-11-07T20:00:05.876339+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T20:00:06.002337+00:00",
+   "run_created_utc": "2026-11-07T20:00:06.509931+00:00",
+   "git_head": "b2c5f8f239b59a3f20e7d834867ab41639afaf5f",
+   "git_head_commit_utc": "2026-11-07T20:00:06+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "fixed",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    17953.0,
+    -20411.65,
+    -1579.0,
+    15638.0,
+    28282.0
+   ],
+   "fold_penalty": [
+    199.99999999999997,
+    121.65000000000002,
+    0.0,
+    150.0,
+    50.0
+   ],
+   "fold_dd": [
+    4822.0,
+    36736.65,
+    10332.0,
+    2922.0,
+    2800.0
+   ],
+   "fold_volume": [
+    98222,
+    115850,
+    104032,
+    92538,
+    95936
+   ],
+   "fold_end_inventory": [
+    100,
+    -8,
+    -100,
+    -100,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 39882.35,
+   "penalty": 521.65,
+   "outcome_sha256": "026412842f24362b16b5103e6bd6f8b2b64529f23a342c68d68a632b83f5a15e"
+  },
+  {
+   "run": "20261107T200006509977Z-7942d7b11774",
+   "candidate": "r2-20261107-193000z-information-first-g-fixed",
+   "strategy": "strategies/hybrid_mm_g.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r3",
+   "hyp_created_utc": "2026-11-07T20:00:05.876339+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T20:00:06.246936+00:00",
+   "run_created_utc": "2026-11-07T20:00:06.510078+00:00",
+   "git_head": "b2c5f8f239b59a3f20e7d834867ab41639afaf5f",
+   "git_head_commit_utc": "2026-11-07T20:00:06+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "fixed",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    16407.0,
+    -20267.65,
+    -1549.0,
+    14457.62,
+    27231.0
+   ],
+   "fold_penalty": [
+    199.99999999999997,
+    171.65,
+    0.0,
+    263.38,
+    50.0
+   ],
+   "fold_dd": [
+    5044.0,
+    37081.65,
+    11278.0,
+    3018.0,
+    2800.0
+   ],
+   "fold_volume": [
+    98770,
+    118688,
+    106170,
+    94492,
+    96908
+   ],
+   "fold_end_inventory": [
+    100,
+    -8,
+    -100,
+    -100,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    99,
+    100,
+    100
+   ],
+   "total": 36278.97,
+   "penalty": 685.03,
+   "outcome_sha256": "44b7324772d59500a563ab7f1d9018f83d2bf40eafbe276e867c4fc2f465827c"
+  },
+  {
+   "run": "20261107T200006541291Z-19ced110392f",
+   "candidate": "r2-20261107-193000z-information-first-gates0",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb5_gates0.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r3",
+   "hyp_created_utc": "2026-11-07T20:00:05.876339+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T20:00:06.119684+00:00",
+   "run_created_utc": "2026-11-07T20:00:06.541429+00:00",
+   "git_head": "b2c5f8f239b59a3f20e7d834867ab41639afaf5f",
+   "git_head_commit_utc": "2026-11-07T20:00:06+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "fixed",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    17676.0,
+    -20070.65,
+    -1927.0,
+    15360.62,
+    27777.0
+   ],
+   "fold_penalty": [
+    199.99999999999997,
+    171.65,
+    0.0,
+    313.38,
+    50.0
+   ],
+   "fold_dd": [
+    4822.0,
+    36392.65,
+    10459.0,
+    2922.0,
+    2800.0
+   ],
+   "fold_volume": [
+    97796,
+    115978,
+    103570,
+    92826,
+    95396
+   ],
+   "fold_end_inventory": [
+    100,
+    -8,
+    -100,
+    -100,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 38815.97,
+   "penalty": 735.03,
+   "outcome_sha256": "fdfb65af7458df7323268a52ab1ee299029e05ff2a87554439bc064cb95725e2"
+  },
+  {
+   "run": "20261107T200152542433Z-bfbd6d936858",
+   "candidate": "r2-20261107-193000z-information-first-tc-depth1",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/tc_depth1.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r4",
+   "hyp_created_utc": "2026-11-07T20:01:52.012187+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T20:01:52.156169+00:00",
+   "run_created_utc": "2026-11-07T20:01:52.542540+00:00",
+   "git_head": "8be7e10b55c860c267b149ba3b106c2f27a0f380",
+   "git_head_commit_utc": "2026-11-07T20:01:52+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "fixed",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    17764.0,
+    -20411.65,
+    -1579.0,
+    15638.0,
+    28282.0
+   ],
+   "fold_penalty": [
+    199.99999999999997,
+    121.65000000000002,
+    0.0,
+    150.0,
+    50.0
+   ],
+   "fold_dd": [
+    4822.0,
+    36736.65,
+    10332.0,
+    2922.0,
+    2800.0
+   ],
+   "fold_volume": [
+    97464,
+    115850,
+    104032,
+    92538,
+    95936
+   ],
+   "fold_end_inventory": [
+    100,
+    -8,
+    -100,
+    -100,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 39693.35,
+   "penalty": 521.65,
+   "outcome_sha256": "d1d203aa30042dd98b4420647e34bd3266d68993ac006bdceee97f0789e24dde"
+  },
+  {
+   "run": "20261107T200152543792Z-c07f08dd9953",
+   "candidate": "r2-20261107-193000z-information-first-tc-depth0",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/tc_depth0.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r4",
+   "hyp_created_utc": "2026-11-07T20:01:52.012187+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T20:01:52.288203+00:00",
+   "run_created_utc": "2026-11-07T20:01:52.543881+00:00",
+   "git_head": "8be7e10b55c860c267b149ba3b106c2f27a0f380",
+   "git_head_commit_utc": "2026-11-07T20:01:52+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "fixed",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    14552.0,
+    -20757.65,
+    -2537.0,
+    12673.0,
+    23403.0
+   ],
+   "fold_penalty": [
+    200.00000000000003,
+    171.65000000000006,
+    0.0,
+    150.0,
+    50.0
+   ],
+   "fold_dd": [
+    4610.0,
+    34341.65,
+    10329.0,
+    3168.0,
+    2800.0
+   ],
+   "fold_volume": [
+    82930,
+    104886,
+    93066,
+    79505,
+    80978
+   ],
+   "fold_end_inventory": [
+    100,
+    -8,
+    -100,
+    -77,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 27333.35,
+   "penalty": 571.65,
+   "outcome_sha256": "3d9961c3b94becb99fa1d02885b2fb6f6f68572908fd70ce0dea34f00b7e5469"
+  },
+  {
+   "run": "20261107T200311672107Z-2b87775cc9c5",
+   "candidate": "r2-20261107-193000z-information-first-tsl0-cal0",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb5_tsl0_cal0.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r3",
+   "hyp_created_utc": "2026-11-07T20:00:05.876339+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T20:00:06.002337+00:00",
+   "run_created_utc": "2026-11-07T20:03:11.672211+00:00",
+   "git_head": "27038660f2e80df87e05a74630260528f0c65f75",
+   "git_head_commit_utc": "2026-11-07T20:03:11+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "hb25-ols-v1",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    18704.16,
+    -16037.17,
+    -5070.0,
+    6587.0,
+    13234.73
+   ],
+   "fold_penalty": [
+    443.84000000000003,
+    196.17,
+    200.0,
+    150.0,
+    411.27000000000004
+   ],
+   "fold_dd": [
+    3391.0,
+    26912.17,
+    8930.0,
+    3952.0,
+    2888.0
+   ],
+   "fold_volume": [
+    116844,
+    139696,
+    132106,
+    112178,
+    112822
+   ],
+   "fold_end_inventory": [
+    100,
+    100,
+    -100,
+    32,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 17418.72,
+   "penalty": 1401.28,
+   "outcome_sha256": "a6e06257e69ca35ae87078d9b1374b0216ea010a3acc5f7a6b85a9bb31fbcc31"
+  },
+  {
+   "run": "20261107T200419369590Z-36bbfc3af02b",
+   "candidate": "r2-20261107-193000z-information-first-hb5-cal0",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb5_cal0.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r2",
+   "hyp_created_utc": "2026-11-07T19:56:20.540165+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T19:56:20.930188+00:00",
+   "run_created_utc": "2026-11-07T20:04:19.369734+00:00",
+   "git_head": "7f15e3993139861972acd43b2202c100b6d9e5a0",
+   "git_head_commit_utc": "2026-11-07T20:04:19+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "hb25-ols-v1",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    19180.0,
+    -33078.0,
+    -11001.53,
+    11396.0,
+    18438.0
+   ],
+   "fold_penalty": [
+    300.0,
+    250.0,
+    390.53,
+    150.0,
+    249.99999999999994
+   ],
+   "fold_dd": [
+    4695.0,
+    45017.0,
+    16246.59,
+    4152.0,
+    2888.0
+   ],
+   "fold_volume": [
+    108928,
+    120020,
+    114006,
+    103798,
+    106556
+   ],
+   "fold_end_inventory": [
+    100,
+    100,
+    -100,
+    32,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 4934.47,
+   "penalty": 1340.53,
+   "outcome_sha256": "84517d1a8fe74fa8aaee40223322e5ab2406c53af2109dfdeb2bf18dadc29309"
+  },
+  {
+   "run": "20261107T200419379116Z-856547763c07",
+   "candidate": "r2-20261107-193000z-information-first-hb5-tsl0",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb5_tsl0.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r2",
+   "hyp_created_utc": "2026-11-07T19:56:20.540165+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T19:56:20.671939+00:00",
+   "run_created_utc": "2026-11-07T20:04:19.379262+00:00",
+   "git_head": "7f15e3993139861972acd43b2202c100b6d9e5a0",
+   "git_head_commit_utc": "2026-11-07T20:04:19+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "hb25-ols-v1",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    18230.16,
+    -16090.17,
+    546.53,
+    11446.0,
+    17365.0
+   ],
+   "fold_penalty": [
+    393.8400000000001,
+    196.16999999999996,
+    285.46999999999997,
+    199.99999999999997,
+    50.0
+   ],
+   "fold_dd": [
+    3391.0,
+    28184.17,
+    7960.47,
+    3888.0,
+    2588.0
+   ],
+   "fold_volume": [
+    113838,
+    136104,
+    114908,
+    95296,
+    88678
+   ],
+   "fold_end_inventory": [
+    100,
+    100,
+    -100,
+    32,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 31497.52,
+   "penalty": 1125.48,
+   "outcome_sha256": "9eabe8c6e7f310bbd3e2e3e353091d9e20be483350ce450b98e3fdbc3efe566c"
+  },
+  {
+   "run": "20261107T200543668713Z-5aceeae7d5c8",
+   "candidate": "r2-20261107-193000z-information-first-tsl0-sizek",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_sizek.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r5",
+   "hyp_created_utc": "2026-11-07T20:05:43.106472+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T20:05:43.419770+00:00",
+   "run_created_utc": "2026-11-07T20:05:43.668808+00:00",
+   "git_head": "4f6c59b3b26b8bf8db29926f65d5e12a4c4d8327",
+   "git_head_commit_utc": "2026-11-07T20:05:43+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "fixed",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    16491.0,
+    -18121.94,
+    -3733.0,
+    12382.0,
+    21009.0
+   ],
+   "fold_penalty": [
+    199.99999999999997,
+    424.94,
+    0.0,
+    50.0,
+    0.0
+   ],
+   "fold_dd": [
+    4813.0,
+    34685.94,
+    10033.0,
+    3117.0,
+    2819.0
+   ],
+   "fold_volume": [
+    91066,
+    113432,
+    96716,
+    81558,
+    80410
+   ],
+   "fold_end_inventory": [
+    100,
+    -8,
+    -100,
+    -98,
+    100
+   ],
+   "fold_inv_q50": [
+    97,
+    99,
+    96,
+    98,
+    97
+   ],
+   "total": 28027.06,
+   "penalty": 674.94,
+   "outcome_sha256": "6397366f543bea603b169d0a721621e171f788b9f322de3f62b9d0453656a053"
+  },
+  {
+   "run": "20261107T200543671846Z-28eccd0cbf74",
+   "candidate": "r2-20261107-193000z-information-first-tsl0-size100",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_size100.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r5",
+   "hyp_created_utc": "2026-11-07T20:05:43.106472+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T20:05:43.273313+00:00",
+   "run_created_utc": "2026-11-07T20:05:43.673815+00:00",
+   "git_head": "4f6c59b3b26b8bf8db29926f65d5e12a4c4d8327",
+   "git_head_commit_utc": "2026-11-07T20:05:43+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "fixed",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    15801.0,
+    -19286.65,
+    -4493.0,
+    12525.0,
+    21325.0
+   ],
+   "fold_penalty": [
+    200.0,
+    121.65000000000002,
+    0.0,
+    50.0,
+    0.0
+   ],
+   "fold_dd": [
+    4822.0,
+    35475.65,
+    10973.0,
+    3134.0,
+    2800.0
+   ],
+   "fold_volume": [
+    92356,
+    115436,
+    98158,
+    82710,
+    82170
+   ],
+   "fold_end_inventory": [
+    100,
+    -8,
+    -100,
+    -100,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 25871.35,
+   "penalty": 371.65,
+   "outcome_sha256": "b7aff54b2f14bc73fa3cf8eeb7bd40012c12c4dd41756835588ad0fd8f8753a7"
+  },
+  {
+   "run": "20261107T200914760734Z-bfdb92a2692a",
+   "candidate": "r2-20261107-193000z-information-first-tsl0-vol21",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_vol21.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r6",
+   "hyp_created_utc": "2026-11-07T20:09:14.397954+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T20:09:14.520727+00:00",
+   "run_created_utc": "2026-11-07T20:09:14.760899+00:00",
+   "git_head": "4cbca83647fdd28c67e3c6421341b2dbaf1f3be3",
+   "git_head_commit_utc": "2026-11-07T20:09:14+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "fixed",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    18324.0,
+    -8008.0,
+    6358.0,
+    13072.0,
+    19796.0
+   ],
+   "fold_penalty": [
+    199.99999999999997,
+    0.0,
+    50.0,
+    50.0,
+    0.0
+   ],
+   "fold_dd": [
+    2478.0,
+    25612.0,
+    3890.0,
+    2922.0,
+    3100.0
+   ],
+   "fold_volume": [
+    78616,
+    71046,
+    75378,
+    71424,
+    72634
+   ],
+   "fold_end_inventory": [
+    -100,
+    -8,
+    -100,
+    -100,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 49542.0,
+   "penalty": 300.0,
+   "outcome_sha256": "9808d011b5c1348dc45764c41476b519f12775eea42e466f83c586aef81c602a"
+  },
+  {
+   "run": "20261107T200914766696Z-cacbe697918a",
+   "candidate": "r2-20261107-193000z-information-first-tsl0-vol21",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_vol21.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r6",
+   "hyp_created_utc": "2026-11-07T20:09:14.397954+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T20:09:14.520727+00:00",
+   "run_created_utc": "2026-11-07T20:09:14.766793+00:00",
+   "git_head": "4cbca83647fdd28c67e3c6421341b2dbaf1f3be3",
+   "git_head_commit_utc": "2026-11-07T20:09:14+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "hb25-ols-v1",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    21907.16,
+    11496.0,
+    13922.0,
+    9823.0,
+    18123.0
+   ],
+   "fold_penalty": [
+    343.8400000000001,
+    49.99999999999999,
+    50.0,
+    100.0,
+    50.0
+   ],
+   "fold_dd": [
+    1525.0,
+    6488.0,
+    4498.0,
+    3911.0,
+    2689.0
+   ],
+   "fold_volume": [
+    100795,
+    89676,
+    92384,
+    84002,
+    79846
+   ],
+   "fold_end_inventory": [
+    -99,
+    100,
+    -100,
+    32,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 75271.16,
+   "penalty": 593.84,
+   "outcome_sha256": "64b2715f759ebff550e61a45b43bf66af6d70e5a80edeb43298d33325cbbc4ea"
+  },
+  {
+   "run": "20261107T201043727753Z-2581dacea96a",
+   "candidate": "r2-20261107-193000z-information-first-tsl0-vol18",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_vol18.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r6",
+   "hyp_created_utc": "2026-11-07T20:09:14.397954+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T20:10:43.308143+00:00",
+   "run_created_utc": "2026-11-07T20:10:43.727865+00:00",
+   "git_head": "51c6f819dc704631f8721003dbda8d7ae9896d6f",
+   "git_head_commit_utc": "2026-11-07T20:10:43+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "hb25-ols-v1",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    18295.16,
+    10738.0,
+    11592.0,
+    8504.0,
+    16052.0
+   ],
+   "fold_penalty": [
+    293.84000000000003,
+    49.99999999999999,
+    50.0,
+    100.0,
+    50.0
+   ],
+   "fold_dd": [
+    2114.0,
+    6279.0,
+    4599.0,
+    3911.0,
+    2689.0
+   ],
+   "fold_volume": [
+    92173,
+    82614,
+    88484,
+    78394,
+    71554
+   ],
+   "fold_end_inventory": [
+    -99,
+    100,
+    -100,
+    32,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 65181.16,
+   "penalty": 543.84,
+   "outcome_sha256": "33a26fa3c6302d7c81dc6f4e21041f726ec57f75413fab8b4798d6ac280c9dd1"
+  },
+  {
+   "run": "20261107T201043729007Z-578727910e56",
+   "candidate": "r2-20261107-193000z-information-first-tsl0-vol36",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_vol36.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r6",
+   "hyp_created_utc": "2026-11-07T20:09:14.397954+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T20:10:43.433728+00:00",
+   "run_created_utc": "2026-11-07T20:10:43.729118+00:00",
+   "git_head": "51c6f819dc704631f8721003dbda8d7ae9896d6f",
+   "git_head_commit_utc": "2026-11-07T20:10:43+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "fixed",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    17586.0,
+    -6458.0,
+    7057.0,
+    14380.0,
+    21367.0
+   ],
+   "fold_penalty": [
+    199.99999999999997,
+    0.0,
+    50.0,
+    50.0,
+    0.0
+   ],
+   "fold_dd": [
+    3671.0,
+    24984.0,
+    3890.0,
+    2922.0,
+    3100.0
+   ],
+   "fold_volume": [
+    81278,
+    77336,
+    79286,
+    76416,
+    77756
+   ],
+   "fold_end_inventory": [
+    -100,
+    -8,
+    -100,
+    -100,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 53932.0,
+   "penalty": 300.0,
+   "outcome_sha256": "f5402831c4383ce4919d947eb31df6a0d0ee69f29ff0ab1b06c844ab52325474"
+  },
+  {
+   "run": "20261107T201043729251Z-72e5c9f7b4e1",
+   "candidate": "r2-20261107-193000z-information-first-tsl0-vol18",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_vol18.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r6",
+   "hyp_created_utc": "2026-11-07T20:09:14.397954+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T20:10:43.308143+00:00",
+   "run_created_utc": "2026-11-07T20:10:43.729362+00:00",
+   "git_head": "51c6f819dc704631f8721003dbda8d7ae9896d6f",
+   "git_head_commit_utc": "2026-11-07T20:10:43+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "fixed",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    15089.0,
+    -8850.0,
+    7451.0,
+    12853.0,
+    18044.0
+   ],
+   "fold_penalty": [
+    199.99999999999997,
+    0.0,
+    50.0,
+    50.0,
+    0.0
+   ],
+   "fold_dd": [
+    2494.0,
+    25612.0,
+    3890.0,
+    2922.0,
+    3100.0
+   ],
+   "fold_volume": [
+    72618,
+    64202,
+    72136,
+    67646,
+    65154
+   ],
+   "fold_end_inventory": [
+    -100,
+    -8,
+    -100,
+    -100,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 44587.0,
+   "penalty": 300.0,
+   "outcome_sha256": "a6dee4ffbb7618fbed3f3fffe775639567dff07c4877e903010ecf0a52d40f0b"
+  },
+  {
+   "run": "20261107T201043749903Z-575900e47ab0",
+   "candidate": "r2-20261107-193000z-information-first-tsl0-vol36",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_vol36.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r6",
+   "hyp_created_utc": "2026-11-07T20:09:14.397954+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T20:10:43.433728+00:00",
+   "run_created_utc": "2026-11-07T20:10:43.750052+00:00",
+   "git_head": "51c6f819dc704631f8721003dbda8d7ae9896d6f",
+   "git_head_commit_utc": "2026-11-07T20:10:43+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "hb25-ols-v1",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    22365.16,
+    13463.0,
+    13729.0,
+    11338.0,
+    14973.0
+   ],
+   "fold_penalty": [
+    343.8400000000001,
+    100.0,
+    50.0,
+    100.0,
+    200.00000000000003
+   ],
+   "fold_dd": [
+    1555.0,
+    5321.0,
+    4498.0,
+    3911.0,
+    2690.0
+   ],
+   "fold_volume": [
+    103963,
+    96244,
+    96376,
+    89284,
+    85196
+   ],
+   "fold_end_inventory": [
+    -99,
+    100,
+    -100,
+    32,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 75868.16,
+   "penalty": 793.84,
+   "outcome_sha256": "202ab699351a8d21887001c8a67df26da42f49adcfc4fec8d09e2d8f93ee94d5"
+  },
+  {
+   "run": "20261107T201938388318Z-a4d861aef464",
+   "candidate": "r2-20261107-193000z-information-first-tsl0-rand20",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_rand20.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r7",
+   "hyp_created_utc": "2026-11-07T20:19:37.989131+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T20:19:38.100388+00:00",
+   "run_created_utc": "2026-11-07T20:19:38.388478+00:00",
+   "git_head": "c7bb876705c17cccbf652d8d115107794b77eacb",
+   "git_head_commit_utc": "2026-11-07T20:19:38+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "hb25-ols-v1",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    20143.16,
+    -12896.17,
+    -1544.47,
+    6421.92,
+    12373.0
+   ],
+   "fold_penalty": [
+    343.84000000000003,
+    246.16999999999996,
+    285.46999999999997,
+    165.07999999999998,
+    50.0
+   ],
+   "fold_dd": [
+    2711.0,
+    24075.17,
+    7261.469999999999,
+    5855.08,
+    2992.0
+   ],
+   "fold_volume": [
+    93048,
+    116652,
+    92890,
+    75116,
+    71010
+   ],
+   "fold_end_inventory": [
+    100,
+    100,
+    -100,
+    100,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 24497.44,
+   "penalty": 1090.56,
+   "outcome_sha256": "227e1efec8ddd6a73ed937bfd0d3ed46a2f8a1afd72427dcef75cdf35359a23e"
+  },
+  {
+   "run": "20261107T202128285890Z-5d361cd5c752",
+   "candidate": "r2-20261107-193000z-information-first-tsl0-vol21-red",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_vol21_red.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r8",
+   "hyp_created_utc": "2026-11-07T20:21:27.727429+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T20:21:28.020045+00:00",
+   "run_created_utc": "2026-11-07T20:21:28.285996+00:00",
+   "git_head": "7b3eb6d320dab12416eaf7f1a849387a7bcc800a",
+   "git_head_commit_utc": "2026-11-07T20:21:28+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "hb25-ols-v1",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    22301.16,
+    7051.85,
+    13535.14,
+    9636.0,
+    14967.0
+   ],
+   "fold_penalty": [
+    393.8400000000001,
+    232.15,
+    224.86,
+    100.0,
+    50.0
+   ],
+   "fold_dd": [
+    1611.0,
+    9572.15,
+    4624.0,
+    4173.0,
+    2666.0
+   ],
+   "fold_volume": [
+    101012,
+    92310,
+    93208,
+    84084,
+    79652
+   ],
+   "fold_end_inventory": [
+    -100,
+    100,
+    -100,
+    32,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 67491.15,
+   "penalty": 1000.85,
+   "outcome_sha256": "62f659379713c35769cf622c948e926d894350aa9e4e852cfa71f21a8dc0f217"
+  },
+  {
+   "run": "20261107T202128294173Z-35f0d29c0168",
+   "candidate": "r2-20261107-193000z-information-first-tsl0-vol21-inc",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_vol21_inc.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r8",
+   "hyp_created_utc": "2026-11-07T20:21:27.727429+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T20:21:27.873376+00:00",
+   "run_created_utc": "2026-11-07T20:21:28.294292+00:00",
+   "git_head": "7b3eb6d320dab12416eaf7f1a849387a7bcc800a",
+   "git_head_commit_utc": "2026-11-07T20:21:28+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "hb25-ols-v1",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    19768.16,
+    -12380.17,
+    2946.0,
+    11663.0,
+    17556.0
+   ],
+   "fold_penalty": [
+    393.8400000000001,
+    146.17,
+    100.0,
+    100.0,
+    50.0
+   ],
+   "fold_dd": [
+    2332.0,
+    24743.17,
+    7014.0,
+    3774.0,
+    2615.0
+   ],
+   "fold_volume": [
+    112110,
+    127558,
+    110016,
+    93782,
+    87292
+   ],
+   "fold_end_inventory": [
+    100,
+    100,
+    -100,
+    32,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 39552.99,
+   "penalty": 790.01,
+   "outcome_sha256": "1e4bb113930f13e2d86a8614fbef82a28bb73296baa4a785bdb7e8d0600976cc"
+  },
+  {
+   "run": "20261107T202913430924Z-283e0ac760ad",
+   "candidate": "r2-20261107-193000z-information-first-tsl0-e2",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_e2.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r9",
+   "hyp_created_utc": "2026-11-07T20:29:12.686788+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T20:29:12.809692+00:00",
+   "run_created_utc": "2026-11-07T20:29:13.431064+00:00",
+   "git_head": "427f2684859ae8dce0efb20eaca789e8afd1eeab",
+   "git_head_commit_utc": "2026-11-07T20:29:13+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "hb25-ols-v1",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    19707.0,
+    -2158.0,
+    7534.87,
+    13454.0,
+    15883.0
+   ],
+   "fold_penalty": [
+    150.0,
+    200.0,
+    245.13,
+    100.0,
+    50.0
+   ],
+   "fold_dd": [
+    1884.0,
+    13190.0,
+    5286.0,
+    2165.0,
+    3284.0
+   ],
+   "fold_volume": [
+    89358,
+    98086,
+    87550,
+    79671,
+    75718
+   ],
+   "fold_end_inventory": [
+    100,
+    100,
+    -100,
+    93,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 54420.87,
+   "penalty": 745.13,
+   "outcome_sha256": "82539fda112ce9fd4500bcbfacd56c03eabf5f8e0f78218e5b98186e299ad226"
+  },
+  {
+   "run": "20261107T202913449699Z-f4362ab1a83e",
+   "candidate": "r2-20261107-193000z-information-first-tsl0-e2-vol21",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_e2_vol21.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r9",
+   "hyp_created_utc": "2026-11-07T20:29:12.686788+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T20:29:13.062978+00:00",
+   "run_created_utc": "2026-11-07T20:29:13.449891+00:00",
+   "git_head": "427f2684859ae8dce0efb20eaca789e8afd1eeab",
+   "git_head_commit_utc": "2026-11-07T20:29:13+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "hb25-ols-v1",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    20973.0,
+    21196.0,
+    13021.0,
+    12938.0,
+    15014.0
+   ],
+   "fold_penalty": [
+    150.0,
+    150.0,
+    50.0,
+    0.0,
+    0.0
+   ],
+   "fold_dd": [
+    1431.0,
+    3180.0,
+    4916.0,
+    2795.0,
+    3262.0
+   ],
+   "fold_volume": [
+    80679,
+    71964,
+    73684,
+    71267,
+    69996
+   ],
+   "fold_end_inventory": [
+    -99,
+    100,
+    -100,
+    93,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 83142.0,
+   "penalty": 350.0,
+   "outcome_sha256": "c8c43b56355e2f3888a50d87ee72b621d4143ea731bfbe47624c6eb85f9c16ac"
+  },
+  {
+   "run": "20261107T202913449788Z-8c457a36963d",
+   "candidate": "r2-20261107-193000z-information-first-tsl0-e2-vol21s1",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_e2_vol21s1.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r9",
+   "hyp_created_utc": "2026-11-07T20:29:12.686788+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T20:29:12.946700+00:00",
+   "run_created_utc": "2026-11-07T20:29:13.449941+00:00",
+   "git_head": "427f2684859ae8dce0efb20eaca789e8afd1eeab",
+   "git_head_commit_utc": "2026-11-07T20:29:13+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "hb25-ols-v1",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    20225.0,
+    9431.0,
+    11015.0,
+    12946.0,
+    15040.0
+   ],
+   "fold_penalty": [
+    150.0,
+    150.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fold_dd": [
+    1549.0,
+    6279.0,
+    4498.0,
+    2655.0,
+    3236.0
+   ],
+   "fold_volume": [
+    84844,
+    81156,
+    79348,
+    71807,
+    70072
+   ],
+   "fold_end_inventory": [
+    -100,
+    100,
+    -100,
+    93,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 68657.0,
+   "penalty": 300.0,
+   "outcome_sha256": "cdf2aa4e90e5a6b9960ab7602cb4f1d995191fa82a7adc13b5427be012f1c3c0"
+  },
+  {
+   "run": "20261107T203153574355Z-022cc5b6d2f3",
+   "candidate": "r2-20261107-193000z-information-first-e2-10",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_e2_10.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r10",
+   "hyp_created_utc": "2026-11-07T20:31:52.742702+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T20:31:52.877458+00:00",
+   "run_created_utc": "2026-11-07T20:31:53.574637+00:00",
+   "git_head": "c2e2fd2c9c7e4a3aba14e011af182362be72aaed",
+   "git_head_commit_utc": "2026-11-07T20:31:53+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "xhigh"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "hb25-ols-v1",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    19943.0,
+    -9111.24,
+    4487.87,
+    15009.0,
+    18168.0
+   ],
+   "fold_penalty": [
+    200.0,
+    365.24000000000007,
+    245.13,
+    100.0,
+    100.0
+   ],
+   "fold_dd": [
+    1908.0,
+    18791.239999999998,
+    5611.0,
+    2300.0,
+    2974.0
+   ],
+   "fold_volume": [
+    94892,
+    113716,
+    97644,
+    84527,
+    80172
+   ],
+   "fold_end_inventory": [
+    100,
+    100,
+    -100,
+    93,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 48496.63,
+   "penalty": 1010.37,
+   "outcome_sha256": "0f53522bcbb1fde52130c491749b2d52e946d5a5fda15cfdb37148decb7d061d"
+  },
+  {
+   "run": "20261107T203153591851Z-d4a9dd8c5bf4",
+   "candidate": "r2-20261107-193000z-information-first-e2-20",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_e2_20.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r10",
+   "hyp_created_utc": "2026-11-07T20:31:52.742702+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T20:31:53.017954+00:00",
+   "run_created_utc": "2026-11-07T20:31:53.592018+00:00",
+   "git_head": "c2e2fd2c9c7e4a3aba14e011af182362be72aaed",
+   "git_head_commit_utc": "2026-11-07T20:31:53+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "xhigh"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "hb25-ols-v1",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    20504.0,
+    -833.0799999999999,
+    8968.87,
+    12745.0,
+    13849.0
+   ],
+   "fold_penalty": [
+    150.0,
+    208.07999999999998,
+    245.13,
+    100.0,
+    50.0
+   ],
+   "fold_dd": [
+    1800.0,
+    12788.08,
+    3829.0,
+    2865.0,
+    3627.0
+   ],
+   "fold_volume": [
+    86740,
+    91570,
+    84146,
+    78787,
+    73766
+   ],
+   "fold_end_inventory": [
+    100,
+    100,
+    -100,
+    93,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 55233.79,
+   "penalty": 753.21,
+   "outcome_sha256": "4831b3c2815e86a1b6909998e243e86911e71a0164ba38516d5a7e03ccb64adc"
+  },
+  {
+   "run": "20261107T203153598964Z-69663c116eac",
+   "candidate": "r2-20261107-193000z-information-first-hb5-e2",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb5_e2.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r10",
+   "hyp_created_utc": "2026-11-07T20:31:52.742702+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T20:31:53.144365+00:00",
+   "run_created_utc": "2026-11-07T20:31:53.599088+00:00",
+   "git_head": "c2e2fd2c9c7e4a3aba14e011af182362be72aaed",
+   "git_head_commit_utc": "2026-11-07T20:31:53+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "xhigh"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "hb25-ols-v1",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    21248.0,
+    -22214.83,
+    -1627.0,
+    15477.0,
+    17799.0
+   ],
+   "fold_penalty": [
+    350.00000000000006,
+    219.82999999999998,
+    0.0,
+    0.0,
+    50.0
+   ],
+   "fold_dd": [
+    2508.0,
+    31977.0,
+    9192.0,
+    2358.0,
+    3138.0
+   ],
+   "fold_volume": [
+    85572,
+    87170,
+    77126,
+    76967,
+    72914
+   ],
+   "fold_end_inventory": [
+    100,
+    100,
+    -100,
+    19,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 30682.17,
+   "penalty": 619.83,
+   "outcome_sha256": "7bfbee0559b32e7d4a9e502aece100e6743ef3af0f226b0987a4c569bcca44cf"
+  },
+  {
+   "run": "20261107T203153618504Z-e8bc1853f0eb",
+   "candidate": "r2-20261107-193000z-information-first-trend80",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_trend80.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r10",
+   "hyp_created_utc": "2026-11-07T20:31:52.742702+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T20:31:53.264990+00:00",
+   "run_created_utc": "2026-11-07T20:31:53.618672+00:00",
+   "git_head": "c2e2fd2c9c7e4a3aba14e011af182362be72aaed",
+   "git_head_commit_utc": "2026-11-07T20:31:53+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "xhigh"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "hb25-ols-v1",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    20240.16,
+    5054.0,
+    9643.87,
+    9264.0,
+    14426.0
+   ],
+   "fold_penalty": [
+    343.8400000000001,
+    199.99999999999997,
+    295.13,
+    0.0,
+    100.0
+   ],
+   "fold_dd": [
+    1555.0,
+    10034.0,
+    4599.0,
+    3911.0,
+    2690.0
+   ],
+   "fold_volume": [
+    95567,
+    104134,
+    95070,
+    86578,
+    76890
+   ],
+   "fold_end_inventory": [
+    -99,
+    100,
+    -100,
+    32,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 58628.03,
+   "penalty": 938.97,
+   "outcome_sha256": "8baccce67c1b09cb8e92d2a0d8c559b81fa46120e400604f3762906c5592a558"
+  },
+  {
+   "run": "20261107T203420218950Z-f2a5f31afd7b",
+   "candidate": "r2-20261107-193000z-information-first-tsl0-e2",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_e2.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r9",
+   "hyp_created_utc": "2026-11-07T20:29:12.686788+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T20:29:12.809692+00:00",
+   "run_created_utc": "2026-11-07T20:34:20.219064+00:00",
+   "git_head": "2fd131d9146665c7c02b24c2afbcc97023083190",
+   "git_head_commit_utc": "2026-11-07T20:34:20+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "xhigh"
+   },
+   "protocol": "purged-kfold-v1",
+   "fit": "hb25-ols-v1",
+   "plan_sha256": "9e2cafb1f8b878210d5b591dedb66468aa47125d9560c4ae7000d157f893b8dc",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    26582.58,
+    15273.0,
+    11672.29,
+    7460.0,
+    17675.0
+   ],
+   "fold_penalty": [
+    183.42000000000002,
+    150.0,
+    421.71000000000004,
+    100.0,
+    200.00000000000003
+   ],
+   "fold_dd": [
+    1549.0,
+    1647.0,
+    14441.61,
+    6632.0,
+    3402.0
+   ],
+   "fold_volume": [
+    157678,
+    135048,
+    155709,
+    140776,
+    126006
+   ],
+   "fold_end_inventory": [
+    100,
+    -100,
+    79,
+    -100,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 78662.87,
+   "penalty": 1055.13,
+   "outcome_sha256": "408fce105dc57ed96638d057df3b2bd79deb64eea1648141b4a9e189ac769b95"
+  },
+  {
+   "run": "20261107T203420219138Z-8a64a5153a93",
+   "candidate": "r2-20261107-193000z-information-first-tsl0-e2-vol21",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_e2_vol21.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r9",
+   "hyp_created_utc": "2026-11-07T20:29:12.686788+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T20:29:13.062978+00:00",
+   "run_created_utc": "2026-11-07T20:34:20.219231+00:00",
+   "git_head": "2fd131d9146665c7c02b24c2afbcc97023083190",
+   "git_head_commit_utc": "2026-11-07T20:34:20+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "xhigh"
+   },
+   "protocol": "purged-kfold-v1",
+   "fit": "hb25-ols-v1",
+   "plan_sha256": "9e2cafb1f8b878210d5b591dedb66468aa47125d9560c4ae7000d157f893b8dc",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    32266.58,
+    14453.0,
+    45059.9,
+    9981.0,
+    16870.0
+   ],
+   "fold_penalty": [
+    183.42000000000002,
+    150.0,
+    262.1,
+    149.99999999999997,
+    50.0
+   ],
+   "fold_dd": [
+    1316.0,
+    2245.0,
+    2493.0,
+    6207.0,
+    3599.0
+   ],
+   "fold_volume": [
+    132556,
+    122676,
+    123602,
+    120686,
+    113276
+   ],
+   "fold_end_inventory": [
+    100,
+    -100,
+    100,
+    -100,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 118630.48,
+   "penalty": 795.52,
+   "outcome_sha256": "984e5180bc325f374cde42e2b859e01ef290d56245b93c3a00b72dbebcd6faf9"
+  },
+  {
+   "run": "20261107T203420243873Z-54d732f88709",
+   "candidate": "r2-20261107-193000z-information-first-tsl0-noimp",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_noimp.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r11",
+   "hyp_created_utc": "2026-11-07T20:34:19.806748+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T20:34:19.927213+00:00",
+   "run_created_utc": "2026-11-07T20:34:20.244037+00:00",
+   "git_head": "2fd131d9146665c7c02b24c2afbcc97023083190",
+   "git_head_commit_utc": "2026-11-07T20:34:20+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "xhigh"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "hb25-ols-v1",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    15776.66,
+    -11607.17,
+    11673.0,
+    19642.92,
+    21039.0
+   ],
+   "fold_penalty": [
+    341.3400000000001,
+    296.16999999999996,
+    0.0,
+    265.08000000000004,
+    0.0
+   ],
+   "fold_dd": [
+    3370.0,
+    23150.17,
+    4959.0,
+    2588.0,
+    2576.0
+   ],
+   "fold_volume": [
+    111600,
+    133282,
+    111478,
+    95016,
+    86896
+   ],
+   "fold_end_inventory": [
+    100,
+    100,
+    -100,
+    32,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 56524.41,
+   "penalty": 902.59,
+   "outcome_sha256": "48a92482147867a353056c090f4701bfda85b2b1b1fdbdc8380791e6a10e3c1b"
+  },
+  {
+   "run": "20261107T203420278396Z-1ad9f4ac86ea",
+   "candidate": "r2-20261107-193000z-information-first-tsl0-vol21",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_vol21.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r6",
+   "hyp_created_utc": "2026-11-07T20:09:14.397954+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T20:09:14.520727+00:00",
+   "run_created_utc": "2026-11-07T20:34:20.278565+00:00",
+   "git_head": "2fd131d9146665c7c02b24c2afbcc97023083190",
+   "git_head_commit_utc": "2026-11-07T20:34:20+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "xhigh"
+   },
+   "protocol": "purged-kfold-v1",
+   "fit": "hb25-ols-v1",
+   "plan_sha256": "9e2cafb1f8b878210d5b591dedb66468aa47125d9560c4ae7000d157f893b8dc",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    29526.58,
+    22772.18,
+    32629.66,
+    15219.88,
+    22054.0
+   ],
+   "fold_penalty": [
+    183.42000000000002,
+    381.82,
+    291.34000000000003,
+    433.12000000000006,
+    50.0
+   ],
+   "fold_dd": [
+    1896.0,
+    1538.0,
+    7135.000000000004,
+    6125.12,
+    2783.0
+   ],
+   "fold_volume": [
+    160258,
+    145256,
+    157459,
+    145902,
+    132642
+   ],
+   "fold_end_inventory": [
+    100,
+    -100,
+    87,
+    -100,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 122202.3,
+   "penalty": 1339.7,
+   "outcome_sha256": "df2d5e042c6086817f005aedd7e90295fc2828aa1fb863015745e4349b159e0f"
+  },
+  {
+   "run": "20261107T203420287788Z-d80db8b68069",
+   "candidate": "r2-20261107-193000z-information-first-hb5-tsl0",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/hb5_tsl0.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r2",
+   "hyp_created_utc": "2026-11-07T19:56:20.540165+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T19:56:20.671939+00:00",
+   "run_created_utc": "2026-11-07T20:34:20.287947+00:00",
+   "git_head": "2fd131d9146665c7c02b24c2afbcc97023083190",
+   "git_head_commit_utc": "2026-11-07T20:34:20+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "xhigh"
+   },
+   "protocol": "purged-kfold-v1",
+   "fit": "hb25-ols-v1",
+   "plan_sha256": "9e2cafb1f8b878210d5b591dedb66468aa47125d9560c4ae7000d157f893b8dc",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    13974.58,
+    25009.18,
+    3401.1800000000003,
+    6686.12,
+    26048.0
+   ],
+   "fold_penalty": [
+    333.42,
+    381.82,
+    549.8199999999999,
+    413.88,
+    50.0
+   ],
+   "fold_dd": [
+    6538.0,
+    1359.0,
+    25413.48,
+    8459.880000000001,
+    2588.0
+   ],
+   "fold_volume": [
+    204444,
+    161668,
+    215801,
+    175520,
+    149066
+   ],
+   "fold_end_inventory": [
+    100,
+    -100,
+    -89,
+    -100,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 75119.06,
+   "penalty": 1728.94,
+   "outcome_sha256": "26bcb4412eed8d00471ee62166a440ed17742baa24e921e28b5ab6d7ab4e900d"
+  },
+  {
+   "run": "20261107T203420301136Z-ee5998f6c1be",
+   "candidate": "r2-20261107-193000z-information-first-hb5-fixed",
+   "strategy": "strategies/hybrid_mm_hb5.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r1",
+   "hyp_created_utc": "2026-11-07T19:31:59.871435+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T19:31:59.988786+00:00",
+   "run_created_utc": "2026-11-07T20:34:20.301296+00:00",
+   "git_head": "2fd131d9146665c7c02b24c2afbcc97023083190",
+   "git_head_commit_utc": "2026-11-07T20:34:20+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "xhigh"
+   },
+   "protocol": "purged-kfold-v1",
+   "fit": "hb25-ols-v1",
+   "plan_sha256": "9e2cafb1f8b878210d5b591dedb66468aa47125d9560c4ae7000d157f893b8dc",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    5692.0599999999995,
+    31395.0,
+    -15931.0,
+    2749.0,
+    28894.0
+   ],
+   "fold_penalty": [
+    559.9400000000002,
+    100.0,
+    149.99999999999997,
+    99.99999999999999,
+    149.99999999999997
+   ],
+   "fold_dd": [
+    15297.52,
+    945.0,
+    42217.0,
+    16315.0,
+    2588.0
+   ],
+   "fold_volume": [
+    182484,
+    152464,
+    192257,
+    159738,
+    146512
+   ],
+   "fold_end_inventory": [
+    100,
+    -100,
+    -87,
+    -100,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 52799.06,
+   "penalty": 1059.94,
+   "outcome_sha256": "1aa9db546f62f7dbd7f4b760972ab8427cec8a9145a57b92f6a6829bfff12f1d"
+  },
+  {
+   "run": "20261107T203702487195Z-07a8e40ec06a",
+   "candidate": "r2-20261107-193000z-information-first-tsl0-noimp",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_noimp.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r11",
+   "hyp_created_utc": "2026-11-07T20:34:19.806748+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T20:34:19.927213+00:00",
+   "run_created_utc": "2026-11-07T20:37:02.487691+00:00",
+   "git_head": "b3ffc1c2b9e464857bd206e0c72f90942408cf8a",
+   "git_head_commit_utc": "2026-11-07T20:37:02+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "xhigh"
+   },
+   "protocol": "purged-kfold-v1",
+   "fit": "hb25-ols-v1",
+   "plan_sha256": "9e2cafb1f8b878210d5b591dedb66468aa47125d9560c4ae7000d157f893b8dc",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    17372.58,
+    27976.0,
+    4223.18,
+    23206.0,
+    26167.0
+   ],
+   "fold_penalty": [
+    233.42000000000004,
+    100.0,
+    549.82,
+    200.0,
+    0.0
+   ],
+   "fold_dd": [
+    4169.0,
+    627.0,
+    20177.48,
+    4545.0,
+    2578.0
+   ],
+   "fold_volume": [
+    199956,
+    158686,
+    208135,
+    171078,
+    147504
+   ],
+   "fold_end_inventory": [
+    100,
+    -100,
+    -89,
+    -100,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 98944.76,
+   "penalty": 1083.24,
+   "outcome_sha256": "bd56151342e4f09d94c7700bd6cfff0173ee0a2019f34afe6ae4a048e85e860e"
+  },
+  {
+   "run": "20261107T203702488759Z-2606e9e4d4b5",
+   "candidate": "r2-20261107-193000z-information-first-tsl0-noflip-hi",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_noflip_hi.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r12",
+   "hyp_created_utc": "2026-11-07T20:37:02.012359+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T20:37:02.139871+00:00",
+   "run_created_utc": "2026-11-07T20:37:02.488906+00:00",
+   "git_head": "b3ffc1c2b9e464857bd206e0c72f90942408cf8a",
+   "git_head_commit_utc": "2026-11-07T20:37:02+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "xhigh"
+   },
+   "protocol": "purged-kfold-v1",
+   "fit": "hb25-ols-v1",
+   "plan_sha256": "9e2cafb1f8b878210d5b591dedb66468aa47125d9560c4ae7000d157f893b8dc",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    21412.43,
+    26144.18,
+    16282.66,
+    10955.79,
+    24870.0
+   ],
+   "fold_penalty": [
+    350.57,
+    381.82,
+    591.3399999999999,
+    722.2099999999999,
+    100.0
+   ],
+   "fold_dd": [
+    4311.0,
+    1013.0,
+    15543.0,
+    5792.08,
+    2638.0
+   ],
+   "fold_volume": [
+    186452,
+    154914,
+    185852,
+    161238,
+    142118
+   ],
+   "fold_end_inventory": [
+    100,
+    -100,
+    -100,
+    -100,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 99665.06,
+   "penalty": 2145.94,
+   "outcome_sha256": "6d8135f764eea4e9487c7720e3d91864686e7690e3b9b6c5192d8a50d0403b17"
+  },
+  {
+   "run": "20261107T203702510241Z-f76ae8ee306f",
+   "candidate": "r2-20261107-193000z-information-first-tsl0-noflip-hi",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_noflip_hi.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r12",
+   "hyp_created_utc": "2026-11-07T20:37:02.012359+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T20:37:02.139871+00:00",
+   "run_created_utc": "2026-11-07T20:37:02.510354+00:00",
+   "git_head": "b3ffc1c2b9e464857bd206e0c72f90942408cf8a",
+   "git_head_commit_utc": "2026-11-07T20:37:02+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "xhigh"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "hb25-ols-v1",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    21027.16,
+    -6154.0,
+    6191.79,
+    10820.0,
+    17148.0
+   ],
+   "fold_penalty": [
+    343.8400000000001,
+    150.0,
+    572.21,
+    199.99999999999997,
+    50.0
+   ],
+   "fold_dd": [
+    1757.0,
+    17652.0,
+    5812.08,
+    3901.0,
+    2615.0
+   ],
+   "fold_volume": [
+    106952,
+    112076,
+    102180,
+    89694,
+    84364
+   ],
+   "fold_end_inventory": [
+    0,
+    100,
+    -100,
+    32,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 49032.95,
+   "penalty": 1316.05,
+   "outcome_sha256": "7d6705bac2c1ec24ea97f95a6ca013ff4408c5fe7de64c5cfccf4e3bb05bf7c4"
+  },
+  {
+   "run": "20261107T203857191109Z-b9b484338227",
+   "candidate": "r2-20261107-193000z-information-first-tsl0-noimp-noflip",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_noimp_noflip.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r13",
+   "hyp_created_utc": "2026-11-07T20:38:56.780811+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T20:38:56.926137+00:00",
+   "run_created_utc": "2026-11-07T20:38:57.191225+00:00",
+   "git_head": "e951a28bebab5016377ffcad035e7dd9a59a1000",
+   "git_head_commit_utc": "2026-11-07T20:38:57+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "purged-kfold-v1",
+   "fit": "hb25-ols-v1",
+   "plan_sha256": "9e2cafb1f8b878210d5b591dedb66468aa47125d9560c4ae7000d157f893b8dc",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    22065.43,
+    27420.0,
+    17349.66,
+    31267.75,
+    26318.0
+   ],
+   "fold_penalty": [
+    400.57,
+    100.0,
+    341.34000000000003,
+    277.25,
+    0.0
+   ],
+   "fold_dd": [
+    2605.1499999999996,
+    619.0,
+    9585.0,
+    3349.0,
+    2680.0
+   ],
+   "fold_volume": [
+    181786,
+    151678,
+    180036,
+    153726,
+    140862
+   ],
+   "fold_end_inventory": [
+    100,
+    -100,
+    -100,
+    -100,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 124420.84,
+   "penalty": 1119.16,
+   "outcome_sha256": "bbda6b97317e781dfb68749b84ac6725621a56e8328224cabb175a74ac269c5f"
+  },
+  {
+   "run": "20261107T203857195521Z-9384d1d9921f",
+   "candidate": "r2-20261107-193000z-information-first-tsl0-noimp-noflip",
+   "strategy": "experiments/r2-20261107-193000z-information-first/variants/tsl0_noimp_noflip.py",
+   "params": {},
+   "hypothesis_revision": "r2-20261107-193000z-information-first-r13",
+   "hyp_created_utc": "2026-11-07T20:38:56.780811+00:00",
+   "criterion_snapshot_matches_registry": true,
+   "candidate_created_utc": "2026-11-07T20:38:56.926137+00:00",
+   "run_created_utc": "2026-11-07T20:38:57.195852+00:00",
+   "git_head": "e951a28bebab5016377ffcad035e7dd9a59a1000",
+   "git_head_commit_utc": "2026-11-07T20:38:57+00:00",
+   "git_tracked_changes_empty": true,
+   "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+   },
+   "protocol": "expanding-walk-forward-v1",
+   "fit": "hb25-ols-v1",
+   "plan_sha256": "4f4e3444d667837371ffaffe705b95c2d10567416d9eab3d49918e7f75f7e422",
+   "folds_n": 5,
+   "status_exit": 0,
+   "fold_pnl": [
+    12664.66,
+    661.79,
+    15569.98,
+    19755.92,
+    20508.0
+   ],
+   "fold_penalty": [
+    291.34000000000003,
+    125.21,
+    315.02,
+    265.08000000000004,
+    0.0
+   ],
+   "fold_dd": [
+    2089.0,
+    13540.21,
+    3137.0,
+    2690.0,
+    2576.0
+   ],
+   "fold_volume": [
+    104816,
+    109006,
+    98492,
+    90192,
+    84406
+   ],
+   "fold_end_inventory": [
+    0,
+    100,
+    -100,
+    32,
+    100
+   ],
+   "fold_inv_q50": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "total": 69160.35,
+   "penalty": 996.65,
+   "outcome_sha256": "56715ea83cd8eb35b4e0755812ddf7d2b05ae367ee72641f91ea72beee4065a6"
+  }
+ ]
+}

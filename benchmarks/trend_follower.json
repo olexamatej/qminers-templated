@@ -1,0 +1,143 @@
+{
+  "recorded_at_utc": "2026-11-07T12:48:11.509879+00:00",
+  "python": "3.13.6",
+  "architecture": "x86_64",
+  "build_command": "uv run --extra native python build_native.py",
+  "benchmark_command": "uv run python benchmark_backtest.py --strategy strategies/trend_follower.py --backtest data/round1.csv --repeats 3 --trace",
+  "strategy": {
+    "path": "strategies/trend_follower.py",
+    "sha256": "193b6269b1e7a9616557935f8a8307a4d9d32dc84ae75522bf2e1a6e7788f434"
+  },
+  "config": {
+    "public_depth": 20,
+    "order_accept_delay_ms": 5,
+    "max_position": 100,
+    "max_potential_position": 1000,
+    "position_breach_penalty_per_second": 10000,
+    "event_logs": false,
+    "progress": false
+  },
+  "cases": [
+    {
+      "dataset": {
+        "path": "data/round1.csv",
+        "sha256": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+        "bytes": 161219988,
+        "events": 4411336
+      },
+      "measurements": {
+        "timings": {
+          "python": [
+            20.36886841058731,
+            19.207032822072506,
+            18.922928595915437
+          ],
+          "native": [
+            3.4576102970167994,
+            3.3505270797759295,
+            3.4275837717577815
+          ]
+        },
+        "wall_timings": {
+          "python": [
+            20.48459046985954,
+            19.30473876092583,
+            19.022526126354933
+          ],
+          "native": [
+            3.5577683355659246,
+            3.4464827543124557,
+            3.524471106007695
+          ]
+        },
+        "speedup": 5.477343459567485,
+        "replay_speedup": 5.603665468465702,
+        "identical_results": true
+      },
+      "conservative_total_speedup": 5.346757948288128
+    },
+    {
+      "dataset": {
+        "path": "sample_v2.csv",
+        "sha256": "dd4e00e281abe50c9a19e16c147ccbc0b5b69835fee567f00136402ef1e01d08",
+        "bytes": 72508697,
+        "events": 2000000
+      },
+      "measurements": {
+        "timings": {
+          "python": [
+            9.208812301047146,
+            9.079822448082268,
+            9.104959917254746
+          ],
+          "native": [
+            1.6640982991084456,
+            1.6111218882724643,
+            1.502416574396193
+          ]
+        },
+        "wall_timings": {
+          "python": [
+            9.313405099324882,
+            9.176843187771738,
+            9.209201426245272
+          ],
+          "native": [
+            1.7631355579942465,
+            1.7134692631661892,
+            1.5940236831083894
+          ]
+        },
+        "speedup": 5.374593886340448,
+        "replay_speedup": 5.651316628202226,
+        "identical_results": true
+      },
+      "conservative_total_speedup": 5.20484267143439
+    }
+  ],
+  "equivalence": {
+    "dataset": {
+      "path": "sample_v2.csv",
+      "sha256": "dd4e00e281abe50c9a19e16c147ccbc0b5b69835fee567f00136402ef1e01d08",
+      "bytes": 72508697,
+      "events": 2000000
+    },
+    "complete_public_private_trade_trace_sha256": "d19f7ee8e5c1ffe9cb113586865dd83ff2c59ed9a3cc1f2ac38f327c2af45c42",
+    "complete_pnl_curve_sha256": "9a7d8aa45cf57efaeda98d962fddeb139bc4a604c312712c82b178e729b2c73f",
+    "identical_result_fields": true,
+    "identical_complete_pnl_curve": true,
+    "native_fused_feed_exercised": true,
+    "measured_events": 2000000,
+    "last_event_us": 5749896405,
+    "result": {
+      "fills": 618,
+      "traded_volume": 618,
+      "inventory": 0,
+      "cash": -531.0,
+      "mark_price": 10003.0,
+      "breach_penalty": 0.0,
+      "pnl": -531.0,
+      "pnl_se": 44.07144907444302,
+      "abs_inventory_q50": 0,
+      "abs_inventory_q68": 0,
+      "abs_inventory_q95": 0,
+      "abs_inventory_q997": 1
+    }
+  },
+  "tests": {
+    "count": 112,
+    "native_backend_active": true,
+    "passed": true
+  },
+  "accelerator_source_sha256": {
+    "build_native.py": "01fa2f86481104b8adc68fd6ea3ebebb8692a73388c37527e5740011342c1dca",
+    "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+    "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+    "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+    "simulator/_models_native.pxd": "3f31d27a5304bf2e83c48e41376ccede014c7c7273e180b2998d048508d100aa",
+    "simulator/_engine_native.pxd": "524c7b522cf3689102997ba358b81210df1c58cccacd25cc2a40d53bfc061cbf",
+    "simulator/_strategy_native.pyx": "8b7513fc82d17d6175853e4a8431fe7f74dc7def85e05ce56630d6b57e04c3e6",
+    "simulator/_trend_native.pyx": "27e255e81c360be22eddbf877508c9b2c0958e9a48ebbc31bd1c08e22ee5272f",
+    "simulator/_engine_native_helpers.pxi": "f343bc86b2b1861be1484033a422cb71ab7f1ea6263275c558a05c9b4fec64f8"
+  }
+}

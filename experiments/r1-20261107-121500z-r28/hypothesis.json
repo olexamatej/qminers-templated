@@ -1,0 +1,7 @@
+{
+  "id": "r1-20261107-121500z-r28",
+  "revision": 1,
+  "claim": "Výsledek nezávisí jen na velké směrové expozici.",
+  "rationale": "Round 1 campaign R28: Limit rizika. Mechanism and dependencies: T18, T20. Prior sample conclusions are not transferred.",
+  "success_criterion": "Předem dané 2 cap hodnoty uvnitř penalty-free pásma, delta PnL/propad/pozice. Trading: penalty=0, declared cap <=20 except explicit size/risk experiment; train PnL delta >0 versus corresponding baseline and no-trade for promotion, runtime <=900 s. Analytical: disclose all horizons/blocks and missingness; no trading PnL claim."
+}

@@ -1,0 +1,32 @@
+{
+  "name": "jk2-fk07",
+  "exit_code": 0,
+  "runtime_seconds": 30.880377185996622,
+  "strategy_sha256": "7f2cc8fc50185f37f1499cd78edeaf218e0e8684aeff69a522def418207dd70b",
+  "finished_utc": "2026-11-07T22:53:58.733661+00:00",
+  "result": {
+    "fills": 12511,
+    "traded_volume": 1436838,
+    "inventory": -24,
+    "cash": 605831.0,
+    "mark_price": 9690.0,
+    "breach_penalty": 1480.0999999999992,
+    "pnl": 371790.9,
+    "pnl_se": 26241.139813592115,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 100
+  },
+  "progress_tail": [
+    {
+      "kind": "progress",
+      "done": 2193064,
+      "total": 2193064,
+      "percent": 100.0,
+      "events_per_s": 71316,
+      "elapsed_s": 30.8,
+      "eta_s": 0.0
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "attribution": {
+    "member": "olexamatej",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "medium"
+  },
+  "conclusion": "comment",
+  "created_utc": "2026-11-07T15:45:42.438483+00:00",
+  "run": "20261107T154314605361Z-c95b05f915e8",
+  "text": "Completed native validation; PnL 382.0, penalty 0.0, fills 1452, volume 1452, exact inventory min/max -3/3 derived from full own-fill ledger including initial zero; sampled drawdown 11.0. Matched no-trade baseline 20261107T153708407076Z-e271ab9c466a; no tuning on validation. Archive research alternative; no signal-attribution or robustness claim."
+}

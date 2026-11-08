@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "data": {
+    "schema_version": 1,
+    "path": "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/experiments/r1-20261107-133000z-plans-evaluation/technical/final-verifier/synthetic.csv",
+    "origin": "deterministic generated engineering fixture; verify_finalization.py",
+    "round": "playground",
+    "archive_sha256": null,
+    "csv_sha256": "e113799c614d9fd5191259e61d4ba65d1c625474bec6d552a5a2ac4c570b8867",
+    "row_count": 2435,
+    "first_us": 0,
+    "last_us": 2000000,
+    "units": "microseconds",
+    "access": "synthetic, fully known"
+  },
+  "endpoint": "isolated prefix inclusive E; standard engine EOF pending drain",
+  "windows": {
+    "train": {
+      "start_us": 0,
+      "end_us": 799999,
+      "reserved": false
+    },
+    "validation1": {
+      "start_us": 800000,
+      "end_us": 1199999,
+      "reserved": false
+    },
+    "validation2": {
+      "start_us": 1200000,
+      "end_us": 1599999,
+      "reserved": false
+    },
+    "final": {
+      "start_us": 1600000,
+      "end_us": 2000000,
+      "reserved": true
+    }
+  },
+  "trial_budget": {
+    "alpha": 1.0,
+    "fits_per_family": 1
+  }
+}

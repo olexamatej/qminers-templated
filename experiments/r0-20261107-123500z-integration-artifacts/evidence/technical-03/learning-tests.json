@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/home/lufy/hackathons/qminers/qminers-templated/.venv/bin/python",
+    "-m",
+    "unittest",
+    "finalization_tools.test_learning",
+    "-v"
+  ],
+  "exit_code": 0,
+  "runtime_s": 0.20925107039511204
+}

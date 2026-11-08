@@ -1,0 +1,739 @@
+{
+  "runs": [
+    {
+      "run": "diagnostics/20261107T134247-3135e16878",
+      "source_sha256": "94b3e6662c850f61c7d55e001550a8d5c5e25e67fe25e9a5fa9188022371aa93",
+      "metrics": {
+        "fills": 1280,
+        "traded_volume": 1280,
+        "inventory": -58,
+        "cash": 581403.0,
+        "mark_price": 10011.0,
+        "breach_penalty": 0.0,
+        "pnl": 765.0,
+        "pnl_se": 1025.266853263743,
+        "abs_inventory_q50": 45,
+        "abs_inventory_q68": 50,
+        "abs_inventory_q95": 58,
+        "abs_inventory_q997": 63,
+        "runtime_s": 20.868793342262506,
+        "sampled_max_drawdown": 690.0,
+        "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+        "sample_intervals_s": [
+          0.988284,
+          1.0
+        ]
+      },
+      "diagnostics": {
+        "matches": {
+          "maker": 1280
+        },
+        "volume": {
+          "maker": 1280
+        },
+        "lifecycle": {
+          "accepted": 1484,
+          "filled": 1280,
+          "canceled": 202,
+          "rejected": 1
+        },
+        "user_operations": {
+          "add_sent": 1484,
+          "add": 1484,
+          "cancel_sent": 203,
+          "cancel": 202,
+          "cancel_failed": 1
+        },
+        "fill_wait_us": [],
+        "markouts": [
+          {
+            "horizon_us": 5000,
+            "reference": "public midpoint diagnostic, per match unweighted",
+            "covered": 1278,
+            "total": 1280,
+            "censored": 2,
+            "mean_ticks": 0.3423317683881064,
+            "max_observation_delay_us": 21572
+          },
+          {
+            "horizon_us": 50000,
+            "reference": "public midpoint diagnostic, per match unweighted",
+            "covered": 1280,
+            "total": 1280,
+            "censored": 0,
+            "mean_ticks": 0.271484375,
+            "max_observation_delay_us": 23198
+          },
+          {
+            "horizon_us": 250000,
+            "reference": "public midpoint diagnostic, per match unweighted",
+            "covered": 1280,
+            "total": 1280,
+            "censored": 0,
+            "mean_ticks": 0.21484375,
+            "max_observation_delay_us": 17755
+          }
+        ],
+        "endpoint_requested_us": 599999999,
+        "last_logged_internal_us": 599996945,
+        "eof_matches": 0,
+        "eof_volume": 0,
+        "actual_final_internal_us": "not observed; last_logged_internal_us is a lower bound",
+        "queue_ahead": "not implemented",
+        "executable_sweep_markout": "not implemented",
+        "eof_pnl_contribution": "not implemented; requires observer before drain"
+      },
+      "endpoint": {
+        "before_drain": {
+          "internal_us": 599996945,
+          "cash": 581403.0,
+          "inventory": -58,
+          "executable_sweep": -580638.0,
+          "penalty": 0.0,
+          "pnl": 765.0
+        },
+        "after_drain": {
+          "internal_us": 599996945,
+          "cash": 581403.0,
+          "inventory": -58,
+          "executable_sweep": -580638.0,
+          "penalty": 0.0,
+          "pnl": 765.0
+        },
+        "delta_pnl": 0.0,
+        "actual_final_internal_us": 599996945,
+        "official_cli_parity": true,
+        "observer_runtime_s": 3.5624421779066324
+      }
+    },
+    {
+      "run": "diagnostics/20261107T134320-a7832d8f01",
+      "source_sha256": "2a0502c723ec278fe17f1fce97f5fb9310574ac9c3326b226b7891be520c3b3a",
+      "metrics": {
+        "fills": 904,
+        "traded_volume": 904,
+        "inventory": 2,
+        "cash": -19708.0,
+        "mark_price": 10010.0,
+        "breach_penalty": 0.0,
+        "pnl": 312.0,
+        "pnl_se": 46.44401815888107,
+        "abs_inventory_q50": 1,
+        "abs_inventory_q68": 1,
+        "abs_inventory_q95": 3,
+        "abs_inventory_q997": 5,
+        "runtime_s": 20.778563486412168,
+        "sampled_max_drawdown": 18.0,
+        "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+        "sample_intervals_s": [
+          0.988284,
+          1.0
+        ]
+      },
+      "diagnostics": {
+        "matches": {
+          "maker": 904
+        },
+        "volume": {
+          "maker": 904
+        },
+        "lifecycle": {
+          "accepted": 1306,
+          "filled": 904,
+          "canceled": 400
+        },
+        "user_operations": {
+          "add_sent": 1306,
+          "add": 1306,
+          "cancel_sent": 400,
+          "cancel": 400
+        },
+        "fill_wait_us": [],
+        "markouts": [
+          {
+            "horizon_us": 5000,
+            "reference": "public midpoint diagnostic, per match unweighted",
+            "covered": 902,
+            "total": 904,
+            "censored": 2,
+            "mean_ticks": 0.4672949002217295,
+            "max_observation_delay_us": 20432
+          },
+          {
+            "horizon_us": 50000,
+            "reference": "public midpoint diagnostic, per match unweighted",
+            "covered": 904,
+            "total": 904,
+            "censored": 0,
+            "mean_ticks": 0.38716814159292035,
+            "max_observation_delay_us": 22599
+          },
+          {
+            "horizon_us": 250000,
+            "reference": "public midpoint diagnostic, per match unweighted",
+            "covered": 904,
+            "total": 904,
+            "censored": 0,
+            "mean_ticks": 0.33849557522123896,
+            "max_observation_delay_us": 19186
+          }
+        ],
+        "endpoint_requested_us": 599999999,
+        "last_logged_internal_us": 599996945,
+        "eof_matches": 0,
+        "eof_volume": 0,
+        "actual_final_internal_us": "not observed; last_logged_internal_us is a lower bound",
+        "queue_ahead": "not implemented",
+        "executable_sweep_markout": "not implemented",
+        "eof_pnl_contribution": "not implemented; requires observer before drain"
+      },
+      "endpoint": {
+        "before_drain": {
+          "internal_us": 599996945,
+          "cash": -19708.0,
+          "inventory": 2,
+          "executable_sweep": 20020.0,
+          "penalty": 0.0,
+          "pnl": 312.0
+        },
+        "after_drain": {
+          "internal_us": 599996945,
+          "cash": -19708.0,
+          "inventory": 2,
+          "executable_sweep": 20020.0,
+          "penalty": 0.0,
+          "pnl": 312.0
+        },
+        "delta_pnl": 0.0,
+        "actual_final_internal_us": 599996945,
+        "official_cli_parity": true,
+        "observer_runtime_s": 3.748164866119623
+      }
+    },
+    {
+      "run": "diagnostics/20261107T134353-489420c79a",
+      "source_sha256": "2f1e600dd5ce0a51d1f8649f907f824b0c45bad71ef90127a3935f7c19fd7362",
+      "metrics": {
+        "fills": 787,
+        "traded_volume": 787,
+        "inventory": 1,
+        "cash": -9794.0,
+        "mark_price": 10010.0,
+        "breach_penalty": 0.0,
+        "pnl": 216.0,
+        "pnl_se": 98.73390813385548,
+        "abs_inventory_q50": 2,
+        "abs_inventory_q68": 4,
+        "abs_inventory_q95": 7,
+        "abs_inventory_q997": 10,
+        "runtime_s": 19.590940488502383,
+        "sampled_max_drawdown": 55.0,
+        "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+        "sample_intervals_s": [
+          0.988284,
+          1.0
+        ]
+      },
+      "diagnostics": {
+        "matches": {
+          "maker": 787
+        },
+        "volume": {
+          "maker": 787
+        },
+        "lifecycle": {
+          "accepted": 1373,
+          "canceled": 584,
+          "filled": 787
+        },
+        "user_operations": {
+          "add_sent": 1373,
+          "add": 1373,
+          "cancel_sent": 584,
+          "cancel": 584
+        },
+        "fill_wait_us": [],
+        "markouts": [
+          {
+            "horizon_us": 5000,
+            "reference": "public midpoint diagnostic, per match unweighted",
+            "covered": 785,
+            "total": 787,
+            "censored": 2,
+            "mean_ticks": 0.47579617834394905,
+            "max_observation_delay_us": 20432
+          },
+          {
+            "horizon_us": 50000,
+            "reference": "public midpoint diagnostic, per match unweighted",
+            "covered": 787,
+            "total": 787,
+            "censored": 0,
+            "mean_ticks": 0.3926302414231258,
+            "max_observation_delay_us": 23198
+          },
+          {
+            "horizon_us": 250000,
+            "reference": "public midpoint diagnostic, per match unweighted",
+            "covered": 787,
+            "total": 787,
+            "censored": 0,
+            "mean_ticks": 0.35578144853875476,
+            "max_observation_delay_us": 17156
+          }
+        ],
+        "endpoint_requested_us": 599999999,
+        "last_logged_internal_us": 599996945,
+        "eof_matches": 0,
+        "eof_volume": 0,
+        "actual_final_internal_us": "not observed; last_logged_internal_us is a lower bound",
+        "queue_ahead": "not implemented",
+        "executable_sweep_markout": "not implemented",
+        "eof_pnl_contribution": "not implemented; requires observer before drain"
+      },
+      "endpoint": {
+        "before_drain": {
+          "internal_us": 599996945,
+          "cash": -9794.0,
+          "inventory": 1,
+          "executable_sweep": 10010.0,
+          "penalty": 0.0,
+          "pnl": 216.0
+        },
+        "after_drain": {
+          "internal_us": 599996945,
+          "cash": -9794.0,
+          "inventory": 1,
+          "executable_sweep": 10010.0,
+          "penalty": 0.0,
+          "pnl": 216.0
+        },
+        "delta_pnl": 0.0,
+        "actual_final_internal_us": 599996945,
+        "official_cli_parity": true,
+        "observer_runtime_s": 3.892380116507411
+      }
+    },
+    {
+      "run": "diagnostics/20261107T134425-9978691f62",
+      "source_sha256": "b61ef37ac768bb4a4e4e4cd2c51446f488b6faa7782c64a927ce891ecb8faec7",
+      "metrics": {
+        "fills": 1774,
+        "traded_volume": 1774,
+        "inventory": 8,
+        "cash": -79596.0,
+        "mark_price": 10010.0,
+        "breach_penalty": 0.0,
+        "pnl": 484.0,
+        "pnl_se": 230.7149568284376,
+        "abs_inventory_q50": 5,
+        "abs_inventory_q68": 8,
+        "abs_inventory_q95": 19,
+        "abs_inventory_q997": 25,
+        "runtime_s": 18.889132285490632,
+        "sampled_max_drawdown": 159.0,
+        "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+        "sample_intervals_s": [
+          0.988284,
+          1.0
+        ]
+      },
+      "diagnostics": {
+        "matches": {
+          "maker": 1774
+        },
+        "volume": {
+          "maker": 1774
+        },
+        "lifecycle": {
+          "accepted": 2701,
+          "canceled": 925,
+          "filled": 1774,
+          "rejected": 27
+        },
+        "user_operations": {
+          "add_sent": 2701,
+          "add": 2701,
+          "cancel_sent": 952,
+          "cancel": 925,
+          "cancel_failed": 27
+        },
+        "fill_wait_us": [],
+        "markouts": [
+          {
+            "horizon_us": 5000,
+            "reference": "public midpoint diagnostic, per match unweighted",
+            "covered": 1772,
+            "total": 1774,
+            "censored": 2,
+            "mean_ticks": 0.338882618510158,
+            "max_observation_delay_us": 21572
+          },
+          {
+            "horizon_us": 50000,
+            "reference": "public midpoint diagnostic, per match unweighted",
+            "covered": 1774,
+            "total": 1774,
+            "censored": 0,
+            "mean_ticks": 0.2976324689966178,
+            "max_observation_delay_us": 24127
+          },
+          {
+            "horizon_us": 250000,
+            "reference": "public midpoint diagnostic, per match unweighted",
+            "covered": 1774,
+            "total": 1774,
+            "censored": 0,
+            "mean_ticks": 0.23478015783540024,
+            "max_observation_delay_us": 29820
+          }
+        ],
+        "endpoint_requested_us": 599999999,
+        "last_logged_internal_us": 599996945,
+        "eof_matches": 0,
+        "eof_volume": 0,
+        "actual_final_internal_us": "not observed; last_logged_internal_us is a lower bound",
+        "queue_ahead": "not implemented",
+        "executable_sweep_markout": "not implemented",
+        "eof_pnl_contribution": "not implemented; requires observer before drain"
+      },
+      "endpoint": {
+        "before_drain": {
+          "internal_us": 599996945,
+          "cash": -79596.0,
+          "inventory": 8,
+          "executable_sweep": 80080.0,
+          "penalty": 0.0,
+          "pnl": 484.0
+        },
+        "after_drain": {
+          "internal_us": 599996945,
+          "cash": -79596.0,
+          "inventory": 8,
+          "executable_sweep": 80080.0,
+          "penalty": 0.0,
+          "pnl": 484.0
+        },
+        "delta_pnl": 0.0,
+        "actual_final_internal_us": 599996945,
+        "official_cli_parity": true,
+        "observer_runtime_s": 1.3386080143973231
+      }
+    },
+    {
+      "run": "diagnostics/20261107T134454-e7de9f3e60",
+      "source_sha256": "e748a7584d051d1c7eebce2497604c42967be0964e0699ef98459b4de84cfdfa",
+      "metrics": {
+        "fills": 684,
+        "traded_volume": 684,
+        "inventory": 4,
+        "cash": -39789.0,
+        "mark_price": 10010.0,
+        "breach_penalty": 0.0,
+        "pnl": 251.0,
+        "pnl_se": 55.221233374351705,
+        "abs_inventory_q50": 1,
+        "abs_inventory_q68": 2,
+        "abs_inventory_q95": 4,
+        "abs_inventory_q997": 5,
+        "runtime_s": 20.037937979213893,
+        "sampled_max_drawdown": 20.0,
+        "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+        "sample_intervals_s": [
+          0.988284,
+          1.0
+        ]
+      },
+      "diagnostics": {
+        "matches": {
+          "maker": 684
+        },
+        "volume": {
+          "maker": 684
+        },
+        "lifecycle": {
+          "accepted": 1114,
+          "canceled": 428,
+          "filled": 684
+        },
+        "user_operations": {
+          "add_sent": 1114,
+          "add": 1114,
+          "cancel_sent": 428,
+          "cancel": 428
+        },
+        "fill_wait_us": [],
+        "markouts": [
+          {
+            "horizon_us": 5000,
+            "reference": "public midpoint diagnostic, per match unweighted",
+            "covered": 682,
+            "total": 684,
+            "censored": 2,
+            "mean_ticks": 0.5153958944281525,
+            "max_observation_delay_us": 20432
+          },
+          {
+            "horizon_us": 50000,
+            "reference": "public midpoint diagnostic, per match unweighted",
+            "covered": 684,
+            "total": 684,
+            "censored": 0,
+            "mean_ticks": 0.42543859649122806,
+            "max_observation_delay_us": 24127
+          },
+          {
+            "horizon_us": 250000,
+            "reference": "public midpoint diagnostic, per match unweighted",
+            "covered": 684,
+            "total": 684,
+            "censored": 0,
+            "mean_ticks": 0.35964912280701755,
+            "max_observation_delay_us": 17156
+          }
+        ],
+        "endpoint_requested_us": 599999999,
+        "last_logged_internal_us": 599996945,
+        "eof_matches": 0,
+        "eof_volume": 0,
+        "actual_final_internal_us": "not observed; last_logged_internal_us is a lower bound",
+        "queue_ahead": "not implemented",
+        "executable_sweep_markout": "not implemented",
+        "eof_pnl_contribution": "not implemented; requires observer before drain"
+      },
+      "endpoint": {
+        "before_drain": {
+          "internal_us": 599996945,
+          "cash": -39789.0,
+          "inventory": 4,
+          "executable_sweep": 40040.0,
+          "penalty": 0.0,
+          "pnl": 251.0
+        },
+        "after_drain": {
+          "internal_us": 599996945,
+          "cash": -39789.0,
+          "inventory": 4,
+          "executable_sweep": 40040.0,
+          "penalty": 0.0,
+          "pnl": 251.0
+        },
+        "delta_pnl": 0.0,
+        "actual_final_internal_us": 599996945,
+        "official_cli_parity": true,
+        "observer_runtime_s": 3.427717433311045
+      }
+    },
+    {
+      "run": "diagnostics/20261107T134525-dc549c149e",
+      "source_sha256": "4d10546e0830f770ebecb4de2a5fbed58e74035a4e99a401d99eea225de8f7fa",
+      "metrics": {
+        "fills": 680,
+        "traded_volume": 680,
+        "inventory": 2,
+        "cash": -19762.0,
+        "mark_price": 10010.0,
+        "breach_penalty": 0.0,
+        "pnl": 258.0,
+        "pnl_se": 55.245877886149756,
+        "abs_inventory_q50": 1,
+        "abs_inventory_q68": 2,
+        "abs_inventory_q95": 4,
+        "abs_inventory_q997": 5,
+        "runtime_s": 20.646354772150517,
+        "sampled_max_drawdown": 20.0,
+        "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+        "sample_intervals_s": [
+          0.988284,
+          1.0
+        ]
+      },
+      "diagnostics": {
+        "matches": {
+          "maker": 680
+        },
+        "volume": {
+          "maker": 680
+        },
+        "lifecycle": {
+          "accepted": 1109,
+          "canceled": 427,
+          "filled": 680
+        },
+        "user_operations": {
+          "add_sent": 1109,
+          "add": 1109,
+          "cancel_sent": 427,
+          "cancel": 427
+        },
+        "fill_wait_us": [],
+        "markouts": [
+          {
+            "horizon_us": 5000,
+            "reference": "public midpoint diagnostic, per match unweighted",
+            "covered": 678,
+            "total": 680,
+            "censored": 2,
+            "mean_ticks": 0.5206489675516224,
+            "max_observation_delay_us": 20432
+          },
+          {
+            "horizon_us": 50000,
+            "reference": "public midpoint diagnostic, per match unweighted",
+            "covered": 680,
+            "total": 680,
+            "censored": 0,
+            "mean_ticks": 0.42573529411764705,
+            "max_observation_delay_us": 23198
+          },
+          {
+            "horizon_us": 250000,
+            "reference": "public midpoint diagnostic, per match unweighted",
+            "covered": 680,
+            "total": 680,
+            "censored": 0,
+            "mean_ticks": 0.36617647058823527,
+            "max_observation_delay_us": 17156
+          }
+        ],
+        "endpoint_requested_us": 599999999,
+        "last_logged_internal_us": 599996945,
+        "eof_matches": 0,
+        "eof_volume": 0,
+        "actual_final_internal_us": "not observed; last_logged_internal_us is a lower bound",
+        "queue_ahead": "not implemented",
+        "executable_sweep_markout": "not implemented",
+        "eof_pnl_contribution": "not implemented; requires observer before drain"
+      },
+      "endpoint": {
+        "before_drain": {
+          "internal_us": 599996945,
+          "cash": -19762.0,
+          "inventory": 2,
+          "executable_sweep": 20020.0,
+          "penalty": 0.0,
+          "pnl": 258.0
+        },
+        "after_drain": {
+          "internal_us": 599996945,
+          "cash": -19762.0,
+          "inventory": 2,
+          "executable_sweep": 20020.0,
+          "penalty": 0.0,
+          "pnl": 258.0
+        },
+        "delta_pnl": 0.0,
+        "actual_final_internal_us": 599996945,
+        "official_cli_parity": true,
+        "observer_runtime_s": 3.8354229871183634
+      }
+    },
+    {
+      "run": "diagnostics/20261107T134558-c488122c65",
+      "source_sha256": "28c5fdc648983969eebd2177b505b94705b632c70dbdda80212b997c276a4fad",
+      "metrics": {
+        "fills": 164,
+        "traded_volume": 164,
+        "inventory": 0,
+        "cash": 38.0,
+        "mark_price": 10010.0,
+        "breach_penalty": 0.0,
+        "pnl": 38.0,
+        "pnl_se": 13.78065145466825,
+        "abs_inventory_q50": 0,
+        "abs_inventory_q68": 0,
+        "abs_inventory_q95": 1,
+        "abs_inventory_q997": 2,
+        "runtime_s": 27.207292191684246,
+        "sampled_max_drawdown": 4.0,
+        "curve_sampling": "engine 1s samples plus final EOF-drained point at last market row",
+        "sample_intervals_s": [
+          0.988284,
+          1.0
+        ]
+      },
+      "diagnostics": {
+        "matches": {
+          "maker": 164
+        },
+        "volume": {
+          "maker": 164
+        },
+        "lifecycle": {
+          "accepted": 8170,
+          "canceled": 8000,
+          "filled": 164,
+          "rejected": 4
+        },
+        "user_operations": {
+          "add_sent": 8170,
+          "add": 8170,
+          "cancel_sent": 8004,
+          "cancel": 8000,
+          "cancel_failed": 4
+        },
+        "fill_wait_us": [],
+        "markouts": [
+          {
+            "horizon_us": 5000,
+            "reference": "public midpoint diagnostic, per match unweighted",
+            "covered": 164,
+            "total": 164,
+            "censored": 0,
+            "mean_ticks": 0.4634146341463415,
+            "max_observation_delay_us": 17093
+          },
+          {
+            "horizon_us": 50000,
+            "reference": "public midpoint diagnostic, per match unweighted",
+            "covered": 164,
+            "total": 164,
+            "censored": 0,
+            "mean_ticks": 0.3902439024390244,
+            "max_observation_delay_us": 13920
+          },
+          {
+            "horizon_us": 250000,
+            "reference": "public midpoint diagnostic, per match unweighted",
+            "covered": 164,
+            "total": 164,
+            "censored": 0,
+            "mean_ticks": 0.2926829268292683,
+            "max_observation_delay_us": 16214
+          }
+        ],
+        "endpoint_requested_us": 599999999,
+        "last_logged_internal_us": 600001945,
+        "eof_matches": 0,
+        "eof_volume": 0,
+        "actual_final_internal_us": "not observed; last_logged_internal_us is a lower bound",
+        "queue_ahead": "not implemented",
+        "executable_sweep_markout": "not implemented",
+        "eof_pnl_contribution": "not implemented; requires observer before drain"
+      },
+      "endpoint": {
+        "before_drain": {
+          "internal_us": 599996945,
+          "cash": 38.0,
+          "inventory": 0,
+          "executable_sweep": 0.0,
+          "penalty": 0.0,
+          "pnl": 38.0
+        },
+        "after_drain": {
+          "internal_us": 600001945,
+          "cash": 38.0,
+          "inventory": 0,
+          "executable_sweep": 0.0,
+          "penalty": 0.0,
+          "pnl": 38.0
+        },
+        "delta_pnl": 0.0,
+        "actual_final_internal_us": 600001945,
+        "official_cli_parity": true,
+        "observer_runtime_s": 8.937129728496075
+      }
+    }
+  ],
+  "comparison_note": "Original strict comparison failed on simulator_commit during unrelated main merges; all seven CLI/observer runs passed. This derived receipt checks identical engine/data/prefix/settings/lock hashes, retaining the original failure."
+}

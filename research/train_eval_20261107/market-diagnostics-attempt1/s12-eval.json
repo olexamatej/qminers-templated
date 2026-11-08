@@ -1,0 +1,69 @@
+{
+  "schema": "train-eval-diagnostic-v1",
+  "experiment": "s12",
+  "kind": "market-analytical",
+  "dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+  "split": "eval",
+  "runner_split_name": "validation",
+  "interval_us": [
+    7200000000,
+    9600000000
+  ],
+  "block_edges_us": [
+    7200000000,
+    9600000000
+  ],
+  "horizons_us": [
+    100000,
+    1000000,
+    5000000
+  ],
+  "inputs_sha256": {
+    "grid_100ms.csv": "31cef0f8c724a94f2b83a6bc845e4bf90ec39c68c914a76acf97129ed68fad62",
+    "events.csv.gz": "77748ac2d26cb29c5d59dce38c4ee2960d7be64cdfae68055decacb298ac71e9"
+  },
+  "driver_sha256": "3a2df8e0a42601b28f5bce6aaa880a174f5b43de25e7b6895ad3b1b392c2fd86",
+  "status": "completed",
+  "metrics": {
+    "rows": [
+      {
+        "block": 1,
+        "start_us": 7200000000,
+        "end_us": 9600000000,
+        "horizon_us": 100000,
+        "signal": "aggressive_signed_volume_5s",
+        "paired_n": 23939,
+        "correlation": 0.06035458310817101,
+        "mean_signed_move_ticks": 0.015664814737457705,
+        "zero_predictor_mse": 0.08289819959062618,
+        "missing_or_purged_n": 61
+      },
+      {
+        "block": 1,
+        "start_us": 7200000000,
+        "end_us": 9600000000,
+        "horizon_us": 1000000,
+        "signal": "aggressive_signed_volume_5s",
+        "paired_n": 23930,
+        "correlation": 0.04487406541408423,
+        "mean_signed_move_ticks": 0.03967822816548266,
+        "zero_predictor_mse": 0.8195465942331801,
+        "missing_or_purged_n": 70
+      },
+      {
+        "block": 1,
+        "start_us": 7200000000,
+        "end_us": 9600000000,
+        "horizon_us": 5000000,
+        "signal": "aggressive_signed_volume_5s",
+        "paired_n": 23890,
+        "correlation": 0.03708774274637627,
+        "mean_signed_move_ticks": 0.0872331519464211,
+        "zero_predictor_mse": 3.799895353704479,
+        "missing_or_purged_n": 110
+      }
+    ],
+    "fit": "none"
+  },
+  "runtime_seconds": 0.03349072998389602
+}

@@ -1,0 +1,37 @@
+EE
+======================================================================
+ERROR: test_dense_burst_and_expiration_preserve_forecast (test_hb_history.History.test_dense_burst_and_expiration_preserve_forecast)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/qminers-hb25-prefix-gauntlet/experiments/r2-20261107-231500z-hb25-prefix-economics/test_hb_history.py", line 24, in test_dense_burst_and_expiration_preserve_forecast
+    self.assertAlmostEqual(s._hb(now,100,101,100,100,10,10,1,1,trades),r._hb(now,100,101,100,100,10,10,1,1,trades),places=12)
+                           ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/qminers-hb25-prefix-gauntlet/experiments/r2-20261107-231500z-hb25-prefix-economics/strategy.py", line 732, in _hb
+    fsum[k] = self.hb_cf - ev_f[i - 1]
+                           ~~~~^^^^^^^
+IndexError: list index out of range
+
+======================================================================
+ERROR: test_dense_burst_through_actual_engine (test_hb_history.History.test_dense_burst_through_actual_engine)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/qminers-hb25-prefix-gauntlet/experiments/r2-20261107-231500z-hb25-prefix-economics/test_hb_history.py", line 35, in test_dense_burst_through_actual_engine
+    result=e.run(p)
+  File "build/native/simulator/_engine_native.py", line 795, in simulator._engine_native.ExchangeSimulator.run
+    return self._core_run(backtest_csv)
+  File "build/native/simulator/_engine_native.py", line 1237, in simulator._engine_native.ExchangeSimulator._core_run
+    self._core_emit_public_snapshot()
+  File "build/native/simulator/_engine_native.py", line 1490, in simulator._engine_native.ExchangeSimulator._core_emit_public_snapshot
+    self.strategy.on_order_book_change(snapshot, trades)
+  File "/tmp/qminers-hb25-prefix-gauntlet/experiments/r2-20261107-231500z-hb25-prefix-economics/strategy.py", line 347, in on_order_book_change
+    self.p_hb = self._hb(now, b1, a1, bq, aq, bq2, aq2, nb, na, trades)
+                ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/qminers-hb25-prefix-gauntlet/experiments/r2-20261107-231500z-hb25-prefix-economics/strategy.py", line 732, in _hb
+    fsum[k] = self.hb_cf - ev_f[i - 1]
+                           ~~~~^^^^^^^
+IndexError: list index out of range
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.754s
+
+FAILED (errors=2)

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="plannotator-theme" content="host">
+<title>Co nám říká sample · Qminers</title>
+<style>
+:root{color-scheme:light;--background:#f7f8fa;--foreground:#172332;--muted:#edf0f4;--muted-foreground:#566476;--card:#fff;--secondary:#e6edf3;--border:#dce3ea;--ring:#456fbe;--primary:#365db6;--accent:#ad6933;--destructive:#b03d4d;--warning:#97621d;--success:#28755e;--info:#365db6;--code-background:#edf0f4;--chart-1:#365db6;--chart-2:#28755e;--chart-3:#b03d4d;--chart-4:#ad6933;--radius:14px;--font-sans:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;--font-mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--background:#111821;--foreground:#e2e8f0;--muted:#202b38;--muted-foreground:#a6b3c4;--card:#18222e;--secondary:#253344;--border:#344355;--ring:#9bb7ff;--primary:#9bb7ff;--accent:#e6ad77;--destructive:#ff94a0;--warning:#e9bf7c;--success:#81c9b0;--info:#9bb7ff;--code-background:#202b38;--chart-1:#9bb7ff;--chart-2:#81c9b0;--chart-3:#ff94a0;--chart-4:#e6ad77}}
+*{box-sizing:border-box}html,body{margin:0;background:transparent;color:var(--foreground);font-family:var(--font-sans);line-height:1.6}main{max-width:1000px;margin:0 auto;padding:0 0 28px;overflow-wrap:anywhere}h1,h2,h3,p{margin:0}h1{font-family:ui-serif,Georgia,serif;font-size:clamp(32px,6.3vw,57px);font-weight:500;line-height:1.08;letter-spacing:-.045em;max-width:800px;margin:17px 0 20px}h2{font-size:clamp(23px,4vw,30px);line-height:1.22;letter-spacing:-.035em;margin-bottom:12px}h3{font-size:17px;line-height:1.4;margin-bottom:8px}.eyebrow{font:11px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted-foreground)}.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px}.badge{font-size:11px;letter-spacing:.02em;padding:5px 9px;border-radius:30px;background:color-mix(in srgb,var(--warning) 12%,transparent);color:var(--warning);font-weight:700}.intro{max-width:730px;color:var(--muted-foreground);font-size:17px}.intro strong{color:var(--foreground)}section{margin-top:45px}.section-head{display:flex;gap:14px;align-items:baseline;margin-bottom:18px}.number{font:12px var(--font-mono);color:var(--primary)}.subtle{font-size:13px;color:var(--muted-foreground)}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:27px}.ve-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px}.kpi-card strong{display:block;font-size:clamp(25px,4vw,37px);letter-spacing:-.05em;font-weight:650;line-height:1.3;margin:7px 0}.kpi-card span{color:var(--muted-foreground);font-size:12px}.kpi-card .label{font-size:12px;color:var(--muted-foreground)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}.note{padding:15px 16px;border-left:3px solid var(--primary);background:color-mix(in srgb,var(--primary) 6%,var(--card));border-radius:0 var(--radius) var(--radius) 0;font-size:14px;margin-top:18px}.note.warning{border-left-color:var(--warning);background:color-mix(in srgb,var(--warning) 6%,var(--card))}.note strong{font-weight:650}.plot{display:block;width:100%;height:215px;overflow:visible}.plot text{fill:var(--muted-foreground);font-family:var(--font-sans);font-size:11px}.plot .axis{stroke:var(--border);stroke-width:1}.plot .curve{fill:none;stroke:var(--chart-1);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.chart-head{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px;flex-wrap:wrap}.legend{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted-foreground)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--chart-1);margin-right:6px}.dot.green{background:var(--chart-2)}.dot.red{background:var(--chart-3)}.keyfinding{font-size:clamp(29px,5vw,43px);line-height:1.15;letter-spacing:-.045em;font-weight:650;margin:8px 0 10px}.color-warning{color:var(--warning)}.color-success{color:var(--success)}.color-danger{color:var(--destructive)}.meter{height:11px;background:var(--muted);border-radius:7px;overflow:hidden;margin:16px 0 9px}.meter>span{height:100%;display:block;background:var(--warning)}.tiny{font-size:11px;color:var(--muted-foreground)}.steps{display:grid;gap:0;margin-top:22px}.step{display:grid;grid-template-columns:32px 1fr;gap:13px;padding:17px 0;border-bottom:1px solid var(--border)}.step:last-child{border-bottom:0}.step .num{font:12px var(--font-mono);color:var(--primary);padding-top:3px}.step p{font-size:14px;color:var(--muted-foreground)}.controls{display:flex;gap:14px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:15px 0 20px}.segmented{display:flex;gap:3px;background:var(--muted);border-radius:9px;padding:4px;width:fit-content}.segmented button{border:0;background:transparent;color:var(--muted-foreground);border-radius:6px;padding:7px 12px;font:600 12px var(--font-sans);cursor:pointer}.segmented button[aria-pressed=true]{background:var(--card);color:var(--foreground);box-shadow:0 1px 4px color-mix(in srgb,var(--foreground) 9%,transparent)}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--ring);outline-offset:4px}select{border:1px solid var(--border);border-radius:7px;background:var(--card);color:var(--foreground);font:13px var(--font-sans);padding:8px;max-width:100%}label{font-size:12px;color:var(--muted-foreground)}.result-panel{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0}.result-number{font-size:56px;line-height:1;letter-spacing:-.06em;font-weight:650;margin:8px 0}.result-meta{font-size:12px;color:var(--muted-foreground)}.bars{display:grid;gap:12px;margin:18px 0}.bar-row{display:grid;grid-template-columns:94px 1fr 52px;gap:10px;align-items:center;font-size:12px}.bar-track{position:relative;display:grid;grid-template-columns:1fr 1fr;height:19px;background:var(--muted);border-radius:4px;overflow:hidden}.bar-track:after{content:"";position:absolute;left:50%;height:100%;border-left:1px solid var(--muted-foreground)}.bar-negative{justify-self:end;background:var(--destructive);grid-column:1}.bar-positive{background:var(--success);grid-column:2}.bar-row strong{text-align:right;font:12px var(--font-mono)}.evidence{display:flex;gap:8px;align-items:center;font-size:12px;padding:8px 0}.check{color:var(--success);font-weight:700}.table-wrap{overflow-x:auto;margin-top:16px}table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:var(--muted-foreground);font-weight:500;font-size:11px;white-space:nowrap}td,th{padding:11px 9px;border-bottom:1px solid var(--border)}td:first-child,th:first-child{padding-left:0}td:last-child,th:last-child{padding-right:0;text-align:right}td:nth-child(2),td:nth-child(3),th:nth-child(2),th:nth-child(3){text-align:right}tbody tr:last-child td{border-bottom:0}td span{display:block;font-size:11px;color:var(--muted-foreground)}.signal-label{font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--primary)}.verdict{font-size:13px;color:var(--muted-foreground);margin-top:10px}.two-labels{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted-foreground)}.source-details{margin-top:25px;border-top:1px solid var(--border);padding-top:16px;font-size:12px;color:var(--muted-foreground)}summary{cursor:pointer;color:var(--foreground);padding:5px 0}details p{margin-top:10px}.hash{font:10px var(--font-mono);overflow-wrap:anywhere}footer{margin-top:38px;font-size:11px;color:var(--muted-foreground);border-top:1px solid var(--border);padding-top:15px}.gridline{stroke:var(--border);stroke-width:1;stroke-dasharray:3 5}.center{text-anchor:middle}
+@media(max-width:560px){.cards{grid-template-columns:1fr;gap:8px}.kpi-card{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;padding:14px 16px}.kpi-card strong{grid-column:2;grid-row:1/3;font-size:30px;margin:0;white-space:nowrap}.kpi-card .label{grid-column:1;grid-row:1}.kpi-card span{grid-column:1;grid-row:2;font-size:11px}.table-wrap th:last-child,.table-wrap td:last-child{display:none}.table-wrap tbody td:first-child{min-width:135px}.pair{grid-template-columns:1fr}.result-panel{gap:10px}.result-number{font-size:43px}.plot{height:190px}.meta .eyebrow{font-size:10px}section{margin-top:34px}.bar-row{grid-template-columns:85px 1fr 44px;gap:6px}.intro{font-size:15px}td,th{padding:10px 6px}.controls{align-items:flex-start}.section-head{gap:10px}}
+@media print{section{break-inside:avoid}.controls{display:none}.ve-card{box-shadow:none}body{color:#172332}details{display:block}}
+</style>
+</head>
+<body>
+<main>
+<div class="meta"><span class="eyebrow">Qminers · rozbor dat · 07 / 11 / 2026</span><span class="badge">Pouze syntetický sample</span></div>
+<h1>Co nám sample<br>skutečně říká.</h1>
+<p class="intro">Simulátor jsme prověřili. V ukázkových datech jde vydělat na trendu, který do nich autoři vložili. <strong>Jestli to funguje v soutěži, zatím nevíme.</strong> Data pro jednotlivá kola v projektu chyběla.</p>
+<div class="cards">
+<div class="ve-card kpi-card"><div class="label">Změny na trhu</div><strong id="events">53 758</strong><span>řádků za necelou hodinu</span></div>
+<div class="ve-card kpi-card"><div class="label">Skutečné obchody</div><strong id="trades">604</strong><span>vznikly párováním objednávek</span></div>
+<div class="ve-card kpi-card"><div class="label">Rozdíl nákup / prodej</div><strong id="spread">2 ticky</strong><span>vždy, když jsou obě ceny dostupné</span></div>
+</div>
+
+<section aria-labelledby="s1">
+<div class="section-head"><span class="number">01</span><h2 id="s1">Jak vypadá ta hodina</h2></div>
+<div class="ve-card">
+<div class="chart-head"><h3>Prostředek mezi nákupní a prodejní cenou</h3><span class="subtle">cena v tickách</span></div>
+<svg class="plot" id="price-chart" viewBox="0 0 680 215" role="img" aria-label="Průběh středové ceny v syntetickém sample během necelé hodiny"></svg>
+<div class="legend"><span><i class="dot"></i>Středová cena</span><span>Čárkovaně: hranice časových bloků</span></div>
+</div>
+<p class="verdict">Prvních 30 minut slouží jako první blok, dalších 15 jako kontrola a zbytek jako poslední časový test. Je to pořád jedna uměle vytvořená cesta, kterou jsme už prohlédli.</p>
+</section>
+
+<section aria-labelledby="s2">
+<div class="section-head"><span class="number">02</span><h2 id="s2">Největší past je v hodinách</h2></div>
+<div class="pair">
+<div class="ve-card"><div class="eyebrow">Když počítáš řádky</div><div class="keyfinding color-warning" id="missing-events">74,16 %</div><p class="subtle">stavů po změně nemá obě strany knihy. Na první pohled to vypadá jako rozbitá data.</p><div class="meter"><span id="missing-meter" style="width:74.16%"></span></div><div class="tiny">Podíl neúplných stavů mezi všemi řádky</div></div>
+<div class="ve-card"><div class="eyebrow">Když počítáš skutečný čas</div><div class="keyfinding" id="missing-time">0,040 s</div><p class="subtle">Tolik trvají všechny neúplné stavy dohromady. Staré kotace se zruší a nové přijdou o mikrosekundu později.</p><div class="note">Obě strany jsou dostupné <strong id="valid-time">99,9989 % času</strong>.</div></div>
+</div>
+<div class="note warning"><strong>Vzorkování přesně v celých sekundách tady selže pokaždé.</strong> Všech 3 600 bodů trefí neúplnou knihu. Posun o čtvrt sekundy problém odstraní. Cenu z následujícího řádku ale nesmíš použít dřív, než přijde.</div>
+</section>
+
+<section aria-labelledby="s3">
+<div class="section-head"><span class="number">03</span><h2 id="s3">Po obchodu přichází trend</h2></div>
+<p class="subtle">Když někdo agresivně nakoupí, cena v dalších sekundách většinou roste. Po prodeji klesá. Přesně to slibuje popis starteru.</p>
+<div class="ve-card" style="margin-top:18px">
+<div class="chart-head"><h3>Průměrný pohyb po směru obchodu</h3><span class="subtle">změna středové ceny v tickách</span></div>
+<svg class="plot" id="event-chart" viewBox="0 0 680 215" role="img" aria-label="Průměrný pohyb ceny po agresivním obchodu, s vrcholem přibližně deset ticků po pěti sekundách"></svg>
+<p class="tiny">Vůči ceně těsně před obchodem. Události se překrývají. Graf zatím nepočítá cenu, za kterou bychom mohli sami nakoupit nebo prodat.</p>
+</div>
+<div class="table-wrap"><table><thead><tr><th>Co sledujeme</th><th>První blok</th><th>Poslední blok</th><th>Co si z toho vzít</th></tr></thead><tbody id="signals-table"></tbody></table></div>
+<p class="verdict">Tabulka ukazuje průměrný pohyb za dalších 5 sekund po směru signálu, v tickách. Jen při nenulovém signálu. Bez nákladů na exekuci; sloupce nejsou zisk. Nerovnováha objemu na bidu a asku je slabá: v posledním bloku její interval nejistoty zahrnuje nulu.</p>
+</section>
+
+<section aria-labelledby="s4">
+<div class="section-head"><span class="number">04</span><h2 id="s4">A jde na tom opravdu obchodovat?</h2></div>
+<p class="subtle">V tomhle simulátoru ano. Zkusili jsme jeden lot po směru nového obchodu, držení alespoň 5 sekund a následné zavření. Nákup i prodej prošly skutečným párováním, včetně spreadu a čekání na přijetí objednávky.</p>
+<div class="ve-card" style="margin-top:18px">
+<div class="controls"><div><div class="eyebrow" style="margin-bottom:7px">Čekání na přijetí objednávky</div><div class="segmented" aria-label="Latence"><button type="button" data-latency="5" aria-pressed="true">5 ms · standard</button><button type="button" data-latency="20" aria-pressed="false">20 ms · zátěž</button></div></div><label>Dodatečný poplatek za vyplněný lot<br><select id="fee"><option value="0">0 · skutečný simulátor</option><option value="0.1">0,1 · hypotetický náklad</option><option value="0.5">0,5 · hypotetický náklad</option></select></label></div>
+<div class="result-panel" aria-live="polite"><div><div class="eyebrow">Poslední časový blok</div><div class="result-number color-success" id="pnl">+334</div><div class="result-meta">tick × lot · <span id="pnl-description">39 uzavřených obchodů</span></div></div><div><div class="eyebrow">Co zůstalo otevřené</div><div class="result-number" id="inventory">0</div><div class="result-meta">lotů na konci · zisk už je v hotovosti</div></div></div>
+<div class="bars" id="pnl-bars" aria-label="Zisk podle časového bloku"></div>
+<p class="tiny">První blok je dvakrát delší než každý další. Poplatková volba pouze odečítá náklad z uložených exekucí, nespouští nový backtest. Vyšší latence nemusí na jedné konkrétní cestě vždy snížit výsledek.</p>
+</div>
+<div class="pair" style="margin-top:14px"><div class="note"><strong>Opačný směr ztratil 490.</strong><br>V posledním bloku při 5 ms a bez poplatku. Výsledek tedy závisí na směru trendu, ne pouze na tom, že obchodujeme.</div><div class="note warning"><strong>Tohle není předpověď soutěžního zisku.</strong><br>Trend byl do sample vložen záměrně. Na jiných datech může výhoda zmizet nebo se obrátit.</div></div>
+</section>
+
+<section aria-labelledby="s5">
+<div class="section-head"><span class="number">05</span><h2 id="s5">Co teď má tým dělat</h2></div>
+<div class="steps"><div class="step"><span class="num">01</span><div><h3>Sehnat správná data pro aktuální kolo</h3><p>Z povoleného dashboardu. Ověřit původ a zopakovat kontroly. Dosavadní výsledek použít k prověření nástrojů.</p></div></div><div class="step"><span class="num">02</span><div><h3>Začít malou strategií po směru obchodů</h3><p>Bez velkého modelu. Znovu ověřit, co se děje po obchodu, a jestli pohyb zaplatí nákup i prodej při skutečné latenci.</p></div></div><div class="step"><span class="num">03</span><div><h3>Hlídat čas, fills a otevřené objednávky</h3><p>Nedoplňovat chybějící cenu budoucím řádkem. Odeslané rušení ještě není potvrzené rušení. Pozici počítat z provedených obchodů.</p></div></div></div>
+</section>
+
+<section aria-labelledby="s6">
+<div class="section-head"><span class="number">06</span><h2 id="s6">Čemu se dá věřit</h2></div>
+<div class="pair"><div class="ve-card"><h3>Ověřili jsme</h3><div class="evidence"><span class="check">✓</span>Všech 53 758 stavů proti simulátoru</div><div class="evidence"><span class="check">✓</span>Všech 604 obchodů včetně ceny a objemu</div><div class="evidence"><span class="check">✓</span>9 testů a účetnictví 9 obchodních běhů</div><div class="evidence"><span class="check">✓</span>35 souborů se reprodukovalo stejně</div></div><div class="ve-card"><h3>Zatím nevíme</h3><p class="subtle">Jak se chovají skutečná round data. Jak stabilní je signál mezi různými dny. Jak dobře se plní pasivní kotace. Jaký bude soukromý soutěžní výsledek.</p><div class="note warning">Více řádků z jedné umělé hodiny nenahradí další nezávislá data.</div></div></div>
+<details class="source-details"><summary>Původ čísel a technické podrobnosti</summary><p>Dataset: <strong>data/sample.csv.gz</strong> — totožný se starterem z prvního commitu. Žádná stažená playground ani round data nebyla v auditovaném adresáři dostupná.</p><p>Lokální engine: FIFO, cena čekající objednávky, 5 ms standardní latence, nulové explicitní poplatky. Spread už je zahrnut v cenách nákupu a prodeje. Analytická sonda používá nejvýše jeden lot; nezůstala v ní otevřená pozice ani penalizace.</p><p>Časové bloky: 50 % / 25 % / 25 %. Labely končí před hranicí svého bloku. Test byl už prohlédnut; nejde o nový nezávislý test a další ladění podle něj potřebuje další data.</p><p>Zdroj: audit <strong>b070133</strong>, soubory <code>REPORT.cs.md</code>, <code>results/00_sample/summary.json</code> a <code>verification.txt</code>. Tento přehled se generuje příkazem <code>python3 research/sample_audit_20261107/build_overview.py</code>.</p><p>SHA-256 zdrojového summary:</p><p class="hash" id="source-hash"></p><p>Partial OFI jsme v hlavní tabulce vynechali: zde obsahuje jen 604 přechodů s platnými oběma stranami a v podstatě znovu zachycuje obchody. Neprokazuje obecnou predikční sílu kompletního order flow.</p></details>
+</section>
+<footer>Lokální přehled pro tým · výsledky syntetického starteru · bez vzdálených fontů, knihoven a síťových požadavků</footer>
+<noscript><p>Pro vykreslení grafů a přepočet nákladů zapni JavaScript. Hlavní závěry a standardní výsledek +334 zůstávají čitelné výše.</p></noscript>
+</main>
+<script id="audit-data" type="application/json">__AUDIT_DATA__</script>
+<script>
+'use strict';
+const DATA=JSON.parse(document.getElementById('audit-data').textContent), S=DATA.summary;
+const fmt=(x,d=0)=>new Intl.NumberFormat('cs-CZ',{minimumFractionDigits:d,maximumFractionDigits:d}).format(x);
+const signed=(x,d=0)=>(x>0?'+':x<0?'−':'')+fmt(Math.abs(x),d);
+const $=id=>document.getElementById(id);
+$('events').textContent=fmt(S.rows);$('trades').textContent=fmt(S.trades.n);
+$('spread').textContent=fmt(S.time_weighted.spread)+' ticky';
+const missing=100*S.checks.missing_side_event_count/S.rows;
+$('missing-events').textContent=fmt(missing,2)+' %';$('missing-meter').style.width=missing+'%';
+$('missing-time').textContent=fmt(S.checks.missing_side_seconds,3)+' s';
+$('valid-time').textContent=fmt(100*S.time_weighted.valid_fraction,4)+' % času';
+$('source-hash').textContent=DATA.summary_sha256;
+function svgNode(tag,attrs={},text=''){const node=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);if(text)node.textContent=text;return node;}
+function chart(id,points,domain,yticks,xticks,xLabel,shade=false){
+ const svg=$(id),w=Math.max(280,Math.round(svg.getBoundingClientRect().width)),h=215,L=43,R=15,T=14,B=36;
+ svg.replaceChildren();svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ const X=x=>L+(x-domain[0])/(domain[1]-domain[0])*(w-L-R),Y=y=>h-B-(y-domain[2])/(domain[3]-domain[2])*(h-T-B);
+ if(shade){[[0,30,'var(--primary)'],[30,45,'var(--success)'],[45,60,'var(--accent)']].forEach(([a,b,c])=>svg.append(svgNode('rect',{x:X(a),y:T,width:X(b)-X(a),height:h-T-B,fill:c,opacity:'.035'})));}
+ yticks.forEach(y=>{svg.append(svgNode('line',{x1:L,x2:w-R,y1:Y(y),y2:Y(y),class:'axis'}));svg.append(svgNode('text',{x:L-7,y:Y(y)+4,'text-anchor':'end'},fmt(y)));});
+ xticks.forEach(x=>svg.append(svgNode('text',{x:X(x),y:h-17,class:'center'},fmt(x))));
+ if(shade)[30,45].forEach(x=>svg.append(svgNode('line',{x1:X(x),x2:X(x),y1:T,y2:h-B,class:'gridline'})));
+ else svg.append(svgNode('line',{x1:X(0),x2:X(0),y1:T,y2:h-B,class:'gridline'}));
+ svg.append(svgNode('path',{class:'curve',d:points.map(([x,y],i)=>(i?'L':'M')+X(x).toFixed(2)+','+Y(y).toFixed(2)).join(' ')}));
+ if(!shade)points.forEach(([x,y])=>{const c=svgNode('circle',{cx:X(x),cy:Y(y),r:3.5,fill:'var(--chart-1)'});c.append(svgNode('title',{},fmt(x,3)+' s: '+signed(y,2)+' ticku'));svg.append(c);});
+ svg.append(svgNode('text',{x:(L+w-R)/2,y:h-1,class:'center'},xLabel));
+}
+function drawCharts(){
+chart('price-chart',DATA.prices,[0,60,9850,10100],[9850,9950,10050],[0,15,30,45,60],'minuty od začátku',true);
+chart('event-chart',S.event_study_signed_mid_change.map(e=>[e.lag_s,e.mean]),[-5,20,-1,12],[0,5,10],[-5,0,5,10,20],'sekundy od agresivního obchodu');
+}
+drawCharts();window.addEventListener('resize',drawCharts);
+const signalNames=[['momentum_1s','Poslední cenový pohyb','Krátké momentum','Trend přetrvává'],['signed_trade_volume_5s','Směr a objem obchodů','Za minulých 5 sekund','Slibná baseline pro nová data'],['imbalance','Poměr objemů v knize','Bid proti asku','Slabé; v testu nejisté']];
+for(const [key,name,description,verdict] of signalNames){const first=S.signals.find(s=>s.feature===key&&s.horizon_s===5&&s.split==='train');const last=S.signals.find(s=>s.feature===key&&s.horizon_s===5&&s.split==='test');const tr=document.createElement('tr');for(const text of [name,signed(first.signed_mid_change,2),signed(last.signed_mid_change,2),verdict]){const td=document.createElement('td');td.textContent=text;tr.append(td);}const small=document.createElement('span');small.textContent=description;tr.firstChild.append(small);$('signals-table').append(tr);}
+let latency=5;
+function update(){const fee=Number($('fee').value),probes=S.probes.filter(p=>p.direction===1&&p.latency_ms===latency),test=probes.find(p=>p.split==='test');const pnl=test.pnl-fee*test.traded_volume;
+ $('pnl').textContent=signed(pnl,fee?1:0);$('pnl').classList.toggle('color-success',pnl>=0);$('pnl').classList.toggle('color-danger',pnl<0);$('inventory').textContent=fmt(test.inventory);$('pnl-description').textContent=fmt(test.exits)+' uzavřených obchodů';
+ $('pnl-bars').replaceChildren();
+ for(const p of probes){const value=p.pnl-fee*p.traded_volume;const row=document.createElement('div');row.className='bar-row';const label=document.createElement('span');label.textContent=({train:'První blok',validation:'Kontrolní blok',test:'Poslední blok'})[p.split];const track=document.createElement('div');track.className='bar-track';const bar=document.createElement('span');bar.className=value>=0?'bar-positive':'bar-negative';bar.style.width=Math.min(100,Math.abs(value)/700*100)+'%';track.append(bar);const num=document.createElement('strong');num.textContent=signed(value,fee?1:0);row.append(label,track,num);$('pnl-bars').append(row);}
+ document.querySelectorAll('[data-latency]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.latency)===latency)));
+}
+document.querySelectorAll('[data-latency]').forEach(b=>b.addEventListener('click',()=>{latency=Number(b.dataset.latency);update();}));$('fee').addEventListener('change',update);update();
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+{
+  "attribution": {
+    "member": "Dominik Huml",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "high"
+  },
+  "utc": "2026-11-07T21:44:54.086052+00:00",
+  "root": "/home/dev/.t3/worktrees/qminers-templated/research-r2-jump-risk",
+  "branch": "research/r2-jump-risk",
+  "head": "268f7e20273a28623323b1cce0a132a51f4f2b21",
+  "git_status": "?? experiments/r2-20261107-214000z-ifj-fifo/",
+  "python": "3.13.15",
+  "native_engine": "simulator._engine_native",
+  "native_binary": "/home/dev/.t3/worktrees/qminers-templated/research-r2-jump-risk/simulator/_engine_native.cpython-313-x86_64-linux-gnu.so",
+  "native_binary_sha256": "ece98a6778097f74001108856a20e951da5bf1b129d1c603838a702760afae44",
+  "source_manifest_verified": true,
+  "source_manifest": {
+    "build_native.py": "ec30d473878208719b91cee904950be3961db71e40aa954fd93269411cfe32f6",
+    "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+    "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+    "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+    "simulator/_models_native.pxd": "3f31d27a5304bf2e83c48e41376ccede014c7c7273e180b2998d048508d100aa",
+    "simulator/_engine_native.pxd": "524c7b522cf3689102997ba358b81210df1c58cccacd25cc2a40d53bfc061cbf",
+    "simulator/_strategy_native.pyx": "8b7513fc82d17d6175853e4a8431fe7f74dc7def85e05ce56630d6b57e04c3e6",
+    "simulator/_trend_native.pyx": "27e255e81c360be22eddbf877508c9b2c0958e9a48ebbc31bd1c08e22ee5272f",
+    "simulator/_engine_native_helpers.pxi": "f343bc86b2b1861be1484033a422cb71ab7f1ea6263275c558a05c9b4fec64f8"
+  },
+  "parent_sha256": "e5e5fe0247820c6b0b024f9adc86bbb18ed76bf516287ef3b1188d7001ef058b",
+  "proof_sha256": "c005fc0703110039466956da0f7f997f43a5a3b0ff8e0b6d436364304abf21a6",
+  "command": "/tmp/ifj-fifo-proof/run.sh",
+  "results": {
+    "native": {
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0
+    },
+    "python": {
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0
+    },
+    "callback_trace_byte_parity": true,
+    "trace_sha256": "e3e68fa7e74a09ff1f49403395576040bc5bbc4a2ea634e5ff3b49555bd76b49"
+  },
+  "limits": [
+    "finite synthetic scenarios, not a universal formal proof",
+    "frozen parent identity verified, trading policy not executed",
+    "scratch-only artifact outside CI; no retained verification target",
+    "custom public callback; fused known-template accelerator callbacks not exercised"
+  ]
+}

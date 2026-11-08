@@ -1,0 +1,154 @@
+{
+  "strategy_sha256": "3a1479ee0bd19a6cba2363ddbf814b6541ad2ddb5ca0945150372d8c4e28e575",
+  "dataset": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+  "wf": {
+    "status": "completed",
+    "folds": [
+      {
+        "fold": 1,
+        "metrics": {
+          "abs_inventory_q50": 100,
+          "abs_inventory_q68": 100,
+          "abs_inventory_q95": 100,
+          "abs_inventory_q997": 100,
+          "breach_penalty": 50.0,
+          "cash": 249947.0,
+          "drawdown_sampled": 606.0,
+          "fills": 1016,
+          "inventory": -22,
+          "mark_price": 9913.0,
+          "pnl": 31811.0,
+          "pnl_se": 6437.043822949432,
+          "traded_volume": 105182
+        },
+        "output_sha256": {
+          "pnl.csv": "56fe10dd8c4d3bb8aba32d8e97065c9ca3ea318341ffe0e66d95255b6bb3be12"
+        },
+        "pnl_per_second": 70.69111252493336,
+        "validation": [
+          1350000041,
+          1800000032
+        ],
+        "validation_seconds": 449.999991
+      },
+      {
+        "fold": 2,
+        "metrics": {
+          "abs_inventory_q50": 100,
+          "abs_inventory_q68": 100,
+          "abs_inventory_q95": 100,
+          "abs_inventory_q997": 100,
+          "breach_penalty": 100.0,
+          "cash": -942591.0,
+          "drawdown_sampled": 1191.0,
+          "fills": 873,
+          "inventory": 100,
+          "mark_price": 9939.79,
+          "pnl": 51288.0,
+          "pnl_se": 6946.13448900075,
+          "traded_volume": 94950
+        },
+        "output_sha256": {
+          "pnl.csv": "427264edfe010d476c465803b2054a0bf9094b3b1f076db2b41d46a29e586c44"
+        },
+        "pnl_per_second": 113.97333535952596,
+        "validation": [
+          1800000032,
+          2250000024
+        ],
+        "validation_seconds": 449.999992
+      },
+      {
+        "fold": 3,
+        "metrics": {
+          "abs_inventory_q50": 100,
+          "abs_inventory_q68": 100,
+          "abs_inventory_q95": 100,
+          "abs_inventory_q997": 100,
+          "breach_penalty": 50.0,
+          "cash": -547532.0,
+          "drawdown_sampled": 908.0,
+          "fills": 996,
+          "inventory": 59,
+          "mark_price": 9968.0,
+          "pnl": 40530.0,
+          "pnl_se": 6620.54893703525,
+          "traded_volume": 98915
+        },
+        "output_sha256": {
+          "pnl.csv": "b71ac08e9175225e94ffc24d93761ee6ea78209ea5f6a64494d7d683ceb7bed3"
+        },
+        "pnl_per_second": 90.06666826785188,
+        "validation": [
+          2250000024,
+          2700000016
+        ],
+        "validation_seconds": 449.999992
+      },
+      {
+        "fold": 4,
+        "metrics": {
+          "abs_inventory_q50": 100,
+          "abs_inventory_q68": 100,
+          "abs_inventory_q95": 100,
+          "abs_inventory_q997": 100,
+          "breach_penalty": 0.0,
+          "cash": -553858.0,
+          "drawdown_sampled": 3311.0,
+          "fills": 951,
+          "inventory": 58,
+          "mark_price": 9950.0,
+          "pnl": 23242.0,
+          "pnl_se": 6655.857039708389,
+          "traded_volume": 100474
+        },
+        "output_sha256": {
+          "pnl.csv": "1066bb86949d1477e4219e69342c45fc2283728c6db5a7a5d87da7c64b2ad810"
+        },
+        "pnl_per_second": 51.64888980709137,
+        "validation": [
+          2700000016,
+          3150000008
+        ],
+        "validation_seconds": 449.999992
+      },
+      {
+        "fold": 5,
+        "metrics": {
+          "abs_inventory_q50": 100,
+          "abs_inventory_q68": 100,
+          "abs_inventory_q95": 100,
+          "abs_inventory_q997": 100,
+          "breach_penalty": 49.99999999999999,
+          "cash": -969271.0,
+          "drawdown_sampled": 734.0,
+          "fills": 1023,
+          "inventory": 100,
+          "mark_price": 9945.0,
+          "pnl": 25179.0,
+          "pnl_se": 6572.367891135475,
+          "traded_volume": 109662
+        },
+        "output_sha256": {
+          "pnl.csv": "5f90c2dd604cf23301983773f313578a3bf886525d4a4e9739d90736896c73cc"
+        },
+        "pnl_per_second": 55.95333432805928,
+        "validation": [
+          3150000008,
+          3600000000
+        ],
+        "validation_seconds": 449.999992
+      }
+    ],
+    "aggregate_pnl": 172050.0,
+    "account_mode": "reset each fold; market prefix reconstruction"
+  },
+  "full_tape": {
+    "status": "unavailable",
+    "pnl": null,
+    "reason": "Verified remote API only offers expanding WF; continuous full replay mode unavailable.",
+    "start_us": 67,
+    "end_us": 5999996014,
+    "account_mode": "continuous cold-start replay, not sum of folds"
+  }
+}

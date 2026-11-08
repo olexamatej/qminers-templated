@@ -1,0 +1,530 @@
+[
+  {
+    "name": "baseline",
+    "params": {},
+    "base": "strategies/hybrid_mm_hb5_r2vol.py"
+  },
+  {
+    "name": "hb5",
+    "params": {},
+    "base": "strategies/hybrid_mm_hb5.py"
+  },
+  {
+    "name": "disabled",
+    "params": {
+      "RECOVERY": false
+    }
+  },
+  {
+    "name": "recovery-00",
+    "params": {
+      "REOPEN_RATIO": 0.4,
+      "CALM_US": 0,
+      "VG_TH": 1.25
+    }
+  },
+  {
+    "name": "recovery-01",
+    "params": {
+      "REOPEN_RATIO": 0.4,
+      "CALM_US": 0,
+      "VG_TH": 1.5
+    }
+  },
+  {
+    "name": "recovery-02",
+    "params": {
+      "REOPEN_RATIO": 0.4,
+      "CALM_US": 0,
+      "VG_TH": 1.75
+    }
+  },
+  {
+    "name": "recovery-03",
+    "params": {
+      "REOPEN_RATIO": 0.4,
+      "CALM_US": 0,
+      "VG_TH": 2.0
+    }
+  },
+  {
+    "name": "recovery-04",
+    "params": {
+      "REOPEN_RATIO": 0.4,
+      "CALM_US": 250000,
+      "VG_TH": 1.25
+    }
+  },
+  {
+    "name": "recovery-05",
+    "params": {
+      "REOPEN_RATIO": 0.4,
+      "CALM_US": 250000,
+      "VG_TH": 1.5
+    }
+  },
+  {
+    "name": "recovery-06",
+    "params": {
+      "REOPEN_RATIO": 0.4,
+      "CALM_US": 250000,
+      "VG_TH": 1.75
+    }
+  },
+  {
+    "name": "recovery-07",
+    "params": {
+      "REOPEN_RATIO": 0.4,
+      "CALM_US": 250000,
+      "VG_TH": 2.0
+    }
+  },
+  {
+    "name": "recovery-08",
+    "params": {
+      "REOPEN_RATIO": 0.4,
+      "CALM_US": 1000000,
+      "VG_TH": 1.25
+    }
+  },
+  {
+    "name": "recovery-09",
+    "params": {
+      "REOPEN_RATIO": 0.4,
+      "CALM_US": 1000000,
+      "VG_TH": 1.5
+    }
+  },
+  {
+    "name": "recovery-10",
+    "params": {
+      "REOPEN_RATIO": 0.4,
+      "CALM_US": 1000000,
+      "VG_TH": 1.75
+    }
+  },
+  {
+    "name": "recovery-11",
+    "params": {
+      "REOPEN_RATIO": 0.4,
+      "CALM_US": 1000000,
+      "VG_TH": 2.0
+    }
+  },
+  {
+    "name": "recovery-12",
+    "params": {
+      "REOPEN_RATIO": 0.4,
+      "CALM_US": 3000000,
+      "VG_TH": 1.25
+    }
+  },
+  {
+    "name": "recovery-13",
+    "params": {
+      "REOPEN_RATIO": 0.4,
+      "CALM_US": 3000000,
+      "VG_TH": 1.5
+    }
+  },
+  {
+    "name": "recovery-14",
+    "params": {
+      "REOPEN_RATIO": 0.4,
+      "CALM_US": 3000000,
+      "VG_TH": 1.75
+    }
+  },
+  {
+    "name": "recovery-15",
+    "params": {
+      "REOPEN_RATIO": 0.4,
+      "CALM_US": 3000000,
+      "VG_TH": 2.0
+    }
+  },
+  {
+    "name": "recovery-16",
+    "params": {
+      "REOPEN_RATIO": 0.6,
+      "CALM_US": 0,
+      "VG_TH": 1.25
+    }
+  },
+  {
+    "name": "recovery-17",
+    "params": {
+      "REOPEN_RATIO": 0.6,
+      "CALM_US": 0,
+      "VG_TH": 1.5
+    }
+  },
+  {
+    "name": "recovery-18",
+    "params": {
+      "REOPEN_RATIO": 0.6,
+      "CALM_US": 0,
+      "VG_TH": 1.75
+    }
+  },
+  {
+    "name": "recovery-19",
+    "params": {
+      "REOPEN_RATIO": 0.6,
+      "CALM_US": 0,
+      "VG_TH": 2.0
+    }
+  },
+  {
+    "name": "recovery-20",
+    "params": {
+      "REOPEN_RATIO": 0.6,
+      "CALM_US": 250000,
+      "VG_TH": 1.25
+    }
+  },
+  {
+    "name": "recovery-21",
+    "params": {
+      "REOPEN_RATIO": 0.6,
+      "CALM_US": 250000,
+      "VG_TH": 1.5
+    }
+  },
+  {
+    "name": "recovery-22",
+    "params": {
+      "REOPEN_RATIO": 0.6,
+      "CALM_US": 250000,
+      "VG_TH": 1.75
+    }
+  },
+  {
+    "name": "recovery-23",
+    "params": {
+      "REOPEN_RATIO": 0.6,
+      "CALM_US": 250000,
+      "VG_TH": 2.0
+    }
+  },
+  {
+    "name": "recovery-24",
+    "params": {
+      "REOPEN_RATIO": 0.6,
+      "CALM_US": 1000000,
+      "VG_TH": 1.25
+    }
+  },
+  {
+    "name": "recovery-25",
+    "params": {
+      "REOPEN_RATIO": 0.6,
+      "CALM_US": 1000000,
+      "VG_TH": 1.5
+    }
+  },
+  {
+    "name": "recovery-26",
+    "params": {
+      "REOPEN_RATIO": 0.6,
+      "CALM_US": 1000000,
+      "VG_TH": 1.75
+    }
+  },
+  {
+    "name": "recovery-27",
+    "params": {
+      "REOPEN_RATIO": 0.6,
+      "CALM_US": 1000000,
+      "VG_TH": 2.0
+    }
+  },
+  {
+    "name": "recovery-28",
+    "params": {
+      "REOPEN_RATIO": 0.6,
+      "CALM_US": 3000000,
+      "VG_TH": 1.25
+    }
+  },
+  {
+    "name": "recovery-29",
+    "params": {
+      "REOPEN_RATIO": 0.6,
+      "CALM_US": 3000000,
+      "VG_TH": 1.5
+    }
+  },
+  {
+    "name": "recovery-30",
+    "params": {
+      "REOPEN_RATIO": 0.6,
+      "CALM_US": 3000000,
+      "VG_TH": 1.75
+    }
+  },
+  {
+    "name": "recovery-31",
+    "params": {
+      "REOPEN_RATIO": 0.6,
+      "CALM_US": 3000000,
+      "VG_TH": 2.0
+    }
+  },
+  {
+    "name": "recovery-32",
+    "params": {
+      "REOPEN_RATIO": 0.8,
+      "CALM_US": 0,
+      "VG_TH": 1.25
+    }
+  },
+  {
+    "name": "recovery-33",
+    "params": {
+      "REOPEN_RATIO": 0.8,
+      "CALM_US": 0,
+      "VG_TH": 1.5
+    }
+  },
+  {
+    "name": "recovery-34",
+    "params": {
+      "REOPEN_RATIO": 0.8,
+      "CALM_US": 0,
+      "VG_TH": 1.75
+    }
+  },
+  {
+    "name": "recovery-35",
+    "params": {
+      "REOPEN_RATIO": 0.8,
+      "CALM_US": 0,
+      "VG_TH": 2.0
+    }
+  },
+  {
+    "name": "recovery-36",
+    "params": {
+      "REOPEN_RATIO": 0.8,
+      "CALM_US": 250000,
+      "VG_TH": 1.25
+    }
+  },
+  {
+    "name": "recovery-37",
+    "params": {
+      "REOPEN_RATIO": 0.8,
+      "CALM_US": 250000,
+      "VG_TH": 1.5
+    }
+  },
+  {
+    "name": "recovery-38",
+    "params": {
+      "REOPEN_RATIO": 0.8,
+      "CALM_US": 250000,
+      "VG_TH": 1.75
+    }
+  },
+  {
+    "name": "recovery-39",
+    "params": {
+      "REOPEN_RATIO": 0.8,
+      "CALM_US": 250000,
+      "VG_TH": 2.0
+    }
+  },
+  {
+    "name": "recovery-40",
+    "params": {
+      "REOPEN_RATIO": 0.8,
+      "CALM_US": 1000000,
+      "VG_TH": 1.25
+    }
+  },
+  {
+    "name": "recovery-41",
+    "params": {
+      "REOPEN_RATIO": 0.8,
+      "CALM_US": 1000000,
+      "VG_TH": 1.5
+    }
+  },
+  {
+    "name": "recovery-42",
+    "params": {
+      "REOPEN_RATIO": 0.8,
+      "CALM_US": 1000000,
+      "VG_TH": 1.75
+    }
+  },
+  {
+    "name": "recovery-43",
+    "params": {
+      "REOPEN_RATIO": 0.8,
+      "CALM_US": 1000000,
+      "VG_TH": 2.0
+    }
+  },
+  {
+    "name": "recovery-44",
+    "params": {
+      "REOPEN_RATIO": 0.8,
+      "CALM_US": 3000000,
+      "VG_TH": 1.25
+    }
+  },
+  {
+    "name": "recovery-45",
+    "params": {
+      "REOPEN_RATIO": 0.8,
+      "CALM_US": 3000000,
+      "VG_TH": 1.5
+    }
+  },
+  {
+    "name": "recovery-46",
+    "params": {
+      "REOPEN_RATIO": 0.8,
+      "CALM_US": 3000000,
+      "VG_TH": 1.75
+    }
+  },
+  {
+    "name": "recovery-47",
+    "params": {
+      "REOPEN_RATIO": 0.8,
+      "CALM_US": 3000000,
+      "VG_TH": 2.0
+    }
+  },
+  {
+    "name": "recovery-48",
+    "params": {
+      "REOPEN_RATIO": 1.0,
+      "CALM_US": 0,
+      "VG_TH": 1.25
+    }
+  },
+  {
+    "name": "recovery-49",
+    "params": {
+      "REOPEN_RATIO": 1.0,
+      "CALM_US": 0,
+      "VG_TH": 1.5
+    }
+  },
+  {
+    "name": "recovery-50",
+    "params": {
+      "REOPEN_RATIO": 1.0,
+      "CALM_US": 0,
+      "VG_TH": 1.75
+    }
+  },
+  {
+    "name": "recovery-51",
+    "params": {
+      "REOPEN_RATIO": 1.0,
+      "CALM_US": 0,
+      "VG_TH": 2.0
+    }
+  },
+  {
+    "name": "recovery-52",
+    "params": {
+      "REOPEN_RATIO": 1.0,
+      "CALM_US": 250000,
+      "VG_TH": 1.25
+    }
+  },
+  {
+    "name": "recovery-53",
+    "params": {
+      "REOPEN_RATIO": 1.0,
+      "CALM_US": 250000,
+      "VG_TH": 1.5
+    }
+  },
+  {
+    "name": "recovery-54",
+    "params": {
+      "REOPEN_RATIO": 1.0,
+      "CALM_US": 250000,
+      "VG_TH": 1.75
+    }
+  },
+  {
+    "name": "recovery-55",
+    "params": {
+      "REOPEN_RATIO": 1.0,
+      "CALM_US": 250000,
+      "VG_TH": 2.0
+    }
+  },
+  {
+    "name": "recovery-56",
+    "params": {
+      "REOPEN_RATIO": 1.0,
+      "CALM_US": 1000000,
+      "VG_TH": 1.25
+    }
+  },
+  {
+    "name": "recovery-57",
+    "params": {
+      "REOPEN_RATIO": 1.0,
+      "CALM_US": 1000000,
+      "VG_TH": 1.5
+    }
+  },
+  {
+    "name": "recovery-58",
+    "params": {
+      "REOPEN_RATIO": 1.0,
+      "CALM_US": 1000000,
+      "VG_TH": 1.75
+    }
+  },
+  {
+    "name": "recovery-59",
+    "params": {
+      "REOPEN_RATIO": 1.0,
+      "CALM_US": 1000000,
+      "VG_TH": 2.0
+    }
+  },
+  {
+    "name": "recovery-60",
+    "params": {
+      "REOPEN_RATIO": 1.0,
+      "CALM_US": 3000000,
+      "VG_TH": 1.25
+    }
+  },
+  {
+    "name": "recovery-61",
+    "params": {
+      "REOPEN_RATIO": 1.0,
+      "CALM_US": 3000000,
+      "VG_TH": 1.5
+    }
+  },
+  {
+    "name": "recovery-62",
+    "params": {
+      "REOPEN_RATIO": 1.0,
+      "CALM_US": 3000000,
+      "VG_TH": 1.75
+    }
+  },
+  {
+    "name": "recovery-63",
+    "params": {
+      "REOPEN_RATIO": 1.0,
+      "CALM_US": 3000000,
+      "VG_TH": 2.0
+    }
+  }
+]

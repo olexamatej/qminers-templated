@@ -1,0 +1,22 @@
+{
+  "before_drain": {
+    "internal_us": 790000,
+    "cash": -100.0,
+    "inventory": 1,
+    "executable_sweep": 101.0,
+    "penalty": 0.0,
+    "pnl": 1.0
+  },
+  "after_drain": {
+    "internal_us": 795000,
+    "cash": -100.0,
+    "inventory": 1,
+    "executable_sweep": 101.0,
+    "penalty": 0.0,
+    "pnl": 1.0
+  },
+  "delta_pnl": 0.0,
+  "actual_final_internal_us": 795000,
+  "official_cli_parity": true,
+  "observer_runtime_s": 0.00586783979088068
+}

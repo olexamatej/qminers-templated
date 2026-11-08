@@ -1,0 +1,107 @@
+{
+  "aliases": [
+    {
+      "hypothesis_revision": "r1-20261107-123500z-mm-capacity-r2",
+      "kind": "registered-candidate",
+      "label": "r1-20261107-123500z-mm-capacity-C005",
+      "original_config": "experiments/configs/r1-20261107-123500z-mm-capacity-C005.json",
+      "original_dataset": "362e8208be1eeec32ad190d097774e26448f0d5149575a8e1b1efd1db1735940",
+      "original_strategy": "strategies/inventory_market_maker.py",
+      "params": {},
+      "recovered_from": "strategies/inventory_market_maker.py",
+      "seed": 0
+    },
+    {
+      "hypothesis_revision": "r1-20261107-132300z-alignment-r1",
+      "kind": "standalone-strategy",
+      "label": "strategies/inventory_market_maker.py",
+      "original_strategy": "strategies/inventory_market_maker.py",
+      "params": {},
+      "recovered_from": "strategies/inventory_market_maker.py",
+      "seed": 0
+    },
+    {
+      "hypothesis_revision": "r1-20261107-132300z-alignment-r1",
+      "kind": "standalone-strategy",
+      "label": "experiments/r1-20261107-125907z-legacy-mm/current.py",
+      "original_strategy": "experiments/r1-20261107-125907z-legacy-mm/current.py",
+      "params": {},
+      "recovered_from": "experiments/r1-20261107-125907z-legacy-mm/current.py",
+      "seed": 0
+    }
+  ],
+  "candidate": "r1-20261107-132300z-alignment-A018",
+  "effective_params": {},
+  "outcome": {
+    "actual_end_us": 7199997241,
+    "backend": "simulator._engine_native",
+    "execution_config": {
+      "book_delta_log_path": "/home/dev/projects/personal/qminers-templated/logs/experiments/20261107T132944192393Z-3ba9500b369c/book_deltas.csv",
+      "event_log_path": "/home/dev/projects/personal/qminers-templated/logs/experiments/20261107T132944192393Z-3ba9500b369c/events.csv",
+      "max_position": 100,
+      "max_potential_position": 1000,
+      "min_log_level": "INFO",
+      "order_accept_delay_ms": 5,
+      "position_breach_penalty_per_second": 10000.0,
+      "progress_fd": 2,
+      "public_depth": 20,
+      "run_log_path": "/home/dev/projects/personal/qminers-templated/logs/experiments/20261107T132944192393Z-3ba9500b369c/run.jsonl",
+      "show_progress": false,
+      "trade_log_path": "/home/dev/projects/personal/qminers-templated/logs/experiments/20261107T132944192393Z-3ba9500b369c/trades.csv"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-11-07T13:30:06.889079+00:00",
+    "last_market_event_us": 7199997241,
+    "measured_events": 2646627,
+    "metrics": {
+      "abs_inventory_q50": 97,
+      "abs_inventory_q68": 100,
+      "abs_inventory_q95": 100,
+      "abs_inventory_q997": 100,
+      "breach_penalty": 0.0,
+      "cash": -246697,
+      "closed_position_cycles": 8133,
+      "drawdown_sampled": 899.0,
+      "fills": 17800,
+      "inventory": 49,
+      "mark_price": 10052.0,
+      "own_fill_events": 29853,
+      "pnl": 245851.0,
+      "pnl_se": 8729.099990288556,
+      "terminal_markout": 492548.0,
+      "traded_volume": 1571277
+    },
+    "output_sha256": {
+      "book_deltas.csv": "ba978987e46a60ed8e85eb8972f7a3ad448fab5fbc5e04680fdc77b509d5dfc9",
+      "events.csv": "9e3d6e071acd6c21f9615b897843d18caa7c0ede115a7c9a29130ffb2c31fd52",
+      "fills.csv": "884a38dec838bd73f62ee7f3fa554df7367de28632d807d2071ce14fd6aac911",
+      "metadata.json": "f75040c780524262d364bdce830f9dedfa1ee783d4f6526e4e9c43d2f7e61da7",
+      "pnl.csv": "97cedc1a974cdf31150892f8f603ffe0263759f43c32949fea6ab2166da27b90",
+      "result.json": "19daf8ab18c9920c438a537abe8e506f020c8ce8806e84fb2cfdc1f0f2eb9418",
+      "run.jsonl": "955bca3201d88417350065aea8dc7715b1d2045860a15acb8496e8f5de1cfd45",
+      "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trades.csv": "ff45e0c38916ee07e7d8e1cc59b322fa753f0384949ba2a7c874748b2d7c7767",
+      "worker_result.json": "3e2617d2e4979ca8bc737f48e481817463711699c241ea0d328babaa43012582"
+    },
+    "runtime_seconds": 22.7837708730367,
+    "status": "completed",
+    "strategy_class": "InventoryMarketMaker"
+  },
+  "params": {},
+  "pnl_per_traded_lot": 0.15646572819432855,
+  "resolved_strategy_settings": {
+    "class_constants": {
+      "EDGE": 0.5,
+      "IMPROVE": 1,
+      "LOT_SIZE": 200,
+      "MAX_ORDERS": 3,
+      "MAX_POSITION": 100,
+      "SKEW": 0
+    },
+    "dataclasses": {},
+    "module_constants": {}
+  },
+  "run": "20261107T132944192393Z-3ba9500b369c",
+  "status": "completed"
+}

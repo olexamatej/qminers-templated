@@ -1,0 +1,222 @@
+{
+  "member": "Dominik Huml",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "source_sha256": "e20f087109b8fc9ef5e838a53705512c8c706fa824fd5cdde3c2534dce4b704e",
+  "static": {
+    "bytes": 35766,
+    "classes": [
+      "InsertFairMM"
+    ],
+    "imports": [
+      "math",
+      "simulator.models",
+      "simulator.strategy"
+    ],
+    "known_rule_violations": [],
+    "no_argument_construction": true,
+    "server_acceptance": "not tested; complete server allowlist unavailable"
+  },
+  "direct_probes": {
+    "one_sided_history": {
+      "callbacks": 25001,
+      "elapsed_market_us": 25000000000,
+      "retained_inserts": 25000,
+      "expired_inserts": 24999,
+      "oldest_us": 1000000,
+      "newest_us": 25000000000,
+      "window_us": 500000,
+      "p2": 0
+    },
+    "one_sided_flow": {
+      "public_aggressive_buy_lots": 20,
+      "cumulative_flow": 0,
+      "last_flow_history": [
+        0
+      ],
+      "expected_all_trade_flow": 20
+    },
+    "cancel_pending_exposure": {
+      "before": 100,
+      "reported_after_cancel": 0,
+      "awaiting_cancel_ack": 100,
+      "actions": [
+        [
+          "send",
+          "u0",
+          {
+            "side": "B",
+            "price": 100,
+            "quantity": 100,
+            "order_type": "limit",
+            "client_order_id": null
+          }
+        ],
+        [
+          "send",
+          "u1",
+          {
+            "side": "A",
+            "price": 102,
+            "quantity": 100,
+            "order_type": "limit",
+            "client_order_id": null
+          }
+        ],
+        [
+          "cancel",
+          "u0"
+        ],
+        [
+          "cancel",
+          "u1"
+        ]
+      ]
+    }
+  },
+  "parity": [
+    {
+      "seed": 7,
+      "events": 602,
+      "trace_entries": 1281,
+      "prefix_entries": 1281,
+      "statuses": {
+        "accepted": 22,
+        "canceled": 14,
+        "filled": 8,
+        "partially_filled": 13
+      },
+      "result": {
+        "fills": 15,
+        "traded_volume": 1374,
+        "inventory": -100,
+        "cash": 9400.0,
+        "mark_price": 104.0,
+        "breach_penalty": 0.0,
+        "pnl": -1000.0,
+        "pnl_se": 380.00000000000006,
+        "abs_inventory_q50": 100,
+        "abs_inventory_q68": 100,
+        "abs_inventory_q95": 100,
+        "abs_inventory_q997": 100
+      },
+      "max_abs_inventory": 100,
+      "native_seconds": 0.016478773031849414,
+      "reference_seconds": 0.020039465976879,
+      "suffix_invariant": true,
+      "observer_preserves_outcome": true
+    },
+    {
+      "seed": 41,
+      "events": 602,
+      "trace_entries": 1261,
+      "prefix_entries": 1261,
+      "statuses": {
+        "accepted": 15,
+        "filled": 7,
+        "canceled": 8,
+        "rejected": 1,
+        "partially_filled": 10
+      },
+      "result": {
+        "fills": 12,
+        "traded_volume": 1064,
+        "inventory": -100,
+        "cash": 8877.0,
+        "mark_price": 105.0,
+        "breach_penalty": 0.0,
+        "pnl": -1623.0,
+        "pnl_se": 1873.0,
+        "abs_inventory_q50": 100,
+        "abs_inventory_q68": 100,
+        "abs_inventory_q95": 100,
+        "abs_inventory_q997": 100
+      },
+      "max_abs_inventory": 100,
+      "native_seconds": 0.017090392007958144,
+      "reference_seconds": 0.020318408031016588,
+      "suffix_invariant": true,
+      "observer_preserves_outcome": true
+    },
+    {
+      "seed": 703,
+      "events": 602,
+      "trace_entries": 1215,
+      "prefix_entries": 1215,
+      "statuses": {
+        "accepted": 21,
+        "canceled": 14,
+        "filled": 7,
+        "rejected": 1,
+        "partially_filled": 8
+      },
+      "result": {
+        "fills": 14,
+        "traded_volume": 1474,
+        "inventory": -100,
+        "cash": 10054.0,
+        "mark_price": 101.0,
+        "breach_penalty": 360.03,
+        "pnl": -406.03,
+        "pnl_se": 154.02999999999997,
+        "abs_inventory_q50": 100,
+        "abs_inventory_q68": 100,
+        "abs_inventory_q95": 100,
+        "abs_inventory_q997": 199
+      },
+      "max_abs_inventory": 199,
+      "native_seconds": 0.014466851949691772,
+      "reference_seconds": 0.030532728997059166,
+      "suffix_invariant": true,
+      "observer_preserves_outcome": true
+    },
+    {
+      "seed": 20261107,
+      "events": 602,
+      "trace_entries": 1293,
+      "prefix_entries": 1293,
+      "statuses": {
+        "accepted": 33,
+        "partially_filled": 20,
+        "canceled": 20,
+        "filled": 13
+      },
+      "result": {
+        "fills": 23,
+        "traded_volume": 2696,
+        "inventory": -100,
+        "cash": 5658.0,
+        "mark_price": 101.0,
+        "breach_penalty": 0.0,
+        "pnl": -4442.0,
+        "pnl_se": 2290.0,
+        "abs_inventory_q50": 100,
+        "abs_inventory_q68": 100,
+        "abs_inventory_q95": 100,
+        "abs_inventory_q997": 100
+      },
+      "max_abs_inventory": 100,
+      "native_seconds": 0.01551908504916355,
+      "reference_seconds": 0.019338937010616064,
+      "suffix_invariant": true,
+      "observer_preserves_outcome": true
+    }
+  ],
+  "sources": {
+    "research/ifj_fast_gauntlet_20261107/baseline.py": "e20f087109b8fc9ef5e838a53705512c8c706fa824fd5cdde3c2534dce4b704e",
+    "experiments/r2-20261107-230000z-gauntlet-compliance/audit.py": "f4536c5c8a677f7239434a037a0a144d12501f1540af489774779ee15a8d68f8",
+    "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+    "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+    "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+    "build_native.py": "01fa2f86481104b8adc68fd6ea3ebebb8692a73388c37527e5740011342c1dca"
+  },
+  "commands": {
+    "argv": [
+      "experiments/r2-20261107-230000z-gauntlet-compliance/audit.py",
+      "--output",
+      "experiments/r2-20261107-230000z-gauntlet-compliance/evidence-01"
+    ],
+    "interpreter": "/home/dev/projects/personal/qminers-templated/.venv/bin/python",
+    "python": "3.13.15 (main, Sep  1 2026, 14:18:08) [Clang 22.1.3 ]"
+  }
+}

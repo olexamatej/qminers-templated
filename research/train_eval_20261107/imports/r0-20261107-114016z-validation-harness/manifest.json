@@ -1,0 +1,2294 @@
+{
+  "id": "r0-20261107-114016z-validation-harness",
+  "chosen_ref": "refs/remotes/origin/experiments/finalization-09-12-20261107",
+  "chosen_commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+  "selection": "newest cached owning-ref commit timestamp, then SHA/ref lexical order",
+  "report_versions": [
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/README.md",
+      "git_blob": "ca65b7cbf98ab89bc90ed9ec1e596d601276adc1",
+      "sha256": "ea0a00c3fdf7dc537af4e4e7d2585d611b1bd3cdae3e08c17098ded6ad710089",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/README.md",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 10226
+    }
+  ],
+  "files": [
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/README.md",
+      "git_blob": "ca65b7cbf98ab89bc90ed9ec1e596d601276adc1",
+      "sha256": "ea0a00c3fdf7dc537af4e4e7d2585d611b1bd3cdae3e08c17098ded6ad710089",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/README.md",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 10226
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/development-plan.json",
+      "git_blob": "b83b80a0d2fb51cc1fb01a943d56cbb076816426",
+      "sha256": "96b6c4d4358a57adbb57482bca6a513f733d71b68387dbadd7e86f925152a07a",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/development-plan.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1113
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/diagnostics.py",
+      "git_blob": "16eb28eae860a78d8739f42bda49a2105f9aaead",
+      "sha256": "d4d35be6652288fcf152f70294fab035498b809b47a1a4895fcf20aa6710317d",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/diagnostics.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3662,
+      "imports": [
+        "import argparse",
+        "import bisect",
+        "from collections import Counter",
+        "import csv",
+        "import json",
+        "from pathlib import Path"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/evidence.json",
+      "git_blob": "c13f75a22cf78f53f99e0e2e18d59740c76730c8",
+      "sha256": "e054fd4abbd36259ecd0dc55206ddb64a5051cf18390afac34b9b0062599842a",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/evidence.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3194
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/harness.py",
+      "git_blob": "7308c9234c5fc639bfe7823d845506b83cc436a0",
+      "sha256": "5018fc51cce99aa14b859ae207c9abf3b9b70ffd32306e264c57ec69be7d2ee2",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/harness.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 12111,
+      "imports": [
+        "from __future__ import annotations",
+        "import argparse",
+        "import ast",
+        "import csv",
+        "import gzip",
+        "import hashlib",
+        "import json",
+        "import os",
+        "from pathlib import Path",
+        "import shlex",
+        "import shutil",
+        "import subprocess",
+        "import sys",
+        "import time",
+        "from datetime import datetime, timezone",
+        "from uuid import uuid4"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/observer.py",
+      "git_blob": "a252cb1022663e6d402357311a0683ba6e3a5a90",
+      "sha256": "7f6bec4b54a8fe4948712418fc05868c9d1015cca431bb00fc0bd86a57eac679",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/observer.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1937,
+      "imports": [
+        "import json",
+        "from pathlib import Path",
+        "import sys",
+        "import time",
+        "from simulator.main import load_strategy_from_file",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from harness import SETTINGS, dump"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/record_evidence.py",
+      "git_blob": "76ee4bf1865a1796f8456c7cb8092c3ac075093f",
+      "sha256": "ee995414bb601f869008d91cc6705199c4c91f8d17f5f87ac370906e13836612",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/record_evidence.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 2145,
+      "imports": [
+        "from pathlib import Path",
+        "import json",
+        "import unittest",
+        "import harness as h",
+        "from test_harness import HEADER, ROWS, BUY"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114601-95506b53c4/endpoint-observer.json",
+      "git_blob": "f1af90c669e5700dabd93f8e754685b93f248542",
+      "sha256": "829bd3bb43e1f4568beceeaf52f9059037eebee8ee83bed085cc3bde81d46658",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114601-95506b53c4/endpoint-observer.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 441
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114601-95506b53c4/plan.json",
+      "git_blob": "065e6795842861d81d9499e7de585c900771dcc3",
+      "sha256": "daafcf9d6aa0f6d7f8fbc1d28b6aa0e8e3fef9722af4078562e70edad925e9c3",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114601-95506b53c4/plan.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1053
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114601-95506b53c4/source.py",
+      "git_blob": "a6669302b7cf40e4796c7858a6e8e0b2a62ad289",
+      "sha256": "1998b790b7670b9a311a1986daec5552aa886bd448cc1a322199af11fbe3415e",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114601-95506b53c4/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 326,
+      "imports": [
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "NoTrade"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114601-95506b53c4/status.json",
+      "git_blob": "b7c7534afbca5ed5d3b1f6d2ea4e7a98acf3ba86",
+      "sha256": "913ec440eb0c99fad6f70e0c8dd039d254c87964b440f4273431e742323505b8",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114601-95506b53c4/status.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 79
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114601-95506b53c4/strategy.py",
+      "git_blob": "c1cafb24cec55e3868b884f92b28e6765c63f24e",
+      "sha256": "168c0e5b4053193fe120cf11bb1f6576e13f10fe26b8eac080cb855674205e78",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114601-95506b53c4/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1161,
+      "imports": [
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "NoTrade"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-1c4130d079/plan.json",
+      "git_blob": "065e6795842861d81d9499e7de585c900771dcc3",
+      "sha256": "daafcf9d6aa0f6d7f8fbc1d28b6aa0e8e3fef9722af4078562e70edad925e9c3",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-1c4130d079/plan.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1053
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-1c4130d079/source.py",
+      "git_blob": "de4719ba3032b10456302a22c1f0e7caaf141f4a",
+      "sha256": "e63f118c7b12160128b5199569b6b770f53c137734578a9da27a71d00a542bfb",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-1c4130d079/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 618,
+      "imports": [
+        "from simulator.strategy import BaseStrategy",
+        "from simulator.models import OrderRequest, Side, OrderType"
+      ],
+      "strategy_classes": [
+        "Probe"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-1c4130d079/status.json",
+      "git_blob": "26f8624b2220286f6f1d326cef59ec2d1dc82a40",
+      "sha256": "eb95597e18a5e81c6169b35d77226ee37ad4bdb73c86408c1a27c77636109395",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-1c4130d079/status.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 79
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-1c4130d079/strategy.py",
+      "git_blob": "7a8afbfa6d6089a07ca5c9f1e98988703bc25152",
+      "sha256": "1c731f16d5c0c054f7116c058923d6226cc5a51c7131bdef4e85bb3fbbb80e66",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-1c4130d079/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1458,
+      "imports": [
+        "from simulator.strategy import BaseStrategy",
+        "from simulator.models import OrderRequest, Side, OrderType"
+      ],
+      "strategy_classes": [
+        "Probe"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-288fbb0756/endpoint-observer.json",
+      "git_blob": "15e3b9edb624d72a3a3aef6a4025c87658e077cc",
+      "sha256": "c36990f30d0a8cafd89409f90d0cc3be46038660da7fd7e0e695730298f4e846",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-288fbb0756/endpoint-observer.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 457
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-288fbb0756/plan.json",
+      "git_blob": "065e6795842861d81d9499e7de585c900771dcc3",
+      "sha256": "daafcf9d6aa0f6d7f8fbc1d28b6aa0e8e3fef9722af4078562e70edad925e9c3",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-288fbb0756/plan.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1053
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-288fbb0756/source.py",
+      "git_blob": "2d5c9fb15c8aa6a35a8ff50243c1bbbecc6bda88",
+      "sha256": "b02cb29fe263b4c4f1edd6e44559239fcf90d1fe28c5067105f6dd78bf8851e9",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-288fbb0756/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 594,
+      "imports": [
+        "from simulator.strategy import BaseStrategy",
+        "from simulator.models import OrderRequest, Side, OrderType"
+      ],
+      "strategy_classes": [
+        "Probe"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-288fbb0756/status.json",
+      "git_blob": "1f49c5ddf061efad36c430fbcfd2b07c3ffc105c",
+      "sha256": "7970adfe21a50d008cf7da8aa0410f899dbcd2ebbfbdcb4c68af56f5f9bf7cf8",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-288fbb0756/status.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 79
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-288fbb0756/strategy.py",
+      "git_blob": "aa6ac75f5017f2993030f252e89168b88c26f7d1",
+      "sha256": "b3b709255b7e78460de71344c69699238871df6c6ff0a35202b7751c5caaee7f",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-288fbb0756/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1434,
+      "imports": [
+        "from simulator.strategy import BaseStrategy",
+        "from simulator.models import OrderRequest, Side, OrderType"
+      ],
+      "strategy_classes": [
+        "Probe"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-9f8f9828a7/plan.json",
+      "git_blob": "7cf49f7f89cebc5b9950866566f3fe4838361885",
+      "sha256": "63f3b52ead06456781656cba0343eb5734147d65b1b90a0921c85bbd66769c3b",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-9f8f9828a7/plan.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1114
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-9f8f9828a7/source.py",
+      "git_blob": "a6669302b7cf40e4796c7858a6e8e0b2a62ad289",
+      "sha256": "1998b790b7670b9a311a1986daec5552aa886bd448cc1a322199af11fbe3415e",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-9f8f9828a7/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 326,
+      "imports": [
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "NoTrade"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-9f8f9828a7/status.json",
+      "git_blob": "52933f3d51417488d4cf6de9bb7f30c772c98c48",
+      "sha256": "08fd29531917b2f399f36a0f274881dcc84c7786f53b8965f1dd5c366e17a8a9",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-9f8f9828a7/status.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 78
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-9f8f9828a7/strategy.py",
+      "git_blob": "aff990dac86336162c1471cfb0931d0f4400cdbb",
+      "sha256": "4d39bced9dfd80da06d43f927ce4f8ed6872598dc26ca1b1e5427a2ba7efafb2",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-9f8f9828a7/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1186,
+      "imports": [
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "NoTrade"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114625-1228a1b081/plan.json",
+      "git_blob": "7cf49f7f89cebc5b9950866566f3fe4838361885",
+      "sha256": "63f3b52ead06456781656cba0343eb5734147d65b1b90a0921c85bbd66769c3b",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114625-1228a1b081/plan.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1114
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114625-1228a1b081/source.py",
+      "git_blob": "a6669302b7cf40e4796c7858a6e8e0b2a62ad289",
+      "sha256": "1998b790b7670b9a311a1986daec5552aa886bd448cc1a322199af11fbe3415e",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114625-1228a1b081/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 326,
+      "imports": [
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "NoTrade"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114625-1228a1b081/status.json",
+      "git_blob": "9f20f09f11af3f00092067b7ee76acf2808f488c",
+      "sha256": "1f5196e2dd8d122fce13596ba97fe4b56c80725a9c56b8503fc817eb2ed52d7d",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114625-1228a1b081/status.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 78
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114625-1228a1b081/strategy.py",
+      "git_blob": "aff990dac86336162c1471cfb0931d0f4400cdbb",
+      "sha256": "4d39bced9dfd80da06d43f927ce4f8ed6872598dc26ca1b1e5427a2ba7efafb2",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114625-1228a1b081/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1186,
+      "imports": [
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "NoTrade"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114646-3e575f8413/plan.json",
+      "git_blob": "7cf49f7f89cebc5b9950866566f3fe4838361885",
+      "sha256": "63f3b52ead06456781656cba0343eb5734147d65b1b90a0921c85bbd66769c3b",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114646-3e575f8413/plan.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1114
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114646-3e575f8413/source.py",
+      "git_blob": "a6669302b7cf40e4796c7858a6e8e0b2a62ad289",
+      "sha256": "1998b790b7670b9a311a1986daec5552aa886bd448cc1a322199af11fbe3415e",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114646-3e575f8413/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 326,
+      "imports": [
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "NoTrade"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114646-3e575f8413/status.json",
+      "git_blob": "c61173edc456518f9e1e1c14c9d523a8e1c31ca1",
+      "sha256": "7efa5dc3290bdc948f9705c03391fbe42024d4115f2b33f0b9064fc4d006ad13",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114646-3e575f8413/status.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 78
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114646-3e575f8413/strategy.py",
+      "git_blob": "b7c727cd75ceb51aeee824771c321be80cd6214e",
+      "sha256": "09a09528c64c4e909017585c1b491cd3efe70dcd3fe7d999099448ebdf1204e2",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114646-3e575f8413/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1186,
+      "imports": [
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "NoTrade"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114728-29a63639a9/endpoint-observer.json",
+      "git_blob": "1ec461a2bb31d8fb20f6442d497f808d627ba87c",
+      "sha256": "a59974aca93fbedabca1da8fdd3cddb3cf80dc314c7c59dbec4691c00862a4e6",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114728-29a63639a9/endpoint-observer.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 441
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114728-29a63639a9/plan.json",
+      "git_blob": "065e6795842861d81d9499e7de585c900771dcc3",
+      "sha256": "daafcf9d6aa0f6d7f8fbc1d28b6aa0e8e3fef9722af4078562e70edad925e9c3",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114728-29a63639a9/plan.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1053
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114728-29a63639a9/source.py",
+      "git_blob": "a6669302b7cf40e4796c7858a6e8e0b2a62ad289",
+      "sha256": "1998b790b7670b9a311a1986daec5552aa886bd448cc1a322199af11fbe3415e",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114728-29a63639a9/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 326,
+      "imports": [
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "NoTrade"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114728-29a63639a9/status.json",
+      "git_blob": "851002302a2bdb028962a5b7dad56fc9957699c0",
+      "sha256": "c8fe3e6e44871fe47927a474120b01be6dea174ee94c87299cb3535edb6351a6",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114728-29a63639a9/status.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 79
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114728-29a63639a9/strategy.py",
+      "git_blob": "c1cafb24cec55e3868b884f92b28e6765c63f24e",
+      "sha256": "168c0e5b4053193fe120cf11bb1f6576e13f10fe26b8eac080cb855674205e78",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114728-29a63639a9/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1161,
+      "imports": [
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "NoTrade"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-90a6b18370/endpoint-observer.json",
+      "git_blob": "2dfe355c2c03d53da86750c32f5a6bfedbfdff1a",
+      "sha256": "0585bbc6aef5af5c39245c7dae934f99881348e210d3c424c71a78b286c69b3c",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-90a6b18370/endpoint-observer.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 457
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-90a6b18370/plan.json",
+      "git_blob": "065e6795842861d81d9499e7de585c900771dcc3",
+      "sha256": "daafcf9d6aa0f6d7f8fbc1d28b6aa0e8e3fef9722af4078562e70edad925e9c3",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-90a6b18370/plan.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1053
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-90a6b18370/source.py",
+      "git_blob": "2d5c9fb15c8aa6a35a8ff50243c1bbbecc6bda88",
+      "sha256": "b02cb29fe263b4c4f1edd6e44559239fcf90d1fe28c5067105f6dd78bf8851e9",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-90a6b18370/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 594,
+      "imports": [
+        "from simulator.strategy import BaseStrategy",
+        "from simulator.models import OrderRequest, Side, OrderType"
+      ],
+      "strategy_classes": [
+        "Probe"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-90a6b18370/status.json",
+      "git_blob": "cd5461ba7b209bfb97db99ab4ab0303ced511e7f",
+      "sha256": "4bc017ead59459090242f1ddf8aaaf2f0048f4d8e653e5d13472ce454c2f009e",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-90a6b18370/status.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 79
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-90a6b18370/strategy.py",
+      "git_blob": "aa6ac75f5017f2993030f252e89168b88c26f7d1",
+      "sha256": "b3b709255b7e78460de71344c69699238871df6c6ff0a35202b7751c5caaee7f",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-90a6b18370/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1434,
+      "imports": [
+        "from simulator.strategy import BaseStrategy",
+        "from simulator.models import OrderRequest, Side, OrderType"
+      ],
+      "strategy_classes": [
+        "Probe"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-a50fd23e50/plan.json",
+      "git_blob": "7cf49f7f89cebc5b9950866566f3fe4838361885",
+      "sha256": "63f3b52ead06456781656cba0343eb5734147d65b1b90a0921c85bbd66769c3b",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-a50fd23e50/plan.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1114
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-a50fd23e50/source.py",
+      "git_blob": "a6669302b7cf40e4796c7858a6e8e0b2a62ad289",
+      "sha256": "1998b790b7670b9a311a1986daec5552aa886bd448cc1a322199af11fbe3415e",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-a50fd23e50/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 326,
+      "imports": [
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "NoTrade"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-a50fd23e50/status.json",
+      "git_blob": "c4df7c8e84f5ff2e1f5b08a95fc88da0adf06204",
+      "sha256": "244c2da1947e76be7bb131d0c88c15420e83bb7f12bbd85a8d6bec600ee0ff76",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-a50fd23e50/status.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 78
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-a50fd23e50/strategy.py",
+      "git_blob": "aff990dac86336162c1471cfb0931d0f4400cdbb",
+      "sha256": "4d39bced9dfd80da06d43f927ce4f8ed6872598dc26ca1b1e5427a2ba7efafb2",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-a50fd23e50/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1186,
+      "imports": [
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "NoTrade"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-c8864a8d28/plan.json",
+      "git_blob": "065e6795842861d81d9499e7de585c900771dcc3",
+      "sha256": "daafcf9d6aa0f6d7f8fbc1d28b6aa0e8e3fef9722af4078562e70edad925e9c3",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-c8864a8d28/plan.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1053
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-c8864a8d28/source.py",
+      "git_blob": "de4719ba3032b10456302a22c1f0e7caaf141f4a",
+      "sha256": "e63f118c7b12160128b5199569b6b770f53c137734578a9da27a71d00a542bfb",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-c8864a8d28/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 618,
+      "imports": [
+        "from simulator.strategy import BaseStrategy",
+        "from simulator.models import OrderRequest, Side, OrderType"
+      ],
+      "strategy_classes": [
+        "Probe"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-c8864a8d28/status.json",
+      "git_blob": "b2465afc13d31c47a8eaff8e76fd8a640e5fd7ba",
+      "sha256": "62afd30e0d472b1ff76035c2b8062264a3e37fa48fa859d929c1c2e92525df2e",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-c8864a8d28/status.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 78
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-c8864a8d28/strategy.py",
+      "git_blob": "7a8afbfa6d6089a07ca5c9f1e98988703bc25152",
+      "sha256": "1c731f16d5c0c054f7116c058923d6226cc5a51c7131bdef4e85bb3fbbb80e66",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-c8864a8d28/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1458,
+      "imports": [
+        "from simulator.strategy import BaseStrategy",
+        "from simulator.models import OrderRequest, Side, OrderType"
+      ],
+      "strategy_classes": [
+        "Probe"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114747-18a269bb4d/plan.json",
+      "git_blob": "7cf49f7f89cebc5b9950866566f3fe4838361885",
+      "sha256": "63f3b52ead06456781656cba0343eb5734147d65b1b90a0921c85bbd66769c3b",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114747-18a269bb4d/plan.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1114
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114747-18a269bb4d/source.py",
+      "git_blob": "a6669302b7cf40e4796c7858a6e8e0b2a62ad289",
+      "sha256": "1998b790b7670b9a311a1986daec5552aa886bd448cc1a322199af11fbe3415e",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114747-18a269bb4d/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 326,
+      "imports": [
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "NoTrade"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114747-18a269bb4d/status.json",
+      "git_blob": "70b1347916c814f8d38c8687f841e9a7cde13008",
+      "sha256": "293eb8fe8a81f9c4d7bbc86781075ded54a02b81a8e8199583a372663cc0dc87",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114747-18a269bb4d/status.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 77
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114747-18a269bb4d/strategy.py",
+      "git_blob": "aff990dac86336162c1471cfb0931d0f4400cdbb",
+      "sha256": "4d39bced9dfd80da06d43f927ce4f8ed6872598dc26ca1b1e5427a2ba7efafb2",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114747-18a269bb4d/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1186,
+      "imports": [
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "NoTrade"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114806-5144c6c685/plan.json",
+      "git_blob": "7cf49f7f89cebc5b9950866566f3fe4838361885",
+      "sha256": "63f3b52ead06456781656cba0343eb5734147d65b1b90a0921c85bbd66769c3b",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114806-5144c6c685/plan.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1114
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114806-5144c6c685/source.py",
+      "git_blob": "a6669302b7cf40e4796c7858a6e8e0b2a62ad289",
+      "sha256": "1998b790b7670b9a311a1986daec5552aa886bd448cc1a322199af11fbe3415e",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114806-5144c6c685/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 326,
+      "imports": [
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "NoTrade"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114806-5144c6c685/status.json",
+      "git_blob": "fcb7a32e86cb20cf4b6725aa4c10c27e382bc0f5",
+      "sha256": "43e9bbc044fe4929d4baecdcace61154c7b1bc28c3e317c04287f2737e31efca",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114806-5144c6c685/status.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 78
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114806-5144c6c685/strategy.py",
+      "git_blob": "b7c727cd75ceb51aeee824771c321be80cd6214e",
+      "sha256": "09a09528c64c4e909017585c1b491cd3efe70dcd3fe7d999099448ebdf1204e2",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114806-5144c6c685/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1186,
+      "imports": [
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "NoTrade"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/strategy.py",
+      "git_blob": "a6669302b7cf40e4796c7858a6e8e0b2a62ad289",
+      "sha256": "1998b790b7670b9a311a1986daec5552aa886bd448cc1a322199af11fbe3415e",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 326,
+      "imports": [
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "NoTrade"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/synthetic-buy.py",
+      "git_blob": "2d5c9fb15c8aa6a35a8ff50243c1bbbecc6bda88",
+      "sha256": "b02cb29fe263b4c4f1edd6e44559239fcf90d1fe28c5067105f6dd78bf8851e9",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/synthetic-buy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 594,
+      "imports": [
+        "from simulator.strategy import BaseStrategy",
+        "from simulator.models import OrderRequest, Side, OrderType"
+      ],
+      "strategy_classes": [
+        "Probe"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/synthetic-failure.py",
+      "git_blob": "de4719ba3032b10456302a22c1f0e7caaf141f4a",
+      "sha256": "e63f118c7b12160128b5199569b6b770f53c137734578a9da27a71d00a542bfb",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/synthetic-failure.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 618,
+      "imports": [
+        "from simulator.strategy import BaseStrategy",
+        "from simulator.models import OrderRequest, Side, OrderType"
+      ],
+      "strategy_classes": [
+        "Probe"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved"
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/synthetic-plan.json",
+      "git_blob": "065e6795842861d81d9499e7de585c900771dcc3",
+      "sha256": "daafcf9d6aa0f6d7f8fbc1d28b6aa0e8e3fef9722af4078562e70edad925e9c3",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/synthetic-plan.json",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1053
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/test_harness.py",
+      "git_blob": "8b2da80c6ff64fe4031ffc87a467f4bf11a78964",
+      "sha256": "e3439ed5940848913543a8ae38b3a3b9f4dd834416a0b6a33cfbb169b8b38030",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/test_harness.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6309,
+      "imports": [
+        "import csv",
+        "import json",
+        "from pathlib import Path",
+        "import tempfile",
+        "import unittest",
+        "import harness as h",
+        "from simulator.main import load_strategy_from_file",
+        "from simulator.models import LiveOrder, OrderType, Side",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig"
+      ],
+      "strategy_classes": []
+    }
+  ],
+  "strategy_variants": [
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114601-95506b53c4/source.py",
+      "git_blob": "a6669302b7cf40e4796c7858a6e8e0b2a62ad289",
+      "sha256": "1998b790b7670b9a311a1986daec5552aa886bd448cc1a322199af11fbe3415e",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114601-95506b53c4/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 326,
+      "imports": [
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "NoTrade"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114601-95506b53c4/source.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114601-95506b53c4/strategy.py",
+      "git_blob": "c1cafb24cec55e3868b884f92b28e6765c63f24e",
+      "sha256": "168c0e5b4053193fe120cf11bb1f6576e13f10fe26b8eac080cb855674205e78",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114601-95506b53c4/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1161,
+      "imports": [
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "NoTrade"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114601-95506b53c4/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-1c4130d079/source.py",
+      "git_blob": "de4719ba3032b10456302a22c1f0e7caaf141f4a",
+      "sha256": "e63f118c7b12160128b5199569b6b770f53c137734578a9da27a71d00a542bfb",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-1c4130d079/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 618,
+      "imports": [
+        "from simulator.strategy import BaseStrategy",
+        "from simulator.models import OrderRequest, Side, OrderType"
+      ],
+      "strategy_classes": [
+        "Probe"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-1c4130d079/source.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-1c4130d079/strategy.py",
+      "git_blob": "7a8afbfa6d6089a07ca5c9f1e98988703bc25152",
+      "sha256": "1c731f16d5c0c054f7116c058923d6226cc5a51c7131bdef4e85bb3fbbb80e66",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-1c4130d079/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1458,
+      "imports": [
+        "from simulator.strategy import BaseStrategy",
+        "from simulator.models import OrderRequest, Side, OrderType"
+      ],
+      "strategy_classes": [
+        "Probe"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-1c4130d079/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-288fbb0756/source.py",
+      "git_blob": "2d5c9fb15c8aa6a35a8ff50243c1bbbecc6bda88",
+      "sha256": "b02cb29fe263b4c4f1edd6e44559239fcf90d1fe28c5067105f6dd78bf8851e9",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-288fbb0756/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 594,
+      "imports": [
+        "from simulator.strategy import BaseStrategy",
+        "from simulator.models import OrderRequest, Side, OrderType"
+      ],
+      "strategy_classes": [
+        "Probe"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-288fbb0756/source.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-288fbb0756/strategy.py",
+      "git_blob": "aa6ac75f5017f2993030f252e89168b88c26f7d1",
+      "sha256": "b3b709255b7e78460de71344c69699238871df6c6ff0a35202b7751c5caaee7f",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-288fbb0756/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1434,
+      "imports": [
+        "from simulator.strategy import BaseStrategy",
+        "from simulator.models import OrderRequest, Side, OrderType"
+      ],
+      "strategy_classes": [
+        "Probe"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-288fbb0756/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-9f8f9828a7/source.py",
+      "git_blob": "a6669302b7cf40e4796c7858a6e8e0b2a62ad289",
+      "sha256": "1998b790b7670b9a311a1986daec5552aa886bd448cc1a322199af11fbe3415e",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-9f8f9828a7/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 326,
+      "imports": [
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "NoTrade"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-9f8f9828a7/source.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-9f8f9828a7/strategy.py",
+      "git_blob": "aff990dac86336162c1471cfb0931d0f4400cdbb",
+      "sha256": "4d39bced9dfd80da06d43f927ce4f8ed6872598dc26ca1b1e5427a2ba7efafb2",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-9f8f9828a7/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1186,
+      "imports": [
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "NoTrade"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-9f8f9828a7/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114625-1228a1b081/source.py",
+      "git_blob": "a6669302b7cf40e4796c7858a6e8e0b2a62ad289",
+      "sha256": "1998b790b7670b9a311a1986daec5552aa886bd448cc1a322199af11fbe3415e",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114625-1228a1b081/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 326,
+      "imports": [
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "NoTrade"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114625-1228a1b081/source.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114625-1228a1b081/strategy.py",
+      "git_blob": "aff990dac86336162c1471cfb0931d0f4400cdbb",
+      "sha256": "4d39bced9dfd80da06d43f927ce4f8ed6872598dc26ca1b1e5427a2ba7efafb2",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114625-1228a1b081/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1186,
+      "imports": [
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "NoTrade"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114625-1228a1b081/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114646-3e575f8413/source.py",
+      "git_blob": "a6669302b7cf40e4796c7858a6e8e0b2a62ad289",
+      "sha256": "1998b790b7670b9a311a1986daec5552aa886bd448cc1a322199af11fbe3415e",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114646-3e575f8413/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 326,
+      "imports": [
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "NoTrade"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114646-3e575f8413/source.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114646-3e575f8413/strategy.py",
+      "git_blob": "b7c727cd75ceb51aeee824771c321be80cd6214e",
+      "sha256": "09a09528c64c4e909017585c1b491cd3efe70dcd3fe7d999099448ebdf1204e2",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114646-3e575f8413/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1186,
+      "imports": [
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "NoTrade"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114646-3e575f8413/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114728-29a63639a9/source.py",
+      "git_blob": "a6669302b7cf40e4796c7858a6e8e0b2a62ad289",
+      "sha256": "1998b790b7670b9a311a1986daec5552aa886bd448cc1a322199af11fbe3415e",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114728-29a63639a9/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 326,
+      "imports": [
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "NoTrade"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114728-29a63639a9/source.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114728-29a63639a9/strategy.py",
+      "git_blob": "c1cafb24cec55e3868b884f92b28e6765c63f24e",
+      "sha256": "168c0e5b4053193fe120cf11bb1f6576e13f10fe26b8eac080cb855674205e78",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114728-29a63639a9/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1161,
+      "imports": [
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "NoTrade"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114728-29a63639a9/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-90a6b18370/source.py",
+      "git_blob": "2d5c9fb15c8aa6a35a8ff50243c1bbbecc6bda88",
+      "sha256": "b02cb29fe263b4c4f1edd6e44559239fcf90d1fe28c5067105f6dd78bf8851e9",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-90a6b18370/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 594,
+      "imports": [
+        "from simulator.strategy import BaseStrategy",
+        "from simulator.models import OrderRequest, Side, OrderType"
+      ],
+      "strategy_classes": [
+        "Probe"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-90a6b18370/source.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-90a6b18370/strategy.py",
+      "git_blob": "aa6ac75f5017f2993030f252e89168b88c26f7d1",
+      "sha256": "b3b709255b7e78460de71344c69699238871df6c6ff0a35202b7751c5caaee7f",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-90a6b18370/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1434,
+      "imports": [
+        "from simulator.strategy import BaseStrategy",
+        "from simulator.models import OrderRequest, Side, OrderType"
+      ],
+      "strategy_classes": [
+        "Probe"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-90a6b18370/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-a50fd23e50/source.py",
+      "git_blob": "a6669302b7cf40e4796c7858a6e8e0b2a62ad289",
+      "sha256": "1998b790b7670b9a311a1986daec5552aa886bd448cc1a322199af11fbe3415e",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-a50fd23e50/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 326,
+      "imports": [
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "NoTrade"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-a50fd23e50/source.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-a50fd23e50/strategy.py",
+      "git_blob": "aff990dac86336162c1471cfb0931d0f4400cdbb",
+      "sha256": "4d39bced9dfd80da06d43f927ce4f8ed6872598dc26ca1b1e5427a2ba7efafb2",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-a50fd23e50/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1186,
+      "imports": [
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "NoTrade"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-a50fd23e50/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-c8864a8d28/source.py",
+      "git_blob": "de4719ba3032b10456302a22c1f0e7caaf141f4a",
+      "sha256": "e63f118c7b12160128b5199569b6b770f53c137734578a9da27a71d00a542bfb",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-c8864a8d28/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 618,
+      "imports": [
+        "from simulator.strategy import BaseStrategy",
+        "from simulator.models import OrderRequest, Side, OrderType"
+      ],
+      "strategy_classes": [
+        "Probe"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-c8864a8d28/source.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-c8864a8d28/strategy.py",
+      "git_blob": "7a8afbfa6d6089a07ca5c9f1e98988703bc25152",
+      "sha256": "1c731f16d5c0c054f7116c058923d6226cc5a51c7131bdef4e85bb3fbbb80e66",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-c8864a8d28/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1458,
+      "imports": [
+        "from simulator.strategy import BaseStrategy",
+        "from simulator.models import OrderRequest, Side, OrderType"
+      ],
+      "strategy_classes": [
+        "Probe"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-c8864a8d28/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114747-18a269bb4d/source.py",
+      "git_blob": "a6669302b7cf40e4796c7858a6e8e0b2a62ad289",
+      "sha256": "1998b790b7670b9a311a1986daec5552aa886bd448cc1a322199af11fbe3415e",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114747-18a269bb4d/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 326,
+      "imports": [
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "NoTrade"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114747-18a269bb4d/source.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114747-18a269bb4d/strategy.py",
+      "git_blob": "aff990dac86336162c1471cfb0931d0f4400cdbb",
+      "sha256": "4d39bced9dfd80da06d43f927ce4f8ed6872598dc26ca1b1e5427a2ba7efafb2",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114747-18a269bb4d/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1186,
+      "imports": [
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "NoTrade"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114747-18a269bb4d/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114806-5144c6c685/source.py",
+      "git_blob": "a6669302b7cf40e4796c7858a6e8e0b2a62ad289",
+      "sha256": "1998b790b7670b9a311a1986daec5552aa886bd448cc1a322199af11fbe3415e",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114806-5144c6c685/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 326,
+      "imports": [
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "NoTrade"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114806-5144c6c685/source.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114806-5144c6c685/strategy.py",
+      "git_blob": "b7c727cd75ceb51aeee824771c321be80cd6214e",
+      "sha256": "09a09528c64c4e909017585c1b491cd3efe70dcd3fe7d999099448ebdf1204e2",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114806-5144c6c685/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1186,
+      "imports": [
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "NoTrade"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114806-5144c6c685/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/strategy.py",
+      "git_blob": "a6669302b7cf40e4796c7858a6e8e0b2a62ad289",
+      "sha256": "1998b790b7670b9a311a1986daec5552aa886bd448cc1a322199af11fbe3415e",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 326,
+      "imports": [
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "NoTrade"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/strategy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/synthetic-buy.py",
+      "git_blob": "2d5c9fb15c8aa6a35a8ff50243c1bbbecc6bda88",
+      "sha256": "b02cb29fe263b4c4f1edd6e44559239fcf90d1fe28c5067105f6dd78bf8851e9",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/synthetic-buy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 594,
+      "imports": [
+        "from simulator.strategy import BaseStrategy",
+        "from simulator.models import OrderRequest, Side, OrderType"
+      ],
+      "strategy_classes": [
+        "Probe"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/synthetic-buy.py",
+      "seed": 0
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/synthetic-failure.py",
+      "git_blob": "de4719ba3032b10456302a22c1f0e7caaf141f4a",
+      "sha256": "e63f118c7b12160128b5199569b6b770f53c137734578a9da27a71d00a542bfb",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/synthetic-failure.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 618,
+      "imports": [
+        "from simulator.strategy import BaseStrategy",
+        "from simulator.models import OrderRequest, Side, OrderType"
+      ],
+      "strategy_classes": [
+        "Probe"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/synthetic-failure.py",
+      "seed": 0
+    }
+  ],
+  "scripts": [
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/diagnostics.py",
+      "git_blob": "16eb28eae860a78d8739f42bda49a2105f9aaead",
+      "sha256": "d4d35be6652288fcf152f70294fab035498b809b47a1a4895fcf20aa6710317d",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/diagnostics.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 3662,
+      "imports": [
+        "import argparse",
+        "import bisect",
+        "from collections import Counter",
+        "import csv",
+        "import json",
+        "from pathlib import Path"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/harness.py",
+      "git_blob": "7308c9234c5fc639bfe7823d845506b83cc436a0",
+      "sha256": "5018fc51cce99aa14b859ae207c9abf3b9b70ffd32306e264c57ec69be7d2ee2",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/harness.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 12111,
+      "imports": [
+        "from __future__ import annotations",
+        "import argparse",
+        "import ast",
+        "import csv",
+        "import gzip",
+        "import hashlib",
+        "import json",
+        "import os",
+        "from pathlib import Path",
+        "import shlex",
+        "import shutil",
+        "import subprocess",
+        "import sys",
+        "import time",
+        "from datetime import datetime, timezone",
+        "from uuid import uuid4"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/observer.py",
+      "git_blob": "a252cb1022663e6d402357311a0683ba6e3a5a90",
+      "sha256": "7f6bec4b54a8fe4948712418fc05868c9d1015cca431bb00fc0bd86a57eac679",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/observer.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1937,
+      "imports": [
+        "import json",
+        "from pathlib import Path",
+        "import sys",
+        "import time",
+        "from simulator.main import load_strategy_from_file",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig",
+        "from harness import SETTINGS, dump"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/record_evidence.py",
+      "git_blob": "76ee4bf1865a1796f8456c7cb8092c3ac075093f",
+      "sha256": "ee995414bb601f869008d91cc6705199c4c91f8d17f5f87ac370906e13836612",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/record_evidence.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 2145,
+      "imports": [
+        "from pathlib import Path",
+        "import json",
+        "import unittest",
+        "import harness as h",
+        "from test_harness import HEADER, ROWS, BUY"
+      ],
+      "strategy_classes": []
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/test_harness.py",
+      "git_blob": "8b2da80c6ff64fe4031ffc87a467f4bf11a78964",
+      "sha256": "e3439ed5940848913543a8ae38b3a3b9f4dd834416a0b6a33cfbb169b8b38030",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/test_harness.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 6309,
+      "imports": [
+        "import csv",
+        "import json",
+        "from pathlib import Path",
+        "import tempfile",
+        "import unittest",
+        "import harness as h",
+        "from simulator.main import load_strategy_from_file",
+        "from simulator.models import LiveOrder, OrderType, Side",
+        "from simulator.simulator import ExchangeSimulator, SimulationConfig"
+      ],
+      "strategy_classes": []
+    }
+  ],
+  "configs": [],
+  "hypotheses": [],
+  "status": "imported-not-run",
+  "kind": "strategy",
+  "unresolved": [],
+  "execution_root": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+  "dependency_manifest": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/source-manifest.json",
+  "registered_configs": [],
+  "registered_hypotheses": [],
+  "unique_runnable_variants": [
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114601-95506b53c4/source.py",
+      "git_blob": "a6669302b7cf40e4796c7858a6e8e0b2a62ad289",
+      "sha256": "1998b790b7670b9a311a1986daec5552aa886bd448cc1a322199af11fbe3415e",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114601-95506b53c4/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 326,
+      "imports": [
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "NoTrade"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114601-95506b53c4/source.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-114016z-validation-harness",
+          "path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114601-95506b53c4/source.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-114016z-validation-harness",
+          "path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-9f8f9828a7/source.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-114016z-validation-harness",
+          "path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114625-1228a1b081/source.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-114016z-validation-harness",
+          "path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114646-3e575f8413/source.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-114016z-validation-harness",
+          "path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114728-29a63639a9/source.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-114016z-validation-harness",
+          "path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-a50fd23e50/source.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-114016z-validation-harness",
+          "path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114747-18a269bb4d/source.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-114016z-validation-harness",
+          "path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114806-5144c6c685/source.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-114016z-validation-harness",
+          "path": "experiments/r0-20261107-114016z-validation-harness/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114601-95506b53c4/strategy.py",
+      "git_blob": "c1cafb24cec55e3868b884f92b28e6765c63f24e",
+      "sha256": "168c0e5b4053193fe120cf11bb1f6576e13f10fe26b8eac080cb855674205e78",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114601-95506b53c4/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1161,
+      "imports": [
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "NoTrade"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114601-95506b53c4/strategy.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-114016z-validation-harness",
+          "path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114601-95506b53c4/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-114016z-validation-harness",
+          "path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114728-29a63639a9/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-1c4130d079/source.py",
+      "git_blob": "de4719ba3032b10456302a22c1f0e7caaf141f4a",
+      "sha256": "e63f118c7b12160128b5199569b6b770f53c137734578a9da27a71d00a542bfb",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-1c4130d079/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 618,
+      "imports": [
+        "from simulator.strategy import BaseStrategy",
+        "from simulator.models import OrderRequest, Side, OrderType"
+      ],
+      "strategy_classes": [
+        "Probe"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-1c4130d079/source.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-114016z-validation-harness",
+          "path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-1c4130d079/source.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-114016z-validation-harness",
+          "path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-c8864a8d28/source.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-114016z-validation-harness",
+          "path": "experiments/r0-20261107-114016z-validation-harness/synthetic-failure.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-1c4130d079/strategy.py",
+      "git_blob": "7a8afbfa6d6089a07ca5c9f1e98988703bc25152",
+      "sha256": "1c731f16d5c0c054f7116c058923d6226cc5a51c7131bdef4e85bb3fbbb80e66",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-1c4130d079/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1458,
+      "imports": [
+        "from simulator.strategy import BaseStrategy",
+        "from simulator.models import OrderRequest, Side, OrderType"
+      ],
+      "strategy_classes": [
+        "Probe"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-1c4130d079/strategy.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-114016z-validation-harness",
+          "path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-1c4130d079/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-114016z-validation-harness",
+          "path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-c8864a8d28/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-288fbb0756/source.py",
+      "git_blob": "2d5c9fb15c8aa6a35a8ff50243c1bbbecc6bda88",
+      "sha256": "b02cb29fe263b4c4f1edd6e44559239fcf90d1fe28c5067105f6dd78bf8851e9",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-288fbb0756/source.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 594,
+      "imports": [
+        "from simulator.strategy import BaseStrategy",
+        "from simulator.models import OrderRequest, Side, OrderType"
+      ],
+      "strategy_classes": [
+        "Probe"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-288fbb0756/source.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-114016z-validation-harness",
+          "path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-288fbb0756/source.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-114016z-validation-harness",
+          "path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-90a6b18370/source.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-114016z-validation-harness",
+          "path": "experiments/r0-20261107-114016z-validation-harness/synthetic-buy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-288fbb0756/strategy.py",
+      "git_blob": "aa6ac75f5017f2993030f252e89168b88c26f7d1",
+      "sha256": "b3b709255b7e78460de71344c69699238871df6c6ff0a35202b7751c5caaee7f",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-288fbb0756/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1434,
+      "imports": [
+        "from simulator.strategy import BaseStrategy",
+        "from simulator.models import OrderRequest, Side, OrderType"
+      ],
+      "strategy_classes": [
+        "Probe"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-288fbb0756/strategy.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-114016z-validation-harness",
+          "path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-288fbb0756/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-114016z-validation-harness",
+          "path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-90a6b18370/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-9f8f9828a7/strategy.py",
+      "git_blob": "aff990dac86336162c1471cfb0931d0f4400cdbb",
+      "sha256": "4d39bced9dfd80da06d43f927ce4f8ed6872598dc26ca1b1e5427a2ba7efafb2",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-9f8f9828a7/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1186,
+      "imports": [
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "NoTrade"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-9f8f9828a7/strategy.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-114016z-validation-harness",
+          "path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114602-9f8f9828a7/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-114016z-validation-harness",
+          "path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114625-1228a1b081/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-114016z-validation-harness",
+          "path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114729-a50fd23e50/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-114016z-validation-harness",
+          "path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114747-18a269bb4d/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    },
+    {
+      "original_path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114646-3e575f8413/strategy.py",
+      "git_blob": "b7c727cd75ceb51aeee824771c321be80cd6214e",
+      "sha256": "09a09528c64c4e909017585c1b491cd3efe70dcd3fe7d999099448ebdf1204e2",
+      "path": "research/train_eval_20261107/imports/r0-20261107-114016z-validation-harness/versions/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114646-3e575f8413/strategy.py",
+      "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6",
+      "refs": [
+        "refs/remotes/origin/experiments/finalization-09-12-20261107",
+        "refs/remotes/origin/experiments/finalization-handoff-20261107"
+      ],
+      "bytes": 1186,
+      "imports": [
+        "from simulator.strategy import BaseStrategy"
+      ],
+      "strategy_classes": [
+        "NoTrade"
+      ],
+      "method_kind": "causal-strategy",
+      "params": {},
+      "parameter_source": "constructor defaults/source constants; configuration variants separately preserved",
+      "artifacts": [],
+      "dependencies": [],
+      "executable_path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/runs/20261107T114646-3e575f8413/strategy.py",
+      "seed": 0,
+      "source_aliases": [
+        {
+          "experiment": "r0-20261107-114016z-validation-harness",
+          "path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114646-3e575f8413/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        },
+        {
+          "experiment": "r0-20261107-114016z-validation-harness",
+          "path": "experiments/r0-20261107-114016z-validation-harness/runs/20261107T114806-5144c6c685/strategy.py",
+          "commit": "b4bddcb49484a7be420e79ad054beb7d9eeb32d6"
+        }
+      ]
+    }
+  ],
+  "technical_entrypoints": [
+    {
+      "path": "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness/test_harness.py",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "research/train_eval_20261107/imports/snapshots/b4bddcb49484a7be420e79ad054beb7d9eeb32d6/experiments/r0-20261107-114016z-validation-harness",
+        "-p",
+        "test_harness.py",
+        "-v"
+      ],
+      "status": "not-run"
+    }
+  ],
+  "train_fit_commands": [],
+  "aliases_to_other_implementations": [],
+  "technical_kind": "synthetic/engine contract controls plus source policy replay where applicable; not standalone predictive edge"
+}

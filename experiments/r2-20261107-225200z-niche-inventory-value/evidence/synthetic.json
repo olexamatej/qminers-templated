@@ -1,0 +1,81 @@
+{
+  "backend": "simulator._engine_native",
+  "identity_continuation": true,
+  "canonical_run_correspondence": true,
+  "branch_independence": true,
+  "unrebound_clock_negative_control_detected": true,
+  "fifo_modify_cancel_timer_checks": true,
+  "fills": [
+    [
+      12000,
+      "u000000004",
+      120
+    ],
+    [
+      12000,
+      "u000000001",
+      15
+    ],
+    [
+      18000,
+      "u000000005",
+      5
+    ],
+    [
+      20000,
+      "u000000001",
+      25
+    ],
+    [
+      20000,
+      "u000000002",
+      20
+    ]
+  ],
+  "synthetic_penalty": 10880.0,
+  "synthetic_inventory": 175,
+  "public_callbacks": 9,
+  "private_callbacks": 12,
+  "first_divergence_without_rebind": {
+    "expected": [
+      "private",
+      12000,
+      {
+        "timestamp_us": 12000,
+        "order_id": "u000000001",
+        "status": "modified",
+        "filled_quantity": 0,
+        "remaining_quantity": 40,
+        "fill_price": null,
+        "message": null
+      }
+    ],
+    "actual": [
+      "private",
+      7000,
+      {
+        "timestamp_us": 12000,
+        "order_id": "u000000001",
+        "status": "modified",
+        "filled_quantity": 0,
+        "remaining_quantity": 40,
+        "fill_price": null,
+        "message": null
+      }
+    ]
+  },
+  "config": {
+    "order_accept_delay_ms": 5,
+    "public_depth": 20,
+    "run_log_path": null,
+    "book_delta_log_path": null,
+    "event_log_path": null,
+    "trade_log_path": null,
+    "max_position": 100,
+    "max_potential_position": 1000,
+    "position_breach_penalty_per_second": 10000.0,
+    "min_log_level": "INFO",
+    "show_progress": false,
+    "progress_fd": 2
+  }
+}

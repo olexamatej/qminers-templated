@@ -1,0 +1,35 @@
+{
+  "band": 1000,
+  "penalty_multiplier": 2.5,
+  "dense": true,
+  "planning_value": 1556390.4000000237,
+  "result": {
+    "fills": 4520,
+    "traded_volume": 376670,
+    "inventory": 0,
+    "cash": 1443351.0,
+    "mark_price": 9689.0,
+    "breach_penalty": 314070.4199999986,
+    "pnl": 1129280.5800000015,
+    "pnl_se": 146107.9554313492,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 456
+  },
+  "schedule_orders": 6746,
+  "strategy_sha256": "2d3a5a57a2bd6b92fd51a5665e4bcdb0d242cafe2d47d029efda75708dbf2d25",
+  "standalone_exact_parity": true,
+  "config": {
+    "order_accept_delay_ms": 5,
+    "public_depth": 20,
+    "max_position": 100,
+    "max_potential_position": 1000,
+    "position_breach_penalty_per_second": 10000
+  },
+  "data_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+  "elapsed_seconds": 22.757890964858234,
+  "member": "LufyCZ",
+  "model": "gpt-6.1-sol",
+  "effort": "high"
+}

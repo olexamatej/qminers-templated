@@ -1,0 +1,13 @@
+[
+  "/home/dev/projects/personal/qminers-templated/.venv/bin/python",
+  "-m",
+  "simulator.main",
+  "--strategy",
+  "/home/dev/projects/personal/qminers-templated/experiments/r2-20261107-225000z-top-four-full-refit/models/jk2-fk07.py",
+  "--backtest",
+  "/tmp/qminers-round2-explorer.csv",
+  "--log-dir",
+  "/home/dev/projects/personal/qminers-templated/experiments/r2-20261107-225000z-top-four-full-refit/runs/jk2-fk07",
+  "--no-logs",
+  "--progress"
+]

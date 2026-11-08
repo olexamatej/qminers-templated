@@ -1,0 +1,7 @@
+{
+  "id": "r2-20261107-211000z-split-value",
+  "revision": 1,
+  "claim": "Walk-forward selection beats resubstitution selection on both later R2 windows.",
+  "rationale": "Fixed five-value FAIR_K grid; identical final prefix fits isolate selection. Whole R2 already explored; retrospective diagnostic.",
+  "success_criterion": "Higher summed next-window PnL and wins on both [60,80), [80,100) minute windows."
+}

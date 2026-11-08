@@ -1,0 +1,21 @@
+{
+  "status": "completed",
+  "exit_code": 0,
+  "metrics": {
+    "fills": 14993,
+    "traded_volume": 1426452,
+    "inventory": -46,
+    "cash": 437730.0,
+    "mark_price": 9690.0,
+    "breach_penalty": 2326.100000000001,
+    "pnl": -10336.1,
+    "pnl_se": 25972.753327015045,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 100
+  },
+  "backend": "simulator._engine_native",
+  "runtime_seconds": 29.185434334911406,
+  "finished_utc": "2026-11-07T18:43:26.093291+00:00"
+}

@@ -1,0 +1,82 @@
+{
+  "wave": "confirmation-and-in-sample",
+  "attribution": {
+    "member": "olexamatej",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "medium"
+  },
+  "candidates": [
+    {
+      "name": "IFJ-baseline-repeat",
+      "source": "research/ifjm67xx_20261107/baseline.py",
+      "sha256": "425774f352041bdccbbad56e4ed122b02700483b8223ec4b03dc8d35bb097823",
+      "track": "6701",
+      "role": "exact-repeat",
+      "hypothesis": "r2-20261107-215000z-ifjm6701-inventory",
+      "params": {}
+    },
+    {
+      "name": "IFJm6701-repeat",
+      "source": "experiments/r2-20261107-215000z-ifjm6701-inventory/final/IFJm6701.py",
+      "sha256": "7aa94485c07242ccfe697de493704a898edda623288f05ad862411b260945f76",
+      "track": "6701",
+      "role": "exact-repeat",
+      "hypothesis": "r2-20261107-215000z-ifjm6701-inventory",
+      "params": {}
+    },
+    {
+      "name": "IFJm6701-fullfit",
+      "source": "research/ifjm67xx_20261107/fullfit/IFJm6701_fullfit.py",
+      "sha256": "8f090605f44878ea5b166148017a62672263b19bf302b64e4f0aa4f5c3366e0f",
+      "track": "6701",
+      "role": "full-fit-in-sample",
+      "hypothesis": "r2-20261107-215000z-ifjm6701-inventory",
+      "params": {}
+    },
+    {
+      "name": "IFJm6702-repeat",
+      "source": "experiments/r2-20261107-215000z-ifjm6702-toxicity/final/IFJm6702.py",
+      "sha256": "81527aa44c043e7658a1fc1cb313467dbb7a984f249c94104bde440296e0632c",
+      "track": "6702",
+      "role": "exact-repeat",
+      "hypothesis": "r2-20261107-215000z-ifjm6702-toxicity",
+      "params": {}
+    },
+    {
+      "name": "IFJm6702-fullfit",
+      "source": "research/ifjm67xx_20261107/fullfit/IFJm6702_fullfit.py",
+      "sha256": "c85d0ac9d3cd6fcb3e7a96264a6927260da88585bf5f8fc9eedba3c2a49f9102",
+      "track": "6702",
+      "role": "full-fit-in-sample",
+      "hypothesis": "r2-20261107-215000z-ifjm6702-toxicity",
+      "params": {}
+    },
+    {
+      "name": "IFJm6703-repeat",
+      "source": "experiments/r2-20261107-215000z-ifjm6703-momentum/final/IFJm6703.py",
+      "sha256": "a3a6f7b3c6a64808da2a621e6976285fe5b3eb6d4d01f36acdc265e4d14d64aa",
+      "track": "6703",
+      "role": "exact-repeat",
+      "hypothesis": "r2-20261107-215000z-ifjm6703-momentum",
+      "params": {}
+    },
+    {
+      "name": "IFJm6703-fullfit",
+      "source": "research/ifjm67xx_20261107/fullfit/IFJm6703_fullfit.py",
+      "sha256": "188939efbf08c8bb0cfb4903e34b66ae295430e94742112506683e5e295a0952",
+      "track": "6703",
+      "role": "full-fit-in-sample",
+      "hypothesis": "r2-20261107-215000z-ifjm6703-momentum",
+      "params": {}
+    },
+    {
+      "name": "IFJ-baseline-fullfit",
+      "source": "research/ifjm67xx_20261107/fullfit/IFJ_baseline_fullfit.py",
+      "sha256": "bec8cdbfecb3112803daf4a03690d7b7965ec0ab36644631c4f0027470ef617a",
+      "track": "6701",
+      "role": "full-fit-in-sample",
+      "hypothesis": "r2-20261107-215000z-ifjm6701-inventory",
+      "params": {}
+    }
+  ]
+}

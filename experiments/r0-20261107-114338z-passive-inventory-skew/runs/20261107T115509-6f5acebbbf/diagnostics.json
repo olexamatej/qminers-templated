@@ -1,0 +1,90 @@
+{
+  "official_cli_result_parity": true,
+  "observer_runtime_s": 45.55892165499972,
+  "ledger_private_checks": 13079,
+  "lifecycle_and_matches": {
+    "accepted": 6534,
+    "canceled": 2296,
+    "matches_maker": 4236,
+    "filled": 4236,
+    "rejected": 13
+  },
+  "role_volume": {
+    "maker": 4236
+  },
+  "side_volume": {
+    "B": 2115,
+    "A": 2121
+  },
+  "side_cash": {
+    "B": -21143571,
+    "A": 21206106
+  },
+  "fill_wait_us": {
+    "count": 4236,
+    "mean": 797003.2648725213,
+    "q95": 1959111
+  },
+  "markouts": [
+    {
+      "horizon_us": 5000,
+      "covered_matches": 4235,
+      "total_matches": 4236,
+      "censored_or_missing_mid": 1,
+      "mean_ticks": 0.5551357733175915,
+      "quantity_weighted_ticks": 0.5551357733175915,
+      "max_observation_delay_us": 24090,
+      "buy_mean_ticks": 0.5498817966903073,
+      "sell_mean_ticks": 0.560377358490566
+    },
+    {
+      "horizon_us": 50000,
+      "covered_matches": 4236,
+      "total_matches": 4236,
+      "censored_or_missing_mid": 0,
+      "mean_ticks": 0.5802644003777149,
+      "quantity_weighted_ticks": 0.5802644003777149,
+      "max_observation_delay_us": 37103,
+      "buy_mean_ticks": 0.5761229314420804,
+      "sell_mean_ticks": 0.5843941537010844
+    },
+    {
+      "horizon_us": 250000,
+      "covered_matches": 4236,
+      "total_matches": 4236,
+      "censored_or_missing_mid": 0,
+      "mean_ticks": 0.6097733711048159,
+      "quantity_weighted_ticks": 0.6097733711048159,
+      "max_observation_delay_us": 39530,
+      "buy_mean_ticks": 0.6018912529550827,
+      "sell_mean_ticks": 0.6176331918906176
+    }
+  ],
+  "markout_reference": "first valid market-only visible midpoint callback at/after fill+h; missing mid censored; not executable PnL",
+  "time_weighted_abs_inventory": 13.032160459398106,
+  "active_duration_us": 2294944767,
+  "long_duration_us": 2010288292,
+  "short_duration_us": 264549559,
+  "max_abs_inventory": 25,
+  "terminal_sweep": -59916.0,
+  "before_drain": {
+    "internal_us": 2299972208,
+    "cash": 62535.0,
+    "inventory": -6,
+    "sweep": -59916.0,
+    "pnl": 2619.0
+  },
+  "after_drain": {
+    "internal_us": 2299972208,
+    "cash": 62535.0,
+    "inventory": -6,
+    "sweep": -59916.0,
+    "pnl": 2619.0
+  },
+  "eof_delta_pnl": 0.0,
+  "anchor_mid": 10000.0,
+  "terminal_visible_market_mid": 9985.5,
+  "inventory_drift_contribution": 87.0,
+  "cash_plus_inventory_at_anchor": 2535.0,
+  "sweep_minus_terminal_mid": -3.0
+}

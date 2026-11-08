@@ -1,0 +1,31 @@
+{
+  "name": "hb5",
+  "intervals": [
+    {
+      "seconds": [
+        0,
+        6000
+      ],
+      "regular_quote_quantity": 1201633,
+      "regular_quote_1s_markout_ticks": -0.12863120436938733
+    },
+    {
+      "seconds": [
+        3600,
+        4200
+      ],
+      "regular_quote_quantity": 174648,
+      "regular_quote_1s_markout_ticks": -0.5569402455224223
+    },
+    {
+      "seconds": [
+        5400,
+        6000
+      ],
+      "regular_quote_quantity": 131234,
+      "regular_quote_1s_markout_ticks": -0.48207019522379874
+    }
+  ],
+  "explanation": "Regular quote orders exclude TAKE kind 8 and emergency UNWIND kind 9; actual maker/taker role is not separately classified. Markouts are not additive realized PnL contributions.",
+  "last10_mid_range_ticks": 179.5
+}

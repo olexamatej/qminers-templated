@@ -1,0 +1,7 @@
+{
+  "status": "failed-before-export",
+  "reason": "Frozen 1350s historical coefficient literals were not reproduced by actual current source recorder",
+  "max_absolute_coefficient_error": 0.04856136302490624,
+  "recording_retained": "logs/r2-20261107-225000z-top-four-full-refit/recording.npz",
+  "action": "Retain discrepancy, reuse unchanged no-action recording, fit current source features on all complete labels; no alteration to fit target or policy"
+}

@@ -1,0 +1,14 @@
+HTML presentation verification — 2026-11-07
+Method: L0 consumer checks; existing audited analytics reused without recomputing research.
+PASS: headless Chromium 1248 at 360px light, 360px dark, 728px light, 1200px dark.
+PASS: embedded summary exactly matches results/00_sample/summary.json.
+PASS: default test PnL +334; 20ms +335; 20ms + 0.5 fee -> +296.0; 5ms + 0.5 fee -> +295.0; 5ms + 0.1 fee -> +326.2; reset +334.
+PASS: inventory zero; 3 signal rows; price path and 11 event study points; details expand.
+PASS: no horizontal document overflow at all four sizes; no JavaScript errors; no HTTP requests.
+PASS: HTML generator produces byte-identical output on repeated execution.
+Visual: html_preview inspected at desktop/light and mobile/dark; mobile metric wrap fixed, chart axes adapt to width.
+Temporary consumer check: /tmp/qminers-html-check.cjs, run with Node and cached Playwright; not a retained app harness or CI target.
+Initial Chromium launch blocked by sandbox; approved local headless run passed.
+Devshare doctor: ready_for_static=false, server=false, transport error 'Server returned no bounded RPC response'. No publication or upload attempted.
+Delivery: inline HTML using host html_preview/html_render instead of starting an annotation server.
+HTML SHA-256: ab3264d556b40f81aef8a3481658e9947fc1968e15fa07dec38d7bb4d9177fef
