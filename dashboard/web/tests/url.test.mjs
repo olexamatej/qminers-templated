@@ -2,22 +2,25 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { resolveSplit } from '../src/lib/url.ts'
 
-const segments = [{ name: 'train' }, { name: 'validation' }, { name: 'walk-forward' }]
+const segments = [{ name: 'train' }]
 
-test('homepage opens the current walk-forward results', () => {
-  assert.equal(resolveSplit(undefined, segments), 'walk-forward')
+test('homepage opens the complete TRAIN dataset', () => {
+  assert.equal(resolveSplit(undefined, segments), 'train')
 })
 
-test('explicit train and validation links remain selectable', () => {
-  assert.equal(resolveSplit('train', segments), 'train')
-  assert.equal(resolveSplit('validation', segments), 'validation')
+test('historical public, validation, test and walk-forward links resolve to TRAIN', () => {
+  for (const requested of ['train', 'public', 'validation', 'test', 'walk-forward']) {
+    assert.equal(resolveSplit(requested, segments), 'train')
+  }
 })
 
-test('locked or invalid split links fall back to available walk-forward results', () => {
-  assert.equal(resolveSplit('test', segments), 'walk-forward')
+test('unexpected historical segments cannot open a reserved-data view', () => {
+  const legacy = [{ name: 'validation' }, { name: 'walk-forward' }]
+  assert.equal(resolveSplit('validation', [...legacy, ...segments]), 'train')
+  assert.equal(resolveSplit(undefined, legacy), undefined)
 })
 
-test('datasets without walk-forward results keep their available default', () => {
+test('missing market data does not invent a TRAIN dataset', () => {
   assert.equal(resolveSplit(undefined, [{ name: 'train' }]), 'train')
   assert.equal(resolveSplit(undefined, []), undefined)
 })

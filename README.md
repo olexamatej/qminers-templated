@@ -56,6 +56,12 @@ orders**, **873,136 lots**, final inventory **+100**. This is one local replay
 over the entire TRAIN dataset. The record contains source/data hashes, exchange
 settings and completion checks; it is not an organizer submission.
 
+The dashboard loads this receipt and its saved PnL curve from `results/`.
+Run `uv run research-dashboard` and open the printed address; the baseline is
+selected automatically. New saved results appear on refresh. Historical position
+and individual fills are shown only when recorded; this baseline's minimal run
+contains the PnL curve and final position.
+
 A strategy is one `.py` file defining one subclass of `BaseStrategy` (with several, the alphabetically first is used), constructible with no arguments:
 
 ```python

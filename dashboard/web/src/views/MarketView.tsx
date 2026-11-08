@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { AlertTriangle, PanelRightOpen } from 'lucide-react'
 import { EChart, type EChartsOption } from '@/components/EChart'
-import { Pnl, WholePnl } from '@/components/Pnl'
+import { Pnl } from '@/components/Pnl'
 import { SCOPE } from '@/lib/scope'
 import { Button } from '@/components/ui/button'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
@@ -76,8 +76,9 @@ export function MarketView({ dataset, series, runs, colors, dark, zoom, micro, o
       const color = colors[run.id]
       out.push({ id: `pnl-${run.id}`, name: shortName(run.candidate), type: 'line', xAxisIndex: 1, yAxisIndex: 1, showSymbol: false,
         sampling: 'lttb', step: 'end', data: curve.t!.map((t, i) => [t, curve.pnl![i]]), lineStyle: { width: 1.5, color }, itemStyle: { color } })
-      out.push({ id: `inv-${run.id}`, name: shortName(run.candidate), type: 'line', xAxisIndex: 2, yAxisIndex: 2, showSymbol: false,
-        sampling: 'lttb', step: 'end', data: curve.t!.map((t, i) => [t, curve.inventory![i]]), lineStyle: { width: 1, color, opacity: 0.7 }, itemStyle: { color } })
+      const inventory = curve.inventory
+      if (inventory) out.push({ id: `inv-${run.id}`, name: shortName(run.candidate), type: 'line', xAxisIndex: 2, yAxisIndex: 2, showSymbol: false,
+        sampling: 'lttb', step: 'end', data: curve.t!.map((t, i) => [t, inventory[i]]), lineStyle: { width: 1, color, opacity: 0.7 }, itemStyle: { color } })
     }
     // Per-block micro metric as rectangles spanning each block.
     const blockData = series.blocks.map((b) => [b.start_us / 1e6, b.end_us / 1e6, (b as Record<string, unknown>)[micro] ?? null])
@@ -154,7 +155,7 @@ export function MarketView({ dataset, series, runs, colors, dark, zoom, micro, o
     <section className="bg-card rounded-lg border">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3 px-4 pt-3 pb-3">
         <h2 className="text-sm font-medium">
-          Trh × PnL <span className="text-muted-foreground font-normal tabular-nums">{zoom ? `${clock(zoom[0])}–${clock(zoom[1])}` : 'celý split'}</span>
+          Trh × PnL <span className="text-muted-foreground font-normal tabular-nums">{zoom ? `${clock(zoom[0])}–${clock(zoom[1])}` : 'celý TRAIN dataset'}</span>
         </h2>
         <dl className="flex flex-wrap gap-x-5 gap-y-1 text-xs">
           <Stat label="Δ mid" value={fmt(stats.move, { signed: true })} className={tone(stats.move)} title={`Rozsah ${fmt(stats.low)} – ${fmt(stats.high)} tick`} />
@@ -186,6 +187,7 @@ export function MarketView({ dataset, series, runs, colors, dark, zoom, micro, o
             : focus ? 'Filly prvního běhu se ukážou pod 30 min.' : null}
         </span>
         <span className="ml-auto">Blok {series.block / 60} min · táhni nebo scrolluj pro zoom</span>
+        {runs.length > 0 && runs.every((run) => !series.runs[run.id]?.inventory) && <span>Průběh pozice není uložený; konečná pozice je v detailu běhu.</span>}
       </div>
     </section>
   )
@@ -234,8 +236,7 @@ function Ledger({ runs, series, colors, windowPnl, zoom, onOpen }: LedgerProps) 
         <thead className="border-b">
           <tr>
             <th className={cn(head, 'pl-4 text-left')}>Běh</th>
-            <th className={head} title="Uložený audit celé pásky">{SCOPE.whole}</th>
-            <th className={head} title={`Účet splitu ${split}, resetovaný na jeho začátku`}>{SCOPE.split(split)}</th>
+            <th className={head} title="Jeden souvislý účet nad celým TRAIN datasetem">{SCOPE.split(split)}</th>
             {zoom && <th className={cn(head, 'text-foreground')}>{SCOPE.window} {clock(zoom[0])}–{clock(zoom[1])}</th>}
             <th className={head} title="Korelace ΔPnL a Δmid po blocích; popisná, bloky nejsou nezávislé">corr Δmid</th>
             <th className={head} title="Sklon ΔPnL na Δmid po blocích">β</th>
@@ -256,7 +257,6 @@ function Ledger({ runs, series, colors, windowPnl, zoom, onOpen }: LedgerProps) 
                     <span className="truncate font-medium" title={r.candidate}>{shortName(r.candidate)}</span>
                   </span>
                 </td>
-                <td className="px-3 text-right"><WholePnl run={r} signed className="font-semibold" /></td>
                 <td className="px-3 text-right"><Pnl value={r.metrics?.pnl} signed /></td>
                 {zoom && <td className="bg-muted/50 px-3 text-right"><Pnl value={windowPnl[r.id]} signed /></td>}
                 {s ? <>

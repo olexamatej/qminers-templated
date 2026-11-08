@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Lock, Moon, PanelLeft, RefreshCw, Sun, X } from 'lucide-react'
+import { Moon, PanelLeft, RefreshCw, Sun, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet'
@@ -11,7 +11,6 @@ import { get, type Run, type Series, type State } from '@/lib/api'
 import { clock, fmt } from '@/lib/format'
 import { seriesColor } from '@/lib/palette'
 import { readUrl, resolveSplit, writeUrl, type UrlState, type View } from '@/lib/url'
-import { FoldCurves } from '@/views/FoldCurves'
 import { MarketView } from '@/views/MarketView'
 import { BlocksView } from '@/views/BlocksView'
 import { CompareView } from '@/views/CompareView'
@@ -64,12 +63,16 @@ export default function App() {
 
   useEffect(() => {
     if (!dataset) return
-    get<{ runs: Run[] }>('runs', { dataset: dataset.id }).then((r) => setRuns(r.runs)).catch((e) => setError(e.message))
+    get<{ runs: Run[] }>('runs', { dataset: dataset.id }).then((r) => {
+      setRuns(r.runs)
+      if (r.runs.length === 1 && r.runs[0].status === 'completed') {
+        setUrl((current) => current.runs.length ? current : { ...current, runs: [r.runs[0].id] })
+      }
+    }).catch((e) => setError(e.message))
   }, [dataset?.id, reload])
 
   // Keep only runs that belong to the current dataset and split.
   const inSplit = useMemo(() => runs.filter((r) => r.split === split), [runs, split])
-  const walkForwardCount = runs.filter((r) => r.split === 'walk-forward' && r.status === 'completed').length
   const selected = useMemo(() => url.runs.map((id) => inSplit.find((r) => r.id === id)).filter((r): r is Run => !!r), [url.runs, inSplit])
   const selectedIds = useMemo(() => selected.map((r) => r.id), [selected])
   // Colour is assigned by selection order and kept while the run stays selected.
@@ -91,7 +94,6 @@ export default function App() {
   const list = split && (
     <RunList runs={inSplit} split={split} selected={selectedIds} max={MAX} colors={colors} rank={rank}
       query={query} onQuery={setQuery} sort={sort} onSort={setSort}
-      walkForwardCount={walkForwardCount} onShowWalkForward={() => update({ split: 'walk-forward', runs: [], t0: undefined, t1: undefined })}
       onToggle={toggle} onClear={() => update({ runs: [] })} onOpen={setDetail} />
   )
 
@@ -109,15 +111,7 @@ export default function App() {
               <SelectContent>{state.datasets.map((d) => <SelectItem key={d.id} value={d.id}>{d.label}</SelectItem>)}</SelectContent>
             </Select>
           )}
-          {dataset && dataset.segments.length > 0 && (
-            <ToggleGroup aria-label="Split" value={split ? [split] : []} onValueChange={(v) => v[0] && update({ split: v[0] as string, runs: [], t0: undefined, t1: undefined })} variant="outline" size="sm">
-              {dataset.segments.map((s) => (
-                <ToggleGroupItem key={s.name} value={s.name} disabled={s.locked} title={s.locked ? 'Test zamčen, rezervovaná data se nezpřístupňují' : s.exposure ?? s.name}>
-                  {s.locked && <Lock className="size-3" />}{s.name}
-                </ToggleGroupItem>
-              ))}
-            </ToggleGroup>
-          )}
+          {dataset && <span className="text-muted-foreground rounded-md border px-3 py-1.5 text-sm">TRAIN · celý dataset</span>}
           {split && <ToggleGroup aria-label="Délka bloku" value={[String(url.block)]} onValueChange={(v) => v[0] && update({ block: Number(v[0]) })} variant="outline" size="sm">
             <ToggleGroupItem value="60">1 min</ToggleGroupItem>
             <ToggleGroupItem value="300">5 min</ToggleGroupItem>
@@ -172,8 +166,7 @@ export default function App() {
 
               {!split ? <Empty /> : !series || !dataset ? <Skeleton className="h-[640px] w-full rounded-lg" /> : (
                 <>
-                  {url.view === 'market' && split === 'walk-forward' && <FoldCurves series={series} runs={selected} colors={colors} dark={dark} />}
-                  {url.view === 'market' && split !== 'walk-forward' && <MarketView dataset={dataset.id} series={series} runs={selected} colors={colors} dark={dark} zoom={zoom}
+                  {url.view === 'market' && <MarketView dataset={dataset.id} series={series} runs={selected} colors={colors} dark={dark} zoom={zoom}
                     micro={url.micro} onMicro={(micro) => update({ micro })} onZoom={(r) => update({ t0: r?.[0], t1: r?.[1] })} onOpen={setDetail} />}
                   {url.view === 'blocks' && <BlocksView series={series} runs={selected} colors={colors} dark={dark}
                     onJump={(r) => update({ view: 'market', t0: r[0], t1: r[1] })} />}
@@ -187,7 +180,7 @@ export default function App() {
                   <summary className="cursor-pointer">Původ datasetu a metodika</summary>
                   <p className="mt-2 max-w-prose">{dataset.provenance}</p>
                   <p className="mt-2 max-w-prose">{state?.eof} Bloky jsou zarovnané na celé násobky délky bloku na čase pásky; PnL bloku = poslední vzorek ≤ konec − poslední vzorek ≤ začátek, bez interpolace.</p>
-                  <p className="mt-2 max-w-prose">PnL celé pásky pochází jen z explicitně uložených auditů se shodným hashem strategie, parametry a seedem. Nejde o součet resetovaných splitů.</p>
+                  <p className="mt-2 max-w-prose">Všechna veřejná data R4 jsou TRAIN. PnL pochází z jednoho souvislého replaye celého datasetu s původními váhami.</p>
                   <p className="mt-2 break-all">Grid SHA-256 {dataset.market.digest}</p>
                 </details>
               )}

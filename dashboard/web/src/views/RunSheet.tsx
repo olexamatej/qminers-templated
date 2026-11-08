@@ -4,7 +4,7 @@ import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
 import { get, type Detail } from '@/lib/api'
 import { fmt, shortName } from '@/lib/format'
-import { Pnl, WholePnl } from '@/components/Pnl'
+import { WholePnl } from '@/components/Pnl'
 import { SCOPE, WHOLE_MISSING } from '@/lib/scope'
 
 type Props = { dataset: string; id: string | null; metrics: string[]; definitions: Record<string, string>; eof: string; onClose: () => void }
@@ -26,16 +26,11 @@ export function RunSheet({ dataset, id, metrics, definitions, eof, onClose }: Pr
         {error && <p className="text-destructive px-4 text-sm">{error}</p>}
         {run && (
           <div className="flex flex-col gap-4 px-4 pb-8 text-sm">
-            <dl className="grid grid-cols-2 overflow-hidden rounded-lg border">
+            <dl className="overflow-hidden rounded-lg border">
               <div className="flex flex-col gap-0.5 p-3">
                 <dt className="text-muted-foreground text-xs">{SCOPE.whole}</dt>
                 <dd className="text-xl font-semibold"><WholePnl run={run} signed /></dd>
                 <dd className="text-muted-foreground text-[11px] break-all">{run.whole_dataset ? `Audit: ${run.whole_dataset.source}` : WHOLE_MISSING}</dd>
-              </div>
-              <div className="flex flex-col gap-0.5 border-l p-3">
-                <dt className="text-muted-foreground text-xs">{SCOPE.split(run.split)}</dt>
-                <dd className="text-xl font-semibold"><Pnl value={run.metrics?.pnl} signed /></dd>
-                <dd className="text-muted-foreground text-[11px]">Účet resetovaný na začátku splitu</dd>
               </div>
             </dl>
             <div className="flex flex-wrap gap-1.5">

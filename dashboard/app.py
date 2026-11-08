@@ -1,10 +1,11 @@
 """Read-only Round 4 dashboard server: the committed React build plus a JSON API over the 1 s market grid.
 
-Round 4 has no recorded runs yet, so `runs` is always empty and the charts show the market only.
+Completed full-TRAIN results and curves are loaded from results/.
 Rebuild the grid with `uv run python -m dashboard.build_market` after the recording changes.
 """
 
 import argparse
+from collections.abc import Sequence
 import json
 from bisect import bisect_right
 from functools import partial
@@ -12,18 +13,25 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-from . import analysis, market
+from . import analysis, market, runs
 
 STATIC_DIR = Path(__file__).with_name("static")
-SPLIT = "public"
+SPLIT = "train"
 SERIES_FIELDS = ("mid", "bid", "ask", "spread", "imbalance", "signed_volume", "volume", "ofi")
 
 
 class Api:
-    def __init__(self, points: list[dict]) -> None:
+    def __init__(self, points: list[dict], results: Path = runs.RESULTS) -> None:
         self.points = points
         self.times = [p["timestamp_us"] for p in points]
-        self.end_us = self.times[-1] if points else 0
+        self.results = results
+        self.refresh()
+
+    def refresh(self) -> None:
+        self.end_us = self.times[-1] if self.times else 0
+        self.runs, self.errors = runs.load(self.results)
+        for run in self.runs.values():
+            self.end_us = max(self.end_us, round(float(run['receipt']['dataset']['last_time_s']) * 1e6))
 
     def state(self) -> dict:
         segments = [{"name": SPLIT, "start_us": 0, "end_us": self.end_us, "locked": False}] if self.points else []
@@ -32,10 +40,12 @@ class Api:
         return {
             "datasets": [{"id": "round-4", "name": "round-4", "label": "Round 4", "provenance": "Veřejná nahrávka Round 4, data/round4_public.csv.gz, vzorkovaná po sekundě.",
                           "first_us": 0, "segments": segments, "market": market_state}],
-            "errors": [], "definitions": {}, "metrics": [], "eof": "",
+            "errors": self.errors, "definitions": {},
+            "metrics": ['pnl', 'breach_penalty', 'fills', 'traded_volume', 'inventory', 'cash', 'mark_price', 'pnl_se'],
+            "eof": "Celý veřejný R4 dataset je TRAIN. Jeden souvislý účet, původní váhy bez refitu. Konečná pozice je oceněna likvidací proti tržnímu booku.",
         }
 
-    def series(self, split: str, block: int, t0: int | None, t1: int | None) -> dict:
+    def series(self, split: str, block: int, t0: int | None, t1: int | None, ids: Sequence[str] = ()) -> dict:
         if split != SPLIT:
             raise ValueError("Unknown split")
         low, high = 0, self.end_us
@@ -44,12 +54,35 @@ class Api:
             if low >= high:
                 raise ValueError("Empty time window")
         points = self.points[bisect_right(self.times, low):bisect_right(self.times, high)]
+        curves = {}
+        for run_id in ids:
+            run = self.find(run_id)
+            curve = run['curve']
+            if curve is None:
+                curves[run_id] = {'status': run['row']['curve']}
+                continue
+            a = max(0, bisect_right(curve['t'], low / 1e6) - 1)
+            b = bisect_right(curve['t'], high / 1e6)
+            curves[run_id] = {'status': 'ověřeno', 't': curve['t'][a:b], 'pnl': curve['pnl'][a:b]}
         return {
             "interval": [low, high], "block": block,
             "market": {"status": "ověřeno", "t": [p["timestamp_us"] / 1e6 for p in points],
                        **{k: [p[k] for p in points] for k in SERIES_FIELDS}},
-            "runs": {}, "blocks": analysis.market_blocks(points, low, high, block), "summary": {},
+            "runs": curves, "blocks": analysis.market_blocks(points, low, high, block), "summary": {},
         }
+
+    def find(self, run_id: str) -> dict:
+        if run_id not in self.runs:
+            raise ValueError('Unknown run')
+        return self.runs[run_id]
+
+    def detail(self, run_id: str) -> dict:
+        run = self.find(run_id)
+        receipt = run['receipt']
+        return {**run['row'], 'notes': [], 'hypothesis': {},
+                'segment': {'name': SPLIT, 'start_us': 0, 'end_us': self.end_us, 'locked': False},
+                'environment': receipt['replay'], 'git': {'commit': receipt['source_commit']},
+                'outcome': receipt, 'log_paths': run['paths'], 'log_status': run['row']['curve']}
 
 
 def make_handler(api: Api):
@@ -70,14 +103,25 @@ def make_handler(api: Api):
             query = {k: v[0] for k, v in parse_qs(url.query).items()}
             integer = lambda name: int(query[name]) if name in query else None  # noqa: E731
             try:
+                api.refresh()
                 match url.path.removeprefix("/api/"):
                     case "state":
                         self.reply(200, api.state())
                     case "runs":
-                        self.reply(200, {"runs": [], "errors": []})
+                        self.reply(200, {"runs": [r['row'] for r in api.runs.values()], "errors": api.errors})
                     case "series":
                         self.reply(200, api.series(query.get("split", SPLIT), integer("block") or 300,
-                                                   integer("t0"), integer("t1")))
+                                                   integer("t0"), integer("t1"), query.get('runs', '').split(',') if query.get('runs') else []))
+                    case "run":
+                        self.reply(200, api.detail(query.get('id', '')))
+                    case "fills":
+                        api.find(query.get('run', ''))
+                        self.reply(200, {'status': 'Detailní filly nejsou uložené (běh bez logů)', 'fills': []})
+                    case "hypotheses":
+                        self.reply(200, {'hypotheses': []})
+                    case "compare":
+                        selected = [api.find(i)['row'] for i in query.get('runs', '').split(',') if i]
+                        self.reply(200, {'runs': [{**r, 'comparison': None} for r in selected], 'params': []})
                     case _:
                         self.reply(404, {"error": "not found"})
             except ValueError as error:

@@ -1,0 +1,103 @@
+"""The measured R4 baseline must reach the dashboard's real HTTP consumers."""
+from functools import partial
+from http.server import ThreadingHTTPServer
+import json
+from pathlib import Path
+import shutil
+import tempfile
+import threading
+import unittest
+from urllib.error import HTTPError
+from urllib.request import urlopen
+
+from dashboard import market, runs
+from dashboard.app import Api, STATIC_DIR, make_handler
+
+REPO = Path(__file__).resolve().parents[1]
+
+
+class DashboardRunsTests(unittest.TestCase):
+    def test_full_train_baseline_and_real_curve_reach_the_api(self):
+        api = Api(market.load())
+        self.assertEqual(api.errors, [])
+        baseline = api.find('baseline-round4')
+        self.assertEqual(baseline['row']['metrics']['pnl'], 1096243.72)
+        self.assertEqual(baseline['row']['split'], 'train')
+        self.assertEqual(baseline['receipt']['dataset']['events'], 2398520)
+        segments = api.state()['datasets'][0]['segments']
+        self.assertEqual([s['name'] for s in segments], ['train'])
+        self.assertEqual(segments[0]['end_us'], 5999999361)
+        series = api.series('train', 300, None, None, ['baseline-round4'])
+        curve = series['runs']['baseline-round4']
+        self.assertEqual(curve['status'], 'ověřeno')
+        self.assertEqual(len(curve['t']), 6001)
+        self.assertEqual(curve['t'][0], 0.005934)
+        self.assertEqual(curve['t'][-1], 5999.999361)
+        self.assertEqual(curve['pnl'][-1], 1096243.72)
+        self.assertNotIn('inventory', curve)
+
+    def test_chart_window_keeps_the_previous_real_sample(self):
+        api = Api(market.load())
+        series = api.series('train', 60, 300000000, 600000000, ['baseline-round4'])
+        curve = series['runs']['baseline-round4']
+        self.assertLessEqual(curve['t'][0], 300)
+        self.assertGreater(curve['t'][1], 300)
+        self.assertLessEqual(curve['t'][-1], 600)
+        with self.assertRaises(ValueError):
+            api.series('train', 60, None, None, ['does-not-exist'])
+        for old_split in ('public', 'validation', 'test', 'walk-forward'):
+            with self.assertRaises(ValueError):
+                api.series(old_split, 60, None, None)
+
+    def test_missing_or_invalid_curve_is_reported_without_invented_data(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            shutil.copy2(REPO / 'results/baseline-round4.json', root)
+            records, errors = runs.load(root)
+            self.assertEqual(errors, [])
+            self.assertEqual(records['baseline-round4']['row']['metrics']['pnl'], 1096243.72)
+            self.assertIsNone(records['baseline-round4']['curve'])
+            (root / 'baseline-round4.curve.json').write_text(json.dumps({'t': [0, 5999.999361], 'pnl': [0, 42]}))
+            records, errors = runs.load(root)
+            self.assertEqual(records, {})
+            self.assertIn('Final curve PnL differs', errors[0])
+
+    def test_refresh_finds_new_results_without_restarting_dashboard(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            api = Api(market.load(), root)
+            self.assertEqual(api.runs, {})
+            shutil.copy2(REPO / 'results/baseline-round4.json', root)
+            shutil.copy2(REPO / 'results/baseline-round4.curve.json', root)
+            api.refresh()
+            self.assertEqual(api.find('baseline-round4')['row']['curve'], 'ověřeno')
+
+    def test_http_list_series_detail_and_static_app(self):
+        api = Api(market.load())
+        server = ThreadingHTTPServer(('127.0.0.1', 0), partial(make_handler(api), directory=str(STATIC_DIR)))
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        base = f'http://127.0.0.1:{server.server_port}'
+        def get(path):
+            with urlopen(base + path, timeout=5) as response:
+                return json.load(response)
+        try:
+            self.assertEqual(get('/api/runs?dataset=round-4')['runs'][0]['id'], 'baseline-round4')
+            self.assertEqual(get('/api/series?split=train&runs=baseline-round4')['runs']['baseline-round4']['pnl'][-1], 1096243.72)
+            detail = get('/api/run?id=baseline-round4')
+            self.assertEqual(detail['log_status'], 'ověřeno')
+            self.assertEqual(detail['outcome']['strategy']['sha256'], '9a02addf106f326a2a93847ad778714fa33e34aece0450bbef4ce80b76a0233f')
+            self.assertEqual(get('/api/fills?run=baseline-round4')['fills'], [])
+            with self.assertRaises(HTTPError) as error:
+                get('/api/series?split=test&runs=baseline-round4')
+            self.assertEqual(error.exception.code, 400)
+            with urlopen(base + '/') as response:
+                self.assertIn(b'type="module"', response.read())
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join()
+
+
+if __name__ == '__main__':
+    unittest.main()

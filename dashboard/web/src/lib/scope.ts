@@ -1,11 +1,7 @@
-/**
- * The three PnL scopes the dashboard shows, always in this order and with these names:
- * the whole tape (saved audit, may be absent), the active split's reset account, and the zoomed window.
- */
 export const SCOPE = {
-  whole: 'Celá páska',
-  split: (split: string) => `Split ${split}`,
+  whole: 'PnL · celý TRAIN dataset',
+  split: (_split: string) => 'TRAIN · celá páska',
   window: 'Okno',
 } as const
 
-export const WHOLE_MISSING = 'Výsledek celé pásky není uložen. Split PnL se za něj nedosazuje.'
+export const WHOLE_MISSING = 'Výsledek celého TRAIN datasetu není uložen.'

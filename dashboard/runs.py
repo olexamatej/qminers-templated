@@ -1,0 +1,51 @@
+"""Read completed full-TRAIN replay receipts and their saved chart curves."""
+
+import json
+import math
+from pathlib import Path
+
+RESULTS = Path(__file__).resolve().parents[1] / 'results'
+
+
+def load(directory: Path = RESULTS) -> tuple[dict, list[str]]:
+    runs, errors = {}, []
+    for path in sorted(directory.glob('*.json')):
+        if path.name.endswith('.curve.json'):
+            continue
+        try:
+            receipt = json.loads(path.read_text())
+            if receipt.get('protocol') != 'continuous-full-tape-fixed-weights-v1':
+                continue
+            if receipt['dataset']['scope'] != 'entire-public-dataset-is-train':
+                raise ValueError('Expected the entire TRAIN dataset')
+            if receipt['checks']['exit_code'] != 0:
+                raise ValueError('Replay did not complete')
+            curve = None
+            curve_status = 'Křivka není uložená'
+            curve_path = path.with_name(path.stem + '.curve.json')
+            if curve_path.exists():
+                curve = json.loads(curve_path.read_text())
+                times, pnl = curve['t'], curve['pnl']
+                if not times or len(times) != len(pnl):
+                    raise ValueError('Invalid curve lengths')
+                if not all(math.isfinite(v) for v in [*times, *pnl]):
+                    raise ValueError('Nonfinite curve value')
+                if any(b <= a for a, b in zip(times, times[1:])):
+                    raise ValueError('Curve timestamps must increase')
+                if not math.isclose(pnl[-1], receipt['metrics']['pnl'], abs_tol=1e-7):
+                    raise ValueError('Final curve PnL differs from replay')
+                if not math.isclose(times[-1], float(receipt['dataset']['last_time_s']), abs_tol=1e-6):
+                    raise ValueError('Curve does not reach the last market event')
+                curve_status = 'ověřeno'
+            author = {**receipt['attribution'], 'estimated': False, 'credited': None}
+            row = dict(id=path.stem, name=path.stem, candidate=path.stem, experiment='Round 4 baseline',
+                       revision=receipt['source_commit'], claim='Celý R4 TRAIN dataset, původní váhy bez refitu.',
+                       split='train', status='completed', created=receipt['completed_at'],
+                       params={}, strategy=receipt['strategy']['path'], author=author,
+                       metrics=receipt['metrics'], whole_dataset={'pnl': receipt['metrics']['pnl'], 'source': str(path.name)},
+                       note=None, warnings=[] if curve else [curve_status], error='', curve=curve_status)
+            runs[path.stem] = {'row': row, 'receipt': receipt, 'curve': curve,
+                               'paths': [str(path), str(curve_path)] if curve else [str(path)]}
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            errors.append(f'{path.name}: {error}')
+    return runs, errors

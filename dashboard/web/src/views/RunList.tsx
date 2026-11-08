@@ -2,8 +2,7 @@ import { useMemo } from 'react'
 import { ArrowDown, CircleSlash, PanelRightOpen, Search, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
-import { Pnl, WholePnl } from '@/components/Pnl'
-import { SCOPE } from '@/lib/scope'
+import { Pnl } from '@/components/Pnl'
 import type { Run } from '@/lib/api'
 import { memberNames, shortName } from '@/lib/format'
 import { MEDALS } from '@/lib/ranking'
@@ -14,17 +13,15 @@ export type SortKey = 'split' | 'whole'
 type Props = {
   runs: Run[]; split: string; selected: string[]; max: number; colors: Record<string, string>; rank: Record<string, number>
   query: string; onQuery: (q: string) => void; sort: SortKey; onSort: (k: SortKey) => void
-  walkForwardCount: number; onShowWalkForward: () => void
   onToggle: (id: string) => void; onClear: () => void; onOpen: (id: string) => void
 }
 
 const stripExperiment = (e: string) => e.replace(/^r\d-\d{8}-\d{6}z-/, '')
 const value = (r: Run, key: SortKey) => (key === 'whole' ? r.whole_dataset?.pnl : r.metrics?.pnl) ?? -Infinity
-// Two fixed numeric columns keep both scopes aligned down the whole list.
-const ROW = 'grid grid-cols-[1rem_minmax(0,1fr)_4.25rem_4.25rem_1.5rem] items-center gap-x-2'
+const ROW = 'grid grid-cols-[1rem_minmax(0,1fr)_6rem_1.5rem] items-center gap-x-2'
 
-/** Searchable run list grouped by experiment; whole-tape and split PnL in two labelled, sortable columns. */
-export function RunList({ runs, split, selected, max, colors, rank, query, onQuery, sort, onSort, walkForwardCount, onShowWalkForward, onToggle, onClear, onOpen }: Props) {
+/** Completed TRAIN replays grouped by experiment and sorted by measured PnL. */
+export function RunList({ runs, selected, max, colors, rank, query, onQuery, sort, onSort, onToggle, onClear, onOpen }: Props) {
   const groups = useMemo(() => {
     const q = query.trim().toLowerCase()
     const visible = runs.filter((r) => !q || `${r.candidate} ${r.experiment} ${r.claim}`.toLowerCase().includes(q))
@@ -62,8 +59,7 @@ export function RunList({ runs, split, selected, max, colors, rank, query, onQue
       <div className={cn(ROW, 'text-muted-foreground border-y px-5 py-1.5 text-[11px]')}>
         <span />
         <span>Běh</span>
-        <SortHeader active={sort === 'whole'} onClick={() => onSort('whole')} title="PnL uloženého auditu celé pásky">{SCOPE.whole}</SortHeader>
-        <SortHeader active={sort === 'split'} onClick={() => onSort('split')} title={`PnL účtu splitu ${split}`}>{split}</SortHeader>
+        <SortHeader active onClick={() => onSort('split')} title="PnL celého TRAIN datasetu">PnL · TRAIN</SortHeader>
         <span />
       </div>
 
@@ -98,7 +94,6 @@ export function RunList({ runs, split, selected, max, colors, rank, query, onQue
                           <CircleSlash className="text-muted-foreground/60 size-3 shrink-0" aria-label="bez křivky"><title>Bez křivky PnL: {r.curve}</title></CircleSlash>
                         )}
                       </button>
-                      <span className="text-right text-xs"><WholePnl run={r} compact /></span>
                       <Pnl value={r.metrics?.pnl} compact className="text-right text-xs font-medium" />
                       <Button variant="ghost" size="icon-xs" className="text-muted-foreground hover:text-foreground" aria-label={`Detail ${r.candidate}`} onClick={() => onOpen(r.id)}>
                         <PanelRightOpen />
@@ -112,12 +107,7 @@ export function RunList({ runs, split, selected, max, colors, rank, query, onQue
         })}
         {!runs.length && (
           <div className="flex flex-col items-start gap-2 px-2 py-6">
-            <p className="text-muted-foreground text-sm">Pro split {split} zatím nejsou běhy.</p>
-            {walkForwardCount > 0 && (
-              <Button size="sm" variant="outline" onClick={onShowWalkForward}>
-                Zobrazit walk-forward ({walkForwardCount})
-              </Button>
-            )}
+            <p className="text-muted-foreground text-sm">Zatím nejsou uložené běhy nad celým TRAIN datasetem.</p>
           </div>
         )}
         {runs.length > 0 && !shown && <p className="text-muted-foreground px-2 py-6 text-sm">Nic neodpovídá „{query}“.</p>}
