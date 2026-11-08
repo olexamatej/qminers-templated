@@ -76,3 +76,7 @@ Decision: **pending / not promoted; strongest lead of this session.** PnL t 1.90
 Markout-PnL t at 5 s is 2.14, so the mechanism works but train PnL barely resolves it. Do not widen the
 GA_WIN_US/filter grid. Next: a matched combination with the parent's forecast work and/or the explicit validation
 decision (user only). The frozen variant is `strategy.py` with `GA_WIN_US=100000`.
+
+## Full-tape confirmation (user-authorized, 2026-11-08)
+
+Preregistered continuous full-tape replay of frozen ga100 vs C003 `f8857abc`: unseen [3600 s, end) Δ +7 817 (+3.6 %), paired 30 s block t 1.999, so the preregistered t ≥ 2 is **not met**. Validation +4 447 (t 1.24), test +3 370 (t 2.11), identical penalty, concentrated (top-3 blocks 69 %). Details: [full-tape/RESULTS.md](full-tape/RESULTS.md).
