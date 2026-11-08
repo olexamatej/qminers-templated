@@ -16,6 +16,13 @@
       "purpose": "Clean directional R1 HB25 (DIR_MODE=1) + prefix-fitted deep-insert residual (R3_MODE=1, D-w0.5: deep100, deep500 without mom10). R3 expanding WF 223436 vs C003 217012 (+6424, +2.96%, 4/5 folds, volatile regime +5598 t=+1.89, overall paired t=+1.39, penalty 350, sampled DD 9170). See experiments/r3-20261108-041700z-c003-dir-f10s-plus-deep/README.md."
     },
     {
+      "id": "r3-regime-fv-dmr-tsl20",
+      "strategy": "strategies/hybrid_mm_r3_regime_fv_dmr_tsl20.py",
+      "sha256": "e9b6f4a95dc344b1959e252c21cf9e0e2216d506a202a84445338873b14e3c22",
+      "role": "research-reference",
+      "purpose": "Research parent for new R3 experiments (user decision, 2026-11-08): deployed C006 (all-trades flow fix, sha 7a5cbe41) with the post-mid-change take gate TSL_MIN_US shortened 100 ms -> 20 ms. Train WF (fixed) 226293 vs deployed C006 222702: +3591, paired t 1.10 (below the 2.0 screen; promoted on mechanism + replication: C003 +6019 t 1.36, pre-fix C006 +3485 t 1.06). Not a submit candidate; C003 remains the recommendation. See experiments/r3-20261108-050000z-c006-deployed-tsl20/."
+    },
+    {
       "id": "r3-regime-fv-dmr",
       "strategy": "strategies/hybrid_mm_r3_regime_fv_dmr.py",
       "sha256": "7a5cbe41a9cfa21d933f312668f5eadd98aeb87803bbaa7b91f790db44e363f2",
