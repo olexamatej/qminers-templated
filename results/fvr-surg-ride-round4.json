@@ -1,0 +1,68 @@
+{
+  "protocol": "saved-full-train-observation-v1",
+  "name": "fvr-surg-ride-round4",
+  "experiment": "Gemini merge batch \u2014 full Round 4 TRAIN",
+  "started_at": "2026-11-08T08:40:25.923870+00:00",
+  "completed_at": "2026-11-08T08:52:29.352391+00:00",
+  "source_commit": null,
+  "strategy": {
+    "path": "strategies/fvr_surg_ride.py",
+    "sha256": "191b0dcdd15ab2fed530fa046f9370bbef9c8794b465d241cf4e4bfc21bb8544",
+    "candidate_class": "Cand2_FVR_SurgRide"
+  },
+  "dataset": {
+    "path": "data/round4_public.csv.gz",
+    "compressed_sha256": "a5417c3cffb0d102c5f04b916dce4197ef395901424ab76f7f7a9599f52e2a11",
+    "csv_sha256": "61c0b6d149e5e50806f1b09ba17fa69ac3e5d8d2cf884d6f11ce17b833af8a56",
+    "events": 2398520,
+    "first_time_s": "0.005934",
+    "last_time_s": "5999.999361",
+    "scope": "entire-public-dataset-is-train"
+  },
+  "replay": {
+    "backend": "simulator.simulator.ExchangeSimulator",
+    "accounts": 1,
+    "runs": 1,
+    "splits": false,
+    "refit": false,
+    "logs": false,
+    "public_depth": 20,
+    "latency_seconds": 0.005,
+    "max_position": 100,
+    "max_potential_position": 1000,
+    "position_breach_penalty_per_second": 10000,
+    "wall_seconds": 723.4284493923187,
+    "cpu_seconds": 581.147108679
+  },
+  "attribution": {
+    "member": null,
+    "model": "Gemini (version unknown)",
+    "reasoning_effort": null
+  },
+  "metrics": {
+    "fills": 8038,
+    "traded_volume": 921506,
+    "inventory": 100,
+    "cash": 347447.0,
+    "mark_price": 9554.0,
+    "breach_penalty": 13908.410000000003,
+    "pnl": 1288938.59,
+    "pnl_se": 93597.76473586184,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 100
+  },
+  "checks": {
+    "reached_last_market_event": true,
+    "final_curve_matches_result": true,
+    "pnl_identity": true,
+    "curve_points": 6001
+  },
+  "provenance": {
+    "metadata_path": "/home/metju/.gemini/antigravity-cli/brain/1afe7339-6040-40af-ab7e-8f0ec078f8e8/scratch/merge_results/fvr-surg-ride-round4.meta.json",
+    "batch_path": "/home/metju/.gemini/antigravity-cli/brain/1afe7339-6040-40af-ab7e-8f0ec078f8e8/scratch/eval_merge_batch.py",
+    "batch_sha256": "0828cc6a5fcaea895f7ee23dfae9d475ef8113dc5e5676a82ce85cacf9dbf7b7",
+    "note": "Recovered existing outputs; no new replay. Current full CSV hash verified. Run-time source/data hashes, event count and source commit were not recorded by batch. Current standalone executable methods, used constants and initial state verified against the original batch candidate; documentation strings differ. Apex variants omit inherited unused FV_COEF."
+  }
+}
