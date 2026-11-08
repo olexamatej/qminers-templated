@@ -138,3 +138,27 @@ Plateau across hold/size neighbours. **Concentration: +9.1k of +11.1k is one 10 
 WF (C008 = `hi_A.py`, run `20261108T020825448733Z-1c651cc70d69`, same plan as C006, model available 1350 s): **230 186.56 vs C006 221 017.56 (+9 169, +4.1 %)**; folds 27 714 / 44 522 / 83 243 / 28 151 / 46 557 vs 27 644 / 44 552 / 74 093 / 28 172 / 46 557 → +70 / −30 / +9 150 / −21 / 0, **2/5 folds won** (fails the ≥3/5 rule; the gain is the fold-3 jump, other folds ±70).
 
 Verdict: A is a cheap insurance overlay — near-zero cost outside true hidden inserts, large payoff on a big hidden-insert jump. It passes +2 % but not fold consistency because there are only ~4–8 such events per hour. Candidate for the R4 pool (re-check on new data), not promoted on R3 alone. All variants lose in both halves, so WF was not run. The signal is real and directional when it fires on a true hidden insert; the blocker remains precision (calm missed IOCs look the same in the public stream). The only lever left is a stricter calm threshold, which on 8 clusters/h would be fitting to specific events.
+
+## Lane X — fresh execution / inventory / bot-behaviour ideas on C006 (Padias, claude-opus-5-5, high; 2026-11-08 ~03:00–04:40 UTC)
+
+Code `sprint/laneX/x.py` = C006 (`daf1eb82…`) + `X_*` flags (variants via `variant.py`, runner `run.sh`, comparison `cmp.py`); descriptive pass and scripts in `research/r3_explore_20261108/README.md`. Train rows `t < 3600 s` only, native engine, continuous replay. Every value was fixed before its run; neighbours only.
+
+Descriptive pass (killed before replay, residual = 1 s move minus a fit on C006's own `pred` + `fv_signal`): IOC limit price through the touch is strongly informative (+2.8 ticks at ≥4 through) but invisible in the public stream; following market IOCs in volatile state only "works" where C006 is already positioned (−0.8 tick/lot with room); requote delta, G-insert envelope, depth imbalance at levels 2–20 and a GBM on C006's 46 features all add |corr| < 0.05 out of sample. The only timing cadence is the 2 ms ladder (other agent's topic).
+
+| run | mechanism | PnL | Δ vs C006 | H1 Δ | H2 Δ | penalty | WF |
+|---|---|---:|---:|---:|---:|---:|---:|
+| off | all flags 0 | 341 238.56 | 0 (exact parity) | 0 | 0 | 715 | |
+| s1 | volatile take 1 tick through (`VT_SLIP=1`; fill rate 81 %) | 324 800.56 | −16 438 | −7 197 | −9 241 | 715 | |
+| s2 | same, 2 ticks | 321 081.56 | −20 157 | −7 824 | −12 333 | 715 | |
+| f4 | calm: after a market IOC empties the touch by one level, `pred −= 0.4·dir` for 100 ms (overshoot −0.6 in both halves) | 342 875.56 | +1 637 | +1 575 | +62 | 715 | X01 220 995.56 (−22, 2/5) |
+| f2 | same, 0.2 | 342 117.56 | +879 | +1 010 | −131 | 715 | |
+| flat | calm passive quotes may only bring inventory to zero | 336 555.03 | −4 684 | +1 861 | −6 545 | 405 | |
+| prot1 | no opposite passive quote for 1 s after a take | 330 628.29 | −10 610 | −3 628 | −6 982 | 451 | |
+| prot2 | same, 2 s | 314 545.29 | −26 693 | −12 826 | −13 867 | 451 | |
+| th50 | calm: no passive quote at a touch holding < 50 market lots | 334 379.56 | −6 859 | −3 030 | −3 829 | 665 | |
+| th100 | same, 100 lots (fills there: mk5 −0.6…−1.8, mk30 ≈ −4) | 327 876.56 | −13 362 | −6 869 | −6 493 | 565 | |
+| th200 | same, 200 lots | 315 854.03 | −25 385 | −12 601 | −12 785 | 405 | |
+
+WF X01 (`f4.py`, run `20261108T023241069590Z-5ee592ae5edc`, same plan as C006, model available 1350 s): folds 27 602 / 44 383 / 74 177 / 28 856 / 45 978 vs C006 27 644 / 44 552 / 74 093 / 28 172 / 46 557.
+
+Verdict: **NO, lane closed — no improvement found.** C006's forecast already absorbs every visible pattern tested (requotes, insert envelope, deep book, nonlinear interactions), and the execution/inventory levers all lose in both halves: chasing thin volatile touches, reducing passive flips, protecting takes and pulling thin-queue quotes. The thin-queue fills look very bad by markout (−4 ticks at 30 s), but pulling them still costs more than it saves, in line with bet D's queue results. The only screen-passing change (f4, +0.5 %) is noise in WF (−22, 2/5 folds). Holding ±100 and flipping on the forecast remains the local optimum.
