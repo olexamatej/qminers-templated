@@ -1,7 +1,0 @@
-{
-  "id": "r2-20261107-202011z-zx1-baseline-audit",
-  "revision": 1,
-  "claim": "Zx1: unchanged fixed HB8 and HB5 provide reproducible controls on the current Round 2 five-fold expanding evaluator.",
-  "rationale": "Audit the full R/U artifact before isolated Zx changes. Existing fixed baselines have different build_native.py, evaluation.py and runner.py hashes; measure both on current identical sources without changing trading policy.",
-  "success_criterion": "Both five-fold batches complete natively on identical train-only plans with verified hashes and model availability 67 us. Compare per-fold PnL/penalty/fills to historical controls; investigate differences before proceeding. No alpha promotion. Budget one batch per control; repairs recorded separately."
-}

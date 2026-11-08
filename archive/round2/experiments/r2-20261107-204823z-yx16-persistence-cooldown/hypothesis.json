@@ -1,7 +1,0 @@
-{
-  "id": "r2-20261107-204823z-yx16-persistence-cooldown",
-  "revision": 1,
-  "claim": "Longer cooldown on non-continuation suppresses poor repeat takes.",
-  "rationale": "Persistence driver only: pred * last mid-change direction > 0. Cooldown low/high {(100,200),(100,400),(200,400)} ms. Same strict HB5 carrier as Yx13, freshness unchanged. Vol driver not evaluated in this tranche.",
-  "success_criterion": ">=1% aggregate PnL, >=4/5 paired gains, no higher penalty or worse worst-fold PnL vs preregistered parent; >5% drawdown deterioration is a risk tradeoff. Stress/crash are diagnostic, not promotion."
-}

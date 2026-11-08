@@ -1,7 +1,0 @@
-{
-  "id": "r1-20261107-121500z-d03",
-  "revision": 1,
-  "claim": "Intenzita a mezery určují skutečné zpoždění příkazů.",
-  "rationale": "Round 1 campaign D03: Časování eventů. Mechanism and dependencies: D02. Prior sample conclusions are not transferred.",
-  "success_criterion": "Kvantily interarrival, bursty, mezery a skutečná aktivace vůči požadované latenci. Trading: penalty=0, declared cap <=20 except explicit size/risk experiment; train PnL delta >0 versus corresponding baseline and no-trade for promotion, runtime <=900 s. Analytical: disclose all horizons/blocks and missingness; no trading PnL claim."
-}

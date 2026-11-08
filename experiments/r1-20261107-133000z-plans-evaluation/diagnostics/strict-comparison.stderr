@@ -1,8 +1,0 @@
-Traceback (most recent call last):
-  File "<stdin>", line 5, in <module>
-  File "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/finalization_tools/compare.py", line 19, in compare
-    result=[h.compare(runs[0],run) for run in runs[1:]]
-            ~~~~~~~~~^^^^^^^^^^^^^
-  File "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/integrate-plans/experiments/r0-20261107-114016z-validation-harness/harness.py", line 234, in compare
-    raise ValueError("Unmatched comparison: "+key)
-ValueError: Unmatched comparison: simulator_commit

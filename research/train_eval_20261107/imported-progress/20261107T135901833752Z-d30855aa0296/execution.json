@@ -1,7 +1,0 @@
-{
-  "bulk_archival": "After each newly owned run, gzip bulk logs, prove original outcome SHA and gzip roundtrip SHA, then remove raw. Original outcome records stay unchanged.",
-  "created_utc": "2026-11-07T13:59:01.833856+00:00",
-  "driver_sha256": "a53dd5c0f36b760ac40fd93f325d9612af1a76f1c3ad6c568e4d3ef911a821c4",
-  "plan": "research/train_eval_20261107/imported-plan-v2.json",
-  "plan_sha256": "d8ed661f9cdf8953729e126e29d0b81378d788263da04ce2cbb8d242ca2e89b9"
-}

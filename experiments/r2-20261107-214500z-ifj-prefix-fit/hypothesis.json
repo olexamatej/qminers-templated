@@ -1,7 +1,0 @@
-{
-  "id": "r2-20261107-214500z-ifj-prefix-fit",
-  "revision": 1,
-  "claim": "Genuine causal IFJ prefix fitting can be compared with the exact frozen IFJ control without changing policy, feature semantics or label origin.",
-  "rationale": "Previously registered bounded design. Technical parity checks are already observed; economic results remain unmeasured. Preserve the frozen 15-feature source, original t-to-t+500ms label, full-prefix EWMA dependencies and five train expanding folds. No full API, RLS, IOC or queue policy work.",
-  "success_criterion": "Technical: source parity and original label, strict interval purge, per-fold fit receipts, future perturbation invariance, unchanged fixed control, and no fixed fallback for unsupported markers. Economics is gated on actual deployed adapter proof and a remeasured exact IFJ control pair on the same five train folds; no PnL or promotion verdict is made in this infrastructure phase."
-}

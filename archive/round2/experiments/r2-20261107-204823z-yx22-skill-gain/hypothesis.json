@@ -1,7 +1,0 @@
-{
-  "id": "r2-20261107-204823z-yx22-skill-gain",
-  "revision": 1,
-  "claim": "Existing clipped skill gain improves HB8 without another forecast model.",
-  "rationale": "HB8 R_SKILL=True, SKILL_TAU {60,180,600}s, three new configs against R_SKILL=False. Gain implementation remains the existing [0,1] slope.",
-  "success_criterion": ">=1% aggregate PnL, >=4/5 paired gains, no higher penalty or worse worst-fold PnL vs preregistered parent; >5% drawdown deterioration is a risk tradeoff. Stress/crash are diagnostic, not promotion."
-}

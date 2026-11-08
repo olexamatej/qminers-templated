@@ -1,7 +1,0 @@
-{
-  "source_commit": "f16daeb9ba54c1bf8b951d51a6070018b1ffa96e",
-  "bundle_sha256": "51580260880c4a43417dceafe320cd5ee785ad3da989ae72df1a2001e76c66f5",
-  "slurm_allocation": "50934",
-  "remote_directory": "/scratch/project/atr-26-7/xwitpe00/qminers-runner/zx/r2-20261107-203925z-zx3-safe-reservation",
-  "command": "python3 launch.py; launch uses the existing service.sandbox_command and srun in allocation 50934; bootstrap invokes experiment.py"
-}

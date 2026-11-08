@@ -1,7 +1,0 @@
-{
-  "id": "r2-20261107-211500z-jump-risk",
-  "revision": 1,
-  "claim": "Flow100 burst >=507 lots: move vulnerable passive quote one tick back, no change to HB25 forecast or takes; compare TSL0 and same-alarm-time random-side control.",
-  "rationale": "Prefix p95=506.6; preliminary train diagnostic finds 30/170 timely onset warnings vs 5-10/169 shifted-window controls. Coverage limited; execution test required. Random control has identical activation rule and price budget, not guaranteed matched traded volume.",
-  "success_criterion": "R2 expanding5 init.375 causal hb25-ols-v1: higher total and >=4/5 paired wins vs both TSL0 and same-time random-side control. All attempts retained; no validation/test, no submission."
-}

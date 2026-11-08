@@ -1,7 +1,0 @@
-{
-  "id": "r1-20261107-121500z-t24",
-  "revision": 1,
-  "claim": "Silný návrat překoná spread a latenci.",
-  "rationale": "Round 1 campaign T24: Taker návrat. Mechanism and dependencies: D08, S14. Prior sample conclusions are not transferred.",
-  "success_criterion": "Stejný risk a srovnatelné držení jako T23; všechny cykly včetně koncové pozice. Trading: penalty=0, declared cap <=20 except explicit size/risk experiment; train PnL delta >0 versus corresponding baseline and no-trade for promotion, runtime <=900 s. Analytical: disclose all horizons/blocks and missingness; no trading PnL claim."
-}

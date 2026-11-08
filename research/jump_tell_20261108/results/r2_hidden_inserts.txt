@@ -1,4 +1,0 @@
-invisible (>=20 ticks behind own best) inserts: 29 = 0.3/min; >=40 ticks: 9
-dist>=20: n=    29 (   0.3/min) | far inserts followed by same-dir >=15t jump within 150ms: 29 (100.00%) | jumps with a same-dir far insert before visible: 10/18
-dist>=30: n=     9 (   0.1/min) | far inserts followed by same-dir >=15t jump within 150ms: 9 (100.00%) | jumps with a same-dir far insert before visible: 4/18
-dist>=40: n=     9 (   0.1/min) | far inserts followed by same-dir >=15t jump within 150ms: 9 (100.00%) | jumps with a same-dir far insert before visible: 4/18

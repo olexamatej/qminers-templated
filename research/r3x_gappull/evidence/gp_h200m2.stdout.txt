@@ -1,2 +1,0 @@
-| name | train | Δtrain | ΔH1 | ΔH2 | val | Δval | WF Σ | ΔWF | folds won | t60 (80 min) | verdict |
-| gp_h200m2 | 339842 | -1397 | -1612 | +215 | 108158 | +4666 | 220846 | -172 | 3/5 | +0.68 | **FAIL** |

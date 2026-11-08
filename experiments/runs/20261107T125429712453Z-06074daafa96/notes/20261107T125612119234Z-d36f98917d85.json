@@ -1,6 +1,0 @@
-{
-  "conclusion": "supported",
-  "created_utc": "2026-11-07T12:56:12.119206+00:00",
-  "run": "20261107T125429712453Z-06074daafa96",
-  "text": "Train: C004 178899 vs C003 122225 (1.46x, criterion 1.3x), penalty 0, 20-min block increments 28311/28912/28824/29679/32239/30934 (6/6 positive). In-sample: parameters were chosen on [0,6000s) of this split. C005 (team InventoryMarketMaker) 245851 on the same split is higher; C004 is not the lead candidate."
-}

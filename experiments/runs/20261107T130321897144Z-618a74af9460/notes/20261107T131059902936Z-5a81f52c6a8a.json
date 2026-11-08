@@ -1,6 +1,0 @@
-{
-  "conclusion": "supported",
-  "created_utc": "2026-11-07T13:10:59.902924+00:00",
-  "run": "20261107T130321897144Z-618a74af9460",
-  "text": "Týmová strategie InventoryMarketMaker od LufyCZ, původní audit jiného vlákna C002; tento C004 je přehrání cap20/lot20 v cohort Python3.13.15, nikoli nový návrh DAGu. TRAIN PnL87906, sampledDD107, penalty0, volume400634, terminalI20. Každý fill cash/inventory ověřen, maxfilledI20. Přesný filled+pending risk a3continuous40min bloky gate stále čeká. Starší audit měl Python3.13.9. Strict compare proti T18 odmítl navíc zachycený unused simulator/native.py; nevydávat za úspěšné compare. Validation plán3configs s identickými execution source mapami zmrazen před otevřením. Test zůstává zavřený."
-}

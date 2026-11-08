@@ -1,7 +1,0 @@
-{
-  "claim": "A passive one-tick profit target lowers stale packet drawdown while retaining at least 80% of IOC-parent profit.",
-  "id": "r3-20261108-013500z-stale-passive-exit",
-  "rationale": "Realize the observed edge before the one-second timeout, avoid exit spread and preserve full cancel-latency safety.",
-  "revision": 1,
-  "success_criterion": "Five fixed expanding runs. Net >=0.8*parent, realized cash >=500, >=3/5 positive folds, penalty 0, DD <=min(1000,0.8*parent); beat mirrored/flat; disabled complete trace/curve parity. No sweep."
-}

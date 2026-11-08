@@ -1,8 +1,0 @@
-                                                               fills  lots  tk/lot@0.0s  tk/lot@0.005s  tk/lot@0.05s  tk/lot@0.25s  tk/lot@1.0s  tk/lot@5.0s  tk/lot@30.0s  pnl@1.0s  pnl@30.0s
-cls                                                                                                                                                                                            
-P0 hidden: taker trades nothing without us (IOC)                   1     5        2.000         -2.500        -6.000        -6.000       -5.500       -5.500        -4.500     -27.5      -22.5
-P0 hidden: taker trades nothing without us (LIMIT would rest)     33   115      -12.683        -12.696       -13.665       -13.935      -17.074      -18.317       -16.713   -1963.5    -1922.0
-P1 extra: taker trades more with us (absorbed residual)          537  2671        0.396          0.286        -0.145        -0.198       -0.365       -0.148        -0.005    -975.0      -13.5
-P2 displaced: taker volume unchanged, we stood in front         1865  9154        0.828          0.614         0.097        -0.540       -1.339       -0.976        -0.973  -12257.5    -8905.5
-
-all user lots 11945  passive 11945  aggressive 0

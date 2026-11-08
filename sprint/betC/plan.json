@@ -1,8 +1,0 @@
-{
-  "attribution": "Dominik Huml \u00b7 gpt-6.1-sol \u00b7 high",
-  "purpose": "ORACLE_DIAGNOSTIC; never submit; explicitly authorized continuous train diagnostic",
-  "baseline_sha256": "2fe9d821f94c0dbb29c629e8aeb227641a8e3e56a0d647f1578e5b4dbbdfc9ec",
-  "train_sha256": "792f2dbfaadc1cf05e97d3177f6fa69f7085fbc18ef170d5c91adfca31bd42f4",
-  "hypothesis": "If variance-matched perfect 1 s direction delivers only about +20%, execution is limiting; multiples indicate forecast bottleneck. Compare pure oracle, 50/50 blend and volatile-only; test size sensitivity if time permits.",
-  "verification": "Native engine assert; reproduce C003 baseline exactly; reconstruct FIFO BBO with no own orders; verify horizon lookup and scale; real native replays for outcomes. No validation/test access."
-}

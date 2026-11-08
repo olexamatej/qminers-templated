@@ -1,7 +1,0 @@
-{
-  "source_commit": "a6de76f6ae21e07f77bf7d69542550703760fb6a",
-  "bundle_sha256": "00c8593d8cd90b0395bfd2441e75ec2556f18333e5d89eeef24b209723364836",
-  "slurm_allocation": "50934",
-  "remote_directory": "/scratch/project/atr-26-7/xwitpe00/qminers-runner/zx/r2-20261107-205019z-zx4-forecast-scale",
-  "command": "python3 launch.py; existing service.sandbox_command + srun; bootstrap invokes experiment.py"
-}

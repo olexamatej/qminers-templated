@@ -1,3 +1,0 @@
-PYTHONPATH=/home/dev/projects/personal/qminers-templated /home/dev/projects/personal/qminers-templated/.venv/bin/python experiments/r2-20261107-225200z-niche-aggressor-residual/probe.py
-PYTHONPATH=/home/dev/projects/personal/qminers-templated /home/dev/projects/personal/qminers-templated/.venv/bin/python -m unittest discover -s experiments/r2-20261107-225200z-niche-aggressor-residual -p test_probe.py -v
-First probe: zero residual joins; exit 0. Second probe adds CSV post-replay provenance counts, does not change feature, label or stop rule. Synthetic checks use temporary five-row CSV, not economic trading. Compressed prefix arrays remain in /tmp/aggressor-residual-prefix.npz; rerun probe to reproduce.

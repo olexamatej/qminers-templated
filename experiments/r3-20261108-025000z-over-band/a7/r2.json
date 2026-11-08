@@ -1,7 +1,0 @@
-[
-  {"name": "a7_r2_noextra_flip", "params": {"DI_MINQ": 1, "DI_DIR": 1, "DI_QTY": 200, "JS_EXTRA": 0, "OVR_HOLD_US": 0}},
-  {"name": "a7_r2_noextra_min100", "params": {"DI_MINQ": 100, "DI_DIR": 1, "DI_QTY": 200, "JS_EXTRA": 0, "OVR_HOLD_US": 0}},
-  {"name": "a7_r2_noextra_min10", "params": {"DI_MINQ": 1, "DI_DIR": 1, "DI_QTY": 200, "JS_EXTRA": 0, "OVR_HOLD_US": 0, "DI_MIN": 10}},
-  {"name": "a7_r2_over_x10_hold10", "params": {"DI_MINQ": 1, "DI_DIR": 1, "DI_QTY": 200, "JS_EXTRA": 10, "OVR_HOLD_US": 10000, "OVR_HOLD_PRED": 0.95}},
-  {"name": "a7_r2_over_x20_hold20", "params": {"DI_MINQ": 1, "DI_DIR": 1, "DI_QTY": 200, "JS_EXTRA": 20, "OVR_HOLD_US": 20000, "OVR_HOLD_PRED": 0.95}}
-]

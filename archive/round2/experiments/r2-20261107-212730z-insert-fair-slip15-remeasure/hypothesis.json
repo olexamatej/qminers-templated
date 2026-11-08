@@ -1,7 +1,0 @@
-{
-  "claim": "Lukas's insert-fair maker-taker with TAKE_SLIP_TH=1.5 (runner job eeddc2f196d34189869b30bec8ba9033, walk-forward 173027) reproduces on the local native simulator under the identical five-fold plan.",
-  "id": "r2-20261107-212730z-insert-fair-slip15-remeasure",
-  "rationale": "The remote upload runner returned only compact metrics for this run, so the dashboard cannot show it. Re-measure the byte-identical uploaded source (SHA-256 b8c869d8...) locally to obtain a full run record with PnL curves. Strategy author and original measurement: LufyCZ / claude-opus-5-5 / xhigh, parent r2-20261107-205200z-insert-fair-jump-mm. No change to code or parameters.",
-  "revision": 1,
-  "success_criterion": "Aggregate walk-forward PnL within 1% of 173027, 5/5 positive folds, penalty 250. Pure reproduction; not an improvement claim and not a promotion."
-}

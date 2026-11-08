@@ -1,3 +1,0 @@
-cohort,policy,fold,widening_rule,active_us,observed_us,active_seconds,observed_seconds,time_share,book_start_us,book_end_us
-fixed-R1,TSL0+VOL21,2,trailing 10 s sum|Δmid| > 21,177329988,449997180,177.329988,449.99718,0.3940691094997529,1800000280,2249997460
-fixed-R1,TSL0+VOL21,3,trailing 10 s sum|Δmid| > 21,98915204,449993677,98.915204,449.993677,0.21981465308455878,2250003763,2699997440

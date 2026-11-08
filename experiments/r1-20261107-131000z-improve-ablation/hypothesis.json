@@ -1,4 +1,0 @@
-{"id": "r1-20261107-131000z-improve-ablation", "revision": 1,
- "claim": "InventoryMarketMaker with improve=0 changes Round 1 train PnL by less than 1% versus improve=1.",
- "rationale": "Spread >= 3 ticks only 0.07% of train grid (ridge-mid-signal), so the one-tick improvement rarely applies; profit should come from queueing at the touch.",
- "success_criterion": "|PnL(I0) - PnL(B0)| / PnL(B0) < 1% on whole train; baseline B0 from r1-20261107-131000z-modify-shrink-pull on the same engine."}

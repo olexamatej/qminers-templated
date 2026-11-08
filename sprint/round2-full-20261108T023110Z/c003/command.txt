@@ -1,1 +1,0 @@
-uv run exchange-simulator --strategy /home/lufy/hackathons/qminers/qminers-templated/sprint/round2-full-20261108T023110Z/c003/strategy.py --backtest /home/lufy/hackathons/qminers/qminers-templated/data/archive/round2_ARCHIVED_DO_NOT_USE.csv --log-dir /home/lufy/hackathons/qminers/qminers-templated/logs/round2-full-20261108T023110Z/c003 --public-depth 20 --no-logs --progress

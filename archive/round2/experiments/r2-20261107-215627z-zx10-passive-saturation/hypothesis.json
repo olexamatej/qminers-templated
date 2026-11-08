@@ -1,7 +1,0 @@
-{
-  "id": "r2-20261107-215627z-zx10-passive-saturation",
-  "revision": 1,
-  "claim": "Zx10: saturating only the passive fair-price forecast shift at c=.9 reduces harmful step-backs and improves passive capture.",
-  "rationale": "Use fk*c*tanh(pred/c) only in passive fair value; retain raw prediction for IOC gates, original fixed weights and all risk/sizing. Zx9 has only1/5 positive deltas and is not inherited. Measure actual maker-role fill markout and accepted-order residence outside strategy.",
-  "success_criterion": "Aggregate PnL>=+1%, >=4/5 positive paired deltas, no higher penalty or lower worst fold; >5% drawdown deterioration is risk tradeoff. Mechanism requires >=.03 tick improvement in volume-weighted actual-maker1s fill markout with >=100 matured maker matches in both batches; report queue residence and censoring without assuming longer is always better. Budget two remote five-fold batches plus two frozen first-score-window observer parity replays, c=.9 only."
-}

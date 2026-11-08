@@ -1,5 +1,0 @@
-python3 /tmp/qm-paired/harness/eval_cand.py --name stale_off --cand /home/dev/.t3/worktrees/qminers-templated/t3-450ebcea/research/r3x_stale/stale_off.py --parity
-python3 /tmp/qm-paired/harness/eval_cand.py --name s1h100 --cand /home/dev/.t3/worktrees/qminers-templated/t3-450ebcea/research/r3x_stale/s1h100.py --jobs 2
-python3 /tmp/qm-paired/harness/eval_cand.py --name s1h300 --cand /home/dev/.t3/worktrees/qminers-templated/t3-450ebcea/research/r3x_stale/s1h300.py --jobs 2
-python3 /tmp/qm-paired/harness/eval_cand.py --name s2h100 --cand /home/dev/.t3/worktrees/qminers-templated/t3-450ebcea/research/r3x_stale/s2h100.py --jobs 2
-python3 /tmp/qm-paired/harness/eval_cand.py --name s2h300 --cand /home/dev/.t3/worktrees/qminers-templated/t3-450ebcea/research/r3x_stale/s2h300.py --jobs 2

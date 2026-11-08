@@ -1,6 +1,0 @@
-{
-  "conclusion": "supported",
-  "created_utc": "2026-11-07T14:06:34.834376+00:00",
-  "run": "20261107T140211006308Z-c500ada30b9a",
-  "text": "Standalone C004 bez params přesně reprodukoval nativní baseline: PnL87906/DD107/penalty0, všechny metriky a5 ledger/curve hashes shodné. AST policy beze změny kromě defaultů20/20. Actual pending-risk40114sendů v[-20,20]. Lokální dodávka strategies/inventory_market_maker_cap20.py byte-identická; bez eval/test/main/push."
-}

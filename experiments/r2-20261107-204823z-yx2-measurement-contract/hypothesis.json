@@ -1,7 +1,0 @@
-{
-  "id": "r2-20261107-204823z-yx2-measurement-contract",
-  "revision": 1,
-  "claim": "Compact measurement preserves actions and PnL while separating order-type activity.",
-  "rationale": "Extend existing ExecutionObserver only; parity off/on and remote source/environment-compatible HB5, HB8 and isolated-carrier controls.",
-  "success_criterion": "Exact deterministic invariants and documented limits; no economic promotion."
-}

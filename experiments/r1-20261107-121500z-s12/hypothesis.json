@@ -1,7 +1,0 @@
-{
-  "id": "r1-20261107-121500z-s12",
-  "revision": 1,
-  "claim": "Podepsaný tok obchodů předpovídá pokračování nebo návrat.",
-  "rationale": "Round 1 campaign S12: Agresivní objem. Mechanism and dependencies: D07. Prior sample conclusions are not transferred.",
-  "success_criterion": "Pevné znaménko a okno z train; všechny časové bloky a horizonty reportované. Trading: penalty=0, declared cap <=20 except explicit size/risk experiment; train PnL delta >0 versus corresponding baseline and no-trade for promotion, runtime <=900 s. Analytical: disclose all horizons/blocks and missingness; no trading PnL claim."
-}
