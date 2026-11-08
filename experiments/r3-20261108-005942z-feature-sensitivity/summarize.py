@@ -26,11 +26,16 @@ def summary():
     baseline_run,baseline=records['fs-parent']
     bm=baseline['metrics']
     store=Store(ROOT)
+    def digests(run):
+        streams=[json.loads((ROOT/'experiments/runs'/run/'folds'/str(i)/'execution.json').read_text()) for i in range(1,6)]
+        return [(v['actions_sha256'],v['private_sha256']) for v in streams]
+    baseline_streams=digests(baseline_run)
     rows=[]; families=[]
     for family in plan['families']:
         feature=family['feature']
         center=records['fs-'+feature+'-center'][1]['metrics']['pnl']
         control=records['fs-'+feature+'-control'][1]['metrics']['pnl']
+        center_streams=digests(records['fs-'+feature+'-center'][0])
         group=[]
         for variant in family['variants']:
             cid=variant['candidate']; run,out=records[cid]; metrics=out['metrics']
@@ -59,6 +64,9 @@ def summary():
                      screen_failures=[] if advance else [reason for fail,reason in
                         [(gain_pct<2,'gain <2%'),(wins<3,'wins <3/5'),(not penalty_ok,'penalty increased'),
                          (not dd_ok,'drawdown increased'),(metrics['pnl']<=control,'did not beat control')] if fail])
+            row['execution_digests']=digests(run)
+            row['same_execution_as_center']=row['execution_digests']==center_streams
+            row['same_execution_as_parent']=row['execution_digests']==baseline_streams
             group.append(row); rows.append(row)
         candidates=[r for r in group if r['setting']!='control']
         best=max(candidates,key=lambda r:r['pnl'])
@@ -68,6 +76,9 @@ def summary():
                  best_gain_pct=best['gain_pct'],best_wins=best['wins'],best_penalty=best['penalty'],
                  best_drawdown=best['drawdown'],advance_count=len(passed),
                  best_advancing=max(passed,key=lambda r:r['pnl'])['setting'] if passed else None)
+        fam['distinct_execution_paths']=len({tuple(r['execution_digests']) for r in group})
+        equivalent=[r['setting'] for r in group if r['setting']!='center' and r['same_execution_as_center']]
+        fam['center_equivalent_settings']=equivalent
         families.append(fam)
         report=ROOT/'experiments'/family['hypothesis']/'README.md'
         text=report.read_text()
@@ -78,7 +89,7 @@ def summary():
 '''
         body+='\n'.join(f'| [{r["setting"]}](../runs/{r["run"]}/outcome.json) | {r["pnl"]:.0f} | {r["delta_parent"]:+.0f} | {r["delta_center"]:+.0f} | {r["wins"]}/5 | {r["penalty"]:.0f} | {r["drawdown"]:.0f} | {r["active_pct"]:.2f} | {r["entries"]} | {r["screen"]} |' for r in group)
         body+=f'''\n
-Best of the nine tested non-control settings: **{best['setting']}**, net PnL {best['pnl']:.0f}, {best['gain_pct']:+.3f}% against joint6, paired deltas {best['fold_deltas']}. {len(passed)} settings meet the predeclared development screen. Decision: **{'advance to further research' if passed else 'archive this fixed screen'}**; no automatic promotion or new grid. Full per-setting parameters, counts, risk failures and run links are in [the shared sensitivity table](../{plan['id']}/sensitivity.json).
+Best of the nine tested non-control settings: **{best['setting']}**, net PnL {best['pnl']:.0f}, {best['gain_pct']:+.3f}% against joint6, paired deltas {best['fold_deltas']}. {len(passed)} settings meet the predeclared development screen. Decision: **{'advance to further research' if passed else 'archive this fixed screen'}**; no automatic promotion or new grid. There are {fam['distinct_execution_paths']} distinct ordered execution paths among the ten settings. Center-equivalent settings (both action and private-event digests identical in all five folds): {equivalent or 'none'}. These are not independent confirmations. Full per-setting parameters, counts, risk failures and run links are in [the shared sensitivity table](../{plan['id']}/sensitivity.json).
 
 Interpretation is within this single-feature family. These settings are not combined with other features or with each other. The largest observed PnL is selected from exposed development data, not a new independent estimate. Event means weight callbacks rather than elapsed time. Active % is detector-state elapsed time between observed callbacks, not executed inventory exposure. Cap changes count tightened capacity computations, pull calls count eligible side calls, and improve calls count changed targets; actual orders/fills are in the runner execution record. The timing control is not activation-matched. Unproven: optimal boundaries, later-round transfer and private-data robustness.
 '''
