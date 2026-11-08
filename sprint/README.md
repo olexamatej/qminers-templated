@@ -61,3 +61,33 @@ Verdict: accepted (plateau at weight 0.5, both filter settings pass 2 % / ≥3 f
 - **Lane G order-age / touch-depletion forecast: NO signal.** Max residual corr vs C003 pred 0.0445 (old-share >300 ms), 0.021 after removing qi; stopped before replays per pre-set 0.05 threshold. Older orders are not more fragile (1 s-old survives next 0.5 s with 47 % vs 33 % for new). Report `sprint/laneG/RESULTS.cs.md`.
 
 **State 01:25 UTC: local optimum. C003 stays incumbent (WF 217 012).**
+
+## Validation [3600, 4800) — 01:40 UTC (user-authorized; Matyas had already opened it)
+
+Warm-book window replay (`sprint/winrun.py`, native engine, `start_us`/`end_us`). Sanity: C003 on [0, 3600) reproduces 330,084.76 exactly.
+The official `experiment.py run --split validation` path needs a legacy train run per frozen candidate; skipped for speed.
+
+| model | validation PnL | vs C003 | penalty | fills |
+|---|---:|---:|---:|---:|
+| joint6 (Arena ~800k) | 83,005 | −18.2% | 150 | 2072 |
+| C001 r2-regime | 87,735 | −13.5% | 50 | 1842 |
+| **C003 incumbent** | **101,482** | — | 100 | 1567 |
+| C006 DMR-w0.5 | 103,492 | +2.0% | 50 | 1560 |
+| C007 D-w0.5 | 100,334 | −1.1% | 50 | 1568 |
+
+Verdict: train ranking holds out of sample (C003 > C001 > joint6). C006 again ≈ +2% (WF +1.85%) — consistent but inside noise (pnl_se ≈ 16k); C003 stays the submit candidate per the pre-registered rule.
+
+## Post-validation checks — 01:55 UTC
+
+| check | C003 | C006 DMR-w0.5 | C003 FV refit [0,3600) |
+|---|---:|---:|---:|
+| WF Σ (5 folds) | 217,012 | 221,018 (+1.85%, 3/5) | — |
+| continuous train | 330,085 | 341,239 (+3.4%) | in-sample |
+| train H1 / H2 | 139,981 / 190,104 | 145,565 / 195,674 (both +) | — |
+| train penalty | 889 | 715 | — |
+| validation [3600,4800) | 101,482 | 103,492 (+2.0%) | 102,369 (+0.9%) |
+
+- C006 wins every measurement (WF, both train halves, penalty, validation), but each margin is ~2%, inside pnl_se ≈ 16k. It narrowly missed the WF screen (1.85% < 2%).
+- FV refit: the refit pipeline (`sprint/refit/fit.py <end_s> [csv] [tag]`) reproduces C003 byte-exactly at 1350. Coefs at 3600 are close to 1350 (0.411/0.329 vs 0.419/0.343), validation +0.9% → noise, lane closed.
+- R4 prep: `sprint/r4/bootstrap.sh`, `sprint/R3_LESSONS.md`.
+- Bootstrap end-to-end test on R3 (`sprint/r4/bootstrap.sh data/round3.csv.gz 3x`): 2 min 25 s, c003 reproduces 330,085 exactly; table in `sprint/runs/r3x-*`.
