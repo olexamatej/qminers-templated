@@ -5,11 +5,15 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: LufyCZ · gpt-6.1-sol · high.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL celkem (Σ u foldů) | Vzorkovaný propad | Pokuta | Protokol / fit / plán | Skórovaný čas / účty | PnL průměr na fold | PnL / min | Full-tape PnL | PnL jednotlivých foldů |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | ---: | ---: | --- | --- |
+| [20261108T001041033288Z-47baf789107a](../runs/20261108T001041033288Z-47baf789107a/outcome.json) | r3-top-three-ifj-filltox | LufyCZ · gpt-6.1-sol · high | 1021586b / train | Dokončeno | 160363 | 7197 | 452.28 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 32072.5 | 4276.34 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 12202.72; F2: 36052.0; F3: 61893.0; F4: 17435.0; F5: 32780.0 |
+| [20261108T001041080566Z-d788842a8ded](../runs/20261108T001041080566Z-d788842a8ded/outcome.json) | r3-top-three-regime-ifj-joint5 | LufyCZ · gpt-6.1-sol · high | 1021586b / train | Dokončeno | 163952 | 6785 | 550 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 32790.4 | 4372.05 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 13559.0; F2: 31893.0; F3: 62366.0; F4: 18843.0; F5: 37291.0 |
+| [20261108T001041609363Z-408918c3879a](../runs/20261108T001041609363Z-408918c3879a/outcome.json) | r3-top-three-regime-ifj-joint6 | LufyCZ · gpt-6.1-sol · high | 1021586b / train | Dokončeno | 165590 | 6598 | 500 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 33118 | 4415.73 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 14569.0; F2: 33737.0; F3: 62276.0; F4: 17996.0; F5: 37012.0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. PnL celkem je součet foldů, nikoli jejich průměr. PnL/min je popisná normalizace, nikoli extrapolace na celou pásku. Stejný plán sám nestačí: srovnatelnost zdrojů, prostředí a nastavení ověřuje `experiment.py compare`. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -35,14 +39,28 @@ Dataset [1021586b…](../datasets/1021586b92a3d9dfdb70096e6b0af34d460813b139f1f5
 
 Mechanisms are carried-over hypotheses pending measurement on this round. IFJ predicts 0.5s mid changes from order insert prices, flow, imbalance and recent movement; it skews/pulls passive quotes and sends IOC takes with volatility-dependent thresholds. Joint5/joint6 add a gated historical HB25 forecast trigger and wild-volatility state; joint6 lowers PULL_TH from 0.6 to 0.5. Filltox retains its exact post-fill toxicity policy. All constants and weights remain byte-identical to their retained sources.
 
-Each scored fold reconstructs market book/FIFO from the original prefix without strategy callbacks, then starts a fresh flat account, strategy features, online calibration and orders. Preserve standard EOF pending-action drain. No fit/scaler/feature selection is performed, so no new label training intervals exist. Standard native settings: public depth 20 ticks, latency 5ms, penalty-free inventory ±100, potential limit 1000, penalty 10000/second, no fees. Seed 0, no constructor overrides. Preserve all runner source/request/fit/outcome/PnL records; no full fill logs or new forecast diagnostics.
+Each scored fold reconstructs market book/FIFO from the original prefix without strategy callbacks, then starts a fresh flat account, strategy features, online calibration and orders. Preserve standard EOF pending-action drain. No offline fit/scaler/feature selection is performed. The frozen filltox policy retains causal within-fold online RLS from matured 200ms passive-fill markouts (500-label warm-up, forgetting 0.999, ridge 1); its online weights/state reset each fold. No new offline label training intervals exist. Standard native settings: public depth 20 ticks, latency 5ms, penalty-free inventory ±100, potential limit 1000, penalty 10000/second, no fees. Seed 0, no constructor overrides. Preserve all runner source/request/fit/outcome/PnL records; no full fill logs or new forecast diagnostics.
 
 This is a transfer comparison, not a mechanism ablation. Differences may reflect the entire execution policy. Round 2 selection used already-explored public data; Round 3 train is development evidence. Fold sums are five reset accounts, not continuous full-tape PnL or private competition results.
 
 ## 3. Results after running
 
-Not run. Decision pending; preserve all outcomes and archive this comparison without active-strategy promotion or organizer submission.
+Completed 2026-11-08 00:11 UTC: **3/3 models and 15/15 native folds successful**. All 15 folds have positive net PnL; all three models pass the preregistered transfer/risk screen. [Paired runner comparison](comparison.json), [readable comparison](comparison.txt), [compact results](results.json), [integrity checks](verification.json).
+
+| Rank | Model / outcome | Net PnL (sum of 5 accounts) | Penalty | Max sampled fold drawdown | Fills / lots | Runtime s |
+| ---: | --- | ---: | ---: | ---: | --- | ---: |
+| 1 | [regime-ifj-joint6](../runs/20261108T001041609363Z-408918c3879a/outcome.json) | 165590.00 | 500.00 | 6598 | 3873 / 431012 | 34.79 |
+| 2 | [regime-ifj-joint5](../runs/20261108T001041080566Z-d788842a8ded/outcome.json) | 163952.00 | 550.00 | 6785 | 4215 / 459086 | 35.33 |
+| 3 | [ifj-filltox](../runs/20261108T001041033288Z-47baf789107a/outcome.json) | 160362.72 | 452.28 | 7197 | 3811 / 441376 | 30.94 |
+
+Joint6 leads joint5 by 1638 (1.00%) and filltox by 5227.28 (3.26%). Joint6 beats joint5 in 2/5 paired folds, so aggregate rank does not show uniform fold dominance. Joint6 has lower sampled drawdown than either alternative; filltox has the lowest total penalty. All models have q95 absolute inventory 100 in every fold; per-fold closing positions are retained in results.json. Risk and runtime limits passed, but no statistical significance or private-data performance is established.
+
+The scored interval is approximately [1350,3600) s, 37.5 minutes total, with five fresh accounts. Native backends, identical evaluation plans/settings, exact frozen source identities and all 15 curve hashes verified; `experiment.py compare` accepted both paired comparisons. Original runner request/source/outcome/fit/metadata/curves are retained under the linked run directories.
+
+**Decision: archive comparison evidence.** The carried-over policies pass this development transfer screen, with joint6 the highest aggregate scorer. No active-strategy promotion, parameter changes, offline refit, validation/test opening, full-tape R3 replay, or organizer submission.
 
 | UTC / attempt | Member / model / effort | Action | Outcome |
 | --- | --- | --- | --- |
 | 2026-11-08 / registration | LufyCZ / gpt-6.1-sol / high | User-selected three frozen R2 full-tape leaders; lock train-only protocol and budget | not run |
+
+| 2026-11-08 00:11 UTC / three-model transfer screen | LufyCZ / gpt-6.1-sol / high | Frozen sources; five native train-only folds each; paired comparison and source/curve checks | 15/15 folds profitable; joint6 165590, joint5 163952, filltox 160362.72; all registered criteria pass; archive |
