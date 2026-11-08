@@ -20,6 +20,16 @@ uv run python -m gzip -d data/round3.csv.gz    # decompress the Round 3 tape whe
 
 `data/sample.csv.gz` is synthetic and its price trends: one resting order per side, and every few seconds an aggressive order takes part of the touch, after which the quotes keep moving in that direction tick by tick for a few seconds and then give part of the move back. `strategies/trend_follower.py` is a simple trend-following strategy: it sends a one-lot IOC order at the touch in the direction of the trades it has just seen. `data/round3.csv.gz` is the complete, unsplit Round 3 recording; real round data looks nothing like the sample.
 
+## Competition at a glance
+
+- Write one Python strategy for a single anonymized instrument replayed from a fixed order-book tape. The tape does not react to your orders.
+- Orders use integer tick prices and positive integer quantities. LIMIT and IOC orders follow price-time priority; there are no fees or self-trades.
+- Sending, cancelling and modifying an order each take **5 ms**.
+- Inventory between **−100 and +100** is penalty-free. Outside that band, the penalty is **10,000 per second**. New orders are rejected when their projected same-side exposure, including resting orders, exceeds **1,000**.
+- **PnL = cash + inventory liquidation value − inventory penalty.** Final inventory is valued against available market liquidity, not automatically closed at the midpoint.
+- Submissions use **Python 3.13**, one file of at most **1 MiB**, **1 CPU**, **2 GB RAM**, and a **15-minute** limit, with no network access. numpy, pandas, scipy and scikit-learn are available.
+- Each round allows **10 submissions**, evaluated one at a time.
+
 ## Writing a strategy
 
 A strategy is one `.py` file defining one subclass of `BaseStrategy` (with several, the alphabetically first is used), constructible with no arguments:
