@@ -23,7 +23,7 @@ class DashboardTests(unittest.TestCase):
         function = 'function topPnl' + html.split('function topPnl', 1)[1].split('function details', 1)[0]
         checks = '''
 const assert=require('node:assert/strict');
-const job=(pnl,status='completed',folds=5)=>({status,folds,metrics:{pnl}});
+const job=(pnl,status='completed',folds=5)=>({status,folds,fit_policy:'auto',metrics:{pnl}});
 assert.equal(topPnl([]),null);
 assert.equal(topPnl([job(99,'running'),job(99,'failed'),job(99,'completed',4),job(NaN),job(Infinity),job(null)]),null);
 assert.equal(topPnl([job(-5),job(-2)]).metrics.pnl,-2);
@@ -31,6 +31,11 @@ assert.equal(topPnl([job(-1),job(0)]).metrics.pnl,0);
 assert.equal(topPnl([job(8),job(20),job(10)]).metrics.pnl,20);
 const full={...job(8),full_tape:{metrics:{pnl:25}}};
 assert.equal(topPnl([job(99),full],true),full);
+const fixed={...job(1000),fit_policy:'fixed'};
+assert.equal(topPnl([job(8),fixed]).metrics.pnl,8);
+assert.equal(topPnl([job(8),fixed],false,'fixed'),fixed);
+assert.equal(topPnl([fixed],false,'all'),null);
+assert.equal(topPnl([{...fixed,fit_policy:'unknown'}]),null);
 '''
         subprocess.run(['node', '-e', function + checks], check=True)
 
@@ -64,6 +69,11 @@ assert.equal(topPnl([job(99),full],true),full);
             fold.mkdir(parents=True)
             (fold / 'outcome.json').write_text('{}')
             (directory / 'upload.json').write_text(json.dumps({'hypothesis': '<script>unsafe</script>', 'member': 'test'}))
+            run_dir = directory / 'experiments/runs/run'
+            (run_dir / 'request.json').write_text(json.dumps({'evaluation': {'fit': 'fixed', 'model_available_us': 1350000000}}))
+            result = json.loads((state / (job + '.json')).read_text())
+            result['run'] = 'run'
+            (state / (job + '.json')).write_text(json.dumps(result))
             server = module.Dashboard(('127.0.0.1', 0), state, 'b' * 64, 1)
             thread = threading.Thread(target=server.serve_forever, daemon=True)
             thread.start()
@@ -81,6 +91,8 @@ assert.equal(topPnl([job(99),full],true),full);
                 self.assertEqual(snapshot['jobs'][0]['folds'], 1)
                 self.assertEqual(len(snapshot['jobs']), 1)
                 self.assertEqual(snapshot['jobs'][0]['status'], 'running')
+                self.assertEqual(snapshot['jobs'][0]['fit_policy'], 'fixed')
+                self.assertEqual(snapshot['jobs'][0]['model_available_us'], 1350000000)
                 self.assertTrue(snapshot['cpus'])
                 self.assertGreater(snapshot['memory_total_kb'], 0)
                 second = server.snapshot()

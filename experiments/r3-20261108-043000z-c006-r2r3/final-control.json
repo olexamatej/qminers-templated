@@ -1,0 +1,11 @@
+{
+  "candidate": "r3-20261108-043000z-c006-r2r3-final-control",
+  "hypothesis_revision": "r3-20261108-043000z-c006-r2r3-r1",
+  "dataset": "1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15",
+  "strategy": "experiments/r3-20261108-043000z-c006-r2r3/c006_control_submit.py",
+  "params": {},
+  "seed": 0,
+  "artifacts": [
+    "experiments/r3-20261108-043000z-c006-r2r3/fit-final-control/fit.json"
+  ]
+}

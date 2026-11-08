@@ -1,0 +1,13 @@
+{
+  "based_on_runs": [
+    "20261108T010055546177Z-700a760cbf5e"
+  ],
+  "change_reason": null,
+  "claim": "Ingesting market trades on incomplete books improves current C003 train WF PnL",
+  "created_utc": "2026-11-08T03:10:11.455051+00:00",
+  "id": "r3-20261108-031000z-c003-all-trades",
+  "parent": null,
+  "rationale": "Consume each trade before book validity checks using original trade timestamp, original sign and existing windows",
+  "revision": 1,
+  "success_criterion": "Development screen fixed before measurement: {'min_gain_pct': 2.0, 'min_gain': 0.0, 'min_wins': None, 'max_penalty': None, 'max_drawdown': None, 'min_t': 2.0}; unset risk budgets use baseline values; paired block t >= min_t; unset min_wins adds no fold gate. No automatic promotion; disabled/control parity required."
+}

@@ -1,0 +1,102 @@
+{
+  "run": "20261108T034212509900Z-690d1102d052",
+  "baseline": "20261108T034212496052Z-47858e12c063",
+  "delta_pnl": 0.0,
+  "folds": [
+    {
+      "fold": 1,
+      "delta_pnl": 0.0
+    },
+    {
+      "fold": 2,
+      "delta_pnl": 0.0
+    },
+    {
+      "fold": 3,
+      "delta_pnl": 0.0
+    },
+    {
+      "fold": 4,
+      "delta_pnl": 0.0
+    },
+    {
+      "fold": 5,
+      "delta_pnl": 0.0
+    }
+  ],
+  "block_seconds": [
+    30,
+    60,
+    150
+  ],
+  "se_by_block_seconds": {
+    "30": 0.0,
+    "60": 0.0,
+    "150": 0.0
+  },
+  "se": 0.0,
+  "t": null,
+  "ci95": null,
+  "detectable_delta": null,
+  "blocks": 75,
+  "positive_block_share": 0.0,
+  "top3_positive_share": null,
+  "delta_without_3_largest_blocks": 0.0,
+  "worst_blocks": [
+    {
+      "fold": 1,
+      "start_s": 1350.001,
+      "end_s": 1379.001,
+      "delta_pnl": 0.0
+    },
+    {
+      "fold": 1,
+      "start_s": 1380.001,
+      "end_s": 1409.001,
+      "delta_pnl": 0.0
+    },
+    {
+      "fold": 1,
+      "start_s": 1410.001,
+      "end_s": 1439.001,
+      "delta_pnl": 0.0
+    }
+  ],
+  "best_blocks": [
+    {
+      "fold": 5,
+      "start_s": 3570.0,
+      "end_s": 3599.994,
+      "delta_pnl": 0.0
+    },
+    {
+      "fold": 5,
+      "start_s": 3540.0,
+      "end_s": 3569.0,
+      "delta_pnl": 0.0
+    },
+    {
+      "fold": 5,
+      "start_s": 3510.0,
+      "end_s": 3539.0,
+      "delta_pnl": 0.0
+    }
+  ],
+  "regimes": {
+    "definition": "30 s block mean |\u0394mid| per second \u2265 q0.6 of scored blocks (retrospective, diagnostic only)",
+    "threshold_ticks_per_s": 1.6733333333333333,
+    "source": "/home/metju/qminers-templated/data/quant/round3-train",
+    "calm": {
+      "blocks": 45,
+      "delta_pnl": 0.0,
+      "se": 0.0,
+      "t": null
+    },
+    "volatile": {
+      "blocks": 30,
+      "delta_pnl": 0.0,
+      "se": 0.0,
+      "t": null
+    }
+  }
+}

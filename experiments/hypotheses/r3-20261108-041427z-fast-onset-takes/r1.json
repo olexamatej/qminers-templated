@@ -1,0 +1,13 @@
+{
+  "based_on_runs": [
+    "20261108T014214795881Z-2280d24274f4"
+  ],
+  "change_reason": null,
+  "claim": "If C003 switches only its take rule to the gated parameters (t_pred=HB25+FV>.5, 50 ms cooldown, no mid-change wait, no calibration) while a fast 0.5-1 s event-mid realized vol exceeds a design-prefix threshold, PnL improves vs C003 because the 1 s before C003's 5 s-RV gate onset carries a large take edge (+6.1 ticks/lot at 1 s within 0.5 s of onset, +3.6 at 0.5-1 s; ordinary calm +0.04) that the calm rule mostly leaves unused.",
+  "created_utc": "2026-11-08T04:14:35.965835+00:00",
+  "id": "r3-20261108-041427z-fast-onset-takes",
+  "parent": null,
+  "rationale": "Separate fast realized-vol tracker FO_WIN_US/FO_TH; when not gated and fast vol > FO_TH, takes use the gated thresholds/cooldown/TSL/cal/FV terms; passive quoting unchanged (FO_PULL=1 additionally pulls passive quotes like the gate). Offline evidence: research/fresh_mechanisms_20261108/gate_timing_edge.py, onset_features.py (1 s RV AUC .94/.86 for onset within 1 s).",
+  "revision": 1,
+  "success_criterion": "Development screen fixed before measurement: {'min_gain_pct': 2.0, 'min_gain': 0.0, 'min_wins': None, 'max_penalty': None, 'max_drawdown': None, 'min_t': 2.0}; unset risk budgets use baseline values; paired block t >= min_t; unset min_wins adds no fold gate. No automatic promotion; disabled/control parity required."
+}

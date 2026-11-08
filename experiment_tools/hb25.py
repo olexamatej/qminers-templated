@@ -28,14 +28,14 @@ class Observer(BaseStrategy):
         super().__init__()
         self.rows = array('q')
         self.all_trades = all_trades
-        self.flow = array('q')
+        self.trades = array('q')
 
     def on_order_book_change(self, s, trades):
         if self.all_trades:
-            for trade in trades:
-                if trade.taker_owner == 'market':
-                    self.flow.extend((trade.timestamp_us, trade.quantity if trade.book_side == 'ask' else 0,
-                                      trade.quantity if trade.book_side == 'bid' else 0))
+            for t in trades:
+                if t.taker_owner == 'market':
+                    self.trades.extend((t.timestamp_us,
+                        t.quantity if t.book_side == 'ask' else -t.quantity, t.quantity))
         b = s.bids[0].price if s.bids else 0
         a = s.asks[0].price if s.asks else 0
         bq = aq = bq2 = aq2 = nb = na = 0
@@ -77,7 +77,7 @@ def prepare(data, cache, end_us, *, all_trades=False):
     d = np.frombuffer(obs.rows, dtype=np.int64).reshape(-1, 11)
     np.save(cache / 'market.npy', d)
     if all_trades:
-        np.save(cache / 'flow.npy', np.frombuffer(obs.flow, dtype=np.int64).reshape(-1, 3))
+        np.save(cache / 'flow.npy', np.frombuffer(obs.trades, dtype=np.int64).reshape(-1, 3))
     del sim, obs, d
     d = np.load(cache / 'market.npy', mmap_mode='r')
     ts = d[:, 0]
@@ -87,18 +87,19 @@ def prepare(data, cache, end_us, *, all_trades=False):
     qi = (bq - aq) / (bq + aq)
     cf = np.cumsum(d[:, 9] - d[:, 10])
     cv = np.cumsum(d[:, 9] + d[:, 10])
-    if all_trades:
-        flow = np.load(cache / 'flow.npy', mmap_mode='r')
-        flow_ts = flow[:, 0]
-        if np.any(np.diff(flow_ts) < 0):
-            raise ValueError('All-trades fitting requires chronological execution timestamps')
-        cf = np.r_[0, np.cumsum(flow[:, 1] - flow[:, 2])]
-        cv = np.r_[0, np.cumsum(flow[:, 1] + flow[:, 2])]
     def back(w):
         return np.maximum(np.searchsorted(ts, ts - w, side='right') - 1, 0)
+    if all_trades:
+        flow = np.load(cache / 'flow.npy', mmap_mode='r')
+        flow_times = flow[:, 0]
+        if np.any(np.diff(flow_times) < 0):
+            raise ValueError('Trade timestamps must be chronological')
+        cf = np.r_[0, np.cumsum(flow[:, 1])]
+        cv = np.r_[0, np.cumsum(flow[:, 2])]
     def win(cs, w):
         if all_trades:
-            return cs[np.searchsorted(flow_ts, ts, side='right')] - cs[np.searchsorted(flow_ts, ts - w, side='right')]
+            return cs[np.searchsorted(flow_times, ts, side='right')] - cs[
+                np.searchsorted(flow_times, ts - w, side='right')]
         return cs - cs[back(w)]
     change = np.r_[True, np.diff(mid) != 0]
     last = np.maximum.accumulate(np.where(change, np.arange(len(ts)), 0))
@@ -140,8 +141,9 @@ def prepare(data, cache, end_us, *, all_trades=False):
              information_end=label_end, label_available=label_end <= ts[-1])
     save(cache / 'extraction.json', {'rows': len(ts), 'first_us': int(ts[0]), 'last_us': int(ts[-1]),
          'end_exclusive_us': end_us, 'feature_order': list(FEATURES),
-         'source': 'market-only parent observe.py + cv_fit.py, no holdout replay',
-         'flow_recipe': 'all-market-trades-execution-time' if all_trades else 'valid-book-callback-time'})
+         'flow_recipe': 'all-market-trades-execution-time' if all_trades else 'valid-book-callback-time',
+         'flow_contract': 'all-trades-original-timestamps-v1' if all_trades else 'legacy-valid-callback-v1',
+         'source': 'market-only parent observe.py + cv_fit.py, no holdout replay'})
 
 
 def fit(fold, cache, directory):

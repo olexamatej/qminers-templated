@@ -1,0 +1,11 @@
+{
+  "error": {
+    "message": "Worker exited with -15; see /home/metju/qminers-templated/logs/experiments/20261108T041359755550Z-452a85f8206b/stderr.txt",
+    "type": "RuntimeError"
+  },
+  "exit_code": -15,
+  "finished_utc": "2026-11-08T04:20:01.919267+00:00",
+  "runtime_seconds": 361.65158946300016,
+  "status": "failed",
+  "stderr_tail": ""
+}

@@ -1,0 +1,13 @@
+{
+  "based_on_runs": [
+    "20261108T024125643797Z-8ce57eb2778f"
+  ],
+  "change_reason": null,
+  "claim": "If C003 adds a prefix-fit residual correction to its R1-fitted forecast (discount 1 s flow, follow 100 ms flow, fade 10 s moves and 20-tick visible-depth imbalance) and/or lets regular-state takes use pred+fv instead of pred, walk-forward PnL improves, because on R3 the correction raises 1 s rank IC in all six windows (F1-F5: .333->.341, .325->.328, .365->.382, .336->.340, .304->.309) and pred+fv beats pred for regular-state samples in 5/6 windows (mean F1-F5 .319->.334).",
+  "created_utc": "2026-11-08T04:10:11.099946+00:00",
+  "id": "r3-20261108-043000z-c003-residual-forecast",
+  "parent": null,
+  "rationale": "RC_K*delta added to pred after the HB25 forecast; delta = RC_COEF . (f1s, flow ratio 1s, dm1s, dm10s, dm60s, market-only visible depth imbalance, f100), ridge-fit (alpha 1000, no intercept used) to the 1 s residual after OLS on pred and fv, on [0, 1349 s) only (prefix of the first validation fold). REG_TAKE_FV: regular-state take signal = pred + fv_signal. Evidence: research/oracle_patterns_20261108/residual_screen.py, residual_fit_final.py, fv_weight.py.",
+  "revision": 1,
+  "success_criterion": "Development screen fixed before measurement: {'min_gain_pct': 2.0, 'min_gain': 0.0, 'min_wins': None, 'max_penalty': None, 'max_drawdown': None, 'min_t': 2.0}; unset risk budgets use baseline values; paired block t >= min_t; unset min_wins adds no fold gate. No automatic promotion; disabled/control parity required."
+}

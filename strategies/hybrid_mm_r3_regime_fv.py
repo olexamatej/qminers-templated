@@ -360,21 +360,18 @@ class HybridTakeReplace(BaseStrategy):
         self.fv_signal = max(-6.0, min(6.0, value)) * self.FV_WEIGHT
 
     # ----------------------------------------------------------------- features
-    def _features(self, now, b1, a1, bq, aq, bq2, aq2, nb, na, trades):
-        f = 0
-        v = 0
+    def _ingest_flow(self, now, trades):
+        # Consume every callback, including one-sided books. Keep execution time:
+        # callback time would extend older trades into the wrong flow windows.
         for t in trades:
             if t.taker_owner == 'market':
-                v += t.quantity
-                f += t.quantity if t.book_side == 'ask' else -t.quantity
+                self.cf += t.quantity if t.book_side == 'ask' else -t.quantity
+                self.cv += t.quantity
+                self.ev_t.append(t.timestamp_us)
+                self.ev_f.append(self.cf)
+                self.ev_v.append(self.cv)
         ev_t = self.ev_t
         ev_f = self.ev_f
-        if v:
-            self.cf += f
-            self.cv += v
-            ev_t.append(now)
-            ev_f.append(self.cf)
-            self.ev_v.append(self.cv)
         fp = self.fp
         n = len(ev_t)
         fsum = [0, 0, 0, 0, 0]
@@ -396,6 +393,12 @@ class HybridTakeReplace(BaseStrategy):
             for k in range(5):
                 fp[k] -= cut - 1
             # sentinel keeps the cumulative value just before the first retained event
+        self.flow_sums = fsum
+        self.flow_vol1s = vol1s
+
+    def _features(self, now, b1, a1, bq, aq, bq2, aq2, nb, na):
+        fsum = self.flow_sums
+        vol1s = self.flow_vol1s
         mid = (a1 + b1) * 0.5
         m_t = self.m_t
         m_v = self.m_v
@@ -450,6 +453,7 @@ class HybridTakeReplace(BaseStrategy):
     # ----------------------------------------------------------------- public
     def on_order_book_change(self, snapshot, trades):
         now = snapshot.timestamp_us
+        self._ingest_flow(now, trades)
         if self.FV_MODE:
             self._fv_update(snapshot)
         b1 = 0
@@ -500,7 +504,7 @@ class HybridTakeReplace(BaseStrategy):
             self._cancel_all()
             return
 
-        pred, qi = self._features(now, b1, a1, bq, aq, bq2, aq2, nb, na, trades)
+        pred, qi = self._features(now, b1, a1, bq, aq, bq2, aq2, nb, na)
         cpred = pred
         if self.SLOW_EMA_US:
             dt = now - self.ema_t
