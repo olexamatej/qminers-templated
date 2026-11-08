@@ -375,8 +375,8 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [Take stale touch liquidity](r3-20261108-011000z-stale-liquidity/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · high | 5 |
 | [vacated-level guard on C003](r3-20261108-012200z-vacated-level-guard/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · xhigh | 5 |
 | [release unsupported inventory](r3-20261108-012300z-inventory-release/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · high | 6 |
-| [Allocate capacity and close stale-quote trades](r3-20261108-012500z-stale-capacity/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · high | 9 |
-| [Realize stale-trade edge with a passive exit](r3-20261108-013500z-stale-passive-exit/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Allocate capacity and close stale-quote trades](r3-20261108-012500z-stale-capacity/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · high | 10 |
+| [Realize stale-trade edge with a passive exit](r3-20261108-013500z-stale-passive-exit/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · high | 5 |
 | [justify inside-spread quotes](r3-20261108-013500z-supported-improvement/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · high | 3 |
 | [price closing fills, budget opening fills](r3-20261108-014000z-reducing-improvement/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · high | 2 |
 | [freeze C003's position while the spread is blown out](r3-20261108-014200z-spread-position-lock/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · xhigh | 5 |
