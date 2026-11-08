@@ -5,6 +5,23 @@ Round 2 evidence and scripts: [research/jump_tell_20261108](../research/jump_tel
 Live tests of the hidden-insert rule: [r3-20261108-001500z-id-gap-jump](r3-20261108-001500z-id-gap-jump/README.md) (economics), [r3-20261108-001600z-jump-guard](r3-20261108-001600z-jump-guard/README.md) (alarm discrimination).
 Each item says how strong its evidence is. Re-check them when the engine or round data change.
 
+## Decision records required for every entry
+
+Each entry must link to **its own Markdown decision record** explaining and documenting
+the decision with concrete reasoning and examples. Include the claim and decision
+(adopt, reject or investigate), the causal mechanism, at least one worked numerical
+or execution example, supporting and contrary evidence with source/run references,
+data/round scope, limitations, and what would change the decision. Separate verified
+mechanics, observed results and hypotheses. A shared results dump or a headline PnL
+number does not replace an entry's explanation; preserve and link original evidence.
+
+## General accounting decisions
+
+- **[Separate opening and closing quantity before judging an order](decisions/opening-and-closing-quantity.md).**
+  Verified inventory accounting; applicable to any net-position strategy. A 200-lot
+  buy from -100 closes 100 short and opens 100 long. This does not establish that a
+  closing-only restriction is profitable: the R3 implementation failed its screen.
+
 ## Signal-to-action design — lessons from Round 3 train
 
 Evidence: [pressure lifecycle test](r3-20261108-003623z-pressure-lifecycle/README.md)
