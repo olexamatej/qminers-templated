@@ -12,6 +12,8 @@ Zamknuto 8. 11. 2026 kolem 00:02 UTC před ekonomickou analýzou tohoto souboru.
 
 **Proč 60/20/20 minut:** stejná délka pásky jako Round 2, takže hranice jsou totožné (3600 s / 4800 s). Výchozí walk-forward plán (5 foldů, počáteční podíl 0.375) tak dává stejné časové okna jako na Round 2. Volba vznikla jen z délky pásky, bez sledování cen, režimů nebo PnL.
 
+**Expozice (8. 11. 2026):** na výslovný pokyn uživatele byl zmrazený `regime_ifj_joint6` (`1d9c33c2…`) přehrán souvisle přes celou pásku Round 3 (PnL 429023.64), takže validation i test jsou prozkoumané a už nejsou nedotčeným holdoutem. Důkazy: [experiment](r3-20261108-020000z-regime-ifj-joint6-transfer/README.md).
+
 **Dosavadní přístup:** při importu se četla hlavička, `Time`, monotonicita, počty v blocích a hashe. Kontrola stažení navíc vypsala 2 první a 2 poslední řádky; jejich hodnoty se nikam nezapisují. Nic jiného: žádné grafy, LOB, příznaky ani backtest. `initial_exposure: uninspected` je prohlášení podle těchto záznamů, ne audit celého týmu.
 
 **Pravidla práce** (stejná jako u [Round 2](ROUND2_SPLITS.cs.md) před jeho otevřením):
