@@ -136,7 +136,7 @@ def run(round_number, fold_number):
     target = out / f'r{round_number}-fold{fold_number}.json'
     with target.open('x') as stream:
         json.dump(summary, stream, indent=2)
-    raw = ROOT / 'logs/transfer-diagnostics'
+    raw = out / 'raw'
     raw.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(raw / f'r{round_number}-fold{fold_number}.npz', samples=a, fills=f, mids=mids)
     print(json.dumps({'round': round_number, 'fold': fold_number, 'pnl': result.pnl, 'parity': True}))

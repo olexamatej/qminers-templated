@@ -1,0 +1,65 @@
+{
+  "native_folds": 10,
+  "parity_fields": [
+    "pnl",
+    "breach_penalty",
+    "fills",
+    "traded_volume",
+    "inventory"
+  ],
+  "all_fold_parity_passed": true,
+  "all_cash_and_inventory_identities_passed": true,
+  "all_pnl_attribution_identities_passed": true,
+  "raw_schema": {
+    "samples": [
+      "timestamp_us",
+      "market_mid",
+      "spread",
+      "inventory",
+      "ifj_prediction",
+      "gated",
+      "volatility",
+      "hb25_prediction"
+    ],
+    "fills": [
+      "timestamp_us",
+      "sign",
+      "price",
+      "quantity",
+      "strategy_order_kind",
+      "preceding_public_mid",
+      "gated",
+      "volatility",
+      "ifj_prediction"
+    ],
+    "mids": [
+      "timestamp_us",
+      "market_mid"
+    ]
+  },
+  "artifacts_sha256": {
+    "diagnostics/commands.json": "da2e98d2dd5527507df90d44935a3f348334052adb96712483af95766df7194f",
+    "diagnostics/r2-fold1.json": "be8ca8e7a94ed451a5c79ba91fe5b10f67a18c737c90bd73e26dc1a211f4006b",
+    "diagnostics/r2-fold2.json": "d8c6b6ca407f8c7e9a349c7857aa8d200fa49662214afc8454fd97087b4fc384",
+    "diagnostics/r2-fold3.json": "e548d23474e52da79f9b8891ec4c85c0bc3ab93165c97e3c83a11e24f1148327",
+    "diagnostics/r2-fold4.json": "ec9ae7ae7bde248c06803067e9b4950deb243f5e9be8336a5e12614d1a0aabdd",
+    "diagnostics/r2-fold5.json": "5fa75fbc49643b7dd41f316175871cf14e4aaacf872cf4796d076006204e059b",
+    "diagnostics/r2-profile-manifest.json": "6031f989c72c23d3634246bce802218f5e48c3d5394baef7d1303886e0bf777b",
+    "diagnostics/r3-fold1.json": "1254d38e24af0551005ede48fc87064cc97d2439024651f1e58b6f9d758254da",
+    "diagnostics/r3-fold2.json": "c2dd76f2f85c7b161d8d96e801b0d13667e8e7744b00c2c107e5c4fdce48ef79",
+    "diagnostics/r3-fold3.json": "7add4786ed501057dec2b87898ce263a36c7ba10400625d5f7f48d75535a0e36",
+    "diagnostics/r3-fold4.json": "4fd0fb985776e498c06d6c5d22fb7acecdbebf7c3d7496e2c6acfd5026039df7",
+    "diagnostics/r3-fold5.json": "0f9018e10b5e1eec5f3641ecb27bc5bdd4b846718bf64ed7f4980cbfa7bfb6ee",
+    "diagnostics/r3-profile-manifest.json": "d8ecdaaaed76f8d51eb03eafff368a21198d52e0710d414f4b1e30561e76618d",
+    "diagnostics/raw/r2-fold1.npz": "2ca01c38a94e9e41e7bc3ec7125e7c0b5537facd11a27c04a2e0204d5ff7a391",
+    "diagnostics/raw/r2-fold2.npz": "e2bf33c216a5677b43a6e500bdf4c9b701beeedce9be635bb3547bc66496dad1",
+    "diagnostics/raw/r2-fold3.npz": "bc10a33c1a1d572304cf8c02b3434f66932758c006ee242ba5ad659eb2b0cb87",
+    "diagnostics/raw/r2-fold4.npz": "758125d99344b2d5c83664309c2c41db341cdbfcfc3d6a67bc92dc89b012bc09",
+    "diagnostics/raw/r2-fold5.npz": "e64d3f977d50c58fe8c8afd4676d3fb434b19070d271eaf30e73e2f528f1a3f8",
+    "diagnostics/raw/r3-fold1.npz": "44a8505d6de4011534b7095f0593228f52871ec4f8472e25da24b8cdeb048be2",
+    "diagnostics/raw/r3-fold2.npz": "f78d9371bb4c2220bff02abe6687b4ecd6ce1540ee57e1c231c2d7c4f0f6a56f",
+    "diagnostics/raw/r3-fold3.npz": "c7d5241e9b1362c899e5e0d688ebc59387296822d047573ba6b4b7ec9bc62d34",
+    "diagnostics/raw/r3-fold4.npz": "c23c3787389697dea5183b57106d76ede02018ae7a9fd311c8d44755bb50cb0b",
+    "diagnostics/raw/r3-fold5.npz": "5d2da76fb15a30586ea7cd906a31c33a20bc9ba6127ceb9ac805693d0c31a43c"
+  }
+}
