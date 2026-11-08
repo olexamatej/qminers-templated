@@ -87,11 +87,19 @@ def resolve_fit(source, spec):
     tree = ast.parse(source)
     features_method = next((n for n in ast.walk(tree)
                             if isinstance(n, ast.FunctionDef) and n.name == '_features'), None)
-    declared = None
+    declarations = []
     for node in ast.walk(tree):
         if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == 'FEATS'
                                                for t in node.targets):
-            declared = ast.literal_eval(node.value)
+            declarations.append(node)
+        elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name) and node.target.id == 'FEATS':
+            declarations.append(node)
+    stores = sum(isinstance(n, ast.Name) and n.id == 'FEATS' and isinstance(n.ctx, ast.Store) for n in ast.walk(tree))
+    if len(declarations) > 1 or stores != len(declarations):
+        raise ValueError('FEATS must have one literal declaration; dynamic or duplicate declarations are unsupported')
+    declared = ast.literal_eval(declarations[0].value) if declarations else None
+    if declarations and not isinstance(declared, (tuple, list)):
+        raise ValueError('FEATS must be a literal feature sequence')
     if spec.fit != 'auto':
         if spec.fit == 'fixed' and declared is not None and not spec.model_available_us:
             raise ValueError('A fixed learned model needs --model-available-us provenance')

@@ -48,6 +48,42 @@ curl --fail-with-body "$RUNNER_URL/jobs" \
   --data-binary @strategy.py
 ```
 
+## Fit mode: refitted benchmark versus uploaded weights
+
+`X-Fit: auto` is the default shared benchmark. Recognised HB25 uploads have
+`COEF` and `INTERCEPT` refitted independently on each fold's training prefix.
+That measures the refitted model, which can differ materially from the uploaded
+file and from local runs using its own coefficients.
+
+To evaluate the uploaded weights unchanged, add both headers:
+
+```sh
+-H 'X-Fit: fixed' -H 'X-Model-Available-Us: 1350000000'
+```
+
+The availability timestamp is required, positive, and expressed in tape
+microseconds. The evaluator rejects availability after the first evaluation
+window starts. `1350000000` is the documented C003/C006 artifact availability
+from the [fit-mode investigation](../research/runner_fit_check_20261108/README.md),
+not a universal value. Declare when **all** learned weights were available;
+the header records the submitter's provenance claim, not proof of training scope.
+
+Responses expose `requested_fit`, resolved `fit`, and `model_available_us`.
+The dashboard's fit selector controls the leaderboard: refitted and fixed scores
+are separated, and selecting all modes disables ranking. Historical fixed runs
+without recorded availability are shown as unverified and are not ranked.
+Annotated `FEATS: tuple = (...)` follows the same source and provenance checks
+as an ordinary assignment; it cannot disable refitting implicitly.
+
+The [repeated-lanes review](../research/r3_session_review_20261108/repeated-lanes-and-runner-refit.md)
+also explains why small execution gains under refitting did not transfer to the
+fixed submitted policy. Existing run records remain unchanged; compare like fit
+modes and use the repository's paired screening rather than reopening closed grids.
+Live parity checks reproduced C003's published 194339.53 auto / 217012 fixed
+totals exactly and rejected availability after the first window. See the
+[verification records](evidence/20261108-fit-mode-parity.json). The fix was
+validated by 12 runner tests and four Python 3.13 feature-contract/parity tests.
+
 Open `RUNNER_URL` in a browser for the live dashboard. It refreshes every two
 seconds with node CPU usage, per-thread activity, memory, load and saved jobs.
 The table scrolls within the screen; search or filter it, then select a job for

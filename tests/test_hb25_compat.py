@@ -49,6 +49,15 @@ def source(cls):
 
 
 class Compat(unittest.TestCase):
+    def test_annotated_features_cannot_bypass_refitting_or_model_provenance(self):
+        annotated = source(Baseline).replace('FEATS = ', 'FEATS: tuple = ', 1)
+        self.assertEqual(resolve_fit(annotated, EvaluationSpec()), 'hb25-ols-v1')
+        with self.assertRaisesRegex(ValueError, 'provenance'):
+            resolve_fit(annotated, EvaluationSpec(fit='fixed'))
+        self.assertEqual(resolve_fit(annotated, EvaluationSpec(fit='fixed', model_available_us=1350000000)), 'fixed')
+        with self.assertRaises(ValueError):
+            resolve_fit(source(Baseline) + '\nFEATS = ()\n', EvaluationSpec())
+
     def test_known_variants_select_the_correct_recipe_and_unknown_edits_fail(self):
         self.assertEqual(resolve_fit(source(Baseline), EvaluationSpec()), 'hb25-ols-v1')
         self.assertEqual(resolve_fit(source(Astra), EvaluationSpec()), 'hb25-ols-v1')
