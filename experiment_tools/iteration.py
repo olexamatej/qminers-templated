@@ -17,9 +17,13 @@ class Screen:
     min_wins: int | None = None
     max_penalty: float | None = None
     max_drawdown: float | None = None
+    # Paired block t-statistic (experiment_tools/paired.py). It replaces the old default
+    # "60% of folds positive" gate, which has no power with five folds; an explicit
+    # min_wins still adds the fold gate.
+    min_t: float = 2.0
 
     def __post_init__(self):
-        for name in ('min_gain_pct', 'min_gain', 'max_penalty', 'max_drawdown'):
+        for name in ('min_gain_pct', 'min_gain', 'max_penalty', 'max_drawdown', 'min_t'):
             value = getattr(self, name)
             if value is not None and (not math.isfinite(value) or value < 0):
                 raise ValueError(f'{name} must be finite and nonnegative')
@@ -100,8 +104,11 @@ def judge(row, baseline, screen):
     m = row['metrics']
     deltas = [f['delta_pnl'] for f in row['folds']]
     wins = sum(d > 0 for d in deltas)
-    minimum_wins = screen.min_wins or math.ceil(len(deltas) * 0.6)
-    if minimum_wins > len(deltas):
+    stats = row.get('paired') or {}
+    t = stats.get('t')
+    # Without paired curves (old/corrupt records) fall back to the historical fold-count gate.
+    minimum_wins = screen.min_wins or (None if t is not None else math.ceil(len(deltas) * 0.6))
+    if minimum_wins is not None and minimum_wins > len(deltas):
         raise ValueError('min_wins exceeds the number of folds')
     threshold = max(screen.min_gain, abs(base['pnl']) * screen.min_gain_pct / 100)
     penalty = screen.max_penalty if screen.max_penalty is not None else base['breach_penalty']
@@ -109,7 +116,9 @@ def judge(row, baseline, screen):
     reasons = []
     if delta <= 0 or delta < threshold:
         reasons.append('gain below screen')
-    if wins < minimum_wins:
+    if t is not None and t < screen.min_t:
+        reasons.append(f'paired t {t:.2f} < {screen.min_t:g}: inside train noise')
+    if minimum_wins is not None and wins < minimum_wins:
         reasons.append('gain not spread across enough folds')
     if m['breach_penalty'] > penalty:
         reasons.append('penalty exceeds budget')
@@ -118,6 +127,7 @@ def judge(row, baseline, screen):
     positive = sum(d for d in deltas if d > 0)
     return {**row, 'screen': 'stop' if delta <= 0 or delta < threshold else 'inspect' if reasons else 'advance',
             'reasons': reasons, 'wins': wins, 'required_wins': minimum_wins,
+            'paired_t': t, 'detectable_delta': stats.get('detectable_delta'),
             'gain_threshold': threshold,
             'gain_pct': 100 * delta / abs(base['pnl']) if base['pnl'] else None,
             'largest_positive_fold_share': max(deltas) / positive if positive else None,
@@ -232,12 +242,14 @@ def focus_table(result, limit=12):
              f"Dataset {result['dataset']}; {result['evaluation']['protocol']}; reset accounts.",
              f"Weakest baseline fold: F{worst['fold']} {worst['interval_us']} us; PnL {worst['pnl']:g}.",
              f"Screen: {result['policy']}; counts: {result['counts']}; excluded: {len(result['excluded'])}", '',
-             '| Screen | Candidate / run | Δ PnL | Δ % | Wins | Penalty | Sampled DD | Reason |',
-             '| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |']
+             '| Screen | Candidate / run | Δ PnL | Δ % | Paired t | Detectable | Wins | Penalty | Sampled DD | Reason |',
+             '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |']
     for row in result['rows'][:limit]:
         pct = f"{row['gain_pct']:+.2f}" if row['gain_pct'] is not None else 'n/a (zero baseline)'
+        t = f"{row['paired_t']:+.2f}" if row.get('paired_t') is not None else 'n/a'
+        detectable = f"{row['detectable_delta']:.0f}" if row.get('detectable_delta') is not None else 'n/a'
         lines.append(f"| {row['screen']} | {row['candidate']} / {row['run']} | {row['delta_pnl']:+g} | {pct} | "
-                     f"{row['wins']}/{len(row['folds'])} | {row['metrics']['breach_penalty']:g} | "
+                     f"{t} | {detectable} | {row['wins']}/{len(row['folds'])} | {row['metrics']['breach_penalty']:g} | "
                      f"{row['metrics']['drawdown_sampled']:g} | {'; '.join(row['reasons']) or 'meets development screen'} |")
     for question in result['next_questions']:
         lines += ['', f"Next question: {question['question']} {question['reason']}",
@@ -267,7 +279,7 @@ def idea(store, identifier, baseline, claim, mechanism, control, attribution, sc
     if digest(source) != expected:
         raise ValueError('Frozen baseline strategy checksum mismatch')
     criterion = ('Development screen fixed before measurement: ' + str(vars(screen)) +
-                 '; unset risk budgets use baseline values; unset min_wins means ceil(0.6 * folds). '
+                 '; unset risk budgets use baseline values; paired block t >= min_t; unset min_wins adds no fold gate. '
                  'No automatic promotion; disabled/control parity required.')
     hypothesis = Hypothesis(id=identifier, revision=1, claim=claim, rationale=mechanism,
                             success_criterion=criterion, based_on_runs=[baseline])
@@ -293,7 +305,8 @@ def idea(store, identifier, baseline, claim, mechanism, control, attribution, sc
                             f'experiments/configs/{candidate.candidate}.json', *flags])
     baseline_command = shlex.join(['python', 'experiment.py', 'run', '--config',
                                  f'experiments/configs/{matched_baseline.candidate}.json', *flags])
-    focus_flags = ['--min-gain-pct', str(screen.min_gain_pct), '--min-gain', str(screen.min_gain)]
+    focus_flags = ['--min-gain-pct', str(screen.min_gain_pct), '--min-gain', str(screen.min_gain),
+                   '--min-t', str(screen.min_t)]
     for name in ('min_wins', 'max_penalty', 'max_drawdown'):
         if getattr(screen, name) is not None:
             focus_flags += ['--' + name.replace('_', '-'), str(getattr(screen, name))]

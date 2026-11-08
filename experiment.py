@@ -44,6 +44,8 @@ def main():
     screening.add_argument('--min-wins', type=int, help='Minimum positive paired folds; default ceil(60%% of folds)')
     screening.add_argument('--max-penalty', type=float, help='Default: baseline penalty')
     screening.add_argument('--max-drawdown', type=float, help='Default: baseline sampled drawdown')
+    screening.add_argument('--min-t', type=float, default=2.0,
+                           help='Minimum paired block t-statistic (experiment_tools/paired.py), default 2')
     focus = sub.add_parser('focus', parents=[screening], help='Read saved train results: advance, inspect or stop against one exact baseline')
     focus.add_argument('--baseline', help='Completed canonical walk-forward run ID; omitted lists separate compatible cohorts')
     focus.add_argument('--dataset', help='Filter the baseline menu by exact dataset hash')
@@ -56,6 +58,31 @@ def main():
     idea.add_argument('--claim', required=True)
     idea.add_argument('--mechanism', required=True)
     idea.add_argument('--control', required=True, help='Disabled or other falsifying control')
+    trial = sub.add_parser('try', parents=[attributed, screening],
+                           help='One step: publish hypothesis, register variants, run walk-forward, compare, record')
+    trial.add_argument('id', help='Experiment directory created by idea/new (experiments/<id>)')
+    trial.add_argument('--variant', action='append', default=[], metavar='NAME[:KEY=VALUE,...]',
+                       help='Constructor overrides on experiments/<id>/strategy.py; repeat. '
+                            'Names off/control/disabled must reproduce the baseline exactly')
+    trial.add_argument('--baseline', help='Measured walk-forward run; default: hypothesis based_on_runs[0]')
+    trial.add_argument('--control', action='append', default=[], metavar='NAME', help='Extra control variant name')
+    trial.add_argument('--workers', type=int, help='Concurrent evaluations; default cpu_count // folds')
+    trial.add_argument('--rerun', action='store_true', help='Measure again even when an identical run exists')
+    trial.add_argument('--no-catalog', action='store_true', help='Skip catalog --write afterwards')
+    trial.add_argument('--timeout', type=float, default=900)
+    trial.add_argument('--json', action='store_true')
+    pairs = sub.add_parser('paired', help='Paired block statistics of one run against a baseline run')
+    pairs.add_argument('run')
+    pairs.add_argument('--baseline', required=True)
+    pairs.add_argument('--json', action='store_true')
+    explain = sub.add_parser('explain', help='Replay a run with an observer: PnL by send site, markouts, inventory')
+    explain.add_argument('run')
+    explain.add_argument('--baseline', help='Also replay this run and show the differences')
+    explain.add_argument('--folds', type=int, nargs='+', help='Only these fold numbers; default all')
+    explain.add_argument('--horizons', type=float, nargs='+', default=[0.1, 1.0, 5.0, 30.0],
+                         help='Markout horizons in seconds')
+    explain.add_argument('--out', type=Path, help='Also write the markdown report here')
+    explain.add_argument('--json', action='store_true')
     dataset = sub.add_parser('dataset', help='Register an immutable dataset and lock its one partition')
     dataset.add_argument('--file', type=Path, required=True)
     dataset.add_argument('--splits', type=Path, required=True, help='JSON object with a segments array')
@@ -112,14 +139,32 @@ def main():
             parser.error('--legacy-replay requires --split train or --split check')
     store = Store(args.root)
     try:
-        if args.command in ('new', 'idea', 'run', 'batch', 'final', 'note'):
+        if args.command in ('new', 'idea', 'run', 'batch', 'final', 'note', 'try'):
             attribution = resolve_attribution(store.root, member=args.member, model=args.model,
                                               reasoning_effort=args.reasoning_effort)
             print(f'attribution: {attribution.member} / {attribution.model} / {attribution.reasoning_effort}',
                   file=sys.stderr)
+        if args.command == 'try':
+            from experiment_tools.iteration import Screen
+            from tools.fastloop import parse_variant, print_result, run_try
+            screen = Screen(args.min_gain_pct, args.min_gain, args.min_wins, args.max_penalty, args.max_drawdown, args.min_t)
+            result = run_try(store, args.id, variants=[parse_variant(v) for v in args.variant],
+                             attribution=attribution, baseline=args.baseline, controls=args.control,
+                             workers=args.workers, rerun=args.rerun, screen=screen, timeout=args.timeout,
+                             write_catalog=not args.no_catalog)
+            print_result(result, args.json)
+            return 0 if all('error' not in row for row in result['rows']) else 1
+        if args.command == 'paired':
+            from experiment_tools.paired import paired, table
+            result = paired(store, args.run, args.baseline)
+            print(json.dumps(result, ensure_ascii=False, indent=2) if args.json else table(result))
+            return 0
+        if args.command == 'explain':
+            from tools.explain_run import explain_command
+            return explain_command(store, args)
         if args.command in ('focus', 'idea'):
             from experiment_tools.iteration import Screen, cohorts, cohort_table, focus as focus_results, focus_table, idea as draft_idea
-            screen = Screen(args.min_gain_pct, args.min_gain, args.min_wins, args.max_penalty, args.max_drawdown)
+            screen = Screen(args.min_gain_pct, args.min_gain, args.min_wins, args.max_penalty, args.max_drawdown, args.min_t)
             if args.command == 'focus':
                 if args.limit < 1:
                     raise ValueError('--limit must be positive')

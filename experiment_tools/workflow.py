@@ -86,7 +86,9 @@ def scaffold(store, identifier, dataset_id, attribution, baseline=None):
 def comparison_context(request, outcome):
     if request.get('evaluation'):
         plan = request['evaluation']
-        execution_modules = {'experiment.py', 'build_native.py', 'experiment_tools/evaluation.py',
+        # experiment.py is only the CLI dispatcher (the worker entry is one call into
+        # evaluation.worker), so adding commands must not orphan every earlier run.
+        execution_modules = {'build_native.py', 'experiment_tools/evaluation.py',
                              'experiment_tools/hb25.py', 'experiment_tools/hb8.py', 'experiment_tools/yx_policy.py', 'experiment_tools/yx_models.py', 'experiment_tools/signal_observer.py', 'experiment_tools/tox.py', 'experiment_tools/cache.py', 'experiment_tools/time_splits.py',
                              'experiment_tools/execution_observer.py', 'experiment_tools/forecast_observer.py',
                              'experiment_tools/runner.py', 'experiment_tools/trade_prediction.py'}
@@ -107,7 +109,7 @@ def comparison_context(request, outcome):
             'measured_events': outcome['measured_events'], 'last_market_event_us': outcome['last_market_event_us']}
 
 
-def compare(store, runs, baseline):
+def compare(store, runs, baseline, paired_stats=True):
     identifiers = list(dict.fromkeys([baseline, *runs]))
     # Inspect requests before any result: this command never opens final/test outcomes.
     requests = {identifier: store.request(identifier) for identifier in identifiers}
@@ -141,6 +143,12 @@ def compare(store, runs, baseline):
             row['folds'] = [{'fold': f['fold'], 'pnl': f['metrics']['pnl'],
                              'delta_pnl': f['metrics']['pnl'] - b['metrics']['pnl']}
                             for f, b in zip(outcome['folds'], baseline_folds, strict=True)]
+            if identifier != baseline and paired_stats:
+                from .paired import paired
+                try:
+                    row['paired'] = paired(store, identifier, baseline, regimes=False)
+                except (ValueError, OSError, KeyError) as error:
+                    row['paired'] = {'error': str(error)}
         rows.append(row)
     return {'baseline': baseline, 'context': context, 'rows': rows}
 
@@ -158,9 +166,16 @@ def comparison_table(result):
                          f'{row["delta_pnl"]:+g} | {m["pnl_per_second"]:.3f} | '
                          f'{m["worst_fold_pnl"]:g} | {m["breach_penalty"]:g} |')
         lines.append('')
+        from .paired import summary_line
         for row in result['rows']:
             lines.append(row['candidate'] + ' · Paired fold deltas: ' +
                          ', '.join(f'{f["fold"]}: {f["delta_pnl"]:+g}' for f in row['folds']))
+            stats = row.get('paired')
+            if stats:
+                lines.append('    paired blocks: ' + (summary_line(stats) if 'error' not in stats
+                                                       else 'unavailable: ' + stats['error']))
+        lines += ['', 'Paired blocks difference the saved 1 s PnL curves; |t| < 2 means the change is inside '
+                  'the noise of this train sample. Details: python experiment.py paired <run> --baseline <run>.']
         return '\n'.join(lines)
     segment = context['segment']
     lines = [f'Dataset {context["dataset"]}; {segment["name"]} '
