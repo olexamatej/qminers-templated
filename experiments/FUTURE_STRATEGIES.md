@@ -39,7 +39,11 @@ We have only their 25 s PnL curve, not their code, fills or inventory. The leade
   - The one clean filter: gaps detected within 5 ms after a market trade never contained a hidden insert (0/50), so ignore those.
 - **What to do:** do not pull quotes on every gap, and never size up on a gap. Only adopt a gap-based guard if it shows a measured PnL gain in walk-forward.
 - **Measurements:**
-  - The trading value of pulling quotes is under test in [r3-20261108-001500z-id-gap-jump](r3-20261108-001500z-id-gap-jump/README.md) (d1/d2).
+  - Trading value, measured on joint6 with R3 train walk-forward ([r3-20261108-001500z-id-gap-jump](r3-20261108-001500z-id-gap-jump/README.md), follow-up [r3-20261108-005100z-gap-pull](r3-20261108-005100z-gap-pull/README.md)):
+    - Sizing up on a gap-confirmed jump take loses badly: −286k, of which 155k is penalty.
+    - Pulling passive quotes for 100 ms after any gap (d2) gives +2.4k (+1.4%), better in only 2/5 folds; +5.0k (+1.0%) on the explored R2 tape.
+    - That gain rests on one +67-tick jump, and a placebo firing the same pulls 2 s late recovers about half of it. It is not shown to come from the alarm.
+    - A frozen, submission-shaped joint6 + guard exists ([strategy.py](r3-20261108-005100z-gap-pull/strategy.py)) but is not promoted.
   - Separating real hidden inserts from IOC noise was tried in [r3-20261108-001600z-jump-guard](r3-20261108-001600z-jump-guard/README.md) and archived: no pre-declared observable rule passed.
 
 ### 2. Never leave stale quotes through a jump — **observed on the tape**
