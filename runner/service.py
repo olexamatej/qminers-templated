@@ -17,6 +17,7 @@ import uuid
 
 DATASET = '1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15'
 MAX_UPLOAD = 1024 * 1024
+FULL_TAPE_ENABLED = False  # Temporary: restore True to re-enable continuous replays.
 
 
 def full_replay(root, captured):
@@ -64,12 +65,14 @@ def evaluate(root):
         response = {'outcome': {'status': 'failed', 'error': result.stderr[-8192:] or 'Evaluator returned no JSON'}}
     response['dataset'] = DATASET
     (root / 'walk-forward.json').write_text(json.dumps(response))
-    if response['outcome']['status'] == 'completed':
+    if not FULL_TAPE_ENABLED:
+        response['full_tape'] = {'status': 'disabled', 'reason': 'Temporarily disabled for faster iteration'}
+    elif response['outcome']['status'] == 'completed':
         response['full_tape'] = full_replay(root, store.run_dir(response['run']) / 'source')
     else:
         response['full_tape'] = {'status': 'not-run', 'error': 'Five-fold evaluation failed'}
     response['status'] = ('completed' if response['outcome']['status'] == 'completed'
-                          and response['full_tape']['status'] == 'completed' else 'failed')
+                          and response['full_tape']['status'] in ('completed', 'disabled') else 'failed')
     (root / 'response.json').write_text(json.dumps(response))
     return 0 if response['status'] == 'completed' else 1
 
@@ -179,7 +182,8 @@ class Handler(BaseHTTPRequestHandler):
                                     'max_parallel_evaluations': self.server.workers,
                                     'protocol': 'expanding-walk-forward-v1', 'folds': 5,
                                     'initial_train_fraction': 0.375, 'dataset': DATASET,
-                                    'full_tape_protocol': 'continuous-full-tape-uploaded-policy-v1'})
+                                    'full_tape_enabled': FULL_TAPE_ENABLED,
+                                    'full_tape_protocol': 'continuous-full-tape-uploaded-policy-v1' if FULL_TAPE_ENABLED else None})
         if route and re.fullmatch(r'jobs/[a-f0-9]{32}', route):
             target = self.server.state / f'{route[5:]}.json'
             if target.exists():

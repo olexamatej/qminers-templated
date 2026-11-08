@@ -3,6 +3,7 @@ import importlib.util
 import json
 from pathlib import Path
 import tempfile
+import sys
 import subprocess
 from types import SimpleNamespace
 import threading
@@ -17,6 +18,28 @@ spec.loader.exec_module(service)
 
 
 class UploadTests(unittest.TestCase):
+    def test_disabled_full_tape_returns_after_five_folds(self):
+        fake_store = SimpleNamespace(Store=lambda root: SimpleNamespace(
+            add_hypothesis=lambda value: None, add_candidate=lambda value: None))
+        for status in ('completed', 'failed'):
+            with self.subTest(status=status), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                (root / 'upload.json').write_text(json.dumps(
+                    {'member': 'test', 'model': 'none', 'effort': 'none', 'hypothesis': 'Infrastructure test'}))
+                result = {'run': 'fixture', 'outcome': {'status': status, 'metrics': {'pnl': 7}}}
+                with patch.dict(sys.modules, {'experiment_tools.store': fake_store}), \
+                        patch.object(sys, 'path', sys.path.copy()), \
+                        patch.object(service, 'FULL_TAPE_ENABLED', False), \
+                        patch.object(service.subprocess, 'run', return_value=SimpleNamespace(stdout=json.dumps(result), stderr='')), \
+                        patch.object(service, 'full_replay') as replay:
+                    code = service.evaluate(root)
+                replay.assert_not_called()
+                response = json.loads((root / 'response.json').read_text())
+                self.assertEqual(response['full_tape']['status'], 'disabled')
+                self.assertEqual(response['status'], status)
+                self.assertEqual(code, 0 if status == 'completed' else 1)
+                self.assertEqual(response['outcome']['metrics']['pnl'], 7)
+
     def test_full_replay_retains_result_and_reports_timeout(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
