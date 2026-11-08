@@ -1,0 +1,6 @@
+executed >= 300: 3506 events; C003 follows with a same-direction take within 50 ms: 20.9%; C003 passive lots filled AGAINST the flow within 1 s after: 82201 (in 19.8% of events)
+executed >= 600: 1217 events; C003 follows with a same-direction take within 50 ms: 25.1%; C003 passive lots filled AGAINST the flow within 1 s after: 28105 (in 19.9% of events)
+  X=300 after large IOC, against it  lots   46606  ticks/lot @1s -0.03  @5s +0.06  @30s +0.78   PnL@1s -1342
+  X=300 all other passive            lots  241403  ticks/lot @1s +0.20  @5s +0.06  @30s +0.37   PnL@1s +48536
+  X=600 after large IOC, against it  lots   23448  ticks/lot @1s +0.01  @5s -0.67  @30s -1.60   PnL@1s +304
+  X=600 all other passive            lots  264561  ticks/lot @1s +0.18  @5s +0.12  @30s +0.62   PnL@1s +46890

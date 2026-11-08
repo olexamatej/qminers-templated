@@ -1,0 +1,20 @@
+{
+  "run": "20261108T012154912631Z-9f29bc71cb7b",
+  "dataset": "1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15",
+  "strategy_sha256": "73625a7e45f145a89b716140067d97ed8955a5c01bad94353e65260a5865c066",
+  "params": {},
+  "result": {
+    "fills": 8034,
+    "traded_volume": 985948,
+    "inventory": 100,
+    "cash": -439052.0,
+    "mark_price": 9872.0,
+    "breach_penalty": 939.2399999999999,
+    "pnl": 547208.76,
+    "pnl_se": 29879.180428809377,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 100
+  }
+}

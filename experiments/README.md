@@ -13,8 +13,9 @@ Generováno z `strategies/active.json`; modely jsou reference, nikoli nové tvrz
 
 | Model | Role | Použití |
 | --- | --- | --- |
-| [r3-regime-fv-dmr](../strategies/hybrid_mm_r3_regime_fv_dmr.py) | candidate | R3 submit candidate C006: C003 + deep-insert precursor (DMR, weight 0.5). Wins every R3 check by ~2%: WF 221018 vs 217012 (3/5 folds), continuous train 341239 vs 330085 with both halves better, penalty 715 vs 889, validation [3600,4800) 103492 vs 101482. Margins are inside pnl_se ~16k; C003 kept as fallback. See sprint/README.md. |
-| [r3-regime-fv](../strategies/hybrid_mm_r3_regime_fv.py) | fallback | R3 previous incumbent C003 (superseded by r3-regime-fv-dmr): r2-regime + insert-price fair value (fit R3 train [0,1350) s, weight 0.5, ladder/wall filter) in volatile takes and passive skew/pull. R3 train WF 217012 vs r2-regime 206293 vs joint6 165590; continuous train 330085. See sprint/README.md and experiments/r3-20261108-005800z-r2regime-transfer/. |
+| [r3-regime-fv-dmr](../strategies/hybrid_mm_r3_regime_fv_dmr.py) | research-reference | C006: non-promoted residual-feature attempt, retained for research. WF +1.85% vs C003 misses the 2% screen; paired train gain is borderline after ~80 variants. Recommended R3 submit candidate is C003, r3-regime-fv. See sprint/R3_CANDIDATE_CORRECTION.cs.md. |
+| [r3-guard-lab](../strategies/hybrid_mm_r3_guard_lab.py) | research-reference | C003-derived optional inventory reservation and circuit-breaker experiments; both disabled by default. Remote inventory WF -1.55%, circuit WF -94.62%; neither promoted. OFF reproduces C003 refitted fold curves and full-tape metrics. See experiments/r3-20261108-025000z-c003-inventory-reservation/ and experiments/r3-20261108-025100z-c003-circuit-breaker/. |
+| [r3-regime-fv](../strategies/hybrid_mm_r3_regime_fv.py) | candidate | Recommended R3 submit candidate C003 (decision belongs to Dominik Huml): insert-price FV, weight 0.5, ladder/wall filter. Train 330084.76; WF 217012 vs r2-regime 206293 (4/5); historical validation 101482 vs 87735. C006 did not clear promotion. See sprint/R3_CANDIDATE_CORRECTION.cs.md. No Arena action authorized. Source now retains optional CLOSE_ONLY_IMPROVE=False (disabled by default); original replay hash and current-source caveat are in the correction report. See experiments/r3-20261108-014000z-reducing-improvement/. |
 | [hb5](../strategies/hybrid_mm_hb5.py) | baseline | Odeslaný incumbent, nezměněná obchodní politika. |
 | [v](../strategies/hybrid_mm_v.py) | ablation | HB5 bez ENTRY; odděluje pojistky od ENTRY. |
 | [g](../strategies/hybrid_mm_g.py) | ablation | Základní take-replace. |
@@ -194,26 +195,40 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [bounded-preserving flow scale EWMA](r2-20261107-211854z-zx7-flow-ewma/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 3 |
 | [target 1.3 million](r2-20261107-212100z-oracle-impact/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [IFJ causal prefix-fit adapter (bounded infrastructure)](r2-20261107-214500z-ifj-prefix-fit/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
-| [Public leader mechanism scouting](r2-20261107-235600z-delfini-scouting/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Public leader mechanism scouting](r2-20261107-235600z-delfini-scouting/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · kimi · xhigh | 4 |
 | [Round 2 leaders on Round 3 train](r3-20261108-001100z-top-three/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · high | 3 |
 | [ID-gap jump alarm on joint6](r3-20261108-001500z-id-gap-jump/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · xhigh | 12 |
 | [hidden-insert jump guard on joint6](r3-20261108-001600z-jump-guard/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Does an explicit pressure lifecycle improve decisions?](r3-20261108-003623z-pressure-lifecycle/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · xhigh | 7 |
 | [Short-history bot trade predictor](r3-20261108-004800z-trade-history/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · high | 4 |
 | [joint6 + hidden-insert quote guard (d2), frozen and placebo-tested](r3-20261108-005100z-gap-pull/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · xhigh | 4 |
-| [r3-20261108-005800z-r2regime-transfer](r3-20261108-005800z-r2regime-transfer/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Dominik Huml · claude-opus-5-5 · high | 10 |
-| [age: one-factor lifecycle sensitivity](r3-20261108-005942z-feature-age/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
-| [burst: one-factor lifecycle sensitivity](r3-20261108-005942z-feature-burst/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
-| [depth: one-factor lifecycle sensitivity](r3-20261108-005942z-feature-depth/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
-| [flow: one-factor lifecycle sensitivity](r3-20261108-005942z-feature-flow/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
-| [microprice: one-factor lifecycle sensitivity](r3-20261108-005942z-feature-microprice/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
-| [momentum: one-factor lifecycle sensitivity](r3-20261108-005942z-feature-momentum/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
-| [ofi: one-factor lifecycle sensitivity](r3-20261108-005942z-feature-ofi/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
-| [Feature-by-feature lifecycle and response sensitivity](r3-20261108-005942z-feature-sensitivity/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
-| [spread: one-factor lifecycle sensitivity](r3-20261108-005942z-feature-spread/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
-| [touch: one-factor lifecycle sensitivity](r3-20261108-005942z-feature-touch/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
-| [Take stale touch liquidity](r3-20261108-011000z-stale-liquidity/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [r3-20261108-005800z-r2regime-transfer](r3-20261108-005800z-r2regime-transfer/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Dominik Huml · claude-opus-5-5 · high; LufyCZ · gpt-6.1-sol · high | 12 |
+| [age: one-factor lifecycle sensitivity](r3-20261108-005942z-feature-age/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · xhigh | 10 |
+| [burst: one-factor lifecycle sensitivity](r3-20261108-005942z-feature-burst/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · xhigh | 10 |
+| [depth: one-factor lifecycle sensitivity](r3-20261108-005942z-feature-depth/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · xhigh | 10 |
+| [flow: one-factor lifecycle sensitivity](r3-20261108-005942z-feature-flow/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · xhigh | 10 |
+| [microprice: one-factor lifecycle sensitivity](r3-20261108-005942z-feature-microprice/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · xhigh | 10 |
+| [momentum: one-factor lifecycle sensitivity](r3-20261108-005942z-feature-momentum/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · xhigh | 10 |
+| [ofi: one-factor lifecycle sensitivity](r3-20261108-005942z-feature-ofi/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · xhigh | 10 |
+| [Feature-by-feature lifecycle and response sensitivity](r3-20261108-005942z-feature-sensitivity/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · xhigh | 2 |
+| [spread: one-factor lifecycle sensitivity](r3-20261108-005942z-feature-spread/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · xhigh | 10 |
+| [touch: one-factor lifecycle sensitivity](r3-20261108-005942z-feature-touch/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · xhigh | 10 |
+| [Take stale touch liquidity](r3-20261108-011000z-stale-liquidity/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · high | 5 |
+| [vacated-level guard on C003](r3-20261108-012200z-vacated-level-guard/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · xhigh | 5 |
+| [release unsupported inventory](r3-20261108-012300z-inventory-release/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · high | 6 |
+| [Allocate capacity and close stale-quote trades](r3-20261108-012500z-stale-capacity/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · high | 10 |
+| [Realize stale-trade edge with a passive exit](r3-20261108-013500z-stale-passive-exit/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · high | 5 |
+| [justify inside-spread quotes](r3-20261108-013500z-supported-improvement/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · high | 3 |
+| [price closing fills, budget opening fills](r3-20261108-014000z-reducing-improvement/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · high | 2 |
+| [freeze C003's position while the spread is blown out](r3-20261108-014200z-spread-position-lock/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · xhigh | 5 |
+| [react to large executed IOCs on C003](r3-20261108-015600z-large-ioc-follow/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · xhigh | 8 |
+| [learn opening IOC quality](r3-20261108-020000z-opening-ioc-quality/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · xhigh | 4 |
 | [Round 2 regime-switch IFJ na Round 3](r3-20261108-020000z-regime-ifj-joint6-transfer/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padias · claude-sonnet-5-5 · high | 1 |
+| [Add stale-liquidity trades to C006](r3-20261108-021500z-c006-stale-overlay/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · high | 5 |
+| [Round 3 full-tape hindsight PnL optimization](r3-20261108-024100z-full-hindsight/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [r3-20261108-024100z-tooling-parity](r3-20261108-024100z-tooling-parity/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · xhigh | 1 |
+| [r3-20261108-025000z-c003-inventory-reservation](r3-20261108-025000z-c003-inventory-reservation/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [r3-20261108-025100z-c003-circuit-breaker](r3-20261108-025100z-c003-circuit-breaker/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [provenance bridge](upload/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 1 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->
@@ -249,41 +264,23 @@ Samotné umístění v `strategies/` neznamená prokázaný přínos. Při přid
 
 ## Jak přidat další pokus
 
-Nejdřív si přečti související reporty, [pravidla práce s experimenty](../skills/market-experiment/SKILL.md) a [návod ke spouštění](WORKFLOW.cs.md). Pravidla soutěže jsou v [CORE_KNOWLEDGE.md](../CORE_KNOWLEDGE.md).
-
-1. Zapiš, co očekáváš, proč by to mělo fungovat a s čím výsledek porovnáš. Zaregistruj report na `main` před měřením.
-2. Pro kód založ vlastní větev `experiments/<id>`. Pokud navazuješ na starší pokus, uveď ho v reportu a převezmi potřebný kód z aktuálního `main`.
-3. Spusť kandidáta i srovnávací strategii na stejných datech a se stejným nastavením. Nové běhy vytvářej přes `experiment.py` podle návodu.
-4. Do reportu napiš skutečné výsledky, jejich omezení a rozhodnutí. Zaznamenej i neúspěch nebo chybu při spuštění.
-5. Dokončenou větev sluč přes `--no-ff`. Zachovej původní commity. Kód pokusu zůstává v `experiments/`; prokázaný přínos lze převést také do `strategies/`.
-
-Stav práce se upravuje pouze v existující evidenci kampaně, výsledky ukládá runner. Po změně spusť `python experiment.py catalog --write`. Příkaz obnoví přehled i stavové části reportů. `python experiment.py catalog --check` v CI odmítne neaktuální výstup. Závěr výzkumu a rozhodnutí `pending`, `promote` nebo `archive` vysvětli v reportu. U `promote` vždy uveď data, časové okno a srovnávací strategii. Výsledek na jednom úseku není obecný důkaz ziskovosti.
+Postup je v [market-experiment](../skills/market-experiment/SKILL.md) a [rychlé smyčce](ITERATION.cs.md):
+`idea` založí pokus z přesně změřeného rodiče, `try` zveřejní hypotézu, zaregistruje a spustí varianty
+na walk-forward plánu, porovná je párovými bloky, ověří kontrolu `off`, zapíše `screens/<id>.md` a obnoví
+tento katalog. Pokus žije v `experiments/<id>/` na `main`; vlastní větev je potřeba jen při změně sdíleného
+kódu. Výsledek, omezení a rozhodnutí (`archive`, `promote`, `pending`) napiš do reportu, i při neúspěchu.
+Commituj přes `tools/commit_paths.py` (sdílený checkout). Stav kampaní patří do jejich `runtime.json`,
+výsledky do runneru; generované bloky se ručně neupravují.
 
 ## Kde najít kód a výsledky
 
-- `experiments/<id>/README.md` obsahuje popis pokusu, závěry a odkazy na běhy.
-- `datasets/`, `hypotheses/`, `configs/` a `runs/<run-id>/` uvnitř `experiments/` obsahují neměnné záznamy runneru. Report na ně odkazuje, nekopíruje je do dalšího seznamu.
-- `request.json` uchovává zadání běhu a odkazy na uložené zdroje v `source/`. `outcome.json` obsahuje výsledek nebo chybu, dobu běhu a návratový kód. Runner kopíruje také původní `result.json` a `metadata.json`.
-- Starší ruční běhy mají pod reportem `runs/<run-id>/` se strategií, příkazem, údaji o původu a výstupy. Tento formát zůstává podporovaný, ale nevytvářej ho navíc k automatickému záznamu.
-- Velké logy patří do lokálního `logs/<id>/<run-id>/`, vstupní data do `data/`. Git je ignoruje.
-
-Pro zopakování běhu musí být dohledatelné přesné znění příkazu, spuštěný kód a jeho SHA-256, původ a SHA-256 dat, časové okno, commit, parametry simulátoru, verze prostředí, čas spuštění, délka běhu a návratový kód. Samotné `metadata.json` tyto údaje všechny neobsahuje. U ručního běhu je doplň do `provenance.md`.
-
-Ulož všechny zkoušené varianty, nejen nejlepší výsledek. Přilož průběh zisku nebo diagnostiku, pokud o ně opíráš závěr. Pokud vstup není dostupný, uveď, kde ho získat a co bez něj nejde zopakovat. Nové běhy a komentáře přidávej jako nové záznamy; původní výsledky nepřepisuj.
-
-Spuštěný pokus má report na `main`, ale kód může být zatím jen na jeho větvi. Odkaz na GitHubu začne fungovat po jejím odeslání. Lokálně lze kód přečíst takto:
-
-```bash
-git show experiments/<id>:experiments/<id>/strategy.py
-```
-
-Uloženou verzi staršího ručního běhu lze znovu spustit například takto. Nahraď zástupné cesty skutečnými:
-
-```bash
-uv run exchange-simulator --strategy experiments/<id>/runs/<run-id>/strategy.py --backtest /absolute/path/to/round.csv --log-dir logs/<id>/retest-01 --public-depth 20 --no-logs
-```
-
-Nový výsledek patří do nového běhu nebo navazujícího experimentu. Strategie určená k odevzdání musí být samostatný soubor a nesmí při běhu importovat archiv experimentů.
+- `experiments/<id>/README.md`: hypotéza, mechanismus, výsledky a rozhodnutí; `screens/` obsahuje výstupy `try`.
+- `experiments/{datasets,hypotheses,configs,runs}/`: neměnné záznamy runneru. `runs/<run-id>/` má `request.json`
+  (zadání, hashe, prostředí, autor), `source/` (spuštěný kód), `outcome.json` a `folds/<n>/` (`result.json`,
+  `pnl.csv`, `fit.json`). Nové běhy a poznámky se přidávají, původní se nepřepisují.
+- Starší ruční běhy mají `experiments/<id>/runs/<run-id>/` s `provenance.md`; tento formát zůstává čitelný.
+- Velké logy jsou v `logs/` a data v `data/`; Git je ignoruje. Kód starších pokusů na vlastních větvích:
+  `git show experiments/<id>:experiments/<id>/strategy.py`.
 
 ## Starší podklady
 

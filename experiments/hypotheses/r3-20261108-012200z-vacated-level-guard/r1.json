@@ -1,0 +1,13 @@
+{
+  "based_on_runs": [
+    "20261108T010012657393Z-b7a8413552ad"
+  ],
+  "change_reason": null,
+  "claim": "Blocking passive quotes strictly in front of the market's own same-side touch at a price the market vacated within the last H ms raises C003 net PnL on Round 3 train expanding walk-forward.",
+  "created_utc": "2026-11-08T01:21:19.219945+00:00",
+  "id": "r3-20261108-012200z-vacated-level-guard",
+  "parent": null,
+  "rationale": "On R3 train, 17,430 market LIMIT inserts/hour (290/min) arrive at a price where the opposite touch stood <= 50 ms earlier; in the tape they rest, but they fill any quote of ours left on (or re-improved into) that vacated level, at -2.4 ticks/lot after 1 s (research/r3_bait_orders_20261108). C003 (MAX_IMPROVE=1) may keep or re-place a quote one tick in front of the new market touch, i.e. on the level the market just left. The guard keeps a short per-side history of the market-only touch and caps the passive target at the current market touch whenever the improved price was at/behind the market touch within H ms; existing orders there are cancelled by the unchanged _side keep-range logic.",
+  "revision": 1,
+  "success_criterion": "Versus C003 (run 20261108T010012657393Z-b7a8413552ad: 217012, penalty 350, sampled drawdown 9624) on the same 5-fold expanding plan: '-off' (VLG_ON=0) must reproduce it exactly. A guard variant ('-h50' VLG_H_US=50000 or '-h250' 250000) passes the development screen if aggregate net PnL >= +2% (>= 221352), >= 3/5 paired fold wins, penalty <= 350 and sampled drawdown <= 9624. It counts as concrete (eligible for experiments/FUTURE_STRATEGIES.md) only if it also beats the '-noimp' control (VLG_NOIMP=1) in aggregate and a continuous train-only diagnostic replay shows a smaller trap-fill loss than C003 under the research/r3_bait_orders_20261108 fill classification. Four variants fixed before measurement, all reported; no further parameter search on these folds."
+}

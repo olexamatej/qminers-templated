@@ -1,0 +1,48 @@
+{
+  "attribution": {
+    "member": "LufyCZ",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "high"
+  },
+  "started_at": "2026-11-08T02:31:11.999938+00:00",
+  "git_commit": "fa166347e745e5c85ee0dc63cabc82174ba4f702",
+  "git_status": " M experiment.py\n M experiment_tools/iteration.py\n M experiment_tools/workflow.py\n?? experiment_tools/paired.py\n?? experiments/r2-20261107-235600z-delfini-scouting/candidate.json\n?? experiments/r2-20261107-235600z-delfini-scouting/strategy.py\n?? sprint/round2-full-20261108T023110Z/\n?? tools/explain_run.py\n?? tools/fastloop.py\n",
+  "source": "strategies/hybrid_mm_r3_regime_fv_dmr.py",
+  "strategy_sha256": "daf1eb821594fc10f7b3f60cc5ff218de4be8df4359ae8acfec5ca8995e4ec55",
+  "dataset": "/home/lufy/hackathons/qminers/qminers-templated/data/archive/round2_ARCHIVED_DO_NOT_USE.csv",
+  "dataset_sha256": "88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4",
+  "events": 2193064,
+  "protocol": "user-authorized-historical-continuous-full-tape",
+  "backend": "simulator._engine_native",
+  "engine_sha256": {
+    "simulator/__init__.py": "9fc736ffaff472d4d7f30810b3e973cb6def0929b6635d7e917dca036b3ebcbc",
+    "simulator/_native_manifest.py": "f172ecfebc050a7420db4a47c4cd015e4f675b697f0ce69305100af47443b1b5",
+    "simulator/main.py": "1be0d09d46ab68f9a650d274d443f44439a55f53f8dd45f69cf0345bff9cb588",
+    "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+    "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+    "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+    "simulator/strategy.py": "464830f41c07153143485f5796cda61b974ee2dc9dd0637f4acee1f8e64083f5",
+    "simulator/_engine_native.cpython-313-x86_64-linux-gnu.so": "17bcf6c1f8bdf503be88cecbd2687a759ebc34016f0700795d54f2646f2d1153",
+    "simulator/_models_native.cpython-313-x86_64-linux-gnu.so": "f3d6a0730985ff76fc6f7ddbc3fba7fcc861d574ee485efd4e04454c557cc541",
+    "simulator/_strategy_native.cpython-313-x86_64-linux-gnu.so": "685c655c1c9c02bbf87f9686589e73ec716981bcbf61c4e0c7f9547d9ebac76c",
+    "simulator/_trend_native.cpython-313-x86_64-linux-gnu.so": "0371623bf78e263e357e9cb6d5d986a5be8eef500156d633f922e6a3ea1fafb0"
+  },
+  "uv_lock_sha256": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0",
+  "command": [
+    "uv",
+    "run",
+    "exchange-simulator",
+    "--strategy",
+    "/home/lufy/hackathons/qminers/qminers-templated/sprint/round2-full-20261108T023110Z/c006/strategy.py",
+    "--backtest",
+    "/home/lufy/hackathons/qminers/qminers-templated/data/archive/round2_ARCHIVED_DO_NOT_USE.csv",
+    "--log-dir",
+    "/home/lufy/hackathons/qminers/qminers-templated/logs/round2-full-20261108T023110Z/c006",
+    "--public-depth",
+    "20",
+    "--no-logs",
+    "--progress"
+  ],
+  "params": {},
+  "seed": null
+}

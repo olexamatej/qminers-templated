@@ -1,5 +1,10 @@
 # R3 sprint 2026-11-08 (lite process)
 
+## Oprava doporučení 2026-11-08
+
+**Doporučený R3 submit kandidát je C003**, nikoli C006. Záznam z 02:05 níže je historický a tato oprava jej nahrazuje: C006 zůstává nepromovaný pokus. Zdůvodnění a ověření: [R3_CANDIDATE_CORRECTION.cs.md](R3_CANDIDATE_CORRECTION.cs.md). Žádná submise ani změna Arena final; rozhoduje Dominik Huml.
+
+
 Member: Dominik Huml. Lead: claude-opus-5-5 (high). Workers: gpt-6.1-sol (high).
 Dataset R3 `1021586b…`, train only `[0,3600)` s (`data/round3_train.csv`, 1 439 836 events, cut from `data/round3.csv`). Validation/test closed.
 
@@ -92,3 +97,7 @@ Verdict: train ranking holds out of sample (C003 > C001 > joint6). C006 again �
 - R4 prep: `sprint/r4/bootstrap.sh`, `sprint/R3_LESSONS.md`.
 - Bootstrap end-to-end test on R3 (`sprint/r4/bootstrap.sh data/round3.csv.gz 3x`): 2 min 25 s, c003 reproduces 330,085 exactly; table in `sprint/runs/r3x-*`.
 - 02:05 UTC: C006 promoted to `strategies/hybrid_mm_r3_regime_fv_dmr.py` (id `r3-regime-fv-dmr`, role candidate); C003 kept as fallback. No submission.
+
+## Full Round 2 replay — 02:33 UTC (user-authorized historical comparison)
+
+Unchanged active C003 and C006, existing R3-fitted weights, native simulator, separate continuous accounts over all 2,193,064 events. C003 net PnL **419,907.52**, penalty **1,093.48**; C006 net PnL **425,751.72**, penalty **763.28**. C006 gains **5,844.20 (+1.39%)**. This is exposed historical evidence, not the R3 expanding benchmark. LufyCZ / gpt-6.1-sol / high. [Protocol, exact snapshots and run evidence](round2-full-20261108T023110Z/README.md).

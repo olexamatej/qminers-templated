@@ -1,0 +1,16 @@
+{
+  "started_utc": "2026-11-08T02:46:26.673552+00:00",
+  "authorization": "User: submit our best strategy for round3 for eval",
+  "round_id": "458cc469-053e-44de-92cc-a78d15c5f6cb",
+  "strategy": "strategies/hybrid_mm_r3_regime_fv_dmr.py",
+  "sha256": "daf1eb821594fc10f7b3f60cc5ff218de4be8df4359ae8acfec5ca8995e4ec55",
+  "bytes": 51081,
+  "static_checks_passed": true,
+  "implementation": "submit_strategy.submit_strategy",
+  "attribution": {
+    "member": "LufyCZ",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "high"
+  },
+  "selection": "Registered C006 candidate; newer variants fail paired evidence screen. Small C006/C003 margin remains inside noise."
+}

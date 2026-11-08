@@ -5,84 +5,54 @@ description: Design, run, compare, document and archive Qminers Arena market pre
 
 # Market experiment
 
-## Default evaluation for new work
+Read `CORE-KNOWLEDGE-AGENTIC.md` (rules, data, toolbox) and `AGENTS.md` first. All commands run from the repository root as `uv run python …`.
 
-**Required for all new research:** use `python experiment.py run --config <published candidate>` without `--split`: five expanding walk-forward folds inside locked train only. Follow [the evaluation contract](../../experiments/WALK_FORWARD.cs.md) and [key findings](../../experiments/KEY_FINDINGS.cs.md); active source identities are in `strategies/active.json`. Compare only runs with identical protocol/plan using `compare`. Single-window train/check reproduction requires `--split train|check --legacy-replay`; never use it as a new development benchmark. Rolling and purged K-fold are supplementary diagnostics; expanding remains the shared benchmark. Separate validation/final confirmation requires a frozen concrete model and does not open automatically. Use the current Round 3 dataset; Rounds 1 and 2 are historical only. Preserve historical reports and immutable runs; do not delete failed mechanisms or relabel them as walk-forward.
+## 1. Orient (minutes)
 
-Read `CORE-KNOWLEDGE-AGENTIC.md`, `AGENTS.md` and `experiments/README.md` from the repository root first. Load only task-relevant sections of `CORE_KNOWLEDGE.md` for deeper context or source references; do not load it all by default. Follow the competition constraints there. This skill lives in the repository and is explicitly routed from `AGENTS.md`; no global skill installation is needed.
+- `experiment.py focus` lists compatible train cohorts; pick the baseline run of the incumbent (`strategies/active.json` names it). `focus --baseline <run>` screens every saved variant against it with paired t-statistics, so check what was already tried before proposing anything.
+- `experiment.py explain <baseline run>` shows where its PnL comes from: spread capture vs inventory carry, calm vs volatile, and fills/markouts per send site (the strategy method that sent the order). Use it to choose *which* part to attack.
+- Read [key findings](../../experiments/KEY_FINDINGS.cs.md), [FUTURE_STRATEGIES.md](../../experiments/FUTURE_STRATEGIES.md) and grep the [index](../../experiments/README.md) for related reports instead of reading it whole.
 
-## Find the previous evidence
+## 2. Check the information before the strategy (seconds)
 
-For fast local iteration, start with `python experiment.py focus` to find separate compatible train cohorts, then `focus --baseline <run-id>` for paired screening, risk and concentration reasons, repeats and excluded evidence. Use `idea <id> --baseline <run-id> --claim ... --mechanism ... --control ...` to copy the exact measured standalone parent and draft a short hypothesis with fixed criteria. See [the iteration guide](../../experiments/ITERATION.cs.md). These commands do not register, run, promote, open holdouts or change campaign state. A failed screen is a reason to stop expanding that parameter grid; a different mechanism needs its own hypothesis.
+For a predictive idea, screen the feature with `tools/signal_lab.py`: IC per walk-forward fold, take edge after the spread and the 5 ms latency, incremental value over the features the strategy already uses (`--base`), and a causality check. Write derived features in a small `features.py` (`def features(f, e)`); see the module docstring. A feature with no out-of-sample edge or residual IC is not worth a strategy run. Never use the event payload (order IDs, cancels, IOC flags) as if a live strategy could see it unless you reconstruct it from public callbacks.
 
-Use the main index to find related reports, archived source, failed attempts and reusable mechanics. Read the relevant reports before implementing. Name the parent and explain what this experiment changes. For general research, the `my-quant` interface in the root README is optional background; its results do not establish an Arena edge.
-
-If a strategy already exists without a report, register its provenance and evidence as unknown, then measure it. Do not silently classify it as successful. Leave other agents' uncommitted work alone.
-
-## Record who did it
-
-Every experiment records the **team member**, the exact **AI model ID** and the **reasoning effort**. The runner fills these automatically for `new`, `run`, `final` and `note` from a Claude Code or Codex session (live model/effort first, then the agent's configured defaults; member from Git `user.name`) and prints them as `attribution: …` on stderr. Check that line; if it is wrong or the command reports a missing value, pass `--member/--model/--effort` or set `QMINERS_MEMBER/QMINERS_MODEL/QMINERS_REASONING_EFFORT`. Never guess the effort; ask the user. A human without an AI assistant records `none`. `catalog --write` shows them per run and per experiment; pre-runner experiments are backfilled in `experiments/attribution.json` (`confidence: guess` marks estimates, correct them there). Copy the same values into the report's progress-table row for each attempt; when another member, model or effort continues, add a row and never rewrite earlier attribution.
-
-## Register, then isolate
-
-Choose an ID `r<round>-<UTC timestamp>-<method>`, for example `r3-20261108-010000z-order-flow-imbalance` (current round is 3); use `r0` for playground. Before measuring, register its initial `experiments/<id>/README.md` on `main`, copied from `experiments/TEMPLATE.md`. Fill the hypothesis, causal mechanism, baseline, data windows and success criterion. Run `python experiment.py catalog --write` to include the report in the generated index. Do not hand-write live status fields.
-
-Use `python experiment.py doctor` to check environment/data, then `new <id> --dataset <hash> [--baseline <run-id>]` to generate editable drafts. `new` does not register claims, update the catalog, create branches or run anything. Fill the empty hypothesis fields, run `python experiment.py catalog --write`, commit report/index on main, develop the strategy on its experiment branch, then publish hypothesis/candidate drafts. Use `compare <candidate-run-id> --baseline <baseline-run-id> [--json]` for a table or machine-readable comparison of completed development runs; incompatible conditions and final/test runs are rejected. Keep strategy-level risk changes explicit even when engine settings match.
-
-A materially different hypothesis gets a new ID linked to its parent; parameter sweeps for the same hypothesis may share a report with separate run IDs. Develop and run experiment code on `experiments/<id>`, with registration/report metadata going directly to `main`.
-
-Check the current branch, worktrees and status. In a clean main worktree, stage only the index and your initial report and commit them, for example `docs(research): register order-flow imbalance experiment`. If `main` is being used elsewhere, make the registration in a separate worktree/branch and merge that documentation with `--no-ff`; do not switch or reset someone else's checkout. Do not stash or commit their files.
-
-Then create the experiment worktree from the registered `main`, adapting this example:
+## 3. Draft, implement, measure
 
 ```bash
-id=r1-20261107-130000z-order-flow-imbalance
-git worktree add -b "experiments/$id" "/tmp/qminers-$id" main
-cd "/tmp/qminers-$id"
-cp strategies/template_strategy.py "experiments/$id/strategy.py"
+uv run python experiment.py idea r3-<UTC yyyymmdd-hhmmss>z-<method> --baseline <run> \
+  --claim 'If X, PnL improves vs the baseline because Y' --mechanism '...' --control 'FLAG=0 reproduces the baseline'
+# edit experiments/<id>/strategy.py: one mechanism, exposed as constructor keywords, default = parent behavior
+uv run python experiment.py try <id> --variant off --variant on:FLAG=1 --variant wide:FLAG=1,WIDTH=3
+uv run python experiment.py explain <best variant run> --baseline <baseline run>
 ```
 
-Use a parent snapshot instead of the empty template when appropriate. Record its commit/hash. Ignored `data/`, `logs/` and virtual environments are not copied into worktrees: pass the absolute shared input path and prepare/use a compatible Python 3.13 environment. Do not assume `data/sample.csv` exists or that the compressed sample is official round data.
+- `idea` copies the parent's frozen source into `strategy.py` and `baseline.py` and drafts `hypothesis.json` and a short report. Fill the criterion before measuring.
+- `try` publishes the hypothesis record (its timestamp is the pre-registration), registers each variant as `<id>-<name>`, reuses the measured baseline when the evaluator is unchanged (otherwise measures `baseline.py`), runs all new variants concurrently on the baseline's walk-forward plan, checks that controls (`off`/`control`/`disabled`) reproduce the baseline exactly, writes `experiments/<id>/screens/<id>.md` and refreshes the catalog. Re-running is cheap: identical variants reuse their runs; an edited `strategy.py` gets fresh `-v2` IDs. Overrides must be constructor keyword arguments (validated before running).
+- Sweep variants deliberately: decide the grid and screen (`--min-gain-pct`, `--min-t`, `--max-penalty`, `--max-drawdown`) before measuring.
 
-## Implement a testable mechanism
+## 4. Decide
 
-Keep one standalone strategy file and one no-argument `BaseStrategy` subclass. Reusable local analysis helpers are allowed, but the submitted file must remain independent of them. Put tunable constants and mechanisms behind explicit parameters/flags; record every tested setting. Verify public API and simulator behavior in source when a method depends on them.
+- `advance` = gain ≥ 2% of |baseline|, **paired t ≥ 2**, penalty and drawdown within budget. Development evidence only; not promotion, not validation.
+- |t| < 2 means the change is inside train noise. Do not widen the same grid. Check `explain --baseline`: if markout-PnL t is strong while PnL t is not, the mechanism works but its PnL effect is too small to resolve; otherwise look for a different mechanism.
+- Look at the regime split and concentration in the screen file: a gain made in one 30 s block (one crash) is not a mechanism.
+- A failed control means the default path changed behavior. Fix it before reading any variant.
 
-For prediction experiments define the label and horizon, causal feature timestamps, training and online-update rules, chronological splits and label purge at boundaries. Fit all transforms on training data. Record prior access to data and reserve validation before tuning. Explain warm-up and book/order/inventory state at split boundaries; do not cut an event tape midstream and assume an empty book recreates its state. If a clean holdout is unavailable, say so and limit the claim.
+## 5. Record and commit
 
-Connect predictions to a concrete execution policy, accounting for spread, 5 ms latency, pending orders/cancels, fills and inventory penalty. Evaluate the signal against a naive predictor and the trading result against an explicit trading baseline. Use an ablation when needed to distinguish signal benefit from execution/risk changes. A single focused experiment need not become a large model search.
+- Write the decision under `## Results` in `experiments/<id>/README.md`: what was measured, numbers with run IDs and screen links, interpretation kept separate from observation, decision `archive` / `promote` / `pending`. Optionally `experiment.py note --run <run> --text ... --conclusion supported|refuted|inconclusive`.
+- Commit with the command `try` prints (`tools/commit_paths.py -m "test(research): …" <paths>`); it commits only those paths through a private index. Commit at least every 30 minutes, failures included.
+- Experiments live in `experiments/<id>/` on `main`; no branch or worktree is needed. Use a branch only when changing shared code (`strategies/`, `simulator/`, `experiment_tools/`, `tools/`), in a worktree under `<repo parent>/.worktrees/<repo name>/<name>`, merged with `--no-ff`.
 
-## Run and retain the evidence
+## Promotion
 
-Commit the implementation before measuring, or preserve an exact diff as well as source snapshots. Allocate a new run ID for each candidate, baseline and sweep configuration; never overwrite an earlier run.
+Copy the tested source to `strategies/<name>.py` byte-identically (or re-measure the changed file), add it to `strategies/active.json` with its SHA-256 and purpose, run `experiment.py catalog --write`, and link the report. Promotion does not authorize validation, final/test runs or a submission; those need the user's explicit decision.
 
-**Prefer the repository runner:** follow `experiments/WORKFLOW.cs.md`. Keep this skill's report/index registration, experiment branch, baseline comparison and `--no-ff` closure. Use the report ID as the immutable hypothesis ID. Register its revision and candidate before running; dataset registration locks one partition by canonical CSV hash. `experiment.py run` creates shared `experiments/runs/<run-id>/` records and executes captured source through the existing engine. Reference these records from the report; do not duplicate them under the report directory. `request.json` contains command, hashes, Git state, parameters and environment; `source/` captures code and explicit artifacts; successful runs retain original small `result.json`/`metadata.json`; `outcome.json` contains metrics/runtime/exit status or failure plus bounded stderr. Append interpretations with `note`, revisions with parent/reason/evidence links. Changing code/parameters requires a new candidate; `--from` replays the frozen inputs on the next locked segment. The runner does not fit ML, purge labels, enforce tuning budgets or create a strategy branch. Document those responsibilities in the report.
+## Rules that do not bend
 
-The steps below remain the manual alternative for legacy workflows. Do not maintain a second archive for a runner-managed attempt.
-
-1. Create `experiments/<id>/runs/<run-id>/`. Copy the exact measured strategy there as `strategy.py` and run **that snapshot**.
-2. Write `command.txt` with literal reproducible paths/arguments. In `provenance.md`, record team member, AI model and reasoning effort, UTC time, source SHA-256, code commit, data SHA-256 and origin/round/window, role/baseline run ID, parameter values, simulator settings, Python/dependencies or lockfile hash. Hash before running; record actual elapsed time and exit code afterwards. The settings include public depth, latency, position limits and penalty configuration; defaults must be explicit too.
-3. Run the existing CLI, adapting the paths below. Capture stdout/stderr and exit status under the run directory. The flags shown are supported by `simulator/main.py`; check source if settings change.
-
-   ```bash
-   uv run exchange-simulator --strategy experiments/<id>/runs/<run-id>/strategy.py --backtest /absolute/path/to/round.csv --log-dir logs/<id>/<run-id> --public-depth 20 --no-logs
-   ```
-
-4. For a successful run, copy the original `result.json` and `metadata.json` from `logs/<id>/<run-id>/` into the run directory. For failure, keep the error, exit status and attempt/outcome note; do not create a fake result. Keep bulk logs/data ignored. If a conclusion depends on a curve, markout or diagnostic, preserve the compact supporting evidence too. Explorer diagnostics require a separate run without `--no-logs`.
-5. Measure the baseline on identical data/settings and link its run ID. Existing evidence may be reused only if its hashes, source and settings establish an exact match. Report the candidate/baseline PnL and delta, penalty, fills/volume, inventory and runtime; add prediction metrics for a predictive model. Record all sweep outcomes, not just the winner. A synthetic smoke run checks integration only.
-
-Complete the report's three required sections: **(1) hypothesis**, written before seeing results, with a baseline and falsifiable success criterion; **(2) what works and how**, including parameters, execution/risk behavior, reusable parts and failure modes; **(3) results after running**, with evidence and a decision. Keep intended mechanisms, observed measurements and proposed explanations distinct. Until measured, write `not run`; papers or another simulator do not substitute for this run. A positive local PnL is development evidence; the `pnl_se` field does not establish significance, and public validation is not private competition scoring. Follow the 30-minute checkpoint rule in `AGENTS.md` even when the run fails or the method does not improve.
-
-## Decide and bring the record back to main
-
-Compare against the criterion written before the run. Choose `archive` for failed or inconclusive attempts and describe reusable findings. Choose `promote` only for a demonstrated contribution on appropriate round data. If only sample/development evidence exists, record that limit rather than claiming robustness.
-
-For promotion, copy/integrate the implementation into `strategies/<name>.py` on this experiment branch. If it is byte-identical to the tested snapshot, verify the hashes; otherwise validate the changed artifact again. Link its source/run and limitations in the report and strategy index. Do not delete useful alternatives solely for one round's outcome.
-
-For **every** completed experiment, update the index with report, parent/baseline, branch, local code/evidence links, measured result and decision; stage only owned paths and commit. In the main worktree, merge the experiment with `git merge --no-ff experiments/<id>` and a Conventional Commit message, preserving all commits. Resolve concurrent index additions by keeping all rows. Keep the branch and archived snapshots. Verify from `main` that all strategies and experiment directories are indexed and that the source/evidence links resolve. An unfinished/blocked attempt retains its registration and checkpoint; do not manufacture a completed decision.
-
-This makes all attempts readable and testable from `main`, while only demonstrated contributions enter the active strategy directory. Research setup does not authorize a dashboard submission, final selection, or automatic publication of branches; follow the current user task for those actions.
-
-## Keep generated views current
-
-Campaign phase state has one owner in the existing `research/<campaign>/runtime.json`; runner records own run status and metrics. After state changes or integration, run `python experiment.py catalog --write` before committing. `catalog --check` in CI rejects stale generated views. Do not create `index-row.md` or hand-edit generated blocks. Keep interpretation and decisions in report prose, with evidence links. Missing worker evidence is shown as awaiting integration rather than as an available completed result.
+- Train only, expanding walk-forward by default; never open validation/test from research. Rounds 1–2 are historical.
+- Causal features, prefix-only fitting, purged labels at fold boundaries; reconstruct book state from the tape prefix.
+- Attribution (member, exact model ID, reasoning effort) is recorded automatically; check the `attribution:` line on stderr, pass `--member/--model/--effort` if wrong, never guess the effort.
+- Never relax comparability checks to reuse an incompatible score; re-measure the baseline instead (`try` does).
+- Do not edit runner records, `runtime.json` status by hand beyond its owner campaign, or generated catalog blocks. Leave other sessions' uncommitted files alone.
+- External artifacts, learned-model fit recipes (`--fit …`), rolling/purged diagnostics and legacy replays use the lower-level `experiment.py run` workflow: [WORKFLOW.cs.md](../../experiments/WORKFLOW.cs.md), [TRAINING.cs.md](../../experiments/TRAINING.cs.md).

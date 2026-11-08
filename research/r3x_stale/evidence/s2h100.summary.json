@@ -1,0 +1,24 @@
+{
+ "name": "s2h100",
+ "train": 338555.56,
+ "d_train": -2683.0,
+ "d_h1": -1773.0,
+ "d_h2": -910.0,
+ "val": 108266.0,
+ "d_val": 4774.0,
+ "wf": 219649.56,
+ "d_wf": -1368.0,
+ "folds_won": 1,
+ "folds": [
+  27463.53,
+  44600.0,
+  73977.0,
+  27996.03,
+  45613.0
+ ],
+ "t60": 0.4270516122437769,
+ "penalty_train_val": 865.4400000000002,
+ "verdict": "FAIL",
+ "sha256": "23b7b7e498d5fab78325328e744a976f02ed2f0bc474f7b43cf9638ca439e923",
+ "cand": "/home/dev/.t3/worktrees/qminers-templated/t3-450ebcea/research/r3x_stale/s2h100.py"
+}
