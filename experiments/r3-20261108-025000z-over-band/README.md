@@ -66,6 +66,11 @@ C003 na train zaznamená 167 138 callbacků, kdy forecast chce take. U 165 026 z
 
 Po deduplikaci na epizody (první blokace za 200 ms, n = 3 171) je čistý výsledek `X·edge − 10·(h+5)` kladný u **0–2 % epizod** pro X ∈ {100, 200, 500} a h od 5 ms do 1 s. Průměr je vždy záporný, od −200 do −9 980. Forecast, který C003 má, dává za 200 ms edge kolem +0,5 ticku na lot. Aby se 200 ms nad pásmem vyplatilo, potřebuje 200 lotů edge ~10 ticků na lot. **Over-band řízený forecastem je aritmeticky mrtvý.** Zaplatit se může jen událost s edge řádu desítek ticků na lot, například skrytý insert před skokem (+46/lot), pokud ji jde vidět s vysokou přesností.
 
+### Konzultace s `gpt-6-astra` (codex, effort medium)
+
+- **Kolo 1:** Astra navrhla 7 scénářů: pokračování po viditelném hlubokém insertu (a7), sweep přes stale touch s velkou velikostí a držením ≤ 50 ms (a8), pasivní výstup nebo odklad unwindu (#3, #6) a terminální likvidaci (#7). Pasivní výstup nemá co ušetřit, protože C003 dělá jen ~4 unwindy za 15 min a za hodinu platí penalizaci 889. Terminál jsme vynechali: konec foldu strategie nezná a markout na konci sweepuje hloubku.
+- **Kolo 2**, s naměřeným breakevenem: „Žádný over-band scénář s edge ≥ 10 ticků na lot do 100 ms není těmito daty podložen.“ Skutečným omezením je samotné pásmo. Hodnotu, po které over-band šel, lze hledat jen v alokaci rozsahu [−100, 100]: rezerva pro silné signály (běžný strop 60–80, odemknout při |f| ≥ 2–3), progresivní práh outward takes `a + b(|q|/100)^p`, cílový inventář podle síly forecastu a uvolnění inventáře při slábnutí nebo stárnutí signálu. Podobné páky zkoušel sprint (bet D, lane X, [inventory-release](../r3-20261108-012300z-inventory-release/README.md)) a všechny ztrácely, protože držení ±100 vydělává. Rezerva s odemčením a progresivní práh zatím nebyly přesně testované.
+
 ### Průběžné pokusy
 
 | UTC / run / commit | Člen / model / effort | Co jsme zkusili | Výsledek |
