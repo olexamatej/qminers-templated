@@ -1,0 +1,23 @@
+{
+  "selection": "User selected three best distinct frozen strategies by Round 2 full-tape PnL; before any Round 3 strategy measurement. Exclude hindsight/oracle references and unretained grid points.",
+  "models": [
+    {
+      "name": "regime-ifj-joint6",
+      "source": "experiments/r2-20261107-211600z-regime-switch/final/regime_ifj_joint6.py",
+      "sha256": "1d9c33c2a5b30aadfb3c16cf7286706fa8ad68f1566db360999a097df3dbb780",
+      "round2_full_pnl": 495302.83
+    },
+    {
+      "name": "ifj-filltox",
+      "source": "experiments/r2-20261107-222600z-leaderboard-top100/top10/01-3a265a5f4b7447d387d4ef13bdf690d4.py",
+      "sha256": "35e702462dae1b4ca5f52989d7bc57187239e26b35c2a9faa8bd5c1d265862b1",
+      "round2_full_pnl": 494288.05
+    },
+    {
+      "name": "regime-ifj-joint5",
+      "source": "experiments/r2-20261107-211600z-regime-switch/final/regime_ifj_joint5.py",
+      "sha256": "0ab937dde5557f2e2b65fb78608fcbda6aee7e6fbc9841266aaed54bece3b08e",
+      "round2_full_pnl": 493117.83
+    }
+  ]
+}
