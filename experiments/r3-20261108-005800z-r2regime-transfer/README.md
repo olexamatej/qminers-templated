@@ -1,5 +1,28 @@
 # r3-20261108-005800z-r2regime-transfer
 
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Kdo / model / reasoning effort: Dominik Huml · claude-opus-5-5 · high.
+
+Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
+
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL celkem (Σ u foldů) | Vzorkovaný propad | Pokuta | Protokol / fit / plán | Skórovaný čas / účty | PnL průměr na fold | PnL / min | Full-tape PnL | PnL jednotlivých foldů |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | ---: | ---: | --- | --- |
+| [20261108T005746756268Z-dd4836e23554](../runs/20261108T005746756268Z-dd4836e23554/outcome.json) | r3-20261108-005800z-r2regime-transfer-C001 | Dominik Huml · claude-opus-5-5 · high | 1021586b / train | Selhalo | — | — | — | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 0/5 folds; unknown duration; seconds unknown; flat-cold-start-market-history-eof-drain-v1; WARNING: missing or incomplete folds | — | — | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | pending — hodnocení není dokončené |
+| [20261108T005753577807Z-54b02ed91e21](../runs/20261108T005753577807Z-54b02ed91e21/outcome.json) | r3-20261108-005800z-r2regime-transfer-C001 | Dominik Huml · claude-opus-5-5 · high | 1021586b / train | Dokončeno | 206293 | 9800 | 400 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 41258.6 | 5501.15 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 27186.0; F2: 41313.0; F3: 65228.0; F4: 27595.0; F5: 44971.0 |
+| [20261108T010012657393Z-b7a8413552ad](../runs/20261108T010012657393Z-b7a8413552ad/outcome.json) | r3-20261108-005800z-r2regime-transfer-C003 | Dominik Huml · claude-opus-5-5 · high | 1021586b / train | Dokončeno | 217012 | 9624 | 350 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 43402.4 | 5786.99 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 27010.0; F2: 41347.0; F3: 71905.0; F4: 29355.0; F5: 47395.0 |
+| [20261108T010012750580Z-022af35ea69a](../runs/20261108T010012750580Z-022af35ea69a/outcome.json) | r3-20261108-005800z-r2regime-transfer-C002 | Dominik Huml · claude-opus-5-5 · high | 1021586b / train | Dokončeno | 215759 | 9624 | 350 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 43151.8 | 5753.58 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 29367.0; F2: 41698.0; F3: 69947.0; F4: 30001.0; F5: 44746.0 |
+| [20261108T010055544009Z-4c0bf6e76e2b](../runs/20261108T010055544009Z-4c0bf6e76e2b/outcome.json) | r3-20261108-005800z-r2regime-transfer-C001 | Dominik Huml · claude-opus-5-5 · high | 1021586b / train | Dokončeno | 194266 | 9591 | 360.47 | expanding-walk-forward-v1 / fit=hb25-ols-v1 / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 38853.1 | 5180.42 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 26332.53; F2: 33875.0; F3: 66271.0; F4: 25970.0; F5: 41817.0 |
+| [20261108T010055546177Z-700a760cbf5e](../runs/20261108T010055546177Z-700a760cbf5e/outcome.json) | r3-20261108-005800z-r2regime-transfer-C003 | Dominik Huml · claude-opus-5-5 · high | 1021586b / train | Dokončeno | 194340 | 9421 | 410.47 | expanding-walk-forward-v1 / fit=hb25-ols-v1 / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 38867.9 | 5182.39 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 27601.53; F2: 34859.0; F3: 65071.0; F4: 26417.0; F5: 40391.0 |
+| [20261108T010247998253Z-36d494c4b062](../runs/20261108T010247998253Z-36d494c4b062/outcome.json) | r3-20261108-005800z-r2regime-transfer-C004 | Dominik Huml · claude-opus-5-5 · high | 1021586b / train | Dokončeno | 208133 | 9800 | 400 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 41626.6 | 5550.22 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 25967.0; F2: 41020.0; F3: 66873.0; F4: 29227.0; F5: 45046.0 |
+| [20261108T010409476628Z-7e63ab1671eb](../runs/20261108T010409476628Z-7e63ab1671eb/outcome.json) | r3-20261108-005800z-r2regime-transfer-C005 | Dominik Huml · claude-opus-5-5 · high | 1021586b / train | Dokončeno | 215315 | 9624 | 300 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 43063 | 5741.74 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 26400.0; F2: 41075.0; F3: 71505.0; F4: 29836.0; F5: 46499.0 |
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. PnL celkem je součet foldů, nikoli jejich průměr. PnL/min je popisná normalizace, nikoli extrapolace na celou pásku. Stejný plán sám nestačí: srovnatelnost zdrojů, prostředí a nastavení ověřuje `experiment.py compare`. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
+
 Who: Dominik Huml / claude-opus-5-5 / high.
 
 ## Hypothesis
@@ -31,3 +54,19 @@ python experiment.py run --config experiments/configs/r3-20261108-005800z-r2regi
 python experiment.py run --config experiments/configs/r3-20261108-005800z-r2regime-transfer-C001.json --fit fixed --folds 5 --initial-train-fraction 0.375 --training-method expanding --model-available-us 0
 python experiment.py focus --baseline 20261108T004901115046Z-62e7e4d6021b --min-gain-pct 2.0 --min-gain 0.0 --min-wins 3
 ```
+
+## Výsledky sprintu (2026-11-08, Dominik Huml · claude-opus-5-5 high lead, gpt-6.1-sol high workers)
+
+R3 train, 5 expanding foldů, fit fixed. Kompletní tabulky všech pokusů včetně neúspěchů: [sprint/README.md](../../sprint/README.md).
+
+| Kandidát | Mechanismus | WF Σ | Verdikt |
+|---|---|---:|---|
+| baseline (joint6, run 62e7e4d6021b) | Matyasův R2 regime-IFJ | 165 590 | reference |
+| C001 r2-regime | volatilní stav s takes | 206 293 | +24.6 %, 5/5 foldů |
+| **C003** insert-price FV (w 0.5, filtr) | FV z cen nových orderů ve volatilních takes + pasivní skew/pull | **217 012** | **incumbent**, +5.2 % vs C001, 4/5 |
+| C002 FV bez filtru | — | 215 759 | plato potvrzuje C003 |
+| C004 pasivní guard | touch-only + předzvěst skoku | 208 133 | NE (+0.9 %) |
+| C005 C003 + guard | — | 215 315 | NE, nesčítá se |
+| HB25 refit per fold | — | 194 266 / 194 340 | NE |
+
+Uzavřeno bez zisku: follow trigger (−10k…−40k), rekalibrace režimu, rozšíření FV. C003 je v `strategies/hybrid_mm_r3_regime_fv.py` a `strategies/active.json`.
