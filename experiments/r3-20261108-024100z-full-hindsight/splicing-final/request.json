@@ -1,0 +1,43 @@
+{
+  "command": [
+    "experiments/r3-20261108-024100z-full-hindsight/splice.py",
+    "--data",
+    "/home/lufy/hackathons/qminers/qminers-templated/data/snapshots/1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15.csv",
+    "--label",
+    "splicing-final",
+    "--seconds",
+    "30",
+    "60",
+    "120",
+    "300",
+    "--references",
+    "experiments/r3-20261108-024100z-full-hindsight/initial/band-100-p1/strategy.py",
+    "experiments/r3-20261108-024100z-full-hindsight/initial/band-1000-p2/strategy.py",
+    "experiments/r3-20261108-024100z-full-hindsight/conditional-1/band-1000-p1/strategy.py",
+    "experiments/r3-20261108-024100z-full-hindsight/conditional-1/band-1000-p1.25/strategy.py",
+    "experiments/r3-20261108-024100z-full-hindsight/conditional-2/band-1000-p1.5/strategy.py",
+    "experiments/r3-20261108-024100z-full-hindsight/conditional-3/band-1000-p1.25/strategy.py"
+  ],
+  "config": {
+    "order_accept_delay_ms": 5,
+    "public_depth": 20,
+    "max_position": 100,
+    "max_potential_position": 1000,
+    "position_breach_penalty_per_second": 10000
+  },
+  "data_sha256": "1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15",
+  "script_sha256": "c4248bc78c1f8e02788541af7c0f48717d8fb69a47a8d1ebd974d59990e78dc1",
+  "references": {
+    "experiments/r3-20261108-024100z-full-hindsight/initial/band-100-p1/strategy.py": "e2b846d3295009c5776cf194ce9547b29ff0d8c7fc77246a679d9e34a707fd51",
+    "experiments/r3-20261108-024100z-full-hindsight/initial/band-1000-p2/strategy.py": "1ac79c38f652dc816f69a358da52728d94196f0db264463b9bc7fdbe608b13cb",
+    "experiments/r3-20261108-024100z-full-hindsight/conditional-1/band-1000-p1/strategy.py": "d36c0b265e7919a3efae6e6f50c64283b93a43dc9a1a1d8c9579272a07b10b41",
+    "experiments/r3-20261108-024100z-full-hindsight/conditional-1/band-1000-p1.25/strategy.py": "000036144b8d1a03fb54546ec82ced4987b30b45b00fcbc980f4f624338e6239",
+    "experiments/r3-20261108-024100z-full-hindsight/conditional-2/band-1000-p1.5/strategy.py": "d2c69bd8520496b1a89bf37f92b66f92f607a94babeeb32e8fd88042b528010c",
+    "experiments/r3-20261108-024100z-full-hindsight/conditional-3/band-1000-p1.25/strategy.py": "05a28694138db41cd2dd3845444ec0f9a89b044a433f98a85b696c5032d24a94"
+  },
+  "attribution": {
+    "member": "LufyCZ",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "high"
+  }
+}
