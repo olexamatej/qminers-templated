@@ -1,0 +1,70 @@
+{
+  "protocol": "continuous-full-tape-fixed-weights-v1",
+  "started_at": "2026-11-08T06:11:49.104245+00:00",
+  "completed_at": "2026-11-08T06:14:06.329917+00:00",
+  "source_commit": "629642d364cb224a35e7a714836fcf19cf33b06c",
+  "strategy": {
+    "path": "strategies/baseline.py",
+    "sha256": "9a02addf106f326a2a93847ad778714fa33e34aece0450bbef4ce80b76a0233f"
+  },
+  "dataset": {
+    "path": "data/round4_public.csv.gz",
+    "compressed_sha256": "a5417c3cffb0d102c5f04b916dce4197ef395901424ab76f7f7a9599f52e2a11",
+    "csv_sha256": "61c0b6d149e5e50806f1b09ba17fa69ac3e5d8d2cf884d6f11ce17b833af8a56",
+    "events": 2398520,
+    "first_time_s": "0.005934",
+    "last_time_s": "5999.999361",
+    "scope": "entire-public-dataset-is-train"
+  },
+  "replay": {
+    "accounts": 1,
+    "runs": 1,
+    "refit": false,
+    "splits": false,
+    "logs": false,
+    "python": "3.13.15",
+    "backend": "simulator.simulator.ExchangeSimulator",
+    "command": [
+      "uv",
+      "run",
+      "python",
+      "evaluate.py",
+      "strategies/baseline.py",
+      "data/round4_public.csv",
+      "--output",
+      "logs/baseline-round4"
+    ],
+    "wall_seconds": 137.16772579599638,
+    "cpu_seconds": 137.120586,
+    "latency_seconds": 0.005,
+    "max_position": 100,
+    "max_potential_position": 1000,
+    "position_breach_penalty_per_second": 10000.0
+  },
+  "attribution": {
+    "member": "Dominik Huml",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "high"
+  },
+  "metrics": {
+    "fills": 7193,
+    "traded_volume": 873136,
+    "inventory": 100,
+    "cash": 141539.0,
+    "mark_price": 9554.0,
+    "breach_penalty": 695.2800000000001,
+    "pnl": 1096243.72,
+    "pnl_se": 45003.3185872266,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 100
+  },
+  "checks": {
+    "exit_code": 0,
+    "unchanged_inputs": true,
+    "pnl_identity": true,
+    "final_curve_matches_result": true,
+    "curve_reaches_last_market_event": true
+  }
+}

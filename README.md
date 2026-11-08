@@ -39,10 +39,22 @@ the user-supplied Arena submission `78cf565f-352f-466a-9715-01c66cca3fde`
 (evaluated submission `8bd0e136-a8b3-4030-abc6-a9d9ddf3a98b`). It includes the
 jump rider and keeps all supplied coefficients and settings unchanged.
 
+**All Round 4 public data is TRAIN:** every row is available for analysis,
+fitting, tuning and evaluation. There is no validation/test partition, holdout,
+walk-forward plan or time cutoff. Historical Round 2/3 split conventions do not
+apply to Round 4.
+
 ```bash
 gzip -dk data/round4_public.csv.gz
 uv run python evaluate.py strategies/baseline.py data/round4_public.csv
 ```
+
+The [full-dataset baseline result](results/baseline-round4.json) processes all
+**2,398,520 events** (0.005934–5999.999361 seconds) in one continuous account with
+the supplied weights: **PnL 1,096,243.72**, penalty **695.28**, **7,193 filled
+orders**, **873,136 lots**, final inventory **+100**. This is one local replay
+over the entire TRAIN dataset. The record contains source/data hashes, exchange
+settings and completion checks; it is not an organizer submission.
 
 A strategy is one `.py` file defining one subclass of `BaseStrategy` (with several, the alphabetically first is used), constructible with no arguments:
 
