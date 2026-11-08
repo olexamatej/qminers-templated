@@ -46,7 +46,42 @@ Supplementary analysis, fixed before measurement: pressure entry drift after 5ms
 
 ## 3. Results after running
 
-Not run. Decision: pending. Preserve every run and failed attempt; fill this section after measurement. No submission or automatic promotion.
+Decision: **archive this policy family after the fixed screen**. The tool produced actionable evidence, but the policy's +0.812% gain falls below the registered 2% minimum. No thresholds were changed, no further variants were run, and nothing was promoted or submitted.
+
+### Policy results
+
+These are sums of five fresh-account scored windows (37.5 minutes), not a continuous full-tape PnL. `experiment.py compare` accepted all four comparisons against the new matched parent. [Machine decision](decision.json), [run IDs](run_index.json), [disabled stream parity](disabled_parity.json).
+
+| Policy | Net PnL | Delta | Wins vs parent | Penalty | Max sampled fold DD | Filled lots | Runtime s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [parent](../runs/20261108T004538745514Z-085af8d52af4/outcome.json) | 165590 | +0 | 0/5 | 500 | 6598 | 431012 | 21.57 |
+| [disabled](../runs/20261108T004539301557Z-50f90d6521a3/outcome.json) | 165590 | +0 | 0/5 | 500 | 6598 | 431012 | 21.32 |
+| [lifecycle](../runs/20261108T004710779212Z-1779a2c3ec4e/outcome.json) | 166935 | +1345 | 5/5 | 500 | 6398 | 426728 | 24.39 |
+| [instant](../runs/20261108T004711333866Z-6bea83b82d04/outcome.json) | 166634 | +1044 | 5/5 | 500 | 6598 | 427062 | 24.10 |
+| [reversed](../runs/20261108T004747029680Z-c5b167a5a132/outcome.json) | 163879 | -1711 | 2/5 | 300 | 6733 | 406240 | 21.53 |
+
+Lifecycle paired deltas: **+319, +331, +118, +153, +424**. Its +1,345 gain (+0.812%) occurs in all five folds, with equal 500 penalty and sampled drawdown falling from 6,598 to 6,398. The instantaneous rule gains +1,044; retaining lifecycle state contributes another +301 in aggregate, of which +200 occurs in the final fold. Reversed direction loses 1,711 overall, despite lower penalty. This supports the chosen direction in this development test, without establishing independent robustness or an optimal exit.
+
+The disabled control reproduces every fold's complete metric dictionary, PnL curve hash, ordered action digest and ordered private-event digest. The bounded port matches all **1,439,836** market-only reference observations, **32,334** causal transitions and **16,167** entries ([parity](parity.json)); this is a correctness result, not a prediction result. Synthetic checks cover guard/warmup, hysteresis, timeout, gaps, cooldown, reducing capacity, queue retention, all constructor modes and activation-time ties.
+
+### Signal and execution-cost diagnostic
+
+[Analysis manifest](analysis/manifest.json), [result](analysis/result.json), [fold summaries](analysis/summary.csv), [matched folds](analysis/matched_folds.csv), [sample labels](analysis/samples.csv.gz), [matched cases](analysis/matched_cases.csv.gz).
+
+There are **10,108** pressure entries in the five scored windows; **10,093** mature labels, **13** gap/invalid censors and **2** fold-boundary censors. **9,487** valid entries have a matched neutral comparison; unmatched cases remain visible rather than being silently dropped.
+
+After 5ms latency, the next 100ms directional midpoint move averages **+0.1611 ticks**. Mean matched excess drift is **+0.1436 ticks**, positive in every fold (0.0710, 0.1102, 0.2412, 0.0986, 0.1868). But the one-lot touch crossing proxy averages **−1.1562 ticks**. The useful separation is observable direction versus an executable-cost hurdle: this rule does not justify a naive 100ms taker.
+
+Endpoints use the last book strictly before entry+5ms and entry+105ms, matching pending-user-actions-before-market-row ordering. The proxy submits no orders and ignores their impact; actual policy PnL above is the execution test. Neutral matches reuse a small number of controls and do not remove every confounder; labels and windows overlap. No IID confidence or causal-effect claim is made.
+
+### What this establishes and what it does not
+
+The toolbox made a condition/action/termination claim reproducible, exposed why naive taking fails a spread-cost check, and enabled a small positive quote-cap test with two falsifying controls. The tested lifecycle is a candidate mechanism retained here, not a new active strategy. Its screen failed, so the family stops. “Optimal” thresholds and termination, transfer to a later round/private tape, significance and untouched confirmation remain unproved. Our own fills can alter future matching and the public flow seen by the live recorder; the market-only diagnostic is not a substitute for the strategy replay.
+
+### Reproduce
+
+Use `check_pressure.py <feature-pack>` for full-stream port parity; run each registered config from `run_index.json` with `python experiment.py run --config <config> --fit fixed --model-available-us 1 --observe-execution` (five expanding folds and 0.375 initial fraction are defaults). `analyse.py <feature-pack> <new-output-dir>` uses the frozen plan and creates the supplementary labels. Existing outputs and runner records must not be overwritten. Sources and captured engine/settings/environment are in each linked central run's `request.json` and `source/`.
+
 
 ### Progress
 
@@ -55,3 +90,7 @@ Not run. Decision: pending. Preserve every run and failed attempt; fill this sec
 | 2026-11-08 00:38 UTC | LufyCZ / gpt-6.1-sol / xhigh | Registered fixed budget and controls; inspected prior failure reports | Not run |
 
 Preflight notes: the initial full worktree exhausted disk before checks or measurement; sparse checkout recovered space without changing original data. The first four registered augmented configs remain unrun: the loader requires explicit optional constructor parameters, corrected before measurement; their replacement IDs end in `-v2`. No outcome-informed change.
+
+| 2026-11-08 00:49 UTC | LufyCZ / gpt-6.1-sol / xhigh | Completed five policies and fixed diagnostic; failed predeclared gain screen | Archive; +0.812% lifecycle, no parameter search or promotion |
+
+Operational failures retained centrally: first baseline/disabled attempts failed before any fold because sparse checkout removed their ignored dataset symlink. The link was restored and identical candidates retried; see `failed_attempts` in run_index.json. No partial economic outcome informed a change. The endpoint self-check initially used runpy without the helper directory on sys.path; it passed with the documented direct-script environment before analysis.

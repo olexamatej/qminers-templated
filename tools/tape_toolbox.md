@@ -144,3 +144,16 @@ the native-only parity test skipped there. A full Round 3 train build produced
 rules produced 19,801 lifecycle episodes. Outputs are under
 `data/tape_toolbox/round3-train-v1` and `data/tape_toolbox/round3-patterns-v1`.
 Real-data future labels and strategy performance were not measured.
+
+
+## Worked strategy test
+
+The [registered pressure-lifecycle test](../experiments/r3-20261108-003623z-pressure-lifecycle/README.md)
+uses the shipped buy/sell rules unchanged and evaluates five policies on the same
+Round 3 train expanding folds. Pressure had +0.161 ticks of directional drift
+after latency, while the one-lot 100ms crossing proxy was −1.156 ticks. Capping
+new opening quotes gained 1,345 PnL (+0.812%) in five of five folds; instantaneous
+and reversed-direction controls gained 1,044 and lost 1,711 respectively. The
+lifecycle failed its predeclared 2% screen and was archived without tuning or
+promotion. This is a worked test of information, action and termination, with
+limited positive development evidence; it does not establish an optimal policy.

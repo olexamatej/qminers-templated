@@ -1,0 +1,108 @@
+{
+  "decision": "archive",
+  "screen_passed": false,
+  "criterion": ">=2% gain, >=3/5 wins, no penalty/drawdown increase, disabled parity, beat both ablations",
+  "reason": "Observed gain 0.812% is below the predeclared 2% floor; no grid or promotion.",
+  "rows": [
+    {
+      "role": "parent",
+      "run": "20261108T004538745514Z-085af8d52af4",
+      "pnl": 165590.0,
+      "delta": 0.0,
+      "gain_pct": 0.0,
+      "paired_deltas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "penalty": 500.0,
+      "sampled_drawdown": 6598.0,
+      "fills": 3873,
+      "lots": 431012,
+      "runtime_seconds": 21.572250726632774
+    },
+    {
+      "role": "disabled",
+      "run": "20261108T004539301557Z-50f90d6521a3",
+      "pnl": 165590.0,
+      "delta": 0.0,
+      "gain_pct": 0.0,
+      "paired_deltas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "penalty": 500.0,
+      "sampled_drawdown": 6598.0,
+      "fills": 3873,
+      "lots": 431012,
+      "runtime_seconds": 21.32032749336213
+    },
+    {
+      "role": "lifecycle",
+      "run": "20261108T004710779212Z-1779a2c3ec4e",
+      "pnl": 166935.0,
+      "delta": 1345.0,
+      "gain_pct": 0.8122471163717616,
+      "paired_deltas": [
+        319.0,
+        331.0,
+        118.0,
+        153.0,
+        424.0
+      ],
+      "wins": 5,
+      "penalty": 500.0,
+      "sampled_drawdown": 6398.0,
+      "fills": 3938,
+      "lots": 426728,
+      "runtime_seconds": 24.38847611565143
+    },
+    {
+      "role": "instant",
+      "run": "20261108T004711333866Z-6bea83b82d04",
+      "pnl": 166634.0,
+      "delta": 1044.0,
+      "gain_pct": 0.6304728546409807,
+      "paired_deltas": [
+        319.0,
+        295.0,
+        68.0,
+        138.0,
+        224.0
+      ],
+      "wins": 5,
+      "penalty": 500.0,
+      "sampled_drawdown": 6598.0,
+      "fills": 3924,
+      "lots": 427062,
+      "runtime_seconds": 24.095074481330812
+    },
+    {
+      "role": "reversed",
+      "run": "20261108T004747029680Z-c5b167a5a132",
+      "pnl": 163879.0,
+      "delta": -1711.0,
+      "gain_pct": -1.0332749562171628,
+      "paired_deltas": [
+        687.0,
+        -628.0,
+        373.0,
+        -1435.0,
+        -708.0
+      ],
+      "wins": 2,
+      "penalty": 300.0,
+      "sampled_drawdown": 6733.0,
+      "fills": 4047,
+      "lots": 406240,
+      "runtime_seconds": 21.531107580289245
+    }
+  ]
+}
