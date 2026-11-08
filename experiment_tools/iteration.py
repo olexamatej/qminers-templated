@@ -322,12 +322,14 @@ def idea(store, identifier, baseline, claim, mechanism, control, attribution, sc
         f'Proposed, not measured. Change one mechanism; control: {control}\n\n'
         f'Keep parent risk/execution settings unless they are the declared hypothesis. '
         f'Use causal features and prefix-only fitting; account/reset policy stays in the frozen plan.\n\n'
-        f'## Results\n\nNot run. Decision: pending. Draft is not registered. '
-        f'The copied source has no new behavior until edited.\n\n'
-        f'Register this report on main before measurement; develop on `experiments/{identifier}`. '
-        f'Publish hypothesis and both candidate drafts after implementing; preserve all attempts. '
-        f'Keep baseline.py unchanged. If evaluator identity changed, run this matched baseline and use '
-        f'its new run ID in focus; never relax comparison checks to reuse an incompatible score.\n\n'
+        f'## Results\n\nNot run. Decision: pending. The copied source has no new behavior until edited.\n\n'
+        f'Expose the mechanism in `strategy.py` as a constructor keyword whose default keeps the parent '
+        f'behavior, then measure everything in one step (publishes the hypothesis, registers variants, '
+        f'reuses the comparable baseline or measures `baseline.py`, writes `screens/<id>.md`):\n\n'
+        f'```bash\npython experiment.py try {identifier} --variant off --variant on:FLAG=1\n'
+        f'python experiment.py explain <variant-run> --baseline {baseline}\n```\n\n'
+        f'Keep baseline.py unchanged; never relax comparison checks to reuse an incompatible score. '
+        f'Record the decision here with links to the screen file. Manual equivalent:\n\n'
         f'```bash\n{baseline_command}\n{run_command}\n{focus_command}\n```\n')
     directory = store.base / identifier
     directory.mkdir(exist_ok=False)
@@ -340,7 +342,8 @@ def idea(store, identifier, baseline, claim, mechanism, control, attribution, sc
     return {'directory': str(directory), 'registered': False, 'baseline': baseline,
             'strategy_sha256': expected, 'baseline_command': baseline_command,
             'run_command': run_command, 'focus_command': focus_command,
-            'next': ['Register the report/catalog on main before measurement.',
-                     'Implement one mechanism and its disabled/control variant on the experiment branch.',
-                     'Publish hypothesis.json and candidate.json with the existing hypothesis/candidate commands.',
-                     'Use the shared remote runner for research; the command documents the required evaluation plan.']}
+            'next': [f'Edit experiments/{identifier}/strategy.py: one mechanism behind a constructor keyword, default off.',
+                     f'python experiment.py try {identifier} --variant off --variant on:FLAG=1 '
+                     '(publishes the hypothesis, registers, runs, compares, records).',
+                     f'python experiment.py explain <run> --baseline {baseline} for where the difference comes from.',
+                     'Write the decision in the README Results section; commit with tools/commit_paths.py.']}

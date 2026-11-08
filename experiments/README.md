@@ -225,7 +225,7 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [Round 2 regime-switch IFJ na Round 3](r3-20261108-020000z-regime-ifj-joint6-transfer/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padias · claude-sonnet-5-5 · high | 1 |
 | [Add stale-liquidity trades to C006](r3-20261108-021500z-c006-stale-overlay/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · high | 5 |
 | [Round 3 full-tape hindsight PnL optimization](r3-20261108-024100z-full-hindsight/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
-| [r3-20261108-030000z-tooling-parity](r3-20261108-030000z-tooling-parity/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [r3-20261108-024100z-tooling-parity](r3-20261108-024100z-tooling-parity/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · xhigh | 1 |
 | [provenance bridge](upload/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 1 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->

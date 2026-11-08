@@ -75,12 +75,12 @@ def scaffold(store, identifier, dataset_id, attribution, baseline=None):
                           'candidate.json': json_bytes(candidate.model_dump())}.items():
         publish(directory / name, content)
     return {'directory': str(directory), 'registered': False,
-            'next': ['Fill hypothesis.json and the report; no runs or registry records were created.',
-                     'Run python experiment.py catalog --write; commit report/index on main.',
-                     'Develop strategy on experiments/<id>; then publish hypothesis and candidate with --file.',
-                     'Default evaluation: python experiment.py run --config <published candidate JSON>.',
-                     'Five expanding folds stay inside train; --split explicitly requests a legacy replay.',
-                     'Changing code/params needs a new candidate; keep all attempts.']}
+            'next': ['Fill hypothesis.json (claim, rationale, success_criterion, based_on_runs=[<baseline run>]) '
+                     'and the report; nothing was registered or run.',
+                     f'Edit experiments/{identifier}/strategy.py; expose knobs as constructor keywords.',
+                     f'python experiment.py try {identifier} --variant <name>:KEY=VALUE ... '
+                     '(publishes, registers, runs five expanding folds inside train, compares, records).',
+                     'Prefer idea when an existing measured run is the parent: it copies the frozen source.']}
 
 
 def comparison_context(request, outcome):
