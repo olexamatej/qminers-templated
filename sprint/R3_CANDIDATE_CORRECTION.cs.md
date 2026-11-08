@@ -90,3 +90,15 @@ Interpretace přidány přes `experiment.py note` k C003 a C006.
 Ověření: L0, shoda konkrétních zdrojů + jediný skutečný train replay + lokální
 submission kontrola + `experiment.py catalog --check`. Výsledky katalogu i
 `git diff --check`: úspěch. `python -m unittest tests.test_experiment_catalog`: 12 testů OK. Bez push, merge nebo změny strategie.
+
+## Synchronizace s main po ověření
+
+Při začlenění čerstvého `origin/main` (`fa166347`) zachována novější strategie
+s volitelným `CLOSE_ONLY_IMPROVE=False`. Aktuální SHA-256 je
+`f8857abc3ec6c251e5265c7e742e66bcc6aa2555fc770550c526f5ff9f0f1b8d`.
+Výše uvedený jediný replay a statická evidence patří původnímu hashi `2fe9d821…`;
+novější soubor není bajtově shodný. Diff přidává volitelnou, standardně vypnutou
+alternativu; její existující disabled-control WF evidence je v
+[reducing-improvement](../experiments/r3-20261108-014000z-reducing-improvement/).
+Nový train replay nebyl spuštěn. Aktuální soubor znovu prošel lokální AST a loader
+kontrolou; výsledek `submission-check-current-main.json` ve verification adresáři.

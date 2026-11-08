@@ -1,0 +1,14 @@
+{
+  "artifacts": [],
+  "candidate": "r3-20261108-015600z-large-ioc-follow-p600late",
+  "dataset": "1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15",
+  "hypothesis_revision": "r3-20261108-015600z-large-ioc-follow-r1",
+  "params": {
+    "PUL_ON": 1,
+    "PUL_X": 600,
+    "PUL_HOLD_US": 1000000,
+    "PUL_DELAY_US": 5000000
+  },
+  "seed": 0,
+  "strategy": "experiments/r3-20261108-015600z-large-ioc-follow/strategy.py"
+}

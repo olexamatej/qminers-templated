@@ -1,0 +1,11 @@
+{
+  "attribution": {
+    "member": "LufyCZ",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "high"
+  },
+  "conclusion": "comment",
+  "created_utc": "2026-11-08T01:18:41.351405+00:00",
+  "run": "20261108T011526221891Z-25726a202727",
+  "text": "Matched parent for viewer checklist audit of C003 run 7a706947599c. Exact source and five PnL curve hashes reproduce original C001. Fixed-model availability recorded at 1 us because the current runner rejects zero; coefficients predate R3. Native five-fold train-only observation; no trading changes. Evidence: research/r3_viewer_checklist_20261108/README.md."
+}

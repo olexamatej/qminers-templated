@@ -1,0 +1,30 @@
+== window [1980.5, 1985.5) s
+  t=  1980.5  market bid/ask 10043/10044   inv A  -100   inv B  -100
+  t=  1981.0  market bid/ask 10043/10044   inv A  -100   inv B  -100
+  t=  1981.5  market bid/ask 10042/10045   inv A  -100   inv B  -100
+  t=  1982.0  market bid/ask 10042/10045   inv A   -88   inv B   -88
+  t=  1982.5  market bid/ask 10041/-1   inv A    60   inv B    81
+  t=  1983.0  market bid/ask 10042/10045   inv A   -52   inv B    81
+  t=  1983.5  market bid/ask 10041/10045   inv A   100   inv B    81
+  t=  1984.0  market bid/ask 10041/10045   inv A   -75   inv B    81
+  t=  1984.5  market bid/ask 10030/10032   inv A   100   inv B   100
+  t=  1985.0  market bid/ask 10030/10031   inv A   -39   inv B   -39
+  t=  1985.5  market bid/ask 10027/10029   inv A  -100   inv B  -100
+first divergence of order submissions in the fold:
+  A: {'t': 1865.930836, 'side': 'B', 'price': 10089, 'qty': 2, 'type': 'limit', 'mb': 10088, 'ma': 10091}
+  B: {'t': 1865.944933, 'side': 'B', 'price': 10090, 'qty': 2, 'type': 'limit', 'mb': 10090, 'ma': 10091}
+A: in-front quotes sent in window: 35 [{'t': 1981.401, 'side': 'B', 'price': 10043, 'qty': 200, 'mb': 10042, 'ma': 10045}, {'t': 1981.4226, 'side': 'B', 'price': 10043, 'qty': 200, 'mb': 10042, 'ma': 10045}, {'t': 1981.7818, 'side': 'A', 'price': 10044, 'qty': 12, 'mb': 10041, 'ma': 10045}, {'t': 1981.8769, 'side': 'B', 'price': 10041, 'qty': 188, 'mb': 10040, 'ma': 10045}, {'t': 1981.9555, 'side': 'B', 'price': 10042, 'qty': 188, 'mb': 10041, 'ma': 10045}, {'t': 1981.9788, 'side': 'A', 'price': 10044, 'qty': 12, 'mb': 10042, 'ma': 10045}]
+A: fills in window
+             lots       vwap     first      last
+role    sgn                                     
+passive -1    417  10044.000  1982.361  1983.900
+         1    535  10041.942  1981.782  1984.050
+take    -1    200  10029.695  1984.974  1985.071
+         1     82  10031.000  1984.287  1984.287
+B: in-front quotes sent in window: 3 [{'t': 1984.1033, 'side': 'A', 'price': 10031, 'qty': 200, 'mb': 10031, 'ma': 10032}, {'t': 1984.9685, 'side': 'A', 'price': 10030, 'qty': 200, 'mb': 10030, 'ma': 10031}, {'t': 1985.0664, 'side': 'A', 'price': 10029, 'qty': 61, 'mb': 10029, 'ma': 10030}]
+B: fills in window
+             lots       vwap     first      last
+role    sgn                                     
+passive -1     19  10045.000  1982.361  1982.361
+         1    219  10041.913  1981.782  1984.050
+take    -1    200  10029.695  1984.974  1985.071

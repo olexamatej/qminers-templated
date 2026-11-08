@@ -1,0 +1,89 @@
+{
+  "attribution_residual": 0.0,
+  "groups": {
+    "packet_exit_s1_normal": {
+      "cash": -292319.0,
+      "inventory": 29,
+      "markout_1s_lots": 861,
+      "markout_1s_per_lot": -0.7979094076655052,
+      "markout_1s_sum": -687.0,
+      "matches": 64,
+      "terminal_mark_pnl": 523.0,
+      "volume": 861
+    },
+    "packet_exit_s2_normal": {
+      "cash": 545680.0,
+      "inventory": -54,
+      "markout_1s_lots": 164,
+      "markout_1s_per_lot": 0.6737804878048781,
+      "markout_1s_sum": 110.5,
+      "matches": 17,
+      "terminal_mark_pnl": 388.0,
+      "volume": 164
+    },
+    "packet_exit_s3plus_normal": {
+      "cash": -700.0,
+      "inventory": 0,
+      "markout_1s_lots": 100,
+      "markout_1s_per_lot": 0.125,
+      "markout_1s_sum": 12.5,
+      "matches": 6,
+      "terminal_mark_pnl": -700.0,
+      "volume": 100
+    },
+    "stale_s1_normal": {
+      "cash": -1010729.0,
+      "inventory": 100,
+      "markout_1s_lots": 1025,
+      "markout_1s_per_lot": -0.22341463414634147,
+      "markout_1s_sum": -229.0,
+      "matches": 65,
+      "terminal_mark_pnl": -929.0,
+      "volume": 1050
+    },
+    "stale_s2_normal": {
+      "cash": 504625.0,
+      "inventory": -50,
+      "markout_1s_lots": 100,
+      "markout_1s_per_lot": 0.5,
+      "markout_1s_sum": 50.0,
+      "matches": 5,
+      "terminal_mark_pnl": -275.0,
+      "volume": 100
+    }
+  },
+  "max_pending_marks": 9,
+  "own_fill_events": 157,
+  "peak_rss_mib": 64.5390625,
+  "penalty_seconds": 0.0,
+  "requested_take_lots": 1150,
+  "runtime_seconds": 15.308347245678306,
+  "strategy_stats": {
+    "capacity_reserve": 0,
+    "hb_takes": 0,
+    "impj": 0,
+    "inv": 25,
+    "isolated": 1,
+    "open": 0,
+    "packet_completed": 45,
+    "packet_exits": 50,
+    "packet_open_cash": -252500.0,
+    "packet_open_inventory": 25,
+    "packet_realized_cash": -943.0,
+    "snipes": 0,
+    "stale_candidates": 1071,
+    "stale_capacity_waits": 0,
+    "stale_requested_lots": 1150,
+    "stale_submits": 46,
+    "takes": 46,
+    "typ_a": 1.29,
+    "typ_b": -1.297,
+    "unwinds": 0
+  },
+  "take_filled_orders": 46,
+  "take_order_fill_rate": 1.0,
+  "take_orders": 46,
+  "terminal_mid": 10098.5,
+  "terminal_sweep_cost": 12.5,
+  "unmarked_eof_lots": 25
+}

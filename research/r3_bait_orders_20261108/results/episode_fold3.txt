@@ -1,0 +1,29 @@
+== window [2614.0, 2619.0) s
+  t=  2614.0  market bid/ask 9862/9863   inv A  -100   inv B  -100
+  t=  2614.5  market bid/ask 9861/9864   inv A   -70   inv B  -100
+  t=  2615.0  market bid/ask 9861/9865   inv A   100   inv B  -100
+  t=  2615.5  market bid/ask 9861/9865   inv A   100   inv B  -100
+  t=  2616.0  market bid/ask 9861/9865   inv A   100   inv B  -100
+  t=  2616.5  market bid/ask 9861/9865   inv A   100   inv B  -100
+  t=  2617.0  market bid/ask 9861/9865   inv A   100   inv B  -100
+  t=  2617.5  market bid/ask 9771/9773   inv A    62   inv B  -100
+  t=  2618.0  market bid/ask 9768/9769   inv A   100   inv B   100
+  t=  2618.5  market bid/ask 9769/9770   inv A  -100   inv B  -100
+  t=  2619.0  market bid/ask 9769/9770   inv A  -100   inv B  -100
+first divergence of order submissions in the fold:
+  A: {'t': 2559.037188, 'side': 'A', 'price': 9868, 'qty': 200, 'type': 'limit', 'mb': 9866, 'ma': 9869}
+  B: {'t': 2559.037188, 'side': 'A', 'price': 9869, 'qty': 106, 'type': 'limit', 'mb': 9866, 'ma': 9869}
+A: in-front quotes sent in window: 26 [{'t': 2614.4647, 'side': 'B', 'price': 9862, 'qty': 200, 'mb': 9861, 'ma': 9864}, {'t': 2614.7184, 'side': 'A', 'price': 9864, 'qty': 165, 'mb': 9861, 'ma': 9865}, {'t': 2614.8859, 'side': 'B', 'price': 9862, 'qty': 76, 'mb': 9861, 'ma': 9865}, {'t': 2614.9893, 'side': 'A', 'price': 9864, 'qty': 124, 'mb': 9861, 'ma': 9865}, {'t': 2615.0501, 'side': 'A', 'price': 9864, 'qty': 200, 'mb': 9861, 'ma': 9865}, {'t': 2615.099, 'side': 'B', 'price': 9862, 'qty': 18, 'mb': 9861, 'ma': 9865}]
+A: fills in window
+             lots      vwap     first      last
+role    sgn                                    
+passive -1    259  9864.000  2614.796  2616.690
+         1    459  9862.000  2614.488  2616.944
+take    -1    438  9768.804  2617.236  2618.720
+         1    238  9770.000  2617.713  2618.504
+B: in-front quotes sent in window: 7 [{'t': 2617.708, 'side': 'B', 'price': 9770, 'qty': 200, 'mb': 9769, 'ma': 9770}, {'t': 2617.7706, 'side': 'B', 'price': 9770, 'qty': 142, 'mb': 9769, 'ma': 9770}, {'t': 2617.9219, 'side': 'B', 'price': 9770, 'qty': 31, 'mb': 9769, 'ma': 9770}, {'t': 2618.2857, 'side': 'A', 'price': 9768, 'qty': 200, 'mb': 9768, 'ma': 9769}, {'t': 2618.499, 'side': 'B', 'price': 9770, 'qty': 200, 'mb': 9769, 'ma': 9770}, {'t': 2618.6641, 'side': 'A', 'price': 9769, 'qty': 200, 'mb': 9769, 'ma': 9770}]
+B: fills in window
+          lots    vwap     first      last
+role sgn                                  
+take -1    400  9768.5  2618.291  2618.720
+      1    400  9770.0  2617.713  2618.504

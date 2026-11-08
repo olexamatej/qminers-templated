@@ -1,0 +1,321 @@
+{
+  "policies": {
+    "baseline": {
+      "run": "20261108T012728272972Z-854800f2c86f",
+      "metrics": {
+        "breach_penalty": 350.0,
+        "drawdown_sampled": 9624.0,
+        "fills": 2955,
+        "pnl": 217012.0,
+        "pnl_per_second": 96.44980709851914,
+        "traded_volume": 361516,
+        "worst_fold_pnl": 27010.0
+      },
+      "folds": [
+        27010.0,
+        41347.0,
+        71905.0,
+        29355.0,
+        47395.0
+      ],
+      "curves": [
+        "ed44007f0fcbfcad87a13a64edb4bce6d27baf6bde8f73ae431ed0ba1390aee7",
+        "ba2ac79b09cdcf2ebfe582973b12fff8daf427de0512b85957b41c93c79e7ba7",
+        "a15da24b3a25598055c65e366c3f5cdff2235dd6c11b93cb47aa5a92c96af2e3",
+        "78168eff41243ab620078fb6f0ce0b7be726c227a2b1afe3ff8bc9f8dc7112c8",
+        "55aabedbd8ea78de0e14cd31e7c95b75abd3758b85a6015bb7e4deaba4ca041f"
+      ],
+      "digests": [
+        [
+          "17f49f9311d1d7e11f82206257088bbf1f7972dfb7892fcfcb0aece77fecbaf7",
+          "87fb28a7f3e3dabd558fe2e0fbe9829b20f6a9ba85a7402235913705c254d10c"
+        ],
+        [
+          "8cfbf7966ce696cc279435c5f0db1540234227d4e5485817259814dcb3498a67",
+          "fb1f96ebf0a4ef6ac435028bb449243efb279435055408b454f3ac7ee9268c4b"
+        ],
+        [
+          "c64a98cca7a4db3ff5c63f00fa53935f13a3b94360e102f0b3478cad151d979b",
+          "879e4c34a8114c7e77fc3d2b18daec4f1fcdeb581a1a719ef604ab35d795440b"
+        ],
+        [
+          "a6acd5196d29a45e33351489188cabb1490c0dc62901a04a088084516cc6a891",
+          "669d36908b8fb578f988bda48ad7e80c8a4c2c2d024a8f1f7a7b83bcfa8ea756"
+        ],
+        [
+          "d010c8ba25e347c6c6483f265cac365427eef4a26d373910dd04834ffa9f2ca1",
+          "bb00f4e6a182e950db9dc702f0c9da9158f7f4a96867e787ab9f4c35afd24d92"
+        ]
+      ],
+      "roles": {
+        "maker": {
+          "lots": 176002,
+          "ticks": 0.2422586106976057,
+          "unmatured_lots": 559
+        },
+        "taker": {
+          "lots": 184667,
+          "ticks": 0.8746283851473192,
+          "unmatured_lots": 288
+        }
+      },
+      "inventory_ge100": 0.7443636400656372,
+      "inventory_ge80": 0.794134419389146,
+      "releases": 0,
+      "loss_minute": -6229.0,
+      "worst_minute": -6229.0,
+      "top5_share": 0.38267929884061713,
+      "terminal_inventory": [
+        -100,
+        26,
+        100,
+        100,
+        100
+      ]
+    },
+    "disabled": {
+      "run": "20261108T013617576743Z-762fcc579fa6",
+      "metrics": {
+        "breach_penalty": 350.0,
+        "drawdown_sampled": 9624.0,
+        "fills": 2955,
+        "pnl": 217012.0,
+        "pnl_per_second": 96.44980709851914,
+        "traded_volume": 361516,
+        "worst_fold_pnl": 27010.0
+      },
+      "folds": [
+        27010.0,
+        41347.0,
+        71905.0,
+        29355.0,
+        47395.0
+      ],
+      "curves": [
+        "ed44007f0fcbfcad87a13a64edb4bce6d27baf6bde8f73ae431ed0ba1390aee7",
+        "ba2ac79b09cdcf2ebfe582973b12fff8daf427de0512b85957b41c93c79e7ba7",
+        "a15da24b3a25598055c65e366c3f5cdff2235dd6c11b93cb47aa5a92c96af2e3",
+        "78168eff41243ab620078fb6f0ce0b7be726c227a2b1afe3ff8bc9f8dc7112c8",
+        "55aabedbd8ea78de0e14cd31e7c95b75abd3758b85a6015bb7e4deaba4ca041f"
+      ],
+      "digests": [
+        [
+          "17f49f9311d1d7e11f82206257088bbf1f7972dfb7892fcfcb0aece77fecbaf7",
+          "87fb28a7f3e3dabd558fe2e0fbe9829b20f6a9ba85a7402235913705c254d10c"
+        ],
+        [
+          "8cfbf7966ce696cc279435c5f0db1540234227d4e5485817259814dcb3498a67",
+          "fb1f96ebf0a4ef6ac435028bb449243efb279435055408b454f3ac7ee9268c4b"
+        ],
+        [
+          "c64a98cca7a4db3ff5c63f00fa53935f13a3b94360e102f0b3478cad151d979b",
+          "879e4c34a8114c7e77fc3d2b18daec4f1fcdeb581a1a719ef604ab35d795440b"
+        ],
+        [
+          "a6acd5196d29a45e33351489188cabb1490c0dc62901a04a088084516cc6a891",
+          "669d36908b8fb578f988bda48ad7e80c8a4c2c2d024a8f1f7a7b83bcfa8ea756"
+        ],
+        [
+          "d010c8ba25e347c6c6483f265cac365427eef4a26d373910dd04834ffa9f2ca1",
+          "bb00f4e6a182e950db9dc702f0c9da9158f7f4a96867e787ab9f4c35afd24d92"
+        ]
+      ],
+      "roles": {
+        "maker": {
+          "lots": 176002,
+          "ticks": 0.2422586106976057,
+          "unmatured_lots": 559
+        },
+        "taker": {
+          "lots": 184667,
+          "ticks": 0.8746283851473192,
+          "unmatured_lots": 288
+        }
+      },
+      "inventory_ge100": 0.7443636400656372,
+      "inventory_ge80": 0.794134419389146,
+      "releases": 0,
+      "loss_minute": -6229.0,
+      "worst_minute": -6229.0,
+      "top5_share": 0.38267929884061713,
+      "terminal_inventory": [
+        -100,
+        26,
+        100,
+        100,
+        100
+      ]
+    },
+    "supported": {
+      "run": "20261108T013620776627Z-e5e038d9383f",
+      "metrics": {
+        "breach_penalty": 350.0,
+        "drawdown_sampled": 6445.0,
+        "fills": 2904,
+        "pnl": 206814.0,
+        "pnl_per_second": 91.91736127621117,
+        "traded_volume": 357326,
+        "worst_fold_pnl": 17803.0
+      },
+      "folds": [
+        17803.0,
+        39698.0,
+        74607.0,
+        28704.0,
+        46002.0
+      ],
+      "curves": [
+        "554a74b74307cf5fee99155dec51829ef04b81b0ac6af7185ff6bb727218da36",
+        "ba56a024a8d10345b928d304ce84e89ac983b0ab2ee7c424360e49e9fb54c7e3",
+        "b425112c000b3531f408e0381707bc19ff8d65acb9b741744f49e0925572bd84",
+        "403b9c16305761f3cc65f1c6ef148f2863508d08aee7fdfe2058a2f8e05fd546",
+        "9abe6e081dbb5a45655e6f3863d22c1584d430725fa33210402fc0008d38f30d"
+      ],
+      "digests": [
+        [
+          "0412cd41602071306d670864de0f36352e71cf4f762cf38a6e86d0ef522da14e",
+          "60b78cd95975563c5c29a0dd2e6e394b350d0ef4fad1422695242080b2249280"
+        ],
+        [
+          "2c0aa76e8e612109eabc425274ac2b3c1c03019ca7aed969d0d76307ebc788a9",
+          "9e652d71087f24390a999fa80230be31c65162f25dbcbe6801069f930ede88f7"
+        ],
+        [
+          "31f8b1e2f9a9a0326bfb264470293b76b18d3647e8d47e2991bbeafb70614b81",
+          "6299ba832b1e53ca35a28b25919aa701dcbc5f6f8f800d700503ccd23517742f"
+        ],
+        [
+          "8e8fb1e403619029efc44a1fe558c9a896ec08c8ab30f6716164a8cfd6960ab9",
+          "4b3daeda2104de5e7d0dcf7245cbe53ccfb9b076292aec10bee8f43cdc4e43e7"
+        ],
+        [
+          "2e4d5253473c329f3ce59a1957f1123a45d0c3b5992fab53ad35fc43d9361769",
+          "c03c084c72c4f77afaf9326a71a263ef16b93a08605c23c9d5086f356546fe7c"
+        ]
+      ],
+      "roles": {
+        "maker": {
+          "lots": 172014,
+          "ticks": 0.12304231050960969,
+          "unmatured_lots": 559
+        },
+        "taker": {
+          "lots": 184465,
+          "ticks": 0.8759466565473125,
+          "unmatured_lots": 288
+        }
+      },
+      "inventory_ge100": 0.7448692971528,
+      "inventory_ge80": 0.7950154466030726,
+      "releases": 0,
+      "loss_minute": -3527.0,
+      "worst_minute": -3777.0,
+      "top5_share": 0.3954471167329098,
+      "terminal_inventory": [
+        -100,
+        26,
+        100,
+        100,
+        100
+      ],
+      "delta": [
+        -9207.0,
+        -1649.0,
+        2702.0,
+        -651.0,
+        -1393.0
+      ],
+      "pnl_ratio": 0.9530072069747295,
+      "dd_ratio": 0.6696799667497921,
+      "markout_floor_passed": false,
+      "economic_screen": false,
+      "risk_screen": false
+    },
+    "never": {
+      "run": "20261108T013623922287Z-47d3d0391175",
+      "metrics": {
+        "breach_penalty": 300.0,
+        "drawdown_sampled": 4638.0,
+        "fills": 2899,
+        "pnl": 228769.0,
+        "pnl_per_second": 101.67514202035429,
+        "traded_volume": 356278,
+        "worst_fold_pnl": 17555.0
+      },
+      "folds": [
+        17555.0,
+        39698.0,
+        89711.0,
+        28899.0,
+        52906.0
+      ],
+      "curves": [
+        "e0b158051d8468180b43e4000330883f113f78066c71a5038db27169492044c7",
+        "ba56a024a8d10345b928d304ce84e89ac983b0ab2ee7c424360e49e9fb54c7e3",
+        "852d64b25af81ef8c82af3feaaaede77040706aaa97db09d9e1ce679d8beb161",
+        "ee4811e31745036d1e6687300526f36bd4102b738a39fb08667ba94c7f63d8c6",
+        "9ef426b07cc9a966ecb3569514767fe7133ee901841a5646bfc370ca861949e8"
+      ],
+      "digests": [
+        [
+          "3685ba8a96971cf8c751d1eb2c51150c0076e8cba42b494099e9f3663f810667",
+          "d5be679ea606308a8df2c798b033c2815333e80aa4cbeda52546686a418db0ef"
+        ],
+        [
+          "71b2e10f525a8b04133cff7d598ccf1f15f3c511ab44cbd42dce60494371f3c9",
+          "a4aabc2a87131d6bd35b70f2ed0bc82d672615ba9c8a0f2e74d43f6b2d5688d6"
+        ],
+        [
+          "b0b516932492a19da66ca2d47bad92a8b59520414ca074f5671afb8462a540d2",
+          "18ace23ae0b551131773b5b6ce1dbd39ba4644089b574c4f0730c21fd399fc20"
+        ],
+        [
+          "2b0de8c06cbdde0961e0ba4e16ac9ac7c992d83e2d1e2207376fffebc54987df",
+          "16130a93329bccf1deac867980626d852d376f3c4cd84dd010b90782332c747b"
+        ],
+        [
+          "a149a07419f9dc9626f875822050fe9d3ea36405ccbae06ca48190201911aba1",
+          "9ef04d61de487aaf401f05ce47224b2cda9ea9b083d104c8898e984a3ed17d2c"
+        ]
+      ],
+      "roles": {
+        "maker": {
+          "lots": 171492,
+          "ticks": 0.16424381312247802,
+          "unmatured_lots": 559
+        },
+        "taker": {
+          "lots": 183939,
+          "ticks": 0.87123992193064,
+          "unmatured_lots": 288
+        }
+      },
+      "inventory_ge100": 0.7463032963886321,
+      "inventory_ge80": 0.7950230559795189,
+      "releases": 0,
+      "loss_minute": 11577.0,
+      "worst_minute": -3777.0,
+      "top5_share": 0.3595941757843064,
+      "terminal_inventory": [
+        -100,
+        26,
+        100,
+        100,
+        100
+      ],
+      "delta": [
+        -9455.0,
+        -1649.0,
+        17806.0,
+        -456.0,
+        5511.0
+      ],
+      "pnl_ratio": 1.0541767275542366,
+      "dd_ratio": 0.48192019950124687,
+      "markout_floor_passed": false,
+      "economic_screen": false,
+      "risk_screen": false
+    }
+  },
+  "parity": true
+}
