@@ -24,6 +24,11 @@ Size does not help — with a flat penalty, `JS_EXTRA` 300 → 800 changed nothi
 Strictness is the only thing that limited the damage: L=8/vol=600 never fires, so it reproduces the baseline exactly.
 `MAX_POS > 100` is fatal: the strategy then parks inventory over the band and bleeds ~628 k of penalty.
 
+Local single-window cross-check on full train [0, 3600) (baseline 330 084.76, penalty 889; stopped early
+per load instruction) reproduces the same ordering — L7/vol500/h60/tp8 327 470.06 (−0.79 %),
+L6/vol300/h40/tp8 325 891.47 (−1.27 %), L5/vol300/h40/tp8 307 697.73 (−6.8 %) — so this is not a fold
+artifact (`local_full.jsonl`).
+
 ## Why it loses (probe on full train [0, 3600), 71 sweep events, `why_spread.py`)
 
 Sweeps do continue — mid moves with the aggressor **+0.99 tick at 5 ms, +2.39 at 30 ms, +4.56 at 300 ms**.
