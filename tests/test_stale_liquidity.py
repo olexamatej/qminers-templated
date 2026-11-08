@@ -135,6 +135,34 @@ class StaleLiquidityTests(unittest.TestCase):
                    on_private_order_update=lambda *args: None)
         self.assertEqual(Metrics(dummy).sleeves, {8: 'take', 9: 'unwind'})
 
+    def test_enabled_native_ioc_hits_old_quote_after_five_ms(self):
+        if ExchangeSimulator.__module__ != 'simulator._engine_native':
+            self.skipTest('Native simulator is not built')
+        p = model()
+        p.QUOTE = p.TAKE_TH = p.IMPJ_K = p.HB_ON = p.SNIPE = 0
+        fills = []
+        original = p.on_private_order_update
+
+        def private(event):
+            if event.filled_quantity:
+                fills.append((event.timestamp_us, event.fill_price, event.filled_quantity))
+            original(event)
+
+        p.on_private_order_update = private
+        rows = ['Time,Operation,OrderId,Side,Volume,Price,Lifespan',
+                '0,Insert,1,B,100,99,G', '.001,Insert,2,A,100,100,G',
+                '.12,Insert,3,B,10,99,G', '.13,Insert,4,A,10,104,G',
+                '.14,Insert,5,B,10,99,G', '.15,Insert,6,A,10,104,G',
+                '.2,Cancel,missing,,,,', '.206,Cancel,missing,,,,']
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / 'tape.csv'
+            path.write_text('\n'.join(rows) + '\n')
+            config = SimulationConfig(public_depth=20, order_accept_delay_ms=5,
+                max_position=100, max_potential_position=1000, position_breach_penalty_per_second=10000.)
+            result = ExchangeSimulator(p, config).run(path)
+        self.assertEqual(fills, [(205000, 100, 25)])
+        self.assertEqual((result.traded_volume, result.inventory, result.breach_penalty), (25, 25, 0))
+
     def test_disabled_reproduces_native_metrics_curve_and_ordered_traces(self):
         if ExchangeSimulator.__module__ != 'simulator._engine_native':
             self.skipTest('Native simulator is not built')
