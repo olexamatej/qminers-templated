@@ -1,5 +1,19 @@
 # r3-20261108-005942z-feature-sensitivity — Feature-by-feature lifecycle and response sensitivity
 
+<!-- experiment-catalog:begin -->
+## Aktuální stav a uložené běhy
+
+Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
+
+Kdo / model / reasoning effort: neuvedeno.
+
+Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
+
+V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+
+Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. PnL celkem je součet foldů, nikoli jejich průměr. PnL/min je popisná normalizace, nikoli extrapolace na celou pásku. Stejný plán sám nestačí: srovnatelnost zdrojů, prostředí a nastavení ověřuje `experiment.py compare`. Čísla z různých podmínek nejsou automaticky srovnatelná.
+<!-- experiment-catalog:end -->
+
 Member / model / effort: LufyCZ / gpt-6.1-sol / xhigh. Registered 2026-11-08T01:03:23.823669+00:00 before measurements. Branch `experiments/r3-20261108-005942z-feature-sensitivity`. Shared source implementation; each materially different feature has its own registered hypothesis/report.
 
 ## 1. Hypothesis and authorization
