@@ -27,28 +27,28 @@
       "strategy": "strategies/hybrid_mm_hb5.py",
       "sha256": "f2747b98c75305e9d73efcecb9fdb62bce862259ee73be3e5bfa43cc7609bd58",
       "role": "baseline",
-      "purpose": "Odeslan\u00fd incumbent, nezm\u011bn\u011bn\u00e1 obchodn\u00ed politika."
+      "purpose": "Odeslaný incumbent, nezměněná obchodní politika."
     },
     {
       "id": "v",
       "strategy": "strategies/hybrid_mm_v.py",
       "sha256": "b13304c7cc0637cb35f8f2b87a3aa138025b04658826483c5bbf106c1f3cc078",
       "role": "ablation",
-      "purpose": "HB5 bez ENTRY; odd\u011bluje pojistky od ENTRY."
+      "purpose": "HB5 bez ENTRY; odděluje pojistky od ENTRY."
     },
     {
       "id": "g",
       "strategy": "strategies/hybrid_mm_g.py",
       "sha256": "789af5578a7263c87ea8512d464797de083825e2d17347ae8a1eb5aeee5cd85d",
       "role": "ablation",
-      "purpose": "Z\u00e1kladn\u00ed take-replace."
+      "purpose": "Základní take-replace."
     },
     {
       "id": "hb1",
       "strategy": "strategies/hybrid_market_maker.py",
       "sha256": "02e34839cabde43c5d5984b17df5c84852a47a79201d1c01a8bf8018313d951e",
       "role": "control",
-      "purpose": "Pasivn\u00ed forecast kontrola."
+      "purpose": "Pasivní forecast kontrola."
     },
     {
       "id": "queue-mm",
@@ -62,7 +62,7 @@
       "strategy": "strategies/hybrid_mm_hb8.py",
       "sha256": "e1cfb6f564f6d8abc7ae9e4710987ee817d3d8d418a66c27240940924250c257",
       "role": "candidate",
-      "purpose": "Track Z (R + U), zachovan\u00fd R1 kandid\u00e1t; R2 dosud neov\u011b\u0159eno. Viz research/hb8_import_20261107/README.cs.md."
+      "purpose": "Track Z (R + U), zachovaný R1 kandidát; R2 dosud neověřeno. Viz research/hb8_import_20261107/README.cs.md."
     },
     {
       "id": "hb5-r2vol",
