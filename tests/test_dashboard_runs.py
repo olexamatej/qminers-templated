@@ -41,7 +41,7 @@ class DashboardRunsTests(unittest.TestCase):
         existing = {'baseline_ctfv': 'baseline_ctfv-round4',
                     'ctfv_jump_rider_t1000': 'ctfv-jump-rider-t1000-round4',
                     'ctfv_jump_rider_t300': 'ctfv-jump-rider-t300-round4',
-                    'fair_value_rider': 'fair-value-rider-round4'}
+                    'fair_value_rider': 'hc-fair_value_rider-round4'}
         for directory in (REPO / 'hc/runs/r4').iterdir():
             if not directory.is_dir():
                 continue

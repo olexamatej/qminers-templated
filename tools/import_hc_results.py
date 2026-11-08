@@ -16,7 +16,7 @@ def publish(root=ROOT):
     for directory in sorted((root / 'hc/runs/r4').iterdir()):
         if not directory.is_dir():
             continue
-        existing = {'fair_value_rider': 'fair-value-rider', 'baseline_ctfv': 'baseline_ctfv',
+        existing = {'fair_value_rider': 'hc-fair_value_rider', 'baseline_ctfv': 'baseline_ctfv',
                     'ctfv_jump_rider_t1000': 'ctfv-jump-rider-t1000',
                     'ctfv_jump_rider_t300': 'ctfv-jump-rider-t300'}.get(directory.name)
         if existing and (root / 'results' / (existing + '-round4.json')).exists():
