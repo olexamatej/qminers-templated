@@ -40,6 +40,24 @@ def features(f, e):
 
 
 class SignalLab(unittest.TestCase):
+    def test_sparse_tied_feature_has_average_ranks_and_is_row_order_invariant(self):
+        x = np.zeros(1000)
+        x[-1] = 1
+        y = np.arange(1000, dtype=float)
+        expected = np.sqrt(3 / 1001)
+        self.assertAlmostEqual(signal_lab.spearman(x, y), expected)
+        order = np.random.default_rng(12).permutation(len(x))
+        self.assertAlmostEqual(signal_lab.spearman(x[order], y[order]), expected)
+        self.assertAlmostEqual(signal_lab.spearman(y, x), expected)
+
+    def test_spearman_filters_missing_and_rejects_constant_or_short_inputs(self):
+        x = np.repeat(np.arange(20, dtype=float), 2)
+        y = -x
+        self.assertAlmostEqual(signal_lab.spearman(x, y), -1.)
+        self.assertAlmostEqual(signal_lab.spearman(np.r_[x, np.nan], np.r_[y, 1.]), -1.)
+        self.assertIsNone(signal_lab.spearman(np.ones(40), y))
+        self.assertIsNone(signal_lab.spearman(x[:19], y[:19]))
+
     def test_planted_signal_scores_and_future_peek_is_flagged(self):
         with tempfile.TemporaryDirectory() as temporary:
             pack = Path(temporary) / 'pack'
