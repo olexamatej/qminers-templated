@@ -30,4 +30,26 @@ Conservatively reserve all sent, live and cancel-pending residual quantities for
 Flags remain optional; accepted results only may change active recommendation.
 
 ## Results
-Not run.
+Completed; see remote results below.
+
+## Remote results
+
+Decision: archive enabled policy for promotion; retain as opt-in flag disabled by default in C003.
+
+| Policy | WF PnL | Delta | Wins | Penalty | Max sampled fold DD | Full tape PnL |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| baseline | 194339.53 | +0.00 | 0/5 | 410.47 | 9421.00 | 546432.76 |
+| off | 194339.53 | +0.00 | 0/5 | 410.47 | 9421.00 | 546432.76 |
+| strict | 191324.00 | -3015.53 | 0/5 | 0.00 | 9514.00 | 537980.00 |
+
+Paired fold deltas: [-508.52999999999884, -506.0, -554.0, -236.0, -1211.0]. Predeclared screen pass: False.
+
+Eight focused tests pass (pending cancels, side symmetry, duplicate IOC, passive reservation, reduce-only circuit quantities, expiration and public spread/jump/empty-side triggers). OFF matches baseline economic metrics, all five PnL curve hashes, fold metrics and full-tape metrics. Native backend is recorded in every completed response.
+
+Remote automatic HB25 fold refitting makes baseline WF 194339.53, rather than historical fixed-fit 217012. Uploaded FV weights remain inherited; full tape uses all uploaded weights unchanged. Same fold validation intervals, execution config and dataset were checked; embargo/default fit details follow runner implementation. Full tape is exposed diagnostic evidence, not independent holdout. No Arena submission.
+
+Raw HTTP responses and secret-free receipts are retained here (inventory directory owns baseline/OFF). They include backend, fold intervals, metrics and PnL curve hashes. The HTTP API does not export original worker request/fit bundles or execution digests; source/environment identity cannot be fully audited with experiment.py compare from receipts alone. No fabricated local runner records were created. Numeric results are remote matched development evidence with this provenance limitation.
+
+Disabled source bf653669e86bd9359bc421a765ab2d7d4964a53b641f22fb80ac009c26b31c8a is copied byte-for-byte to strategies/hybrid_mm_r3_regime_fv.py; STRICT_INVENTORY=False and CIRCUIT_BREAKER=False preserve the default policy. Enabled uploads remain standalone reproducible files.
+
+Attribution: olexamatej / gpt-6.1-sol / medium. Four predeclared jobs only; no parameter widening.
