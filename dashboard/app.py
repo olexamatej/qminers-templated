@@ -38,7 +38,8 @@ DEFINITIONS = {
 EOF_TEXT = ('Poslední bod PnL na čase posledního market eventu obsahuje final_pnl včetně EOF doběhu; '
             'nejde o čistě kauzální stav v tomto čase.')
 LABELS = {'replacement-tape-20261107': 'Vývojová páska · 7. 11.', 'round-1-public-20261107': 'Round 1 · archiv',
-          'round-2-public-20261107': 'Round 2 · 7. 11.'}
+          'round-2-public-20261107': 'Round 2 · archiv',
+          'round-3-public-20261108': 'Round 3 · 8. 11.'}
 
 
 def safe_markdown(text):
@@ -75,7 +76,7 @@ class Api:
 
     def view_segments(self, dataset):
         segments = list(dataset['segments'])
-        labels = {r.split for r in self.sources.runs({dataset['id']: dataset})
+        labels = {r.split for r in self.sources.runs()
                   if r.dataset == dataset['id'] and r.request.get('evaluation')}
         train = dataset['segments'][0]
         segments.extend({**train, 'name': label} for label in sorted(labels))
