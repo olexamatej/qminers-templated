@@ -42,3 +42,9 @@ References: R4 1,228,398.69 (design-thread run, copied), R3 603,504.46. All delt
 - Slot incident: killing `flock` holders left their `sleep` children holding the locks, so round B ran on one slot for ~15 min (07:31–07:47); fixed by killing the `sleep 9000` children.
 
 **Winner: B_both** → `strategies/ctfv_jump_rider_t1000_vtc20_fk03.py` (byte copy of `hc/v/B_both.py`, sha256 bb83b673…). Both components met the round-B rule as registered (VT_COOL R4 t 2.46/2.53, R3 +0.65 %/+0.56 %; FAIR_K screened at R4 t 2.02 with R3 guard +0.48 %, Dominik's explicit inclusion condition); the combination is PASS on both tapes. CHASE is excluded: it is the same effect as VT_COOL (block corr 0.94 on the baseline) and adds +32 (t 0.09) on R4 over B_both, so it would add new code without a measurable gain. Expected size: +0.5 % on R4, +1.0 % on R3 — small, consistent, not a regime bet.
+
+## Post-freeze check: Matyas's `fair_value_rider` (remote f77774722, 08:00 UTC)
+Measured unchanged from its saved R4 curve (no rerun) and one R3 run through the harness.
+- R4 (in-sample: its order-placement forecast and the retuned EDGE_INC/EDGE_RED/TAKE_TH were fitted on the full R4 tape per its docstring): 1,264,598.70; vs B_both +29,649 (t 3.27, 5/5 segs); vs B_off +36,200 (t 4.03).
+- R3 (out-of-sample): 597,426.01; vs B_both −12,128 (t −1.43, 1/5 segs); vs B_off −6,078 (t −0.74, 2/5); vs baseline −1,246.
+- Reading: fails the round-B R3 guard (≥ −0.5 % vs B_off). Its R4 edge cannot be separated from in-sample fit without a split-half refit (fit 0–3000 s, test 3000–6000 s). The frozen candidate stays B_both unless that check shows the gain out of sample.
