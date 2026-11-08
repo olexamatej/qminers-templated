@@ -190,3 +190,17 @@ placebo. The position had already flipped 2–3 s before the spread blew out.
     after 1 s, against +0.20 for its other passive fills. After ≥ 600-lot IOCs the gap widens at 5–30 s (−0.67 / −1.60).
   - So passive protection is worth little at 1 s. A follow-take overlay on the unfollowed ≥ 300/600 events is the
     testable idea.
+
+### Large-IOC follow and pull on C003 (2026-11-08)
+
+[r3-20261108-015600z-large-ioc-follow](../../experiments/r3-20261108-015600z-large-ioc-follow/README.md):
+five-fold walk-forward on C003. **Archived.**
+
+- Results: follow ≥ 600 lots −10.7k, follow sweeps −3.3k, pull 1 s −5.5k, both −15.8k. Placebos: follow 5 s late
+  −71.9k; pull 5 s late +13.8k, which is the 2617 s jump again.
+- Unlike the earlier variants, the losses are spread over many seconds and are systematic.
+- C003 already harvests the large-IOC move with its own forecast takes, at +1.25 ticks/lot by 2 s against +0.75 for
+  the follow. The follow crowds those takes out and cancels cheap passive fills.
+- The fills the pull removes are profitable at C003's 2–5 s holding horizon.
+- New scripts: `ioc_anatomy.py`, `probe_follow.py`, `pnl_windows.py`, `c003_vs_trigger.py`, `follow_trace.py`,
+  `follow_cost.py`, `pull_trace.py`.
