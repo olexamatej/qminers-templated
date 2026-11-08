@@ -87,6 +87,12 @@ class ReleaseTests(unittest.TestCase):
         s._take(1, 10000, 2_200_000)
         self.assertEqual(self.sent[-1].quantity, 40)
 
+    def test_emergency_breach_preserves_parent_unwind(self):
+        s = self.strategy()
+        s.inv = 101
+        self.assertFalse(s._release(2_000_000, -1, 1))
+        self.assertEqual(self.sent, [])
+
     def test_supported_or_wide_spread_does_not_cross(self):
         for pred, spread in ((.1, 1), (0, 2)):
             s = self.strategy()

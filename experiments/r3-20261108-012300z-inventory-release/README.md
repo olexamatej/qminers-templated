@@ -91,3 +91,5 @@ Not run. Decision pending. Register before measuring and preserve all failed res
 ### Technical retry before policy measurement
 
 The first disabled attempt (`20261108T012743463833Z-fe862faedfdb`) failed at constructor loading, before any fold replay: candidate params are constructor kwargs, not automatic class-attribute overrides. Added explicit optional constructor parameters and a loader integration test; recaptured four overlay candidates as v2. This is one technical retry of the same five-policy budget, not an additional policy or threshold choice.
+
+Before enabled measurements, code review added an early return inside `_release` when |inventory| exceeds the strategy cap, preserving the parent emergency unwind priority. A focused test covers it. Enabled candidates are v3; the disabled v2 control cannot call this function (`RELEASE_AFTER_US=0`), so this internal guard does not change its trading path.

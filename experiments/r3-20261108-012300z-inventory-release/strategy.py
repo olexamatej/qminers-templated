@@ -750,6 +750,8 @@ class HybridTakeReplace(BaseStrategy):
             self._side(-1, 0, a1, 1, 0)
 
     def _release(self, now, pred, spread):
+        if abs(self.inv) > self.MAX_POS:
+            return False  # Keep the parent emergency unwind ahead of optional risk reduction.
         sign = 1 if self.inv > self.RELEASE_CAP else (-1 if self.inv < -self.RELEASE_CAP else 0)
         if sign != self.release_direction:
             self.release_direction = sign
