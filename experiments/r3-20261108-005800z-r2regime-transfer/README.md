@@ -73,6 +73,16 @@ R3 train, 5 expanding foldů, fit fixed. Kompletní tabulky všech pokusů včet
 
 Uzavřeno bez zisku: follow trigger (−10k…−40k), rekalibrace režimu, rozšíření FV. C003 je v `strategies/hybrid_mm_r3_regime_fv.py` a `strategies/active.json`.
 
+## Celopáskové přehrání C006 a C007 (2026-11-08)
+
+Padi142 / `gpt-6.1-sol` / `high`. Uživatel výslovně zadal „spust celopasku pro tyhle a pushni do mainu“ se screenshotem C006 (WF 221018) a C007 (WF 219582). Před měřením: přesně dva souvislé replaye zmrazených kandidátů, bez změny parametrů, refitu nebo dalšího výběru. Jde o doplnění výsledků již registrovaného experimentu, bez změny strategie, proto evidence vzniká přímo na `main`.
+
+Zdrojové běhy: C006 [`20261108T012151773227Z-f1053e496927`](../runs/20261108T012151773227Z-f1053e496927/request.json), SHA-256 `daf1eb821594fc10f7b3f60cc5ff218de4be8df4359ae8acfec5ca8995e4ec55`; C007 [`20261108T012154912631Z-9f29bc71cb7b`](../runs/20261108T012154912631Z-9f29bc71cb7b/request.json), SHA-256 `73625a7e45f145a89b716140067d97ed8955a5c01bad94353e65260a5865c066`. Použije se zachycený zdroj každého běhu, původní parametry `{}`, seed 0 a uložené koeficienty od začátku pásky; první trénovací prefix proto zahrnuje fit data a není OOS.
+
+Data: celý Round 3, SHA-256 `1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15`, 2412805 eventů, `[1095,5999994334)` µs. Jeden nový účet a studený stav strategie od prvního eventu, bez resetů a bez ořezu, s EOF drain. Native engine, public depth 20, latency 5 ms, limity 100/1000, penalty 10000/s. Validation a test byly již dříve otevřené; tento replay je opět používá a není potvrzením na nedotčeném holdoutu. WF výsledky se nemění a s celopáskovými výsledky se nesčítají.
+
+Výsledky před spuštěním: **not run**. Záznam příkazu a prostředí bude v `full-tape/c006-c007-provenance.json`, výsledky v `full-tape/` a dashboardové vazby v `whole-dataset-results.json`.
+
 
 ### Celá páska Round 3 (výslovně povolená uživatelem, 2026-11-08)
 
