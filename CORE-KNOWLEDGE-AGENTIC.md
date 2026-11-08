@@ -18,6 +18,7 @@ Default briefing for agents. Read only task-relevant sections of [CORE_KNOWLEDGE
 - Send returns an ID immediately; acceptance/fills arrive later. Update inventory from private fills exactly once. Track remaining and in-flight orders; a sent cancel is still live until confirmed. Modify only reduces size and preserves queue priority.
 - **Penalty-free inventory: −100 through +100.** Outside this band: **10 000 per second** for the exact duration. New orders are rejected if `abs(I + s*(R + q)) > 1000`, where `R` is same-side resting user quantity and `s` is +1 buy/−1 sell. Reserve capacity for pending orders too.
 - **PnL = cash + inventory markout − penalty.** Markout sweeps opposite-side market liquidity, excluding our orders; it is not midpoint valuation. Final inventory is valued rather than automatically closed.
+- **Round 2 winner lessons — read [FUTURE_STRATEGIES.md](experiments/FUTURE_STRATEGIES.md) before writing a strategy:** hidden ≥20-tick inserts (seen as market order-ID gaps) mark jumps; never leave stale quotes through a jump; the penalty is flat, so never drift slightly above ±100.
 
 ## Run and validate
 

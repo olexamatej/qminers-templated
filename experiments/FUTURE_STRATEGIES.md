@@ -1,0 +1,65 @@
+# For future strategies — lessons from the Round 2 winner (Delfini)
+
+Written 2026-11-08 after Round 2. Evidence and scripts: [research/jump_tell_20261108](../research/jump_tell_20261108/README.md).
+Live test of rule 1: [r3-20261108-001600z-jump-guard](r3-20261108-001600z-jump-guard/README.md).
+Each item says how strong its evidence is. Re-check them when the engine or round data change.
+
+## What happened in Round 2
+
+Delfini finished at 1.875M; the median of ranks 2–20 was 1.02M, and we were 6th at 1.18M.
+Their edge was concentrated in a handful of 25-second intervals:
+
+- A single interval (t = 2900–2925 s): Delfini **+148k**, peer median +9k, us +17.7k.
+- Their 10 best intervals hold 47% of their whole edge, and the 50 best hold 67%.
+- Outside those 50 intervals they were only a slightly better market maker: 1.18M against 1.10M for #2 and 0.99M for us.
+- They almost never lost: 4 negative intervals out of 480, against 17 for #2 and 20 for us. Their worst interval was −3.6k, ours −14.2k.
+- In jump intervals they moved up to 14× as much as a typical ±100 peer. **[inference]** That points to inventory near the 1,000-lot hard cap during jumps.
+
+We have only their 25 s PnL curve, not their code, fills or inventory. The leaderboard tape is not our local R2 file (correlation ≈ 0), so their specific jumps cannot be inspected.
+
+## Rules every strategy should follow
+
+### 1. Watch for hidden inserts and pull quotes when one appears — **verified signal; trading value under test**
+
+- Market orders inserted ≥20 ticks behind their own side's best are invisible in the 20-tick snapshot. The generator almost only places them when a jump is under way: they are quotes at the new fair value, posted before the stale side is cleared.
+
+  | Data | Hidden inserts followed by a same-direction jump ≥15 ticks | Jumps ≥15 ticks preceded by one |
+  | --- | --- | --- |
+  | R2 public tape (fully explored) | 29/29 | 10/18 |
+  | R3 train only | 30/30 | 8/11 |
+
+- **How to detect:** market order IDs are strictly consecutive in both rounds. Track the highest market ID you have seen, counting both visible orders and `Trade.taker_order_id`.
+  - A later ID that skips numbers means inserts you could not see.
+  - IOCs that neither rest nor trade also skip IDs. Measure this false-alarm source before relying on the detector.
+- **What to do:** cancel resting quotes on both sides and suppress new quotes for a short hold. The direction of the jump is not yet known at that point.
+
+### 2. Never leave stale quotes through a jump — **observed on the tape**
+
+Before a jump, the generator's makers cancel the stale side, and new orders then arrive at the new price. Any of our quotes left at the old price become the only liquidity there and get filled at the stale price.
+
+Our worst R2 intervals (−8k to −14k) are of this kind. Delfini's −3.6k worst shows the loss is avoidable.
+
+### 3. Treat the ±100 band as all-or-nothing — **verified in source**
+
+The penalty is a flat 10,000 per second whenever |inventory| > 100, however far over you are (`simulator/simulator.py`, `_accrue_breach_penalty`).
+
+- Sitting at 101–150 by accident costs exactly as much as holding 1,000.
+- Risk code must never drift slightly over the band.
+- If a strategy breaches on purpose, size toward the 1,000 potential-position cap. That check is `abs(inv + same-side resting + new) <= 1000`, so reserve room for pending and resting orders.
+
+Example: 1,000 lots through a +120-tick jump earns about 117k, for roughly 10–20k of penalty. The same jump at ±100 earns about 12k.
+
+## What not to build
+
+- **Jump followers that react to the visible touch.** Once the touch has moved ≥5 ticks, the stale liquidity is gone (0 lots) in 16 of 18 R2 jumps. All of the value goes to whoever was positioned roughly 40–300 ms earlier.
+- **Thin-book takers.** On R2, taking the touch when one side within 5 ticks is thin lost 0.5–1.7 ticks per lot on average. Only 1–3% of triggers came before a ≥15-tick move, so sizing this up loses more.
+- **"Whale pulled" signals as jump predictors.** After visible cancels of 500 to 10,000+ lots, the mean drift is only 0.2–0.5 ticks, and a ≥10-tick move within 200 ms follows at most 0.2% of the time.
+
+## Open research
+
+- **Taking a large position on the alarm.** On R2's biggest jump, an IOC sent on the hidden-insert alarm, sized to the 1,000-lot cap, captures about 114k of the 117k available.
+  - This is only one jump.
+  - In most other jumps the stale liquidity was nearly gone by detection time.
+  - The alarm does not reveal direction; the "thinner side" rule got it wrong in 4 of the 10 alarmed R2 jumps.
+  - Do not size up without a direction rule that is measured to be very accurate.
+- **Delfini's actual trigger is unknown.** They may use something better than this alarm.
