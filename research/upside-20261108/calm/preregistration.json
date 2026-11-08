@@ -1,0 +1,24 @@
+{
+  "registered_at": "2026-11-08T09:57:59.560022+00:00",
+  "model": "gpt-6-astra",
+  "reasoning_effort": "high",
+  "baseline_sha256": "fcb312dc01e724f0350e6ef0fb8eeca7a41b16a3238a3f97402e0095b864090d",
+  "scope": "full public R4 TRAIN; one continuous replay; no unseen evidence",
+  "variants": {
+    "closing": "Only calm spread>=2: quote reducing inventory at fair-supported inside/touch price, count all same-side pending exposure against closing quantity. Baseline rider unchanged.",
+    "recovery": "Existing volatility gate, spread1 and touch stable200ms: allow passive quote only in forecast direction (pred sign), enabling weaker confidence passive spread capture while existing strong-pred VT taker and rider remain unchanged."
+  },
+  "decision": "Report paired 30/60s block t, delta excluding largest gain block, five chronological descriptive segments, penalty and sampled DD. No further threshold tuning; promote neither absent broadly distributed gain and risk checks.",
+  "verification": "Baseline parity against saved synthesis, full replay output/pnl identity/end timestamp. Causality by source; no future data or per-event fitted lookups. Tests temporary, outside CI.",
+  "pre_measurement_revision": {
+    "time": "2026-11-08T09:59:24.145998+00:00",
+    "reason": "Requiring pred>0.6 overlaps existing volatile take trigger pred>0.5, leaving near-zero unused capacity. Use sign alignment pred>0 or <0 to test passive-only moderate confidence while keeping stable-touch200ms condition. No variant outcomes observed."
+  },
+  "third_mechanism": {
+    "registered_at": "2026-11-08T10:02:53.151905+00:00",
+    "claim": "Calm taker tail calibration should learn the same score as traded: pred+CT_FV*fv_signal, not pred without FV. One line change; no threshold fitting.",
+    "source": "aligned_calibration.py",
+    "verification": "Check captured _calib argument and unchanged execution/rider bodies; full replay vs identical baseline.",
+    "selection": "No further calibration parameter search if no improvement."
+  }
+}

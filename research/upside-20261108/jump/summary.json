@@ -1,0 +1,592 @@
+{
+  "baseline_exact_parity": true,
+  "full_train": true,
+  "attribution": {
+    "model": "gpt-6-astra",
+    "reasoning_effort": "high"
+  },
+  "results": [
+    {
+      "name": "baseline",
+      "source_sha256": "fcb312dc01e724f0350e6ef0fb8eeca7a41b16a3238a3f97402e0095b864090d",
+      "metrics": {
+        "fills": 7999,
+        "traded_volume": 881334,
+        "inventory": 100,
+        "cash": 367603.0,
+        "mark_price": 9554.0,
+        "breach_penalty": 13699.310000000005,
+        "pnl": 1309303.69,
+        "pnl_se": 95197.22398400019,
+        "abs_inventory_q50": 100,
+        "abs_inventory_q68": 100,
+        "abs_inventory_q95": 100,
+        "abs_inventory_q997": 100
+      },
+      "sampled_1s_drawdown": 3144.0,
+      "delta": 0.0,
+      "delta_percent": 0.0,
+      "paired_blocks": {
+        "30": {
+          "n": 200,
+          "t": null,
+          "sum": 0.0,
+          "se_total": 0.0,
+          "remove_best": 0.0,
+          "remove_top3": 0.0,
+          "positive": 0,
+          "negative": 0,
+          "top": [
+            [
+              0,
+              0.0
+            ],
+            [
+              30,
+              0.0
+            ],
+            [
+              60,
+              0.0
+            ],
+            [
+              90,
+              0.0
+            ],
+            [
+              120,
+              0.0
+            ]
+          ],
+          "worst": [
+            [
+              5850,
+              0.0
+            ],
+            [
+              5880,
+              0.0
+            ],
+            [
+              5910,
+              0.0
+            ],
+            [
+              5940,
+              0.0
+            ],
+            [
+              5970,
+              0.0
+            ]
+          ]
+        },
+        "60": {
+          "n": 100,
+          "t": null,
+          "sum": 0.0,
+          "se_total": 0.0,
+          "remove_best": 0.0,
+          "remove_top3": 0.0,
+          "positive": 0,
+          "negative": 0,
+          "top": [
+            [
+              0,
+              0.0
+            ],
+            [
+              60,
+              0.0
+            ],
+            [
+              120,
+              0.0
+            ],
+            [
+              180,
+              0.0
+            ],
+            [
+              240,
+              0.0
+            ]
+          ],
+          "worst": [
+            [
+              5700,
+              0.0
+            ],
+            [
+              5760,
+              0.0
+            ],
+            [
+              5820,
+              0.0
+            ],
+            [
+              5880,
+              0.0
+            ],
+            [
+              5940,
+              0.0
+            ]
+          ]
+        },
+        "120": {
+          "n": 50,
+          "t": null,
+          "sum": 0.0,
+          "se_total": 0.0,
+          "remove_best": 0.0,
+          "remove_top3": 0.0,
+          "positive": 0,
+          "negative": 0,
+          "top": [
+            [
+              0,
+              0.0
+            ],
+            [
+              120,
+              0.0
+            ],
+            [
+              240,
+              0.0
+            ],
+            [
+              360,
+              0.0
+            ],
+            [
+              480,
+              0.0
+            ]
+          ],
+          "worst": [
+            [
+              5400,
+              0.0
+            ],
+            [
+              5520,
+              0.0
+            ],
+            [
+              5640,
+              0.0
+            ],
+            [
+              5760,
+              0.0
+            ],
+            [
+              5880,
+              0.0
+            ]
+          ]
+        }
+      },
+      "temporal_fifths": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "directional_depth",
+      "source_sha256": "88466189fcaa86bd72c92cabe821f77f772af51aefe4a6b18e2c4cd0b67420e4",
+      "metrics": {
+        "fills": 8000,
+        "traded_volume": 881686,
+        "inventory": 100,
+        "cash": 367635.0,
+        "mark_price": 9554.0,
+        "breach_penalty": 13906.610000000006,
+        "pnl": 1309128.39,
+        "pnl_se": 95197.48342513679,
+        "abs_inventory_q50": 100,
+        "abs_inventory_q68": 100,
+        "abs_inventory_q95": 100,
+        "abs_inventory_q997": 100
+      },
+      "sampled_1s_drawdown": 3144.0,
+      "delta": -175.30000000004657,
+      "delta_percent": -0.013388795994306868,
+      "paired_blocks": {
+        "30": {
+          "n": 200,
+          "t": -0.9999999999999999,
+          "sum": -175.30000000001746,
+          "se_total": 175.3000000000175,
+          "remove_best": -175.30000000001746,
+          "remove_top3": -175.30000000001746,
+          "positive": 0,
+          "negative": 1,
+          "top": [
+            [
+              0,
+              0.0
+            ],
+            [
+              30,
+              0.0
+            ],
+            [
+              60,
+              0.0
+            ],
+            [
+              90,
+              0.0
+            ],
+            [
+              120,
+              0.0
+            ]
+          ],
+          "worst": [
+            [
+              5880,
+              0.0
+            ],
+            [
+              5910,
+              0.0
+            ],
+            [
+              5940,
+              0.0
+            ],
+            [
+              5970,
+              0.0
+            ],
+            [
+              1170,
+              -175.30000000001746
+            ]
+          ]
+        },
+        "60": {
+          "n": 100,
+          "t": -1.0,
+          "sum": -175.30000000001746,
+          "se_total": 175.30000000001746,
+          "remove_best": -175.30000000001746,
+          "remove_top3": -175.30000000001746,
+          "positive": 0,
+          "negative": 1,
+          "top": [
+            [
+              0,
+              0.0
+            ],
+            [
+              60,
+              0.0
+            ],
+            [
+              120,
+              0.0
+            ],
+            [
+              180,
+              0.0
+            ],
+            [
+              240,
+              0.0
+            ]
+          ],
+          "worst": [
+            [
+              5760,
+              0.0
+            ],
+            [
+              5820,
+              0.0
+            ],
+            [
+              5880,
+              0.0
+            ],
+            [
+              5940,
+              0.0
+            ],
+            [
+              1140,
+              -175.30000000001746
+            ]
+          ]
+        },
+        "120": {
+          "n": 50,
+          "t": -0.9999999999999999,
+          "sum": -175.30000000001746,
+          "se_total": 175.3000000000175,
+          "remove_best": -175.30000000001746,
+          "remove_top3": -175.30000000001746,
+          "positive": 0,
+          "negative": 1,
+          "top": [
+            [
+              0,
+              0.0
+            ],
+            [
+              120,
+              0.0
+            ],
+            [
+              240,
+              0.0
+            ],
+            [
+              360,
+              0.0
+            ],
+            [
+              480,
+              0.0
+            ]
+          ],
+          "worst": [
+            [
+              5520,
+              0.0
+            ],
+            [
+              5640,
+              0.0
+            ],
+            [
+              5760,
+              0.0
+            ],
+            [
+              5880,
+              0.0
+            ],
+            [
+              1080,
+              -175.30000000001746
+            ]
+          ]
+        }
+      },
+      "temporal_fifths": [
+        -175.30000000001746,
+        8.731149137020111e-11,
+        -1.1641532182693481e-10,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "bounded_refill",
+      "source_sha256": "c79b01c74f79b0dd578b5739fafab1fc6735e1aa7205ae2522ba067eea3e37c9",
+      "metrics": {
+        "fills": 7999,
+        "traded_volume": 881334,
+        "inventory": 100,
+        "cash": 367603.0,
+        "mark_price": 9554.0,
+        "breach_penalty": 13699.310000000007,
+        "pnl": 1309303.69,
+        "pnl_se": 95197.22398400019,
+        "abs_inventory_q50": 100,
+        "abs_inventory_q68": 100,
+        "abs_inventory_q95": 100,
+        "abs_inventory_q997": 100
+      },
+      "sampled_1s_drawdown": 3144.0,
+      "delta": 0.0,
+      "delta_percent": 0.0,
+      "paired_blocks": {
+        "30": {
+          "n": 200,
+          "t": null,
+          "sum": 0.0,
+          "se_total": 0.0,
+          "remove_best": 0.0,
+          "remove_top3": 0.0,
+          "positive": 0,
+          "negative": 0,
+          "top": [
+            [
+              0,
+              0.0
+            ],
+            [
+              30,
+              0.0
+            ],
+            [
+              60,
+              0.0
+            ],
+            [
+              90,
+              0.0
+            ],
+            [
+              120,
+              0.0
+            ]
+          ],
+          "worst": [
+            [
+              5850,
+              0.0
+            ],
+            [
+              5880,
+              0.0
+            ],
+            [
+              5910,
+              0.0
+            ],
+            [
+              5940,
+              0.0
+            ],
+            [
+              5970,
+              0.0
+            ]
+          ]
+        },
+        "60": {
+          "n": 100,
+          "t": null,
+          "sum": 0.0,
+          "se_total": 0.0,
+          "remove_best": 0.0,
+          "remove_top3": 0.0,
+          "positive": 0,
+          "negative": 0,
+          "top": [
+            [
+              0,
+              0.0
+            ],
+            [
+              60,
+              0.0
+            ],
+            [
+              120,
+              0.0
+            ],
+            [
+              180,
+              0.0
+            ],
+            [
+              240,
+              0.0
+            ]
+          ],
+          "worst": [
+            [
+              5700,
+              0.0
+            ],
+            [
+              5760,
+              0.0
+            ],
+            [
+              5820,
+              0.0
+            ],
+            [
+              5880,
+              0.0
+            ],
+            [
+              5940,
+              0.0
+            ]
+          ]
+        },
+        "120": {
+          "n": 50,
+          "t": null,
+          "sum": 0.0,
+          "se_total": 0.0,
+          "remove_best": 0.0,
+          "remove_top3": 0.0,
+          "positive": 0,
+          "negative": 0,
+          "top": [
+            [
+              0,
+              0.0
+            ],
+            [
+              120,
+              0.0
+            ],
+            [
+              240,
+              0.0
+            ],
+            [
+              360,
+              0.0
+            ],
+            [
+              480,
+              0.0
+            ]
+          ],
+          "worst": [
+            [
+              5400,
+              0.0
+            ],
+            [
+              5520,
+              0.0
+            ],
+            [
+              5640,
+              0.0
+            ],
+            [
+              5760,
+              0.0
+            ],
+            [
+              5880,
+              0.0
+            ]
+          ]
+        }
+      },
+      "temporal_fifths": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "limitations": [
+    "Entire public dataset is development TRAIN. Paired block statistics are descriptive after broad historical search, not independent significance.",
+    "Drawdown sampled at 1s can miss intrasecond excursions.",
+    "Scratch mechanism checks are outside repository CI.",
+    "Official R4 workspace uses Python simulator implementation, no _engine_native exists; unchanged evaluator preserves apples-to-apples comparison."
+  ]
+}

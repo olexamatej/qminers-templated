@@ -1,0 +1,3 @@
+PASS: rider/taker/unwind/private-event AST unchanged; closing quantity 70 when 30 pending and 0 when 100 pending
+PASS: recovery quotes only forecast side after 200ms, blocks unstable/wide/zero forecast; baseline gate stays empty
+PASS: calibration sees .3 + CT_FV(.25)*FV(.4) = .4; all execution/calibration method bodies unchanged

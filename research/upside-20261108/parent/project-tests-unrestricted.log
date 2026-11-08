@@ -1,0 +1,53 @@
+test_all_saved_hill_climb_attempts_are_visible (test_dashboard_runs.DashboardRunsTests.test_all_saved_hill_climb_attempts_are_visible) ... ok
+test_book_snapshot_matches_the_market_grid (test_dashboard_runs.DashboardRunsTests.test_book_snapshot_matches_the_market_grid) ... ok
+test_chart_window_keeps_the_previous_real_sample (test_dashboard_runs.DashboardRunsTests.test_chart_window_keeps_the_previous_real_sample) ... ok
+test_full_train_baseline_and_real_curve_reach_the_api (test_dashboard_runs.DashboardRunsTests.test_full_train_baseline_and_real_curve_reach_the_api) ... ok
+test_http_list_series_detail_and_static_app (test_dashboard_runs.DashboardRunsTests.test_http_list_series_detail_and_static_app) ... 127.0.0.1 - - [08/Nov/2026 09:59:04] "GET /api/runs?dataset=round-4 HTTP/1.1" 200 -
+127.0.0.1 - - [08/Nov/2026 09:59:04] "GET /api/series?split=train&runs=baseline-round4 HTTP/1.1" 200 -
+127.0.0.1 - - [08/Nov/2026 09:59:04] "GET /api/run?id=baseline-round4 HTTP/1.1" 200 -
+127.0.0.1 - - [08/Nov/2026 09:59:04] "GET /api/book?t=3000000&count=2 HTTP/1.1" 200 -
+127.0.0.1 - - [08/Nov/2026 09:59:04] "GET /api/fills?run=baseline-round4 HTTP/1.1" 200 -
+127.0.0.1 - - [08/Nov/2026 09:59:04] "GET /api/runs HTTP/1.1" 200 -
+127.0.0.1 - - [08/Nov/2026 09:59:04] "GET /analysis/r4-baseline/ HTTP/1.1" 200 -
+127.0.0.1 - - [08/Nov/2026 09:59:04] "GET /analysis/r4-baseline/jumps.csv HTTP/1.1" 200 -
+127.0.0.1 - - [08/Nov/2026 09:59:05] "GET /api/series?split=test&runs=baseline-round4 HTTP/1.1" 400 -
+127.0.0.1 - - [08/Nov/2026 09:59:05] "GET / HTTP/1.1" 200 -
+ok
+test_incomplete_saved_observation_and_invalid_inventory_are_rejected (test_dashboard_runs.DashboardRunsTests.test_incomplete_saved_observation_and_invalid_inventory_are_rejected) ... ok
+test_missing_or_invalid_curve_is_reported_without_invented_data (test_dashboard_runs.DashboardRunsTests.test_missing_or_invalid_curve_is_reported_without_invented_data) ... ok
+test_refresh_finds_new_results_without_restarting_dashboard (test_dashboard_runs.DashboardRunsTests.test_refresh_finds_new_results_without_restarting_dashboard) ... ok
+test_saved_core_and_completed_ablations_reach_charts_without_replay (test_dashboard_runs.DashboardRunsTests.test_saved_core_and_completed_ablations_reach_charts_without_replay) ... ok
+test_vacuum_rider_reaches_dashboard_with_measured_curve (test_dashboard_runs.DashboardRunsTests.test_vacuum_rider_reaches_dashboard_with_measured_curve) ... ok
+test_cli_keeps_state_and_weights_through_whole_file_and_drains_last_order (test_harness.HarnessTests.test_cli_keeps_state_and_weights_through_whole_file_and_drains_last_order) ... ok
+test_cli_refuses_to_overwrite_an_existing_result (test_harness.HarnessTests.test_cli_refuses_to_overwrite_an_existing_result) ... ok
+test_cli_rejects_empty_tapes_instead_of_reporting_zero_pnl (test_harness.HarnessTests.test_cli_rejects_empty_tapes_instead_of_reporting_zero_pnl) ... ok
+test_http_strategy_error_is_retained_and_releases_slot (test_harness.HarnessTests.test_http_strategy_error_is_retained_and_releases_slot) ... 127.0.0.1 - - [08/Nov/2026 09:59:06] "POST /evaluate HTTP/1.1" 500 -
+127.0.0.1 - - [08/Nov/2026 09:59:06] "POST /evaluate HTTP/1.1" 200 -
+ok
+test_http_timeout_kills_worker_and_releases_slot (test_harness.HarnessTests.test_http_timeout_kills_worker_and_releases_slot) ... 127.0.0.1 - - [08/Nov/2026 09:59:07] "POST /evaluate HTTP/1.1" 500 -
+127.0.0.1 - - [08/Nov/2026 09:59:07] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [08/Nov/2026 09:59:07] "POST /evaluate HTTP/1.1" 200 -
+ok
+test_http_upload_matches_cli_and_retains_source_results_and_curve (test_harness.HarnessTests.test_http_upload_matches_cli_and_retains_source_results_and_curve) ... 127.0.0.1 - - [08/Nov/2026 09:59:07] "POST /evaluate HTTP/1.1" 200 -
+ok
+test_http_validation_and_busy_slot (test_harness.HarnessTests.test_http_validation_and_busy_slot) ... 127.0.0.1 - - [08/Nov/2026 09:59:08] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [08/Nov/2026 09:59:08] "GET /missing HTTP/1.1" 404 -
+127.0.0.1 - - [08/Nov/2026 09:59:08] "POST /evaluate HTTP/1.1" 400 -
+127.0.0.1 - - [08/Nov/2026 09:59:08] "POST /evaluate HTTP/1.1" 413 -
+127.0.0.1 - - [08/Nov/2026 09:59:08] "POST /evaluate HTTP/1.1" 413 -
+127.0.0.1 - - [08/Nov/2026 09:59:08] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [08/Nov/2026 09:59:08] "POST /evaluate HTTP/1.1" 409 -
+127.0.0.1 - - [08/Nov/2026 09:59:08] "POST /evaluate HTTP/1.1" 200 -
+ok
+test_logs_and_existing_simulator_cli_have_identical_results (test_harness.HarnessTests.test_logs_and_existing_simulator_cli_have_identical_results) ... ok
+test_asof_preserves_prefix_and_strict_same_timestamp_boundary (test_r4_autopsy.LedgerTests.test_asof_preserves_prefix_and_strict_same_timestamp_boundary) ... ok
+test_drawdown_finds_peak_trough_and_recovery (test_r4_autopsy.LedgerTests.test_drawdown_finds_peak_trough_and_recovery) ... ok
+test_filling_without_reference_is_rejected (test_r4_autopsy.LedgerTests.test_filling_without_reference_is_rejected) ... ok
+test_generated_books_obey_accounting_identity_after_every_operation (test_r4_autopsy.LedgerTests.test_generated_books_obey_accounting_identity_after_every_operation) ... ok
+test_known_spread_and_inventory_move (test_r4_autopsy.LedgerTests.test_known_spread_and_inventory_move) ... ok
+test_ranked_windows_exclude_irregular_endpoint (test_r4_autopsy.LedgerTests.test_ranked_windows_exclude_irregular_endpoint) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 5.750s
+
+OK

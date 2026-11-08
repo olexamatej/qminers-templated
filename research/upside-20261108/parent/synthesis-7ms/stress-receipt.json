@@ -1,0 +1,12 @@
+{
+  "hashes": {
+    "source": "fcb312dc01e724f0350e6ef0fb8eeca7a41b16a3238a3f97402e0095b864090d",
+    "data": "61c0b6d149e5e50806f1b09ba17fa69ac3e5d8d2cf884d6f11ce17b833af8a56"
+  },
+  "latency_ms": 7,
+  "wall_seconds": 137.24883699417114,
+  "model": "gpt-6-astra",
+  "reasoning_effort": "high",
+  "scope": "entire Round4 public TRAIN, one continuous account; execution stress only",
+  "engine": "simulator.simulator.ExchangeSimulator"
+}
