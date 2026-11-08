@@ -11,7 +11,7 @@ Generováno z `strategies/active.json`; modely jsou reference, nikoli nové tvrz
 
 | Model | Role | Použití |
 | --- | --- | --- |
-| [r3-regime-fv](../strategies/hybrid_mm_r3_regime_fv.py) | candidate | R3 incumbent C003: r2-regime + insert-price fair value (fit R3 train [0,1350) s, weight 0.5, ladder/wall filter) in volatile takes and passive skew/pull. R3 train WF 217012 vs r2-regime 206293 vs joint6 165590; continuous train 330085. See sprint/README.md and experiments/r3-20261108-005800z-r2regime-transfer/. |
+| [r3-regime-fv](../strategies/hybrid_mm_r3_regime_fv.py) | candidate | R3 incumbent C003: r2-regime + insert-price fair value (fit R3 train [0,1350) s, weight 0.5, ladder/wall filter) in volatile takes and passive skew/pull. R3 train WF 217012 vs r2-regime 206293 vs joint6 165590; continuous train 330085. See sprint/README.md and experiments/r3-20261108-005800z-r2regime-transfer/. Default policy remains C003, exactly reproduced by native WF disabled control 20261108T014214795881Z-2280d24274f4. Optional constructor CLOSE_ONLY_IMPROVE=True is a measured risk alternative: WF 215608, sampled DD 3494 vs 9624, but fails fold/markout floors; not a promoted policy. See experiments/r3-20261108-014000z-reducing-improvement/. |
 | [hb5](../strategies/hybrid_mm_hb5.py) | baseline | Odeslaný incumbent, nezměněná obchodní politika. |
 | [v](../strategies/hybrid_mm_v.py) | ablation | HB5 bez ENTRY; odděluje pojistky od ENTRY. |
 | [g](../strategies/hybrid_mm_g.py) | ablation | Základní take-replace. |
@@ -378,7 +378,7 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [Allocate capacity and close stale-quote trades](r3-20261108-012500z-stale-capacity/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · high | 9 |
 | [Realize stale-trade edge with a passive exit](r3-20261108-013500z-stale-passive-exit/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [justify inside-spread quotes](r3-20261108-013500z-supported-improvement/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · high | 3 |
-| [price closing fills, budget opening fills](r3-20261108-014000z-reducing-improvement/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [price closing fills, budget opening fills](r3-20261108-014000z-reducing-improvement/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · high | 2 |
 | [freeze C003's position while the spread is blown out](r3-20261108-014200z-spread-position-lock/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Round 2 regime-switch IFJ na Round 3](r3-20261108-020000z-regime-ifj-joint6-transfer/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padias · claude-sonnet-5-5 · high | 1 |
 | [provenance bridge](upload/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 1 |
