@@ -1,0 +1,78 @@
+{
+  "protocol": "saved-full-train-observation-v1",
+  "name": "Synthesis \u00b7 c4c_apex_hyst",
+  "experiment": "Round 4 \u00b7 top-20 synthesis, ablation and Bayesian optimization",
+  "claim": "Measured continuous full public TRAIN replay; all attempted variants retained.",
+  "completed_at": "2026-11-08T09:19:03.013719+00:00",
+  "source_commit": null,
+  "strategy": {
+    "path": "hc/v/c4c_apex_hyst.py",
+    "sha256": "2baa90dac8d6d96da6f1eb655be86ea3a1330af1af76fa1f0aed74059e545410",
+    "overrides": {},
+    "parent": {
+      "path": "/tmp/r4-combine-parent/hysteresis.py",
+      "sha256": "2baa90dac8d6d96da6f1eb655be86ea3a1330af1af76fa1f0aed74059e545410"
+    }
+  },
+  "dataset": {
+    "path": "data/round4_public.csv.gz",
+    "compressed_sha256": "a5417c3cffb0d102c5f04b916dce4197ef395901424ab76f7f7a9599f52e2a11",
+    "csv_sha256": "61c0b6d149e5e50806f1b09ba17fa69ac3e5d8d2cf884d6f11ce17b833af8a56",
+    "events": 2398520,
+    "first_time_s": "0.005934",
+    "last_time_s": "5999.999361",
+    "scope": "entire-public-dataset-is-train"
+  },
+  "replay": {
+    "trader": "dev",
+    "trader_class": "FairValueRider",
+    "data_file": "/tmp/qminers-clean-round4/data/round4_public.csv",
+    "latency": 0.005,
+    "position_limit": 100,
+    "max_potential_position": 1000,
+    "position_breach_penalty_per_second": 10000.0,
+    "run_timestamp": "2026-11-08T09:19:02.983654",
+    "wall_s": 173.13278770446777,
+    "cpu_s": 172.872586,
+    "slot": 0,
+    "exit": 0,
+    "accounts": 1,
+    "splits": false,
+    "refit": false,
+    "logs": false,
+    "public_depth": 20,
+    "python": "3.13.15"
+  },
+  "attribution": {
+    "member": null,
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "xhigh"
+  },
+  "metrics": {
+    "fills": 7781,
+    "traded_volume": 897526,
+    "inventory": 100,
+    "cash": 350059.0,
+    "mark_price": 9554.0,
+    "breach_penalty": 13858.410000000003,
+    "pnl": 1291600.59,
+    "pnl_se": 94010.9167760377,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 100
+  },
+  "checks": {
+    "reached_last_market_event": true,
+    "final_curve_matches_result": true,
+    "pnl_identity": true,
+    "source_matches_spec": true,
+    "curve_points": 6001
+  },
+  "evidence": {
+    "source": "hc/runs/r4/c4c_apex_hyst",
+    "curve_sha256": "a15b3a7011bfc286b6f7a7318fc133c2b5d7a3d963391a32d08291dde0319b64",
+    "export_commit": "e7c195fc72b4186a0f898126cf1ace7f25e7b140",
+    "completed_at_note": "Observation time: wall.json persistence after simulator completion."
+  }
+}

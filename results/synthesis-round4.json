@@ -1,0 +1,134 @@
+{
+  "protocol": "saved-full-train-observation-v1",
+  "name": "Round 4 synthesis \u00b7 local Pareto candidate",
+  "experiment": "Round 4 \u00b7 top-20 synthesis, ablation and Bayesian optimization",
+  "claim": "Measured Pareto candidate: maximum observed PnL and minimum sampled drawdown; local parameter stability assessed on full TRAIN. Generalization not established.",
+  "completed_at": "2026-11-08T09:27:54.452692+00:00",
+  "source_commit": null,
+  "strategy": {
+    "path": "strategies/round4_synthesis.py",
+    "sha256": "fcb312dc01e724f0350e6ef0fb8eeca7a41b16a3238a3f97402e0095b864090d",
+    "overrides": {
+      "TAKE_TH": "0.8"
+    },
+    "parent": {
+      "path": "/tmp/qminers-clean-round4/strategies/round4_synthesis.py",
+      "sha256": "4e3e600c26c776f2ad4d21b826d43f27cb34f1a32b9147d23599a24a6e8b9c57"
+    },
+    "selection": "Nondominated in PnL, sampled 1s drawdown and inventory penalty; retained guarded exits and all beneficial alpha components."
+  },
+  "dataset": {
+    "path": "data/round4_public.csv.gz",
+    "compressed_sha256": "a5417c3cffb0d102c5f04b916dce4197ef395901424ab76f7f7a9599f52e2a11",
+    "csv_sha256": "61c0b6d149e5e50806f1b09ba17fa69ac3e5d8d2cf884d6f11ce17b833af8a56",
+    "events": 2398520,
+    "first_time_s": "0.005934",
+    "last_time_s": "5999.999361",
+    "scope": "entire-public-dataset-is-train"
+  },
+  "replay": {
+    "trader": "dev",
+    "trader_class": "Round4Synthesis",
+    "data_file": "/tmp/qminers-clean-round4/data/round4_public.csv",
+    "latency": 0.005,
+    "position_limit": 100,
+    "max_potential_position": 1000,
+    "position_breach_penalty_per_second": 10000.0,
+    "run_timestamp": "2026-11-08T09:27:54.436082",
+    "wall_s": 137.6257402896881,
+    "cpu_s": 137.602601,
+    "slot": 3,
+    "exit": 0,
+    "accounts": 1,
+    "splits": false,
+    "refit": false,
+    "logs": false,
+    "public_depth": 20,
+    "python": "3.13.15"
+  },
+  "attribution": {
+    "member": null,
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "xhigh"
+  },
+  "metrics": {
+    "fills": 7999,
+    "traded_volume": 881334,
+    "inventory": 100,
+    "cash": 367603.0,
+    "mark_price": 9554.0,
+    "breach_penalty": 13699.310000000005,
+    "pnl": 1309303.69,
+    "pnl_se": 95197.22398400019,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 100
+  },
+  "checks": {
+    "reached_last_market_event": true,
+    "final_curve_matches_result": true,
+    "pnl_identity": true,
+    "source_matches_spec": true,
+    "curve_points": 6001,
+    "export_byte_identical_to_measured_source": true,
+    "single_strategy_class": true,
+    "source_below_1mib": true,
+    "local_import_and_call_screen": true
+  },
+  "evidence": {
+    "source": "hc/runs/r4/c4n_4e3e600c_take_up",
+    "curve_sha256": "38acc52929280504dc9c2e270cca5634383342149a3cb5b3aa662b3017986e24",
+    "export_commit": "e7c195fc72b4186a0f898126cf1ace7f25e7b140",
+    "completed_at_note": "Observation time: wall.json persistence after simulator completion.",
+    "export_provenance": "Final export is byte-for-byte identical to the source actually replayed by the selected neighborhood run; no post-measurement executable edits."
+  },
+  "selection": {
+    "objectives": [
+      "maximize_pnl",
+      "minimize_sampled_1s_max_drawdown",
+      "minimize_inventory_penalty"
+    ],
+    "metrics": {
+      "pnl": 1309303.69,
+      "sampled_1s_max_drawdown": 3144.0,
+      "inventory_penalty": 13699.310000000005,
+      "delta_vs_remote_apex": 19319.09999999986,
+      "delta_pct_vs_remote_apex": 1.4976225413669366,
+      "train_fifths_delta_vs_remote_apex": [
+        2541.6199999999953,
+        5448.0,
+        12633.0,
+        -2312.5200000000186,
+        1008.9999999998836
+      ],
+      "gain_after_removing_best_60s_block": 7902.09999999986,
+      "local_region_worst_pnl": 1302359.44,
+      "local_region_worst_ratio": 0.9946962266638079
+    },
+    "parameters": {
+      "W_BASE": 0.6,
+      "W_NEW": 0.4,
+      "TAKE_TH": 0.8,
+      "CT_FV": 0.25,
+      "FAIR_K": 0.5,
+      "FV_COEF": [
+        0.4193079484219739,
+        0.34333490820019996,
+        0.24374383622663864,
+        0.36231412149540165
+      ],
+      "EDGE_INC": 0.0,
+      "EDGE2": 1.05,
+      "ENTRY_U": -0.4,
+      "ENTRY_ZHI": -0.2,
+      "OPPQ_LO": 10,
+      "TSL_MIN_US": 70000,
+      "VT_COOL_US": 5000,
+      "RIDE_TARGET": 1000,
+      "RIDE_TIMEOUT_US": 20000
+    },
+    "robustness_evidence": "Five measured parameter points in a cross centered at W_NEW=.4, TAKE_TH=.75; selected TAKE_TH=.80 is an endpoint, not the center of a newly tested grid.",
+    "generalization": "Not measured: every Round 4 public row is TRAIN. Local sensitivity, realized drawdown and concentration are proxies only."
+  }
+}

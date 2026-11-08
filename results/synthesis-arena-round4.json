@@ -1,0 +1,22 @@
+{
+  "protocol": "arena-public-submission-v1",
+  "strategy": {
+    "path": "strategies/round4_synthesis.py",
+    "sha256": "fcb312dc01e724f0350e6ef0fb8eeca7a41b16a3238a3f97402e0095b864090d"
+  },
+  "submitted_at": "2026-11-08T09:49:58.918910+00:00",
+  "status_checked_at": "2026-11-08T09:53:41.217031+00:00",
+  "evaluation": {
+    "id": "e1e83eff-cfc4-4021-b4b2-ab8aea66f3d5",
+    "createdAt": "2026-11-08T09:49:58.892Z",
+    "roundId": "35ab7d80-3312-417e-9816-62a27fbd1a3e",
+    "status": "RUNNING",
+    "type": "PUBLIC",
+    "isFinal": false
+  },
+  "checks": {
+    "uploaded_source_verified": true
+  },
+  "local_replay": "results/synthesis-round4.json",
+  "note": "Arena status snapshot. Local TRAIN metrics are recorded separately; no Arena score was available at this observation."
+}

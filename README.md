@@ -68,6 +68,17 @@ parameter overrides; an unknown completion timestamp stays unknown. The **Rozbor
 tab opens the full offline core analysis, including all 64 jump clusters, from
 `analysis/r4-baseline/` on the same dashboard server. No replay is needed to view it.
 
+`strategies/round4_synthesis.py` is the measured local Pareto candidate from the remote
+top 20, concept ablations, 24 optimization trials and local parameter checks.
+Its full-TRAIN PnL is **1,309,303.69**, maximum drawdown on the saved 1 s curve is
+**3,144**, and inventory penalty is **13,699.31**. The exported source is identical
+to the evaluated source. See [the receipt](results/synthesis-round4.json),
+[observed Pareto frontier](results/synthesis-pareto-round4.csv) and
+[selection report](PARETO.md). The [experiment evidence](results/synthesis-research-round4.json)
+retains all measured trials; the [Arena receipt](results/synthesis-arena-round4.json)
+identifies the submitted source. Generalization is
+unmeasured; all public Round 4 rows remain TRAIN.
+
 A strategy is one `.py` file defining one subclass of `BaseStrategy` (with several, the alphabetically first is used), constructible with no arguments:
 
 ```python

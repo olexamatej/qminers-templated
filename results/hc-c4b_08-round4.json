@@ -1,0 +1,86 @@
+{
+  "protocol": "saved-full-train-observation-v1",
+  "name": "Synthesis \u00b7 c4b_08",
+  "experiment": "Round 4 \u00b7 top-20 synthesis, ablation and Bayesian optimization",
+  "claim": "Measured continuous full public TRAIN replay; all attempted variants retained.",
+  "completed_at": "2026-11-08T09:17:23.768713+00:00",
+  "source_commit": null,
+  "strategy": {
+    "path": "hc/v/c4b_08.py",
+    "sha256": "5175d9b4a290c8f2cbdbacbb51335cef57a0964f8f41e7d3786eb18a8985f4fc",
+    "overrides": {
+      "W_NEW": "0.4",
+      "TAKE_TH": "0.75",
+      "FAIR_K": "0.3",
+      "CT_FV": "0.25",
+      "VT_COOL_US": "20000",
+      "EDGE_INC": "0.0",
+      "W_BASE": "0.6"
+    },
+    "parent": {
+      "path": "/tmp/r4-combine-bayes/apex_base.py",
+      "sha256": "afdf8ce4f291a8db3e5ed248b037968cc2e9cb179432e5030cc1c5c910dcf7c1"
+    }
+  },
+  "dataset": {
+    "path": "data/round4_public.csv.gz",
+    "compressed_sha256": "a5417c3cffb0d102c5f04b916dce4197ef395901424ab76f7f7a9599f52e2a11",
+    "csv_sha256": "61c0b6d149e5e50806f1b09ba17fa69ac3e5d8d2cf884d6f11ce17b833af8a56",
+    "events": 2398520,
+    "first_time_s": "0.005934",
+    "last_time_s": "5999.999361",
+    "scope": "entire-public-dataset-is-train"
+  },
+  "replay": {
+    "trader": "dev",
+    "trader_class": "FairValueRider",
+    "data_file": "/tmp/qminers-clean-round4/data/round4_public.csv",
+    "latency": 0.005,
+    "position_limit": 100,
+    "max_potential_position": 1000,
+    "position_breach_penalty_per_second": 10000.0,
+    "run_timestamp": "2026-11-08T09:17:23.751504",
+    "wall_s": 202.4203884601593,
+    "cpu_s": 196.367988,
+    "slot": 6,
+    "exit": 0,
+    "accounts": 1,
+    "splits": false,
+    "refit": false,
+    "logs": false,
+    "public_depth": 20,
+    "python": "3.13.15"
+  },
+  "attribution": {
+    "member": null,
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "xhigh"
+  },
+  "metrics": {
+    "fills": 8569,
+    "traded_volume": 948800,
+    "inventory": 100,
+    "cash": 346806.0,
+    "mark_price": 9554.0,
+    "breach_penalty": 14141.900000000005,
+    "pnl": 1288064.1,
+    "pnl_se": 94011.35110863831,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 100
+  },
+  "checks": {
+    "reached_last_market_event": true,
+    "final_curve_matches_result": true,
+    "pnl_identity": true,
+    "source_matches_spec": true,
+    "curve_points": 6001
+  },
+  "evidence": {
+    "source": "hc/runs/r4/c4b_08",
+    "curve_sha256": "023586bc8bc574bd398a62a796229b85261f9873bff77fcfcba5c8aadbd7e84f",
+    "export_commit": "e7c195fc72b4186a0f898126cf1ace7f25e7b140",
+    "completed_at_note": "Observation time: wall.json persistence after simulator completion."
+  }
+}
