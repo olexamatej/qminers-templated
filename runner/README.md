@@ -1,8 +1,8 @@
-# Temporary Round 2 upload runner
+# Temporary Round 3 upload runner
 
 A standard-library HTTP API wrapping `experiment.py run --config ...`, with the
 unchanged default five expanding folds, initial training fraction 0.375, inside
-Round 2 train `[67, 3600000000)` microseconds. Accounts reset between folds and
+Round 3 train `[1095, 3600000000)` microseconds (Round 2 until the 8 November import; earlier upload records are on `88ff641e…`). Accounts reset between folds and
 market history reconstructs the book. HB25 strategies use the existing automatic
 fit adapter; other policies run fixed. Unsupported learned feature contracts fail
 rather than silently selecting a different fit. This is local evaluation, not an
@@ -78,7 +78,7 @@ uploaded future-fold coefficients. This documentation does not claim deployment.
 
 `start.sh` is the concrete startup script for the requested Barbora2 deployment.
 It expects a private directory `/scratch/project/atr-26-7/xwitpe00/qminers-runner`
-containing `repo/` (this source plus `data/round2.csv.gz`), `tools/cloudflared`, and
+containing `repo/` (this source plus `data/round3.csv.gz`), `tools/cloudflared`, and
 `runtime/venv` created using the frozen lockfile and native extra. Managed Python
 must also live under `runtime/`, so it is visible within the sandbox. Start inside
 a Slurm allocation, account `atr-26-7`, partition `qcpu`, one CPU node, 16 hours.

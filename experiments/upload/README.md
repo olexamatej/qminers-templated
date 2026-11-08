@@ -23,7 +23,7 @@ discoverable without rewriting their source, attribution or results.
 
 ## 1. Hypothesis
 
-The service's infrastructure claim is completion of five locked Round 2 train folds,
+The service's infrastructure claim is completion of five locked current-round train folds (Round 3 since 8 November; earlier rows are Round 2),
 not improvement of any strategy. Research hypotheses and decisions remain in their
 own Zx reports. Importing evidence does not promote or submit a strategy.
 

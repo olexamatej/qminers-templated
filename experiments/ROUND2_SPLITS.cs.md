@@ -1,5 +1,7 @@
 # Round 2: zamknuté časové splity
 
+> **Archivováno 8. 11. 2026 při importu Round 3.** Soubor je nyní `data/archive/round2_ARCHIVED_DO_NOT_USE.csv.gz` (stejné bajty a hash); níže uváděná cesta `data/round2.csv.gz` znamená tento archiv. Pro nový výzkum používej [Round 3](ROUND3_SPLITS.cs.md).
+
 **Current exposure, 18:43 UTC:** all three user-authorized full replays completed over every event. The whole tape is now explored development evidence; the original test is no longer untouched. [Full results and provenance](r2-20261107-183000z-top-three/README.md#full-round-2-outcome-2026-11-07-1843-utc). Original lock rules and the immutable manifest below record the initial partition.
 
 Zamknuto 7. 11. 2026 kolem 18:20 UTC před ekonomickou analýzou tohoto souboru. Autoritativní je neměnný [dataset manifest](datasets/88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4.json).
@@ -29,10 +31,10 @@ V nové cloně/worktree:
 
 ```bash
 uv sync --frozen
-gzip -dk data/round2.csv.gz
+gzip -dk data/archive/round2_ARCHIVED_DO_NOT_USE.csv.gz
 .venv/bin/python experiment.py cache \
   --dataset 88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4 \
-  --file data/round2.csv.gz
+  --file data/archive/round2_ARCHIVED_DO_NOT_USE.csv.gz
 .venv/bin/python experiment.py doctor \
   --dataset 88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4
 ```

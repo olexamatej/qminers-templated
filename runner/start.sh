@@ -13,10 +13,10 @@ mkdir -p data state runtime/native-cache
 runtime/venv/bin/python - <<'PY'
 import gzip, hashlib, shutil
 from pathlib import Path
-identifier = '88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4'
+identifier = '1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15'
 path = Path('data') / (identifier + '.csv')
 if not path.exists():
-    with gzip.open('repo/data/round2.csv.gz', 'rb') as source, path.open('wb') as output:
+    with gzip.open('repo/data/round3.csv.gz', 'rb') as source, path.open('wb') as output:
         shutil.copyfileobj(source, output)
 assert hashlib.file_digest(path.open('rb'), 'sha256').hexdigest() == identifier
 secret = Path('secret')

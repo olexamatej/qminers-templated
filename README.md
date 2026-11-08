@@ -6,6 +6,8 @@ Nový výzkum: [key findings](experiments/KEY_FINDINGS.cs.md), [aktivní modely]
 
 **For strategy research, start with the [experiment and strategy index](experiments/README.md).** Every experiment has its own branch and a report with its hypothesis, mechanism and measured results. All attempts remain available on `main` under `experiments/`; demonstrated contributions also enter `strategies/`. Agents follow [AGENTS.md](AGENTS.md) and the local [market-experiment skill](skills/market-experiment/SKILL.md).
 
+For the local results-to-next-idea loop, run `uv run python experiment.py focus`. Select a compatible baseline, screen its variants, and draft one mechanism from the exact measured parent with `idea`. Follow the [short iteration guide](experiments/ITERATION.cs.md).
+
 ```
 strategies/   standalone strategies and starter examples; see the index for evidence and known issues
               market_maker.py, a passive quoter joining the touch, skewed by inventory
@@ -15,7 +17,7 @@ tools/        compare.py, backtests strategies x data files x parameter grids in
               markouts.py, what the mid did 0.1 s, 1 s, ... after each of your fills, from a full-logs run
 experiments/  central index, report template and reproducible archives of all attempts
 skills/       repository-local agent research workflow
-data/         round2.csv.gz (current) and downloaded round inputs; archive/ holds the superseded Round 1 tape
+data/         round3.csv.gz (current) and downloaded round inputs; archive/ holds the superseded Round 1 and 2 tapes
 logs/         simulator output (git-ignored)
 simulator/    the exchange simulator package
 explorer/     the backtest explorer package
@@ -27,10 +29,10 @@ explorer/     the backtest explorer package
 
 ```bash
 uv sync                                        # Python 3.13 and everything else, into .venv
-gzip -dk data/round2.csv.gz                     # retain the archive; simulator reads plain CSV
+gzip -dk data/round3.csv.gz                     # retain the archive; simulator reads plain CSV
 ```
 
-The current input is the Round 2 public tape `data/round2.csv.gz` (2,193,064 events, 100 minutes), supplied by Matyas on November 7, 2026. **[Round 2 splits are locked](experiments/ROUND2_SPLITS.cs.md): train before 3600 s, validation 3600–4800 s, test from 4800 s. Use the experiment runner; do not inspect/backtest the full tape while the test is reserved.** The Round 1 tape is archived as `data/archive/round1_ARCHIVED_DO_NOT_USE.csv.gz`; don't use it for new work. See [CORE_KNOWLEDGE.md](CORE_KNOWLEDGE.md) for file hashes and historical dataset details. `strategies/archive/round1/trend_follower.py` is a simple trend-following example with a known order-lifecycle issue documented in the core knowledge; it is not a validated baseline. Official rounds use recorded market data.
+The current input is the Round 3 public tape `data/round3.csv.gz` (2,412,805 events, 100 minutes), supplied by Matyas on November 8, 2026. **[Round 3 splits are locked](experiments/ROUND3_SPLITS.cs.md): train before 3600 s, validation 3600–4800 s, test from 4800 s. Use the experiment runner; do not inspect/backtest the full tape while the test is reserved.** The Round 1 and Round 2 tapes are archived as `data/archive/round{1,2}_ARCHIVED_DO_NOT_USE.csv.gz`; don't use them for new work. See [CORE_KNOWLEDGE.md](CORE_KNOWLEDGE.md) for file hashes and historical dataset details. `strategies/archive/round1/trend_follower.py` is a simple trend-following example with a known order-lifecycle issue documented in the core knowledge; it is not a validated baseline. Official rounds use recorded market data.
 
 ## Generating event tapes and training snapshots
 
@@ -46,11 +48,11 @@ from a training window, with reconstructed starting queues and a provenance
 manifest. See [the usage and replay instructions](tools/event_tapes.md).
 These are related stress cases, not independent synthetic markets.
 
-Use `uv run python data/generate_snapshots.py --input data/round2.csv.gz --out-dir data/lob_synthetic`
+Use `uv run python data/generate_snapshots.py --input data/round3.csv.gz --out-dir data/lob_synthetic`
 to reconstruct train-only L2 snapshots and generate augmented copies. See
 [data/README.md](data/README.md) for parameters and output format. These ML samples
 are not Insert/Cancel tapes for simulator backtests; the default exclusive cutoff
-is 3600 seconds for the locked Round 2 training split.
+is 3600 seconds for the locked Round 3 training split.
 
 ## Using the my-quant knowledge base
 
@@ -139,7 +141,7 @@ avoid queuing a duplicate evaluation.
 uv run --no-sync python experiment.py run --config experiments/configs/<candidate-id>.json
 ```
 
-First register your hypothesis/candidate using the [workflow](experiments/WORKFLOW.cs.md). The runner returns a new run ID, stores immutable inputs/results in `experiments/runs/<run-id>/`, and writes full local logs plus `pnl.csv` to `logs/experiments/<run-id>/`. PnL includes cash, terminal inventory markout and penalties. The underlying `exchange-simulator` CLI can replay a whole tape, so use the runner's five expanding walk-forward folds inside the current round's locked train segment (Round 2). Single-window train/check reproduction requires `--legacy-replay`; validation and final are separate frozen-candidate confirmations.
+First register your hypothesis/candidate using the [workflow](experiments/WORKFLOW.cs.md). The runner returns a new run ID, stores immutable inputs/results in `experiments/runs/<run-id>/`, and writes full local logs plus `pnl.csv` to `logs/experiments/<run-id>/`. PnL includes cash, terminal inventory markout and penalties. The underlying `exchange-simulator` CLI can replay a whole tape, so use the runner's five expanding walk-forward folds inside the current round's locked train segment (Round 3). Single-window train/check reproduction requires `--legacy-replay`; validation and final are separate frozen-candidate confirmations.
 
 Walk-forward folds are independent. Each starts a fresh strategy, engine and
 account and is reseeded, so on Linux the worker runs them in parallel (one
@@ -177,7 +179,7 @@ compile.
 Measure replay time in separate processes and check matching results:
 
 ```bash
-uv run python benchmark_backtest.py --backtest data/round2.csv --repeats 3 --trace
+uv run python benchmark_backtest.py --backtest data/round3.csv --repeats 3 --trace
 ```
 
 The benchmark compares all result fields and the complete PnL curve, optionally
