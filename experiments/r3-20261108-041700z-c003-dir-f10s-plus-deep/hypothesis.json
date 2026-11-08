@@ -1,0 +1,13 @@
+{
+  "based_on_runs": [
+    "20261108T011356276907Z-7a706947599c"
+  ],
+  "change_reason": null,
+  "claim": "Combining zero-intercept clean directional HB25 (with and without the 10s flow damper f10s) with prefix-fitted R3 deep-insert / DMR signals merges the Fold 3-5 gains of dir_r1 (+4838) with the Fold 1-3 gains of C006 (+4006) to achieve >= 2% gain and higher paired t.",
+  "created_utc": "2026-11-08T04:17:32.230329+00:00",
+  "id": "r3-20261108-041700z-c003-dir-f10s-plus-deep",
+  "parent": null,
+  "rationale": "Add constructor keywords DIR_MODE (0=off, 1=COEF_DIR_R1, 2=COEF_DIR_R1_F10S keeping f10s damper) and R3_MODE (0=off, 1=deep-only D-w0.5, 2=DMR-w0.5) on top of C003.",
+  "revision": 1,
+  "success_criterion": "Development screen fixed before measurement: {'min_gain_pct': 2.0, 'min_gain': 0.0, 'min_wins': None, 'max_penalty': None, 'max_drawdown': None, 'min_t': 2.0}; unset risk budgets use baseline values; paired block t >= min_t; unset min_wins adds no fold gate. No automatic promotion; disabled/control parity required."
+}

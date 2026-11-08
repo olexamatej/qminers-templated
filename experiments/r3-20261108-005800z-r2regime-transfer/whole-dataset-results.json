@@ -1,5 +1,5 @@
 {
-  "provenance": "User-authorized continuous full-tape replays (validation and test opened); evidence in full-tape/. C001-C005: Padias / claude-sonnet-5-5 / high. C006-C007: Padi142 / gpt-6.1-sol / high. Each result retains its original attribution.",
+  "provenance": "Padias / claude-opus-5-5 / high. User-authorized continuous full-tape replays (validation and test opened); evidence in full-tape/.",
   "results": {
     "r3-20261108-005800z-r2regime-transfer-C005": {
       "dataset": "1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15",
@@ -89,6 +89,19 @@
       "attribution": {
         "member": "Padi142",
         "model": "gpt-6.1-sol",
+        "reasoning_effort": "high"
+      }
+    },
+    "r3-20261108-005800z-r2regime-transfer-C008": {
+      "dataset": "1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15",
+      "strategy_sha256": "07536e25184fa527cbce246f5b70f1b1fbf8ef4a0d001c6f4b7084a1399c0f10",
+      "params": {},
+      "seed": 0,
+      "pnl": 582485.56,
+      "source": "experiments/r3-20261108-005800z-r2regime-transfer/full-tape/r3-20261108-005800z-r2regime-transfer-C008.json",
+      "attribution": {
+        "member": "Padias",
+        "model": "claude-opus-5-5",
         "reasoning_effort": "high"
       }
     }
