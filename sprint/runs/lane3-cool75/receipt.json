@@ -1,0 +1,21 @@
+{
+  "command": [
+    "uv",
+    "run",
+    "exchange-simulator",
+    "--strategy",
+    "sprint/lane3/cool75.py",
+    "--backtest",
+    "data/round3_train.csv",
+    "--log-dir",
+    "sprint/runs/lane3-cool75",
+    "--no-logs"
+  ],
+  "started_at": "2026-11-08T00:57:51.386855+00:00",
+  "source_sha256": "924d51294c93aa91aed33e3b5e0ea68990f4b8456d6c89bb8d788a095c507a1b",
+  "attribution": {
+    "member": "Dominik Huml",
+    "model": "gpt-6.1-sol",
+    "effort": "high"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "cfg": "take-w0.5-f0",
+  "command": [
+    "uv",
+    "run",
+    "exchange-simulator",
+    "--strategy",
+    "sprint/lane2/take-w0.5-f0.py",
+    "--backtest",
+    "data/round3_train.csv",
+    "--log-dir",
+    "sprint/runs/lane2-take-w0.5-f0",
+    "--no-logs"
+  ],
+  "source_sha256": "f540011e1f1284822aa39feb78a7ec48171ebb774337e927b3a1318b22822a91",
+  "elapsed_s": 37.169447898864746,
+  "exit_code": 0
+}

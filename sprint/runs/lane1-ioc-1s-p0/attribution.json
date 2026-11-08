@@ -1,0 +1,19 @@
+{
+  "member": "Dominik Huml",
+  "model": "gpt-6.1-sol",
+  "effort": "high",
+  "command": [
+    ".venv/bin/python",
+    "-I",
+    "sprint/lane1/replay.py",
+    "--strategy",
+    "sprint/lane1/ioc-1s-p0.py",
+    "--backtest",
+    "data/round3_train.csv",
+    "--log-dir",
+    "sprint/runs/lane1-ioc-1s-p0",
+    "--no-logs"
+  ],
+  "elapsed_s": 29.241834350978024,
+  "exit_code": 0
+}
