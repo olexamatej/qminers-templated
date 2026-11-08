@@ -98,6 +98,13 @@
       "sha256": "f7c6ff4f4e1f581b2661e94c236028f19e66e5bd9f480fa4c613e8769f273e84",
       "role": "candidate",
       "purpose": "r2-pnlmax regular state + separate volatile state (5 s RV gate 1.5; volatile takes without post-change wait, 50 ms cooldown, threshold 0.5, no calibration). Runner WF 125877 vs 107900, full tape 416002 vs 235586. Dominated by ifj. See experiments/r2-20261107-211600z-regime-switch/README.md."
+    },
+    {
+      "id": "round3-hindsight-ioc",
+      "strategy": "strategies/round3_hindsight_ioc.py",
+      "sha256": "2e42b7a261e01e91217603a0a947b4cbbe0466feeb4cc76a541da3fe72d65a90",
+      "role": "oracle-reference",
+      "purpose": "Full Round 3 hindsight IOC schedule; 1747782.89 net PnL, flat ending; best of 24 full-tape fits/combinations. Future information intentionally embedded. See experiments/r3-20261108-024100z-full-hindsight/README.md."
     }
   ]
 }
