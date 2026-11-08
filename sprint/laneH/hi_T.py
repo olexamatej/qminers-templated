@@ -198,7 +198,7 @@ class HybridTakeReplace(BaseStrategy):
     # Alarm = a callback with no visible change and no trade, while the market is calm (no market trade for
     # HI_CALM_US) at spread <= HI_SPREAD, confirmed within HI_CONFIRM_US by an order-id gap with no id seen in
     # between. Direction = sign(visible market inserts on bids - on asks over the last HI_DIR_US).
-    HI_MODE = 2               # 1: pull the run-over side for HI_HOLD_US; 2: 1 + IOC toward the direction
+    HI_MODE = 2               # 1: pull the run-over side for HI_HOLD_US; 2: 1 + IOC toward the direction; 3: detector only (HI_SOFT)
     HI_CALM_US = 200_000
     HI_SPREAD = 2
     HI_CONFIRM_US = 30_000
@@ -206,6 +206,8 @@ class HybridTakeReplace(BaseStrategy):
     HI_HOLD_US = 300_000
     HI_SLIP = 0               # mode 2: IOC limit this many ticks through the touch
     HI_TAKE_MAX = 200
+    HI_AGREE = False          # mode 2: take only when the forecast pred agrees with the alarm direction
+    HI_SOFT = 0.0             # pred += HI_SOFT * direction while the alarm holds (mode 3 = detector + soft only)
 
     def __init__(self):
         super().__init__()
@@ -690,6 +692,8 @@ class HybridTakeReplace(BaseStrategy):
         pred, qi = self._features(now, b1, a1, bq, aq, bq2, aq2, nb, na, trades)
         if self.R3_ENABLED:
             pred += self.r3_signal
+        if self.HI_SOFT and now < self.hi_until:
+            pred += self.HI_SOFT * self.hi_dir
         cpred = pred
         if self.SLOW_EMA_US:
             dt = now - self.ema_t
@@ -902,13 +906,14 @@ class HybridTakeReplace(BaseStrategy):
                     and (not self.TAKE_REDUCE_ONLY or self.inv >= self.TAKE_MIN_INV > 0
                          or (self.TAKE_MIN_INV == 0 and self.inv > 0)):
                 self._take(-1, b1, now)
-        if self.HI_MODE and now < self.hi_until:
+        if self.HI_MODE in (1, 2) and now < self.hi_until:
             # Lane H: a jump in hi_dir would run over the opposite passive side; stop quoting it.
             if self.hi_dir < 0:
                 buy = 0
             else:
                 sell = 0
-            if self.hi_fire and self.HI_MODE >= 2 and self.unwind_id is None and spread <= self.HI_SPREAD:
+            if self.hi_fire and self.HI_MODE == 2 and self.unwind_id is None and spread <= self.HI_SPREAD \
+                    and (not self.HI_AGREE or pred * self.hi_fire > 0):
                 self.t_max = self.HI_TAKE_MAX
                 self.t_slip = self.HI_SLIP
                 self._take(self.hi_fire, a1 if self.hi_fire > 0 else b1, now)

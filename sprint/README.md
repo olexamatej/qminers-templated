@@ -112,4 +112,24 @@ Continuous native replay of train [0, 3600) s:
 
 190 alarms/h (103 H1 / 87 H2). They catch 5/8 deep-insert clusters (474, 666, 1359, 2378, 2617 s; missed 958, 3190, 3407), **all 5 in the right direction**, 4–22 ms after the hidden insert. T makes +10.0k in those clusters ([−1, +3] s) and lifts the worst jump from −8.6k to −4.5k, but the other ~178 alarms (precision 6.3 %) cost ~32k. Break-even needs roughly 3× fewer false alarms at the same coverage.
 
-**Verdict: NO, lane closed.** All variants lose in both halves, so WF was not run. The signal is real and directional when it fires on a true hidden insert; the blocker remains precision (calm missed IOCs look the same in the public stream). The only lever left is a stricter calm threshold, which on 8 clusters/h would be fitting to specific events.
+Verdict for P/T/T3: NO.
+
+### Lane H follow-up: forecast-agreement filter (same session, ~04:10 UTC)
+
+Fixed before measuring: A = T but the IOC fires only when C006's own `pred` has the alarm's sign (`HI_AGREE`); A5 = A with calm ≥500 ms; C5 = T with calm ≥500 ms; S = no pull/take, `pred += 0.5·dir` for 300 ms. Flag-off copy re-checked: 341 238.56.
+
+| run | PnL | Δ vs C006 | H1 Δ | H2 Δ | penalty |
+|---|---:|---:|---:|---:|---:|
+| **A** | **352 341.56** | **+11 103 (+3.3 %)** | +1 847 | +9 256 | 715 |
+| A5 | 342 941.56 | +1 703 | +1 703 | 0 | 715 |
+| C5 | 341 535.56 | +297 | +297 | 0 | 715 |
+| S | 341 898.56 | +660 | +318 | +342 | 715 |
+| A, hold 150 ms | 352 672.56 | +11 434 | | | 715 |
+| A, hold 600 ms | 351 865.56 | +10 627 | | | 715 |
+| A, take max 100 | 352 134.56 | +10 896 | | | 715 |
+
+Plateau across hold/size neighbours. **Concentration: +9.1k of +11.1k is one 10 s bucket (2610 s, the 2617 s hidden insert, the largest jump on train)**; the rest is +2.0k spread over 474–600 s etc., with losses ≤ −200 per bucket. The agreement filter removes almost all false-alarm takes (fills 4801 vs 4802).
+
+WF (C008 = `hi_A.py`, run `20261108T020825448733Z-1c651cc70d69`, same plan as C006, model available 1350 s): **230 186.56 vs C006 221 017.56 (+9 169, +4.1 %)**; folds 27 714 / 44 522 / 83 243 / 28 151 / 46 557 vs 27 644 / 44 552 / 74 093 / 28 172 / 46 557 → +70 / −30 / +9 150 / −21 / 0, **2/5 folds won** (fails the ≥3/5 rule; the gain is the fold-3 jump, other folds ±70).
+
+Verdict: A is a cheap insurance overlay — near-zero cost outside true hidden inserts, large payoff on a big hidden-insert jump. It passes +2 % but not fold consistency because there are only ~4–8 such events per hour. Candidate for the R4 pool (re-check on new data), not promoted on R3 alone. All variants lose in both halves, so WF was not run. The signal is real and directional when it fires on a true hidden insert; the blocker remains precision (calm missed IOCs look the same in the public stream). The only lever left is a stricter calm threshold, which on 8 clusters/h would be fitting to specific events.
