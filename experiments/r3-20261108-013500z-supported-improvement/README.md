@@ -5,11 +5,15 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: LufyCZ · gpt-6.1-sol · high.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL celkem (Σ u foldů) | Vzorkovaný propad | Pokuta | Protokol / fit / plán | Skórovaný čas / účty | PnL průměr na fold | PnL / min | Full-tape PnL | PnL jednotlivých foldů |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | ---: | ---: | --- | --- |
+| [20261108T013617576743Z-762fcc579fa6](../runs/20261108T013617576743Z-762fcc579fa6/outcome.json) | r3-supported-improve-disabled | LufyCZ · gpt-6.1-sol · high | 1021586b / train | Dokončeno | 217012 | 9624 | 350 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 43402.4 | 5786.99 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 27010.0; F2: 41347.0; F3: 71905.0; F4: 29355.0; F5: 47395.0 |
+| [20261108T013620776627Z-e5e038d9383f](../runs/20261108T013620776627Z-e5e038d9383f/outcome.json) | r3-supported-improve-supported | LufyCZ · gpt-6.1-sol · high | 1021586b / train | Dokončeno | 206814 | 6445 | 350 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 41362.8 | 5515.04 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 17803.0; F2: 39698.0; F3: 74607.0; F4: 28704.0; F5: 46002.0 |
+| [20261108T013623922287Z-47d3d0391175](../runs/20261108T013623922287Z-47d3d0391175/outcome.json) | r3-supported-improve-never | LufyCZ · gpt-6.1-sol · high | 1021586b / train | Dokončeno | 228769 | 4638 | 300 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 45753.8 | 6100.51 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 17555.0; F2: 39698.0; F3: 89711.0; F4: 28899.0; F5: 52906.0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. PnL celkem je součet foldů, nikoli jejich průměr. PnL/min je popisná normalizace, nikoli extrapolace na celou pásku. Stejný plán sám nestačí: srovnatelnost zdrojů, prostředí a nastavení ověřuje `experiment.py compare`. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -66,9 +70,40 @@ no resurrection of pulled quotes and actual runner parameter loading.
 
 ## 3. Results
 
-Not run. Decision pending. Code will remain in the experiment until the criteria
-and disabled control are assessed; all measured attempts remain discoverable on main.
+**Decision: archive for promotion.** Both changes improve the observed loss but fail the predeclared combined criteria; preserve them as experimental alternatives.
 
 | UTC | Member / model / effort | Attempt | Result |
 | --- | --- | --- | --- |
 | 2026-11-08 01:35 | LufyCZ / gpt-6.1-sol / high | Register diagnostic-based quote-quality mechanism and fixed three-run budget | Not run |
+
+### Actual results
+
+| Policy / run | PnL | Delta | Folds won | Max sampled DD | Penalty | Time at >=100 lots | Maker / taker 1s markout |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| C003 / 854800f2c86f | 217012 | 0 | — | 9624 | 350 | 74.44% | .242 / .875 |
+| Disabled / 762fcc579fa6 | 217012 | 0 | parity | 9624 | 350 | 74.44% | .242 / .875 |
+| Supported / e5e038d9383f | 206814 | -10198 (-4.70%) | 1/5 | 6445 | 350 | 74.49% | .123 / .876 |
+| Never improve / 47d3d0391175 | 228769 | +11757 (+5.42%) | 2/5 | 4638 | 300 | 74.63% | .164 / .871 |
+
+[summary.json](summary.json) links full run IDs and includes all per-fold outcomes.
+Supported deltas: -9207 / -1649 / +2702 / -651 / -1393. Unconditional deltas:
+-9455 / -1649 / +17806 / -456 / +5511. Never-improve has higher total PnL and lower
+DD, but three folds lose and maker markout falls .078 ticks/lot; do not call this a
+robust successor. Its gain remains dominated by F3. Time pinned at the limit barely
+changes in either policy. The target minute improves from -6229 to -3527 for supported
+and +11577 for never-improve, which is insufficient to justify choosing on that minute.
+
+All disabled metrics, PnL hashes and ordered action/private digests match C003 exactly.
+Five focused tests pass; the existing shared saved-run audit was reused, with its
+previous output verified byte-for-byte unchanged. All economic/risk screen booleans
+are false. No thresholds were widened or added. Current incumbent stays unchanged.
+The reused baseline is source/plan/environment compatible with the three new runs.
+
+Next distinct quantity hypothesis: allow weakly supported improved quotes to close
+inventory only, with opening liquidity behind the market queue. This tests whether
+removing an entire reducing quote in the price-only guard threw away useful fills.
+No training/validation/test boundary changed and no submission occurred.
+
+| UTC | Member / model / effort | Attempt | Result |
+| --- | --- | --- | --- |
+| 2026-11-08 01:38 | LufyCZ / gpt-6.1-sol / high | Three native five-fold comparisons | Disabled parity; supported loses 4.7%; unconditional +5.4% but fails breadth/markout floors; archive |

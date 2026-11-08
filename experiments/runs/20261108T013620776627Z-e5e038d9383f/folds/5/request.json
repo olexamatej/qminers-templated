@@ -1,0 +1,18 @@
+{
+  "fit": "fixed",
+  "fold": {
+    "fold": 5,
+    "method": "expanding",
+    "training": [
+      [
+        1095,
+        3150000136
+      ]
+    ],
+    "validation": [
+      3150000136,
+      3600000000
+    ]
+  },
+  "parent": "20261108T013620776627Z-e5e038d9383f"
+}
