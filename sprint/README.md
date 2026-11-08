@@ -223,3 +223,21 @@ Continuous native replays (`sprint/xround/summary.txt`). C003 on R2 is 419 908, 
 | C5 + fc75 + os100 (C006) | −1 676 | −33 020 |
 
 The exposure cap that was 5/5 on R3 WF loses on both older rounds. It fits R3 and does not generalize; drop it for R4.
+
+### Astra round 2 and the token bucket (runner WF on C003 + R1/R2 cross-round)
+
+Tables are in `sprint/laneL/runner_summary2.txt` and `runner_summary3.txt`; the cross-round results are in `sprint/xround/summary.txt`.
+C003 control: 194 340. Every new flag reproduces it when off. The `_features` AST is hash-locked by the runner's HB25 adapter, so new
+state lives outside that method.
+
+| Mechanism | Best R3 WF | R2 Δ | R1 Δ | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Token bucket `TB_MAX` 75, `TB_US` 500 ms | +3 378 (+1.7 %), 5/5 | −9 360 | −48 042 | R3 overfit. Only 75 lots × 100–500 ms works; neighbours are ≤ 0 |
+| `FLIPCAP` × `ORDER_SIZE` grid | +1 807 (+0.9 %), 5/5 | (fc75/os100 −6.5k) | (−28k) | R3 overfit |
+| IOC-cluster side cap (Astra 4) | +1 142, 3/5 | — | — | noise |
+| Online fill-value ridge (Astra 3) | +437, 2/5 | — | — | noise |
+| Queue-preserving clip via `modify_order` | identical to cancel | — | — | inert |
+| 1-lot sentinels 3–6 ticks deep | −0.1 … −0.6 % | — | — | no |
+
+Every exposure limiter helps on R3, the hour with one 360-tick decline and big pre-jump sweeps. Each one loses on R1 and R2.
+The R3 gain is regime-specific, not edge. For R4, keep C003's full quote size.
