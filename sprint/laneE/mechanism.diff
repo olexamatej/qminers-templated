@@ -1,0 +1,134 @@
+--- sprint/laneE/parent.py	2026-11-08 01:16:36.352699494 +0000
++++ sprint/laneE/off.py	2026-11-08 01:16:36.361968211 +0000
+@@ -61,6 +61,10 @@
+ 
+ 
+ class HybridTakeReplace(BaseStrategy):
++    HB_WALL = 0
++    HB_LADDER = False
++    HB_NOFLOW = False
++    HB_STATE = -1  # -1 all, 0 last regular, 1 last volatile
+     FV_MODE = 3  # 0 off, 1 volatile takes, 3 volatile takes plus passive skew/pull
+     FV_WEIGHT = 0.5
+     FV_FILTER = True
+@@ -193,6 +197,12 @@
+ 
+     def __init__(self):
+         super().__init__()
++        self.hb_maxid = -1
++        self.hb_b = self.hb_a = 0
++        self.hb_recent = {}
++        self.hb_pending = []
++        self.hb_ptr = 0
++        self.hb_blocked = set()
+         self.fv_maxid = -1
+         self.fv_mid = 0.0
+         self.fv_b = self.fv_a = 0
+@@ -357,8 +367,70 @@
+         value = sum(c * v for c, v in zip(self.FV_COEF, x))
+         self.fv_signal = max(-6.0, min(6.0, value)) * self.FV_WEIGHT
+ 
++    def _hb_book(self, snapshot, b1, a1):
++        now = snapshot.timestamp_us
++        if self.HB_LADDER:
++            live = set()
++            new = []
++            mx = self.hb_maxid
++            for sign, book in ((1, snapshot.bids), (-1, snapshot.asks)):
++                for o in book:
++                    if o.owner == 'market':
++                        k = int(o.order_id)
++                        live.add(k)
++                        if k > mx:
++                            new.append((k, sign, o.price))
++            self.hb_blocked.intersection_update(live)
++            new.sort()
++            for k, sign, price in new:
++                self.hb_maxid = k
++                dist = (self.hb_b or b1) - price if sign > 0 else price - (self.hb_a or a1)
++                if 2 <= dist <= 7:
++                    prior = self.hb_recent.get((sign, now - 2000))
++                    if prior is not None:
++                        self.hb_blocked.add(prior)
++                        self.hb_blocked.add(k)
++                    self.hb_recent[(sign, now)] = k
++                    self.hb_pending.append((sign, now))
++            i = self.hb_ptr
++            while i < len(self.hb_pending) and self.hb_pending[i][1] < now - 2000:
++                self.hb_recent.pop(self.hb_pending[i], None)
++                i += 1
++            self.hb_ptr = i
++            if i > 1000:
++                del self.hb_pending[:i]
++                self.hb_ptr = 0
++            self.hb_b, self.hb_a = b1, a1
++        if self.HB_STATE >= 0 and self.regime != self.HB_STATE:
++            return None
++        q = []
++        counts = []
++        for sign, touch, book in ((1, b1, snapshot.bids), (-1, a1, snapshot.asks)):
++            q1 = q2 = n1 = 0
++            for o in book:
++                if o.owner != 'market':
++                    continue
++                dist = sign * (touch - o.price)
++                if dist > 1:
++                    break
++                if self.HB_WALL and o.quantity >= self.HB_WALL:
++                    continue
++                if self.HB_LADDER and int(o.order_id) in self.hb_blocked:
++                    continue
++                if dist == 0:
++                    q1 += o.quantity
++                    n1 += 1
++                elif dist == 1:
++                    q2 += o.quantity
++            q.extend((q1, q2))
++            counts.append(n1)
++        return q[0], q[2], q[1], q[3], counts[0], counts[1]
++
+     # ----------------------------------------------------------------- features
+-    def _features(self, now, b1, a1, bq, aq, bq2, aq2, nb, na, trades):
++    def _features(self, now, b1, a1, bq, aq, bq2, aq2, nb, na, trades, clean=None):
++        raw_qi = (bq - aq) / (bq + aq)
++        if clean is not None:
++            bq, aq, bq2, aq2, nb, na = clean
+         f = 0
+         v = 0
+         for t in trades:
+@@ -420,11 +492,13 @@
+             del m_v[:cut]
+             for k in range(5):
+                 mp[k] -= cut
++        if self.HB_NOFLOW:
++            fsum = [0, 0, 0, 0, 0]
+         spread = a1 - b1
+-        qi = (bq - aq) / (bq + aq)
++        qi = (bq - aq) / max(1, bq + aq)
+         qi2 = (bq2 - aq2) / (bq2 + aq2 + 1)
+-        qid = (bq + bq2 - aq - aq2) / (bq + bq2 + aq + aq2)
+-        ni = (nb - na) / (nb + na)
++        qid = (bq + bq2 - aq - aq2) / max(1, bq + bq2 + aq + aq2)
++        ni = (nb - na) / max(1, nb + na)
+         sq = 1.0 if qi > 0 else (-1.0 if qi < 0 else 0.0)
+         half = sq if spread % 2 == 1 else 0.0
+         f1s = tanh(fsum[2] / 1000.0)
+@@ -443,7 +517,7 @@
+             for c, xi in zip(self.COEF2, x):
+                 p2 += c * xi
+             self.pred2 = p2
+-        return p, qi
++        return p, raw_qi
+ 
+     # ----------------------------------------------------------------- public
+     def on_order_book_change(self, snapshot, trades):
+@@ -498,7 +572,8 @@
+             self._cancel_all()
+             return
+ 
+-        pred, qi = self._features(now, b1, a1, bq, aq, bq2, aq2, nb, na, trades)
++        clean = self._hb_book(snapshot, b1, a1) if self.HB_WALL or self.HB_LADDER else None
++        pred, qi = self._features(now, b1, a1, bq, aq, bq2, aq2, nb, na, trades, clean)
+         cpred = pred
+         if self.SLOW_EMA_US:
+             dt = now - self.ema_t

@@ -1,0 +1,65 @@
+{
+  "provenance": "Padias / claude-sonnet-5-5 / high. User-authorized continuous full-tape replays (validation and test opened); evidence in full-tape/.",
+  "results": {
+    "r3-trade-history-tree": {
+      "dataset": "1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15",
+      "strategy_sha256": "6b28a040059e2d7baa8240cf37f7d5d5b835977236f704425d2902ca54941931",
+      "params": {
+        "MODEL_KIND": "tree"
+      },
+      "seed": 0,
+      "pnl": 0.0,
+      "source": "experiments/r3-20261108-004800z-trade-history/full-tape/r3-trade-history-tree.json",
+      "attribution": {
+        "member": "Padias",
+        "model": "claude-sonnet-5-5",
+        "reasoning_effort": "high"
+      }
+    },
+    "r3-trade-history-logistic": {
+      "dataset": "1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15",
+      "strategy_sha256": "6b28a040059e2d7baa8240cf37f7d5d5b835977236f704425d2902ca54941931",
+      "params": {
+        "MODEL_KIND": "logistic"
+      },
+      "seed": 0,
+      "pnl": 0.0,
+      "source": "experiments/r3-20261108-004800z-trade-history/full-tape/r3-trade-history-logistic.json",
+      "attribution": {
+        "member": "Padias",
+        "model": "claude-sonnet-5-5",
+        "reasoning_effort": "high"
+      }
+    },
+    "r3-trade-history-markov": {
+      "dataset": "1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15",
+      "strategy_sha256": "6b28a040059e2d7baa8240cf37f7d5d5b835977236f704425d2902ca54941931",
+      "params": {
+        "MODEL_KIND": "markov"
+      },
+      "seed": 0,
+      "pnl": 0.0,
+      "source": "experiments/r3-20261108-004800z-trade-history/full-tape/r3-trade-history-markov.json",
+      "attribution": {
+        "member": "Padias",
+        "model": "claude-sonnet-5-5",
+        "reasoning_effort": "high"
+      }
+    },
+    "r3-trade-history-constant": {
+      "dataset": "1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15",
+      "strategy_sha256": "6b28a040059e2d7baa8240cf37f7d5d5b835977236f704425d2902ca54941931",
+      "params": {
+        "MODEL_KIND": "constant"
+      },
+      "seed": 0,
+      "pnl": 0.0,
+      "source": "experiments/r3-20261108-004800z-trade-history/full-tape/r3-trade-history-constant.json",
+      "attribution": {
+        "member": "Padias",
+        "model": "claude-sonnet-5-5",
+        "reasoning_effort": "high"
+      }
+    }
+  }
+}

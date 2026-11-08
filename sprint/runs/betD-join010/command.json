@@ -1,0 +1,12 @@
+[
+  "uv",
+  "run",
+  "exchange-simulator",
+  "--strategy",
+  "sprint/betD/join010.py",
+  "--backtest",
+  "data/round3_train.csv",
+  "--log-dir",
+  "sprint/runs/betD-join010",
+  "--no-logs"
+]

@@ -1,0 +1,122 @@
+{
+ "10": {
+  "n": 150,
+  "pnl_pre": {
+   "C003": 118607,
+   "r2-regime": 108178,
+   "bo0036": 102745,
+   "joint6": 103324,
+   "ifj": 85046,
+   "oracle1s": 199259
+  },
+  "pnl_post": {
+   "C003": 163087,
+   "r2-regime": 156773,
+   "bo0036": 155809,
+   "joint6": 154262,
+   "ifj": 151513,
+   "oracle1s": 245877
+  },
+  "precursor_cover": "98/150",
+  "precursor_lead_med_ms": 964,
+  "take_ticks_per_lot": {
+   "0.2": {
+    "mean": -0.41,
+    "pos": "34/150"
+   },
+   "1": {
+    "mean": 1.3,
+    "pos": "82/150"
+   },
+   "3": {
+    "mean": 1.33,
+    "pos": "81/150"
+   },
+   "5": {
+    "mean": 0.35,
+    "pos": "73/150"
+   }
+  }
+ },
+ "15": {
+  "n": 89,
+  "pnl_pre": {
+   "C003": 98713,
+   "r2-regime": 93043,
+   "bo0036": 86094,
+   "joint6": 86802,
+   "ifj": 68833,
+   "oracle1s": 166251
+  },
+  "pnl_post": {
+   "C003": 88102,
+   "r2-regime": 82324,
+   "bo0036": 86416,
+   "joint6": 84162,
+   "ifj": 84023,
+   "oracle1s": 135879
+  },
+  "precursor_cover": "62/89",
+  "precursor_lead_med_ms": 1227,
+  "take_ticks_per_lot": {
+   "0.2": {
+    "mean": -0.52,
+    "pos": "18/87"
+   },
+   "1": {
+    "mean": 0.52,
+    "pos": "45/87"
+   },
+   "3": {
+    "mean": 0.71,
+    "pos": "42/87"
+   },
+   "5": {
+    "mean": 0.21,
+    "pos": "42/87"
+   }
+  }
+ },
+ "30": {
+  "n": 10,
+  "pnl_pre": {
+   "C003": 3269,
+   "r2-regime": -4645,
+   "bo0036": -10684,
+   "joint6": -11775,
+   "ifj": -26086,
+   "oracle1s": 41959
+  },
+  "pnl_post": {
+   "C003": 3229,
+   "r2-regime": 2360,
+   "bo0036": 3947,
+   "joint6": 3200,
+   "ifj": 4424,
+   "oracle1s": 14727
+  },
+  "precursor_cover": "9/10",
+  "precursor_lead_med_ms": 50,
+  "take_ticks_per_lot": {
+   "0.2": {
+    "mean": -0.8,
+    "pos": "1/10"
+   },
+   "1": {
+    "mean": -0.8,
+    "pos": "4/10"
+   },
+   "3": {
+    "mean": -4.7,
+    "pos": "4/10"
+   },
+   "5": {
+    "mean": -4.5,
+    "pos": "3/10"
+   }
+  }
+ },
+ "deep8_precision_K10_1s": "495/1068",
+ "deep12_precision_K10_1s": "56/96",
+ "deep20_precision_K10_1s": "27/29"
+}

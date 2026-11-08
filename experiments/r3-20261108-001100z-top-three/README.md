@@ -23,7 +23,7 @@ Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky t
 | Round / branch | 3 / `experiments/r3-20261108-001100z-top-three` |
 | Member / exact AI model / reasoning effort | LufyCZ / gpt-6.1-sol / high |
 | Registered | 2026-11-08 UTC, before strategy measurement |
-| Parent reports | [regime IFJ](../r2-20261107-211600z-regime-switch/README.md), [full-tape ranking](../r2-20261107-222600z-leaderboard-top100/README.md) |
+| Parent reports | [regime IFJ](../r2-20261107-211600z-regime-switch/README.md), [full-tape ranking](../../archive/round2/experiments/r2-20261107-222600z-leaderboard-top100/README.md) |
 | Baseline | frozen `regime-ifj-joint6`, SHA-256 `1d9c33c2a5b30aadfb3c16cf7286706fa8ad68f1566db360999a097df3dbb780` |
 | Source identities / selection | [selection.json](selection.json) |
 

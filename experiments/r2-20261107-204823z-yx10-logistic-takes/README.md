@@ -7,16 +7,7 @@ Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručn
 
 Kdo / model / reasoning effort: neuvedeno.
 
-Stav práce přebíráme z [evidence kampaně](../../research/yx_20261107/runtime.json).
-
-| Fáze | Stav |
-| --- | --- |
-| Příprava | Čeká |
-| Měření | Čeká |
-| Vyhodnocení | Čeká |
-| Začlenění | Čeká |
-
-Hotová příprava ani začlenění neznamenají prokázanou ziskovost.
+Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
 V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
 
@@ -29,7 +20,7 @@ Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky t
 | Member / model / effort | LufyCZ / gpt-6-astra / xhigh |
 | Created | 2026-11-07T20:48:23.639021+00:00 |
 | Branch | experiments/r2-20261107-204823z-yx2-measurement-contract (shared first-tranche implementation; each family keeps its own immutable identity) |
-| Parent / scope | [Campaign contract](../../research/yx_20261107/README.md); HB5/HB8 are controls, independent probe where stated |
+| Parent / scope | [Campaign contract](../../archive/round2/research/yx_20261107/README.md); HB5/HB8 are controls, independent probe where stated |
 
 ## 1. Hypothesis
 
@@ -47,7 +38,7 @@ Explicit yx-model-v1 uses existing HB25 market-only extraction, first observatio
 
 Compact SignalObserver captures output every>=50ms, matures same-timestamp-inclusive labels strictly after endpoint, excludes and counts EOF immature labels. Reports corr/direction/MSE/calibration/tail counts; logistic/table Brier/log-loss, quantile pinball/coverage/width. These are signal-label outcomes, not counterfactual fill rewards or net fill markout. Original HB8 forecast observer is unchanged. Mechanical tests include future perturbation, full five-fold fit, scalar export parity, observer action/PnL parity and probability direction guards.
 
-Main candidate budget:12; all controls counted separately. [Frozen design](../../research/yx_20261107/tranche3-plan.json).
+Main candidate budget:12; all controls counted separately. [Frozen design](../../archive/round2/research/yx_20261107/tranche3-plan.json).
 
 ## 3. Actual results
 

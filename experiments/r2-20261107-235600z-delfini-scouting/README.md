@@ -20,7 +20,7 @@ Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky t
 | Team member / AI model / reasoning effort | LufyCZ / `kimi` / `xhigh` |
 | Branch | `experiments/r2-20261107-235600z-delfini-scouting` |
 | Created | 2026-11-07T23:56Z, after the public leaderboard observation below and before any new market-tape or strategy measurement |
-| Parent evidence | [Round 7 regime IFJ selection](../r2-20261107-211600z-regime-switch/README.md#round-7-user-request-2304-utc-5-more-minutes), [full public runner comparison](../r2-20261107-222600z-leaderboard-top100/README.md), [IFJ research limits](../../research/ifj_deep_research_20261107/REPORT.cs.md) |
+| Parent evidence | [Round 7 regime IFJ selection](../r2-20261107-211600z-regime-switch/README.md#round-7-user-request-2304-utc-5-more-minutes), [full public runner comparison](../../archive/round2/experiments/r2-20261107-222600z-leaderboard-top100/README.md), [IFJ research limits](../../archive/round2/research/ifj_deep_research_20261107/REPORT.cs.md) |
 | Economic baseline | [regime_ifj_joint6.py](../r2-20261107-211600z-regime-switch/final/regime_ifj_joint6.py), recorded SHA-256 `1d9c33c2a5b30aadfb3c16cf7286706fa8ad68f1566db360999a097df3dbb780`; existing full 100-minute public replay 495302.83 and WF 182304; fresh identical-protocol baseline required before any candidate comparison |
 | Experimental / promoted code | `strategy.py` on the experiment branch after registration / none |
 

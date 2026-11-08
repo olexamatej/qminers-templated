@@ -22,6 +22,28 @@ number does not replace an entry's explanation; preserve and link original evide
   buy from -100 closes 100 short and opens 100 long. This does not establish that a
   closing-only restriction is profitable: the R3 implementation failed its screen.
 
+## Reusable market observations
+
+- **[Condition fresh-value disagreement on quote age](decisions/age-aware-quote-value.md) — investigate.**
+  Share read-only age/value observations and use one account/order manager; enable
+  trading only after a strategy-specific paired test. The R3 standalone 25-lot,
+  one-second IOC policy earned 11898 across five train folds, but missed its risk
+  gate and did not establish additive incumbent profit. The decision record gives
+  the mechanism, worked examples, exact settings, original evidence, failed reserve
+  and passive-exit controls, integration proposal and conditions for adoption.
+
+- **[React to large executed IOCs](decisions/react-to-large-executed-iocs.md) — adopt the behavior; any channel
+  will do.**
+  - Large IOCs are the only takers with a per-trade edge: +0.94 ticks/lot after 1 s, gone by 60 s.
+  - A strategy should move toward a big IOC within about a second and must not fade it. Executed size per
+    `taker_order_id` is visible in `trades`.
+  - C003 already covers this through its flow forecast and takes: within 2 s it trades 179k flow-side lots at
+    +1.25/lot.
+  - A dedicated follow/pull overlay on C003 lost 3.3k–15.8k (R3 train walk-forward). Firing it 5 s late lost 71.9k,
+    so the timing is real.
+  - Check that a new parent reacts within about 50 ms. Add an explicit follow (≥ 600 executed lots or 3+ level
+    sweeps) only if it does not.
+
 - **[Do not equate fill markout with incremental policy profit](decisions/fill-markout-is-not-policy-profit.md).**
   A learned opening gate improved its selected opening-fill markout (.8504→.8745
   ticks/lot) while losing 2468 total PnL. Actual fill prices already include the

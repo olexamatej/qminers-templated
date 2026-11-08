@@ -29,7 +29,7 @@ Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky t
 | Registered | 2026-11-08 UTC, before new feature-outcome or policy measurements |
 | Parent | [frozen joint6](../runs/20261108T001041609363Z-408918c3879a/request.json); source SHA-256 `1d9c33c2a5b30aadfb3c16cf7286706fa8ad68f1566db360999a097df3dbb780` |
 | Dataset | [Round 3 locked manifest](../datasets/1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15.json) |
-| Sources | [toolbox](../../tools/tape_toolbox.md), [rules](../../tools/tape_patterns.json), [prior failures](../KEY_FINDINGS.cs.md), [R2 quote-pause failure](../../research/ifj_niche_wave_20261107/RESULTS.cs.md) |
+| Sources | [toolbox](../../tools/tape_toolbox.md), [rules](../../tools/tape_patterns.json), [prior failures](../KEY_FINDINGS.cs.md), [R2 quote-pause failure](../../archive/round2/research/ifj_niche_wave_20261107/RESULTS.cs.md) |
 | Code | `baseline.py` byte-preserved parent; `strategy.py` proposed standalone implementation |
 
 ## 1. Hypothesis

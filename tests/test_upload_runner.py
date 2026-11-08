@@ -3,6 +3,8 @@ import importlib.util
 import json
 from pathlib import Path
 import tempfile
+import subprocess
+from types import SimpleNamespace
 import threading
 import unittest
 from urllib.error import HTTPError
@@ -15,6 +17,28 @@ spec.loader.exec_module(service)
 
 
 class UploadTests(unittest.TestCase):
+    def test_full_replay_retains_result_and_reports_timeout(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            captured = root / 'source'
+            captured.mkdir()
+            def replay(command, **kwargs):
+                (root / 'full-tape/result.json').write_text('{"pnl": 123}')
+                self.assertEqual(kwargs['cwd'], captured)
+                self.assertEqual(kwargs['timeout'], 900)
+                self.assertIn('--no-logs', command)
+                return SimpleNamespace(returncode=0)
+            with patch.object(service.subprocess, 'run', side_effect=replay):
+                result = service.full_replay(root, captured)
+            self.assertEqual(result['metrics']['pnl'], 123)
+            self.assertEqual(result['coefficient_policy'], 'uploaded-weights-no-refit')
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            with patch.object(service.subprocess, 'run', side_effect=subprocess.TimeoutExpired('replay', 900)):
+                result = service.full_replay(root, root)
+            self.assertEqual(result['status'], 'failed')
+            self.assertTrue((root / 'full-tape.json').exists())
+
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         root = Path(self.tmp.name)

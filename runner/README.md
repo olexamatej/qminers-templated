@@ -6,7 +6,9 @@ Round 3 train `[1095, 3600000000)` microseconds (Round 2 until the 8 November im
 market history reconstructs the book. HB25 strategies use the existing automatic
 fit adapter; other policies run fixed. Unsupported learned feature contracts fail
 rather than silently selecting a different fit. This is local evaluation, not an
-organizer submission.
+organizer submission. Each upload also runs a continuous replay across the full
+Round 3 tape, using the uploaded weights without refitting. This diagnostic
+includes exposed validation/test periods and is not an out-of-sample score.
 
 Set `RUNNER_URL` to the private HTTPS base URL supplied at deployment (including
 its secret path, without a trailing slash). Upload the raw `.py` file:
@@ -25,8 +27,9 @@ Open `RUNNER_URL` in a browser for the live dashboard. It refreshes every two
 seconds with node CPU usage, per-thread activity, memory, load and saved jobs.
 The table scrolls within the screen; search or filter it, then select a job for
 its metadata, live fold progress, metrics, errors and available timing profiles.
-The Top PnL card shows the highest finite aggregate PnL among completed five-fold
-evaluations across all jobs, regardless of table filters. Select it for that job's details.
+The table shows five-fold PnL and full-tape PnL side by side. Separate top cards
+rank each metric across completed Round 3 jobs, regardless of table filters.
+Select a card for that job's details. Old-round or unidentified records are excluded.
 Pause stops refreshes while inspecting a row. CPU and memory describe the whole
 allocated node, including compilation and preparation, rather than one strategy.
 `GET /status` provides the same authenticated telemetry as JSON.
@@ -38,7 +41,10 @@ visible rather than leaving the page at Connecting.
 
 The dashboard is a gateway on compute-node loopback port 8767. It proxies the
 unchanged upload/result API to the evaluator; deploying it does not restart jobs.
-The current allocation uses upstream 8766; fresh `start.sh` deployments use 8765.
+The current Round 3 allocation uses evaluator port 8768 and gateway port 8769;
+fresh `start.sh` deployments use evaluator 8765 and gateway 8767.
+Use `bash runner/ingress.sh JOB_ID 8769` for the current gateway, or omit the
+second argument for the fresh-deployment default.
 The latest evaluator code from main is copied for new uploads; existing frozen
 jobs retain their original code. Evaluation caches remain isolated per upload;
 this deployment does not mount a writable cache shared by uploaded strategies.
@@ -50,8 +56,11 @@ curl --fail-with-body "$RUNNER_URL/jobs/JOB_ID"
 curl --fail-with-body "$RUNNER_URL/health"
 ```
 
-Poll until `outcome.status` becomes `completed` or `failed`. Completed results
-include aggregate metrics and each fold's metrics. Up to 32 evaluations run at a
+Poll until top-level `status` becomes `completed` or `failed`. `outcome` retains
+the five-fold metrics and `full_tape` records the independent continuous result,
+status, runtime and uploaded-weight policy. A full-tape failure retains successful
+five-fold results but makes the overall job fail. Both must succeed for overall
+`completed` status. The dashboard shows `full tape` while that second phase runs. Up to 32 evaluations run at a
 time, with five fold workers each (160 fold processes on the 192-CPU node).
 HTTP 409 means all 32 slots are occupied; retry later. `/health` reports
 `active_evaluations` and `max_parallel_evaluations`. Files must be valid Python
@@ -72,7 +81,7 @@ replay support. With the matching evaluator snapshot deployed, a standalone IFJ 
 may declare class metadata `FIT_RECIPE = 'ifj-ols-v1'`; the existing auto-fit invocation
 then fits each expanding prefix. The unchanged markerless IFJ file remains the fixed
 control. Unsupported marked sources fail rather than falling back. See the
-[bounded deployment handoff](../research/r2_ifj_prefix_fit_20261107/DEPLOYMENT.md).
+[bounded deployment handoff](../archive/round2/research/r2_ifj_prefix_fit_20261107/DEPLOYMENT.md).
 Do not infer deployed support from `/health`, or replace missing server fitting with
 uploaded future-fold coefficients. This documentation does not claim deployment.
 
@@ -101,7 +110,8 @@ an isolated process/filesystem/network namespace: read-only system tools, Python
 runtime and data, a writable per-upload work directory, and a clean environment.
 SSH files and the service secret are absent. Each job receives an independent
 native build cache to avoid poisoning later evaluations. Evaluation has the
-existing 900-second budget; a 1020-second outer deadline also covers preparation.
+900-second budget per evaluation; a 1920-second outer deadline also covers
+preparation and both phases.
 This is a temporary service for trusted hackathon teammates, not a hardened
 multi-tenant execution platform. Results remain on scratch after shutdown; back
 up evidence before the cluster's scratch retention policy removes it.
@@ -111,6 +121,8 @@ Run the API boundary checks with:
 ```sh
 python3 -m unittest discover -s tests -p test_upload_runner.py
 ```
+
+## Historical Round 2 deployment
 
 Deployment verified on 2026-11-07: Slurm job `50934`, node `cn3`, account
 `atr-26-7`, partition `qcpu`, expiry `2026-11-08 12:00:32 UTC`. Public HTTPS
@@ -130,3 +142,31 @@ by the SSH forward and tunnel on `login2.barbora2.it4i.cz`. An idle original
 listener on 8765 keeps the existing batch script alive; new allocations use
 `start.sh` and its normal port 8765. The `barbora2` SSH alias can select either
 login node, so target login2 when inspecting the live ingress processes.
+
+## Round 3 migration
+
+The active results directory is `state-round3/`. Round 2 results were moved to
+`archive/round2-results-20261108/`; they remain auditable and do not appear in the
+active dashboard or rankings. New jobs use dataset `1021586b…`, five expanding
+train folds (initial fraction 0.375), then one continuous full-tape replay.
+The full-tape command, stdout, stderr, result, metadata and PnL curve are retained
+in each job's `full-tape/` directory. Its policy uses the original uploaded file,
+not any per-fold fitted coefficients. Full-tape evaluation for every upload was
+explicitly requested by the user on 2026-11-08.
+
+The in-place migration starts `boot-r3.sh` under the existing Slurm allocation,
+with native build output in `build-r3.log` and process logs in `service-r3.log`
+and `dashboard-r3.log`. The source snapshot is `repo-r3/`. The old idle evaluator
+is retained solely to keep the original batch allocation alive until its deadline.
+Public ingress was recreated because the original temporary tunnel stopped;
+the current hostname is printed in the private `tunnel.log`.
+
+Migration verification: two simultaneous no-trade uploads completed ten native
+train folds plus two native full-tape replays, with zero PnL as expected
+(runs `20261108T015252079920Z-614d610deaaa` and
+`20261108T015252071149Z-299c19cde438`). A third deliberate full-only failure
+retained all five successful train folds
+(`20261108T015500242199Z-2e1a28b02e26`). All three smoke records were archived in
+`archive/r3-migration-smoke-20261108/` so the active results list starts empty.
+These are infrastructure checks, not strategy evidence. Attribution: LufyCZ /
+`gpt-6.1-sol` / `high`, from the current Git identity and Codex session.

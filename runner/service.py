@@ -12,10 +12,36 @@ import signal
 import subprocess
 import sys
 import threading
+import time
 import uuid
 
 DATASET = '1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15'
 MAX_UPLOAD = 1024 * 1024
+
+
+def full_replay(root, captured):
+    """Continuous replay of the uploaded policy, independent of fold-specific fits."""
+    directory = root / 'full-tape'
+    directory.mkdir()
+    command = [sys.executable, '-c',
+               "from simulator.simulator import ExchangeSimulator; assert ExchangeSimulator.__module__ == 'simulator._engine_native'; from simulator.main import main; main()",
+               '--strategy', str(captured / 'strategy.py'), '--backtest', f'/data/{DATASET}.csv',
+               '--log-dir', str(directory), '--no-logs']
+    (directory / 'command.json').write_text(json.dumps(command))
+    started = time.monotonic()
+    try:
+        with (directory / 'stdout.txt').open('w') as stdout, (directory / 'stderr.txt').open('w') as stderr:
+            result = subprocess.run(command, cwd=captured, stdout=stdout, stderr=stderr, timeout=900)
+        if result.returncode:
+            raise RuntimeError((directory / 'stderr.txt').read_text()[-8192:] or f'Worker exited {result.returncode}')
+        outcome = {'status': 'completed', 'backend': 'simulator._engine_native',
+                   'metrics': json.loads((directory / 'result.json').read_text())}
+    except (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired) as error:
+        outcome = {'status': 'failed', 'error': str(error)}
+    outcome.update(protocol='continuous-full-tape-uploaded-policy-v1', dataset=DATASET,
+                   coefficient_policy='uploaded-weights-no-refit', runtime_seconds=time.monotonic()-started)
+    (root / 'full-tape.json').write_text(json.dumps(outcome))
+    return outcome
 
 
 def evaluate(root):
@@ -31,9 +57,21 @@ def evaluate(root):
     command = [sys.executable, 'experiment.py', 'run', '--config', 'experiments/configs/upload.json',
                '--member', meta['member'], '--model', meta['model'], '--effort', meta['effort']]
     result = subprocess.run(command, cwd=root, capture_output=True, text=True)
-    (root / 'response.json').write_text(result.stdout)
     (root / 'evaluation.stderr').write_text(result.stderr)
-    return result.returncode
+    try:
+        response = json.loads(result.stdout)
+    except ValueError:
+        response = {'outcome': {'status': 'failed', 'error': result.stderr[-8192:] or 'Evaluator returned no JSON'}}
+    response['dataset'] = DATASET
+    (root / 'walk-forward.json').write_text(json.dumps(response))
+    if response['outcome']['status'] == 'completed':
+        response['full_tape'] = full_replay(root, store.run_dir(response['run']) / 'source')
+    else:
+        response['full_tape'] = {'status': 'not-run', 'error': 'Five-fold evaluation failed'}
+    response['status'] = ('completed' if response['outcome']['status'] == 'completed'
+                          and response['full_tape']['status'] == 'completed' else 'failed')
+    (root / 'response.json').write_text(json.dumps(response))
+    return 0 if response['status'] == 'completed' else 1
 
 
 def sandbox_command(runtime, root):
@@ -46,7 +84,7 @@ def sandbox_command(runtime, root):
                '--ro-bind', str(runtime), str(runtime), '--bind', str(root), str(root),
                '--ro-bind', str(runtime.parent / 'data'), '/data',
                '--proc', '/proc', '--dev', '/dev', '--tmpfs', '/tmp', '--chdir', str(root)]
-    for key, value in dict(HOME='/tmp', PATH='/usr/bin:/bin', QMINERS_FOLD_JOBS='5',
+    for key, value in dict(HOME='/tmp', USER='runner', LOGNAME='runner', PATH='/usr/bin:/bin', QMINERS_FOLD_JOBS='5',
                            QMINERS_NATIVE_CACHE=str(root / 'native-cache'),
                            OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1').items():
         command += ['--setenv', key, value]
@@ -82,11 +120,11 @@ class Server(ThreadingHTTPServer):
                 process = subprocess.Popen(sandbox_command(self.runtime, directory), stdout=log,
                                            stderr=log, start_new_session=True)
                 try:
-                    process.wait(timeout=1020)
+                    process.wait(timeout=1920)
                 except subprocess.TimeoutExpired:
                     os.killpg(process.pid, signal.SIGKILL)
                     process.wait()
-                    raise TimeoutError('Compilation/evaluation exceeded 17 minutes')
+                    raise TimeoutError('Compilation and both evaluations exceeded 32 minutes')
             response = directory / 'response.json'
             if response.exists() and response.stat().st_size < 2_000_000:
                 result = json.loads(response.read_text())
@@ -100,6 +138,8 @@ class Server(ThreadingHTTPServer):
             self.busy.release()
 
     def save(self, job, value):
+        value.setdefault('dataset', DATASET)
+        value.setdefault('status', value.get('outcome', {}).get('status', 'unknown'))
         target = self.state / f'{job}.json'
         temporary = target.with_suffix('.tmp')
         temporary.write_text(json.dumps(value))
@@ -138,7 +178,8 @@ class Handler(BaseHTTPRequestHandler):
                                     'active_evaluations': len(self.server.running),
                                     'max_parallel_evaluations': self.server.workers,
                                     'protocol': 'expanding-walk-forward-v1', 'folds': 5,
-                                    'initial_train_fraction': 0.375, 'dataset': DATASET})
+                                    'initial_train_fraction': 0.375, 'dataset': DATASET,
+                                    'full_tape_protocol': 'continuous-full-tape-uploaded-policy-v1'})
         if route and re.fullmatch(r'jobs/[a-f0-9]{32}', route):
             target = self.server.state / f'{route[5:]}.json'
             if target.exists():
@@ -173,7 +214,7 @@ class Handler(BaseHTTPRequestHandler):
             directory.mkdir()
             (directory / 'strategy.py').write_bytes(source)
             (directory / 'upload.json').write_text(json.dumps(meta))
-            self.server.save(job, {'outcome': {'status': 'running'}})
+            self.server.save(job, {'dataset': DATASET, 'outcome': {'status': 'running'}})
             self.server.running.add(job)
             threading.Thread(target=self.server.execute, args=(directory,), daemon=True).start()
         except Exception:
@@ -198,8 +239,10 @@ def main():
         raise ValueError('Secret must be 32 random bytes, hex encoded')
     # A restart cannot resume a killed evaluation; make stale polls explicit.
     for path in args.state.glob('*.json'):
-        if json.loads(path.read_text()).get('outcome', {}).get('status') == 'running':
-            path.write_text(json.dumps({'outcome': {'status': 'failed', 'error': 'Service restarted'}}))
+        record = json.loads(path.read_text())
+        if record.get('outcome', {}).get('status') == 'running':
+            record.update(status='failed', outcome={'status': 'failed', 'error': 'Service restarted'})
+            path.write_text(json.dumps(record))
     Server(('127.0.0.1', args.port), args.repo.resolve(), args.state.resolve(),
            args.runtime.resolve(), secret, args.workers).serve_forever()
 
