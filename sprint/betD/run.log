@@ -1,0 +1,22 @@
+START off pid 2347485 load 4.9765625
+DONE {"cfg": "off", "exit_code": 0, "elapsed_s": 36.801, "sha256": "a7a51beb9284f44d5a012651cb09728c17529bd5ad332fb5854d627a11a8b319", "pnl": 330084.76, "penalty": 889.2399999999999}
+OFF EXACT RESULT AND CURVE PARITY OK
+START skew015 pid 2353060 load 5.35546875
+START skew030 pid 2353061 load 5.35546875
+START target030 pid 2353062 load 5.35546875
+DONE {"cfg": "skew015", "exit_code": 0, "elapsed_s": 43.006, "sha256": "e511fd28aabaead37a54a6aa6ae13a6b9f208941f272c4088642d8878d237ecc", "pnl": 325521.08, "penalty": 858.92}
+START join010 pid 2359499 load 8.15185546875
+DONE {"cfg": "target030", "exit_code": 0, "elapsed_s": 49.007, "sha256": "89e93744a3a140d838c900c0a2862804e5f0ecb36b0e1b73a263bc4d1093b0b3", "pnl": 305529.71, "penalty": 724.29}
+START join025 pid 2360299 load 8.1396484375
+DONE {"cfg": "skew030", "exit_code": 0, "elapsed_s": 50.009, "sha256": "ef175eb3836b7ebf651d4b6ffa885a5f1f619e6fabf0d1e92f13aed955c9f7ad", "pnl": 319741.08, "penalty": 808.92}
+START qa100 pid 2360330 load 8.1396484375
+DONE {"cfg": "join010", "exit_code": 0, "elapsed_s": 38.005, "sha256": "1763cf536f4190900bcb99a119d0c2b90edb3a68d6cc8e84ada0bd51b51f623c", "pnl": 330676.76, "penalty": 889.2399999999999}
+START qa300 pid 2365331 load 7.93505859375
+DONE {"cfg": "join025", "exit_code": 0, "elapsed_s": 39.005, "sha256": "361ef3c98713a1215d5a10c992e2ec90b8d32ab34feb51cc95bcbb4e15b8ca80", "pnl": 330832.76, "penalty": 889.2399999999999}
+START remove200 pid 2366369 load 8.32666015625
+DONE {"cfg": "qa100", "exit_code": 0, "elapsed_s": 52.007, "sha256": "20d4bd5ddb046515f806466340e22ef4ceaf41f944d3103c09ec81ea28c36ec3", "pnl": 307896.71, "penalty": 624.2900000000001}
+START combo pid 2368586 load 8.55029296875
+DONE {"cfg": "qa300", "exit_code": 0, "elapsed_s": 51.007, "sha256": "0bfb91fc024dc20f6573d3e1bcc45e551856e84a1dbf4f89d094c3e9dce7a6a3", "pnl": 317593.71, "penalty": 624.2900000000001}
+DONE {"cfg": "remove200", "exit_code": 0, "elapsed_s": 53.006, "sha256": "bc921c0a80e4374250c571bb6a97c6bc02da5366383edd8bfab3118863e8a193", "pnl": 315441.71, "penalty": 624.2900000000002}
+DONE {"cfg": "combo", "exit_code": 0, "elapsed_s": 45.005, "sha256": "676cd73f7945d7eb66a02f02b306d3c7a979f6c769facd1a8b7597ed6dec723b", "pnl": 296841.71, "penalty": 524.29}
+GRID COMPLETE

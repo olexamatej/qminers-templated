@@ -54,3 +54,5 @@ Verdict: accepted (plateau at weight 0.5, both filter settings pass 2 % / ≥3 f
 
 **Incumbent stays C003 (`sprint/lane2/both-w0.5-f1.py`), WF 217 012.**
 - **Lane 5 FV extensions on C003: NO.** 10 configs (weights 0.25/0.75, FV in regular state 0.25/0.5/0.75, horizon, smoothing); best reg025 +1.5k but H2 −49; rest noise or worse. FV weight 0.5 is the plateau.
+- **Bet C ceiling (ORACLE_DIAGNOSTIC, never a candidate):** C003 with hindsight 1 s mid move as `pred` = 508 505 (+54 %); 0.5 s 491 636; 5 s 387 868; oracle only in volatile 436 430 (+32 %); 50/50 mix 438 837. Take/quote size 50 → 467 310, 400 → no change. ⇒ forecast-bound, but even a perfect forecast in the current execution adds only ~+178k/h; size is not the limiter. Report `sprint/betC/REPORT.cs.md`.
+- **Bet D calm MM: NO meaningful gain.** Skew/target toward zero inventory in calm LOSES (−4.6k … −24.6k): holding ±100 earns. Queue-aware pulls/removal lose (−12k … −22k). Faster re-join +0.6k/+0.7k (noise, not WF-worth). Report `sprint/betD/README.md`.
