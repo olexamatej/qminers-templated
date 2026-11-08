@@ -4,6 +4,40 @@ Written 2026-11-08 after Round 2. Evidence and scripts: [research/jump_tell_2026
 Live tests of rule 1: [r3-20261108-001500z-id-gap-jump](r3-20261108-001500z-id-gap-jump/README.md) (economics), [r3-20261108-001600z-jump-guard](r3-20261108-001600z-jump-guard/README.md) (alarm discrimination).
 Each item says how strong its evidence is. Re-check them when the engine or round data change.
 
+## Backtest viewer checklist — questions before trusting a better score
+
+Use the exact frozen candidate and a compatible parent on the current round's locked
+train-only expanding walk-forward plan. Record numbers and run/log references for each
+answer; label observations, explanations and unknowns separately. A checklist is a
+diagnostic, not permission to tune on validation/test or promote a strategy.
+
+- [ ] **Fill quality:** Are buys followed by drops or sells by rises? Measure signed
+  forward markouts from actual fill prices, separately for maker/taker liquidity and
+  calm/jump periods. More fills alone do not establish better execution; LIMIT/IOC
+  submission types are not the same as maker/taker roles.
+- [ ] **Profit concentration:** Do we earn steadily or depend on a few moves? Inspect
+  block PnL, losing blocks, worst drawdown and recovery; report the largest blocks'
+  share of profit and the parent's improvement. Check what remains without them.
+- [ ] **Directional and regime exposure:** Does block PnL follow market direction,
+  volatility or flow? Inspect inventory entering the move and time near the inventory
+  limit. Correlation and retrospective stress labels are descriptive, not causal signals.
+- [ ] **Execution timing:** Around the worst losses, trace quote/send → cancel request
+  → exchange confirmation → fill. Did we predict wrongly, react late, or get filled
+  during the 5 ms delay? Check outstanding exposure while cancels are pending.
+- [ ] **Shared failures:** Do the candidate and parent/other strategies lose in the same
+  blocks? Compare aligned block PnL and downside overlap; different names or parameters
+  do not establish diversification. A combined strategy still needs a separate test.
+- [ ] **Inventory and liquidity accounting:** How much of final PnL is cash, inventory
+  valued against executable opposite-side depth, and penalty? Check every fold's end
+  position, time outside ±100, pending-order capacity and any EOF drain contribution.
+
+Use full logs for event diagnosis or the existing execution observer for compact fill
+markouts and inventory durations. Missing evidence means **unknown**, not passed.
+One-second PnL can miss intrasecond drawdowns; the ladder aggregates levels and does
+not show exact FIFO rank. Inspect the book's pre/post-event timestamp convention.
+
+Applied to the R3 incumbent: [viewer checklist audit](../research/r3_viewer_checklist_20261108/README.md).
+
 ## What happened in Round 2
 
 Delfini finished at 1.875M; the median of ranks 2–20 was 1.02M, and we were 6th at 1.18M.
