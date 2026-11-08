@@ -9,7 +9,7 @@ export UV_PROJECT_ENVIRONMENT="$PWD/runtime/venv"
 export QMINERS_NATIVE_CACHE="$PWD/runtime/native-cache"
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 QMINERS_FOLD_JOBS=5
 unset LD_PRELOAD
-mkdir -p data state runtime/native-cache
+mkdir -p data state-round3 runtime/native-cache
 runtime/venv/bin/python - <<'PY'
 import gzip, hashlib, shutil
 from pathlib import Path
@@ -27,9 +27,9 @@ secret.chmod(0o600)
 PY
 (cd repo; ../runtime/venv/bin/python build_native.py) > build.log 2>&1
 (cd repo; ../runtime/venv/bin/python -c "from simulator.simulator import ExchangeSimulator; assert ExchangeSimulator.__module__ == 'simulator._engine_native'")
-runtime/venv/bin/python repo/runner/service.py --repo repo --state state --runtime runtime --secret-file secret > service.log 2>&1 &
+runtime/venv/bin/python repo/runner/service.py --repo repo --state state-round3 --runtime runtime --secret-file secret > service.log 2>&1 &
 api_pid=$!
-runtime/venv/bin/python repo/runner/dashboard.py --state state --secret-file secret --upstream 8765 > dashboard.log 2>&1 &
+runtime/venv/bin/python repo/runner/dashboard.py --state state-round3 --secret-file secret --upstream 8765 > dashboard.log 2>&1 &
 dashboard_pid=$!
 trap 'kill "$api_pid" "$dashboard_pid" 2>/dev/null || true' EXIT
 wait "$api_pid"

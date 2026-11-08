@@ -1,0 +1,18 @@
+{
+  "cfg": "DMR-w0.5",
+  "command": [
+    "uv",
+    "run",
+    "exchange-simulator",
+    "--strategy",
+    "sprint/betA/DMR-w0.5.py",
+    "--backtest",
+    "data/round3_train.csv",
+    "--log-dir",
+    "sprint/runs/betA-DMR-w0.5",
+    "--no-logs"
+  ],
+  "exit_code": 0,
+  "elapsed_s": 81.46968841552734,
+  "source_sha256": "daf1eb821594fc10f7b3f60cc5ff218de4be8df4359ae8acfec5ca8995e4ec55"
+}

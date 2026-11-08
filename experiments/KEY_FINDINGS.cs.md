@@ -38,4 +38,4 @@ Souvislý full replay, resetované bloky a předpovědi fitované na budoucích 
 
 Staré modely jsou fyzicky přesunuté do [archivu Round 1](../strategies/archive/round1/README.md), bez změny kódu. Ve `strategies/` zůstávají pouze aktivní modely a template.
 
-Aktivní modely a jejich přesné zdroje určuje [active.json](../strategies/active.json). Všechny původní reporty, zdroje a runner records zůstávají v rozbalovacím historickém katalogu. [Podrobný audit](../research/round2_preparation_20261107/README.cs.md) obsahuje historii a omezení evidence.
+Aktivní modely a jejich přesné zdroje určuje [active.json](../strategies/active.json). Všechny původní reporty, zdroje a runner records zůstávají v rozbalovacím historickém katalogu. [Podrobný audit](../archive/round2/research/round2_preparation_20261107/README.cs.md) obsahuje historii a omezení evidence.

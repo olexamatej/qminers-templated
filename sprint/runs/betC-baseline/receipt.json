@@ -1,0 +1,21 @@
+{
+  "attribution": "Dominik Huml \u00b7 gpt-6.1-sol \u00b7 high",
+  "purpose": "ORACLE_DIAGNOSTIC, never submit",
+  "command": [
+    "uv",
+    "run",
+    "--no-sync",
+    "exchange-simulator",
+    "--strategy",
+    "sprint/betC/baseline_instrumented.py",
+    "--backtest",
+    "data/round3_train.csv",
+    "--log-dir",
+    "sprint/runs/betC-baseline",
+    "--no-logs"
+  ],
+  "strategy_sha256": "26e6d17334fb96a55b93af88f757c79dbbff8b50a827ebc9286640d77d55bda7",
+  "data_sha256": "792f2dbfaadc1cf05e97d3177f6fa69f7085fbc18ef170d5c91adfca31bd42f4",
+  "head": "bccb59d59440a1ec450e715fa4a253c7d3b848ac",
+  "outcome": "completed; result.json and pnl.csv inspected"
+}

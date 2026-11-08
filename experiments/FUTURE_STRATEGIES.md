@@ -32,6 +32,18 @@ number does not replace an entry's explanation; preserve and link original evide
   the mechanism, worked examples, exact settings, original evidence, failed reserve
   and passive-exit controls, integration proposal and conditions for adoption.
 
+- **[React to large executed IOCs](decisions/react-to-large-executed-iocs.md) — adopt the behavior; any channel
+  will do.**
+  - Large IOCs are the only takers with a per-trade edge: +0.94 ticks/lot after 1 s, gone by 60 s.
+  - A strategy should move toward a big IOC within about a second and must not fade it. Executed size per
+    `taker_order_id` is visible in `trades`.
+  - C003 already covers this through its flow forecast and takes: within 2 s it trades 179k flow-side lots at
+    +1.25/lot.
+  - A dedicated follow/pull overlay on C003 lost 3.3k–15.8k (R3 train walk-forward). Firing it 5 s late lost 71.9k,
+    so the timing is real.
+  - Check that a new parent reacts within about 50 ms. Add an explicit follow (≥ 600 executed lots or 3+ level
+    sweeps) only if it does not.
+
 ## Signal-to-action design — lessons from Round 3 train
 
 Evidence: [pressure lifecycle test](r3-20261108-003623z-pressure-lifecycle/README.md)

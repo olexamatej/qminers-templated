@@ -2,11 +2,18 @@
   "schema_version": 1,
   "models": [
     {
+      "id": "r3-regime-fv-dmr",
+      "strategy": "strategies/hybrid_mm_r3_regime_fv_dmr.py",
+      "sha256": "daf1eb821594fc10f7b3f60cc5ff218de4be8df4359ae8acfec5ca8995e4ec55",
+      "role": "candidate",
+      "purpose": "R3 submit candidate C006: C003 + deep-insert precursor (DMR, weight 0.5). Wins every R3 check by ~2%: WF 221018 vs 217012 (3/5 folds), continuous train 341239 vs 330085 with both halves better, penalty 715 vs 889, validation [3600,4800) 103492 vs 101482. Margins are inside pnl_se ~16k; C003 kept as fallback. See sprint/README.md."
+    },
+    {
       "id": "r3-regime-fv",
       "strategy": "strategies/hybrid_mm_r3_regime_fv.py",
       "sha256": "f8857abc3ec6c251e5265c7e742e66bcc6aa2555fc770550c526f5ff9f0f1b8d",
-      "role": "candidate",
-      "purpose": "R3 incumbent C003: r2-regime + insert-price fair value (fit R3 train [0,1350) s, weight 0.5, ladder/wall filter) in volatile takes and passive skew/pull. R3 train WF 217012 vs r2-regime 206293 vs joint6 165590; continuous train 330085. See sprint/README.md and experiments/r3-20261108-005800z-r2regime-transfer/. Default policy remains C003, exactly reproduced by native WF disabled control 20261108T014214795881Z-2280d24274f4. Optional constructor CLOSE_ONLY_IMPROVE=True is a measured risk alternative: WF 215608, sampled DD 3494 vs 9624, but fails fold/markout floors; not a promoted policy. See experiments/r3-20261108-014000z-reducing-improvement/."
+      "role": "fallback",
+      "purpose": "R3 previous incumbent C003 (superseded by r3-regime-fv-dmr): r2-regime + insert-price fair value (fit R3 train [0,1350) s, weight 0.5, ladder/wall filter) in volatile takes and passive skew/pull. R3 train WF 217012 vs r2-regime 206293 vs joint6 165590; continuous train 330085. See sprint/README.md and experiments/r3-20261108-005800z-r2regime-transfer/. The fallback source retains the local optional CLOSE_ONLY_IMPROVE=True risk alternative: WF 215608, sampled DD 3494 vs 9624, but it fails fold/markout floors and is not the default behavior. Default C003 behavior exactly reproduces native WF disabled control 20261108T014214795881Z-2280d24274f4. See experiments/r3-20261108-014000z-reducing-improvement/."
     },
     {
       "id": "hb5",

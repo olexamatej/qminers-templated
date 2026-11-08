@@ -1,0 +1,86 @@
+[
+  {
+    "cfg": "off",
+    "params": {},
+    "strategy": "sprint/betD/off.py",
+    "sha256": "a7a51beb9284f44d5a012651cb09728c17529bd5ad332fb5854d627a11a8b319"
+  },
+  {
+    "cfg": "skew015",
+    "params": {
+      "BD_SKEW": 0.0015
+    },
+    "strategy": "sprint/betD/skew015.py",
+    "sha256": "e511fd28aabaead37a54a6aa6ae13a6b9f208941f272c4088642d8878d237ecc"
+  },
+  {
+    "cfg": "skew030",
+    "params": {
+      "BD_SKEW": 0.003
+    },
+    "strategy": "sprint/betD/skew030.py",
+    "sha256": "ef175eb3836b7ebf651d4b6ffa885a5f1f619e6fabf0d1e92f13aed955c9f7ad"
+  },
+  {
+    "cfg": "target030",
+    "params": {
+      "BD_SKEW": 0.003,
+      "BD_TARGET": 0.6
+    },
+    "strategy": "sprint/betD/target030.py",
+    "sha256": "89e93744a3a140d838c900c0a2862804e5f0ecb36b0e1b73a263bc4d1093b0b3"
+  },
+  {
+    "cfg": "join010",
+    "params": {
+      "BD_JOIN": 0.1
+    },
+    "strategy": "sprint/betD/join010.py",
+    "sha256": "1763cf536f4190900bcb99a119d0c2b90edb3a68d6cc8e84ada0bd51b51f623c"
+  },
+  {
+    "cfg": "join025",
+    "params": {
+      "BD_JOIN": 0.25
+    },
+    "strategy": "sprint/betD/join025.py",
+    "sha256": "361ef3c98713a1215d5a10c992e2ec90b8d32ab34feb51cc95bcbb4e15b8ca80"
+  },
+  {
+    "cfg": "qa100",
+    "params": {
+      "QAWARE": true,
+      "AHEAD_TH": 100
+    },
+    "strategy": "sprint/betD/qa100.py",
+    "sha256": "20d4bd5ddb046515f806466340e22ef4ceaf41f944d3103c09ec81ea28c36ec3"
+  },
+  {
+    "cfg": "qa300",
+    "params": {
+      "QAWARE": true,
+      "AHEAD_TH": 300
+    },
+    "strategy": "sprint/betD/qa300.py",
+    "sha256": "0bfb91fc024dc20f6573d3e1bcc45e551856e84a1dbf4f89d094c3e9dce7a6a3"
+  },
+  {
+    "cfg": "remove200",
+    "params": {
+      "BD_REMOVE": 200
+    },
+    "strategy": "sprint/betD/remove200.py",
+    "sha256": "bc921c0a80e4374250c571bb6a97c6bc02da5366383edd8bfab3118863e8a193"
+  },
+  {
+    "cfg": "combo",
+    "params": {
+      "BD_SKEW": 0.003,
+      "BD_TARGET": 0.6,
+      "BD_JOIN": 0.1,
+      "BD_REMOVE": 200
+    },
+    "strategy": "sprint/betD/combo.py",
+    "sha256": "676cd73f7945d7eb66a02f02b306d3c7a979f6c769facd1a8b7597ed6dec723b"
+  }
+]

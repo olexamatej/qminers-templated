@@ -20,10 +20,10 @@ Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky t
 | Team member / model / reasoning effort | LufyCZ / claude-opus-5-5 / xhigh |
 | Branch | `experiments/r2-20261107-202500z-hb5-vol-extension` |
 | Created | 2026-11-07 20:25 UTC |
-| Parents | [HB5 loss diagnosis + parameter retune](../r2-20261107-185500z-vol-regime-params/README.md), [HB8 retune / HB5-R2 reference](../r2-20261107-191000z-hb8-params/README.md), [non-crash volatility study](../r2-20261107-193300z-noncrash-volatility/README.md) |
-| Baseline | [hb5_r2ref.py](../r2-20261107-191000z-hb8-params/hb5_r2ref.py) SHA-256 `b48141d6…5d01` (HB5 + MAX_POS 50 + PULL_TH 0.6); original HB5 as context control |
+| Parents | [HB5 loss diagnosis + parameter retune](../../archive/round2/experiments/r2-20261107-185500z-vol-regime-params/README.md), [HB8 retune / HB5-R2 reference](../../archive/round2/experiments/r2-20261107-191000z-hb8-params/README.md), [non-crash volatility study](../../archive/round2/experiments/r2-20261107-193300z-noncrash-volatility/README.md) |
+| Baseline | [hb5_r2ref.py](../../archive/round2/experiments/r2-20261107-191000z-hb8-params/hb5_r2ref.py) SHA-256 `b48141d6…5d01` (HB5 + MAX_POS 50 + PULL_TH 0.6); original HB5 as context control |
 | Decision | **promote as candidate**: all pre-registered criteria pass; [strategies/hybrid_mm_hb5_r2vol.py](../../strategies/hybrid_mm_hb5_r2vol.py) (byte-identical to [hb5_r2vol.py](hb5_r2vol.py)); no submission |
-| Related, not duplicated | [ordinary execution ablations](../r2-20261107-201000z-ordinary-ablations/README.md) (gpt-6.1-sol: forecast-against quote pulls, IOC gates, slow reversal; none conditioned on volatility) |
+| Related, not duplicated | [ordinary execution ablations](../../archive/round2/experiments/r2-20261107-201000z-ordinary-ablations/README.md) (gpt-6.1-sol: forecast-against quote pulls, IOC gates, slow reversal; none conditioned on volatility) |
 
 ## 1. Hypothesis
 

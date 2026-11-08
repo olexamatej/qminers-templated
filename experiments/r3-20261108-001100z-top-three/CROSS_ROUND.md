@@ -106,7 +106,7 @@ No strategy was tuned or promoted. Round 3 validation/test and the competition s
 
 ## Reproduction and checks
 
-Existing R2 sources/results: [`joint7_runner.jsonl`](../r2-20261107-211600z-regime-switch/results/joint7_runner.jsonl), [`joint6_runner.jsonl`](../r2-20261107-211600z-regime-switch/results/joint6_runner.jsonl), [filltox outcome](../runs/20261107T220259825131Z-dd3c6fdfe363/outcome.json). Source identity is in [selection.json](selection.json). Main cross-round source is frozen joint6 SHA-256 `1d9c33c2a5b30aadfb3c16cf7286706fa8ad68f1566db360999a097df3dbb780`.
+Existing R2 sources/results: [`joint7_runner.jsonl`](../r2-20261107-211600z-regime-switch/results/joint7_runner.jsonl), [`joint6_runner.jsonl`](../r2-20261107-211600z-regime-switch/results/joint6_runner.jsonl), [filltox outcome](../../archive/round2/experiments/runs/20261107T220259825131Z-dd3c6fdfe363/outcome.json). Source identity is in [selection.json](selection.json). Main cross-round source is frozen joint6 SHA-256 `1d9c33c2a5b30aadfb3c16cf7286706fa8ad68f1566db360999a097df3dbb780`.
 
 The [diagnostic harness](diagnose_transfer.py) has assertions for native backend, exact frozen source hash, saved fold outcomes, inventory/cash consistency, traded-volume reconciliation and exact PnL identity. All ten folds passed. [Raw arrays](diagnostics/raw/) preserve fill rows, market-mid changes and observed state samples; [verification](diagnostics/verification.json) records their schema/hashes. Replays do not alter order decisions; the initial harness code is recorded before measurement in commit `b800253f` (later changes only retain raw arrays with the report).
 

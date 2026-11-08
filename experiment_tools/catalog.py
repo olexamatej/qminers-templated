@@ -202,7 +202,9 @@ def catalog(root, write=False):
     fragments = list((root / 'experiments').glob('*/index-row.md'))
     if fragments:
         raise ValueError('Remove obsolete index-row.md files; run python experiment.py catalog --write')
-    known = {p.parent.name for p in reports}
+    # Archived rounds (tools/archive_round.py) keep their reports but leave the live index.
+    archived = {p.parent.name for p in root.glob('archive/*/experiments/*/README.md')}
+    known = {p.parent.name for p in reports} | archived
     missing = (set(ownership) | set(runs) | set(attributed)) - known
     if missing:
         raise ValueError(f'Missing experiment reports: {", ".join(sorted(missing))}')
