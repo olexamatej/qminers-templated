@@ -1,0 +1,11 @@
+done r3/B_chase wall 190s cpu 190s slot 4
+done r4/B_chase_off wall 192s cpu 192s slot 1
+done r4/B_chase wall 175s cpu 175s slot 2
+done r4/B_all wall 168s cpu 167s slot 3
+done r3/B_all wall 199s cpu 199s slot 5
+FAIL B_chase_off                        r4 d=        +0 (+0.00%) t=+0.00 h1=+0 h2=+0 segs+=0/5 top=None dpen=+0 dfills=+0 cpu=192s x1.09 {}
+LEAN B_chase                            r4 d=    +2,774 (+0.23%) t=+2.11 h1=+1,057 h2=+1,717 segs+=4/5 top=0.286 dpen=+0 dfills=+76 cpu=175s x0.99 {'CHASE': '1', 'CHASE_TH': '0.5'}
+PASS B_all                              r4 d=    +6,583 (+0.54%) t=+2.96 h1=+2,677 h2=+3,906 segs+=5/5 top=0.211 dpen=+100 dfills=+438 cpu=167s x0.95 {'CHASE': '1', 'CHASE_TH': '0.5', 'VT_COOL_US': '20_000', 'FAIR_K': '0.3'}
+LEAN B_chase                            r3 d=    +3,627 (+0.60%) t=+2.30 h1=+1,350 h2=+2,277 segs+=5/5 top=0.193 dpen=+0 dfills=+77 cpu=190s x1.28 {'CHASE': '1', 'CHASE_TH': '0.5'}
+LEAN B_all                              r3 d=    +6,740 (+1.12%) t=+3.22 h1=+3,074 h2=+3,666 segs+=5/5 top=0.107 dpen=-50 dfills=+397 cpu=199s x1.34 {'CHASE': '1', 'CHASE_TH': '0.5', 'VT_COOL_US': '20_000', 'FAIR_K': '0.3'}
+CHASE_DONE

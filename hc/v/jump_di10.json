@@ -1,0 +1,8 @@
+{
+ "base": "hc/v/jump_base.py",
+ "base_sha256": "1e252412faa23f6bb653954525ffde32c6ce6bda5bde68f49f1c2f4fa68fbf65",
+ "overrides": {
+  "RIDE_DI": "10"
+ },
+ "sha256": "a3fca7c7e65bddcf8b600af496e5762d692644c07cbeb5e8f594139041c99322"
+}

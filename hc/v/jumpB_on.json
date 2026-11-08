@@ -1,0 +1,8 @@
+{
+ "base": "hc/v/jumpB_base.py",
+ "base_sha256": "0c7a6222ce78313c74f155ebd3419df16db1a612ea2152047446890cc5b6a540",
+ "overrides": {
+  "RIDE_OWNFILL": "True"
+ },
+ "sha256": "785fd4b0010a88261f7021624446fe988ac07799f348a844e18cb8a30c5cd351"
+}

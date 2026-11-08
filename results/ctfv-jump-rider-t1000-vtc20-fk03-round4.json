@@ -1,0 +1,74 @@
+{
+  "protocol": "continuous-full-tape-fixed-weights-v1",
+  "started_at": "2026-11-08T07:52:10.924254+00:00",
+  "completed_at": "2026-11-08T07:55:28.995326+00:00",
+  "source_commit": "090b6cc20a0cb2ca034afa0deb08947838c11684",
+  "strategy": {
+    "path": "strategies/ctfv_jump_rider_t1000_vtc20_fk03.py",
+    "sha256": "bb83b6736b6d622b13eab80d937f219a96304405a6e4802d8c60f0aa99bf6b0f",
+    "parent": {
+      "path": "strategies/ctfv_jump_rider_t1000.py",
+      "sha256": "fe9c37a13d0d449237e50705d3fd0ae830a5bdf04a38446fe4b2a2c3593290b3"
+    },
+    "change": "Round-B hill-climb winner: VT_COOL_US 50000 -> 20_000 and FAIR_K 0.5 -> 0.3 on ctfv_jump_rider_t1000; everything else identical"
+  },
+  "dataset": {
+    "path": "data/round4_public.csv.gz",
+    "compressed_sha256": "a5417c3cffb0d102c5f04b916dce4197ef395901424ab76f7f7a9599f52e2a11",
+    "csv_sha256": "61c0b6d149e5e50806f1b09ba17fa69ac3e5d8d2cf884d6f11ce17b833af8a56",
+    "events": 2398520,
+    "first_time_s": "0.005934",
+    "last_time_s": "5999.999361",
+    "scope": "entire-public-dataset-is-train"
+  },
+  "replay": {
+    "accounts": 1,
+    "runs": 1,
+    "refit": false,
+    "splits": false,
+    "logs": false,
+    "python": "3.13.15",
+    "backend": "simulator.simulator.ExchangeSimulator",
+    "latency_seconds": 0.005,
+    "max_position": 100,
+    "max_potential_position": 1000,
+    "position_breach_penalty_per_second": 10000.0,
+    "command": [
+      "python",
+      "evaluate.py",
+      "strategies/ctfv_jump_rider_t1000_vtc20_fk03.py",
+      "data/round4_public.csv",
+      "--output",
+      "logs/ctfv-jump-rider-t1000-vtc20-fk03-round4"
+    ],
+    "interpreter": "/home/dev/projects/personal/qminers-templated/.venv/bin/python (Python 3.13.15)",
+    "wall_note": "machine shared with other replays"
+  },
+  "attribution": {
+    "member": "Dominik Huml",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "xhigh"
+  },
+  "metrics": {
+    "fills": 7658,
+    "traded_volume": 890220,
+    "inventory": 100,
+    "cash": 293348.0,
+    "mark_price": 9554.0,
+    "breach_penalty": 13798.310000000007,
+    "pnl": 1234949.69,
+    "pnl_se": 93433.27833612228,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 100
+  },
+  "evidence": "clean/round4:hc/notes/lead.md, section \"Round B\"; paired rows in hc/results.jsonl (B_both r4/r3 vs B_off)",
+  "checks": {
+    "exit_code": 0,
+    "unchanged_inputs": true,
+    "pnl_identity": true,
+    "final_curve_matches_result": true,
+    "curve_reaches_last_market_event": true
+  }
+}

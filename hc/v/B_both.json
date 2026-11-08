@@ -1,0 +1,9 @@
+{
+ "base": "strategies/ctfv_jump_rider_t1000.py",
+ "base_sha256": "fe9c37a13d0d449237e50705d3fd0ae830a5bdf04a38446fe4b2a2c3593290b3",
+ "overrides": {
+  "VT_COOL_US": "20_000",
+  "FAIR_K": "0.3"
+ },
+ "sha256": "bb83b6736b6d622b13eab80d937f219a96304405a6e4802d8c60f0aa99bf6b0f"
+}
