@@ -1,7 +1,6 @@
 """Observation-only reproduction of the frozen joint6 on one saved train fold.
 
-Run from the repository root with python -m experiments.<id>.diagnose_transfer
-(the directory contains hyphens, so use runpy.run_path if importing is needed).
+Run from the repository root with python -m experiments.<id>.diagnose_transfer.
 No policy changes; parity and an exact cash/inventory identity gate every output.
 """
 import argparse
@@ -21,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[2]
 REPORT = Path(__file__).resolve().parent
 HASHES = {2: '88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4',
           3: '1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15'}
-KINDS = {0: 'quote', 8: 'take', 9: 'jump_or_snipe', 7: 'unwind'}
+KINDS = {0: 'quote', 1: 'take', 3: 'jump_or_snipe', 2: 'unwind'}
 
 
 def run(round_number, fold_number):
