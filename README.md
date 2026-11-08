@@ -2,7 +2,7 @@
 
 ```
 strategies/   template_strategy.py, an empty strategy to copy and fill in; trend_follower.py, a simple working one
-data/         sample.csv.gz, a synthetic hour of trending prices to start on; the rounds downloaded from the website go here too (git-ignored)
+data/         sample.csv.gz, a synthetic hour of trending prices; round3.csv.gz, the complete Round 3 tape
 logs/         simulator output (git-ignored)
 simulator/    the exchange simulator package
 explorer/     the backtest explorer package
@@ -14,10 +14,11 @@ explorer/     the backtest explorer package
 
 ```bash
 uv sync                                        # Python 3.13 and everything else, into .venv
-uv run python -m gzip -d data/sample.csv.gz    # the simulator reads plain CSV only; one file at a time, the same for each downloaded round
+uv run python -m gzip -d data/sample.csv.gz    # the simulator reads plain CSV only
+uv run python -m gzip -d data/round3.csv.gz    # decompress the Round 3 tape when needed
 ```
 
-`data/sample.csv.gz` is synthetic and its price trends: one resting order per side, and every few seconds an aggressive order takes part of the touch, after which the quotes keep moving in that direction tick by tick for a few seconds and then give part of the move back. `strategies/trend_follower.py` is a simple trend-following strategy: it sends a one-lot IOC order at the touch in the direction of the trades it has just seen. The rounds are recorded market data and look nothing like the sample.
+`data/sample.csv.gz` is synthetic and its price trends: one resting order per side, and every few seconds an aggressive order takes part of the touch, after which the quotes keep moving in that direction tick by tick for a few seconds and then give part of the move back. `strategies/trend_follower.py` is a simple trend-following strategy: it sends a one-lot IOC order at the touch in the direction of the trades it has just seen. `data/round3.csv.gz` is the complete, unsplit Round 3 recording; real round data looks nothing like the sample.
 
 ## Writing a strategy
 
