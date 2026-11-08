@@ -158,3 +158,35 @@ and tracked its inventory, cash and PnL from its own tape fills (`scripts/bot_in
 Follow-up experiment: [r3-20261108-014200z-spread-position-lock](../../experiments/r3-20261108-014200z-spread-position-lock/README.md).
 It froze C003's position while the spread was ≥ 4–5 ticks. **Archived**: −25.6k, against −2.9k for the 10 s-late
 placebo. The position had already flipped 2–3 s before the spread blew out.
+
+### Can the two winning classes be used? (exploratory, 2026-11-08)
+
+- **Per-trade markouts** (`class_markouts.py` → `results/class_markouts.txt`, ticks/lot at execution price):
+
+  | Class | 5 ms | 1 s | 10 s | 60 s | To final mid |
+  | --- | ---: | ---: | ---: | ---: | ---: |
+  | Large IOC (taker) | −0.47 | +0.94 | +0.45 | −0.51 | +3.18 |
+  | Hidden deep insert (maker) | +0.91 | −1.57 | +0.04 | −2.73 | +118.5 |
+
+  The large-IOC edge lives about one second. The deep inserts' PnL is trend carry: they are a jump signal, not trades
+  worth copying.
+- **Following a large IOC 5 ms after seeing it** (`ioc_follow.py` → `results/ioc_follow.txt`):
+  - Size is what the strategy can see: the executed lots per `taker_order_id` in `trades`.
+  - The follow is an IOC at the opposite touch after +5 ms, marked at the mid.
+
+  | Executed lots | Events/min | Follow @1 s | Follow @10 s | Mid drift @1 s from +5 ms |
+  | --- | ---: | ---: | ---: | ---: |
+  | < 60 | 267 | −0.26 | −0.34 | +0.42 |
+  | 60–149 | 128 | −0.09 | −0.25 | +0.62 |
+  | 150–299 | 69 | +0.17 | −0.01 | +0.93 |
+  | 300–599 | 38 | +0.50 | −0.25 | +1.33 |
+  | ≥ 600 | 20 | **+1.16** | +0.74 | +2.12 |
+
+  For ≥ 300 lots: first half of train +0.61, second half +0.85, median +0.5. Caveats: equal weight per event; 54% of
+  the ≥ 600 IOCs sweep several levels, so available size at the new touch is unknown; exit costs about half a spread.
+- **Overlap with C003** (`c003_overlap.py` → `results/c003_overlap.txt`):
+  - C003 already follows 21% (≥ 300) to 25% (≥ 600) of these events with a same-direction take within 50 ms.
+  - Its passive fills against the flow within 1 s after such an IOC are 46.6k unique lots. They earn −0.03 ticks/lot
+    after 1 s, against +0.20 for its other passive fills. After ≥ 600-lot IOCs the gap widens at 5–30 s (−0.67 / −1.60).
+  - So passive protection is worth little at 1 s. A follow-take overlay on the unfollowed ≥ 300/600 events is the
+    testable idea.
