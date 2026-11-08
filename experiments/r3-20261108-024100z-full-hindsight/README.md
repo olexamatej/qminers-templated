@@ -51,3 +51,13 @@ Not run. No global optimality claim. No upload authorized.
 | UTC | Member / model / effort | Attempt | Result |
 | --- | --- | --- | --- |
 | 2026-11-08 02:41 | LufyCZ / gpt-6.1-sol / high | Register user-authorized full-tape hindsight protocol | not run |
+
+### Checkpoint — 2026-11-08 02:48 UTC
+
+Native build restored from its verified source-hash cache. Doctor reports the pinned Python/dependencies and canonical Round 3 dataset ready. DP/brute-force and conditional-depth checks pass.
+
+The initial ±100 control scores 1026103 net PnL with zero penalties. The best initial ±1000 path scores 1524658.65 at planning weight 1.5. Conditional round 1 uses initial weight 1 as its reference and weights 0.75/1/1.25/1.5; best 1664363.02 at 1.25. Conditional round 2 starts independently from initial weight 1.5, weights 1/1.25/1.5/2. Conditional round 3 starts from the completed round-1/1.25 path, weights 0.9/1/1.1/1.25. Each request/result file records exact identities; unfinished settings are not assigned scores.
+
+The fresh causal C006 baseline is 565994.56, penalty 865.44, final inventory +100. Its CLI source/result/metadata/PnL curve are preserved under baseline/. Preliminary `python -m simulator` failed before replay because the package has no __main__; the corrected `python -m simulator.main` succeeded. No engine or strategy changes were needed.
+
+The coarse selector is adapted from the preserved Round 2 implementation; its nonzero-origin timing regression passes. Every completed candidate so far passes exact standalone replay and static size/import/class/schedule checks. All attempts remain deliberately future-dependent.

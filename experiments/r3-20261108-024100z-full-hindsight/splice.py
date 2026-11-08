@@ -95,6 +95,9 @@ def main():
  assert ExchangeSimulator.__module__=='simulator._engine_native'
  assert sha256(a.data)=='1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15'
  root=Path(__file__).parent/a.label;root.mkdir(exist_ok=False)
+ (root/'request.json').write_text(json.dumps(dict(command=sys.argv,config=CONFIG,data_sha256=sha256(a.data),
+   script_sha256=sha256(Path(__file__)),references={str(p):sha256(p) for p in a.references},
+   attribution=resolve_attribution(Path(__file__).resolve().parents[2]).model_dump()),indent=2)+'\n')
  with Path('/tmp/r3-full-hindsight-tape-1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15.pkl').open('rb') as f:times=pickle.load(f)['T']
  experts=[]
  validated={}
@@ -133,7 +136,5 @@ def main():
    row=dict(seconds=seconds,retries=retries,chosen_experts=chosen,result=result.model_dump(mode='json'),
         strategy_sha256=sha256(source),standalone_exact_parity=True)
    (target/'result.json').write_text(json.dumps(row,indent=2)+'\n');print(json.dumps(row),flush=True)
- (root/'request.json').write_text(json.dumps(dict(command=sys.argv,config=CONFIG,data_sha256=sha256(a.data),
-   attribution=resolve_attribution(Path(__file__).resolve().parents[2]).model_dump()),indent=2)+'\n')
 
 if __name__=='__main__':main()
