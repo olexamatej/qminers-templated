@@ -1,0 +1,18 @@
+{
+  "protocol": "arena-public-submission-v1",
+  "evaluation": {
+    "id": "c9636d88-b2f9-486a-993c-043897070526",
+    "createdAt": "2026-11-08T10:23:57.412Z",
+    "roundId": "35ab7d80-3312-417e-9816-62a27fbd1a3e",
+    "status": "RUNNING",
+    "type": "PUBLIC",
+    "isFinal": false
+  },
+  "source": "strategies/round4_conservative.py",
+  "source_sha256": "d15ba011501fd2453fa350bd9127a87ec9145b05f7273a33fad0edaf6369cef3",
+  "submitted_at": "2026-11-08T10:23:57.412Z",
+  "verified_at": "2026-11-08T10:23:58.183570+00:00",
+  "uploaded_source_verified": true,
+  "reused_identical_existing_submission": false,
+  "local_replay": "results/conservative-round4.json"
+}

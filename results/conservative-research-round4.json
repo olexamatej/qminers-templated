@@ -1,0 +1,1503 @@
+{
+  "protocol": "conservative-trading-research-v1",
+  "observed_at": "2026-11-08T10:21:47.291623+00:00",
+  "source_commit": "45175dfe2cb5faf90a7a9f559d4e91eef45be005",
+  "scope": "Every public R4 row is TRAIN; one continuous account per replay; no data partitions or refitting.",
+  "decision_before_runs": {
+    "checkout": "45175dfe2cb5faf90a7a9f559d4e91eef45be005",
+    "scope": "Every R4 public row is TRAIN; one continuous account; no refit.",
+    "selection": "Prioritize conservative trading exposure, low inventory penalty, tail losses and parameter robustness; not maximum PnL.",
+    "desirable": {
+      "pnl_floor": 1047442.952,
+      "inventory_penalty_max": 1000,
+      "sampled_drawdown_max": 10000
+    },
+    "note": "Thresholds guide selection, not claims of unseen-data robustness. Prefer no structural over-band exposure, reduced active fitted components, and stable neighborhoods.",
+    "comparison": "Frozen TAKE_TH .75; eight variants declared before new replays. Record every outcome, including failures.",
+    "jobs": [
+      {
+        "name": "cap100",
+        "source": "/tmp/r4-safe-search/sources/cap100.py",
+        "overrides": {
+          "TAKE_TH": 0.75,
+          "MAX_POS": 100,
+          "RIDE_TARGET": 100
+        },
+        "reserve_cancel_pending": false,
+        "source_sha256": "6a0cfa9839a6ac37ee8386734228305abe3221652605f7d320207d8a8af1f674"
+      },
+      {
+        "name": "cap90",
+        "source": "/tmp/r4-safe-search/sources/cap90.py",
+        "overrides": {
+          "TAKE_TH": 0.75,
+          "MAX_POS": 90,
+          "RIDE_TARGET": 90
+        },
+        "reserve_cancel_pending": false,
+        "source_sha256": "d15ba011501fd2453fa350bd9127a87ec9145b05f7273a33fad0edaf6369cef3"
+      },
+      {
+        "name": "cap80",
+        "source": "/tmp/r4-safe-search/sources/cap80.py",
+        "overrides": {
+          "TAKE_TH": 0.75,
+          "MAX_POS": 80,
+          "RIDE_TARGET": 80
+        },
+        "reserve_cancel_pending": false,
+        "source_sha256": "f7f089becfdc5d4092d58e98348074c81c77418538cd92f440e757bd0813c9b7"
+      },
+      {
+        "name": "cap100_no_r3",
+        "source": "/tmp/r4-safe-search/sources/cap100_no_r3.py",
+        "overrides": {
+          "TAKE_TH": 0.75,
+          "MAX_POS": 100,
+          "RIDE_TARGET": 100,
+          "R3_WEIGHT": 0.0
+        },
+        "reserve_cancel_pending": false,
+        "source_sha256": "cf28e34546e6f93737132eb5cc86d90b68a918aa26a071da2a99d2a9bbaafce5"
+      },
+      {
+        "name": "cap100_no_opf",
+        "source": "/tmp/r4-safe-search/sources/cap100_no_opf.py",
+        "overrides": {
+          "TAKE_TH": 0.75,
+          "MAX_POS": 100,
+          "RIDE_TARGET": 100,
+          "W_BASE": 1.0,
+          "W_NEW": 0.0
+        },
+        "reserve_cancel_pending": false,
+        "source_sha256": "710d56f71bcab6a1165868adb86fa3ded9cb7bccf674d60043bb59ace78b9f7b"
+      },
+      {
+        "name": "cap100_simple",
+        "source": "/tmp/r4-safe-search/sources/cap100_simple.py",
+        "overrides": {
+          "TAKE_TH": 0.75,
+          "MAX_POS": 100,
+          "RIDE_TARGET": 100,
+          "W_BASE": 1.0,
+          "W_NEW": 0.0,
+          "R3_WEIGHT": 0.0
+        },
+        "reserve_cancel_pending": false,
+        "source_sha256": "a5d63a386e6ebfa72b847097ecab70a5093c74c3c3dfe462bd8d125b35609825"
+      },
+      {
+        "name": "cap100_reserved",
+        "source": "/tmp/r4-safe-search/sources/cap100_reserved.py",
+        "overrides": {
+          "TAKE_TH": 0.75,
+          "MAX_POS": 100,
+          "RIDE_TARGET": 100
+        },
+        "reserve_cancel_pending": true,
+        "source_sha256": "a6f48e7243c1a53f3a65d9b2bb36191e5c087276f79a3311b721148c5b3016ff"
+      },
+      {
+        "name": "cap90_reserved",
+        "source": "/tmp/r4-safe-search/sources/cap90_reserved.py",
+        "overrides": {
+          "TAKE_TH": 0.75,
+          "MAX_POS": 90,
+          "RIDE_TARGET": 90
+        },
+        "reserve_cancel_pending": true,
+        "source_sha256": "0cd9a776060e40338d527bf0005d2043dbafd9e64ec6b757427f44c40c4fcb72"
+      }
+    ]
+  },
+  "second_stage_decision": {
+    "reason": "cap90 chosen as the interior exposure compromise before new measurements, not highest PnL. Fixed coefficient vectors; parameter perturbations are diagnostics, never optimize/select their highest outcome. Lower caps reduce measured DD; strict pending budgeting worsens DD and is not preferred for trading safety.",
+    "jobs": [
+      {
+        "name": "verify_cap90",
+        "source": "/tmp/r4-safe-search/sources/verify_cap90.py",
+        "latency": 5,
+        "overrides": {}
+      },
+      {
+        "name": "take060",
+        "source": "/tmp/r4-safe-search/sources/take060.py",
+        "latency": 5,
+        "overrides": {
+          "TAKE_TH": 0.6
+        }
+      },
+      {
+        "name": "take090",
+        "source": "/tmp/r4-safe-search/sources/take090.py",
+        "latency": 5,
+        "overrides": {
+          "TAKE_TH": 0.9
+        }
+      },
+      {
+        "name": "opf032",
+        "source": "/tmp/r4-safe-search/sources/opf032.py",
+        "latency": 5,
+        "overrides": {
+          "W_BASE": 0.68,
+          "W_NEW": 0.32
+        }
+      },
+      {
+        "name": "opf048",
+        "source": "/tmp/r4-safe-search/sources/opf048.py",
+        "latency": 5,
+        "overrides": {
+          "W_BASE": 0.52,
+          "W_NEW": 0.48
+        }
+      },
+      {
+        "name": "cap90_latency10",
+        "source": "/tmp/r4-safe-search/sources/cap90_latency10.py",
+        "latency": 10,
+        "overrides": {}
+      },
+      {
+        "name": "cap90_latency20",
+        "source": "/tmp/r4-safe-search/sources/cap90_latency20.py",
+        "latency": 20,
+        "overrides": {}
+      },
+      {
+        "name": "cap90_no_r3",
+        "source": "/tmp/r4-safe-search/sources/cap90_no_r3.py",
+        "latency": 5,
+        "overrides": {
+          "R3_WEIGHT": 0.0
+        }
+      }
+    ]
+  },
+  "full_train_replays": 16,
+  "observations": [
+    {
+      "name": "cap100",
+      "source": "/tmp/r4-safe-search/sources/cap100.py",
+      "source_sha256": "6a0cfa9839a6ac37ee8386734228305abe3221652605f7d320207d8a8af1f674",
+      "overrides": {
+        "TAKE_TH": 0.75,
+        "MAX_POS": 100,
+        "RIDE_TARGET": 100
+      },
+      "reserve_cancel_pending": false,
+      "latency_ms": 5,
+      "metrics": {
+        "fills": 7920,
+        "traded_volume": 889590,
+        "inventory": 100,
+        "cash": 213138.0,
+        "mark_price": 9554.0,
+        "breach_penalty": 150.0,
+        "pnl": 1168388.0,
+        "pnl_se": 44081.42696253172,
+        "abs_inventory_q50": 100,
+        "abs_inventory_q68": 100,
+        "abs_inventory_q95": 100,
+        "abs_inventory_q997": 100
+      },
+      "risk": {
+        "name": "cap100",
+        "pnl": 1168388.0,
+        "penalty": 150.0,
+        "volume": 889590,
+        "q997": 100,
+        "sampled_1s_max_dd": 3227.0,
+        "curve_start": 0.005934,
+        "curve_end": 5999.999361,
+        "points": 6001,
+        "worst_60s": -598.0,
+        "best_60s": 52138.0,
+        "best_60s_fraction_pnl": 0.04462387494565161,
+        "worst_300s": 10802.0,
+        "best_300s": 133689.0,
+        "best_300s_fraction_pnl": 0.11442175030897271,
+        "positive_300s_blocks": 20,
+        "total_300s_blocks": 20,
+        "worst_fixed_300s": 23270.0,
+        "best_fixed_300s": 119398.0
+      },
+      "metadata": {
+        "trader": "dev",
+        "trader_class": "Round4Conservative",
+        "data_file": "/tmp/qminers-clean-round4/data/round4_public.csv",
+        "latency": 0.005,
+        "position_limit": 100,
+        "max_potential_position": 1000,
+        "position_breach_penalty_per_second": 10000.0,
+        "run_timestamp": "2026-11-08T10:14:26.771874"
+      },
+      "raw_run": "/tmp/r4-safe-search/runs/cap100",
+      "checks": {
+        "name": "cap100",
+        "native_replay_complete": true,
+        "source_hash_match": true,
+        "curve_complete": true,
+        "pnl_identity": true,
+        "observer_summary_retained": false,
+        "note": "Native replay completed; optional post-processing incorrectly compared match-event count with unique filled orders. Corrected for stage2."
+      },
+      "process_exit": 1,
+      "process_note": "Native replay completed; the optional observer post-check used match count instead of unique filled-order count. Metrics/curves independently reconciled; initial peak exposure was not retained."
+    },
+    {
+      "name": "cap90",
+      "source": "/tmp/r4-safe-search/sources/cap90.py",
+      "source_sha256": "d15ba011501fd2453fa350bd9127a87ec9145b05f7273a33fad0edaf6369cef3",
+      "overrides": {
+        "TAKE_TH": 0.75,
+        "MAX_POS": 90,
+        "RIDE_TARGET": 90
+      },
+      "reserve_cancel_pending": false,
+      "latency_ms": 5,
+      "metrics": {
+        "fills": 7777,
+        "traded_volume": 815486,
+        "inventory": 90,
+        "cash": 203790.0,
+        "mark_price": 9554.0,
+        "breach_penalty": 150.0,
+        "pnl": 1063500.0,
+        "pnl_se": 39670.94024221299,
+        "abs_inventory_q50": 90,
+        "abs_inventory_q68": 90,
+        "abs_inventory_q95": 90,
+        "abs_inventory_q997": 90
+      },
+      "risk": {
+        "name": "cap90",
+        "pnl": 1063500.0,
+        "penalty": 150.0,
+        "volume": 815486,
+        "q997": 90,
+        "sampled_1s_max_dd": 2577.0,
+        "curve_start": 0.005934,
+        "curve_end": 5999.999361,
+        "points": 6001,
+        "worst_60s": -128.0,
+        "best_60s": 47142.0,
+        "best_60s_fraction_pnl": 0.04432722143864598,
+        "worst_300s": 10911.0,
+        "best_300s": 121191.0,
+        "best_300s_fraction_pnl": 0.11395486600846262,
+        "positive_300s_blocks": 20,
+        "total_300s_blocks": 20,
+        "worst_fixed_300s": 22075.0,
+        "best_fixed_300s": 107994.0
+      },
+      "metadata": {
+        "trader": "dev",
+        "trader_class": "Round4Conservative",
+        "data_file": "/tmp/qminers-clean-round4/data/round4_public.csv",
+        "latency": 0.005,
+        "position_limit": 100,
+        "max_potential_position": 1000,
+        "position_breach_penalty_per_second": 10000.0,
+        "run_timestamp": "2026-11-08T10:14:22.310627"
+      },
+      "raw_run": "/tmp/r4-safe-search/runs/cap90",
+      "checks": {
+        "name": "cap90",
+        "native_replay_complete": true,
+        "source_hash_match": true,
+        "curve_complete": true,
+        "pnl_identity": true,
+        "observer_summary_retained": false,
+        "note": "Native replay completed; optional post-processing incorrectly compared match-event count with unique filled orders. Corrected for stage2."
+      },
+      "process_exit": 1,
+      "process_note": "Native replay completed; the optional observer post-check used match count instead of unique filled-order count. Metrics/curves independently reconciled; initial peak exposure was not retained."
+    },
+    {
+      "name": "cap80",
+      "source": "/tmp/r4-safe-search/sources/cap80.py",
+      "source_sha256": "f7f089becfdc5d4092d58e98348074c81c77418538cd92f440e757bd0813c9b7",
+      "overrides": {
+        "TAKE_TH": 0.75,
+        "MAX_POS": 80,
+        "RIDE_TARGET": 80
+      },
+      "reserve_cancel_pending": false,
+      "latency_ms": 5,
+      "metrics": {
+        "fills": 7618,
+        "traded_volume": 736128,
+        "inventory": 80,
+        "cash": 192569.0,
+        "mark_price": 9554.0,
+        "breach_penalty": 200.00000000000003,
+        "pnl": 956689.0,
+        "pnl_se": 35272.09766812814,
+        "abs_inventory_q50": 80,
+        "abs_inventory_q68": 80,
+        "abs_inventory_q95": 80,
+        "abs_inventory_q997": 80
+      },
+      "risk": {
+        "name": "cap80",
+        "pnl": 956689.0,
+        "penalty": 200.00000000000003,
+        "volume": 736128,
+        "q997": 80,
+        "sampled_1s_max_dd": 1927.0,
+        "curve_start": 0.005934,
+        "curve_end": 5999.999361,
+        "points": 6001,
+        "worst_60s": 254.0,
+        "best_60s": 42082.0,
+        "best_60s_fraction_pnl": 0.04398712643293693,
+        "worst_300s": 10347.0,
+        "best_300s": 108579.0,
+        "best_300s_fraction_pnl": 0.1134945630189121,
+        "positive_300s_blocks": 20,
+        "total_300s_blocks": 20,
+        "worst_fixed_300s": 20367.0,
+        "best_fixed_300s": 96578.0
+      },
+      "metadata": {
+        "trader": "dev",
+        "trader_class": "Round4Conservative",
+        "data_file": "/tmp/qminers-clean-round4/data/round4_public.csv",
+        "latency": 0.005,
+        "position_limit": 100,
+        "max_potential_position": 1000,
+        "position_breach_penalty_per_second": 10000.0,
+        "run_timestamp": "2026-11-08T10:14:26.272294"
+      },
+      "raw_run": "/tmp/r4-safe-search/runs/cap80",
+      "checks": {
+        "name": "cap80",
+        "native_replay_complete": true,
+        "source_hash_match": true,
+        "curve_complete": true,
+        "pnl_identity": true,
+        "observer_summary_retained": false,
+        "note": "Native replay completed; optional post-processing incorrectly compared match-event count with unique filled orders. Corrected for stage2."
+      },
+      "process_exit": 1,
+      "process_note": "Native replay completed; the optional observer post-check used match count instead of unique filled-order count. Metrics/curves independently reconciled; initial peak exposure was not retained."
+    },
+    {
+      "name": "cap100_no_r3",
+      "source": "/tmp/r4-safe-search/sources/cap100_no_r3.py",
+      "source_sha256": "cf28e34546e6f93737132eb5cc86d90b68a918aa26a071da2a99d2a9bbaafce5",
+      "overrides": {
+        "TAKE_TH": 0.75,
+        "MAX_POS": 100,
+        "RIDE_TARGET": 100,
+        "R3_WEIGHT": 0.0
+      },
+      "reserve_cancel_pending": false,
+      "latency_ms": 5,
+      "metrics": {
+        "fills": 7835,
+        "traded_volume": 882678,
+        "inventory": 100,
+        "cash": 206162.0,
+        "mark_price": 9554.0,
+        "breach_penalty": 200.75000000000006,
+        "pnl": 1161361.25,
+        "pnl_se": 44010.79280773071,
+        "abs_inventory_q50": 100,
+        "abs_inventory_q68": 100,
+        "abs_inventory_q95": 100,
+        "abs_inventory_q997": 100
+      },
+      "risk": {
+        "name": "cap100_no_r3",
+        "pnl": 1161361.25,
+        "penalty": 200.75000000000006,
+        "volume": 882678,
+        "q997": 100,
+        "sampled_1s_max_dd": 3376.0,
+        "curve_start": 0.005934,
+        "curve_end": 5999.999361,
+        "points": 6001,
+        "worst_60s": -1021.0,
+        "best_60s": 52269.0,
+        "best_60s_fraction_pnl": 0.045006667821920185,
+        "worst_300s": 10496.0,
+        "best_300s": 127254.25,
+        "best_300s_fraction_pnl": 0.10957335626619194,
+        "positive_300s_blocks": 20,
+        "total_300s_blocks": 20,
+        "worst_fixed_300s": 23950.0,
+        "best_fixed_300s": 112824.25
+      },
+      "metadata": {
+        "trader": "dev",
+        "trader_class": "Round4Conservative",
+        "data_file": "/tmp/qminers-clean-round4/data/round4_public.csv",
+        "latency": 0.005,
+        "position_limit": 100,
+        "max_potential_position": 1000,
+        "position_breach_penalty_per_second": 10000.0,
+        "run_timestamp": "2026-11-08T10:14:25.976278"
+      },
+      "raw_run": "/tmp/r4-safe-search/runs/cap100_no_r3",
+      "checks": {
+        "name": "cap100_no_r3",
+        "native_replay_complete": true,
+        "source_hash_match": true,
+        "curve_complete": true,
+        "pnl_identity": true,
+        "observer_summary_retained": false,
+        "note": "Native replay completed; optional post-processing incorrectly compared match-event count with unique filled orders. Corrected for stage2."
+      },
+      "process_exit": 1,
+      "process_note": "Native replay completed; the optional observer post-check used match count instead of unique filled-order count. Metrics/curves independently reconciled; initial peak exposure was not retained."
+    },
+    {
+      "name": "cap100_no_opf",
+      "source": "/tmp/r4-safe-search/sources/cap100_no_opf.py",
+      "source_sha256": "710d56f71bcab6a1165868adb86fa3ded9cb7bccf674d60043bb59ace78b9f7b",
+      "overrides": {
+        "TAKE_TH": 0.75,
+        "MAX_POS": 100,
+        "RIDE_TARGET": 100,
+        "W_BASE": 1.0,
+        "W_NEW": 0.0
+      },
+      "reserve_cancel_pending": false,
+      "latency_ms": 5,
+      "metrics": {
+        "fills": 7722,
+        "traded_volume": 944844,
+        "inventory": 100,
+        "cash": 129367.0,
+        "mark_price": 9554.0,
+        "breach_penalty": 1858.1200000000006,
+        "pnl": 1082908.88,
+        "pnl_se": 44179.89953587085,
+        "abs_inventory_q50": 100,
+        "abs_inventory_q68": 100,
+        "abs_inventory_q95": 100,
+        "abs_inventory_q997": 100
+      },
+      "risk": {
+        "name": "cap100_no_opf",
+        "pnl": 1082908.88,
+        "penalty": 1858.1200000000006,
+        "volume": 944844,
+        "q997": 100,
+        "sampled_1s_max_dd": 3889.0,
+        "curve_start": 0.005934,
+        "curve_end": 5999.999361,
+        "points": 6001,
+        "worst_60s": -2243.0,
+        "best_60s": 52240.0,
+        "best_60s_fraction_pnl": 0.04824043921405465,
+        "worst_300s": 6622.170000000042,
+        "best_300s": 123187.06,
+        "best_300s_fraction_pnl": 0.11375570214180902,
+        "positive_300s_blocks": 20,
+        "total_300s_blocks": 20,
+        "worst_fixed_300s": 19309.0,
+        "best_fixed_300s": 109864.06
+      },
+      "metadata": {
+        "trader": "dev",
+        "trader_class": "Round4Conservative",
+        "data_file": "/tmp/qminers-clean-round4/data/round4_public.csv",
+        "latency": 0.005,
+        "position_limit": 100,
+        "max_potential_position": 1000,
+        "position_breach_penalty_per_second": 10000.0,
+        "run_timestamp": "2026-11-08T10:14:22.239910"
+      },
+      "raw_run": "/tmp/r4-safe-search/runs/cap100_no_opf",
+      "checks": {
+        "name": "cap100_no_opf",
+        "native_replay_complete": true,
+        "source_hash_match": true,
+        "curve_complete": true,
+        "pnl_identity": true,
+        "observer_summary_retained": false,
+        "note": "Native replay completed; optional post-processing incorrectly compared match-event count with unique filled orders. Corrected for stage2."
+      },
+      "process_exit": 1,
+      "process_note": "Native replay completed; the optional observer post-check used match count instead of unique filled-order count. Metrics/curves independently reconciled; initial peak exposure was not retained."
+    },
+    {
+      "name": "cap100_simple",
+      "source": "/tmp/r4-safe-search/sources/cap100_simple.py",
+      "source_sha256": "a5d63a386e6ebfa72b847097ecab70a5093c74c3c3dfe462bd8d125b35609825",
+      "overrides": {
+        "TAKE_TH": 0.75,
+        "MAX_POS": 100,
+        "RIDE_TARGET": 100,
+        "W_BASE": 1.0,
+        "W_NEW": 0.0,
+        "R3_WEIGHT": 0.0
+      },
+      "reserve_cancel_pending": false,
+      "latency_ms": 5,
+      "metrics": {
+        "fills": 7599,
+        "traded_volume": 927146,
+        "inventory": 100,
+        "cash": 100189.0,
+        "mark_price": 9554.0,
+        "breach_penalty": 1843.26,
+        "pnl": 1053745.74,
+        "pnl_se": 42528.03754117813,
+        "abs_inventory_q50": 100,
+        "abs_inventory_q68": 100,
+        "abs_inventory_q95": 100,
+        "abs_inventory_q997": 100
+      },
+      "risk": {
+        "name": "cap100_simple",
+        "pnl": 1053745.74,
+        "penalty": 1843.26,
+        "volume": 927146,
+        "q997": 100,
+        "sampled_1s_max_dd": 8043.0,
+        "curve_start": 0.005934,
+        "curve_end": 5999.999361,
+        "points": 6001,
+        "worst_60s": -2317.0,
+        "best_60s": 39925.0,
+        "best_60s_fraction_pnl": 0.03788864664828918,
+        "worst_300s": 7144.170000000042,
+        "best_300s": 119589.31,
+        "best_300s_fraction_pnl": 0.1134897209643761,
+        "positive_300s_blocks": 20,
+        "total_300s_blocks": 20,
+        "worst_fixed_300s": 20254.0,
+        "best_fixed_300s": 105375.31
+      },
+      "metadata": {
+        "trader": "dev",
+        "trader_class": "Round4Conservative",
+        "data_file": "/tmp/qminers-clean-round4/data/round4_public.csv",
+        "latency": 0.005,
+        "position_limit": 100,
+        "max_potential_position": 1000,
+        "position_breach_penalty_per_second": 10000.0,
+        "run_timestamp": "2026-11-08T10:14:30.466332"
+      },
+      "raw_run": "/tmp/r4-safe-search/runs/cap100_simple",
+      "checks": {
+        "name": "cap100_simple",
+        "native_replay_complete": true,
+        "source_hash_match": true,
+        "curve_complete": true,
+        "pnl_identity": true,
+        "observer_summary_retained": false,
+        "note": "Native replay completed; optional post-processing incorrectly compared match-event count with unique filled orders. Corrected for stage2."
+      },
+      "process_exit": 1,
+      "process_note": "Native replay completed; the optional observer post-check used match count instead of unique filled-order count. Metrics/curves independently reconciled; initial peak exposure was not retained."
+    },
+    {
+      "name": "cap100_reserved",
+      "source": "/tmp/r4-safe-search/sources/cap100_reserved.py",
+      "source_sha256": "a6f48e7243c1a53f3a65d9b2bb36191e5c087276f79a3311b721148c5b3016ff",
+      "overrides": {
+        "TAKE_TH": 0.75,
+        "MAX_POS": 100,
+        "RIDE_TARGET": 100
+      },
+      "reserve_cancel_pending": true,
+      "latency_ms": 5,
+      "metrics": {
+        "fills": 7722,
+        "traded_volume": 848946,
+        "inventory": 100,
+        "cash": 143332.0,
+        "mark_price": 9554.0,
+        "breach_penalty": 0.0,
+        "pnl": 1098732.0,
+        "pnl_se": 44115.44562804869,
+        "abs_inventory_q50": 100,
+        "abs_inventory_q68": 100,
+        "abs_inventory_q95": 100,
+        "abs_inventory_q997": 100
+      },
+      "risk": {
+        "name": "cap100_reserved",
+        "pnl": 1098732.0,
+        "penalty": 0.0,
+        "volume": 848946,
+        "q997": 100,
+        "sampled_1s_max_dd": 13488.0,
+        "curve_start": 0.005934,
+        "curve_end": 5999.999361,
+        "points": 6001,
+        "worst_60s": -10256.0,
+        "best_60s": 52138.0,
+        "best_60s_fraction_pnl": 0.047452882049489775,
+        "worst_300s": 5989.0,
+        "best_300s": 132721.0,
+        "best_300s_fraction_pnl": 0.12079469788811102,
+        "positive_300s_blocks": 20,
+        "total_300s_blocks": 20,
+        "worst_fixed_300s": 21374.0,
+        "best_fixed_300s": 118983.0
+      },
+      "metadata": {
+        "trader": "dev",
+        "trader_class": "Round4Conservative",
+        "data_file": "/tmp/qminers-clean-round4/data/round4_public.csv",
+        "latency": 0.005,
+        "position_limit": 100,
+        "max_potential_position": 1000,
+        "position_breach_penalty_per_second": 10000.0,
+        "run_timestamp": "2026-11-08T10:14:21.609438"
+      },
+      "raw_run": "/tmp/r4-safe-search/runs/cap100_reserved",
+      "checks": {
+        "name": "cap100_reserved",
+        "native_replay_complete": true,
+        "source_hash_match": true,
+        "curve_complete": true,
+        "pnl_identity": true,
+        "observer_summary_retained": false,
+        "note": "Native replay completed; optional post-processing incorrectly compared match-event count with unique filled orders. Corrected for stage2."
+      },
+      "process_exit": 1,
+      "process_note": "Native replay completed; the optional observer post-check used match count instead of unique filled-order count. Metrics/curves independently reconciled; initial peak exposure was not retained."
+    },
+    {
+      "name": "cap90_reserved",
+      "source": "/tmp/r4-safe-search/sources/cap90_reserved.py",
+      "source_sha256": "0cd9a776060e40338d527bf0005d2043dbafd9e64ec6b757427f44c40c4fcb72",
+      "overrides": {
+        "TAKE_TH": 0.75,
+        "MAX_POS": 90,
+        "RIDE_TARGET": 90
+      },
+      "reserve_cancel_pending": true,
+      "latency_ms": 5,
+      "metrics": {
+        "fills": 7570,
+        "traded_volume": 777794,
+        "inventory": 90,
+        "cash": 140537.0,
+        "mark_price": 9554.0,
+        "breach_penalty": 0.0,
+        "pnl": 1000397.0,
+        "pnl_se": 39697.19870379155,
+        "abs_inventory_q50": 90,
+        "abs_inventory_q68": 90,
+        "abs_inventory_q95": 90,
+        "abs_inventory_q997": 90
+      },
+      "risk": {
+        "name": "cap90_reserved",
+        "pnl": 1000397.0,
+        "penalty": 0.0,
+        "volume": 777794,
+        "q997": 90,
+        "sampled_1s_max_dd": 12148.0,
+        "curve_start": 0.005934,
+        "curve_end": 5999.999361,
+        "points": 6001,
+        "worst_60s": -9180.0,
+        "best_60s": 47142.0,
+        "best_60s_fraction_pnl": 0.04712329205305494,
+        "worst_300s": 6305.0,
+        "best_300s": 120243.0,
+        "best_300s_fraction_pnl": 0.12019528247285828,
+        "positive_300s_blocks": 20,
+        "total_300s_blocks": 20,
+        "worst_fixed_300s": 19800.0,
+        "best_fixed_300s": 107580.0
+      },
+      "metadata": {
+        "trader": "dev",
+        "trader_class": "Round4Conservative",
+        "data_file": "/tmp/qminers-clean-round4/data/round4_public.csv",
+        "latency": 0.005,
+        "position_limit": 100,
+        "max_potential_position": 1000,
+        "position_breach_penalty_per_second": 10000.0,
+        "run_timestamp": "2026-11-08T10:14:21.529791"
+      },
+      "raw_run": "/tmp/r4-safe-search/runs/cap90_reserved",
+      "checks": {
+        "name": "cap90_reserved",
+        "native_replay_complete": true,
+        "source_hash_match": true,
+        "curve_complete": true,
+        "pnl_identity": true,
+        "observer_summary_retained": false,
+        "note": "Native replay completed; optional post-processing incorrectly compared match-event count with unique filled orders. Corrected for stage2."
+      },
+      "process_exit": 1,
+      "process_note": "Native replay completed; the optional observer post-check used match count instead of unique filled-order count. Metrics/curves independently reconciled; initial peak exposure was not retained."
+    },
+    {
+      "name": "verify_cap90",
+      "source": "/tmp/r4-safe-search/sources/verify_cap90.py",
+      "source_sha256": "d15ba011501fd2453fa350bd9127a87ec9145b05f7273a33fad0edaf6369cef3",
+      "overrides": {},
+      "reserve_cancel_pending": false,
+      "latency_ms": 5,
+      "metrics": {
+        "fills": 7777,
+        "traded_volume": 815486,
+        "inventory": 90,
+        "cash": 203790.0,
+        "mark_price": 9554.0,
+        "breach_penalty": 150.0,
+        "pnl": 1063500.0,
+        "pnl_se": 39670.94024221299,
+        "abs_inventory_q50": 90,
+        "abs_inventory_q68": 90,
+        "abs_inventory_q95": 90,
+        "abs_inventory_q997": 90
+      },
+      "risk": {
+        "name": "verify_cap90",
+        "pnl": 1063500.0,
+        "penalty": 150.0,
+        "volume": 815486,
+        "q997": 90,
+        "sampled_1s_max_dd": 2577.0,
+        "curve_start": 0.005934,
+        "curve_end": 5999.999361,
+        "points": 6001,
+        "worst_60s": -128.0,
+        "best_60s": 47142.0,
+        "best_60s_fraction_pnl": 0.04432722143864598,
+        "worst_300s": 10911.0,
+        "best_300s": 121191.0,
+        "best_300s_fraction_pnl": 0.11395486600846262,
+        "positive_300s_blocks": 20,
+        "total_300s_blocks": 20,
+        "worst_fixed_300s": 22075.0,
+        "best_fixed_300s": 107994.0,
+        "peak_inventory": 200
+      },
+      "metadata": {
+        "trader": "dev",
+        "trader_class": "Round4Conservative",
+        "data_file": "/tmp/qminers-clean-round4/data/round4_public.csv",
+        "latency": 0.005,
+        "position_limit": 100,
+        "max_potential_position": 1000,
+        "position_breach_penalty_per_second": 10000.0,
+        "run_timestamp": "2026-11-08T10:19:48.257914"
+      },
+      "raw_run": "/tmp/r4-safe-search/runs/verify_cap90",
+      "inventory_observation": {
+        "inventory": 90,
+        "cash": 203790,
+        "peak_abs_inventory": 200,
+        "fills": 14643,
+        "outside_band_us": 15000,
+        "last_us": 5998887441,
+        "filled_orders": 7777
+      },
+      "checks": {
+        "complete": true,
+        "curve_complete": true,
+        "pnl_identity": true,
+        "independent_inventory_accounting": true,
+        "source_unchanged": true,
+        "data_unchanged": true,
+        "engine_unchanged": true
+      },
+      "process_exit": 0
+    },
+    {
+      "name": "take060",
+      "source": "/tmp/r4-safe-search/sources/take060.py",
+      "source_sha256": "fe454174c7c0c2c0c174eae1a6a68bd0affbe54e5f17ce4fff64af991f321379",
+      "overrides": {
+        "TAKE_TH": 0.6
+      },
+      "reserve_cancel_pending": false,
+      "latency_ms": 5,
+      "metrics": {
+        "fills": 7895,
+        "traded_volume": 873758,
+        "inventory": 90,
+        "cash": 180741.0,
+        "mark_price": 9554.0,
+        "breach_penalty": 1529.6,
+        "pnl": 1039071.4,
+        "pnl_se": 39752.27159601591,
+        "abs_inventory_q50": 90,
+        "abs_inventory_q68": 90,
+        "abs_inventory_q95": 90,
+        "abs_inventory_q997": 90
+      },
+      "risk": {
+        "name": "take060",
+        "pnl": 1039071.4,
+        "penalty": 1529.6,
+        "volume": 873758,
+        "q997": 90,
+        "sampled_1s_max_dd": 2577.0,
+        "curve_start": 0.005934,
+        "curve_end": 5999.999361,
+        "points": 6001,
+        "worst_60s": -829.0,
+        "best_60s": 47142.0,
+        "best_60s_fraction_pnl": 0.04536935575360846,
+        "worst_300s": 8828.680000000051,
+        "best_300s": 119505.06,
+        "best_300s_fraction_pnl": 0.1150114034511969,
+        "positive_300s_blocks": 20,
+        "total_300s_blocks": 20,
+        "worst_fixed_300s": 20944.0,
+        "best_fixed_300s": 105993.06,
+        "peak_inventory": 244
+      },
+      "metadata": {
+        "trader": "dev",
+        "trader_class": "Round4Conservative",
+        "data_file": "/tmp/qminers-clean-round4/data/round4_public.csv",
+        "latency": 0.005,
+        "position_limit": 100,
+        "max_potential_position": 1000,
+        "position_breach_penalty_per_second": 10000.0,
+        "run_timestamp": "2026-11-08T10:19:51.116624"
+      },
+      "raw_run": "/tmp/r4-safe-search/runs/take060",
+      "inventory_observation": {
+        "inventory": 90,
+        "cash": 180741,
+        "peak_abs_inventory": 244,
+        "fills": 16181,
+        "outside_band_us": 152960,
+        "last_us": 5998887441,
+        "filled_orders": 7895
+      },
+      "checks": {
+        "complete": true,
+        "curve_complete": true,
+        "pnl_identity": true,
+        "independent_inventory_accounting": true,
+        "source_unchanged": true,
+        "data_unchanged": true,
+        "engine_unchanged": true
+      },
+      "process_exit": 0
+    },
+    {
+      "name": "take090",
+      "source": "/tmp/r4-safe-search/sources/take090.py",
+      "source_sha256": "14cf168c7468cac92d5fbaedbb0c81f6d4913c3f1959cfd7d42f56cbb6df9bff",
+      "overrides": {
+        "TAKE_TH": 0.9
+      },
+      "reserve_cancel_pending": false,
+      "latency_ms": 5,
+      "metrics": {
+        "fills": 7801,
+        "traded_volume": 782746,
+        "inventory": 90,
+        "cash": 199426.0,
+        "mark_price": 9554.0,
+        "breach_penalty": 232.25,
+        "pnl": 1059053.75,
+        "pnl_se": 39665.33149401153,
+        "abs_inventory_q50": 90,
+        "abs_inventory_q68": 90,
+        "abs_inventory_q95": 90,
+        "abs_inventory_q997": 90
+      },
+      "risk": {
+        "name": "take090",
+        "pnl": 1059053.75,
+        "penalty": 232.25,
+        "volume": 782746,
+        "q997": 90,
+        "sampled_1s_max_dd": 2524.0,
+        "curve_start": 0.005934,
+        "curve_end": 5999.999361,
+        "points": 6001,
+        "worst_60s": -1379.0,
+        "best_60s": 47142.0,
+        "best_60s_fraction_pnl": 0.044513321443788854,
+        "worst_300s": 9111.0,
+        "best_300s": 121487.0,
+        "best_300s_fraction_pnl": 0.114712780158703,
+        "positive_300s_blocks": 20,
+        "total_300s_blocks": 20,
+        "worst_fixed_300s": 19709.0,
+        "best_fixed_300s": 108110.0,
+        "peak_inventory": 240
+      },
+      "metadata": {
+        "trader": "dev",
+        "trader_class": "Round4Conservative",
+        "data_file": "/tmp/qminers-clean-round4/data/round4_public.csv",
+        "latency": 0.005,
+        "position_limit": 100,
+        "max_potential_position": 1000,
+        "position_breach_penalty_per_second": 10000.0,
+        "run_timestamp": "2026-11-08T10:19:52.405306"
+      },
+      "raw_run": "/tmp/r4-safe-search/runs/take090",
+      "inventory_observation": {
+        "inventory": 90,
+        "cash": 199426,
+        "peak_abs_inventory": 240,
+        "fills": 13925,
+        "outside_band_us": 23225,
+        "last_us": 5998887441,
+        "filled_orders": 7801
+      },
+      "checks": {
+        "complete": true,
+        "curve_complete": true,
+        "pnl_identity": true,
+        "independent_inventory_accounting": true,
+        "source_unchanged": true,
+        "data_unchanged": true,
+        "engine_unchanged": true
+      },
+      "process_exit": 0
+    },
+    {
+      "name": "opf032",
+      "source": "/tmp/r4-safe-search/sources/opf032.py",
+      "source_sha256": "38690e8ff6635ff2eb78c55b10238271e9462c3913555389690c541b326517cb",
+      "overrides": {
+        "W_BASE": 0.68,
+        "W_NEW": 0.32
+      },
+      "reserve_cancel_pending": false,
+      "latency_ms": 5,
+      "metrics": {
+        "fills": 7744,
+        "traded_volume": 824834,
+        "inventory": 90,
+        "cash": 198577.0,
+        "mark_price": 9554.0,
+        "breach_penalty": 701.3400000000001,
+        "pnl": 1057735.66,
+        "pnl_se": 39629.17430913513,
+        "abs_inventory_q50": 90,
+        "abs_inventory_q68": 90,
+        "abs_inventory_q95": 90,
+        "abs_inventory_q997": 90
+      },
+      "risk": {
+        "name": "opf032",
+        "pnl": 1057735.66,
+        "penalty": 701.3400000000001,
+        "volume": 824834,
+        "q997": 90,
+        "sampled_1s_max_dd": 2577.0,
+        "curve_start": 0.005934,
+        "curve_end": 5999.999361,
+        "points": 6001,
+        "worst_60s": -196.0,
+        "best_60s": 47181.0,
+        "best_60s_fraction_pnl": 0.04460566262841134,
+        "worst_300s": 11350.0,
+        "best_300s": 120448.0,
+        "best_300s_fraction_pnl": 0.11387344168768973,
+        "positive_300s_blocks": 20,
+        "total_300s_blocks": 20,
+        "worst_fixed_300s": 21698.0,
+        "best_fixed_300s": 107381.0,
+        "peak_inventory": 135
+      },
+      "metadata": {
+        "trader": "dev",
+        "trader_class": "Round4Conservative",
+        "data_file": "/tmp/qminers-clean-round4/data/round4_public.csv",
+        "latency": 0.005,
+        "position_limit": 100,
+        "max_potential_position": 1000,
+        "position_breach_penalty_per_second": 10000.0,
+        "run_timestamp": "2026-11-08T10:19:52.553851"
+      },
+      "raw_run": "/tmp/r4-safe-search/runs/opf032",
+      "inventory_observation": {
+        "inventory": 90,
+        "cash": 198577,
+        "peak_abs_inventory": 135,
+        "fills": 14793,
+        "outside_band_us": 70134,
+        "last_us": 5998770975,
+        "filled_orders": 7744
+      },
+      "checks": {
+        "complete": true,
+        "curve_complete": true,
+        "pnl_identity": true,
+        "independent_inventory_accounting": true,
+        "source_unchanged": true,
+        "data_unchanged": true,
+        "engine_unchanged": true
+      },
+      "process_exit": 0
+    },
+    {
+      "name": "opf048",
+      "source": "/tmp/r4-safe-search/sources/opf048.py",
+      "source_sha256": "7c3f2798cd5b9a1e436617130ceecdd47aca8bd5bc65b0812ca5fedc138af670",
+      "overrides": {
+        "W_BASE": 0.52,
+        "W_NEW": 0.48
+      },
+      "reserve_cancel_pending": false,
+      "latency_ms": 5,
+      "metrics": {
+        "fills": 7899,
+        "traded_volume": 809964,
+        "inventory": 90,
+        "cash": 201503.0,
+        "mark_price": 9554.0,
+        "breach_penalty": 376.35999999999996,
+        "pnl": 1060986.64,
+        "pnl_se": 39855.29087686414,
+        "abs_inventory_q50": 90,
+        "abs_inventory_q68": 90,
+        "abs_inventory_q95": 90,
+        "abs_inventory_q997": 90
+      },
+      "risk": {
+        "name": "opf048",
+        "pnl": 1060986.64,
+        "penalty": 376.35999999999996,
+        "volume": 809964,
+        "q997": 90,
+        "sampled_1s_max_dd": 3690.0,
+        "curve_start": 0.005934,
+        "curve_end": 5999.999361,
+        "points": 6001,
+        "worst_60s": -1792.0,
+        "best_60s": 47606.0,
+        "best_60s_fraction_pnl": 0.04486955651015549,
+        "worst_300s": 10449.0,
+        "best_300s": 119460.0,
+        "best_300s_fraction_pnl": 0.11259331220231011,
+        "positive_300s_blocks": 20,
+        "total_300s_blocks": 20,
+        "worst_fixed_300s": 21576.0,
+        "best_fixed_300s": 106070.0,
+        "peak_inventory": 200
+      },
+      "metadata": {
+        "trader": "dev",
+        "trader_class": "Round4Conservative",
+        "data_file": "/tmp/qminers-clean-round4/data/round4_public.csv",
+        "latency": 0.005,
+        "position_limit": 100,
+        "max_potential_position": 1000,
+        "position_breach_penalty_per_second": 10000.0,
+        "run_timestamp": "2026-11-08T10:19:54.588285"
+      },
+      "raw_run": "/tmp/r4-safe-search/runs/opf048",
+      "inventory_observation": {
+        "inventory": 90,
+        "cash": 201503,
+        "peak_abs_inventory": 200,
+        "fills": 14607,
+        "outside_band_us": 37636,
+        "last_us": 5998887441,
+        "filled_orders": 7899
+      },
+      "checks": {
+        "complete": true,
+        "curve_complete": true,
+        "pnl_identity": true,
+        "independent_inventory_accounting": true,
+        "source_unchanged": true,
+        "data_unchanged": true,
+        "engine_unchanged": true
+      },
+      "process_exit": 0
+    },
+    {
+      "name": "cap90_latency10",
+      "source": "/tmp/r4-safe-search/sources/cap90_latency10.py",
+      "source_sha256": "d15ba011501fd2453fa350bd9127a87ec9145b05f7273a33fad0edaf6369cef3",
+      "overrides": {},
+      "reserve_cancel_pending": false,
+      "latency_ms": 10,
+      "metrics": {
+        "fills": 7693,
+        "traded_volume": 803508,
+        "inventory": 90,
+        "cash": 156571.0,
+        "mark_price": 9554.0,
+        "breach_penalty": 1400.0,
+        "pnl": 1015031.0,
+        "pnl_se": 39319.810938229,
+        "abs_inventory_q50": 90,
+        "abs_inventory_q68": 90,
+        "abs_inventory_q95": 90,
+        "abs_inventory_q997": 90
+      },
+      "risk": {
+        "name": "cap90_latency10",
+        "pnl": 1015031.0,
+        "penalty": 1400.0,
+        "volume": 803508,
+        "q997": 90,
+        "sampled_1s_max_dd": 5566.0,
+        "curve_start": 0.005934,
+        "curve_end": 5999.999361,
+        "points": 6001,
+        "worst_60s": -3381.0,
+        "best_60s": 46657.0,
+        "best_60s_fraction_pnl": 0.045966083794485094,
+        "worst_300s": 5007.0,
+        "best_300s": 118902.0,
+        "best_300s_fraction_pnl": 0.11714124987315658,
+        "positive_300s_blocks": 20,
+        "total_300s_blocks": 20,
+        "worst_fixed_300s": 18340.0,
+        "best_fixed_300s": 106213.0,
+        "peak_inventory": 270
+      },
+      "metadata": {
+        "trader": "dev",
+        "trader_class": "Round4Conservative",
+        "data_file": "/tmp/qminers-clean-round4/data/round4_public.csv",
+        "latency": 0.01,
+        "position_limit": 100,
+        "max_potential_position": 1000,
+        "position_breach_penalty_per_second": 10000.0,
+        "run_timestamp": "2026-11-08T10:19:53.383402"
+      },
+      "raw_run": "/tmp/r4-safe-search/runs/cap90_latency10",
+      "inventory_observation": {
+        "inventory": 90,
+        "cash": 156571,
+        "peak_abs_inventory": 270,
+        "fills": 14461,
+        "outside_band_us": 140000,
+        "last_us": 5998775975,
+        "filled_orders": 7693
+      },
+      "checks": {
+        "complete": true,
+        "curve_complete": true,
+        "pnl_identity": true,
+        "independent_inventory_accounting": true,
+        "source_unchanged": true,
+        "data_unchanged": true,
+        "engine_unchanged": true
+      },
+      "process_exit": 0
+    },
+    {
+      "name": "cap90_latency20",
+      "source": "/tmp/r4-safe-search/sources/cap90_latency20.py",
+      "source_sha256": "d15ba011501fd2453fa350bd9127a87ec9145b05f7273a33fad0edaf6369cef3",
+      "overrides": {},
+      "reserve_cancel_pending": false,
+      "latency_ms": 20,
+      "metrics": {
+        "fills": 7583,
+        "traded_volume": 779964,
+        "inventory": 90,
+        "cash": 88770.0,
+        "mark_price": 9554.0,
+        "breach_penalty": 8886.720000000001,
+        "pnl": 939743.28,
+        "pnl_se": 39367.18997258283,
+        "abs_inventory_q50": 90,
+        "abs_inventory_q68": 90,
+        "abs_inventory_q95": 90,
+        "abs_inventory_q997": 90
+      },
+      "risk": {
+        "name": "cap90_latency20",
+        "pnl": 939743.28,
+        "penalty": 8886.720000000001,
+        "volume": 779964,
+        "q997": 90,
+        "sampled_1s_max_dd": 11804.0,
+        "curve_start": 0.005934,
+        "curve_end": 5999.999361,
+        "points": 6001,
+        "worst_60s": -9697.0,
+        "best_60s": 44823.0,
+        "best_60s_fraction_pnl": 0.047697068927164875,
+        "worst_300s": 2489.0,
+        "best_300s": 114452.0,
+        "best_300s_fraction_pnl": 0.12179070862842456,
+        "positive_300s_blocks": 20,
+        "total_300s_blocks": 20,
+        "worst_fixed_300s": 16602.0,
+        "best_fixed_300s": 102488.0,
+        "peak_inventory": 270
+      },
+      "metadata": {
+        "trader": "dev",
+        "trader_class": "Round4Conservative",
+        "data_file": "/tmp/qminers-clean-round4/data/round4_public.csv",
+        "latency": 0.02,
+        "position_limit": 100,
+        "max_potential_position": 1000,
+        "position_breach_penalty_per_second": 10000.0,
+        "run_timestamp": "2026-11-08T10:19:51.978935"
+      },
+      "raw_run": "/tmp/r4-safe-search/runs/cap90_latency20",
+      "inventory_observation": {
+        "inventory": 90,
+        "cash": 88770,
+        "peak_abs_inventory": 270,
+        "fills": 14264,
+        "outside_band_us": 888672,
+        "last_us": 5998588891,
+        "filled_orders": 7583
+      },
+      "checks": {
+        "complete": true,
+        "curve_complete": true,
+        "pnl_identity": true,
+        "independent_inventory_accounting": true,
+        "source_unchanged": true,
+        "data_unchanged": true,
+        "engine_unchanged": true
+      },
+      "process_exit": 0
+    },
+    {
+      "name": "cap90_no_r3",
+      "source": "/tmp/r4-safe-search/sources/cap90_no_r3.py",
+      "source_sha256": "a4ff022fe7fe9a45206655b09002cb58e75cd5c56420a9f08a7c046dcac79523",
+      "overrides": {
+        "R3_WEIGHT": 0.0
+      },
+      "reserve_cancel_pending": false,
+      "latency_ms": 5,
+      "metrics": {
+        "fills": 7697,
+        "traded_volume": 809790,
+        "inventory": 90,
+        "cash": 196660.0,
+        "mark_price": 9554.0,
+        "breach_penalty": 200.75000000000006,
+        "pnl": 1056319.25,
+        "pnl_se": 39614.162904957775,
+        "abs_inventory_q50": 90,
+        "abs_inventory_q68": 90,
+        "abs_inventory_q95": 90,
+        "abs_inventory_q997": 90
+      },
+      "risk": {
+        "name": "cap90_no_r3",
+        "pnl": 1056319.25,
+        "penalty": 200.75000000000006,
+        "volume": 809790,
+        "q997": 90,
+        "sampled_1s_max_dd": 2706.0,
+        "curve_start": 0.005934,
+        "curve_end": 5999.999361,
+        "points": 6001,
+        "worst_60s": -531.0,
+        "best_60s": 47273.0,
+        "best_60s_fraction_pnl": 0.04475256888483287,
+        "worst_300s": 10916.0,
+        "best_300s": 115314.25,
+        "best_300s_fraction_pnl": 0.10916609727598925,
+        "positive_300s_blocks": 20,
+        "total_300s_blocks": 20,
+        "worst_fixed_300s": 21930.0,
+        "best_fixed_300s": 102017.25,
+        "peak_inventory": 224
+      },
+      "metadata": {
+        "trader": "dev",
+        "trader_class": "Round4Conservative",
+        "data_file": "/tmp/qminers-clean-round4/data/round4_public.csv",
+        "latency": 0.005,
+        "position_limit": 100,
+        "max_potential_position": 1000,
+        "position_breach_penalty_per_second": 10000.0,
+        "run_timestamp": "2026-11-08T10:19:51.903762"
+      },
+      "raw_run": "/tmp/r4-safe-search/runs/cap90_no_r3",
+      "inventory_observation": {
+        "inventory": 90,
+        "cash": 196660,
+        "peak_abs_inventory": 224,
+        "fills": 14441,
+        "outside_band_us": 20075,
+        "last_us": 5998770975,
+        "filled_orders": 7697
+      },
+      "checks": {
+        "complete": true,
+        "curve_complete": true,
+        "pnl_identity": true,
+        "independent_inventory_accounting": true,
+        "source_unchanged": true,
+        "data_unchanged": true,
+        "engine_unchanged": true
+      },
+      "process_exit": 0
+    }
+  ],
+  "historical_audit": {
+    "completed_receipts": 131,
+    "effective_candidates": 126,
+    "source_status_counts": {
+      "match": 127,
+      "hash_not_recorded": 3,
+      "mismatch": 1
+    },
+    "pareto_pool": "Historical source-matched local observations plus new 5ms runs; latency stress excluded."
+  },
+  "selected": {
+    "source": "strategies/round4_conservative.py",
+    "sha256": "d15ba011501fd2453fa350bd9127a87ec9145b05f7273a33fad0edaf6369cef3",
+    "observed_pareto": {
+      "name": "verify_cap90",
+      "pnl": 1063500.0,
+      "penalty": 150.0,
+      "drawdown": 2577.0,
+      "source_sha256": "d15ba011501fd2453fa350bd9127a87ec9145b05f7273a33fad0edaf6369cef3"
+    },
+    "dominators": []
+  },
+  "sensitivity": {
+    "points": [
+      "verify_cap90",
+      "take060",
+      "take090",
+      "opf032",
+      "opf048"
+    ],
+    "minimum_pnl_ratio": 0.9770299952985426,
+    "penalty_range": [
+      150.0,
+      1529.6
+    ]
+  },
+  "latency_stress": [
+    {
+      "name": "cap90_latency10",
+      "latency_ms": 10,
+      "metrics": {
+        "fills": 7693,
+        "traded_volume": 803508,
+        "inventory": 90,
+        "cash": 156571.0,
+        "mark_price": 9554.0,
+        "breach_penalty": 1400.0,
+        "pnl": 1015031.0,
+        "pnl_se": 39319.810938229,
+        "abs_inventory_q50": 90,
+        "abs_inventory_q68": 90,
+        "abs_inventory_q95": 90,
+        "abs_inventory_q997": 90
+      },
+      "risk": {
+        "name": "cap90_latency10",
+        "pnl": 1015031.0,
+        "penalty": 1400.0,
+        "volume": 803508,
+        "q997": 90,
+        "sampled_1s_max_dd": 5566.0,
+        "curve_start": 0.005934,
+        "curve_end": 5999.999361,
+        "points": 6001,
+        "worst_60s": -3381.0,
+        "best_60s": 46657.0,
+        "best_60s_fraction_pnl": 0.045966083794485094,
+        "worst_300s": 5007.0,
+        "best_300s": 118902.0,
+        "best_300s_fraction_pnl": 0.11714124987315658,
+        "positive_300s_blocks": 20,
+        "total_300s_blocks": 20,
+        "worst_fixed_300s": 18340.0,
+        "best_fixed_300s": 106213.0,
+        "peak_inventory": 270
+      },
+      "inventory_observation": {
+        "inventory": 90,
+        "cash": 156571,
+        "peak_abs_inventory": 270,
+        "fills": 14461,
+        "outside_band_us": 140000,
+        "last_us": 5998775975,
+        "filled_orders": 7693
+      }
+    },
+    {
+      "name": "cap90_latency20",
+      "latency_ms": 20,
+      "metrics": {
+        "fills": 7583,
+        "traded_volume": 779964,
+        "inventory": 90,
+        "cash": 88770.0,
+        "mark_price": 9554.0,
+        "breach_penalty": 8886.720000000001,
+        "pnl": 939743.28,
+        "pnl_se": 39367.18997258283,
+        "abs_inventory_q50": 90,
+        "abs_inventory_q68": 90,
+        "abs_inventory_q95": 90,
+        "abs_inventory_q997": 90
+      },
+      "risk": {
+        "name": "cap90_latency20",
+        "pnl": 939743.28,
+        "penalty": 8886.720000000001,
+        "volume": 779964,
+        "q997": 90,
+        "sampled_1s_max_dd": 11804.0,
+        "curve_start": 0.005934,
+        "curve_end": 5999.999361,
+        "points": 6001,
+        "worst_60s": -9697.0,
+        "best_60s": 44823.0,
+        "best_60s_fraction_pnl": 0.047697068927164875,
+        "worst_300s": 2489.0,
+        "best_300s": 114452.0,
+        "best_300s_fraction_pnl": 0.12179070862842456,
+        "positive_300s_blocks": 20,
+        "total_300s_blocks": 20,
+        "worst_fixed_300s": 16602.0,
+        "best_fixed_300s": 102488.0,
+        "peak_inventory": 270
+      },
+      "inventory_observation": {
+        "inventory": 90,
+        "cash": 88770,
+        "peak_abs_inventory": 270,
+        "fills": 14264,
+        "outside_band_us": 888672,
+        "last_us": 5998588891,
+        "filled_orders": 7583
+      }
+    }
+  ],
+  "limitations": [
+    "All evidence uses the same public TRAIN tape; generalization and non-overfit are not established.",
+    "90 is a soft target, not a maximum; selected peak inventory was 200 lots and the exchange limit remains 1000.",
+    "Drawdowns and rolling-window PnL are from 1s samples; intrasecond drawdown is not measured.",
+    "Removing inherited fitted components did not improve measured trading risk. The model still retains fitted coefficients.",
+    "Parameter-region PnL is stable, but penalty rises from 150 to 1529.6; higher latency materially worsens drawdown.",
+    "Eight initial optional observer summaries failed on a wrong fill-count oracle after native replay completion; their metrics/curves were independently reconciled. Peak inventory is retained only for the eight corrected second-stage runs."
+  ],
+  "arena_submission": {
+    "c4a_smallride": "Canceled by user before upload; no new POST sent.",
+    "conservative_export": {
+      "receipt": "results/conservative-arena-round4.json",
+      "evaluation": {
+        "id": "c9636d88-b2f9-486a-993c-043897070526",
+        "createdAt": "2026-11-08T10:23:57.412Z",
+        "roundId": "35ab7d80-3312-417e-9816-62a27fbd1a3e",
+        "status": "RUNNING",
+        "type": "PUBLIC",
+        "isFinal": false
+      },
+      "uploaded_source_verified": true
+    }
+  }
+}
