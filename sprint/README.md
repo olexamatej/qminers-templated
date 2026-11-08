@@ -61,3 +61,18 @@ Verdict: accepted (plateau at weight 0.5, both filter settings pass 2 % / ≥3 f
 - **Lane G order-age / touch-depletion forecast: NO signal.** Max residual corr vs C003 pred 0.0445 (old-share >300 ms), 0.021 after removing qi; stopped before replays per pre-set 0.05 threshold. Older orders are not more fragile (1 s-old survives next 0.5 s with 47 % vs 33 % for new). Report `sprint/laneG/RESULTS.cs.md`.
 
 **State 01:25 UTC: local optimum. C003 stays incumbent (WF 217 012).**
+
+## Validation [3600, 4800) — 01:40 UTC (user-authorized; Matyas had already opened it)
+
+Warm-book window replay (`sprint/winrun.py`, native engine, `start_us`/`end_us`). Sanity: C003 on [0, 3600) reproduces 330,084.76 exactly.
+The official `experiment.py run --split validation` path needs a legacy train run per frozen candidate; skipped for speed.
+
+| model | validation PnL | vs C003 | penalty | fills |
+|---|---:|---:|---:|---:|
+| joint6 (Arena ~800k) | 83,005 | −18.2% | 150 | 2072 |
+| C001 r2-regime | 87,735 | −13.5% | 50 | 1842 |
+| **C003 incumbent** | **101,482** | — | 100 | 1567 |
+| C006 DMR-w0.5 | 103,492 | +2.0% | 50 | 1560 |
+| C007 D-w0.5 | 100,334 | −1.1% | 50 | 1568 |
+
+Verdict: train ranking holds out of sample (C003 > C001 > joint6). C006 again ≈ +2% (WF +1.85%) — consistent but inside noise (pnl_se ≈ 16k); C003 stays the submit candidate per the pre-registered rule.
