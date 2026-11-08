@@ -1,5 +1,0 @@
-train rows 1439836
-insert ids consecutive: True
-jumps >=15t/100ms in train: 11
-far inserts (>=20 behind own best): 30
-far inserts followed/accompanied by same-dir jump: 30/30 ; jumps with same-dir far insert nearby: 8/11

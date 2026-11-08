@@ -1,7 +1,0 @@
-buckets 240  corr(local mid range, peer dispersion) first 6000s: -0.025
- lag -2 -0.052
- lag -1 -0.082
- lag 1 -0.019
- lag 2 -0.030
-largest local ranges end t: [  25. 3875. 5400. 5575. 1575. 2075.] [5001.5  130.   122.5  109.5   93.    76. ]
-delfini dPnL in those buckets: [1616. 1538. 1584. 2516. 1263. 1550.]  peer disp: [399. 445. 410. 485. 595. 292.]

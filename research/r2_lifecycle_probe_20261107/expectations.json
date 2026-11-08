@@ -1,8 +1,0 @@
-{
-  "latency": "Send at 0 accepted at 5000, absent at 4999. At 6000 send cancel(u1), modify(u2,2); unchanged at 10999; canceled/modified at 11000 before market sell, which fills u2 once for 1.",
-  "pending_cancel": "Send buy2 at 0; cancel at 6000 due11000; market sell2 at8000 fills once before cancel; cancel rejected11000; inventory2 volume2.",
-  "fifo": "Market ahead1 at0, user4 sent0 due5000, market behind5 at6000. Modify user to2 sent7000 due12000; still4 at11999. Sell3 at12000 fills ahead1 then user2; behind5 untouched.",
-  "ioc_take_first": "Send own bid99/ask101 at0 due5000. At6000 IOC buy102 qty3 then cancel both quotes; due11000 IOC skips own ask and fills market ask102 exactly3; both quotes canceled; inventory3 volume3 no self-match.",
-  "ioc_cancel_first": "Same fixture, cancel both quotes then IOC in callback6000; same final inventory3 volume3 no self-match.",
-  "callback_order": "Send buy100 qty1 at1000 due6000. Sell2 at8000 fills user100 then market99. Private fill arrives before public8000; last public6000 mid100.5; first public8000 mid99.5. Fill callback retains mid_pre100.5."
-}

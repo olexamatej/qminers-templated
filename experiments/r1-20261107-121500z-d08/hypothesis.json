@@ -1,7 +1,0 @@
-{
-  "id": "r1-20261107-121500z-d08",
-  "revision": 1,
-  "claim": "Callbacky, pending cancel, partial fill a EOF neporušují účetní stav.",
-  "rationale": "Round 1 campaign D08: Správce příkazů. Mechanism and dependencies: D01. Prior sample conclusions are not transferred.",
-  "success_criterion": "Řízené scénáře: cash/inventory přesně z fills, pending kapacita, warm-up, EOF; všechny povinné příklady projdou. Trading: penalty=0, declared cap <=20 except explicit size/risk experiment; train PnL delta >0 versus corresponding baseline and no-trade for promotion, runtime <=900 s. Analytical: disclose all horizons/blocks and missingness; no trading PnL claim."
-}

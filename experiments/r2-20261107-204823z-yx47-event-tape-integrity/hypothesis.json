@@ -1,7 +1,0 @@
-{
-  "id": "r2-20261107-204823z-yx47-event-tape-integrity",
-  "revision": 1,
-  "claim": "Morphed tapes preserve the declared event-lifecycle contract.",
-  "rationale": "Reuse existing deterministic fixture tests for baseline FIFO, incarnations, unknown cancels, bootstrap callbacks and 5ms latency. R2 new generation requires explicit --train-end 3600; no R1 replay.",
-  "success_criterion": "Exact deterministic invariants and documented limits; no economic promotion."
-}

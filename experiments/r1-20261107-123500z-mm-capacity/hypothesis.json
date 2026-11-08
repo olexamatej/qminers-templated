@@ -1,7 +1,0 @@
-{
-  "id": "r1-20261107-123500z-mm-capacity",
-  "revision": 1,
-  "claim": "Using more of the penalty-free inventory capacity (quote_size 95, a second quote level, soft_limit 80, inventory_skew 0.01) raises market_maker PnL on Round 1 validation versus its committed defaults (quote_size 60, inventory_skew 0.05, 1 level, soft_limit 50), with zero breach penalty.",
-  "rationale": "On Round 1 the spread is 1 tick 93% of the time and fills earn ~0.2 ticks/lot after 1 s whatever the book imbalance, so PnL scales with filled volume; the binding limit is worst-case inventory (position + open orders <= 95). Post-hoc: formed from train-split sweeps (compare.py, ~100 configs); 6 configs were also scored on validation with compare.py before this registration, so validation is not clean for this claim. Test split untouched.",
-  "success_criterion": "Validation PnL >= 1.3x baseline C001 on the same split, breach penalty 0, and train and validation PnL per second within 25% of each other."
-}

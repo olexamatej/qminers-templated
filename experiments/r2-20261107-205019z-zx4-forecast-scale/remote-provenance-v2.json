@@ -1,7 +1,0 @@
-{
-  "source_commit": "2feef2a93077702943cea0b2f12b2af335ad00a0",
-  "bundle_sha256": "8a6045df664f71d07fcca4fc6ab4f26d3fda1ebcbec2770685cbef409615e09a",
-  "slurm_allocation": "50934",
-  "remote_directory": "/scratch/project/atr-26-7/xwitpe00/qminers-runner/zx/r2-20261107-205019z-zx4-forecast-scale-gate-v2",
-  "command": "python3 launch.py; existing service.sandbox_command + srun; bootstrap invokes experiment.py and frozen log diagnostic"
-}

@@ -1,7 +1,0 @@
-{
-  "id": "r2-20261107-200000z-hb8-wide",
-  "revision": 1,
-  "claim": "Conditional one-tick improvements or a distinct wide fair shift improve wide-spread passive capture.",
-  "rationale": "Compare favorable forecast plus minimum 100 lots same-side depth, inventory-reducing improvement only, and wide fair coefficient 0/0.6; takes remain spread one only.",
-  "success_criterion": "At least +1% aggregate train expanding PnL, wins in at least 4/5 paired folds, no higher penalty, <=900s and <=2GB. Reject components losing multiple folds or independent-tape transfer. Smaller gains are inconclusive."
-}

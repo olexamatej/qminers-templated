@@ -1,7 +1,0 @@
-{
-  "id": "r1-20261107-121500z-t20",
-  "revision": 1,
-  "claim": "Silnější cenové řízení pozice sníží ztráty či propady.",
-  "rationale": "Round 1 campaign T20: Inventory skew. Mechanism and dependencies: T18. Prior sample conclusions are not transferred.",
-  "success_criterion": "Delta proti T18 při stejném cap; posoudit PnL i drawdown, nevybírat jen lepší metriku. Trading: penalty=0, declared cap <=20 except explicit size/risk experiment; train PnL delta >0 versus corresponding baseline and no-trade for promotion, runtime <=900 s. Analytical: disclose all horizons/blocks and missingness; no trading PnL claim."
-}

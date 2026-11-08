@@ -1,7 +1,0 @@
-{
-  "id": "r2-20261107-215000z-ifjm6702-toxicity",
-  "revision": 1,
-  "claim": "Side-specific adverse-selection shield improves IFJ on identical R2 expanding walk-forward.",
-  "rationale": "Compare a causal rule gate with a small online markout regressor trained only on matured maker fills. Preserve baseline volatility gate and takes.",
-  "success_criterion": "PnL >=1.02 baseline; >=4/5 paired wins; 5/5 positive; penalty<=baseline+250; DD<=1.15 baseline"
-}

@@ -1,7 +1,0 @@
-{
-  "id": "r1-20261107-135000z-hybrid-mm",
-  "revision": 1,
-  "claim": "The queue_mm maker plus a causal 1 s linear forecast of the market mid (queue/order-count imbalance, signed aggressive flow, recent mid changes) used to shift fair value (FAIR_K), with optional forecast-driven takes/pulls, earns at least 5% more than the identical maker with overlays off on Round 1 train [4800 s, 7200 s) (forecast out of sample), with penalty below 0.5% of PnL and the same +-100 band.",
-  "rationale": "Measured on train: queue_mm fills whose pre-fill imbalance favours the fill earn ~0.5 tick/lot vs 0.02-0.1 against; a 1 s forecast reaches out-of-sample R2 0.12-0.16 and its conditional move at |pred|>0.6 (~0.72 tick) exceeds the 0.5-tick taker cost. Shifting fair value steps a threatened quote one tick back so it joins the next level's queue early instead of being swept. Parent: experiments/r1-20261107-130600z-queue-mm (274 691 train).",
-  "success_criterion": "Window c = train [4800 s, 7200 s) cold start: PnL >= 1.05 x 97 453 (queue_mm, identical engine), penalty < 0.5% of PnL; full train not worse than 274 691. Frozen finalist must also beat queue_mm on validation [7200 s, 9600 s) with penalty < 0.5% of PnL; otherwise archive."
-}

@@ -1,7 +1,0 @@
-{
-  "id": "r2-20261107-212912z-zx8-winsor-target",
-  "revision": 1,
-  "claim": "Zx8: clipping only the offline HB8 fit label to +/-4.5 ticks improves net take markout and trading relative to raw-target refitting.",
-  "rationale": "Use original HB8 features because Zx7 normalization failed; no rejected feature or coefficient is inherited. Bound extreme training targets before prefix-only demeaning, keep squared OLS and all online/execution parameters. Add verified evaluator-only fill markout telemetry.",
-  "success_criterion": "Against fixed HB8: aggregate PnL>=+1%, >=4/5 positive paired deltas, no higher penalty or lower worst fold; >5% drawdown deterioration is risk tradeoff. Against raw refit: PnL delta>=.01*abs(raw PnL), >=4/5 positive deltas, no higher penalty/lower worst fold. Mechanism requires higher aggregate volume-weighted net IOC 1s fill markout than raw, >=20 matured IOC matches and >=1000 matured IOC lots in each compared batch; otherwise inconclusive. Budget four remote batches fixed observer-off/on, raw refit, winsor refit; zero sweep."
-}

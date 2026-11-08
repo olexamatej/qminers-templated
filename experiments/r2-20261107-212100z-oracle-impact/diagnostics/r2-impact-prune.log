@@ -1,9 +1,0 @@
-Cycles 44 losing 1 loss -605.9999999999854
-Traceback (most recent call last):
-  File "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/oracle-impact/experiments/r2-20261107-212100z-oracle-impact/prune.py", line 59, in <module>
-    if __name__=='__main__':main()
-                            ~~~~^^
-  File "/home/lufy/hackathons/qminers/.worktrees/qminers-templated/oracle-impact/experiments/r2-20261107-212100z-oracle-impact/prune.py", line 55, in main
-    if count==0:assert check.model_dump()==result.model_dump()
-                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError

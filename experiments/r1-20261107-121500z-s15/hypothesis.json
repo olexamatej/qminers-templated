@@ -1,7 +1,0 @@
-{
-  "id": "r1-20261107-121500z-s15",
-  "revision": 1,
-  "claim": "Cancel versus replenishment u nejlepší ceny varuje před pohybem.",
-  "rationale": "Round 1 campaign S15: Ústup likvidity. Mechanism and dependencies: D04, D05. Prior sample conclusions are not transferred.",
-  "success_criterion": "Minulé eventy bez budoucí znalosti životnosti; přírůstek proti S09. Trading: penalty=0, declared cap <=20 except explicit size/risk experiment; train PnL delta >0 versus corresponding baseline and no-trade for promotion, runtime <=900 s. Analytical: disclose all horizons/blocks and missingness; no trading PnL claim."
-}

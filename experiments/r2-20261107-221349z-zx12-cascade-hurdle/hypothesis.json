@@ -1,7 +1,0 @@
-{
-  "id": "r2-20261107-221349z-zx12-cascade-hurdle",
-  "revision": 1,
-  "claim": "Zx12: a fixed .35tick hurdle surcharge against normalized causal drift improves countertrend take quality.",
-  "rationale": "Use a 100ms fixed-time market-mid grid and time-weighted EWMA signed/absolute increments in identical units. Only IOC hurdle changes; original HB8 after Zx11 rejection. No throttle, gate sweep or early-crash survival claim.",
-  "success_criterion": "Aggregate PnL>=+1%, >=4/5 positive paired deltas, no higher penalty/worse worst fold; drawdown worsening>5% is risk tradeoff. Mechanism: higher aggregate net IOC1s VW markout, >=20 matured IOC matches/>=1000 lots per batch and >=100 opposed threshold-crossing callbacks in candidate. Insufficient events inconclusive. Two complete remote five-fold batches, theta .35 and surcharge .35 only."
-}

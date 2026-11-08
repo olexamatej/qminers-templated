@@ -1,7 +1,0 @@
-{
-  "id": "r2-20261107-202539z-zx2-observer",
-  "revision": 1,
-  "claim": "Zx2: optional compact execution telemetry preserves unchanged HB8 decisions and results.",
-  "rationale": "Wrap evaluator-side action/private callbacks only; preserve the standalone artifact and native public-feed path. Establish trace counts/hashes before extending diagnostics.",
-  "success_criterion": "Exact synthetic orders/private events/PnL equality with observer disabled/enabled; all five HB8 fold results equal Zx1 and a new observer-off control. Measure overhead; no alpha claim. Budget: two HB8 batches (off/on) plus one current-source HB5 compatibility control."
-}

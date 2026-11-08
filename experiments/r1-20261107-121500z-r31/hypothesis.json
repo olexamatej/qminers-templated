@@ -1,7 +1,0 @@
-{
-  "id": "r1-20261107-121500z-r31",
-  "revision": 1,
-  "claim": "Informace ze signálu pomůže více než prosté omezení obchodování.",
-  "rationale": "Round 1 campaign R31: Náhodný filtr. Mechanism and dependencies: T18, T21. Prior sample conclusions are not transferred.",
-  "success_criterion": "Kauzální náhodný filtr s předem danými seedy 11/23/47 a přibližně stejnou aktivitou z train; všechny výsledky. Trading: penalty=0, declared cap <=20 except explicit size/risk experiment; train PnL delta >0 versus corresponding baseline and no-trade for promotion, runtime <=900 s. Analytical: disclose all horizons/blocks and missingness; no trading PnL claim."
-}

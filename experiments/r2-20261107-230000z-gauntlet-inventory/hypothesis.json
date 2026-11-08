@@ -1,7 +1,0 @@
-{
-  "id": "r2-20261107-230000z-gauntlet-inventory",
-  "revision": 1,
-  "claim": "Conservative cancel-pending reservations reduce delayed-fill inventory breaches; independently, one-sided unwind avoids avoidable penalty when the reducing side remains executable.",
-  "rationale": "Baseline excludes state2 from new-order capacity and returns before unwind whenever either market side is empty. These are risk-only policy changes; fixed learned features and weights unchanged.",
-  "success_criterion": "Positive paired total delta, at least 4/5 winning folds, penalty no greater, sampled max drawdown <=1.10 baseline; synthetic minimal counterexample separately establishes defect."
-}

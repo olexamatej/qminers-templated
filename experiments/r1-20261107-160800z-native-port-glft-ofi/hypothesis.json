@@ -1,7 +1,0 @@
-{
-  "id": "r1-20261107-160800z-native-port-glft-ofi",
-  "revision": 1,
-  "claim": "Causal passive GLFT/AS quotes with aggregated market L2 OFI and intensity fitted from actual private fills will produce positive native development PnL versus no-trade.",
-  "rationale": "Microprice and bounded OFI shift the reservation price; gamma .02, rolling horizon 60 seconds, up to three one-lot passive levels per side, requote 100 ms. Private acceptance-to-terminal exposure fits Poisson arrivals. Corrected batch capacity reservations and individual-order to L2 aggregation before measurement. Parent: experiments/r0-20261107-123500z-glft-correctness-audit/README.md",
-  "success_criterion": "Frozen candidate PnL > 0 versus matched no-trade on train and validation, zero breach penalty, absolute inventory <= 20, successful native execution within 900 seconds. Positive PnL alone is not signal attribution or promotion evidence."
-}

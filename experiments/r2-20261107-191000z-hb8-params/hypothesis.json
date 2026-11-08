@@ -1,7 +1,0 @@
-{
-  "claim": "Retuning existing HB8 constants (forecast pull, spread>=2 edge, inventory cap and related) yields a Round 2 baseline that beats unchanged HB8 on the train expanding walk-forward and stays positive on the later tape.",
-  "id": "r2-20261107-191000z-hb8-params",
-  "rationale": "HB8 shares HB5's quoting/risk core; the HB5 Round 2 diagnosis found adverse passive fills at high volatility and +/-100 inventory flips. Parameter-only changes avoid neutral/adverse passive fills and limit carry. Frozen HB8 weights (fitted before Round 2), fit fixed.",
-  "revision": 1,
-  "success_criterion": "Selected by max aggregate walk-forward PnL with >=4/5 positive folds and penalty <= HB8 + 2000. New baseline if it also beats HB8 on the walk-forward aggregate, is positive on [3600,6000) s, beats HB8 in >=3/4 check blocks and is positive on the full tape with penalty <= 5000. Copy with params {} must equal unchanged HB8 fold for fold."
-}

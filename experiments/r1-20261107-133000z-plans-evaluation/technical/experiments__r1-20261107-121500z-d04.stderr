@@ -1,9 +1,0 @@
-test_insert_cancel_ioc_and_right_censored_lifetimes (test_analysis.CausalEventSummaryTests.test_insert_cancel_ioc_and_right_censored_lifetimes) ... ok
-test_ioc_volume_balance_and_single_aggressor_count_over_generated_cases (test_analysis.CausalEventSummaryTests.test_ioc_volume_balance_and_single_aggressor_count_over_generated_cases) ... ok
-test_rejects_noncausal_timestamp_order (test_analysis.CausalEventSummaryTests.test_rejects_noncausal_timestamp_order) ... ok
-test_rejects_rows_at_or_after_exclusive_end (test_analysis.CausalEventSummaryTests.test_rejects_rows_at_or_after_exclusive_end) ... ok
-
-----------------------------------------------------------------------
-Ran 4 tests in 0.004s
-
-OK

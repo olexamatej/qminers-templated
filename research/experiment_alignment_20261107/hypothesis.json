@@ -1,7 +1,0 @@
-{
-  "id": "r1-20261107-132300z-alignment",
-  "revision": 1,
-  "claim": "Existující obchodní konfigurace lze reprodukovat na jediném zamčeném Round 1 train s identickým zachyceným enginem, prostředím, účetnictvím a sadou metrik.",
-  "rationale": "Audit odhalil sedm neslučitelných skupin běhů a neúplné reporty. Zachováme původní tvrzení a důkazy; přeměření nemění hypotézy ani nepoužívá validation/test.",
-  "success_criterion": "Všechny proveditelné zaregistrované konfigurace, připravené T23/T24 a aktuální standalone politiky mají nové dokončené train běhy, společný strict compare, doložený native backend a 2646627 měřených událostí. Chyby/neimplementované metody jsou explicitní. Nejde o kritérium profitability."
-}

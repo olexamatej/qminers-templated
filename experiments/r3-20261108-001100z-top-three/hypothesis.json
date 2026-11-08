@@ -1,7 +1,0 @@
-{
-  "claim": "The three leading distinct frozen Round 2 full-tape candidates retain positive net PnL on Round 3 train windows.",
-  "id": "r3-20261108-001100z-top-three",
-  "rationale": "Transfer screen of existing IFJ execution policies, not a parameter search: joint6/joint5 combine insert-price forecast, volatile-state IOC and HB25 trigger; filltox adds post-fill toxicity control. Joint6 is the preselected baseline.",
-  "revision": 1,
-  "success_criterion": "For each model: aggregate net PnL > 0, at least 3/5 positive folds, total penalty <= 1000, maximum sampled fold drawdown <= 10000, complete native evaluation within 900 seconds. Rank all completed models by aggregate net PnL regardless of pass/fail; no automatic promotion."
-}

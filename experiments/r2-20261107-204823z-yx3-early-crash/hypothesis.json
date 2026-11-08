@@ -1,7 +1,0 @@
-{
-  "id": "r2-20261107-204823z-yx3-early-crash",
-  "revision": 1,
-  "claim": "Fixed HB5/HB8 and prefix-refitted HB5 react differently on early reset windows.",
-  "rationale": "Supplemental expanding .05 / 20 folds, fixed controls available at 67 us from R1 provenance; HB5 auto as a separately labelled fit protocol. No cascade artifact verified.",
-  "success_criterion": ">=1% aggregate PnL, >=4/5 paired gains, no higher penalty or worse worst-fold PnL vs preregistered parent; >5% drawdown deterioration is a risk tradeoff. Stress/crash are diagnostic, not promotion."
-}
