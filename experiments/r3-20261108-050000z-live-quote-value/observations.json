@@ -1,0 +1,18 @@
+{
+  "dataset": "1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15",
+  "end_us": 3600000000,
+  "scope": "train-only public callbacks",
+  "samples": 36000,
+  "runtime_seconds": 125.85215006675571,
+  "attribution": {
+    "member": "LufyCZ",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "xhigh"
+  },
+  "source_sha256": {
+    "baseline.py": "e9b6f4a95dc344b1959e252c21cf9e0e2216d506a202a84445338873b14e3c22",
+    "book_state.py": "e6adb29e11ef547c0fd284af2eac28112f1ba3b0aeebbcec19250a5ebd933cfc",
+    "observe.py": "5c339ef2b2472a5eff8685b5c6701159362522550342dfc61fdd2a55c54b885e"
+  },
+  "artifact_sha256": "c5c7a4e47c18c50cad42a0983f9336a3bb1d5a0c54dca334325de499fb17214b"
+}

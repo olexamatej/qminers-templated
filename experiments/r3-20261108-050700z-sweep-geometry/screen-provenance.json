@@ -1,0 +1,14 @@
+{
+  "before_fix_sha256": "6321bb5a42c02978ca3a0e0662e4bda6ea949e3bcb89408bc9759062a99494c1",
+  "current_sha256": "33fa98044be988b009384ecd9a5e267af947dc12ea1efc62af45f14375f4c20c",
+  "fix_commit": "3c73b4396",
+  "authoritative_outputs": [
+    "signal-screen.json",
+    "signal-screen.md"
+  ],
+  "superseded_outputs": [
+    "signal-screen-before-tie-fix.json",
+    "signal-screen-before-tie-fix.md"
+  ],
+  "base_forecast_observations_sha256": "c5c7a4e47c18c50cad42a0983f9336a3bb1d5a0c54dca334325de499fb17214b"
+}
