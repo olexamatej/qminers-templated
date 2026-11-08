@@ -22,6 +22,16 @@ number does not replace an entry's explanation; preserve and link original evide
   buy from -100 closes 100 short and opens 100 long. This does not establish that a
   closing-only restriction is profitable: the R3 implementation failed its screen.
 
+## Reusable market observations
+
+- **[Condition fresh-value disagreement on quote age](decisions/age-aware-quote-value.md) — investigate.**
+  Share read-only age/value observations and use one account/order manager; enable
+  trading only after a strategy-specific paired test. The R3 standalone 25-lot,
+  one-second IOC policy earned 11898 across five train folds, but missed its risk
+  gate and did not establish additive incumbent profit. The decision record gives
+  the mechanism, worked examples, exact settings, original evidence, failed reserve
+  and passive-exit controls, integration proposal and conditions for adoption.
+
 ## Signal-to-action design — lessons from Round 3 train
 
 Evidence: [pressure lifecycle test](r3-20261108-003623z-pressure-lifecycle/README.md)
