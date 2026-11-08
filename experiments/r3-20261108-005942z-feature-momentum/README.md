@@ -53,8 +53,29 @@ Entry and recovery are inclusive thresholds with hysteresis. Timeout is observed
 
 ## 3. Results
 
-Not run. Decision pending. Runner records will own metrics; retain every setting, failure and source snapshot. No submission.
+<!-- sensitivity-results:begin -->
+Completed the ten frozen settings on the same five expanding scored windows. These are reset-account sums, not a full-tape PnL. The original joint6 parent is [165590](../runs/20261108T011040902208Z-dfcd3b07347d/outcome.json).
+
+| Setting | Net PnL | Δ parent | Δ center | Wins | Penalty | Max fold DD | Active % | Entries | Screen |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| [center](../runs/20261108T012618968344Z-60c748a13ecd/outcome.json) | 166336 | +746 | +0 | 4/5 | 500 | 6598 | 26.87 | 5849 | stop |
+| [window-short](../runs/20261108T012618978720Z-4f9314dd502a/outcome.json) | 165977 | +387 | -359 | 3/5 | 500 | 6598 | 17.03 | 7237 | stop |
+| [window-long](../runs/20261108T012618991436Z-6b053b851282/outcome.json) | 167752 | +2162 | +1416 | 5/5 | 500 | 6689 | 39.06 | 4610 | stop |
+| [entry-loose](../runs/20261108T012618967413Z-da200b4b2c7b/outcome.json) | 166336 | +746 | +0 | 4/5 | 500 | 6598 | 26.87 | 5849 | stop |
+| [entry-strict](../runs/20261108T012649719688Z-7fa1e6b7f447/outcome.json) | 165983 | +393 | -353 | 2/5 | 500 | 6598 | 17.84 | 3420 | stop |
+| [exit-fast](../runs/20261108T012650130062Z-eb3b9ec5f75d/outcome.json) | 166336 | +746 | +0 | 4/5 | 500 | 6598 | 26.87 | 5849 | stop |
+| [exit-slow](../runs/20261108T012650251666Z-3c868a3b9fec/outcome.json) | 168724 | +3134 | +2388 | 5/5 | 550 | 6488 | 58.74 | 3914 | stop |
+| [response-less](../runs/20261108T012650399916Z-9fc47240f980/outcome.json) | 165855 | +265 | -481 | 5/5 | 500 | 6784 | 26.87 | 5848 | stop |
+| [response-more](../runs/20261108T012721766857Z-b9efd5970025/outcome.json) | 166863 | +1273 | +527 | 5/5 | 500 | 6598 | 26.87 | 5847 | stop |
+| [control](../runs/20261108T012722076107Z-717460e498f7/outcome.json) | 167862 | +2272 | +1526 | 3/5 | 250 | 6654 | 26.88 | 5871 | control |
+
+Best of the nine tested non-control settings: **exit-slow**, net PnL 168724, +1.893% against joint6, paired deltas [1393.0, 50.0, 525.0, 1055.0, 111.0]. 0 settings meet the predeclared development screen. Decision: **archive this fixed screen**; no automatic promotion or new grid. There are 8 distinct ordered execution paths among the ten settings. Center-equivalent settings (both action and private-event digests identical in all five folds): ['entry-loose', 'exit-fast']. These are not independent confirmations. Full per-setting parameters, counts, risk failures and run links are in [the shared sensitivity table](../r3-20261108-005942z-feature-sensitivity/sensitivity.json).
+
+Interpretation is within this single-feature family. These settings are not combined with other features or with each other. The largest observed PnL is selected from exposed development data, not a new independent estimate. Event means weight callbacks rather than elapsed time. Active % is detector-state elapsed time between observed callbacks, not executed inventory exposure. Cap changes count tightened capacity computations, pull calls count eligible side calls, and improve calls count changed targets; actual orders/fills are in the runner execution record. The timing control is not activation-matched. Unproven: optimal boundaries, later-round transfer and private-data robustness.
+
+<!-- sensitivity-results:end -->
 
 | UTC | Member / model / effort | Attempt | Outcome |
 | --- | --- | --- | --- |
 | 2026-11-08T01:03:23.823669+00:00 | LufyCZ / gpt-6.1-sol / xhigh | Fixed ten-setting budget before measurement | Not run |
+| 2026-11-08 01:34 UTC | LufyCZ / gpt-6.1-sol / xhigh | Completed all ten fixed settings with identical train folds | Archive this fixed screen; see measured table and control |
