@@ -6,7 +6,7 @@ data/         sample.csv.gz, a synthetic hour of trending prices to start on; ro
 logs/         simulator output (git-ignored)
 simulator/    the exchange simulator package
 explorer/     the backtest explorer package
-dashboard/    the Round 4 landing page (uv run research-dashboard)
+dashboard/    the Round 4 React page (uv run research-dashboard; source in dashboard/web)
 evaluate.py   one strategy + one CSV -> one continuous replay
 runner/       local HTTP wrapper around the same evaluator
 ```
