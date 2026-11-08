@@ -1,0 +1,107 @@
+{
+  "round": 2,
+  "fold": 4,
+  "window_us": [
+    2700000016,
+    3150000008
+  ],
+  "source_sha256": "1d9c33c2a5b30aadfb3c16cf7286706fa8ad68f1566db360999a097df3dbb780",
+  "parity_passed": true,
+  "result": {
+    "fills": 884,
+    "traded_volume": 88532,
+    "inventory": 58,
+    "cash": -554134.0,
+    "mark_price": 9950.0,
+    "breach_penalty": 173.65,
+    "pnl": 22792.35,
+    "pnl_se": 6693.252067244266,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 100
+  },
+  "stats": {
+    "hb_takes": 92,
+    "takes": 94,
+    "unwinds": 2,
+    "snipes": 0,
+    "impj": 3,
+    "inv": 58,
+    "open": 4,
+    "typ_b": -1.063,
+    "typ_a": 1.046
+  },
+  "gated_time_share": 0.05508860836231985,
+  "carry": -9226.5,
+  "fill_edge": {
+    "1": -6467.5,
+    "0": 38929.0,
+    "3": -193.0,
+    "2": -47.0
+  },
+  "terminal_sweep_vs_mid": -29.0,
+  "fill_summary": {
+    "take": {
+      "lots": 12165,
+      "fill_events": 226,
+      "previous_public_mid_edge": -6467.5,
+      "markout_200000us_lot_weighted": -0.12166050143855323,
+      "markout_200000us_lots": 12165.0,
+      "markout_1000000us_lot_weighted": 0.48212083847102344,
+      "markout_1000000us_lots": 12165.0
+    },
+    "quote": {
+      "lots": 75887,
+      "fill_events": 1220,
+      "previous_public_mid_edge": 38929.0,
+      "markout_200000us_lot_weighted": 0.32839480136029314,
+      "markout_200000us_lots": 75866.0,
+      "markout_1000000us_lot_weighted": 0.19412713522661168,
+      "markout_1000000us_lots": 75636.0
+    },
+    "jump_or_snipe": {
+      "lots": 386,
+      "fill_events": 13,
+      "previous_public_mid_edge": -193.0,
+      "markout_200000us_lot_weighted": -0.2344559585492228,
+      "markout_200000us_lots": 386.0,
+      "markout_1000000us_lot_weighted": -0.45077720207253885,
+      "markout_1000000us_lots": 386.0
+    },
+    "unwind": {
+      "lots": 94,
+      "fill_events": 2,
+      "previous_public_mid_edge": -47.0,
+      "markout_200000us_lot_weighted": -0.3617021276595745,
+      "markout_200000us_lots": 94.0,
+      "markout_1000000us_lot_weighted": -0.5,
+      "markout_1000000us_lots": 94.0
+    }
+  },
+  "forecast": {
+    "False": {
+      "samples": 3550,
+      "correlation": 0.12640869899985446,
+      "pred_rms": 0.4053262773454951,
+      "target_rms": 2.4477209865850753,
+      "take_signal_samples": 29,
+      "take_signal_gross_edge_ticks": 0.6896551724137931
+    },
+    "True": {
+      "samples": 223,
+      "correlation": 0.1656910697003587,
+      "pred_rms": 0.6852733281520839,
+      "target_rms": 2.3059194638996026,
+      "take_signal_samples": 38,
+      "take_signal_gross_edge_ticks": 0.21052631578947367
+    }
+  },
+  "attribution": {
+    "member": "LufyCZ",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "high"
+  },
+  "mark_convention": "fills marked to preceding observable public market-only mid; inventory repriced on every valid public mid; exact identity, not an independent causal attribution",
+  "label_convention": "forecast sample after 60s warmup: mid asof t+505ms minus mid asof t+5ms; no future fit; 100ms callback-spaced samples; own-impact replay, not independent market-only labels"
+}

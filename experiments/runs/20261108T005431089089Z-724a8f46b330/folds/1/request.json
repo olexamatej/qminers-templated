@@ -1,0 +1,18 @@
+{
+  "fit": "trade-history-v1",
+  "fold": {
+    "fold": 1,
+    "method": "expanding",
+    "training": [
+      [
+        1095,
+        1350000684
+      ]
+    ],
+    "validation": [
+      1350000684,
+      1800000547
+    ]
+  },
+  "parent": "20261108T005431089089Z-724a8f46b330"
+}

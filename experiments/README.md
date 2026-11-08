@@ -13,6 +13,7 @@ Generováno z `strategies/active.json`; modely jsou reference, nikoli nové tvrz
 
 | Model | Role | Použití |
 | --- | --- | --- |
+| [r3-regime-fv](../strategies/hybrid_mm_r3_regime_fv.py) | candidate | R3 incumbent C003: r2-regime + insert-price fair value (fit R3 train [0,1350) s, weight 0.5, ladder/wall filter) in volatile takes and passive skew/pull. R3 train WF 217012 vs r2-regime 206293 vs joint6 165590; continuous train 330085. See sprint/README.md and experiments/r3-20261108-005800z-r2regime-transfer/. |
 | [hb5](../strategies/hybrid_mm_hb5.py) | baseline | Odeslaný incumbent, nezměněná obchodní politika. |
 | [v](../strategies/hybrid_mm_v.py) | ablation | HB5 bez ENTRY; odděluje pojistky od ENTRY. |
 | [g](../strategies/hybrid_mm_g.py) | ablation | Základní take-replace. |
@@ -192,6 +193,25 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [bounded-preserving flow scale EWMA](r2-20261107-211854z-zx7-flow-ewma/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 3 |
 | [target 1.3 million](r2-20261107-212100z-oracle-impact/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [IFJ causal prefix-fit adapter (bounded infrastructure)](r2-20261107-214500z-ifj-prefix-fit/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Public leader mechanism scouting](r2-20261107-235600z-delfini-scouting/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Round 2 leaders on Round 3 train](r3-20261108-001100z-top-three/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · high | 3 |
+| [ID-gap jump alarm on joint6](r3-20261108-001500z-id-gap-jump/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · xhigh | 12 |
+| [hidden-insert jump guard on joint6](r3-20261108-001600z-jump-guard/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Does an explicit pressure lifecycle improve decisions?](r3-20261108-003623z-pressure-lifecycle/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · xhigh | 7 |
+| [Short-history bot trade predictor](r3-20261108-004800z-trade-history/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6.1-sol · high | 4 |
+| [joint6 + hidden-insert quote guard (d2), frozen and placebo-tested](r3-20261108-005100z-gap-pull/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · claude-opus-5-5 · xhigh | 4 |
+| [r3-20261108-005800z-r2regime-transfer](r3-20261108-005800z-r2regime-transfer/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Dominik Huml · claude-opus-5-5 · high | 8 |
+| [age: one-factor lifecycle sensitivity](r3-20261108-005942z-feature-age/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [burst: one-factor lifecycle sensitivity](r3-20261108-005942z-feature-burst/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [depth: one-factor lifecycle sensitivity](r3-20261108-005942z-feature-depth/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [flow: one-factor lifecycle sensitivity](r3-20261108-005942z-feature-flow/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [microprice: one-factor lifecycle sensitivity](r3-20261108-005942z-feature-microprice/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [momentum: one-factor lifecycle sensitivity](r3-20261108-005942z-feature-momentum/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [ofi: one-factor lifecycle sensitivity](r3-20261108-005942z-feature-ofi/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Feature-by-feature lifecycle and response sensitivity](r3-20261108-005942z-feature-sensitivity/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [spread: one-factor lifecycle sensitivity](r3-20261108-005942z-feature-spread/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [touch: one-factor lifecycle sensitivity](r3-20261108-005942z-feature-touch/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
+| [Take stale touch liquidity](r3-20261108-011000z-stale-liquidity/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Round 2 regime-switch IFJ na Round 3](r3-20261108-020000z-regime-ifj-joint6-transfer/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padias · claude-sonnet-5-5 · high | 1 |
 | [provenance bridge](upload/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 1 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |

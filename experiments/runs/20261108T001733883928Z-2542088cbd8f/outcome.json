@@ -1,0 +1,13 @@
+{
+  "completed_folds": 0,
+  "error": {
+    "message": "Walk-forward worker exited 1; see /home/lufy/hackathons/qminers/qminers-templated/logs/experiments/20261108T001733883928Z-2542088cbd8f/stderr.txt",
+    "type": "RuntimeError"
+  },
+  "exit_code": 1,
+  "finished_utc": "2026-11-08T00:17:36.499121+00:00",
+  "planned_folds": 5,
+  "runtime_seconds": 2.097832531668246,
+  "status": "failed",
+  "stderr_tail": "Traceback (most recent call last):\n  File \"/home/lufy/hackathons/qminers/qminers-templated/experiments/runs/20261108T001733883928Z-2542088cbd8f/source/experiment.py\", line 223, in <module>\n    evaluation_worker(*sys.argv[2:])\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"/home/lufy/hackathons/qminers/qminers-templated/experiments/runs/20261108T001733883928Z-2542088cbd8f/source/experiment_tools/evaluation.py\", line 432, in worker\n    results = [_run_fold(index) for index in range(len(folds))]\n               ~~~~~~~~~^^^^^^^\n  File \"/home/lufy/hackathons/qminers/qminers-templated/experiments/runs/20261108T001733883928Z-2542088cbd8f/source/experiment_tools/evaluation.py\", line 236, in _run_fold\n    strategy = load_strategy_from_file(candidate.strategy, parameters=candidate.params)\n  File \"/home/lufy/hackathons/qminers/qminers-templated/experiments/runs/20261108T001733883928Z-2542088cbd8f/source/simulator/main.py\", line 43, in load_strategy_from_file\n    return candidate(**(parameters or {}))\nTypeError: InsertFairMM.__init__() got an unexpected keyword argument 'GAP_ON'\n"
+}

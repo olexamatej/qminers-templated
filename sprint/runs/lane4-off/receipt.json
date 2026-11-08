@@ -1,0 +1,29 @@
+{
+  "command": [
+    "uv",
+    "run",
+    "--no-sync",
+    "exchange-simulator",
+    "--strategy",
+    "sprint/lane4/off.py",
+    "--backtest",
+    "data/round3_train.csv",
+    "--log-dir",
+    "sprint/runs/lane4-off",
+    "--no-logs"
+  ],
+  "config": {
+    "cfg": "off",
+    "a_vol": 0.0,
+    "b_ticks": 0,
+    "pull_us": 500000,
+    "ioc": false,
+    "source": "sprint/lane4/off.py",
+    "sha256": "5b909479d0152eea4a7bc86fb617ef1a3b9cfdeb3d17e7be0e14dbd134aa42bd"
+  },
+  "elapsed_s": 26.42564506502822,
+  "exit_code": 0,
+  "member": "Dominik Huml",
+  "model": "gpt-6.1-sol",
+  "effort": "high"
+}

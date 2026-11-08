@@ -1,0 +1,56 @@
+# R3 sprint 2026-11-08 (lite process)
+
+Member: Dominik Huml. Lead: claude-opus-5-5 (high). Workers: gpt-6.1-sol (high).
+Dataset R3 `1021586b…`, train only `[0,3600)` s (`data/round3_train.csv`, 1 439 836 events, cut from `data/round3.csv`). Validation/test closed.
+
+Screening = one continuous native replay of train; gate before validation = 5-fold expanding WF.
+Accept rule (fixed before measuring): beat r2-regime in BOTH train halves, penalty not growing, disabled overlay reproduces baseline exactly.
+
+## Baselines (continuous train replay, native)
+
+| model | PnL | H1 [0,1800) | H2 [1800,3600) | losing 25 s windows | calm | volatile |
+|---|---:|---:|---:|---:|---:|---:|
+| r2-regime (`strategies/hybrid_mm_r2_regime.py`) | 316 057.17 | 137 383 | 178 674 | 5/144 | 87 223 | 228 834 |
+| bo0036 (R2 final) | 250 665.00 | 97 626 | 153 039 | 25 | 45 422 | 205 243 |
+| ifj (`strategies/insert_fair_mm.py`) | 216 231.29 | 76 539 | 139 693 | 36 | 31 937 | 184 294 |
+
+All three sit at |inventory| = 100 most of the time (q50 = 100).
+
+## Matyas top dog vs r2-regime (2026-11-08 ~00:58 UTC)
+
+joint6 (`experiments/r3-20261108-020000z-regime-ifj-joint6-transfer/strategy.py`, `1d9c33c2`) continuous train: 244 985.64 (H1 94 047, H2 150 939, 28 losing 25 s windows).
+
+Official 5-fold expanding WF, same plan (fit fixed):
+
+| fold | joint6 (run 62e7e4d6021b) | r2-regime (run 54b02ed91e21) |
+|---|---:|---:|
+| 1 | 14 569 | 27 186 |
+| 2 | 33 737 | 41 313 |
+| 3 | 62 276 | 65 228 |
+| 4 | 17 996 | 27 595 |
+| 5 | 37 012 | 44 971 |
+| Σ | 165 590 | **206 293** (+24.6 %, 5/5 folds) |
+
+## Lane 2 — insert-price fair value in r2-regime (Sol, gpt-6.1-sol high)
+
+Continuous train grid (8 configs, all reported in `sprint/lane2/results.json`): best `both-w0.5-f0` +17 718 (both halves up, penalty 839 vs 1 326); `both-w0.5-f1` +14 028; weight 1.0 weaker. FV fit only on R3 train [0,1350) s.
+
+WF (same plan, fit fixed, model available 1350 s) vs r2-regime 206 293:
+
+| cand | file | WF Σ | Δ | folds | won |
+|---|---|---:|---:|---|---|
+| C002 | both-w0.5-f0 | 215 759 | +9 466 (+4.6 %) | 29367 / 41698 / 69947 / 30001 / 44746 | 4/5 |
+| C003 | both-w0.5-f1 | 217 012 | +10 719 (+5.2 %) | 27010 / 41347 / 71905 / 29355 / 47395 | 4/5 |
+
+Verdict: accepted (plateau at weight 0.5, both filter settings pass 2 % / ≥3 folds).
+
+## Closed lanes
+
+- **Lane 1 follow trigger (ioc300+mom3 / sweep3, ≤±100, hold 1–2 s): NO.** All 8 configs worse in both halves (−9.5k … −39.6k); penalty unchanged; off = exact parity. Takes already in r2-regime cover it; follow only adds turnover.
+- **Lane 3 regime knob recalibration: NO plateau.** Best single gate 1.0 (+4.6k) loses H1; threshold/cooldown flat or worse. R2 values stay.
+- **Per-fold HB25 refit on R3 prefix (`--fit hb25-ols-v1`): NO.** r2-regime 194 266 (vs 206 293 fixed), C003 194 340 (vs 217 012). R2 coefficients transfer better than a short R3 prefix refit.
+- **Lane 4 passive guard (A touch-only/50 lots in vol, B precursor ≥8 ticks pull 0.5 s + IOC): continuous +7.4k but WF fails screen.** C004 WF 208 133 vs 206 293 (+0.9 %, 3/5 folds: −1219/−293/+1645/+1632/+75).
+- **C003 + lane-4 guard (3-way merge `sprint/comb_c003_c.py`, both off-switches reproduce 330 084.76 / 323 456.76 exactly): does not stack.** Continuous 329 630.76 (< C003 330 084.76); WF C005 215 315 < C003 217 012. Guard and FV pull protect the same passive fills.
+
+**Incumbent stays C003 (`sprint/lane2/both-w0.5-f1.py`), WF 217 012.**
+- **Lane 5 FV extensions on C003: NO.** 10 configs (weights 0.25/0.75, FV in regular state 0.25/0.5/0.75, horizon, smoothing); best reg025 +1.5k but H2 −49; rest noise or worse. FV weight 0.5 is the plateau.

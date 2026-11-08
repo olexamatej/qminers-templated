@@ -1,0 +1,82 @@
+{
+  "member": "Dominik Huml",
+  "model": "gpt-6.1-sol",
+  "effort": "high",
+  "hypothesis": "Passive quote guards improve both R3 train halves without increasing breach penalty.",
+  "criterion": "delta_h1 > 0 and delta_h2 > 0 and penalty <= baseline",
+  "baseline": "base-r2regime",
+  "configs": [
+    {
+      "cfg": "off",
+      "a_vol": 0.0,
+      "b_ticks": 0,
+      "pull_us": 500000,
+      "ioc": false,
+      "source": "sprint/lane4/off.py",
+      "sha256": "5b909479d0152eea4a7bc86fb617ef1a3b9cfdeb3d17e7be0e14dbd134aa42bd"
+    },
+    {
+      "cfg": "a075",
+      "a_vol": 0.75,
+      "b_ticks": 0,
+      "pull_us": 500000,
+      "ioc": false,
+      "source": "sprint/lane4/a075.py",
+      "sha256": "a6e0e80ae7697e766dfb2097d2b3b1cb2d2f260c10f4c11aba22222b027c4a6d"
+    },
+    {
+      "cfg": "a100",
+      "a_vol": 1.0,
+      "b_ticks": 0,
+      "pull_us": 500000,
+      "ioc": false,
+      "source": "sprint/lane4/a100.py",
+      "sha256": "a0b219697871da0e9efbba6b2bdd05c16bc1e0593bc834fe324b2afefbee8f12"
+    },
+    {
+      "cfg": "b8-500",
+      "a_vol": 0.0,
+      "b_ticks": 8,
+      "pull_us": 500000,
+      "ioc": false,
+      "source": "sprint/lane4/b8-500.py",
+      "sha256": "e62876fe26e081d89d2591f3f00de70efebef5490d3ae5dd794c5b4e6764cb41"
+    },
+    {
+      "cfg": "b8-1000",
+      "a_vol": 0.0,
+      "b_ticks": 8,
+      "pull_us": 1000000,
+      "ioc": false,
+      "source": "sprint/lane4/b8-1000.py",
+      "sha256": "5def74a72f543f1d709f21c4185209c71eab3176f4186ef4ccd48eb5aa9957bc"
+    },
+    {
+      "cfg": "b6-500",
+      "a_vol": 0.0,
+      "b_ticks": 6,
+      "pull_us": 500000,
+      "ioc": false,
+      "source": "sprint/lane4/b6-500.py",
+      "sha256": "107110aa1f2eca1e998f84d038eaf062386a9d7b09cd2a7a8d1b9e5bc35ae24c"
+    },
+    {
+      "cfg": "b8-500-ioc",
+      "a_vol": 0.0,
+      "b_ticks": 8,
+      "pull_us": 500000,
+      "ioc": true,
+      "source": "sprint/lane4/b8-500-ioc.py",
+      "sha256": "b4ebb905274262d94367e98e6eb7cf9f781d3aefbde1f76a86e3729f47998447"
+    },
+    {
+      "cfg": "c100-b8-500-ioc",
+      "a_vol": 1.0,
+      "b_ticks": 8,
+      "pull_us": 500000,
+      "ioc": true,
+      "source": "sprint/lane4/c100-b8-500-ioc.py",
+      "sha256": "bc140719f8b9779f0bfced6387eae56db4abe9a14eb4854eaa15d3222f8ba8dc"
+    }
+  ]
+}

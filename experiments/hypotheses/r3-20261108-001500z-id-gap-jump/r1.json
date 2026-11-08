@@ -1,0 +1,11 @@
+{
+  "based_on_runs": [],
+  "change_reason": null,
+  "claim": "An unexplained market-order-id gap (an insert that never appears in the 20-tick window or as a trade taker) marks jump onsets; pulling passive quotes on it and/or sizing a gap-confirmed IMPJ jump-onset take beyond the +-100 band improves joint6 net PnL on Round 3 train walk-forward.",
+  "created_utc": "2026-11-08T00:17:24.430910+00:00",
+  "id": "r3-20261108-001500z-id-gap-jump",
+  "parent": null,
+  "rationale": "Generator inserts >=20 ticks behind own best (invisible) preceded a >=15-tick move within 150 ms in 29/29 cases on R2 and 29/29 on R3 train (market-only diagnostic, no PnL). Missed IOCs create the same gap at 20-32/min vs 0.3-0.5/min, so precision is low; the 10000/s breach penalty is flat in size, so an over-band position costs the same at 101 or 950 lots. Variants fixed before measurement: c0 parity, d1/d2 defensive, x0 in-band ablation, x1 over-band, xd combined.",
+  "revision": 1,
+  "success_criterion": "Versus joint6 (run 20261108T001041609363Z-408918c3879a, 165590): c0 must reproduce it exactly. A variant passes if aggregate net PnL >= +2% (>= 168902), at least 4/5 paired fold wins, and sampled drawdown <= 1.10x baseline. Over-band variants report penalty separately; net PnL already includes it. All six are reported regardless of outcome; no further parameter search on these folds."
+}

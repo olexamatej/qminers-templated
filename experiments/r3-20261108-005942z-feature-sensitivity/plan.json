@@ -1,0 +1,1516 @@
+{
+  "id": "r3-20261108-005942z-feature-sensitivity",
+  "created_utc": "2026-11-08T01:03:23.823669+00:00",
+  "budget": 92,
+  "checks": [
+    "fs-parent",
+    "fs-disabled"
+  ],
+  "families": [
+    {
+      "feature": "flow",
+      "hypothesis": "r3-20261108-005942z-feature-flow",
+      "definition": "Signed matched volume / total matched volume in the trailing window. Positive means buyer pressure.",
+      "variants": [
+        {
+          "name": "center",
+          "candidate": "fs-flow-center",
+          "params": {
+            "FEATURE": "flow",
+            "WINDOW_US": 100000,
+            "ENTER": 0.7,
+            "EXIT": 0.2,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 20,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "window-short",
+          "candidate": "fs-flow-window-short",
+          "params": {
+            "FEATURE": "flow",
+            "WINDOW_US": 50000,
+            "ENTER": 0.7,
+            "EXIT": 0.2,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 20,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "window-long",
+          "candidate": "fs-flow-window-long",
+          "params": {
+            "FEATURE": "flow",
+            "WINDOW_US": 200000,
+            "ENTER": 0.7,
+            "EXIT": 0.2,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 20,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "entry-loose",
+          "candidate": "fs-flow-entry-loose",
+          "params": {
+            "FEATURE": "flow",
+            "WINDOW_US": 100000,
+            "ENTER": 0.5,
+            "EXIT": 0.2,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 20,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "entry-strict",
+          "candidate": "fs-flow-entry-strict",
+          "params": {
+            "FEATURE": "flow",
+            "WINDOW_US": 100000,
+            "ENTER": 0.9,
+            "EXIT": 0.2,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 20,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "exit-fast",
+          "candidate": "fs-flow-exit-fast",
+          "params": {
+            "FEATURE": "flow",
+            "WINDOW_US": 100000,
+            "ENTER": 0.7,
+            "EXIT": 0.5,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 20,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "exit-slow",
+          "candidate": "fs-flow-exit-slow",
+          "params": {
+            "FEATURE": "flow",
+            "WINDOW_US": 100000,
+            "ENTER": 0.7,
+            "EXIT": 0,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 20,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "response-less",
+          "candidate": "fs-flow-response-less",
+          "params": {
+            "FEATURE": "flow",
+            "WINDOW_US": 100000,
+            "ENTER": 0.7,
+            "EXIT": 0.2,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 20,
+            "RESPONSE": 0,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "response-more",
+          "candidate": "fs-flow-response-more",
+          "params": {
+            "FEATURE": "flow",
+            "WINDOW_US": 100000,
+            "ENTER": 0.7,
+            "EXIT": 0.2,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 20,
+            "RESPONSE": 2,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "control",
+          "candidate": "fs-flow-control",
+          "params": {
+            "FEATURE": "flow",
+            "WINDOW_US": 100000,
+            "ENTER": 0.7,
+            "EXIT": 0.2,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 20,
+            "RESPONSE": 1,
+            "REVERSE": 1,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        }
+      ]
+    },
+    {
+      "feature": "touch",
+      "hypothesis": "r3-20261108-005942z-feature-touch",
+      "definition": "Event-mean best-level (bid lots-ask lots)/(bid lots+ask lots).",
+      "variants": [
+        {
+          "name": "center",
+          "candidate": "fs-touch-center",
+          "params": {
+            "FEATURE": "touch",
+            "WINDOW_US": 20000,
+            "ENTER": 0.7,
+            "EXIT": 0.2,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "window-short",
+          "candidate": "fs-touch-window-short",
+          "params": {
+            "FEATURE": "touch",
+            "WINDOW_US": 10000,
+            "ENTER": 0.7,
+            "EXIT": 0.2,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "window-long",
+          "candidate": "fs-touch-window-long",
+          "params": {
+            "FEATURE": "touch",
+            "WINDOW_US": 40000,
+            "ENTER": 0.7,
+            "EXIT": 0.2,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "entry-loose",
+          "candidate": "fs-touch-entry-loose",
+          "params": {
+            "FEATURE": "touch",
+            "WINDOW_US": 20000,
+            "ENTER": 0.5,
+            "EXIT": 0.2,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "entry-strict",
+          "candidate": "fs-touch-entry-strict",
+          "params": {
+            "FEATURE": "touch",
+            "WINDOW_US": 20000,
+            "ENTER": 0.9,
+            "EXIT": 0.2,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "exit-fast",
+          "candidate": "fs-touch-exit-fast",
+          "params": {
+            "FEATURE": "touch",
+            "WINDOW_US": 20000,
+            "ENTER": 0.7,
+            "EXIT": 0.5,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "exit-slow",
+          "candidate": "fs-touch-exit-slow",
+          "params": {
+            "FEATURE": "touch",
+            "WINDOW_US": 20000,
+            "ENTER": 0.7,
+            "EXIT": 0,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "response-less",
+          "candidate": "fs-touch-response-less",
+          "params": {
+            "FEATURE": "touch",
+            "WINDOW_US": 20000,
+            "ENTER": 0.7,
+            "EXIT": 0.2,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 0,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "response-more",
+          "candidate": "fs-touch-response-more",
+          "params": {
+            "FEATURE": "touch",
+            "WINDOW_US": 20000,
+            "ENTER": 0.7,
+            "EXIT": 0.2,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 2,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "control",
+          "candidate": "fs-touch-control",
+          "params": {
+            "FEATURE": "touch",
+            "WINDOW_US": 20000,
+            "ENTER": 0.7,
+            "EXIT": 0.2,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 1,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        }
+      ]
+    },
+    {
+      "feature": "depth",
+      "hypothesis": "r3-20261108-005942z-feature-depth",
+      "definition": "Event-mean visible 20-tick depth imbalance; no full-book claim.",
+      "variants": [
+        {
+          "name": "center",
+          "candidate": "fs-depth-center",
+          "params": {
+            "FEATURE": "depth",
+            "WINDOW_US": 20000,
+            "ENTER": 0.7,
+            "EXIT": 0.2,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "window-short",
+          "candidate": "fs-depth-window-short",
+          "params": {
+            "FEATURE": "depth",
+            "WINDOW_US": 10000,
+            "ENTER": 0.7,
+            "EXIT": 0.2,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "window-long",
+          "candidate": "fs-depth-window-long",
+          "params": {
+            "FEATURE": "depth",
+            "WINDOW_US": 40000,
+            "ENTER": 0.7,
+            "EXIT": 0.2,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "entry-loose",
+          "candidate": "fs-depth-entry-loose",
+          "params": {
+            "FEATURE": "depth",
+            "WINDOW_US": 20000,
+            "ENTER": 0.5,
+            "EXIT": 0.2,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "entry-strict",
+          "candidate": "fs-depth-entry-strict",
+          "params": {
+            "FEATURE": "depth",
+            "WINDOW_US": 20000,
+            "ENTER": 0.9,
+            "EXIT": 0.2,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "exit-fast",
+          "candidate": "fs-depth-exit-fast",
+          "params": {
+            "FEATURE": "depth",
+            "WINDOW_US": 20000,
+            "ENTER": 0.7,
+            "EXIT": 0.5,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "exit-slow",
+          "candidate": "fs-depth-exit-slow",
+          "params": {
+            "FEATURE": "depth",
+            "WINDOW_US": 20000,
+            "ENTER": 0.7,
+            "EXIT": 0,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "response-less",
+          "candidate": "fs-depth-response-less",
+          "params": {
+            "FEATURE": "depth",
+            "WINDOW_US": 20000,
+            "ENTER": 0.7,
+            "EXIT": 0.2,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 0,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "response-more",
+          "candidate": "fs-depth-response-more",
+          "params": {
+            "FEATURE": "depth",
+            "WINDOW_US": 20000,
+            "ENTER": 0.7,
+            "EXIT": 0.2,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 2,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "control",
+          "candidate": "fs-depth-control",
+          "params": {
+            "FEATURE": "depth",
+            "WINDOW_US": 20000,
+            "ENTER": 0.7,
+            "EXIT": 0.2,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 1,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        }
+      ]
+    },
+    {
+      "feature": "microprice",
+      "hypothesis": "r3-20261108-005942z-feature-microprice",
+      "definition": "Event-mean queue-weighted microprice minus midpoint, in ticks.",
+      "variants": [
+        {
+          "name": "center",
+          "candidate": "fs-microprice-center",
+          "params": {
+            "FEATURE": "microprice",
+            "WINDOW_US": 20000,
+            "ENTER": 0.35,
+            "EXIT": 0.1,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "window-short",
+          "candidate": "fs-microprice-window-short",
+          "params": {
+            "FEATURE": "microprice",
+            "WINDOW_US": 10000,
+            "ENTER": 0.35,
+            "EXIT": 0.1,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "window-long",
+          "candidate": "fs-microprice-window-long",
+          "params": {
+            "FEATURE": "microprice",
+            "WINDOW_US": 40000,
+            "ENTER": 0.35,
+            "EXIT": 0.1,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "entry-loose",
+          "candidate": "fs-microprice-entry-loose",
+          "params": {
+            "FEATURE": "microprice",
+            "WINDOW_US": 20000,
+            "ENTER": 0.25,
+            "EXIT": 0.1,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "entry-strict",
+          "candidate": "fs-microprice-entry-strict",
+          "params": {
+            "FEATURE": "microprice",
+            "WINDOW_US": 20000,
+            "ENTER": 0.5,
+            "EXIT": 0.1,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "exit-fast",
+          "candidate": "fs-microprice-exit-fast",
+          "params": {
+            "FEATURE": "microprice",
+            "WINDOW_US": 20000,
+            "ENTER": 0.35,
+            "EXIT": 0.25,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "exit-slow",
+          "candidate": "fs-microprice-exit-slow",
+          "params": {
+            "FEATURE": "microprice",
+            "WINDOW_US": 20000,
+            "ENTER": 0.35,
+            "EXIT": 0,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "response-less",
+          "candidate": "fs-microprice-response-less",
+          "params": {
+            "FEATURE": "microprice",
+            "WINDOW_US": 20000,
+            "ENTER": 0.35,
+            "EXIT": 0.1,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 0,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "response-more",
+          "candidate": "fs-microprice-response-more",
+          "params": {
+            "FEATURE": "microprice",
+            "WINDOW_US": 20000,
+            "ENTER": 0.35,
+            "EXIT": 0.1,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 2,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "control",
+          "candidate": "fs-microprice-control",
+          "params": {
+            "FEATURE": "microprice",
+            "WINDOW_US": 20000,
+            "ENTER": 0.35,
+            "EXIT": 0.1,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 1,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        }
+      ]
+    },
+    {
+      "feature": "ofi",
+      "hypothesis": "r3-20261108-005942z-feature-ofi",
+      "definition": "Trailing sum of best-level OFI divided by current total touch depth.",
+      "variants": [
+        {
+          "name": "center",
+          "candidate": "fs-ofi-center",
+          "params": {
+            "FEATURE": "ofi",
+            "WINDOW_US": 100000,
+            "ENTER": 0.5,
+            "EXIT": 0.1,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "window-short",
+          "candidate": "fs-ofi-window-short",
+          "params": {
+            "FEATURE": "ofi",
+            "WINDOW_US": 50000,
+            "ENTER": 0.5,
+            "EXIT": 0.1,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "window-long",
+          "candidate": "fs-ofi-window-long",
+          "params": {
+            "FEATURE": "ofi",
+            "WINDOW_US": 200000,
+            "ENTER": 0.5,
+            "EXIT": 0.1,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "entry-loose",
+          "candidate": "fs-ofi-entry-loose",
+          "params": {
+            "FEATURE": "ofi",
+            "WINDOW_US": 100000,
+            "ENTER": 0.25,
+            "EXIT": 0.1,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "entry-strict",
+          "candidate": "fs-ofi-entry-strict",
+          "params": {
+            "FEATURE": "ofi",
+            "WINDOW_US": 100000,
+            "ENTER": 1.0,
+            "EXIT": 0.1,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "exit-fast",
+          "candidate": "fs-ofi-exit-fast",
+          "params": {
+            "FEATURE": "ofi",
+            "WINDOW_US": 100000,
+            "ENTER": 0.5,
+            "EXIT": 0.25,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "exit-slow",
+          "candidate": "fs-ofi-exit-slow",
+          "params": {
+            "FEATURE": "ofi",
+            "WINDOW_US": 100000,
+            "ENTER": 0.5,
+            "EXIT": 0,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "response-less",
+          "candidate": "fs-ofi-response-less",
+          "params": {
+            "FEATURE": "ofi",
+            "WINDOW_US": 100000,
+            "ENTER": 0.5,
+            "EXIT": 0.1,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 0,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "response-more",
+          "candidate": "fs-ofi-response-more",
+          "params": {
+            "FEATURE": "ofi",
+            "WINDOW_US": 100000,
+            "ENTER": 0.5,
+            "EXIT": 0.1,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 2,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "control",
+          "candidate": "fs-ofi-control",
+          "params": {
+            "FEATURE": "ofi",
+            "WINDOW_US": 100000,
+            "ENTER": 0.5,
+            "EXIT": 0.1,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 1,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        }
+      ]
+    },
+    {
+      "feature": "momentum",
+      "hypothesis": "r3-20261108-005942z-feature-momentum",
+      "definition": "Midpoint change from the last valid observation at/before now-window, in ticks.",
+      "variants": [
+        {
+          "name": "center",
+          "candidate": "fs-momentum-center",
+          "params": {
+            "FEATURE": "momentum",
+            "WINDOW_US": 100000,
+            "ENTER": 0.5,
+            "EXIT": 0,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "window-short",
+          "candidate": "fs-momentum-window-short",
+          "params": {
+            "FEATURE": "momentum",
+            "WINDOW_US": 50000,
+            "ENTER": 0.5,
+            "EXIT": 0,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "window-long",
+          "candidate": "fs-momentum-window-long",
+          "params": {
+            "FEATURE": "momentum",
+            "WINDOW_US": 200000,
+            "ENTER": 0.5,
+            "EXIT": 0,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "entry-loose",
+          "candidate": "fs-momentum-entry-loose",
+          "params": {
+            "FEATURE": "momentum",
+            "WINDOW_US": 100000,
+            "ENTER": 0.25,
+            "EXIT": 0,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "entry-strict",
+          "candidate": "fs-momentum-entry-strict",
+          "params": {
+            "FEATURE": "momentum",
+            "WINDOW_US": 100000,
+            "ENTER": 1.0,
+            "EXIT": 0,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "exit-fast",
+          "candidate": "fs-momentum-exit-fast",
+          "params": {
+            "FEATURE": "momentum",
+            "WINDOW_US": 100000,
+            "ENTER": 0.5,
+            "EXIT": 0.25,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "exit-slow",
+          "candidate": "fs-momentum-exit-slow",
+          "params": {
+            "FEATURE": "momentum",
+            "WINDOW_US": 100000,
+            "ENTER": 0.5,
+            "EXIT": -0.25,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "response-less",
+          "candidate": "fs-momentum-response-less",
+          "params": {
+            "FEATURE": "momentum",
+            "WINDOW_US": 100000,
+            "ENTER": 0.5,
+            "EXIT": 0,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 0,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "response-more",
+          "candidate": "fs-momentum-response-more",
+          "params": {
+            "FEATURE": "momentum",
+            "WINDOW_US": 100000,
+            "ENTER": 0.5,
+            "EXIT": 0,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 2,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "control",
+          "candidate": "fs-momentum-control",
+          "params": {
+            "FEATURE": "momentum",
+            "WINDOW_US": 100000,
+            "ENTER": 0.5,
+            "EXIT": 0,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 1,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        }
+      ]
+    },
+    {
+      "feature": "age",
+      "hypothesis": "r3-20261108-005942z-feature-age",
+      "definition": "Event-mean (ask quote age-bid quote age)/(age sum+1000us). Direction is an unproved hypothesis; reversal is the control.",
+      "variants": [
+        {
+          "name": "center",
+          "candidate": "fs-age-center",
+          "params": {
+            "FEATURE": "age",
+            "WINDOW_US": 20000,
+            "ENTER": 0.7,
+            "EXIT": 0.2,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "window-short",
+          "candidate": "fs-age-window-short",
+          "params": {
+            "FEATURE": "age",
+            "WINDOW_US": 10000,
+            "ENTER": 0.7,
+            "EXIT": 0.2,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "window-long",
+          "candidate": "fs-age-window-long",
+          "params": {
+            "FEATURE": "age",
+            "WINDOW_US": 40000,
+            "ENTER": 0.7,
+            "EXIT": 0.2,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "entry-loose",
+          "candidate": "fs-age-entry-loose",
+          "params": {
+            "FEATURE": "age",
+            "WINDOW_US": 20000,
+            "ENTER": 0.5,
+            "EXIT": 0.2,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "entry-strict",
+          "candidate": "fs-age-entry-strict",
+          "params": {
+            "FEATURE": "age",
+            "WINDOW_US": 20000,
+            "ENTER": 0.9,
+            "EXIT": 0.2,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "exit-fast",
+          "candidate": "fs-age-exit-fast",
+          "params": {
+            "FEATURE": "age",
+            "WINDOW_US": 20000,
+            "ENTER": 0.7,
+            "EXIT": 0.5,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "exit-slow",
+          "candidate": "fs-age-exit-slow",
+          "params": {
+            "FEATURE": "age",
+            "WINDOW_US": 20000,
+            "ENTER": 0.7,
+            "EXIT": 0,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "response-less",
+          "candidate": "fs-age-response-less",
+          "params": {
+            "FEATURE": "age",
+            "WINDOW_US": 20000,
+            "ENTER": 0.7,
+            "EXIT": 0.2,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 0,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "response-more",
+          "candidate": "fs-age-response-more",
+          "params": {
+            "FEATURE": "age",
+            "WINDOW_US": 20000,
+            "ENTER": 0.7,
+            "EXIT": 0.2,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 2,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "control",
+          "candidate": "fs-age-control",
+          "params": {
+            "FEATURE": "age",
+            "WINDOW_US": 20000,
+            "ENTER": 0.7,
+            "EXIT": 0.2,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 1,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        }
+      ]
+    },
+    {
+      "feature": "burst",
+      "hypothesis": "r3-20261108-005942z-feature-burst",
+      "definition": "Number of callbacks changing either market touch in the trailing window; nondirectional.",
+      "variants": [
+        {
+          "name": "center",
+          "candidate": "fs-burst-center",
+          "params": {
+            "FEATURE": "burst",
+            "WINDOW_US": 20000,
+            "ENTER": 3.0,
+            "EXIT": 1.0,
+            "MAX_ACTIVE_US": 100000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "window-short",
+          "candidate": "fs-burst-window-short",
+          "params": {
+            "FEATURE": "burst",
+            "WINDOW_US": 10000,
+            "ENTER": 3.0,
+            "EXIT": 1.0,
+            "MAX_ACTIVE_US": 100000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "window-long",
+          "candidate": "fs-burst-window-long",
+          "params": {
+            "FEATURE": "burst",
+            "WINDOW_US": 40000,
+            "ENTER": 3.0,
+            "EXIT": 1.0,
+            "MAX_ACTIVE_US": 100000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "entry-loose",
+          "candidate": "fs-burst-entry-loose",
+          "params": {
+            "FEATURE": "burst",
+            "WINDOW_US": 20000,
+            "ENTER": 2.0,
+            "EXIT": 1.0,
+            "MAX_ACTIVE_US": 100000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "entry-strict",
+          "candidate": "fs-burst-entry-strict",
+          "params": {
+            "FEATURE": "burst",
+            "WINDOW_US": 20000,
+            "ENTER": 5.0,
+            "EXIT": 1.0,
+            "MAX_ACTIVE_US": 100000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "exit-fast",
+          "candidate": "fs-burst-exit-fast",
+          "params": {
+            "FEATURE": "burst",
+            "WINDOW_US": 20000,
+            "ENTER": 3.0,
+            "EXIT": 2.0,
+            "MAX_ACTIVE_US": 100000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "exit-slow",
+          "candidate": "fs-burst-exit-slow",
+          "params": {
+            "FEATURE": "burst",
+            "WINDOW_US": 20000,
+            "ENTER": 3.0,
+            "EXIT": 0,
+            "MAX_ACTIVE_US": 100000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "response-less",
+          "candidate": "fs-burst-response-less",
+          "params": {
+            "FEATURE": "burst",
+            "WINDOW_US": 20000,
+            "ENTER": 3.0,
+            "EXIT": 1.0,
+            "MAX_ACTIVE_US": 100000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 0,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "response-more",
+          "candidate": "fs-burst-response-more",
+          "params": {
+            "FEATURE": "burst",
+            "WINDOW_US": 20000,
+            "ENTER": 3.0,
+            "EXIT": 1.0,
+            "MAX_ACTIVE_US": 100000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 2,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "control",
+          "candidate": "fs-burst-control",
+          "params": {
+            "FEATURE": "burst",
+            "WINDOW_US": 20000,
+            "ENTER": 3.0,
+            "EXIT": 1.0,
+            "MAX_ACTIVE_US": 100000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 2000000,
+            "ENABLED": 1
+          }
+        }
+      ]
+    },
+    {
+      "feature": "spread",
+      "hypothesis": "r3-20261108-005942z-feature-spread",
+      "definition": "Event-mean spread in ticks; improve valid parent quotes inside the current spread, never cross.",
+      "variants": [
+        {
+          "name": "center",
+          "candidate": "fs-spread-center",
+          "params": {
+            "FEATURE": "spread",
+            "WINDOW_US": 20000,
+            "ENTER": 3.0,
+            "EXIT": 2.0,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "window-short",
+          "candidate": "fs-spread-window-short",
+          "params": {
+            "FEATURE": "spread",
+            "WINDOW_US": 10000,
+            "ENTER": 3.0,
+            "EXIT": 2.0,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "window-long",
+          "candidate": "fs-spread-window-long",
+          "params": {
+            "FEATURE": "spread",
+            "WINDOW_US": 40000,
+            "ENTER": 3.0,
+            "EXIT": 2.0,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "entry-loose",
+          "candidate": "fs-spread-entry-loose",
+          "params": {
+            "FEATURE": "spread",
+            "WINDOW_US": 20000,
+            "ENTER": 2.5,
+            "EXIT": 2.0,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "entry-strict",
+          "candidate": "fs-spread-entry-strict",
+          "params": {
+            "FEATURE": "spread",
+            "WINDOW_US": 20000,
+            "ENTER": 4.0,
+            "EXIT": 2.0,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "exit-fast",
+          "candidate": "fs-spread-exit-fast",
+          "params": {
+            "FEATURE": "spread",
+            "WINDOW_US": 20000,
+            "ENTER": 3.0,
+            "EXIT": 2.5,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "exit-slow",
+          "candidate": "fs-spread-exit-slow",
+          "params": {
+            "FEATURE": "spread",
+            "WINDOW_US": 20000,
+            "ENTER": 3.0,
+            "EXIT": 1.5,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "response-less",
+          "candidate": "fs-spread-response-less",
+          "params": {
+            "FEATURE": "spread",
+            "WINDOW_US": 20000,
+            "ENTER": 3.0,
+            "EXIT": 2.0,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 0,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "response-more",
+          "candidate": "fs-spread-response-more",
+          "params": {
+            "FEATURE": "spread",
+            "WINDOW_US": 20000,
+            "ENTER": 3.0,
+            "EXIT": 2.0,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 2,
+            "REVERSE": 0,
+            "DELAY_US": 0,
+            "ENABLED": 1
+          }
+        },
+        {
+          "name": "control",
+          "candidate": "fs-spread-control",
+          "params": {
+            "FEATURE": "spread",
+            "WINDOW_US": 20000,
+            "ENTER": 3.0,
+            "EXIT": 2.0,
+            "MAX_ACTIVE_US": 500000,
+            "MIN_VOLUME": 0,
+            "RESPONSE": 1,
+            "REVERSE": 0,
+            "DELAY_US": 2000000,
+            "ENABLED": 1
+          }
+        }
+      ]
+    }
+  ],
+  "parent_run": "20261108T004538745514Z-085af8d52af4",
+  "pressure_parity_run": "20261108T004710779212Z-1779a2c3ec4e"
+}

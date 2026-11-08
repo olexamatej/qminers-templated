@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "native_folds": 15,
+  "completed_models": 3,
+  "source_hashes_match_selection": true,
+  "all_pnl_curve_hashes_match": true,
+  "shared_plan_sha256": "4027adf632f26e3f1ad2d6a7287f22e3cee5058f201328fcb2f79a576006c7cf",
+  "all_last_market_events_inside_train": true,
+  "all_fold_fits_fixed": true,
+  "all_aggregate_pnl_match_fold_sums": true,
+  "all_attribution_matches_session": true
+}

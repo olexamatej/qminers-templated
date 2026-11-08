@@ -1,0 +1,29 @@
+{
+  "command": [
+    "uv",
+    "run",
+    "--no-sync",
+    "exchange-simulator",
+    "--strategy",
+    "sprint/lane4/b8-500-ioc.py",
+    "--backtest",
+    "data/round3_train.csv",
+    "--log-dir",
+    "sprint/runs/lane4-b8-500-ioc",
+    "--no-logs"
+  ],
+  "config": {
+    "cfg": "b8-500-ioc",
+    "a_vol": 0.0,
+    "b_ticks": 8,
+    "pull_us": 500000,
+    "ioc": true,
+    "source": "sprint/lane4/b8-500-ioc.py",
+    "sha256": "b4ebb905274262d94367e98e6eb7cf9f781d3aefbde1f76a86e3729f47998447"
+  },
+  "elapsed_s": 39.22562536300393,
+  "exit_code": 0,
+  "member": "Dominik Huml",
+  "model": "gpt-6.1-sol",
+  "effort": "high"
+}
