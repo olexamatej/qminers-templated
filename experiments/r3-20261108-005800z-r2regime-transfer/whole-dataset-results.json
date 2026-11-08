@@ -1,5 +1,5 @@
 {
-  "provenance": "Padias / claude-sonnet-5-5 / high. User-authorized continuous full-tape replays (validation and test opened); evidence in full-tape/.",
+  "provenance": "User-authorized continuous full-tape replays (validation and test opened); evidence in full-tape/. C001-C005: Padias / claude-sonnet-5-5 / high. C006-C007: Padi142 / gpt-6.1-sol / high. Each result retains its original attribution.",
   "results": {
     "r3-20261108-005800z-r2regime-transfer-C005": {
       "dataset": "1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15",
@@ -63,6 +63,32 @@
       "attribution": {
         "member": "Padias",
         "model": "claude-sonnet-5-5",
+        "reasoning_effort": "high"
+      }
+    },
+    "r3-20261108-005800z-r2regime-transfer-C006": {
+      "dataset": "1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15",
+      "strategy_sha256": "daf1eb821594fc10f7b3f60cc5ff218de4be8df4359ae8acfec5ca8995e4ec55",
+      "params": {},
+      "seed": 0,
+      "pnl": 565994.56,
+      "source": "experiments/r3-20261108-005800z-r2regime-transfer/full-tape/r3-20261108-005800z-r2regime-transfer-C006.json",
+      "attribution": {
+        "member": "Padi142",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "high"
+      }
+    },
+    "r3-20261108-005800z-r2regime-transfer-C007": {
+      "dataset": "1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15",
+      "strategy_sha256": "73625a7e45f145a89b716140067d97ed8955a5c01bad94353e65260a5865c066",
+      "params": {},
+      "seed": 0,
+      "pnl": 547208.76,
+      "source": "experiments/r3-20261108-005800z-r2regime-transfer/full-tape/r3-20261108-005800z-r2regime-transfer-C007.json",
+      "attribution": {
+        "member": "Padi142",
+        "model": "gpt-6.1-sol",
         "reasoning_effort": "high"
       }
     }
