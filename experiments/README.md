@@ -353,6 +353,7 @@ Generováno z evidence kampaní a uložených běhů. Odkaz na report obsahuje v
 | [r2-20261107-230400z-hb25-gauntlet-regimes](r2-20261107-230400z-hb25-gauntlet-regimes/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 | [Krátký repricing burst a nové opening kotace](r2-20261107-230500z-burst-quote-pause/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Dominik Huml · gpt-6.1-sol · xhigh | 4 |
 | [r2-20261107-231500z-hb25-prefix-economics](r2-20261107-231500z-hb25-prefix-economics/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Dominik Huml · gpt-6.1-sol · high | 4 |
+| [Round 2 regime-switch IFJ na Round 3](r3-20261108-020000z-regime-ifj-joint6-transfer/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | Padias · claude-sonnet-5-5 · high | 1 |
 | [provenance bridge](upload/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | LufyCZ · gpt-6-astra · xhigh | 1 |
 | [Marker added to verify the qminers.krejzac.cz push webhook rebuilds the dashboard. Safe to delete.](webhook-smoke/README.md) | Mimo kampaň | Viz report | Viz report | Viz report | neuvedeno | 0 |
 <!-- experiment-catalog:end -->
