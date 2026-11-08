@@ -81,7 +81,18 @@ Zdrojové běhy: C006 [`20261108T012151773227Z-f1053e496927`](../runs/20261108T0
 
 Data: celý Round 3, SHA-256 `1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15`, 2412805 eventů, `[1095,5999994334)` µs. Jeden nový účet a studený stav strategie od prvního eventu, bez resetů a bez ořezu, s EOF drain. Native engine, public depth 20, latency 5 ms, limity 100/1000, penalty 10000/s. Validation a test byly již dříve otevřené; tento replay je opět používá a není potvrzením na nedotčeném holdoutu. WF výsledky se nemění a s celopáskovými výsledky se nesčítají.
 
-Výsledky před spuštěním: **not run**. Záznam příkazu a prostředí bude v `full-tape/c006-c007-provenance.json`, výsledky v `full-tape/` a dashboardové vazby v `whole-dataset-results.json`.
+Dokončeno bez chyby (exit 0), oba replaye dohromady 673.84 s. [Příkaz, prostředí a protokol](full-tape/c006-c007-provenance.json), [verze závislostí a kontroly](full-tape/c006-c007-environment.json), [stdout](full-tape/c006-c007-stdout.log), [dashboardové vazby](whole-dataset-results.json).
+
+| Kandidát / důkaz | Celá páska PnL | Penalty | Fills (order IDs) | Objem | Konečná pozice |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [C006](full-tape/r3-20261108-005800z-r2regime-transfer-C006.json) | 565994.56 | 865.44 | 8020 | 982702 | 100 |
+| [C007](full-tape/r3-20261108-005800z-r2regime-transfer-C007.json) | 547208.76 | 939.24 | 8034 | 985948 | 100 |
+
+Rozhodnutí: uložit požadovanou deskriptivní evidenci; žádná změna strategie ani nová propagace. Obě konfigurace mají kladné full-tape PnL, ale jde o prozkoumanou veřejnou pásku včetně fit dat. Dashboard obě hodnoty přiřazuje k původním běhům podle datasetu, zdrojového hashe, parametrů a seedu; WF PnL zůstává samostatné.
+
+| UTC / pokus | Člen / model / effort | Akce | Výsledek |
+| --- | --- | --- | --- |
+| 2026-11-08 / celá páska C006 a C007 | Padi142 / gpt-6.1-sol / high | Dva výslovně povolené souvislé native replaye | C006 565994.56; C007 547208.76 |
 
 
 ### Celá páska Round 3 (výslovně povolená uživatelem, 2026-11-08)
