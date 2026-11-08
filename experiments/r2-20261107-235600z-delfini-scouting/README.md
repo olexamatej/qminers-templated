@@ -13,6 +13,8 @@ Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou
 | --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | ---: | ---: | --- | --- |
 | [20261108T023601454964Z-c2d6b2df1034](../runs/20261108T023601454964Z-c2d6b2df1034/outcome.json) | r2-20261107-235600z-delfini-scouting-joint6-B001 | LufyCZ · kimi · xhigh | 88ff641e / train | Dokončeno | 182304 | 3512 | 331.36 | expanding-walk-forward-v1 / fit=fixed / plan=4f4e3444d667 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 36460.7 | 4861.43 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 36220.29; F2: 54513.0; F3: 45514.0; F4: 22792.35; F5: 23264.0 |
 | [20261108T023623431510Z-f1ef18d641e5](../runs/20261108T023623431510Z-f1ef18d641e5/outcome.json) | r2-20261107-235600z-delfini-scouting-band200-C001 | LufyCZ · kimi · xhigh | 88ff641e / train | Dokončeno | -1.30581e+07 | 2.83387e+06 | 1.33418e+07 | expanding-walk-forward-v1 / fit=fixed / plan=4f4e3444d667 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | -2.61161e+06 | -348215 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: -2550439.489999992; F2: -2833870.4900000575; F3: -2604275.019999993; F4: -2553547.490000008; F5: -2515934.159999979 |
+| [20261108T024548543359Z-6334e94a9554](../runs/20261108T024548543359Z-6334e94a9554/outcome.json) | r2-20261107-235600z-delfini-scouting-jump-bidirectional-C002 | LufyCZ · kimi · xhigh | 88ff641e / train | Dokončeno | 171500 | 3512 | 5784.52 | expanding-walk-forward-v1 / fit=fixed / plan=4f4e3444d667 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 34300.1 | 4573.35 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 33737.08; F2: 50106.200000000004; F3: 43871.85; F4: 22880.35; F5: 20905.0 |
+| [20261108T024554388207Z-b35c1c5a56a7](../runs/20261108T024554388207Z-b35c1c5a56a7/outcome.json) | r2-20261107-235600z-delfini-scouting-jump-short-C003 | LufyCZ · kimi · xhigh | 88ff641e / train | Dokončeno | 172730 | 3512 | 3627.3 | expanding-walk-forward-v1 / fit=fixed / plan=4f4e3444d667 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 34545.9 | 4606.13 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 32809.29; F2: 52263.21; F3: 43871.85; F4: 22880.35; F5: 20905.0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. PnL celkem je součet foldů, nikoli jejich průměr. PnL/min je popisná normalizace, nikoli extrapolace na celou pásku. Stejný plán sám nestačí: srovnatelnost zdrojů, prostředí a nastavení ověřuje `experiment.py compare`. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -109,7 +111,19 @@ The remaining test is constrained to one rare-event family rather than another p
 - C002 `jump_bidirectional.py`: `IMPJ_SHORT_ONLY=0`, allowing +100 extra lots on either confirmed jump side.
 - C003 `jump_short.py`: identical except `IMPJ_SHORT_ONLY=1`; long confirmed jumps revert to baseline size while sell/short jumps keep the +100 extension.
 
-C002 is the execution-control needed to separate the side filter from size. The existing unwind, same-side reservation and 950-lot room calculation remain unchanged, below the official hard potential limit 1000. Seven focused tests verify Cancel handling, grids, no cross-window leakage, 100-lot extension, sell-only behavior, IOC type/price and the 50 ms expiry. **Exactly these two variants plus the already measured shared control will run; no additional K/gap/quantity search is allowed regardless of result.** Promotion gates are unchanged. C002/C003 outcomes: not run.
+C002 is the execution-control needed to separate the side filter from size. The existing unwind, same-side reservation and 950-lot room calculation remain unchanged, below the official hard potential limit 1000. Seven focused tests verify Cancel handling, grids, no cross-window leakage, 100-lot extension, sell-only behavior, IOC type/price and the 50 ms expiry. **Exactly these two variants plus the already measured shared control ran; no additional K/gap/quantity search was allowed regardless of result.** Promotion gates were unchanged.
+
+### Economic attempt 2 — completed formal comparisons
+
+| Run / fold deltas | Aggregate PnL | Δ vs joint6 | Penalty | Max sampled DD | Decision |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Exact joint6 [`c2d6b2df1034`](../runs/20261108T023601454964Z-c2d6b2df1034/outcome.json) | 182303.64 | 0 | 331.36 | 3512 | retain control |
+| C002 bidirectional [`6334e94a9554`](../runs/20261108T024548543359Z-6334e94a9554/outcome.json) | 171500.48 | −10803.16 | 5784.52 | 3512 | **archive** |
+| C003 sell-only [`b35c1c5a56a7`](../runs/20261108T024554388207Z-b35c1c5a56a7/outcome.json) | 172729.70 | −9573.94 | 3627.30 | 3512 | **archive** |
+
+Against exact joint6, both have only fold 4 positive (+88); folds 1/2/3/5 lose. C003 minus C002 is **+1229.22 PnL and −2157.22 penalty** (C002→C003 deltas −927.79 / +2157.01 / 0 / 0 / 0). Thus the side filter works modestly within its family but does not recover the extension cost elsewhere and does not beat doing nothing. This closes both capacity mechanisms; the original joint6 remains the measured best.
+
+**Next distinct experiment if authorized later:** value an individual fast decision by continuing the entire existing policy from an identical checkpoint, including fills, inventory, future orders and executable markout. Do not continue any size-threshold grid in this experiment.
 
 ### Rejected alignments and failed diagnostics
 
@@ -119,7 +133,7 @@ Additional failed implementation attempts are retained honestly: an early verifi
 
 ### Decision
 
-`pending economic gate`. No promoted model, active-registry change, new submission or claim of private performance. Prior public/private evidence remains fully exposed; no holdout label is used.
+`archive`. Both preregistered capacity mechanisms failed on identical walk-forward data. Keep joint6 as the measured control. No promoted model, active-registry change, new submission or claim of private performance. Prior public/private evidence remains fully exposed; no holdout label is used.
 
 ### Progress
 
@@ -131,3 +145,5 @@ Additional failed implementation attempts are retained honestly: an early verifi
 | 2026-11-08T00:43Z / evaluation identity | LufyCZ / `kimi` / `xhigh` | Fetch own public/private evaluations; reject wrong chain alignment | PRIVATE joint6 archive found and CRC verified; public-tape associations quarantined |
 | 2026-11-08T01:10Z / replay and private accounting | LufyCZ / `kimi` / `xhigh` | Native public joint6 observation; private book/trade/event reconstruction | Exact frozen PnL and final accounts; all 481 public points match; private origin/trade-bin fixes required |
 | 2026-11-08T01:16Z / mechanism checkpoint | LufyCZ / `kimi` / `xhigh` | Corrected private curve/episode analysis and five boundary tests | Regime-dependent fade plus two fast-move amplifications; isolated MAX_POS 200 candidate selected before economic measurement |
+| 2026-11-08T02:36Z / persistent capacity | LufyCZ / `kimi` / `xhigh` | Fresh joint6 control and MAX_POS 200 on identical five folds | Control 182303.64; candidate −13058066.65 with 13341807.65 penalty; reject persistent capacity |
+| 2026-11-08T02:48Z / short-lived jump AB | LufyCZ / `kimi` / `xhigh` | Preregistered 50 ms bidirectional and sell-only extension, seven boundary tests and formal comparisons | 171500.48 / 172729.70 versus joint6 182303.64; sell-only helps +1229.22 within family but both archive |
