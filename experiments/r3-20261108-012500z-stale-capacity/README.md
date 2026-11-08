@@ -5,11 +5,21 @@
 
 Tuto část vytváří `python experiment.py catalog --write`. Stav se sem ručně nepíše.
 
-Kdo / model / reasoning effort: neuvedeno.
+Kdo / model / reasoning effort: LufyCZ · gpt-6.1-sol · high.
 
 Tento pokus není řízený kampaní. Závěr a případné ruční důkazy jsou v textu reportu.
 
-V tomto checkoutu nejsou uložené vývojové běhy runneru pro tento pokus. Analytické, technické nebo starší ruční důkazy mohou být dostupné výše nebo níže v reportu.
+| Běh | Kandidát | Kdo / model / effort | Data / část | Stav | PnL celkem (Σ u foldů) | Vzorkovaný propad | Pokuta | Protokol / fit / plán | Skórovaný čas / účty | PnL průměr na fold | PnL / min | Full-tape PnL | PnL jednotlivých foldů |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | ---: | ---: | --- | --- |
+| [20261108T012836201195Z-4058bf017b12](../runs/20261108T012836201195Z-4058bf017b12/outcome.json) | r3-stale-capacity-disabled | LufyCZ · gpt-6.1-sol · high | 1021586b / train | Dokončeno | 165511 | 6598 | 500 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 33102.2 | 4413.63 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 14569.0; F2: 33757.0; F3: 62255.0; F4: 17943.0; F5: 36987.0 |
+| [20261108T012836355105Z-9c376c6541d9](../runs/20261108T012836355105Z-9c376c6541d9/outcome.json) | r3-stale-capacity-old-aged | LufyCZ · gpt-6.1-sol · high | 1021586b / train | Dokončeno | 165511 | 6598 | 500 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 33102.2 | 4413.63 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 14569.0; F2: 33757.0; F3: 62255.0; F4: 17943.0; F5: 36987.0 |
+| [20261108T012836563349Z-c1b94c3f3302](../runs/20261108T012836563349Z-c1b94c3f3302/outcome.json) | r3-stale-capacity-reserve-only | LufyCZ · gpt-6.1-sol · high | 1021586b / train | Dokončeno | 121334 | 8054 | 0 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 24266.8 | 3235.57 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 11128.0; F2: 26922.0; F3: 40281.0; F4: 15187.0; F5: 27816.0 |
+| [20261108T012836827210Z-0ee2d78795b0](../runs/20261108T012836827210Z-0ee2d78795b0/outcome.json) | r3-stale-capacity-reserve-mirror | LufyCZ · gpt-6.1-sol · high | 1021586b / train | Dokončeno | 102931 | 8251 | 0 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 20586.2 | 2744.83 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 9732.0; F2: 24632.0; F3: 32243.0; F4: 12569.0; F5: 23755.0 |
+| [20261108T012836840140Z-e481fcac2481](../runs/20261108T012836840140Z-e481fcac2481/outcome.json) | r3-stale-capacity-reserve-aged | LufyCZ · gpt-6.1-sol · high | 1021586b / train | Dokončeno | 154763 | 7847 | 0 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 30952.6 | 4127.01 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 11750.0; F2: 32036.0; F3: 54732.0; F4: 18740.0; F5: 37505.0 |
+| [20261108T012837644496Z-0c3b3fcafe09](../runs/20261108T012837644496Z-0c3b3fcafe09/outcome.json) | r3-stale-capacity-isolated-mirror | LufyCZ · gpt-6.1-sol · high | 1021586b / train | Dokončeno | -22859 | 9604 | 0 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | -4571.8 | -609.574 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: -993.0; F2: -3043.0; F3: -9529.0; F4: -3296.0; F5: -5998.0 |
+| [20261108T012837650505Z-35bcdd712531](../runs/20261108T012837650505Z-35bcdd712531/outcome.json) | r3-stale-capacity-joint6 | LufyCZ · gpt-6.1-sol · high | 1021586b / train | Dokončeno | 165590 | 6598 | 500 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 33118 | 4415.73 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 14569.0; F2: 33737.0; F3: 62276.0; F4: 17996.0; F5: 37012.0 |
+| [20261108T012837837024Z-6bd942fe1ec6](../runs/20261108T012837837024Z-6bd942fe1ec6/outcome.json) | r3-stale-capacity-isolated-flat | LufyCZ · gpt-6.1-sol · high | 1021586b / train | Dokončeno | 0 | 0 | 0 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 0 | 0 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 0.0; F2: 0.0; F3: 0.0; F4: 0.0; F5: 0.0 |
+| [20261108T012837874600Z-49eff28b8bdf](../runs/20261108T012837874600Z-49eff28b8bdf/outcome.json) | r3-stale-capacity-isolated-aged | LufyCZ · gpt-6.1-sol · high | 1021586b / train | Dokončeno | 11898 | 1118 | 0 | expanding-walk-forward-v1 / fit=fixed / plan=4027adf632f2 | Σ 5/5 folds; 37.5 min; seconds [1350,1800); [1800,2250); [2250,2700); [2700,3150); [3150,3600); flat-cold-start-market-history-eof-drain-v1 | 2379.6 | 317.28 | unavailable — tento záznam nedokládá samostatný souvislý full replay; viz případná oddělená evidence | F1: 37.0; F2: 1525.0; F3: 7028.0; F4: 1113.0; F5: 2195.0 |
 
 Tabulka zahrnuje všechny dostupné vývojové pokusy včetně chyb. Výsledky testovací rezervy nečte. PnL celkem je součet foldů, nikoli jejich průměr. PnL/min je popisná normalizace, nikoli extrapolace na celou pásku. Stejný plán sám nestačí: srovnatelnost zdrojů, prostředí a nastavení ověřuje `experiment.py compare`. Čísla z různých podmínek nejsou automaticky srovnatelná.
 <!-- experiment-catalog:end -->
@@ -55,7 +65,34 @@ Tests cover reserve sizing including pending cancels, zero-reserve disabled pari
 
 ## 3. Results
 
-Not run. Decision pending.
+The isolated complete-trade strategy earned **11898 net PnL**, with positive results in all five folds and zero penalty. It still misses the preregistered risk gate: sampled fold drawdown is **1118**, above 1000. This is a measured development candidate; no incumbent promotion.
+
+| Policy | Net PnL | Penalty | Max sampled fold DD |
+| --- | ---: | ---: | ---: |
+| joint6 | 165590 | 500 | 6598 |
+| old-aged / disabled allocation | 165511 | 500 | 6598 |
+| reserve-only | 121334 | 0 | 8054 |
+| reserve-aged | 154763 | 0 | 7847 |
+| reserve-mirrored | 102931 | 0 | 8251 |
+| isolated-aged | **11898** | **0** | **1118** |
+| isolated-mirrored | -22859 | 0 | 9604 |
+| isolated-flat | 0 | 0 | 0 |
+
+Static reserve-aged adds 33429 over reserve-only but remains **10827 below joint6**. Its opportunity cost is too high. Do not describe isolated-account profits as additive to the incumbent.
+
+Isolated-aged fold PnLs are **37, 1525, 7028, 1113, 2195**. Its **540 completed packets realize 11940 cash**, using actual entry/exit prices and both 5ms delays. There were 559 entry submissions requesting 12452 lots, with total matched volume across both legs 24100. Folds 1 and 2 end at inventories -25 and +25; each is valued separately against its terminal book. Open-packet cash/inventory are in summary.json. Netting across those reset accounts would be wrong. The largest fold contributes 59% of PnL; this is not independent confirmation.
+
+[summary.json](summary.json) retains all nine original run IDs, per-fold metrics and packet ledgers, exact sources/output hashes, native/train scope, disabled curve and action/private-event parity, and both failed screen decisions. [summarize.py](summarize.py) verifies those records. Fresh references reproduce 165590 and 165511 exactly.
+
+Twenty-three checks pass, including native disabled parity and a complete 25-lot round trip entering at 205000us and exiting at 1210000us, paying a one-tick spread for -25 PnL. Tests cover pending cancels, remaining-inventory exit retries, single-packet state and fill-triggered timing.
+
+Registered configs have prefix r3-stale-capacity- and suffix joint6, old-aged, disabled, reserve-only, reserve-aged, reserve-mirror, isolated-aged, isolated-mirror or isolated-flat. All used the default five expanding folds with fixed inherited weights, model availability 1us, execution observation and one fold worker. Original command/source/outcome/metadata and purpose sidecars remain in their runner records.
+
+Decision: archive static allocation; retain isolated-aged for a separately registered exit-risk experiment. No active strategy, submission or additional validation/test access.
+
+| UTC | Member / model / effort | Attempt | Outcome |
+| --- | --- | --- | --- |
+| 2026-11-08 01:34 | LufyCZ / gpt-6.1-sol / high | Nine native evaluations, source/fold/packet audit | Isolated +11898, 5/5 positive, penalty 0; DD1118 misses budget. Static reserve -10827 vs joint6. |
 
 | UTC | Member / model / effort | Attempt | Outcome |
 | --- | --- | --- | --- |

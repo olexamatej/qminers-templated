@@ -1,0 +1,11 @@
+{
+  "based_on_runs": [],
+  "change_reason": null,
+  "claim": "Explicit inventory allocation or a complete one-second round-trip execution policy makes the frozen aged-quote detector economically useful.",
+  "created_utc": "2026-11-08T01:28:31.029619+00:00",
+  "id": "r3-20261108-012500z-stale-capacity",
+  "parent": null,
+  "rationale": "Separate capacity opportunity cost from stale-signal contribution and measure actual exit costs rather than midpoint markout.",
+  "revision": 1,
+  "success_criterion": "Nine fixed native expanding runs. Reserve: >=2% PnL vs joint6, >=3/5 wins, beat reserve-only/mirror, no higher penalty/DD. Isolated: >=500 net PnL and completed-packet realized cash, >=3/5 positive folds, penalty 0, DD <=1000, beat mirrored/flat. No grid expansion."
+}
