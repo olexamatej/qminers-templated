@@ -1,5 +1,10 @@
 # R3 sprint 2026-11-08 (lite process)
 
+## Oprava doporučení 2026-11-08
+
+**Doporučený R3 submit kandidát je C003**, nikoli C006. Záznam z 02:05 níže je historický a tato oprava jej nahrazuje: C006 zůstává nepromovaný pokus. Zdůvodnění a ověření: [R3_CANDIDATE_CORRECTION.cs.md](R3_CANDIDATE_CORRECTION.cs.md). Žádná submise ani změna Arena final; rozhoduje Dominik Huml.
+
+
 Member: Dominik Huml. Lead: claude-opus-5-5 (high). Workers: gpt-6.1-sol (high).
 Dataset R3 `1021586b…`, train only `[0,3600)` s (`data/round3_train.csv`, 1 439 836 events, cut from `data/round3.csv`). Validation/test closed.
 

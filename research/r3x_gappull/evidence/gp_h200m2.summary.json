@@ -1,0 +1,24 @@
+{
+ "name": "gp_h200m2",
+ "train": 339841.56,
+ "d_train": -1397.0,
+ "d_h1": -1612.0,
+ "d_h2": 215.0,
+ "val": 108158.0,
+ "d_val": 4666.0,
+ "wf": 220845.56,
+ "d_wf": -172.0,
+ "folds_won": 3,
+ "folds": [
+  27456.53,
+  44658.0,
+  74128.0,
+  28042.03,
+  46561.0
+ ],
+ "t60": 0.6751146825640439,
+ "penalty_train_val": 865.4400000000002,
+ "verdict": "FAIL",
+ "sha256": "63d517128aef560a14dd8c42902ed443afe047ac8f92f3d6d102a70fa5797b4e",
+ "cand": "/home/dev/.t3/worktrees/qminers-templated/t3-4c549132/research/r3x_gappull/gp_h200m2.py"
+}

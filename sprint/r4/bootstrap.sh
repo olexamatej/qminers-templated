@@ -14,13 +14,14 @@ TE=$(python3 -c "print(round($LAST*0.6))"); VE=$(python3 -c "print(round($LAST*0
 echo "tape end ${LAST}s  train [0,$TE)  validation [$TE,$VE)  test [$VE,end)  WF fold-0 fit end ${F0}s"
 [ -s "$TRAIN" ] || awk -F, -v e="$TE" 'NR==1||$1<e' "$CSV" > "$TRAIN"
 echo "sha256 $(sha256sum "$CSV" | cut -c1-64)   (register: uv run python experiment.py dataset --file $SRC --splits <json> --name round-$N-public-<date> --provenance '<who/what/when>')"
+# C003 is the recommended R3 candidate; C006 below is a non-promoted research comparator.
 E=experiments/r3-20261108-005800z-r2regime-transfer
 declare -A S=([c003]=strategies/hybrid_mm_r3_regime_fv.py [c006]=$E/strategy_C006.py [r2regime]=sprint/strats/r2regime.py
               [joint6]=sprint/strats/joint6.py [bo0036]=sprint/strats/bo0036.py [ifj]=sprint/strats/ifj.py)
 run() { uv run exchange-simulator --backtest "$TRAIN" --strategy "$2" --log-dir "sprint/runs/r$N-$1" --no-logs >/dev/null 2>"sprint/runs/r$N-$1.err"; }
 mkdir -p sprint/runs
 for k in "${!S[@]}"; do run "$k" "${S[$k]}" & done
-# FV refit on the new tape: fold-0 window (WF-honest) and full train (submission candidate).
+# FV refit on the new tape: fold-0 window (WF-honest) and full train (research refit; no submission recommendation).
 for e in "$F0" "$TE"; do ( uv run python sprint/refit/fit.py "$e" "$TRAIN" "_r$N" >"sprint/refit/fit_r${N}_$e.log" 2>&1 \
   && run "c003fit$e" "sprint/refit/c003_r${N}_fit$e.py" ) & done
 wait

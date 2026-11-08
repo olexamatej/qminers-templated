@@ -1,0 +1,24 @@
+{
+ "name": "gp_h200shift",
+ "train": 335875.03,
+ "d_train": -5363.52999999997,
+ "d_h1": -9119.529999999999,
+ "d_h2": 3756.000000000029,
+ "val": 120032.0,
+ "d_val": 16540.0,
+ "wf": 220547.03,
+ "d_wf": -470.52999999999884,
+ "folds_won": 1,
+ "folds": [
+  22685.0,
+  43547.0,
+  73819.0,
+  27330.03,
+  53166.0
+ ],
+ "t60": 0.7657030295069859,
+ "penalty_train_val": 654.97,
+ "verdict": "FAIL",
+ "sha256": "d2f4c29ab9d9bb5267986f3574b65fb5172b789369a3774463816f2f599986b1",
+ "cand": "/home/dev/.t3/worktrees/qminers-templated/t3-4c549132/research/r3x_gappull/gp_h200shift.py"
+}

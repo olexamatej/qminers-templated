@@ -1,0 +1,24 @@
+{
+ "name": "s1h300",
+ "train": 329927.03,
+ "d_train": -11311.52999999997,
+ "d_h1": -2294.529999999999,
+ "d_h2": -9016.99999999997,
+ "val": 116055.0,
+ "d_val": 12563.0,
+ "wf": 208717.03,
+ "d_wf": -12300.529999999999,
+ "folds_won": 1,
+ "folds": [
+  22512.0,
+  40155.0,
+  72559.0,
+  28861.03,
+  44630.0
+ ],
+ "t60": 0.08031764425017011,
+ "penalty_train_val": 654.9699999999999,
+ "verdict": "FAIL",
+ "sha256": "72340e6ee23ff8f7ba8326bc47b4c78cd44e246c47e0a8fa6cdd3def567b5684",
+ "cand": "/home/dev/.t3/worktrees/qminers-templated/t3-450ebcea/research/r3x_stale/s1h300.py"
+}
