@@ -1,0 +1,308 @@
+{
+  "runs": {
+    "parent": "20261108T043535009620Z-774ef3edce7c",
+    "off": "20261108T051504937669Z-1752c9ae4352",
+    "book": "20261108T051504929290Z-6f429737e378",
+    "budget": "20261108T051504961625Z-6c10a36e9e31",
+    "one": "20261108T051504928066Z-edb5b0411225"
+  },
+  "control_metrics_equal": true,
+  "control_curves_equal": true,
+  "book_budget_curves_equal": true,
+  "variants": {
+    "parent": {
+      "metrics": {
+        "breach_penalty": 515.44,
+        "drawdown_sampled": 9212.0,
+        "fills": 2975,
+        "pnl": 226292.56,
+        "pnl_per_second": 100.57450168575963,
+        "traded_volume": 370790,
+        "worst_fold_pnl": 27623.53
+      },
+      "fold_pnl": [
+        27623.53,
+        45471.0,
+        75372.0,
+        28562.03,
+        49264.0
+      ]
+    },
+    "off": {
+      "metrics": {
+        "breach_penalty": 515.44,
+        "drawdown_sampled": 9212.0,
+        "fills": 2975,
+        "pnl": 226292.56,
+        "pnl_per_second": 100.57450168575963,
+        "traded_volume": 370790,
+        "worst_fold_pnl": 27623.53
+      },
+      "fold_pnl": [
+        27623.53,
+        45471.0,
+        75372.0,
+        28562.03,
+        49264.0
+      ]
+    },
+    "book": {
+      "metrics": {
+        "breach_penalty": 515.44,
+        "drawdown_sampled": 9104.0,
+        "fills": 2948,
+        "pnl": 226387.56,
+        "pnl_per_second": 100.6167239208174,
+        "traded_volume": 371894,
+        "worst_fold_pnl": 27683.53
+      },
+      "fold_pnl": [
+        27683.53,
+        45247.0,
+        74831.0,
+        28562.03,
+        50064.0
+      ],
+      "decomposition": {
+        "spread_capture": -2916.0,
+        "inventory_carry": 3011.0,
+        "carry_calm": 157.0,
+        "carry_volatile": 2854.0,
+        "final_mark_adjustment": 0.0,
+        "penalty": 0.0,
+        "unexplained": 0.0
+      },
+      "take_delta": {
+        "orders": -28.0,
+        "fills": 14.0,
+        "filled_lots": 1104.0,
+        "maker_lots": 0.0,
+        "taker_lots": 1104.0,
+        "spread_capture": -2916.0,
+        "markout_0.1s": -2697.5,
+        "markout_1s": -1435.0,
+        "markout_5s": -3317.0,
+        "markout_30s": -1807.5
+      }
+    },
+    "budget": {
+      "metrics": {
+        "breach_penalty": 515.44,
+        "drawdown_sampled": 9104.0,
+        "fills": 2948,
+        "pnl": 226387.56,
+        "pnl_per_second": 100.6167239208174,
+        "traded_volume": 371894,
+        "worst_fold_pnl": 27683.53
+      },
+      "fold_pnl": [
+        27683.53,
+        45247.0,
+        74831.0,
+        28562.03,
+        50064.0
+      ]
+    },
+    "one": {
+      "metrics": {
+        "breach_penalty": 515.44,
+        "drawdown_sampled": 9393.0,
+        "fills": 2722,
+        "pnl": 206001.56,
+        "pnl_per_second": 91.55627672199701,
+        "traded_volume": 388092,
+        "worst_fold_pnl": 21899.53
+      },
+      "fold_pnl": [
+        21899.53,
+        42690.0,
+        69533.0,
+        26028.03,
+        45851.0
+      ],
+      "decomposition": {
+        "spread_capture": -44406.0,
+        "inventory_carry": 24115.0,
+        "carry_calm": 7775.0,
+        "carry_volatile": 16340.0,
+        "final_mark_adjustment": 0.0,
+        "penalty": 0.0,
+        "unexplained": 0.0
+      },
+      "take_delta": {
+        "orders": -173.0,
+        "fills": 651.0,
+        "filled_lots": 21532.0,
+        "maker_lots": 0.0,
+        "taker_lots": 21532.0,
+        "spread_capture": -41883.0,
+        "markout_0.1s": -25111.5,
+        "markout_1s": -20535.5,
+        "markout_5s": -22726.5,
+        "markout_30s": -25682.0
+      }
+    }
+  },
+  "important_blocks": {
+    "parent": [
+      {
+        "fold": 3,
+        "start_s": 2310,
+        "pnl": 12048.0
+      },
+      {
+        "fold": 3,
+        "start_s": 2370,
+        "pnl": 10554.0
+      },
+      {
+        "fold": 3,
+        "start_s": 2430,
+        "pnl": 12485.0
+      },
+      {
+        "fold": 3,
+        "start_s": 2610,
+        "pnl": -7312.0
+      },
+      {
+        "fold": 4,
+        "start_s": 2730,
+        "pnl": -205.0
+      },
+      {
+        "fold": 4,
+        "start_s": 3060,
+        "pnl": 192.0
+      }
+    ],
+    "off": [
+      {
+        "fold": 3,
+        "start_s": 2310,
+        "pnl": 12048.0
+      },
+      {
+        "fold": 3,
+        "start_s": 2370,
+        "pnl": 10554.0
+      },
+      {
+        "fold": 3,
+        "start_s": 2430,
+        "pnl": 12485.0
+      },
+      {
+        "fold": 3,
+        "start_s": 2610,
+        "pnl": -7312.0
+      },
+      {
+        "fold": 4,
+        "start_s": 2730,
+        "pnl": -205.0
+      },
+      {
+        "fold": 4,
+        "start_s": 3060,
+        "pnl": 192.0
+      }
+    ],
+    "book": [
+      {
+        "fold": 3,
+        "start_s": 2310,
+        "pnl": 12048.0
+      },
+      {
+        "fold": 3,
+        "start_s": 2370,
+        "pnl": 10554.0
+      },
+      {
+        "fold": 3,
+        "start_s": 2430,
+        "pnl": 12059.0
+      },
+      {
+        "fold": 3,
+        "start_s": 2610,
+        "pnl": -7204.0
+      },
+      {
+        "fold": 4,
+        "start_s": 2730,
+        "pnl": -205.0
+      },
+      {
+        "fold": 4,
+        "start_s": 3060,
+        "pnl": 192.0
+      }
+    ],
+    "budget": [
+      {
+        "fold": 3,
+        "start_s": 2310,
+        "pnl": 12048.0
+      },
+      {
+        "fold": 3,
+        "start_s": 2370,
+        "pnl": 10554.0
+      },
+      {
+        "fold": 3,
+        "start_s": 2430,
+        "pnl": 12059.0
+      },
+      {
+        "fold": 3,
+        "start_s": 2610,
+        "pnl": -7204.0
+      },
+      {
+        "fold": 4,
+        "start_s": 2730,
+        "pnl": -205.0
+      },
+      {
+        "fold": 4,
+        "start_s": 3060,
+        "pnl": 192.0
+      }
+    ],
+    "one": [
+      {
+        "fold": 3,
+        "start_s": 2310,
+        "pnl": 11303.0
+      },
+      {
+        "fold": 3,
+        "start_s": 2370,
+        "pnl": 8590.0
+      },
+      {
+        "fold": 3,
+        "start_s": 2430,
+        "pnl": 11094.0
+      },
+      {
+        "fold": 3,
+        "start_s": 2610,
+        "pnl": -7515.0
+      },
+      {
+        "fold": 4,
+        "start_s": 2730,
+        "pnl": -303.0
+      },
+      {
+        "fold": 4,
+        "start_s": 3060,
+        "pnl": -250.0
+      }
+    ]
+  }
+}

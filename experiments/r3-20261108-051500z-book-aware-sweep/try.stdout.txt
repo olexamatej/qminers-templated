@@ -1,0 +1,17 @@
+# Screen r3-20261108-051500z-book-aware-sweep (2026-11-08T05:15:58.920071+00:00)
+
+Hypothesis `r3-20261108-051500z-book-aware-sweep-r1`: Book-aware IOC price planning improves completion of already-approved parent takes and earns at least 2 percent paired PnL without increasing risk.
+
+Baseline run `20261108T043535009620Z-774ef3edce7c`; expanding-walk-forward-v1, 5 folds, fit `fixed`, train only.
+Screen: gain ≥ 2% of |baseline| and ≥ 0; paired t ≥ 2; ≥ 3 winning folds; penalty/drawdown ≤ baseline unless set.
+
+| Variant | Run | Overrides | PnL | Δ | Δ % | Paired t | 95% CI | Detectable | Penalty | DD | Screen | Notes |
+| --- | --- | --- | ---: | ---: | ---: | ---: | --- | ---: | ---: | ---: | --- | --- |
+| off | 20261108T051504937669Z-1752c9ae4352 | — | 226293 | +0 | +0.00 | n/a | n/a | n/a | 515.44 | 9212 | control ok | reproduces the baseline fold for fold |
+| book | 20261108T051504929290Z-6f429737e378 | SWEEP_MODE=1 | 226388 | +95 | +0.04 | +0.09 | [-2019, +2209] | 2158 | 515.44 | 9104 | stop | gain below screen; paired t 0.09 < 2: inside train noise; gain not spread across enough folds |
+| budget | 20261108T051504961625Z-6c10a36e9e31 | SWEEP_MODE=2 | 226388 | +95 | +0.04 | +0.09 | [-2019, +2209] | 2158 | 515.44 | 9104 | stop | gain below screen; paired t 0.09 < 2: inside train noise; gain not spread across enough folds |
+| one | 20261108T051504928066Z-edb5b0411225 | SWEEP_MODE=3 | 206002 | -20291 | -8.97 | -4.74 | [-28683, -11899] | 8563 | 515.44 | 9393 | stop | gain below screen; paired t -4.74 < 2: inside train noise; gain not spread across enough folds; sampled drawdown exceeds budget |
+
+Evidence with paired details: experiments/r3-20261108-051500z-book-aware-sweep/screens/20261108T051558935427Z-78799a64ecf4.md
+Next: write the interpretation in the report (§3), then commit only these paths:
+  uv run python tools/commit_paths.py -m "test(research): screen <what>" experiments/r3-20261108-051500z-book-aware-sweep experiments/hypotheses/r3-20261108-051500z-book-aware-sweep experiments/configs/r3-20261108-051500z-book-aware-sweep-book.json experiments/configs/r3-20261108-051500z-book-aware-sweep-budget.json experiments/configs/r3-20261108-051500z-book-aware-sweep-off.json experiments/configs/r3-20261108-051500z-book-aware-sweep-one.json experiments/runs/20261108T051504928066Z-edb5b0411225 experiments/runs/20261108T051504929290Z-6f429737e378 experiments/runs/20261108T051504937669Z-1752c9ae4352 experiments/runs/20261108T051504961625Z-6c10a36e9e31 experiments/README.md
