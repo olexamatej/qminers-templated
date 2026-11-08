@@ -92,3 +92,24 @@ Verdict: train ranking holds out of sample (C003 > C001 > joint6). C006 again �
 - R4 prep: `sprint/r4/bootstrap.sh`, `sprint/R3_LESSONS.md`.
 - Bootstrap end-to-end test on R3 (`sprint/r4/bootstrap.sh data/round3.csv.gz 3x`): 2 min 25 s, c003 reproduces 330,085 exactly; table in `sprint/runs/r3x-*`.
 - 02:05 UTC: C006 promoted to `strategies/hybrid_mm_r3_regime_fv_dmr.py` (id `r3-regime-fv-dmr`, role candidate); C003 kept as fallback. No submission.
+
+## Lane H — hidden far-insert alarm on C006 (Padias, claude-opus-5-5; 2026-11-08 ~03:30 UTC)
+
+Handoff `research/r3_peaks_20261108/HANDOFF.cs.md` (local). Code `sprint/laneH/hi.py` = C006 (`daf1eb82…`) + `HI_*` flags; variants `hi_{off,P,T,T3}.py`. All settings fixed before measurement, from the descriptive pass (`research/r3_peaks_20261108/scripts/hidden_sig.py`):
+alarm = callback with no visible change and no trade, no market trade for ≥200 ms, spread ≤2, confirmed within 30 ms by an order-id gap; direction = sign(visible market inserts bid − ask, last 50 ms). P pulls the run-over passive side for 300 ms; T adds an IOC at the touch toward the direction up to the band (TAKE_MAX 200); T3 = T with slip 3.
+
+Descriptive (train, CSV-labelled): hidden inserts differ from missed IOCs by calm (median 0.69 s vs 0.08 s since the last trade), thin touch and clustering. Insert-side direction is right in 26/29 deep inserts. **Pre-set kill rule fails:** best filter (calm ≥0.5 s, ≥2 hidden rows in 30 ms) reaches 35–39 % precision overall but only 8 % in H2 (1 deep insert); offline 1-lot edge of the alarms is negative.
+
+Continuous native replay of train [0, 3600) s:
+
+| run | PnL | Δ vs C006 | H1 Δ | H2 Δ | penalty | K10 inside / outside | worst jump |
+|---|---:|---:|---:|---:|---:|---|---:|
+| C006 before (`laneH-c006-before`) | 341 238.56 | — | — | — | 715 | 235 165 / 106 074 | −8 632 |
+| off (`laneH-off`) | 341 238.56 | 0 (exact parity) | 0 | 0 | 715 | | |
+| P | 339 682.56 | −1 556 | −1 483 | −73 | 815 | 234 298 / 105 385 | −8 632 |
+| T | 319 018.56 | −22 220 | −14 517 | −7 703 | 715 | 223 668 / 95 351 | −4 498 |
+| T3 | 316 864.56 | −24 374 | −16 094 | −8 280 | 815 | | |
+
+190 alarms/h (103 H1 / 87 H2). They catch 5/8 deep-insert clusters (474, 666, 1359, 2378, 2617 s; missed 958, 3190, 3407), **all 5 in the right direction**, 4–22 ms after the hidden insert. T makes +10.0k in those clusters ([−1, +3] s) and lifts the worst jump from −8.6k to −4.5k, but the other ~178 alarms (precision 6.3 %) cost ~32k. Break-even needs roughly 3× fewer false alarms at the same coverage.
+
+**Verdict: NO, lane closed.** All variants lose in both halves, so WF was not run. The signal is real and directional when it fires on a true hidden insert; the blocker remains precision (calm missed IOCs look the same in the public stream). The only lever left is a stricter calm threshold, which on 8 clusters/h would be fitting to specific events.

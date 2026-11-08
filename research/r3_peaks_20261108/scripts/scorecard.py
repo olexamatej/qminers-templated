@@ -13,6 +13,7 @@ RUNS = Path('sprint/runs')
 MODELS = {  # label -> run dir (continuous native replay of R3 train)
     'C003': 'betC-baseline', 'r2-regime': 'base-r2regime', 'bo0036': 'base-bo0036',
     'joint6': 'base-joint6', 'ifj': 'base-ifj', 'oracle1s': 'betC-oracle1s',
+    'C006': 'laneH-c006-before', 'laneH-P': 'laneH-P', 'laneH-T': 'laneH-T',
 }
 WINDOWS = {'core': (-2, 5), 'wide': (-5, 30)}
 
