@@ -1,0 +1,12 @@
+dm_size SIZE_K=0.5 SIZE0=0.75 SIZE_MIN=0.25
+dm_step STEP_TH=0.3 STEP_N=1
+dm_impgate IMP_TH=0.3
+dm_queue QAWARE=True AHEAD_TH=200 QA_PRED_TH=0.0
+dm_invskew INV_SKEW=0.003
+dm_clip PRED_CLIP=1.0
+dm_noimprove MAX_IMPROVE=0
+dm_s2fair FAIR_K_S2=0.5
+dm_s2edges EDGE2_INC=0.9 EDGE2_RED=0.6
+dm_entryoff ENTRY_U=0.0
+dm_qmmoff USE_QMM_FAIR=False
+dm_nooversub OVERSUB=False

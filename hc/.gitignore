@@ -1,0 +1,6 @@
+# Simulator output (pnl.csv/result.json per run); the measured rows live in results.jsonl
+runs/
+# Generated param variants are reproducible from v/<name>.json (base + overrides)
+v/*.py
+!v/*_base.py
+!v/perf_v*.py

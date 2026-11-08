@@ -1,0 +1,8 @@
+{
+ "base": "hc/v/exec_base.py",
+ "base_sha256": "4669e9b3c86853c374eee9ac004c1840a7243f5a92a76ac7b83bc38a6fef6e1f",
+ "overrides": {
+  "CHASE": "2"
+ },
+ "sha256": "c9cab2f4576f1bf07cdba51b0e133ddc3615264973e4106275535f00f2ce8773"
+}

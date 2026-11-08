@@ -1,0 +1,4 @@
+exec_off
+exec_cv CHASE=1
+exec_ca CHASE=2
+exec_cv_th5 CHASE=1 CHASE_TH=0.5

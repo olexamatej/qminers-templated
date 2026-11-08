@@ -1,0 +1,64 @@
+{
+  "protocol": "saved-full-train-observation-v1",
+  "name": "J\u00e1dro bez R3 residual",
+  "experiment": "Round 4 \u00b7 rozbor j\u00e1dra",
+  "claim": "Ulo\u017een\u00fd dokon\u010den\u00fd b\u011bh p\u0159es cel\u00fd R4 TRAIN; p\u016fvodn\u00ed v\u00e1hy s uveden\u00fdmi p\u0159ep\u00edna\u010di.",
+  "completed_at": null,
+  "imported_at": "2026-11-08T07:01:45.448336+00:00",
+  "source_commit": "7bfef07f40fd0f5c66de31e735441cbd7ed52c57",
+  "strategy": {
+    "path": "strategies/baseline.py",
+    "sha256": "9a02addf106f326a2a93847ad778714fa33e34aece0450bbef4ce80b76a0233f",
+    "overrides": {
+      "RIDE": false,
+      "R3_ENABLED": false
+    }
+  },
+  "dataset": {
+    "path": "data/round4_public.csv.gz",
+    "compressed_sha256": "a5417c3cffb0d102c5f04b916dce4197ef395901424ab76f7f7a9599f52e2a11",
+    "csv_sha256": "61c0b6d149e5e50806f1b09ba17fa69ac3e5d8d2cf884d6f11ce17b833af8a56",
+    "events": 2398520,
+    "first_time_s": "0.005934",
+    "last_time_s": "5999.999361",
+    "scope": "entire-public-dataset-is-train"
+  },
+  "replay": {
+    "accounts": 1,
+    "refit": false,
+    "splits": false,
+    "latency_seconds": 0.005,
+    "max_position": 100,
+    "max_potential_position": 1000,
+    "position_breach_penalty_per_second": 10000.0
+  },
+  "attribution": {
+    "member": "Dominik Huml",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "high"
+  },
+  "metrics": {
+    "fills": 7146,
+    "traded_volume": 858086,
+    "inventory": 100,
+    "cash": 66255.0,
+    "mark_price": 9554.0,
+    "breach_penalty": 550.34,
+    "pnl": 1021104.66,
+    "pnl_se": 43811.48175592542,
+    "abs_inventory_q50": 100,
+    "abs_inventory_q68": 100,
+    "abs_inventory_q95": 100,
+    "abs_inventory_q997": 100
+  },
+  "checks": {
+    "reached_last_market_event": true,
+    "final_curve_matches_result": true
+  },
+  "evidence": {
+    "source": "analysis/r4-baseline/no-residual.json",
+    "curve_source": "logs/autopsy/no-residual/curve.npz",
+    "curve_sha256": "73daf819873bde051b18ae7792d603ddd0e916d064b36169ce138d7b33012c89",
+    "completion_time": "Not recorded; imported_at is the import time, not replay completion."
+  }
+}

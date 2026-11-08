@@ -9,6 +9,7 @@ Raw observations are intentionally git-ignored under logs/autopsy.
 from __future__ import annotations
 
 import argparse
+from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
@@ -106,6 +107,41 @@ def fill_groups(fills, key):
             row['eligible_volume_'+horizon] = int(x.qty.sum())
         result.append(row)
     return result
+
+
+def export_dashboard(raw, analysis, destination):
+    """Import completed observations without fabricating replay exit codes/timestamps."""
+    baseline=json.loads((ROOT/'results/baseline-round4.json').read_text())
+    summary=json.loads((analysis/'summary.json').read_text())
+    position=pd.read_csv(analysis/'curve.csv').inventory.to_list()
+    destination.mkdir(parents=True,exist_ok=True)
+    variants=[('core','Jádro bez rideru',{'RIDE':False},summary['metrics']),
+              *[(r['policy'],{'no-fv':'Jádro bez FV','no-residual':'Jádro bez R3 residual'}[r['policy']],
+                 r['overrides'],r['metrics']) for r in summary['ablations']]]
+    for policy,name,overrides,metrics in variants:
+        path=raw/policy/'curve.npz'
+        with np.load(path) as saved:
+            curve={'t':(saved['t']/1e6).tolist(),'pnl':saved['pnl'].tolist()}
+        if curve['pnl'][-1]!=metrics['pnl'] or curve['t'][-1]!=float(baseline['dataset']['last_time_s']):
+            raise ValueError(f'{policy}: saved curve does not reach the completed result')
+        if policy=='core':
+            if len(position)!=len(curve['t']):
+                raise ValueError('Position and PnL samples differ')
+            curve['inventory']=position
+        receipt=dict(protocol='saved-full-train-observation-v1',name=name,experiment='Round 4 · rozbor jádra',
+                     claim='Uložený dokončený běh přes celý R4 TRAIN; původní váhy s uvedenými přepínači.',
+                     completed_at=None,imported_at=datetime.now(timezone.utc).isoformat(),
+                     source_commit='7bfef07f40fd0f5c66de31e735441cbd7ed52c57',
+                     strategy={**baseline['strategy'],'overrides':overrides},dataset=baseline['dataset'],
+                     replay={k:baseline['replay'][k] for k in ['accounts','refit','splits','latency_seconds',
+                             'max_position','max_potential_position','position_breach_penalty_per_second']},
+                     attribution=summary['attribution'],metrics=metrics,
+                     checks={'reached_last_market_event':True,'final_curve_matches_result':True},
+                     evidence={'source':f'analysis/r4-baseline/{"core-reference" if policy=="core" else policy}.json',
+                               'curve_source':str(path.relative_to(ROOT)),'curve_sha256':sha(path),
+                               'completion_time':'Not recorded; imported_at is the import time, not replay completion.'})
+        dump(destination/f'{policy}-round4.json',receipt)
+        dump(destination/f'{policy}-round4.curve.json',curve)
 
 
 def analyse(args):
@@ -321,7 +357,11 @@ def main():
     p.add_argument('--core-reference',type=Path,required=True)
     p.add_argument('--baseline-reference',type=Path,required=True)
     p.add_argument('--controls-reference',type=Path,default=Path('/tmp/qminers-r4-control-summary.json'))
-    analyse(p.parse_args())
+    p.add_argument('--dashboard-out',type=Path,help='Export completed saved runs for the dashboard (still offline)')
+    args=p.parse_args()
+    analyse(args)
+    if args.dashboard_out:
+        export_dashboard(args.raw,args.out,args.dashboard_out)
 
 
 if __name__=='__main__':main()
