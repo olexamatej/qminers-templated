@@ -111,6 +111,10 @@ def _apply_fit(strategy, fit_name, fitted):
     if fit_name in ('hb25-ols-v1', 'hb25-all-trades-ols-v1'):
         strategy.COEF, strategy.INTERCEPT = tuple(fitted['coef']), fitted['intercept']
         return
+    if fit_name == 'maker-value-v1':
+        from experiment_tools.maker_value import apply
+        apply(strategy, fitted)
+        return
     if fit_name in FITTED:
         import importlib
         importlib.import_module('experiment_tools.' + FITTED[fit_name]).apply(strategy, fitted)

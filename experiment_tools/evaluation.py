@@ -34,7 +34,7 @@ class EvaluationSpec(Record):
     initial_train_fraction: float = Field(default=0.375, gt=0, lt=1)
     training_window_us: int | None = Field(default=None, gt=0)
     embargo_us: int = Field(default=0, ge=0)
-    fit: Literal['auto', 'fixed', 'hb25-ols-v1', 'hb25-all-trades-ols-v1', 'hb8-ols-v1', 'hb8-flow-ewma-v1', 'hb8-winsor-v1', 'yx-policy-v1', 'yx-model-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2', 'ifj-ols-v1', 'trade-history-v1'] = 'auto'
+    fit: Literal['auto', 'maker-value-v1', 'fixed', 'hb25-ols-v1', 'hb25-all-trades-ols-v1', 'hb8-ols-v1', 'hb8-flow-ewma-v1', 'hb8-winsor-v1', 'yx-policy-v1', 'yx-model-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2', 'ifj-ols-v1', 'trade-history-v1'] = 'auto'
     observe_execution: bool = False
     observe_forecast: bool = False
     # Required for explicitly frozen learned models; no coefficient-OOS claim.
@@ -55,6 +55,12 @@ def make_plan(dataset, spec):
 
 def resolve_fit(source, spec):
     """Recognize the existing HB25 contract; arbitrary learned models need a recipe."""
+    if spec.fit == 'maker-value-v1':
+        from .maker_value import validate_source
+        validate_source(source)
+        if not spec.model_available_us:
+            raise ValueError('Maker-value base model needs fixed coefficient availability provenance')
+        return spec.fit
     if spec.fit == 'trade-history-v1':
         from .trade_prediction import validate_source
         if spec.protocol != PROTOCOL:
@@ -268,7 +274,11 @@ def _run_fold(index):
     strategy = load_strategy_from_file(candidate.strategy, parameters=candidate.params)
     started = time.perf_counter()
     fit_cache = {'status': 'not-required'}
-    if plan['fit'] in ('hb25-ols-v1', 'hb25-all-trades-ols-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2'):
+    if plan['fit'] == 'maker-value-v1':
+        from .maker_value import fit, apply
+        fitted = fit(fold, candidate, target)
+        apply(strategy, fitted)
+    elif plan['fit'] in ('hb25-ols-v1', 'hb25-all-trades-ols-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2'):
         if tuple(strategy.FEATS) != hb25.FEATURES or getattr(strategy, 'COEF2', None) is not None:
             raise ValueError('HB25 fitting requires unchanged feature order and no second forecast')
         fitted_path, fit_cache = materialize('hb25-fit',
