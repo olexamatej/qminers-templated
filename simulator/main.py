@@ -47,7 +47,7 @@ def load_strategy_from_file(file_path: str | Path) -> BaseStrategy:
     )
 
 
-def parse_args() -> argparse.Namespace:
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     """Parse the command line."""
     parser = argparse.ArgumentParser(description='Run exchange simulation backtest')
     parser.add_argument(
@@ -96,12 +96,12 @@ def parse_args() -> argparse.Namespace:
         default=2,
         help='File descriptor to write --progress to (default 2, stderr)',
     )
-    return parser.parse_args()
+    return parser.parse_args(argv)
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     """Run the replay and write metadata.json, result.json and pnl.csv (plus the logs) to --log-dir."""
-    args = parse_args()
+    args = parse_args(argv)
     log_dir: Path = args.log_dir
     log_dir.mkdir(parents=True, exist_ok=True)
     write_logs = not args.no_logs

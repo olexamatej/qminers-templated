@@ -6,6 +6,8 @@ data/         sample.csv.gz, a synthetic hour of trending prices to start on; th
 logs/         simulator output (git-ignored)
 simulator/    the exchange simulator package
 explorer/     the backtest explorer package
+evaluate.py   one strategy + one CSV -> one continuous replay
+runner/       local HTTP wrapper around the same evaluator
 ```
 
 ## Setup
@@ -58,6 +60,44 @@ class MyStrategy(BaseStrategy):
 Submissions run on Python 3.13 with numpy 2.5.4, pandas 3.0.6, scipy 1.18.1 and scikit-learn 1.9.1 available, and are statically checked first: besides the standard library and those packages, import only `simulator.models` and `simulator.strategy.BaseStrategy`. Modules giving system, network, file, threading or introspection access (`os`, `sys`, `io`, `socket`, `subprocess`, `threading`, `importlib`, `inspect`, `gc`, ...), builtins like `open`/`eval`/`exec`/`getattr`/`type`, dunder attributes and `str.format` are rejected.
 
 ## Running a backtest
+
+The simplest harness replays the **entire CSV once**, with one continuous account
+and the strategy's existing weights. There are no splits, folds, fitting, candidate
+registration or round-specific paths:
+
+```bash
+uv run python evaluate.py strategies/trend_follower.py data/sample.csv
+# Optional: choose a new output directory and include explorer logs
+uv run python evaluate.py strategies/trend_follower.py data/sample.csv --output logs/example --logs
+```
+
+The default output is a new directory under `logs/evaluations/` containing
+`result.json`, `metadata.json` and `pnl.csv`. The command prints the metrics and
+output path. Existing output directories are never overwritten. The same exchange
+rules, 5 ms latency and inventory limits apply as in `exchange-simulator`.
+
+For uploads, start the local server with the CSV to evaluate:
+
+```bash
+uv run python runner/service.py --data data/sample.csv
+curl --fail-with-body http://127.0.0.1:8765/health
+curl --fail-with-body --max-time 910 http://127.0.0.1:8765/evaluate \
+  -H 'Content-Type: text/x-python' --data-binary @strategies/trend_follower.py
+```
+
+`POST /evaluate` waits for one replay and returns `{status, job, metrics, output,
+runtime_seconds}`. Each upload retains its source, stdout, stderr, response and
+the three result files under `logs/evaluator/<job>/`. Only one evaluation runs at
+a time; another upload receives HTTP 409. Uploads are limited to 1 MiB and each
+replay to 900 seconds; a failed or timed-out replay returns HTTP 500 and releases
+the slot. `--port` and `--output` change the server's port and result root.
+
+The HTTP server binds loopback and executes trusted Python with your local user
+permissions; it does not provide the organizer's submission sandbox.
+
+Run the harness checks with `uv run python -m unittest discover -s tests -v`.
+
+The original simulator CLI is also available:
 
 ```bash
 uv run exchange-simulator --strategy strategies/trend_follower.py --backtest data/sample.csv --log-dir logs/sample --progress
