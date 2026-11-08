@@ -89,7 +89,7 @@ def comparison_context(request, outcome):
         # experiment.py is only the CLI dispatcher (the worker entry is one call into
         # evaluation.worker), so adding commands must not orphan every earlier run.
         execution_modules = {'experiment_tools/maker_value.py', 'build_native.py', 'experiment_tools/evaluation.py',
-                             'experiment_tools/hb25.py', 'experiment_tools/hb8.py', 'experiment_tools/yx_policy.py', 'experiment_tools/yx_models.py', 'experiment_tools/signal_observer.py', 'experiment_tools/tox.py', 'experiment_tools/cache.py', 'experiment_tools/time_splits.py',
+                             'experiment_tools/hb25.py', 'experiment_tools/hb25_history.py', 'experiment_tools/hb8.py', 'experiment_tools/yx_policy.py', 'experiment_tools/yx_models.py', 'experiment_tools/signal_observer.py', 'experiment_tools/tox.py', 'experiment_tools/cache.py', 'experiment_tools/time_splits.py',
                              'experiment_tools/execution_observer.py', 'experiment_tools/forecast_observer.py',
                              'experiment_tools/runner.py', 'experiment_tools/trade_prediction.py'}
         execution_source = {k: v for k, v in request['candidate']['source_sha256'].items()

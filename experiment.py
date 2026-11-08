@@ -108,7 +108,7 @@ def main():
     run.add_argument('--observe-forecast', action='store_true', help='Store causal HB8 forecast-scale diagnostics')
     run.add_argument('--observe-execution', action='store_true', help='Store compact per-fold execution counts and digests')
     run.add_argument('--plan-only', action='store_true', help='Print fold timestamps without fitting, replay or run records')
-    run.add_argument('--fit', choices=('auto', 'maker-value-v1', 'fixed', 'hb25-ols-v1', 'hb25-all-trades-ols-v1', 'hb8-ols-v1', 'hb8-flow-ewma-v1', 'hb8-winsor-v1', 'yx-policy-v1', 'yx-model-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2', 'ifj-ols-v1', 'trade-history-v1'), default='auto')
+    run.add_argument('--fit', choices=('auto', 'maker-value-v1', 'fixed', 'hb25-ols-v1', 'hb25-all-trades-ols-v1', 'hb25-r2r3-ols-v1', 'hb8-ols-v1', 'hb8-flow-ewma-v1', 'hb8-winsor-v1', 'yx-policy-v1', 'yx-model-v1', 'hb25-ols-v1+tox-v1', 'hb25-ols-v1+tox-v2', 'ifj-ols-v1', 'trade-history-v1'), default='auto')
     run.add_argument('--folds', type=int, default=5)
     run.add_argument('--initial-train-fraction', type=float, default=0.375)
     run.add_argument('--model-available-us', type=int, default=0,
