@@ -49,3 +49,7 @@ Verdict: accepted (plateau at weight 0.5, both filter settings pass 2 % / ≥3 f
 - **Lane 1 follow trigger (ioc300+mom3 / sweep3, ≤±100, hold 1–2 s): NO.** All 8 configs worse in both halves (−9.5k … −39.6k); penalty unchanged; off = exact parity. Takes already in r2-regime cover it; follow only adds turnover.
 - **Lane 3 regime knob recalibration: NO plateau.** Best single gate 1.0 (+4.6k) loses H1; threshold/cooldown flat or worse. R2 values stay.
 - **Per-fold HB25 refit on R3 prefix (`--fit hb25-ols-v1`): NO.** r2-regime 194 266 (vs 206 293 fixed), C003 194 340 (vs 217 012). R2 coefficients transfer better than a short R3 prefix refit.
+- **Lane 4 passive guard (A touch-only/50 lots in vol, B precursor ≥8 ticks pull 0.5 s + IOC): continuous +7.4k but WF fails screen.** C004 WF 208 133 vs 206 293 (+0.9 %, 3/5 folds: −1219/−293/+1645/+1632/+75).
+- **C003 + lane-4 guard (3-way merge `sprint/comb_c003_c.py`, both off-switches reproduce 330 084.76 / 323 456.76 exactly): does not stack.** Continuous 329 630.76 (< C003 330 084.76); WF C005 215 315 < C003 217 012. Guard and FV pull protect the same passive fills.
+
+**Incumbent stays C003 (`sprint/lane2/both-w0.5-f1.py`), WF 217 012.**

@@ -1,0 +1,23 @@
+FIXED BEFORE MEASUREMENT, 2026-11-08 01:05 UTC
+Dominik Huml · gpt-6.1-sol · high
+Parent: sprint/lane2/both-w0.5-f1.py, C003 continuous R3 train 330084.76.
+Hypothesis: insertion FV has a stable weight plateau; quiet takes may benefit;
+short/long labels and averaging windows may better match execution.
+Acceptance: delta H1 > 0 AND delta H2 > 0 AND penalty <= C003.
+Screen only: continuous native R3 train; no validation/test/WF promotion claim.
+C003 passive skew/pull already uses FV in BOTH states. Extend regular takes only.
+Every changed fit: R3 [0,1350) seconds, labels strictly before 1350,
+50ms sampling, 5ms activation, ridge 10 through origin, filtered insertions.
+cfg                FV weight  regular take FV weight  label(s) windows(ms)
+off                0.50       0.00                    1.00     100,500
+w025               0.25       0.00                    1.00     100,500
+w075               0.75       0.00                    1.00     100,500
+reg025             0.50       0.25                    1.00     100,500
+reg050             0.50       0.50                    1.00     100,500
+reg075             0.50       0.75                    1.00     100,500
+h025               0.50       0.00                    0.25     100,500
+h200               0.50       0.00                    2.00     100,500
+smooth-short       0.50       0.00                    1.00      50,250
+smooth-long        0.50       0.00                    1.00     200,1000
+10 continuous full train replays maximum, including off parity.
+Off keeps the new regular-take flag at zero and original coefficients/windows.
