@@ -15,6 +15,9 @@ RECIPE = 'hb25-r2r3-ols-v1'
 R2 = '88ff641e962540c66fa1cc4a3547585d31838d0929340150690cabb4f3cfb9f4'
 
 
+# The merge preserves the exact signed-flow recipe and adds disk-backed storage.
+EXTRACTION_COMPATIBILITY = {('59ae8c4460f8bfde770c7691e9de8aee9bb3b0e051dc84eb0f588888bfd892dc', 'd65320e6acfcdd79eb6d08b478cdafdcec15939fe30e34fb9ecf42c175caeb99')}
+
 def history(candidate):
     paths = [p for p in candidate.artifacts if p.endswith('/r2-hb25-history.json')]
     if len(paths) != 1:
@@ -27,7 +30,9 @@ def history(candidate):
             or value['training'] != [67, 5999996014]
             or value['flow_contract'] != 'all-trades-original-timestamps-v1'
             or tuple(value['feature_order']) != hb25.FEATURES
-            or value['source_sha256'] != hashlib.sha256(Path(hb25.__file__).read_bytes()).hexdigest()):
+            or (value['source_sha256'] != hashlib.sha256(Path(hb25.__file__).read_bytes()).hexdigest()
+                and (value['source_sha256'], hashlib.sha256(Path(hb25.__file__).read_bytes()).hexdigest())
+                not in EXTRACTION_COMPATIBILITY)):
         raise ValueError('Unsupported historical data or extraction contract')
     r, qty, qt1 = (np.asarray(value[k], dtype=float) for k in ('r', 'qty', 'qt1'))
     if r.shape != (26, 26) or qty.shape != (26,) or qt1.shape != (26,):

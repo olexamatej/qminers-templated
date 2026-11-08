@@ -1,0 +1,58 @@
+[
+ {
+  "name": "a4_r3_s-2_j3_follow",
+  "params": {
+   "OVR_HOLD_PRED": null,
+   "JS_COOL_US": 1000,
+   "JS_QTY": 100,
+   "JS_EXTRA": 100,
+   "JS_JUMP": 3,
+   "JS_HOLD_US": 10000,
+   "JS_DIR": 1,
+   "JS_SLIP": -2,
+   "OVR_HOLD_US": 10000
+  }
+ },
+ {
+  "name": "a4_r3_s-2_j5_follow",
+  "params": {
+   "OVR_HOLD_PRED": null,
+   "JS_COOL_US": 1000,
+   "JS_QTY": 100,
+   "JS_EXTRA": 100,
+   "JS_JUMP": 5,
+   "JS_HOLD_US": 10000,
+   "JS_DIR": 1,
+   "JS_SLIP": -2,
+   "OVR_HOLD_US": 10000
+  }
+ },
+ {
+  "name": "a4_r3_s-2_j8_follow_q200",
+  "params": {
+   "OVR_HOLD_PRED": null,
+   "JS_COOL_US": 1000,
+   "JS_QTY": 200,
+   "JS_EXTRA": 200,
+   "JS_JUMP": 8,
+   "JS_HOLD_US": 10000,
+   "JS_DIR": 1,
+   "JS_SLIP": -2,
+   "OVR_HOLD_US": 10000
+  }
+ },
+ {
+  "name": "a4_r3_s-2_j8_follow_h2",
+  "params": {
+   "OVR_HOLD_PRED": null,
+   "JS_COOL_US": 1000,
+   "JS_QTY": 100,
+   "JS_EXTRA": 100,
+   "JS_JUMP": 8,
+   "JS_HOLD_US": 2000,
+   "JS_DIR": 1,
+   "JS_SLIP": -2,
+   "OVR_HOLD_US": 2000
+  }
+ }
+]

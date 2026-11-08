@@ -1,0 +1,10 @@
+[
+  {"name": "a8_r2_f_L7v400_big800", "params": {"JS_SWEEP": 7, "JS_SWEEP_VOL": 400, "JS_DIR": 1, "JS_QTY": 600, "JS_EXTRA": 800, "OVR_HOLD_US": 50000, "OVR_HOLD_PRED": null, "JS_HOLD_US": 50000, "JS_TP": 8}},
+  {"name": "a8_r2_f_L7v400_mp400", "params": {"MAX_POS": 400, "JS_SWEEP": 7, "JS_SWEEP_VOL": 400, "JS_DIR": 1, "JS_QTY": 600, "JS_EXTRA": 300, "OVR_HOLD_US": 50000, "OVR_HOLD_PRED": null, "JS_HOLD_US": 50000, "JS_TP": 8}},
+  {"name": "a8_r2_f_L7v400_mp400_big800", "params": {"MAX_POS": 400, "JS_SWEEP": 7, "JS_SWEEP_VOL": 400, "JS_DIR": 1, "JS_QTY": 600, "JS_EXTRA": 800, "OVR_HOLD_US": 50000, "OVR_HOLD_PRED": null, "JS_HOLD_US": 50000, "JS_TP": 8}},
+  {"name": "a8_r2_f_L7v400_h100_tp8", "params": {"JS_SWEEP": 7, "JS_SWEEP_VOL": 400, "JS_DIR": 1, "JS_QTY": 600, "JS_EXTRA": 800, "OVR_HOLD_US": 100000, "OVR_HOLD_PRED": null, "JS_HOLD_US": 100000, "JS_TP": 8}},
+  {"name": "a8_r2_f_L7v400_h20_tp4_big800", "params": {"MAX_POS": 400, "JS_SWEEP": 7, "JS_SWEEP_VOL": 400, "JS_DIR": 1, "JS_QTY": 600, "JS_EXTRA": 800, "OVR_HOLD_US": 20000, "OVR_HOLD_PRED": null, "JS_HOLD_US": 20000, "JS_TP": 4}},
+  {"name": "a8_r2_mp400_only", "params": {"MAX_POS": 400}},
+  {"name": "a8_r2_f_L7v400_mp900_h50_tp2", "params": {"MAX_POS": 900, "JS_SWEEP": 7, "JS_SWEEP_VOL": 400, "JS_DIR": 1, "JS_QTY": 600, "JS_EXTRA": 800, "OVR_HOLD_US": 50000, "OVR_HOLD_PRED": null, "JS_HOLD_US": 50000, "JS_TP": 2}},
+  {"name": "a8_r2_f_L8v400_mp400_h50_tp8", "params": {"MAX_POS": 400, "JS_SWEEP": 8, "JS_SWEEP_VOL": 400, "JS_DIR": 1, "JS_QTY": 600, "JS_EXTRA": 300, "OVR_HOLD_US": 50000, "OVR_HOLD_PRED": null, "JS_HOLD_US": 50000, "JS_TP": 8}}
+]

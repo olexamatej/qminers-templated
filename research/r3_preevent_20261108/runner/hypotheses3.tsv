@@ -1,0 +1,8 @@
+B00	Lane P3 control: lane B fc75+os100 + P flags off
+B01	Lane P3: fc75+os100 + calm fade 0.25
+B02	Lane P3: fc75+os100 + calm TAKE_TH 1.05
+B03	Lane P3: fc75+os100 + calm fade 0.25 + TAKE_TH 1.05
+H00	Lane P3 control: lane B C5+fc75+os100 (hidden alarm) + P flags off
+H01	Lane P3: C5+fc75+os100 + calm fade 0.25
+H02	Lane P3: C5+fc75+os100 + calm TAKE_TH 1.05
+H03	Lane P3: C5+fc75+os100 + calm fade 0.25 + TAKE_TH 1.05

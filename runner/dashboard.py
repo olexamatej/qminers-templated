@@ -5,6 +5,7 @@ import http.client
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
+import re
 from pathlib import Path
 import socket
 import threading
@@ -59,7 +60,7 @@ class Dashboard(ThreadingHTTPServer):
             try:
                 previous = self.jobs.get(path.stem)
                 # Terminal records are immutable; retries always receive a new job ID.
-                if previous and previous['status'] != 'running':
+                if previous and previous['status'] != 'running' and 'fit_policy' in previous:
                     if previous.get('dataset') == DATASET:
                         jobs.append(previous)
                     continue
@@ -80,7 +81,20 @@ class Dashboard(ThreadingHTTPServer):
                     folds = len(list((directory / 'experiments/runs').glob('*/folds/*/outcome.json')))
                 full = result.get('full_tape', {})
                 status = result.get('status', result.get('outcome', {}).get('status', 'unknown'))
+                fit = partial.get('fit')
+                available = partial.get('model_available_us', meta.get('model_available_us', 0))
+                run = partial.get('run')
+                if not fit and isinstance(run, str) and re.fullmatch(r'[A-Za-z0-9_-]{1,101}', run):
+                    request = directory / 'experiments/runs' / run / 'request.json'
+                    if request.exists():
+                        evaluation = json.loads(request.read_text()).get('evaluation', {})
+                        fit, available = evaluation.get('fit'), evaluation.get('model_available_us', available)
+                available = int(available)
+                policy = ('fixed' if available > 0 else 'unknown') if fit == 'fixed' else (
+                    'auto' if fit else ('unknown' if status == 'completed' else meta.get('fit', 'auto')))
                 row = {'job': path.stem, 'dataset': dataset, 'status': status,
+                             'fit': fit, 'fit_policy': policy, 'requested_fit': meta.get('fit', 'auto'),
+                             'model_available_us': available,
                              'stage': 'full tape' if status == 'running' and partial is not result else status,
                              'full_tape': full,
                              'created': meta_path.stat().st_mtime if meta_path.exists() else path.stat().st_mtime,
