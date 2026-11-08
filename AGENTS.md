@@ -3,7 +3,7 @@
 - Keep this repository minimal. Do not add experiment archives, generated results, research notes, or helper tooling unless they are needed for the current task.
 - Read `README.md` for simulator usage and competition rules.
 - Round 4 data is committed as `data/round4_public.csv.gz`; decompress it to `data/round4_public.csv` (git-ignored) before running the simulator. Do not invent data or create train/validation/test copies.
-- The dashboard is a bare Round 4 React page (`dashboard/web`: Vite, Tailwind, shadcn). Do not add metrics, runs, or leaderboard entries to it.
+- The dashboard is a React app (`dashboard/web`: Vite, Tailwind, shadcn) that charts the Round 4 market from `dashboard/market/round4_1s.csv`; rebuild that grid with `uv run python -m dashboard.build_market` (needs the decompressed CSV). It has no runs yet. Do not invent runs, metrics, or leaderboard entries.
 
 ## Development
 

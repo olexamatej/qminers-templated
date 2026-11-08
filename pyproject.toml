@@ -38,4 +38,4 @@ include = ["simulator*", "explorer*", "dashboard*"]
 
 [tool.setuptools.package-data]
 explorer = ["assets/*"]
-dashboard = ["static/*", "static/assets/*"]
+dashboard = ["static/*", "static/assets/*", "market/*"]
