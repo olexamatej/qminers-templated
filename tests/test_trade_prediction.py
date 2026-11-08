@@ -116,10 +116,30 @@ class TradePredictionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             tp.validate_parameters({'DELAY_US': 0})
 
+    def test_frozen_predictor_does_not_accumulate_diagnostic_history(self):
+        import json
+        from experiment_tools.store import digest
+        directory = SOURCE.parent / 'frozen'
+        summary = json.loads((directory / 'summary.json').read_text())
+        path = directory / 'predictor.py'
+        self.assertEqual(digest(path), summary['predictor_sha256'])
+        frozen = load_strategy_from_file(path)
+        for k in range(400):
+            now = k * 10000
+            output = frozen.update(now, [trade(now, 1 if k % 2 else -1, oid=str(k))])
+        self.assertIsNotNone(output)
+        self.assertTrue(all(0 <= output[head] <= 1 for head in ('p_buy', 'p_sell', 'p_any')))
+        self.assertLessEqual(len(frozen.window), 200)
+        self.assertLessEqual(len(frozen.recent), 9)
+        for field in ('sample_times', 'information_starts', 'feature_rows',
+                      'probability_rows', 'trade_events'):
+            self.assertEqual(len(getattr(frozen, field)), 0)
+
     def test_native_callback_and_direct_stream_have_identical_features(self):
         from simulator.simulator import ExchangeSimulator, SimulationConfig
         from simulator.strategy import BaseStrategy
-        self.assertEqual(ExchangeSimulator.__module__, 'simulator._engine_native')
+        if ExchangeSimulator.__module__ != 'simulator._engine_native':
+            self.skipTest('Native simulator is not built')
         online, direct = predictor(), predictor()
         online.COLLECT = direct.COLLECT = True
 

@@ -1,0 +1,197 @@
+{
+  "class_counts": [
+    16805,
+    10310,
+    10252,
+    5982
+  ],
+  "first_sample_us": 2252013482,
+  "heads": {
+    "any": {
+      "auc": 0.5610679439315526,
+      "brier": 0.23539127665493464,
+      "calibration": [
+        {
+          "bin": 3,
+          "observed": 1.0,
+          "predicted": 0.363989754355163,
+          "samples": 7
+        },
+        {
+          "bin": 4,
+          "observed": 0.5759132420091324,
+          "predicted": 0.4808944977919896,
+          "samples": 1752
+        },
+        {
+          "bin": 5,
+          "observed": 0.5848252987071727,
+          "predicted": 0.558188354613637,
+          "samples": 26531
+        },
+        {
+          "bin": 6,
+          "observed": 0.6581549185575076,
+          "predicted": 0.6319459414422532,
+          "samples": 14059
+        },
+        {
+          "bin": 7,
+          "observed": 0.6838709677419355,
+          "predicted": 0.7245061357348421,
+          "samples": 620
+        },
+        {
+          "bin": 8,
+          "observed": 0.8177083333333334,
+          "predicted": 0.8378523032402772,
+          "samples": 192
+        },
+        {
+          "bin": 9,
+          "observed": 0.9468085106382979,
+          "predicted": 0.9450124767235211,
+          "samples": 188
+        }
+      ],
+      "observed": 0.6123324644167109,
+      "predicted": 0.5842492815844622
+    },
+    "buy": {
+      "auc": 0.5684673645613487,
+      "brier": 0.23129310096692177,
+      "calibration": [
+        {
+          "bin": 0,
+          "observed": 1.0,
+          "predicted": 0.023624228006159546,
+          "samples": 10
+        },
+        {
+          "bin": 1,
+          "observed": 0.3333333333333333,
+          "predicted": 0.18140902970096573,
+          "samples": 39
+        },
+        {
+          "bin": 2,
+          "observed": 0.2979343220338983,
+          "predicted": 0.2782931831347733,
+          "samples": 7552
+        },
+        {
+          "bin": 3,
+          "observed": 0.37076944817353213,
+          "predicted": 0.34713997748325626,
+          "samples": 28306
+        },
+        {
+          "bin": 4,
+          "observed": 0.45958395245170874,
+          "predicted": 0.4296148994651921,
+          "samples": 6730
+        },
+        {
+          "bin": 5,
+          "observed": 0.45707656612529,
+          "predicted": 0.5293119257471642,
+          "samples": 431
+        },
+        {
+          "bin": 6,
+          "observed": 0.6891891891891891,
+          "predicted": 0.648020266100138,
+          "samples": 74
+        },
+        {
+          "bin": 7,
+          "observed": 0.8611111111111112,
+          "predicted": 0.7636602590847271,
+          "samples": 72
+        },
+        {
+          "bin": 8,
+          "observed": 0.9090909090909091,
+          "predicted": 0.8499828738760455,
+          "samples": 132
+        },
+        {
+          "bin": 9,
+          "observed": 0.3333333333333333,
+          "predicted": 0.9106815975716391,
+          "samples": 3
+        }
+      ],
+      "observed": 0.3758333525571524,
+      "predicted": 0.35231341096682495
+    },
+    "sell": {
+      "auc": 0.5709530456189422,
+      "brier": 0.23128968165577443,
+      "calibration": [
+        {
+          "bin": 1,
+          "observed": 1.0,
+          "predicted": 0.13300891607667184,
+          "samples": 6
+        },
+        {
+          "bin": 2,
+          "observed": 0.2815730337078652,
+          "predicted": 0.2809709486950796,
+          "samples": 4450
+        },
+        {
+          "bin": 3,
+          "observed": 0.3664069154809603,
+          "predicted": 0.3478165675601124,
+          "samples": 31697
+        },
+        {
+          "bin": 4,
+          "observed": 0.45175235448510115,
+          "predicted": 0.427992878482565,
+          "samples": 6477
+        },
+        {
+          "bin": 5,
+          "observed": 0.6024096385542169,
+          "predicted": 0.5380069987945514,
+          "samples": 415
+        },
+        {
+          "bin": 6,
+          "observed": 0.6287878787878788,
+          "predicted": 0.6445401654927798,
+          "samples": 132
+        },
+        {
+          "bin": 7,
+          "observed": 0.5645161290322581,
+          "predicted": 0.7563847838833688,
+          "samples": 62
+        },
+        {
+          "bin": 8,
+          "observed": 0.6116504854368932,
+          "predicted": 0.8474261216584005,
+          "samples": 103
+        },
+        {
+          "bin": 9,
+          "observed": 0.5714285714285714,
+          "predicted": 0.931267554999337,
+          "samples": 7
+        }
+      ],
+      "observed": 0.37449537474912914,
+      "predicted": 0.357494341678825
+    }
+  },
+  "last_sample_us": 2699882364,
+  "log_loss": 1.3112895712761903,
+  "log_loss_sum": 56843.091625251574,
+  "prediction_sha256": "36b206a48c3e5aef109194e278f0fa5125aa1574fe141c62d17c07f76bbc0a09",
+  "samples": 43349,
+  "target_sha256": "af19177870f7b54e52fb709824695bb4f058aac267a09c84136ced7571768a06"
+}
