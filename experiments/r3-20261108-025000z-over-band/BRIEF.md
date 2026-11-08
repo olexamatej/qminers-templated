@@ -42,8 +42,9 @@ block starting at `# ---- over-band scenarios` and the methods `_over`, `_ovr_ok
    Config = JSON list of `{"name": "aN_r1_<short>", "params": {"CONST": value}}`; names unique and
    prefixed with your `aN_`. Values are JSON numbers / true / false / null. Jobs take ~1-4 min each
    and queue on HTTP 409 automatically. Run the client in the foreground and wait. Already-done
-   names are skipped on rerun. Runner baseline (parity, all knobs off): see
-   `experiments/r3-20261108-025000z-over-band/parity_results.jsonl` (`total_pnl`, folds).
+   names are skipped on rerun. **Runner baseline (parity, all knobs off): total_pnl 194339.53,
+   folds [27601.5, 34859.0, 65071.0, 26417.0, 40391.0], total_penalty 410.** A result must beat
+   this; target >= +2 % (~198 226) with >= 3/5 folds better.
    Rank: `python3 -c "import json;r=[json.loads(l) for l in open('PATH')];r=[x for x in r if x.get('total_pnl')];[print(x['total_pnl'],x.get('total_penalty'),x['name'],x['params']) for x in sorted(r,key=lambda x:-x['total_pnl'])[:15]]"`
    Keep at most ~8 configs per runner round; the runner is shared with other people.
 

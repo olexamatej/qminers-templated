@@ -50,7 +50,21 @@ Navrženo, zatím neověřeno. `_over(now)` nahrazuje okamžitý unwind: nad `BA
 
 ## 3. Výsledky
 
-not run
+### Runner baseline
+
+`base.py` parity (job `daf7a60e8d92475e9ec91062ae7a2636`): WF **194 339,53**, foldy [27 601,5; 34 859,0; 65 071,0; 26 417,0; 40 391,0], penalizace 410.
+
+### Hranice rentability pro takes blokované pásmem ([`scripts/blocked_edge.py`](scripts/blocked_edge.py))
+
+C003 na train zaznamená 167 138 callbacků, kdy forecast chce take. U 165 026 z nich má na dané straně už plné pásmo (room ≤ 0). Simulace: IOC na touch v t (vyplní se v t+5 ms, pokud touch nezmizí), výstup IOC na protistranu v t+10+h ms. Edge na lot (round trip včetně spreadu):
+
+| Výběr | 5 ms | 50 ms | 100 ms | 200 ms | 500 ms | 1 s |
+| --- | --- | --- | --- | --- | --- | --- |
+| všechny blokované | −1,01 | −0,86 | −0,64 | −0,27 | +0,48 | +1,15 |
+| \|forecast\| > 2 | −0,98 | −0,64 | −0,22 | +0,50 | +2,03 | +3,75 |
+| klidný režim | −0,99 | −0,92 | −0,80 | −0,58 | −0,17 | −0,05 |
+
+Po deduplikaci na epizody (první blokace za 200 ms, n = 3 171) je čistý výsledek `X·edge − 10·(h+5)` kladný u **0–2 % epizod** pro X ∈ {100, 200, 500} a h od 5 ms do 1 s. Průměr je vždy záporný, od −200 do −9 980. Forecast, který C003 má, dává za 200 ms edge kolem +0,5 ticku na lot. Aby se 200 ms nad pásmem vyplatilo, potřebuje 200 lotů edge ~10 ticků na lot. **Over-band řízený forecastem je aritmeticky mrtvý.** Zaplatit se může jen událost s edge řádu desítek ticků na lot, například skrytý insert před skokem (+46/lot), pokud ji jde vidět s vysokou přesností.
 
 ### Průběžné pokusy
 
