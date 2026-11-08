@@ -1,0 +1,28 @@
+{
+  "member": "Dominik Huml",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "low",
+  "code_commit": "d93ccb357685a133ef36bfa1352bd09a34bc4b70",
+  "strategy": "strategies/hybrid_mm_r3_regime_fv.py",
+  "strategy_sha256": "2fe9d821f94c0dbb29c629e8aeb227641a8e3e56a0d647f1578e5b4dbbdfc9ec",
+  "identical_frozen_source": "experiments/r3-20261108-005800z-r2regime-transfer/strategy_C003.py",
+  "dataset": "1021586b92a3d9dfdb70096e6b0af34d460813b139f1f51f56b73871cb5a2d15",
+  "train_slice_sha256": "06527775b5d28fe171e774e915e8c0496881625ba0e27afdf794cfdcfe5cd094",
+  "train_events": 1439836,
+  "window_seconds": [
+    0,
+    3600
+  ],
+  "backend": "simulator._engine_native",
+  "python": "3.13.15",
+  "python_environment": "/home/dev/projects/personal/qminers-templated/.venv",
+  "lock_sha256": "a3a91de19509b07330f6a3f26bc4b60d6c1c875856eddca21b6229a598efd9c0",
+  "exit_code": 0,
+  "protocol": "Historical continuous train reproduction only; no fitting, parameter search or account resets; validation/test not replayed or analysed.",
+  "engine_sources": {
+    "simulator/simulator.py": "7975d12e6774fabe1e18f918c0f3b724aa98e07c36bc11268c043cdfa3692f80",
+    "simulator/models.py": "a6a7e78de71405c08f72dc29eca6cbe6bdbc213345b5b880c3357d278206b38d",
+    "simulator/native.py": "7d87a365f77fa117cf343c8fb101e03bb22ecd6018dd4fb387c20dce9fdd1a3c",
+    "build_native.py": "ec30d473878208719b91cee904950be3961db71e40aa954fd93269411cfe32f6"
+  }
+}
