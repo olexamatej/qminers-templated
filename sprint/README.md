@@ -53,3 +53,4 @@ Verdict: accepted (plateau at weight 0.5, both filter settings pass 2 % / ≥3 f
 - **C003 + lane-4 guard (3-way merge `sprint/comb_c003_c.py`, both off-switches reproduce 330 084.76 / 323 456.76 exactly): does not stack.** Continuous 329 630.76 (< C003 330 084.76); WF C005 215 315 < C003 217 012. Guard and FV pull protect the same passive fills.
 
 **Incumbent stays C003 (`sprint/lane2/both-w0.5-f1.py`), WF 217 012.**
+- **Lane 5 FV extensions on C003: NO.** 10 configs (weights 0.25/0.75, FV in regular state 0.25/0.5/0.75, horizon, smoothing); best reg025 +1.5k but H2 −49; rest noise or worse. FV weight 0.5 is the plateau.
