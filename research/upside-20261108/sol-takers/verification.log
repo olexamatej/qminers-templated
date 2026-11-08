@@ -1,0 +1,11 @@
+test_band_capacity_and_duplicate_ioc (__main__.Checks.test_band_capacity_and_duplicate_ioc) ... ok
+test_causal_confirmation_resets_and_waits_for_elapsed_time (__main__.Checks.test_causal_confirmation_resets_and_waits_for_elapsed_time) ... ok
+test_cost_agreement_and_timing_gates (__main__.Checks.test_cost_agreement_and_timing_gates) ... ok
+test_narrow_callback_order_behavior_matches_baseline (__main__.Checks.test_narrow_callback_order_behavior_matches_baseline) ... ok
+test_original_policy_methods_preserved (__main__.Checks.test_original_policy_methods_preserved) ... ok
+test_reduce_only_cannot_reverse_or_increase_inventory (__main__.Checks.test_reduce_only_cannot_reverse_or_increase_inventory) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.573s
+
+OK

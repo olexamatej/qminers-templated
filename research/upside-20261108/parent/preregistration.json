@@ -1,0 +1,15 @@
+{
+  "attribution": {
+    "member": null,
+    "model": "gpt-6-astra",
+    "reasoning_effort": "high"
+  },
+  "baseline_sha256": "fcb312dc01e724f0350e6ef0fb8eeca7a41b16a3238a3f97402e0095b864090d",
+  "hypothesis": "Synthesis advantage may be execution timing fragile. Fixed 7 ms latency stress, compared only with equally stressed parent, diagnoses fragility, not generalization. No retuning.",
+  "predeclared_runs": [
+    "synthesis at 7 ms",
+    "apex at 7 ms"
+  ],
+  "scope": "all public Round4 TRAIN; stress is not official exchange configuration",
+  "decision": "No promotion based on stressed absolute score. Candidate must improve actual 5 ms and retain improvement vs paired 7 ms baseline if tested."
+}

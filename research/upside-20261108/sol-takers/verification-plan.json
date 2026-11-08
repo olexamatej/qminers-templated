@@ -1,0 +1,51 @@
+{
+  "method": "L0 scratch behavioral checks plus actual full TRAIN evaluator; paired60s increments and fifths descriptive; reuse exact frozen baseline",
+  "risks": [
+    "crossing cost can erase forecast edge",
+    "new takes can displace valuable maker inventory",
+    "rapid signals may fade before5ms activation",
+    "same-side pending orders may exceedfreeband"
+  ],
+  "rule": "New ordinary takes must pay a declared spread cost, use causal confidence, and retain existing100lot exposure sizing and untouched rider",
+  "next_mechanisms": [
+    {
+      "name": "w2_opf",
+      "hypothesis": "Spread2-specific OPF in tick units may identify executable moves that compressed blended signal misses",
+      "params": {
+        "WIDE_MODE": 1,
+        "WIDE_GATED": true,
+        "WIDE_TSL": 70000
+      }
+    },
+    {
+      "name": "w2_persist",
+      "hypothesis": "Fresh moves can be actionable if the cost-qualified direction persists10ms, replacing long post-mid-change exclusion",
+      "params": {
+        "WIDE_GATED": true,
+        "WIDE_TSL": 0,
+        "WIDE_CONFIRM_US": 10000
+      }
+    },
+    {
+      "name": "w2_reduce",
+      "hypothesis": "Inventory recycling can make spread2 crossing worthwhile at a smaller forecast edge without adding directional exposure",
+      "params": {
+        "WIDE_GATED": true,
+        "WIDE_REDUCE": true,
+        "WIDE_TH": 0.9,
+        "WIDE_BUDGET": 1.5
+      }
+    },
+    {
+      "name": "w23_consensus",
+      "hypothesis": "OPF plus FV directional consensus and persistence can justify rare spread3 opportunities with explicit extra cost",
+      "params": {
+        "WIDE_SPREAD": 3,
+        "WIDE_GATED": true,
+        "WIDE_FV": true,
+        "WIDE_TSL": 0,
+        "WIDE_CONFIRM_US": 10000
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "models": [
+    {
+      "name": "synthesis",
+      "pnl_5ms": 1309303.69,
+      "pnl_7ms": 1269286.1,
+      "change_pct": -3.056402445486106,
+      "penalty_7ms": 15652.900000000014,
+      "sampled_dd_7ms": 10864.769999999786
+    },
+    {
+      "name": "apex",
+      "pnl_5ms": 1289984.59,
+      "pnl_7ms": 1248184.36,
+      "change_pct": -3.2403666155422783,
+      "penalty_7ms": 15667.640000000005,
+      "sampled_dd_7ms": 10922.769999999786
+    }
+  ],
+  "synthesis_advantage_5ms": 19319.09999999986,
+  "synthesis_advantage_7ms": 21101.73999999999,
+  "scope": "full R4 TRAIN; fixed7ms execution stress, no retuning; official latency5ms",
+  "checks": "source hashes,6001points,end time,accounting identity,matched latency verified"
+}

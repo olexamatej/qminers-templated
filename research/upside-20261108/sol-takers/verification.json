@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/tmp/qminers-clean-round4/.venv/bin/python",
+    "-B",
+    "/tmp/r4-upside-sol-takers-20261108/verify.py"
+  ],
+  "exit_code": 0,
+  "output": "test_band_capacity_and_duplicate_ioc (__main__.Checks.test_band_capacity_and_duplicate_ioc) ... ok\ntest_causal_confirmation_resets_and_waits_for_elapsed_time (__main__.Checks.test_causal_confirmation_resets_and_waits_for_elapsed_time) ... ok\ntest_cost_agreement_and_timing_gates (__main__.Checks.test_cost_agreement_and_timing_gates) ... ok\ntest_narrow_callback_order_behavior_matches_baseline (__main__.Checks.test_narrow_callback_order_behavior_matches_baseline) ... ok\ntest_original_policy_methods_preserved (__main__.Checks.test_original_policy_methods_preserved) ... ok\ntest_reduce_only_cannot_reverse_or_increase_inventory (__main__.Checks.test_reduce_only_cannot_reverse_or_increase_inventory) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.573s\n\nOK\n",
+  "method": "L0 scratch callback/order behavioral checks, whole-policy full replay evidence in each attempt",
+  "project_cli_tests": {
+    "run_earlier_in_session": true,
+    "passed": 4,
+    "test_names": [
+      "test_cli_keeps_state_and_weights_through_whole_file_and_drains_last_order",
+      "test_logs_and_existing_simulator_cli_have_identical_results",
+      "test_cli_refuses_to_overwrite_an_existing_result",
+      "test_cli_rejects_empty_tapes_instead_of_reporting_zero_pnl"
+    ],
+    "module": "tests.test_harness.HarnessTests",
+    "http_tests_run": false
+  }
+}

@@ -79,6 +79,13 @@ retains all measured trials; the [Arena receipt](results/synthesis-arena-round4.
 identifies the submitted source. Generalization is
 unmeasured; all public Round 4 rows remain TRAIN.
 
+For the conservative trading follow-up, `strategies/round4_conservative.py`
+targets 90 lots: full-TRAIN PnL **1,063,500**, sampled drawdown **2,577**, penalty
+**150**. It is another observed local Pareto point. The target is soft: the
+measured peak was **200 lots**. See [selection and sensitivity](CONSERVATIVE.md),
+[the measured receipt](results/conservative-round4.json) and
+[verified Arena submission](results/conservative-arena-round4.json).
+
 A strategy is one `.py` file defining one subclass of `BaseStrategy` (with several, the alphabetically first is used), constructible with no arguments:
 
 ```python

@@ -2,7 +2,7 @@
   "protocol": "saved-full-train-observation-v1",
   "name": "Round 4 synthesis \u00b7 local Pareto candidate",
   "experiment": "Round 4 \u00b7 top-20 synthesis, ablation and Bayesian optimization",
-  "claim": "Measured Pareto candidate: maximum observed PnL and minimum sampled drawdown; local parameter stability assessed on full TRAIN. Generalization not established.",
+  "claim": "Measured local Pareto candidate in PnL, sampled 1s drawdown and inventory penalty; parameter sensitivity assessed on full TRAIN. Generalization not established.",
   "completed_at": "2026-11-08T09:27:54.452692+00:00",
   "source_commit": null,
   "strategy": {

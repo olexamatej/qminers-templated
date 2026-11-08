@@ -1,0 +1,710 @@
+{
+  "scope": "Entire public Round4 TRAIN; full continuous account; frozen synthesis baseline. Interim archive of completed lanes; six-lane campaign remains in progress.",
+  "baseline_pnl": 1309303.69,
+  "baseline_sha256": "fcb312dc01e724f0350e6ef0fb8eeca7a41b16a3238a3f97402e0095b864090d",
+  "decision": "Retain baseline: eleven new mechanisms from three completed lanes do not improve it. Stress comparisons use matching7ms latency, not official5ms.",
+  "files": [
+    {
+      "path": "jump/README.md",
+      "original": "/tmp/r4-upside-jump-20261108/README.md",
+      "sha256": "8c8174a879d3e6bd37a35653b052d73f89f7c2524ade7344ff45da0af8e079a1",
+      "bytes": 3648
+    },
+    {
+      "path": "jump/baseline-run/metadata.json",
+      "original": "/tmp/r4-upside-jump-20261108/baseline-run/metadata.json",
+      "sha256": "d7e259174a313a90ec6c06604edc009edf3b110fc404b4127714f52afa078b78",
+      "bytes": 302
+    },
+    {
+      "path": "jump/baseline-run/pnl.csv",
+      "original": "/tmp/r4-upside-jump-20261108/baseline-run/pnl.csv",
+      "sha256": "38acc52929280504dc9c2e270cca5634383342149a3cb5b3aa662b3017986e24",
+      "bytes": 101767
+    },
+    {
+      "path": "jump/baseline-run/result.json",
+      "original": "/tmp/r4-upside-jump-20261108/baseline-run/result.json",
+      "sha256": "67bf0d5406cf395ca3a65e86f84f731bea03613c4e63d09462f5d2cc27bd3d34",
+      "bytes": 315
+    },
+    {
+      "path": "jump/baseline.log",
+      "original": "/tmp/r4-upside-jump-20261108/baseline.log",
+      "sha256": "b69d6bccb695176263dc849196ff69cb08e08f270034f174343cd432baf7d9ae",
+      "bytes": 294
+    },
+    {
+      "path": "jump/baseline.py",
+      "original": "/tmp/r4-upside-jump-20261108/baseline.py",
+      "sha256": "fcb312dc01e724f0350e6ef0fb8eeca7a41b16a3238a3f97402e0095b864090d",
+      "bytes": 39313
+    },
+    {
+      "path": "jump/bounded_refill-receipt.json",
+      "original": "/tmp/r4-upside-jump-20261108/bounded_refill-receipt.json",
+      "sha256": "cce43f5d41d3b99b35a28957a789e597b92169c61e847ba93f9e1c103bc5c09d",
+      "bytes": 295
+    },
+    {
+      "path": "jump/bounded_refill-run/metadata.json",
+      "original": "/tmp/r4-upside-jump-20261108/bounded_refill-run/metadata.json",
+      "sha256": "9ce321b7d3762af9aca10924f3770ab2b0102b0ec9cc487bc328ae3cbba1d895",
+      "bytes": 302
+    },
+    {
+      "path": "jump/bounded_refill-run/pnl.csv",
+      "original": "/tmp/r4-upside-jump-20261108/bounded_refill-run/pnl.csv",
+      "sha256": "38acc52929280504dc9c2e270cca5634383342149a3cb5b3aa662b3017986e24",
+      "bytes": 101767
+    },
+    {
+      "path": "jump/bounded_refill-run/result.json",
+      "original": "/tmp/r4-upside-jump-20261108/bounded_refill-run/result.json",
+      "sha256": "002a053217f57fc746a18cd04bb536ab55bfed8890e7b1528fac3a5bdf2c81ed",
+      "bytes": 315
+    },
+    {
+      "path": "jump/bounded_refill.log",
+      "original": "/tmp/r4-upside-jump-20261108/bounded_refill.log",
+      "sha256": "039197ac10c0d4cd118d156c386003a6eb19b6dbb6e0893128a31366bd829d7e",
+      "bytes": 300
+    },
+    {
+      "path": "jump/bounded_refill.py",
+      "original": "/tmp/r4-upside-jump-20261108/bounded_refill.py",
+      "sha256": "c79b01c74f79b0dd578b5739fafab1fc6735e1aa7205ae2522ba067eea3e37c9",
+      "bytes": 39973
+    },
+    {
+      "path": "jump/check_mechanisms.py",
+      "original": "/tmp/r4-upside-jump-20261108/check_mechanisms.py",
+      "sha256": "c05779f0eff1e5e24d2d0c3148f35f0a18c33350969e30adcba8ec7d3da9b362",
+      "bytes": 2037
+    },
+    {
+      "path": "jump/directional_depth-receipt.json",
+      "original": "/tmp/r4-upside-jump-20261108/directional_depth-receipt.json",
+      "sha256": "5ec011b52f0a0aa43225c25b974ece3b909d60937331b66dda94c86bafe05afa",
+      "bytes": 298
+    },
+    {
+      "path": "jump/directional_depth-run/metadata.json",
+      "original": "/tmp/r4-upside-jump-20261108/directional_depth-run/metadata.json",
+      "sha256": "6a99dcedd0b52906b2981b08b8170bfcf94228ca372f87f7cbc959ef3d8bdb84",
+      "bytes": 302
+    },
+    {
+      "path": "jump/directional_depth-run/pnl.csv",
+      "original": "/tmp/r4-upside-jump-20261108/directional_depth-run/pnl.csv",
+      "sha256": "70a4b189b16cdcbfa42dcaa1d2f9d1d4f8bc917c99544be7e9286422a9126502",
+      "bytes": 101757
+    },
+    {
+      "path": "jump/directional_depth-run/result.json",
+      "original": "/tmp/r4-upside-jump-20261108/directional_depth-run/result.json",
+      "sha256": "8f146de290e3dfe6392500945183c6d6c22017c28fe9e049a3c890519bb85478",
+      "bytes": 315
+    },
+    {
+      "path": "jump/directional_depth.log",
+      "original": "/tmp/r4-upside-jump-20261108/directional_depth.log",
+      "sha256": "f8b87024118f6bf1dee360abacf7aff0983fc38dc525051308ff7915d2b9c7c3",
+      "bytes": 303
+    },
+    {
+      "path": "jump/directional_depth.py",
+      "original": "/tmp/r4-upside-jump-20261108/directional_depth.py",
+      "sha256": "88466189fcaa86bd72c92cabe821f77f772af51aefe4a6b18e2c4cd0b67420e4",
+      "bytes": 39364
+    },
+    {
+      "path": "jump/prepare.py",
+      "original": "/tmp/r4-upside-jump-20261108/prepare.py",
+      "sha256": "90b35fb722b66746c8ad74997a4220768bf12e68afc292ba1eadd123c0093851",
+      "bytes": 3188
+    },
+    {
+      "path": "jump/preregistration.json",
+      "original": "/tmp/r4-upside-jump-20261108/preregistration.json",
+      "sha256": "18c55b795c0876d97b12b287fa9e7a047c44062c208194be46d18af0785df28e",
+      "bytes": 1401
+    },
+    {
+      "path": "jump/provenance.json",
+      "original": "/tmp/r4-upside-jump-20261108/provenance.json",
+      "sha256": "82aa0edc66f71b3a6cf5f75d0d0b35032e291931a008d1eaea70f9b8608f2e84",
+      "bytes": 727
+    },
+    {
+      "path": "jump/report.py",
+      "original": "/tmp/r4-upside-jump-20261108/report.py",
+      "sha256": "5b66dab1b2b285303ce3639064c3350876fec2e8f8c4bdaa5fc72e85ee9e9238",
+      "bytes": 2530
+    },
+    {
+      "path": "jump/run_variants.py",
+      "original": "/tmp/r4-upside-jump-20261108/run_variants.py",
+      "sha256": "f5c5cff9ad3e523c39c5745d3b00510f28787b432e0486b7918a3999eb260941",
+      "bytes": 1053
+    },
+    {
+      "path": "jump/summary.json",
+      "original": "/tmp/r4-upside-jump-20261108/summary.json",
+      "sha256": "5e7f56800ea5c3769feaf46f61988bfe0cdff7c3ded3cbbc339400634d8805ba",
+      "bytes": 11818
+    },
+    {
+      "path": "calm/README.md",
+      "original": "/tmp/r4-upside-calm-20261108/README.md",
+      "sha256": "fe0bcdbad654684c79aa671fd9ce4a125084f1a08aba090437fd202dedec72bb",
+      "bytes": 4090
+    },
+    {
+      "path": "calm/aligned_calibration-run/metadata.json",
+      "original": "/tmp/r4-upside-calm-20261108/aligned_calibration-run/metadata.json",
+      "sha256": "2c7e11ab6010aa4c75160a7d739f64c42141c1762e7b59fd83e2f04ecbe10e64",
+      "bytes": 302
+    },
+    {
+      "path": "calm/aligned_calibration-run/pnl.csv",
+      "original": "/tmp/r4-upside-calm-20261108/aligned_calibration-run/pnl.csv",
+      "sha256": "38acc52929280504dc9c2e270cca5634383342149a3cb5b3aa662b3017986e24",
+      "bytes": 101767
+    },
+    {
+      "path": "calm/aligned_calibration-run/result.json",
+      "original": "/tmp/r4-upside-calm-20261108/aligned_calibration-run/result.json",
+      "sha256": "67bf0d5406cf395ca3a65e86f84f731bea03613c4e63d09462f5d2cc27bd3d34",
+      "bytes": 315
+    },
+    {
+      "path": "calm/aligned_calibration.log",
+      "original": "/tmp/r4-upside-calm-20261108/aligned_calibration.log",
+      "sha256": "82f0761a320b4ac9941791946fa296665715f318e0264b3d9911e82e54160cea",
+      "bytes": 305
+    },
+    {
+      "path": "calm/aligned_calibration.py",
+      "original": "/tmp/r4-upside-calm-20261108/aligned_calibration.py",
+      "sha256": "8d7d92d9c7c81d3480fe2a14c87e7fae3ea1ccfca892be7d3628361b34c8c113",
+      "bytes": 39343
+    },
+    {
+      "path": "calm/analyze.py",
+      "original": "/tmp/r4-upside-calm-20261108/analyze.py",
+      "sha256": "a36a99cd4e15b31b27c31d5a73be527cffee2fae26228b9356304c5fe1e741a2",
+      "bytes": 1795
+    },
+    {
+      "path": "calm/baseline-run/metadata.json",
+      "original": "/tmp/r4-upside-calm-20261108/baseline-run/metadata.json",
+      "sha256": "e9d04b1e1c6eba5c995e4d7aabfda9883cbac1f08fc41a370920b38a58da230c",
+      "bytes": 302
+    },
+    {
+      "path": "calm/baseline-run/pnl.csv",
+      "original": "/tmp/r4-upside-calm-20261108/baseline-run/pnl.csv",
+      "sha256": "38acc52929280504dc9c2e270cca5634383342149a3cb5b3aa662b3017986e24",
+      "bytes": 101767
+    },
+    {
+      "path": "calm/baseline-run/result.json",
+      "original": "/tmp/r4-upside-calm-20261108/baseline-run/result.json",
+      "sha256": "67bf0d5406cf395ca3a65e86f84f731bea03613c4e63d09462f5d2cc27bd3d34",
+      "bytes": 315
+    },
+    {
+      "path": "calm/baseline.log",
+      "original": "/tmp/r4-upside-calm-20261108/baseline.log",
+      "sha256": "73b7f79a130298b21de5d76e5a50de6932b3de85c6515fefb180c6e5be98e9e5",
+      "bytes": 294
+    },
+    {
+      "path": "calm/baseline.py",
+      "original": "/tmp/r4-upside-calm-20261108/baseline.py",
+      "sha256": "fcb312dc01e724f0350e6ef0fb8eeca7a41b16a3238a3f97402e0095b864090d",
+      "bytes": 39313
+    },
+    {
+      "path": "calm/build.py",
+      "original": "/tmp/r4-upside-calm-20261108/build.py",
+      "sha256": "f24c2e64a1e16252a55dda9837a5c01f0972ef86198b2fdc576e28cb63bb3bd5",
+      "bytes": 2334
+    },
+    {
+      "path": "calm/check.log",
+      "original": "/tmp/r4-upside-calm-20261108/check.log",
+      "sha256": "ca781d87e324fb430c213800b1008f7f25af9f4cb2a423b0c47efe2f88ac69c8",
+      "bytes": 331
+    },
+    {
+      "path": "calm/check.py",
+      "original": "/tmp/r4-upside-calm-20261108/check.py",
+      "sha256": "3745de01f4567d8bc1fe3305a281ec6fea029c26edc6d0c07bbf386617d8dc1f",
+      "bytes": 2856
+    },
+    {
+      "path": "calm/closing-run/metadata.json",
+      "original": "/tmp/r4-upside-calm-20261108/closing-run/metadata.json",
+      "sha256": "29f81cfaa6b55f1878601d2db0beab049c6b4a80f3b0afa4b0dc4f86cdd56036",
+      "bytes": 302
+    },
+    {
+      "path": "calm/closing-run/pnl.csv",
+      "original": "/tmp/r4-upside-calm-20261108/closing-run/pnl.csv",
+      "sha256": "83268659ff08a9f32f2fb3be6aebe44f02c322d7a7152d1d0a787b1cfc81c6fb",
+      "bytes": 99965
+    },
+    {
+      "path": "calm/closing-run/result.json",
+      "original": "/tmp/r4-upside-calm-20261108/closing-run/result.json",
+      "sha256": "1db38bb86caad63833b82add408c5cf4e0984dd488dbed6835b8580eb29bea19",
+      "bytes": 315
+    },
+    {
+      "path": "calm/closing.log",
+      "original": "/tmp/r4-upside-calm-20261108/closing.log",
+      "sha256": "64faa9bbdaaee8dd2acbf4f4147a474a0919a57d334aa4ebc9508f6829b4b074",
+      "bytes": 293
+    },
+    {
+      "path": "calm/closing.py",
+      "original": "/tmp/r4-upside-calm-20261108/closing.py",
+      "sha256": "04ef5c64a1af55cb0020cbe936e4fee8c526d825b297be91f328025d0541eee9",
+      "bytes": 40016
+    },
+    {
+      "path": "calm/input-hashes.json",
+      "original": "/tmp/r4-upside-calm-20261108/input-hashes.json",
+      "sha256": "58e8b1484cad6cbe53a01cf62d8c465d87bf59884c60c449c59e3e5b84988e27",
+      "bytes": 370
+    },
+    {
+      "path": "calm/preregistration.json",
+      "original": "/tmp/r4-upside-calm-20261108/preregistration.json",
+      "sha256": "c3895f265b4a41809448279a11ff3f03e0ab10a2b659c6182a963bbbb7d0d5ae",
+      "bytes": 2032
+    },
+    {
+      "path": "calm/recovery-run/metadata.json",
+      "original": "/tmp/r4-upside-calm-20261108/recovery-run/metadata.json",
+      "sha256": "eeb985523759ae7849522e8a2cf4d2e65ef504d4eed13dfa7ce4c2d2b0c1d0e1",
+      "bytes": 302
+    },
+    {
+      "path": "calm/recovery-run/pnl.csv",
+      "original": "/tmp/r4-upside-calm-20261108/recovery-run/pnl.csv",
+      "sha256": "d4c1feafdec4de0c07c8f2edf3d1289881ad73d06c174205109cf4e8482d6a81",
+      "bytes": 101763
+    },
+    {
+      "path": "calm/recovery-run/result.json",
+      "original": "/tmp/r4-upside-calm-20261108/recovery-run/result.json",
+      "sha256": "0ba93d8927b3d2d0696c46ec226fed1e0cd457cc816a3fe5c0d795ef24ba9742",
+      "bytes": 314
+    },
+    {
+      "path": "calm/recovery.log",
+      "original": "/tmp/r4-upside-calm-20261108/recovery.log",
+      "sha256": "4ab8234831f005c9d6107efc1e5cf80edde1fe8e74c78d5bbbbc7e7ce2ab6dec",
+      "bytes": 294
+    },
+    {
+      "path": "calm/recovery.py",
+      "original": "/tmp/r4-upside-calm-20261108/recovery.py",
+      "sha256": "20c42a267907749a860290ab0718d8ce092758fd015a644934cbe11b8e80c28f",
+      "bytes": 39655
+    },
+    {
+      "path": "calm/summary.json",
+      "original": "/tmp/r4-upside-calm-20261108/summary.json",
+      "sha256": "ad7db273870955f9ee8c56815bc6ee34bf150978f1880c833e227f9896e5a356",
+      "bytes": 3612
+    },
+    {
+      "path": "sol-takers/REPORT.md",
+      "original": "/tmp/r4-upside-sol-takers-20261108/REPORT.md",
+      "sha256": "2f0c4e53cbdd51f1386b5de74fbc54b55f3f6f4e4c2c221337a751f169621f3f",
+      "bytes": 6110
+    },
+    {
+      "path": "sol-takers/attempts.jsonl",
+      "original": "/tmp/r4-upside-sol-takers-20261108/attempts.jsonl",
+      "sha256": "4abd50bad4c4cdefee695fe354a4beb3ada879a9b04ce8978e4e610f002852d8",
+      "bytes": 15959
+    },
+    {
+      "path": "sol-takers/best.py",
+      "original": "/tmp/r4-upside-sol-takers-20261108/best.py",
+      "sha256": "fcb312dc01e724f0350e6ef0fb8eeca7a41b16a3238a3f97402e0095b864090d",
+      "bytes": 39313
+    },
+    {
+      "path": "sol-takers/confirmation-fixture.py",
+      "original": "/tmp/r4-upside-sol-takers-20261108/confirmation-fixture.py",
+      "sha256": "1eaea0c0f72d54ce9ac4dbb0effd100fea4794c781d3a4c6f7198d4c35704984",
+      "bytes": 41383
+    },
+    {
+      "path": "sol-takers/control-reuse.json",
+      "original": "/tmp/r4-upside-sol-takers-20261108/control-reuse.json",
+      "sha256": "60017552fc418ac3678ce8b3015631d2fb4a9863a15139e32ee651aa4068f3d3",
+      "bytes": 275
+    },
+    {
+      "path": "sol-takers/reduce-fixture.py",
+      "original": "/tmp/r4-upside-sol-takers-20261108/reduce-fixture.py",
+      "sha256": "9aec52e41e909f38802676c50365fe5464bea94d9b7efcd3cc718779ff09185f",
+      "bytes": 41382
+    },
+    {
+      "path": "sol-takers/report.py",
+      "original": "/tmp/r4-upside-sol-takers-20261108/report.py",
+      "sha256": "f5c0e39c4208bb16eb619a50a626e9b52cd2b559f0b59d304d25e624885995db",
+      "bytes": 5624
+    },
+    {
+      "path": "sol-takers/research.py",
+      "original": "/tmp/r4-upside-sol-takers-20261108/research.py",
+      "sha256": "391cc73b96c8d141ffb2fe742a79f5da0e91ea2e19611d6ef3f9c87db5faf0cd",
+      "bytes": 6429
+    },
+    {
+      "path": "sol-takers/selection.json",
+      "original": "/tmp/r4-upside-sol-takers-20261108/selection.json",
+      "sha256": "bbb85ec624d7866bada05f1ea9c8a6892459a4a92cd5afeadaebc550b92dc7a0",
+      "bytes": 1203
+    },
+    {
+      "path": "sol-takers/verification-plan.json",
+      "original": "/tmp/r4-upside-sol-takers-20261108/verification-plan.json",
+      "sha256": "b06486b4e71bf11731da98760042dc0effb72c55037e7c5fc15753a62e0d7c89",
+      "bytes": 1766
+    },
+    {
+      "path": "sol-takers/verification.json",
+      "original": "/tmp/r4-upside-sol-takers-20261108/verification.json",
+      "sha256": "0e045f7e6fb9ace66b4455bcc0bb6e1e6d60fc43e1262c0af62f054226bda8bc",
+      "bytes": 1558
+    },
+    {
+      "path": "sol-takers/verification.log",
+      "original": "/tmp/r4-upside-sol-takers-20261108/verification.log",
+      "sha256": "fc6eaed5f0e1d2e0e2d376792c164ccaad46d4bb2cdbfd4520d6af0411b45d09",
+      "bytes": 806
+    },
+    {
+      "path": "sol-takers/verify.py",
+      "original": "/tmp/r4-upside-sol-takers-20261108/verify.py",
+      "sha256": "81f2bda21815da8d6f998a0af08c7679ef7f18e422237b05f336f635b36c1af6",
+      "bytes": 5511
+    },
+    {
+      "path": "sol-takers/w23_consensus-run/metadata.json",
+      "original": "/tmp/r4-upside-sol-takers-20261108/w23_consensus-run/metadata.json",
+      "sha256": "eaebdf139546423773535975654f61ff25377ff634941efc10dac25bda1f17ff",
+      "bytes": 302
+    },
+    {
+      "path": "sol-takers/w23_consensus-run/pnl.csv",
+      "original": "/tmp/r4-upside-sol-takers-20261108/w23_consensus-run/pnl.csv",
+      "sha256": "f14dfde615934ec9b7fbe2a317aeffc69dbe2f56a21dba95eb1f88e429dfd192",
+      "bytes": 101711
+    },
+    {
+      "path": "sol-takers/w23_consensus-run/result.json",
+      "original": "/tmp/r4-upside-sol-takers-20261108/w23_consensus-run/result.json",
+      "sha256": "47dd1fa2d14fd51edbdb084f7d242700e9f444535e952e646e3a41978416fe85",
+      "bytes": 315
+    },
+    {
+      "path": "sol-takers/w23_consensus.json",
+      "original": "/tmp/r4-upside-sol-takers-20261108/w23_consensus.json",
+      "sha256": "e3209692b5e727ee037958212a0bacd5e163c2a950e251f271d3d31ff5659f57",
+      "bytes": 3358
+    },
+    {
+      "path": "sol-takers/w23_consensus.py",
+      "original": "/tmp/r4-upside-sol-takers-20261108/w23_consensus.py",
+      "sha256": "691ee6a271090ad62e6706ec36bdd2d03233bcd98974e5697031dfba6f38953e",
+      "bytes": 41382
+    },
+    {
+      "path": "sol-takers/w23_consensus.stdout",
+      "original": "/tmp/r4-upside-sol-takers-20261108/w23_consensus.stdout",
+      "sha256": "364990c92ff07cf073afe78b4e58ce83719284ab955d84a44b3b3fbf2b7fc946",
+      "bytes": 305
+    },
+    {
+      "path": "sol-takers/w2_budget-run/metadata.json",
+      "original": "/tmp/r4-upside-sol-takers-20261108/w2_budget-run/metadata.json",
+      "sha256": "b69068748569b69b06e462610d3bd896a96807cc7462b4e56b4335d51063f67a",
+      "bytes": 302
+    },
+    {
+      "path": "sol-takers/w2_budget-run/pnl.csv",
+      "original": "/tmp/r4-upside-sol-takers-20261108/w2_budget-run/pnl.csv",
+      "sha256": "1489c23e0166cd12cf8462193cef18c06e96c0aa96530c3cd48d63cb78b3c629",
+      "bytes": 101765
+    },
+    {
+      "path": "sol-takers/w2_budget-run/result.json",
+      "original": "/tmp/r4-upside-sol-takers-20261108/w2_budget-run/result.json",
+      "sha256": "9ec705cb962b64c1653dde547a939511a82b26aabe214e5bfabde4391a7cbac5",
+      "bytes": 314
+    },
+    {
+      "path": "sol-takers/w2_budget.json",
+      "original": "/tmp/r4-upside-sol-takers-20261108/w2_budget.json",
+      "sha256": "92d9cfd6a102021fe33765338b0c72e57c19186dd1cc216f4e7e6748933c0855",
+      "bytes": 3161
+    },
+    {
+      "path": "sol-takers/w2_budget.py",
+      "original": "/tmp/r4-upside-sol-takers-20261108/w2_budget.py",
+      "sha256": "ffeee6ef9bc5da3c0a3090969885282e6a648f403191f04bc416843d72db67f0",
+      "bytes": 40773
+    },
+    {
+      "path": "sol-takers/w2_budget.stdout",
+      "original": "/tmp/r4-upside-sol-takers-20261108/w2_budget.stdout",
+      "sha256": "4ab9516582ac20a9b9616ce3065ab029c801d2886afdd94bf78154ddac246e56",
+      "bytes": 301
+    },
+    {
+      "path": "sol-takers/w2_opf-run/metadata.json",
+      "original": "/tmp/r4-upside-sol-takers-20261108/w2_opf-run/metadata.json",
+      "sha256": "eb789ea8477a4ce6bf6fd8d88605097a188771bf7ed43724fe1f171d01b48295",
+      "bytes": 302
+    },
+    {
+      "path": "sol-takers/w2_opf-run/pnl.csv",
+      "original": "/tmp/r4-upside-sol-takers-20261108/w2_opf-run/pnl.csv",
+      "sha256": "2d3d81ee48a1507c11647a6a490065c3718731b8a2544befb2620af5fadab733",
+      "bytes": 101770
+    },
+    {
+      "path": "sol-takers/w2_opf-run/result.json",
+      "original": "/tmp/r4-upside-sol-takers-20261108/w2_opf-run/result.json",
+      "sha256": "c62c5bf96d3144483e80efe41367ffbc613660d0c786a07eb0e8795ec85cc1bc",
+      "bytes": 314
+    },
+    {
+      "path": "sol-takers/w2_opf.json",
+      "original": "/tmp/r4-upside-sol-takers-20261108/w2_opf.json",
+      "sha256": "ee759309f37821486f6c24b0e2ed389c9cc41fa7c0fa8cc9fbd6be98a5eebae2",
+      "bytes": 3273
+    },
+    {
+      "path": "sol-takers/w2_opf.py",
+      "original": "/tmp/r4-upside-sol-takers-20261108/w2_opf.py",
+      "sha256": "83ff9462917378f83452367da24afd4c31f2d35ddfad5cc69a4c35325681be26",
+      "bytes": 41242
+    },
+    {
+      "path": "sol-takers/w2_opf.stdout",
+      "original": "/tmp/r4-upside-sol-takers-20261108/w2_opf.stdout",
+      "sha256": "296b7c8882b6d4bb68c343418f513ac03cce18ed0d7472c53045c3333c04fda5",
+      "bytes": 298
+    },
+    {
+      "path": "sol-takers/w2_persist-run/metadata.json",
+      "original": "/tmp/r4-upside-sol-takers-20261108/w2_persist-run/metadata.json",
+      "sha256": "3f04a6d21ab2bd26569d94c9081949158465b8f98ecb3dbb7acb55ce67f0e74f",
+      "bytes": 302
+    },
+    {
+      "path": "sol-takers/w2_persist-run/pnl.csv",
+      "original": "/tmp/r4-upside-sol-takers-20261108/w2_persist-run/pnl.csv",
+      "sha256": "2064caf49d81e1cbfc647145a7457e71decd15a0d215a3d489e059f68dec5f9b",
+      "bytes": 101736
+    },
+    {
+      "path": "sol-takers/w2_persist-run/result.json",
+      "original": "/tmp/r4-upside-sol-takers-20261108/w2_persist-run/result.json",
+      "sha256": "64d3b34cfbd9baf5eb209735ecf8f333f46b6e928a7c3fc67f95c4ec8b7fce2c",
+      "bytes": 315
+    },
+    {
+      "path": "sol-takers/w2_persist.json",
+      "original": "/tmp/r4-upside-sol-takers-20261108/w2_persist.json",
+      "sha256": "d14c6afcfa73a3da8cabef90a44a9166b70433b28e0815084297076018f8d21f",
+      "bytes": 3325
+    },
+    {
+      "path": "sol-takers/w2_persist.py",
+      "original": "/tmp/r4-upside-sol-takers-20261108/w2_persist.py",
+      "sha256": "402cdde73d077260221483f0667ea7d16e176aa4c8c65539e683b8cb844847ab",
+      "bytes": 41242
+    },
+    {
+      "path": "sol-takers/w2_persist.stdout",
+      "original": "/tmp/r4-upside-sol-takers-20261108/w2_persist.stdout",
+      "sha256": "bdcf5cae4648a110df99a3170b235f0f590a8299ef44221ae457d53d54157e05",
+      "bytes": 302
+    },
+    {
+      "path": "sol-takers/w2_reduce-run/metadata.json",
+      "original": "/tmp/r4-upside-sol-takers-20261108/w2_reduce-run/metadata.json",
+      "sha256": "db4d7b40b2d6047e550634eae038384acf35152bbc68e9babae7b2fa687bca37",
+      "bytes": 302
+    },
+    {
+      "path": "sol-takers/w2_reduce-run/pnl.csv",
+      "original": "/tmp/r4-upside-sol-takers-20261108/w2_reduce-run/pnl.csv",
+      "sha256": "82f9391d04d4fe11cf864a2e9311ffd4331ca5554485eb24561d9f34defc821e",
+      "bytes": 101741
+    },
+    {
+      "path": "sol-takers/w2_reduce-run/result.json",
+      "original": "/tmp/r4-upside-sol-takers-20261108/w2_reduce-run/result.json",
+      "sha256": "f11a31cb082fa42a2d693337b922477aea75485a96f70695e02e1905882574be",
+      "bytes": 315
+    },
+    {
+      "path": "sol-takers/w2_reduce.json",
+      "original": "/tmp/r4-upside-sol-takers-20261108/w2_reduce.json",
+      "sha256": "f7c8e360812d538fac25041f4c5b12e0d2b71ec33ceb98fefd30b15a8c2e6acf",
+      "bytes": 3334
+    },
+    {
+      "path": "sol-takers/w2_reduce.py",
+      "original": "/tmp/r4-upside-sol-takers-20261108/w2_reduce.py",
+      "sha256": "974d5ef44944bce2b23dfb16a01b52b287428101c9315b7764bed886929e299e",
+      "bytes": 41382
+    },
+    {
+      "path": "sol-takers/w2_reduce.stdout",
+      "original": "/tmp/r4-upside-sol-takers-20261108/w2_reduce.stdout",
+      "sha256": "072c28dc2fbf6b4abf9cf402bd9b914ba629cd807d4aac601057ce02f47e528a",
+      "bytes": 301
+    },
+    {
+      "path": "sol-takers/w2_volatile-run/metadata.json",
+      "original": "/tmp/r4-upside-sol-takers-20261108/w2_volatile-run/metadata.json",
+      "sha256": "934014ea1547232b72e64d22cfe614af7992a4a125aff5db0fef7c1d405b0a54",
+      "bytes": 302
+    },
+    {
+      "path": "sol-takers/w2_volatile-run/pnl.csv",
+      "original": "/tmp/r4-upside-sol-takers-20261108/w2_volatile-run/pnl.csv",
+      "sha256": "97634e61ff500259a0f0da86bf70e8c011730e991987d0fa5f087be24d275d9f",
+      "bytes": 101757
+    },
+    {
+      "path": "sol-takers/w2_volatile-run/result.json",
+      "original": "/tmp/r4-upside-sol-takers-20261108/w2_volatile-run/result.json",
+      "sha256": "1ec2d16109b7ddd3764d87d8840d1d4fc25ca0fbd987b96452931c23d152d94b",
+      "bytes": 315
+    },
+    {
+      "path": "sol-takers/w2_volatile.json",
+      "original": "/tmp/r4-upside-sol-takers-20261108/w2_volatile.json",
+      "sha256": "fbc58a0077dd77626a5ef55ed1c4bac9850bcd98842e87bdd13916153575b4f3",
+      "bytes": 3342
+    },
+    {
+      "path": "sol-takers/w2_volatile.py",
+      "original": "/tmp/r4-upside-sol-takers-20261108/w2_volatile.py",
+      "sha256": "190f8698324b71364cd6db6be6adfee10cb2256221d79a66723d2548a4bd5441",
+      "bytes": 40772
+    },
+    {
+      "path": "sol-takers/w2_volatile.stdout",
+      "original": "/tmp/r4-upside-sol-takers-20261108/w2_volatile.stdout",
+      "sha256": "9bff6f78e7267f8a317f99fe5c1ad7ed2465e3f7f1044e2e50e3ef96e5a8ee2e",
+      "bytes": 303
+    },
+    {
+      "path": "parent/apex-7ms/metadata.json",
+      "original": "/tmp/r4-upside-parent-20261108/apex-7ms/metadata.json",
+      "sha256": "584a5b536a3b37c27e36c5a580dd7b654c03774d3d653ce6339797b744fe81f2",
+      "bytes": 301
+    },
+    {
+      "path": "parent/apex-7ms/pnl.csv",
+      "original": "/tmp/r4-upside-parent-20261108/apex-7ms/pnl.csv",
+      "sha256": "51ae7d0c9cc60c4acb454ced64c78d556065705477d4f50ea9e7ff7da13daced",
+      "bytes": 101061
+    },
+    {
+      "path": "parent/apex-7ms/result.json",
+      "original": "/tmp/r4-upside-parent-20261108/apex-7ms/result.json",
+      "sha256": "6defaef712a3052eaee5f1207bd7b4e29afc3f3c1757bd24b68a46d2129c6d5d",
+      "bytes": 315
+    },
+    {
+      "path": "parent/apex-7ms/stress-receipt.json",
+      "original": "/tmp/r4-upside-parent-20261108/apex-7ms/stress-receipt.json",
+      "sha256": "ed01384789bcf09346d27ab5fa3fccbf70ae16c513ecd351d4490443ab7045b2",
+      "bytes": 436
+    },
+    {
+      "path": "parent/apex.py",
+      "original": "/tmp/r4-upside-parent-20261108/apex.py",
+      "sha256": "afdf8ce4f291a8db3e5ed248b037968cc2e9cb179432e5030cc1c5c910dcf7c1",
+      "bytes": 39558
+    },
+    {
+      "path": "parent/baseline.py",
+      "original": "/tmp/r4-upside-parent-20261108/baseline.py",
+      "sha256": "fcb312dc01e724f0350e6ef0fb8eeca7a41b16a3238a3f97402e0095b864090d",
+      "bytes": 39313
+    },
+    {
+      "path": "parent/latency-stability.json",
+      "original": "/tmp/r4-upside-parent-20261108/latency-stability.json",
+      "sha256": "26a3cd75fff3a00749619b5aefc57a30913f7003a763f5e6cabca4e8f6aa8000",
+      "bytes": 738
+    },
+    {
+      "path": "parent/preregistration.json",
+      "original": "/tmp/r4-upside-parent-20261108/preregistration.json",
+      "sha256": "d7d61f0a93605c83037145d7019802c59fa5463b829d01c3d613df4a03f13c60",
+      "bytes": 706
+    },
+    {
+      "path": "parent/project-tests-unrestricted.log",
+      "original": "/tmp/r4-upside-parent-20261108/project-tests-unrestricted.log",
+      "sha256": "d30dbb594fe41288cd9f50ce0650d36486c2fc3d932e6710db2bc75001fdbc1a",
+      "bytes": 5491
+    },
+    {
+      "path": "parent/stress.py",
+      "original": "/tmp/r4-upside-parent-20261108/stress.py",
+      "sha256": "554c8f7566c2c4186b237fda7c1022810f13b95600259187354865fb4268defd",
+      "bytes": 1041
+    },
+    {
+      "path": "parent/synthesis-7ms/metadata.json",
+      "original": "/tmp/r4-upside-parent-20261108/synthesis-7ms/metadata.json",
+      "sha256": "530be9e8e8a64703490cf1cf5010f0c43da3acd76427b6a90599b8f800597cec",
+      "bytes": 302
+    },
+    {
+      "path": "parent/synthesis-7ms/pnl.csv",
+      "original": "/tmp/r4-upside-parent-20261108/synthesis-7ms/pnl.csv",
+      "sha256": "cfceebe7f9f3e5c4e411694acdfbcf56a6ba45e5fc3618609de56c70abb045b8",
+      "bytes": 104088
+    },
+    {
+      "path": "parent/synthesis-7ms/result.json",
+      "original": "/tmp/r4-upside-parent-20261108/synthesis-7ms/result.json",
+      "sha256": "9e8e5564e51b050c2bb17c9dfb566a89d31bd2c1d315a7b2a388b67fbaa7e7a1",
+      "bytes": 314
+    },
+    {
+      "path": "parent/synthesis-7ms/stress-receipt.json",
+      "original": "/tmp/r4-upside-parent-20261108/synthesis-7ms/stress-receipt.json",
+      "sha256": "caf6cc5207f09c57fc5bb00f6263101a466ad987ba37b47a128e34c7a786e238",
+      "bytes": 436
+    },
+    {
+      "path": "parent/synthesis_vs_apex.json",
+      "original": "/tmp/r4-upside-parent-20261108/synthesis_vs_apex.json",
+      "sha256": "2a25f43bd506427d4ab4c8c9b5b5c4387401fb0f97ec4b214b8e95008d3b345c",
+      "bytes": 839
+    }
+  ]
+}

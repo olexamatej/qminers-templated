@@ -1,0 +1,24 @@
+{
+  "selected": "frozen baseline",
+  "best_source": "/tmp/r4-upside-sol-takers-20261108/best.py",
+  "best_source_sha256": "fcb312dc01e724f0350e6ef0fb8eeca7a41b16a3238a3f97402e0095b864090d",
+  "best_experimental_name": "w2_volatile",
+  "accepted_candidate_names": [],
+  "attribution": {
+    "member": "research sub-agent / sol-takers",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "high"
+  },
+  "completed_at": "2026-11-08T10:23:03.595865+00:00",
+  "attempt_count": 6,
+  "all_attempts_preserved": true,
+  "verification": "6 scratch behavioral checks and4 actual CLI harness checks; no HTTP/API calls",
+  "parameter_neighborhood_stability": "No positive paired-t>=2 mechanism found; no threshold/size neighborhood expanded. Frozen baseline existing five-point local region is reused as prior evidence, not newly rerun.",
+  "prior_baseline_neighborhood": {
+    "source": "/tmp/qminers-clean-round4/results/synthesis-research-round4.json",
+    "five_points_min_pnl": 1302359.44,
+    "five_points_max_pnl": 1309303.69,
+    "minimum_ratio_to_selected": 0.9946962266638079
+  },
+  "limitation": "Every Round4 public row is TRAIN; these measured comparisons do not establish independent generalization."
+}

@@ -9,6 +9,11 @@ This is an observed Pareto result on the full public TRAIN dataset.
 Generalization remains unmeasured. The Arena leader and its official score are
 recorded separately in `LEADER.md`.
 
+The later [conservative trading follow-up](CONSERVATIVE.md) adds lower-exposure
+candidates and a wider observed frontier. The selected performance model here
+retains its original measurement scope; it no longer has the lowest drawdown
+across all subsequent research.
+
 ## Arena submission
 
 The selected source was submitted as PUBLIC evaluation
