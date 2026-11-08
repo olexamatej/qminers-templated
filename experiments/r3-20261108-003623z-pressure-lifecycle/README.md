@@ -91,6 +91,10 @@ Use `check_pressure.py <feature-pack>` for full-stream port parity; run each reg
 
 Preflight notes: the initial full worktree exhausted disk before checks or measurement; sparse checkout recovered space without changing original data. The first four registered augmented configs remain unrun: the loader requires explicit optional constructor parameters, corrected before measurement; their replacement IDs end in `-v2`. No outcome-informed change.
 
+### Closure checkpoint
+
+| UTC | Member / model / effort | Attempt | Outcome |
+| --- | --- | --- | --- |
 | 2026-11-08 00:49 UTC | LufyCZ / gpt-6.1-sol / xhigh | Completed five policies and fixed diagnostic; failed predeclared gain screen | Archive; +0.812% lifecycle, no parameter search or promotion |
 
 Operational failures retained centrally: first baseline/disabled attempts failed before any fold because sparse checkout removed their ignored dataset symlink. The link was restored and identical candidates retried; see `failed_attempts` in run_index.json. No partial economic outcome informed a change. The endpoint self-check initially used runpy without the helper directory on sys.path; it passed with the documented direct-script environment before analysis.
