@@ -129,7 +129,49 @@ A concurrent session registered [r3-20261108-001500z-id-gap-jump](../r3-20261108
 
 ## 3. Results after running
 
-Not run.
+### Phase A (revision 1) — completed 2026-11-08 00:31 UTC
+
+Script, output and machine-readable results:
+
+| File | SHA-256 |
+| --- | --- |
+| [evidence/r3disc.py](evidence/r3disc.py) | `863f1907…` |
+| [evidence/r3disc.txt](evidence/r3disc.txt) | `85e6b84f…` |
+| [evidence/r3disc.json](evidence/r3disc.json) | `36e258bc…` |
+
+- **Input:** `data/round3.csv.gz` (gzip SHA-256 `9709d7e2…`, CSV `1021586b…`), rows with `Time < 3600` only.
+- **Not run:** no strategy, no PnL, and validation/test were not opened.
+- **Scale:** 1,890 strategy-observable gap detections, 22 of which contain a deep insert. 56 are followed by a ≥10-tick move within 300 ms.
+
+| Rule | [0, 1350) J-precision / D-recall | [1350, 3600) J-precision (at decision) / D-recall / alarms per min |
+| --- | --- | --- |
+| Any gap | 4.0% / 100% | 2.3% / 100% / 31.0 |
+| F1 ≥ 2 | 11.6% / 83% | 4.9% / 70% / 4.9 |
+| F1 ≥ 3 | 52.9% / 67% | 6.9% / 30% / 0.8 |
+| F3 confirmation | 7.7% (at decision) / 17% | 4.3% / 30% / 0.6 |
+| F1 ≥ 2 & F3 | 0% (at decision) / 17% | 11.1% / 30% / 0.2 |
+| F2 trade in prior 5 ms | 0% / 0% | 0% / 0% / 0.8 |
+
+**No rule passes** the pre-declared bar on `[1350, 3600)`: J-precision ≥ 30%, D-recall ≥ 50%, at most 2 alarms per minute.
+
+Observed:
+- The burst filter F1 ≥ 3 looked strong on the first 22.5 minutes (12 deep events) and did not hold on the next 37.5 minutes (10 deep events).
+- Visible confirmation (F3) arrives after most of the move: J-precision measured from decision time is 4–8%.
+- Gaps detected within 5 ms after a market trade never contained a deep insert (0/50). That is a valid but tiny exclusion filter.
+
+Interpretation [unverified]: through the strategy's channels (visible orders, trade IDs, ID gaps), a hidden deep insert looks the same as a non-crossing IOC. Only timing and context separate them, and with about 22 positive events in train neither is stable.
+
+### Decision
+
+**`archive`.** The ID-gap alarm cannot be made both early and precise with the pre-declared observables on R3 train.
+
+Reusable:
+- The detection replay in `evidence/r3disc.py`.
+- The F2 exclusion.
+- The finding that confirmation via the visible touch comes too late.
+
+The economic question (does a noisy alarm still pay as a quote guard?) stays with [r3-20261108-001500z-id-gap-jump](../r3-20261108-001500z-id-gap-jump/README.md). The `experiment.py idea` drafts were discarded unused after Phase B was withdrawn; no runner records exist under this ID.
+
 
 ### Progress
 
@@ -137,3 +179,4 @@ Not run.
 | --- | --- | --- | --- |
 | 2026-11-08 00:16 / registration | LufyCZ / claude-opus-5-5 / xhigh | Draft via `experiment.py idea` from the baseline run; fixed Phase A/B protocol and budget | not run |
 | 2026-11-08 00:25 / revision 1 | LufyCZ / claude-opus-5-5 / xhigh | Withdrew Phase B (duplicate of id-gap-jump d1/d2); re-scoped Phase A to alarm discrimination with fixed features and pass rule | not run |
+| 2026-11-08 00:31 / Phase A | LufyCZ / claude-opus-5-5 / xhigh | Discrimination diagnostic on R3 train, market-only replay | No rule passes on [1350,3600); F1≥3 53%→7% precision; F3 too late; archive |
