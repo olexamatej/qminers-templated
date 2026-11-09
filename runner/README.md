@@ -147,11 +147,12 @@ Do not infer deployed support from `/health`, or replace missing server fitting 
 uploaded future-fold coefficients. This documentation does not claim deployment.
 
 `start.sh` is the concrete startup script for the requested Barbora2 deployment.
-It expects a private directory `/scratch/project/atr-26-7/xwitpe00/qminers-runner`
-containing `repo/` (this source plus `data/round3.csv.gz`), `tools/cloudflared`, and
+Run it from a private deployment directory, or set `QMINERS_RUNNER_ROOT` to that
+directory for both `start.sh` and `ingress.sh`. The directory must contain
+`repo/` (this source plus `data/round3.csv.gz`), `tools/cloudflared`, and
 `runtime/venv` created using the frozen lockfile and native extra. Managed Python
 must also live under `runtime/`, so it is visible within the sandbox. Start inside
-a Slurm allocation, account `atr-26-7`, partition `qcpu`, one CPU node, 16 hours.
+a Slurm allocation using your cluster account and CPU partition. The original deployment used one CPU node for 16 hours.
 The allocated job starts this script after environment preparation.
 The service defaults to `--workers 32`; lower it for smaller allocations. Native
 compilation and training also consume CPU, so the remaining cores provide headroom.

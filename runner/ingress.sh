@@ -2,7 +2,7 @@
 # Login-node transport only; evaluations stay inside the Slurm allocation.
 set -euo pipefail
 umask 077
-cd /scratch/project/atr-26-7/xwitpe00/qminers-runner
+cd "${QMINERS_RUNNER_ROOT:-$PWD}"
 job=${1:?Usage: ingress.sh SLURM_JOB_ID}
 backend_port=${2:-8767}
 node=$(squeue -h -j "$job" -o '%N')

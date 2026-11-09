@@ -2,7 +2,7 @@
 # Run under the 16-hour Slurm allocation; all children die with the job.
 set -euo pipefail
 umask 077
-cd /scratch/project/atr-26-7/xwitpe00/qminers-runner
+cd "${QMINERS_RUNNER_ROOT:-$PWD}"
 chmod 700 .
 export UV_PYTHON_INSTALL_DIR="$PWD/runtime/python"
 export UV_PROJECT_ENVIRONMENT="$PWD/runtime/venv"
