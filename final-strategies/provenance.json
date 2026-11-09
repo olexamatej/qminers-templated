@@ -1,0 +1,106 @@
+{
+  "format_version": 1,
+  "created": "2026-11-09",
+  "policy": "Exact source bytes; historical preservation only; no new market replay, fit, submission or promotion.",
+  "models": [
+    {
+      "file": "round1/hb5.py",
+      "role": "Round 1 HB5",
+      "source_ref": "main",
+      "source_commit": "770e7abe8a0cdb9306d9de2de3dc5ed5358ae7d0",
+      "last_path_commit": "d9f120512f8b03ff458586c7a63eb01945b66d6d",
+      "source_path": "strategies/hybrid_mm_hb5.py",
+      "sha256": "f2747b98c75305e9d73efcecb9fdb62bce862259ee73be3e5bfa43cc7609bd58",
+      "bytes": 29433,
+      "strategy_class": "HybridTakeReplace",
+      "verification": "byte-identical git extraction; AST compilation; import; no-argument construction"
+    },
+    {
+      "file": "round1/hb8.py",
+      "role": "Round 1 direct HB5 upgrade",
+      "source_ref": "main",
+      "source_commit": "770e7abe8a0cdb9306d9de2de3dc5ed5358ae7d0",
+      "last_path_commit": "8df8e4f580cb0a059a6cef502778e557f366442d",
+      "source_path": "strategies/hybrid_mm_hb8.py",
+      "sha256": "e1cfb6f564f6d8abc7ae9e4710987ee817d3d8d418a66c27240940924250c257",
+      "bytes": 47058,
+      "strategy_class": "HybridTakeReplace",
+      "verification": "byte-identical git extraction; AST compilation; import; no-argument construction"
+    },
+    {
+      "file": "round2/regime_ifj_joint6.py",
+      "role": "Round 2 regime-switch IFJ final frozen selection",
+      "source_ref": "main",
+      "source_commit": "770e7abe8a0cdb9306d9de2de3dc5ed5358ae7d0",
+      "last_path_commit": "a42b93aa3e945d6952d065df90844435c384d86d",
+      "source_path": "experiments/r2-20261107-211600z-regime-switch/final/regime_ifj_joint6.py",
+      "sha256": "1d9c33c2a5b30aadfb3c16cf7286706fa8ad68f1566db360999a097df3dbb780",
+      "bytes": 37832,
+      "strategy_class": "InsertFairMM",
+      "verification": "byte-identical git extraction; AST compilation; import; no-argument construction"
+    },
+    {
+      "file": "round3/c003.py",
+      "role": "Round 3 C003",
+      "source_ref": "main",
+      "source_commit": "770e7abe8a0cdb9306d9de2de3dc5ed5358ae7d0",
+      "last_path_commit": "aa6341357ad91c7c31a3c1a77dabb1c451df5d96",
+      "source_path": "strategies/hybrid_mm_r3_regime_fv.py",
+      "sha256": "8ae044a248c234fe0a7e2387b808294792155e4666adfe61f3d1cfd0b5584d8a",
+      "bytes": 46598,
+      "strategy_class": "HybridTakeReplace",
+      "verification": "byte-identical git extraction; AST compilation; import; no-argument construction"
+    },
+    {
+      "file": "round3/c003_prefix_residual.py",
+      "role": "Round 3 C003 plus prefix-fitted residual",
+      "source_ref": "main",
+      "source_commit": "770e7abe8a0cdb9306d9de2de3dc5ed5358ae7d0",
+      "last_path_commit": "aa6341357ad91c7c31a3c1a77dabb1c451df5d96",
+      "source_path": "strategies/hybrid_mm_r3_regime_fv_dmr.py",
+      "sha256": "7a5cbe41a9cfa21d933f312668f5eadd98aeb87803bbaa7b91f790db44e363f2",
+      "bytes": 51384,
+      "strategy_class": "HybridTakeReplace",
+      "verification": "byte-identical git extraction; AST compilation; import; no-argument construction"
+    },
+    {
+      "file": "round4/round4_synthesis.py",
+      "role": "Round 4 OPF and two-window FV with guarded surgical jump rides",
+      "source_ref": "origin/clean/round4",
+      "source_commit": "ca4e16b0128ff6506d5019f4e8c01a494744f460",
+      "last_path_commit": "45175dfe2cb5faf90a7a9f559d4e91eef45be005",
+      "source_path": "strategies/round4_synthesis.py",
+      "sha256": "fcb312dc01e724f0350e6ef0fb8eeca7a41b16a3238a3f97402e0095b864090d",
+      "bytes": 39313,
+      "strategy_class": "Round4Synthesis",
+      "verification": "byte-identical git extraction; AST compilation; import; no-argument construction"
+    }
+  ],
+  "gaps": [
+    "No executor forecast term was located in the preserved Round 4 synthesis at origin/clean/round4 or its reachable path history. The suggested main commit 9d1a14ef5ddf97b89ecc9a0dad59b9d3b8861e37 contains Round 3 forecast experiments, not the Round 4 synthesis.",
+    "HB8 discovery approximately twenty minutes after the Round 1 deadline is user testimony, not independently established by source timestamps."
+  ],
+  "evidence": [
+    {
+      "source_ref": "origin/clean/round4",
+      "source_commit": "ca4e16b0128ff6506d5019f4e8c01a494744f460",
+      "source_path": "PARETO.md",
+      "sha256": "35e5573dba1eab095fe1a761be0e16f4862ea5269b2a47723b9140da8247e4db",
+      "source_url": "https://github.com/olexamatej/qminers-templated/blob/ca4e16b0128ff6506d5019f4e8c01a494744f460/PARETO.md"
+    },
+    {
+      "source_ref": "origin/clean/round4",
+      "source_commit": "ca4e16b0128ff6506d5019f4e8c01a494744f460",
+      "source_path": "ROUND4_FINDINGS.md",
+      "sha256": "45b61fd0f9fc13ea30d4daae04a097d9abc6adb8cca8863aa6028a19096fe1f7",
+      "source_url": "https://github.com/olexamatej/qminers-templated/blob/ca4e16b0128ff6506d5019f4e8c01a494744f460/ROUND4_FINDINGS.md"
+    },
+    {
+      "source_ref": "origin/clean/round4",
+      "source_commit": "ca4e16b0128ff6506d5019f4e8c01a494744f460",
+      "source_path": "ROUND4_STATISTICS.md",
+      "sha256": "f06b21407728d378a0735eeeadeea19f7d152b697398a6f70055e312d33a2317",
+      "source_url": "https://github.com/olexamatej/qminers-templated/blob/ca4e16b0128ff6506d5019f4e8c01a494744f460/ROUND4_STATISTICS.md"
+    }
+  ]
+}

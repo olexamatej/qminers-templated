@@ -30,7 +30,7 @@ uv run python tools/commit_paths.py -m "test(research): ..." <paths printed by t
 ## Backtests
 
 - **Native simulator by default.** After setup or simulator/accelerator edits: `uv run --extra native python build_native.py`. Before long runs: `uv run python -c "from simulator.simulator import ExchangeSimulator; assert ExchangeSimulator.__module__ == 'simulator._engine_native'"`. `QMINERS_PYTHON=1` only for parity checks; `--no-logs` for searches.
-- Preserve Python-reference equivalence, replay-window support and source-hash invalidation when optimizing ([details](README.md#optional-native-backtests)).
+- Preserve Python-reference equivalence, replay-window support and source-hash invalidation when optimizing ([details](docs/hackathon-workflow.md#optional-native-backtests)).
 - Before uploading strategies or comparing HTTP runner PnL, read [the fit-mode guide](runner/README.md#fit-mode-refitted-benchmark-versus-uploaded-weights): default auto refits recognised models; fixed uploaded weights require declared availability. Compare like fit modes.
 
 ## Always apply
