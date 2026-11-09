@@ -1,10 +1,10 @@
-# Qminers trading hackathon — from quant beginners to 5th of 61
+# Qminers trading hackathon — from quant noobs to 5th of 61
 
 ## The team
 
 **Contributors:** [LufyCZ](https://github.com/LufyCZ), [TheRamsay](https://github.com/TheRamsay), [Padi142](https://github.com/Padi142), and [olexamatej](https://github.com/olexamatej).
 
-We came into this hackathon with an ML/AI background and no prior quantitative trading experience. We learned the market mechanics from scratch, built a research workflow around AI agents, and finished **5th out of 61 teams**.
+We came into this hackathon with an ML/AI + CompSci background and no prior quantitative trading experience. We learned the market mechanics from scratch, built a research workflow around AI agents, and finished **5th out of 61 teams**.
 
 This repository is the resulting workshop: trading strategies, an exchange simulator, experiment records, dashboards, and plenty of ideas that did not work.
 
@@ -19,17 +19,17 @@ The penalty-free inventory band was ±100 lots. Beyond it, time cost 10,000 per 
 | Round | Model | Approach |
 | --- | --- | --- |
 | **1** | [**HB5**](final-strategies/round1/hb5.py) | Combined queue-aware passive quotes with a one-second price forecast. It shifted quotes, pulled vulnerable orders and took liquidity when the forecast was strong enough, with online calibration and execution guards. |
-| **2** | [**Regime-switch IFJ**](final-strategies/round2/regime_ifj_joint6.py) | Estimated fair value from fresh limit-order insert prices, book imbalance and trade flow. It used `IFJ jumpk2` in the regular state and separate quoting and taking rules during volatile periods. |
+| **2** | [**Regime-switch IFJ**](final-strategies/round2/regime_ifj_joint6.py) | Estimated fair value from fresh limit-order insert prices, book imbalance and trade flow. It switched between regular and volatile market states, with separate quoting and taking rules. |
 | **3** | [**C003**](final-strategies/round3/c003.py) plus [**prefix-fitted residual**](final-strategies/round3/c003_prefix_residual.py) | Combined regime-dependent execution with a fair-value signal from new orders. A residual model fitted on an earlier data prefix corrected part of the base forecast's remaining error. |
-| **4** | **Synthesis + statistics** | Combined earlier strategy components with statistical analysis of the supplied data and an executor forecast term. We chose a riskier setup because we needed a gamble to move up overall; it worked reasonably well in Round 4, but was not enough to climb further. |
+| **4** | **Synthesis + statistics** ([archived alternative](final-strategies/round4/round4_synthesis.py)) | Combined earlier strategy components with statistical analysis of the supplied data and an executor forecast term. We chose a riskier setup because we needed a gamble to move up overall; it worked reasonably well in Round 4, but was not enough to climb further. |
 
 [**HB8**](final-strategies/round1/hb8.py) was a direct upgrade to HB5, but we found it about **20 minutes after the Round 1 deadline**, too late to use in that round.
 
-The [final strategy collection](final-strategies/README.md) gathers the relevant model files and their provenance. The Round 4 model described above used an executor forecast term, but we have not recovered its source. The retained archive currently contains an **alternative Round 4 synthesis**: OPF and two-window fair value, with guarded, selective jump rides.
+The [final strategy collection](final-strategies/README.md) gathers the relevant model files and their provenance. The Round 4 model described above used an executor forecast term, but we have not recovered its source. The retained archive currently contains an [**alternative Round 4 synthesis**](final-strategies/round4/round4_synthesis.py): OPF and two-window fair value, with guarded, selective jump rides.
 
 ## How we worked
 
-We leaned heavily on agentic workflows—arguably abused them. Our ML background made delegating implementation, analysis and experiment setup feel natural, even while the trading concepts were new. Deep research mode helped generate ideas; the simulator and saved experiment evidence were where those ideas had to survive.
+We leaned heavily on agentic workflows—arguably abused them. Our ML/AI + CompSci background made delegating implementation, analysis and experiment setup feel natural, even while the trading concepts were new. Deep research mode helped generate ideas; the simulator and saved experiment evidence were where those ideas had to survive.
 
 The agents still needed human direction. We manually inspected charts, checked where our strategies were losing or missing opportunities, and worked to understand what our models lacked. That analysis helped us decide which experiments were worth running next. Some teams were better at reading the market and diagnosing their weaknesses, but we still held our own and finished with a result we are proud of.
 
