@@ -31,6 +31,8 @@ The [final strategy collection](final-strategies/README.md) gathers the relevant
 
 We leaned heavily on agentic workflows—arguably abused them. Our ML/AI + CompSci background made delegating implementation, analysis and experiment setup feel natural, even while the trading concepts were new. Deep research mode helped generate ideas; the simulator and saved experiment evidence were where those ideas had to survive.
 
+We also built an **LLM wiki knowledge base in a separate private repository**. It brought explanations of quant concepts together in one place, helping us become less clueless as we learned. For some experiments, we supplied relevant wiki context to the LLMs so they could understand the concepts and navigate the research more effectively.
+
 The agents still needed human direction. We manually inspected charts, checked where our strategies were losing or missing opportunities, and worked to understand what our models lacked. That analysis helped us decide which experiments were worth running next. Some teams were better at reading the market and diagnosing their weaknesses, but we still held our own and finished with a result we are proud of.
 
 We persisted hypotheses, data references, configurations and results so that agents could reuse previous work instead of starting every conversation from scratch. Heavy experiment batches ran on a remote cluster. We used both **Bayesian hyperparameter optimization** and **grid search**, and built a custom dashboard to inspect market behavior, inventory, fills and PnL together.
@@ -56,7 +58,6 @@ After Round 3, we started from a clean branch, leaving the stale implementation 
 - **[Development workflow](docs/hackathon-workflow.md)** — setup, strategy API, backtests, dashboard and submission tooling.
 - **[Agent briefing](CORE-KNOWLEDGE-AGENTIC.md)** and **[AGENTS.md](AGENTS.md)** — the research contract we developed during the event.
 - **[Remote runner](runner/README.md)** — fit modes and remote execution details.
-- **[my-quant knowledge base](https://github.com/olexamatej/my-quant/tree/master/wiki)** — the adjacent learning and research project.
 
 For a local development environment:
 

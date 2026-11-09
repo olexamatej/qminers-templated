@@ -61,43 +61,15 @@ to reconstruct train-only L2 snapshots and generate augmented copies. See
 are not Insert/Cancel tapes for simulator backtests; the default exclusive cutoff
 is 3600 seconds for the locked Round 3 training split.
 
-## Using the my-quant knowledge base
+## Private research knowledge base
 
-The adjacent `../my-quant` checkout provides curated trading research, the
-executable training lab, implemented/tested policy evidence and deterministic
-mock data. It is an on-demand local interface: **no server needs to be started
-and this repository does not need to vendor it**. Use an absolute entrypoint so
-that it also works when the caller is not in this repository's root:
+During the hackathon, we maintained an LLM wiki in a separate private repository.
+It collected quant concept explanations for the team and supplied context to
+LLMs during selected experiments. Its contents and access details are private.
 
-```bash
-KB=$(realpath ../my-quant)   # or your checkout path
-python3 "$KB/kb.py" doctor   # check availability and lab imports
-python3 "$KB/kb.py" brief    # read this before research or strategy changes
-python3 "$KB/kb.py" search "queue imbalance" --scope wiki --limit 5
-python3 "$KB/kb.py" read wiki/analyses/model-guide.md --lines 120
-python3 "$KB/kb.py" methods  # live policies plus measured-example caveats
-python3 "$KB/kb.py" mock --seed 1000 --steps 12 --out /tmp/my-quant-mock.json
-```
-
-Search results and report paths are relative to `$KB`. `catalog --scope wiki`
-and `catalog --scope lab` enumerate available resources. Add `--json` to
-`catalog`, `search`, `read` or `methods` for structured output; their default
-output is concise text. Read the full integration contract with
-`python3 "$KB/kb.py" read wiki/analyses/agent-interface.md`. A committed small
-fixture is at `$KB/training/data/mock-synthetic.json`; additional exports must
-go to an explicit consumer-owned output path. Treat the my-quant checkout as
-read-only, especially its immutable `raw/` sources.
-
-Use the workflow **brief → search/read → methods → experiment locally**. A
-my-quant backtest or unit test is evidence only for its own simulator and data.
-Its mock books are not Algo Arena CSV files, and its policy API is not the
-`BaseStrategy` API documented below. Do not import `my-quant` from a submitted
-strategy: use it during research, implement the candidate against this
-repository's public models, and validate it with this simulator. Preserve the
-my-quant evidence labels and holdout restrictions; synthetic or unit-tested
-results are not evidence of real-market profitability or an official Arena
-round score. Repository source and official rules take precedence for current
-Qminers execution behavior.
+Candidates still need to use this repository's public `BaseStrategy` API and be
+validated with this simulator. Results from a separate learning simulator are
+not evidence of Arena performance.
 
 ## Writing a strategy
 

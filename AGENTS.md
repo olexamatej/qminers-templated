@@ -1,7 +1,7 @@
 ## Start here
 
 - **Read [the agent briefing](CORE-KNOWLEDGE-AGENTIC.md) first**: market, rules, risk, data access and the **toolbox** of commands. Load only task-relevant sections of [CORE_KNOWLEDGE.md](CORE_KNOWLEDGE.md), the authoritative competition reference.
-- Keep organizer material, verified changes, source/page references and discrepancies in the full core document; preserve original sources. General quant research stays in [my-quant](https://github.com/olexamatej/my-quant/tree/master/wiki).
+- Keep organizer material, verified changes, source/page references and discrepancies in the full core document; preserve original sources. General quant research stays in a separate private knowledge base. Do not publish its repository identity, access details, or contents here; describe its role only.
 - Verify behavior against source/tests. Distinguish organizer claims, observed implementation and research hypotheses.
 
 ## Strategy research

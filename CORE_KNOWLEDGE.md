@@ -67,7 +67,7 @@ Historical sample splits and immutable experiment records: [runner workflow](exp
 | [Strategies](strategies/), [explorer loader](explorer/data/loader.py), [submission CLI](submit_strategy.py) | Baselines, outputs, and submission | Sources reviewed; trend follower bug confirmed with a probe |
 | [Dashboard Info](https://arena.qminers.com/dashboard/info) | History requirements, limits, scoring, and schedule | Carried over from the previous CORE KNOWLEDGE: full text supplied by the user on November 7, 2026; the authenticated page was not independently verified here |
 | [Round 1 Live Screen](https://claude.ai/artifact/BsvMM3h2WtDUmcDYNRjUi8) | Public market summaries and dated score snapshot | Served source reviewed and [archived](research/published_round1_20261107/source.html) on November 7, 2026; branded Qminers/Matfyz, but authorship, dataset hash and calculation pipeline are not independently verified. See section 16 |
-| [my-quant wiki](https://github.com/olexamatej/my-quant/wiki) | General quantitative research and methodology | Online wiki could not be loaded; local `wiki/index.md`, `agent-interface`, `arena-technical-rules`, `data-and-simulator-selection`, and the Arena entity page were read through `kb.py` |
+| Private research knowledge base | General quantitative research and methodology | Selected local learning and methodology pages reviewed; access details are private |
 
 PDF SHA-256: `e0c145376b08d27b3185b406d3d6014bd433d3c8aeb73e918b525ec7743634d8`.
 
@@ -348,7 +348,7 @@ The CLI requests a bearer token through a hidden prompt or uses `QMINERS_TOKEN`:
 
 ## 10. Research workflow for this environment
 
-The following are **proposed experiments**, not organizer rules or demonstrated edges. General theory and broader literature belong in my-quant; this section covers specific implications of the Arena contract.
+The following are **proposed experiments**, not organizer rules or demonstrated edges. General theory and broader literature belong in the private research knowledge base; this section covers specific implications of the Arena contract.
 
 ### 10.1 What can be measured
 
@@ -406,21 +406,16 @@ Beyond net PnL, include: comparison with no-trade and simple baselines, results 
 
 Separate lifecycle/risk bugs from weak signals, and adverse selection from crossing costs and terminal markout. Report runtime/RAM and verification of the single-file submission. Use primary literature sources and explain how their execution models differ from this Arena. Public/synthetic results do not demonstrate private scores or real-market profitability.
 
-## 11. Using my-quant without conflating simulators
+## 11. Private research context and simulator boundaries
 
-Start at the [my-quant wiki](https://github.com/olexamatej/my-quant/wiki) or its [versioned pages](https://github.com/olexamatej/my-quant/tree/master/wiki). The local checkout is a read-only research resource and requires no server:
+The team used a separate private LLM wiki for quant explanations and selected
+experiment context. Its repository identity, access details and contents remain
+private.
 
-```bash
-KB=/home/metju/my-quant  # adjust to the checkout location
-PYTHONDONTWRITEBYTECODE=1 python3 "$KB/kb.py" brief
-PYTHONDONTWRITEBYTECODE=1 python3 "$KB/kb.py" search "queue imbalance" --scope wiki --limit 5
-PYTHONDONTWRITEBYTECODE=1 python3 "$KB/kb.py" read wiki/analyses/model-guide.md --lines 120
-PYTHONDONTWRITEBYTECODE=1 python3 "$KB/kb.py" methods
-```
-
-Use brief → search/read → methods → experiment in Arena. Relevant pages: [agent interface](https://github.com/olexamatej/my-quant/blob/master/wiki/analyses/agent-interface.md), [data/simulator selection](https://github.com/olexamatej/my-quant/blob/master/wiki/analyses/data-and-simulator-selection.md), [technical adaptation](https://github.com/olexamatej/my-quant/blob/master/wiki/analyses/arena-technical-rules.md). Preserve their dates and caveats.
-
-The my-quant lab and mock data use **a different schema and policy API**. They are not Arena CSV, the Arena engine, or a current leaderboard. Do not import my-quant into a submission; implement candidates against this repository's `BaseStrategy` API. Tests and synthetic results establish only what that lab's own contract measures. Do not write experiments or new exports into the read-only my-quant checkout.
+Its learning lab and mock data use a different schema and policy API. They are
+not Arena CSV, the Arena engine, or a current leaderboard. Implement candidates
+against this repository's `BaseStrategy` API and validate them here. Tests and
+synthetic results establish only what their own simulator contract measures.
 
 ## 12. Discrepancies, known bugs, and limitations
 
@@ -435,7 +430,7 @@ The my-quant lab and mock data use **a different schema and policy API**. They a
 | Research OFI sign discrepancy | `docs/deep-research-report.md`, “State and causal features”, and the initial local plan 05 used ask-up `-A_previous` and ask-down `+A_current`; the indicator definition `e_bid - e_ask` in `docs/gemini-strat.md` §4.1 instead gives ask-up `+A_previous`, unchanged ask `A_previous - A_current`, ask-down `-A_current` | [L1 OFI experiment registration](experiments/r0-20261107-114338z-l1-ofi/README.md) explicitly chooses the latter definition before any measurement. The ignored implementation plan was corrected; original reports are preserved. This is an algebraic discrepancy between research proposals, not a change to organizer rules or simulator matching |
 | Direct engine API | Default `SimulationConfig()` versus CLI configuration | A harness without explicit limits/penalties measures different conditions |
 | Sandbox | Local loader only imports; server imposes additional restrictions | Backtest success does not confirm a valid submission |
-| Older my-quant information | Local Arena entity dated November 2: weights 10/20/30/40 % and unknown technical rules | More recent supplied Dashboard Info specifies 0.8/1/1/1.2 and standardized PnL; code/PDF now describe the mechanics. Older wiki content is not the current specification |
+| Older private knowledge-base information | Local Arena entity dated November 2: weights 10/20/30/40 % and unknown technical rules | More recent supplied Dashboard Info specifies 0.8/1/1/1.2 and standardized PnL; code/PDF now describe the mechanics. Older wiki content is not the current specification |
 | Final selection | CLI does not itself select final; Dashboard Info defines a server default | Upload can affect the default final; check dashboard state |
 
 Uncertainty in `pnl_se`, the exogenous future tape, and prior data inspection remain limitations even with positive results. The local wiki was not modified by this update.
