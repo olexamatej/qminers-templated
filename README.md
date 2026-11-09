@@ -25,7 +25,7 @@ The penalty-free inventory band was ±100 lots. Beyond it, time cost 10,000 per 
 
 [**HB8**](final-strategies/round1/hb8.py) was a direct upgrade to HB5, but we found it about **20 minutes after the Round 1 deadline**, too late to use in that round.
 
-The [final strategy collection](final-strategies/README.md) gathers the relevant model files and their provenance. The Round 4 model described above used an executor forecast term, but we have not recovered its source. The retained archive currently contains an [**alternative Round 4 synthesis**](final-strategies/round4/round4_synthesis.py): OPF and two-window fair value, with guarded, selective jump rides.
+The [final strategy collection](final-strategies/README.md) gathers the relevant model files and their provenance. The retained archive currently contains an [**alternative Round 4 synthesis**](final-strategies/round4/round4_synthesis.py): OPF and two-window fair value, with guarded, selective jump rides.
 
 ## How we worked
 
@@ -34,6 +34,8 @@ We leaned heavily on agentic workflows—arguably abused them. Our ML/AI + CompS
 The agents still needed human direction. We manually inspected charts, checked where our strategies were losing or missing opportunities, and worked to understand what our models lacked. That analysis helped us decide which experiments were worth running next. Some teams were better at reading the market and diagnosing their weaknesses, but we still held our own and finished with a result we are proud of.
 
 We persisted hypotheses, data references, configurations and results so that agents could reuse previous work instead of starting every conversation from scratch. Heavy experiment batches ran on a remote cluster. We used both **Bayesian hyperparameter optimization** and **grid search**, and built a custom dashboard to inspect market behavior, inventory, fills and PnL together.
+
+For Round 4, we also used **Pareto selection** to compare profit, drawdown and inventory penalties together. We kept candidates offering different trade-offs between these objectives, then chose how much risk to take. The [recorded Pareto analysis](https://github.com/olexamatej/qminers-templated/blob/ca4e16b0128ff6506d5019f4e8c01a494744f460/PARETO.md) documents the measured frontier and component ablations.
 
 ![Our custom research dashboard](docs/images/research-dashboard.png)
 
