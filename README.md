@@ -35,15 +35,47 @@ We also built an **LLM wiki knowledge base in a separate private repository**. I
 
 The agents still needed human direction. We manually inspected charts, checked where our strategies were losing or missing opportunities, and worked to understand what our models lacked. That analysis helped us decide which experiments were worth running next. Some teams were better at reading the market and diagnosing their weaknesses, but we still held our own and finished with a result we are proud of.
 
-We persisted hypotheses, data references, configurations and results so that agents could reuse previous work instead of starting every conversation from scratch. Heavy experiment batches ran on a remote cluster. We used both **Bayesian hyperparameter optimization** and **grid search**, and built a custom dashboard to inspect market behavior, inventory, fills and PnL together.
+### From an idea to a measured candidate
+
+Our experiment loop connected research, code, compute and manual inspection:
+
+```mermaid
+flowchart LR
+    A[Research and chart analysis] --> B[Hypothesis and control]
+    B --> C[Frozen candidate]
+    C --> D[Parallel backtests on Barbora]
+    D --> E[Statistics and dashboard]
+    E --> F[Keep, reject or revise]
+    F --> A
+```
+
+1. **Start with a mechanism.** An experiment recorded a hypothesis, why it should work, a baseline and an explicit control. For predictive ideas, the signal lab screened whether a feature added information after the spread and 5 ms execution delay before we built another strategy around it.
+2. **Freeze what was measured.** Candidates captured source files, parameter settings, dataset hashes, seeds and the evaluation plan. Runs also recorded the environment and who ran them, including the agent model and reasoning effort. This let later agents inspect the actual attempt and its outcome.
+3. **Fit and replay.** The evaluator fitted supported learned models on the allowed training intervals, then replayed their evaluation windows. Each fold started with a fresh strategy, account and orders; the market book was reconstructed from the tape history. Fixed-weight and refitted evaluations were tracked separately.
+4. **Compare against the control.** Disabling a new component had to reproduce the baseline. The Round 3 workflow used paired statistics on blocks of candidate-minus-baseline PnL, with drawdown and inventory-penalty budgets, to screen apparent gains. Component ablations helped show which parts of a combination contributed.
+5. **Inspect and record the decision.** We checked charts, fills, inventory and PnL attribution, then kept, rejected or revised the idea. Hypotheses, frozen sources, fit records, metrics, curves, failures and conclusions stayed in the experiment archive for the next human or agent to reuse.
+
+We used both **grid search** and **Bayesian hyperparameter optimization**. The Round 4 search included Gaussian-process proposals using expected improvement, alongside constructive combinations and local parameter checks. The [experiment workflow](experiments/ITERATION.cs.md) describes the registration and comparison loop.
+
+Evaluation evolved too. We experimented with full-dataset fitting, expanding walk-forward, rolling walk-forward and purged K-fold. The Round 3 default became five expanding walk-forward folds inside a locked training segment, with rolling windows and purged K-fold as supplementary diagnostics. Purged K-fold can train on later blocks, and replaying fit data is not an out-of-sample result. The clean Round 4 branch instead treated all public data as training data for ablations and parameter search. The [training guide](experiments/TRAINING.cs.md) explains the protocols and their limits.
+
+### Running experiments at scale
+
+Heavy experiment batches ran on the **Barbora supercomputer using 128 CPU cores**, with jobs managed through Slurm. A private HTTP runner accepted strategy files and experiment metadata, launched evaluations, and exposed progress and results to the team. Parallelism worked at two levels: multiple candidate evaluations could run together, and independent walk-forward folds could run in separate processes. Worker limits were configurable so the workload could be matched to the allocation.
+
+We kept the Python reference simulator and **accelerated it with Cython**, compiling the models and exchange engine into native extensions, with C++ components for selected strategy callbacks. Submitted strategies remained standalone Python files. One [recorded Round 1 trend-follower benchmark](benchmarks/trend_follower.json) dropped from a median **19.30 s to 3.52 s end to end (about 5.5× faster)**, with matching replay results. Other strategy callbacks could have different speedups.
+
+Compiled builds were cached by source and toolchain hashes, while the local evaluator could reuse verified feature-preparation and fit artifacts. Identical experiment variants could also reuse existing runs. These shortcuts reduced repeated work while preserving which code, data and fit produced each result.
+
+### Reading results and choosing models
+
+Our custom dashboard brought market behavior, fills, inventory and PnL together. It let us compare candidates, inspect separate fold curves and connect a result back to its hypothesis. PnL attribution helped us distinguish spread capture from inventory exposure and terminal valuation, rather than treating one aggregate score as the explanation.
 
 For Round 4, we also used **Pareto selection** to compare profit, drawdown and inventory penalties together. We kept candidates offering different trade-offs between these objectives, then chose how much risk to take. The [recorded Pareto analysis](https://github.com/olexamatej/qminers-templated/blob/ca4e16b0128ff6506d5019f4e8c01a494744f460/PARETO.md) documents the measured frontier and component ablations.
 
 ![Our custom research dashboard](docs/images/research-dashboard.png)
 
 The dashboard compares the real C003 residual candidate with its control across independent folds. We kept the original Czech UI.
-
-Evaluation evolved too. We experimented with full-dataset fitting, expanding walk-forward, rolling walk-forward and purged K-fold. They answer different questions: the default research policy became five expanding walk-forward folds inside a locked training segment, while rolling windows and purged K-fold were supplementary diagnostics. Purged K-fold can train on later blocks, and replaying data used for fitting is not an out-of-sample result. That was the Round 3 default; the clean Round 4 research branch instead used all public training data for its ablations and parameter search. The [training guide](experiments/TRAINING.cs.md) explains the walk-forward protocols and their limits.
 
 ### The biggest agent lesson
 
